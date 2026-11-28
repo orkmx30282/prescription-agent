@@ -1,0 +1,510 @@
+{
+  "about": "General kinds of shield for worries that are not in the knowledge base. Each is set up once and then keeps working without the person's judgment. Drawn from the knowledge base and generalised: no product, programme, law or phone number. Checked 2026-11-28.",
+  "last_checked": "2026-11-28",
+  "shields": [
+    {
+      "domain": "calls and messages",
+      "name": "A phone setting that silences or screens calls from unknown numbers",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "a scam call reaching you live"
+    },
+    {
+      "domain": "calls and messages",
+      "name": "The phone carrier's scam-call blocking service",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "known scam numbers reaching you"
+    },
+    {
+      "domain": "calls and messages",
+      "name": "A call-blocker device or landline service that screens unknown callers",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "scam calls reaching an older person"
+    },
+    {
+      "domain": "calls and messages",
+      "name": "A messaging setting that filters or refuses messages from unknown senders",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "contact, threats, scam messages or unsolicited job offers from strangers"
+    },
+    {
+      "domain": "calls and messages",
+      "name": "Spam filtering of the mail service",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "scam email reaching the inbox"
+    },
+    {
+      "domain": "calls and messages",
+      "name": "A mail setting that disables links in messages flagged as phishing",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "opening a fake site from a flagged message"
+    },
+    {
+      "domain": "calls and messages",
+      "name": "Attachment scanning by the mail service",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "opening a dangerous attachment"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "Browser protection that blocks known phishing and scam sites",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "a fake site or fake shop opening"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "Protective DNS filtering of known scam domains",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "a fake site opening from a link"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "A password manager that fills passwords only on the genuine site",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "typing a password into a fake site"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "Passkeys for sign-in",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "a stolen password being used to sign in"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "Multi-factor authentication with an authenticator app or security key",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "a stolen password being used to sign in"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "A unique password for each account, kept in a password manager",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "one leaked password opening other accounts"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "Sign-in alerts for new devices or locations",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "an intruder staying in the account unnoticed"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "A breach-alert service for your email address",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "using a password that has leaked"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "Account recovery options kept up to date (a recovery phone and email)",
+      "type": "recovery",
+      "actor": "individual",
+      "stops": "losing an account for good after a takeover"
+    },
+    {
+      "domain": "web and accounts",
+      "name": "A SIM PIN and a port-out or SIM-swap lock with the phone carrier",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "someone taking over your phone number"
+    },
+    {
+      "domain": "devices",
+      "name": "Automatic security updates for the device and apps",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "known weaknesses being used to break in"
+    },
+    {
+      "domain": "devices",
+      "name": "Built-in antivirus or endpoint protection kept on",
+      "type": "deterrence",
+      "actor": "both",
+      "stops": "malware running on the device"
+    },
+    {
+      "domain": "devices",
+      "name": "A setting that blocks untrusted apps from running",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "a malicious file or app starting"
+    },
+    {
+      "domain": "devices",
+      "name": "A standard (non-administrator) account for daily use",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "malware taking over the whole device"
+    },
+    {
+      "domain": "devices",
+      "name": "Ransomware protection that lets only allowed apps change your folders",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "files being encrypted"
+    },
+    {
+      "domain": "devices",
+      "name": "Automatic versioned backup that malware cannot delete",
+      "type": "recovery",
+      "actor": "both",
+      "stops": "losing files to encryption, theft or a broken device"
+    },
+    {
+      "domain": "devices",
+      "name": "Remote locate, lock and wipe for the phone or laptop",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "a lost or stolen device giving access to your data"
+    },
+    {
+      "domain": "devices",
+      "name": "A screen lock with a strong PIN and device encryption",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "someone reading a lost or stolen device"
+    },
+    {
+      "domain": "devices",
+      "name": "Not installing remote-access tools, or turning remote assistance off",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "a fake technician taking control of the computer"
+    },
+    {
+      "domain": "devices",
+      "name": "A unique admin password and automatic updates on the router and smart devices",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "someone taking over a camera or smart device"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Separate accounts: savings with online transfers off and a spending account topped up automatically",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "an intruder or scammer moving your savings"
+    },
+    {
+      "domain": "money and cards",
+      "name": "A low daily transfer limit for new payees, set in advance",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "a large transfer to a scammer"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Payee name checking by the bank before a transfer",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "paying a scammer's account"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Instant transaction alerts by push notification or text",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "repeated fraudulent payments going unnoticed"
+    },
+    {
+      "domain": "money and cards",
+      "name": "A lower card spending limit and contactless limit",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "a large loss from a stolen or misused card"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Card controls in the banking app (instant freeze, online and abroad use off)",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "a lost or stolen card being used"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Single-use or merchant-locked virtual cards for online payments",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "card details given online being used elsewhere"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Card payment checks with in-app approval",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "stolen card details being used online"
+    },
+    {
+      "domain": "money and cards",
+      "name": "A credit freeze or protective registration at the credit agencies",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "loans or accounts being opened in your name"
+    },
+    {
+      "domain": "money and cards",
+      "name": "A trusted contact or second signer set up with the bank",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "an older person's large or unusual payment going unchecked"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Paying by credit card rather than bank transfer or gift cards, set as the default payment method",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "a payment that cannot be reversed"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Card-issuer protection and chargeback for goods not received or unauthorised charges",
+      "type": "recovery",
+      "actor": "individual",
+      "stops": "losing money paid by card to fraud"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Legal protection for unauthorised electronic transfers, reported promptly",
+      "type": "recovery",
+      "actor": "individual",
+      "stops": "bearing the loss of an unauthorised transfer"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Debt relief through a lawyer or a free debt-advice service",
+      "type": "recovery",
+      "actor": "individual",
+      "stops": "being unable to recover from debts left by fraud"
+    },
+    {
+      "domain": "money and cards",
+      "name": "Identity theft insurance or identity restoration cover",
+      "type": "recovery",
+      "actor": "individual",
+      "stops": "the cost of undoing identity theft"
+    },
+    {
+      "domain": "online presence",
+      "name": "A private social-media account with posts limited to friends",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "strangers collecting your photos and details"
+    },
+    {
+      "domain": "online presence",
+      "name": "Location data turned off in the camera and in posts",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "photos revealing where you live or go"
+    },
+    {
+      "domain": "online presence",
+      "name": "Alerts when your name or photos appear online (search or image alerts)",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "a fake profile or leak going unnoticed"
+    },
+    {
+      "domain": "online presence",
+      "name": "Location sharing turned off, or limited to chosen family",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "someone tracking where you are"
+    },
+    {
+      "domain": "online presence",
+      "name": "Parental controls and child accounts on the child's devices",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "a child being contacted by strangers or seeing harmful content"
+    },
+    {
+      "domain": "home and property",
+      "name": "Strong locks and secondary locks on doors and windows",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "a break-in"
+    },
+    {
+      "domain": "home and property",
+      "name": "A monitored alarm or a video doorbell that records",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "an intruder, caller or parcel thief going unrecorded"
+    },
+    {
+      "domain": "home and property",
+      "name": "Security lighting with motion sensors",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "someone approaching the home unseen"
+    },
+    {
+      "domain": "home and property",
+      "name": "A parcel locker, a pickup point or delivery to a safe place",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "parcels being stolen from the doorstep"
+    },
+    {
+      "domain": "home and property",
+      "name": "A steering-wheel lock, a signal-blocking key pouch and a tracker for the car",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "the car being stolen"
+    },
+    {
+      "domain": "home and property",
+      "name": "Pipe insulation and self-regulating heating cable on exposed pipes",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "water in the pipes freezing (the heating cable needs power)"
+    },
+    {
+      "domain": "home and property",
+      "name": "A minimum heating setting kept on while the home is empty",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "indoor temperature falling below freezing (only while the heating has power or fuel)"
+    },
+    {
+      "domain": "home and property",
+      "name": "Turning off the water and draining the pipes before a long absence",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "a burst pipe flooding the home while empty"
+    },
+    {
+      "domain": "home and property",
+      "name": "A low-temperature and leak sensor with phone alerts",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "freezing or a leak going unnoticed"
+    },
+    {
+      "domain": "home and property",
+      "name": "An automatic water shut-off valve",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "a leak causing major water damage"
+    },
+    {
+      "domain": "home and property",
+      "name": "Smoke and heat alarms that are interconnected",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "a fire spreading unnoticed"
+    },
+    {
+      "domain": "home and property",
+      "name": "A backup power source (power bank, portable power station or generator used outdoors)",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "losing light, phone and medical or heating power in a power cut"
+    },
+    {
+      "domain": "home and property",
+      "name": "Home and contents insurance that covers the risk",
+      "type": "recovery",
+      "actor": "individual",
+      "stops": "being unable to pay for repair or replacement"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "Official emergency alerts turned on for home and work",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "missing a warning to evacuate or stay in"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "Furniture and appliances fixed to the walls",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "injury from falling furniture in an earthquake"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "An emergency kit with water, food and medicines at home and at work",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "going without essentials after a disaster"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "Location sharing with family set up in advance",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "rescuers or family not knowing where you are"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "Travel insurance with medical and trip cover",
+      "type": "recovery",
+      "actor": "individual",
+      "stops": "the cost of an emergency abroad"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "Transport app alerts for your regular routes",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "being stranded by a service suspension"
+    },
+    {
+      "domain": "buying and selling",
+      "name": "Buying only through a platform that holds payment until delivery",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "paying for goods or tickets that never come"
+    },
+    {
+      "domain": "buying and selling",
+      "name": "A free trial or subscription paid with a virtual card that declines repeat charges",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "recurring charges after a trial"
+    },
+    {
+      "domain": "buying and selling",
+      "name": "Ad personalisation turned off and an ad blocker",
+      "type": "deterrence",
+      "actor": "individual",
+      "stops": "scam ads reaching you"
+    },
+    {
+      "domain": "home and property",
+      "name": "A battery or plug-in carbon monoxide alarm with battery backup",
+      "type": "detection",
+      "actor": "individual",
+      "stops": "carbon monoxide poisoning from a heater, stove or generator, including during a power cut"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "A cold-weather kit at home (warm bedding, layers, battery lights and radio, food that needs no cooking)",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "getting dangerously cold or cut off during a long power cut"
+    },
+    {
+      "domain": "disaster and travel",
+      "name": "A heat source that needs no mains power, installed and vented for indoor use",
+      "type": "defense",
+      "actor": "individual",
+      "stops": "the home losing all heat in a long power cut"
+    }
+  ]
+}

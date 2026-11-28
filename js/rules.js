@@ -1,0 +1,478 @@
+// The site's own rules for a prescription map: the structure and axiom checks that
+// app.py (the Gradio version) runs in validate_full, mechanical_cleanup and
+// _PERSONAL_PATTERNS. This module has no DOM code, so the page, the actions and the
+// bridge can all use it.
+import { CATALOGUE, KB } from "./kb-data.js";
+
+/**
+ * Reads the knowledge base and checks prescription maps against the axioms.
+ */
+export class PrescriptionRules {
+  /**
+   * A gate ID: "Gate", a capital letter for the level, and an optional parallel number.
+   */
+  static GATE_ID = /^Gate ([A-Z])([0-9]*)$/;
+
+  /**
+   * Wording that makes a shield depend on the person's attention or behaviour
+   * (app.py, _PERSONAL_PATTERNS).
+   */
+  static PERSONAL = /\b(be careful|pay attention|watch out|stay alert|caution|educat\w*|awareness|raise awareness|train(?:ing)? (?:staff|employees|users|yourself)|manual|guideline|policy reminder|make it a rule|on your own|your own responsibility|check in advance|confirm beforehand|keep in mind|remember to|don't forget|always carry|you should|you must|users should|employees should|staff should)\b/i;
+
+  /**
+   * Reports and notifications do not break the chain, so they are not shields
+   * (app.py, _REPORT_SHIELD_RE). Court orders stay (_LEGAL_ORDER_RE).
+   */
+  static REPORT = /(report(?:ing)? (?:it )?to|reporting obligation|mandatory report|notify(?:ing)? (?:the )?(?:police|regulator|authorit)|police report|file a report|filing a report|call(?:ing)? the hotline)/i;
+  static LEGAL_ORDER = /(restraining order|protective order|protection order|injunction|non-molestation order|apprehended violence order|intervention order)/i;
+
+  /**
+   * The shield types of the paper.
+   */
+  static SHIELD_TYPES = ["deterrence", "defense", "detection", "recovery"];
+
+  /**
+   * Who can put a shield in place.
+   */
+  static ACTORS = ["individual", "organization", "both"];
+
+  /**
+   * The value of "category" for a worry that is not in the knowledge base.
+   */
+  static UNREGISTERED = "unregistered";
+
+  /**
+   * Who a map is for, and the shield actors that fit each.
+   */
+  static AUDIENCES = { individual: ["individual", "both"], organization: ["organization", "both"] };
+
+  /**
+   * Harms that only happen to an organization, which an individual's map leaves out.
+   */
+  static ORG_ONLY_HARM = /stepping stone|loss of (?:business )?trust|trust (?:in the organi[sz]ation )?(?:is lost|collapses)|confidential (?:business )?data is published|business (?:data|trust)|leak site/i;
+
+  /**
+   * Letters from scripts other than the Latin one: a model that drifts into another language.
+   */
+  static FOREIGN_SCRIPT = /[\u0400-\u04FF\u0590-\u06FF\u0900-\u0DFF\u0E00-\u0EFF\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/;
+
+  /**
+   * Return the registered category IDs.
+   *
+   * :return: The IDs, in knowledge-base order.
+   */
+  static categoryIds() {
+    return Object.keys(KB.categories);
+  }
+
+  /**
+   * List the registered worries, with what a classifier needs.
+   *
+   * :return: One entry per category.
+   */
+  static listCategories() {
+    return {
+      count: PrescriptionRules.categoryIds().length,
+      notCovered: "Medical and health worries (illness, injury, symptoms, treatment, medication) are not covered.",
+      categories: Object.entries(KB.categories).map(([id, data]) => ({
+        id: id,
+        keywords: data.keywords || [],
+        startingPoints: data.entry_routes || [],
+        lastChecked: data.last_checked || "",
+      })),
+    };
+  }
+
+  /**
+   * Return one registered category in full.
+   *
+   * :param id: The category ID.
+   * :return: The category, or {ok: false, reason} for an unknown ID.
+   */
+  static getCategory(id) {
+    const data = KB.categories[id];
+    if (!data) {
+      return { ok: false, reason: `"${id}" is not a registered worry.` };
+    }
+    const copy = structuredClone(data);
+    delete copy.key_shields;
+    delete copy.worst_case_shields;
+    return {
+      ok: true,
+      id: id,
+      ...copy,
+      gates: Object.entries(data.key_shields || {}).map(([gate, shields]) => ({
+        gate: gate,
+        shields: shields.map((text) => PrescriptionRules.parseShield(text)),
+      })),
+      worst_case_shields: (data.worst_case_shields || []).map((text) => PrescriptionRules.parseShield(text)),
+    };
+  }
+
+  /**
+   * Split a knowledge-base shield line such as
+   * "(via Gate E) [Recovery][Individual] Name (detail: x): Summary." into its parts.
+   *
+   * :param text: The line.
+   * :return: {type, actor, name, summary}, plus via when the line starts with one.
+   */
+  static parseShield(text) {
+    let rest = String(text).trim();
+    const shield = {};
+    if (rest.startsWith("(")) {
+      let depth = 0;
+      for (let i = 0; i < rest.length; i += 1) {
+        depth += rest[i] === "(" ? 1 : rest[i] === ")" ? -1 : 0;
+        if (depth === 0) {
+          shield.via = rest.slice(1, i);
+          rest = rest.slice(i + 1).trim();
+          break;
+        }
+      }
+    }
+    const tags = [];
+    let tag = /^\[([^\]]+)\]\s*/.exec(rest);
+    while (tag) {
+      tags.push(tag[1].toLowerCase());
+      rest = rest.slice(tag[0].length);
+      tag = /^\[([^\]]+)\]\s*/.exec(rest);
+    }
+    shield.type = tags.find((item) => PrescriptionRules.SHIELD_TYPES.includes(item)) || "";
+    shield.actor = tags.find((item) => PrescriptionRules.ACTORS.includes(item)) || "";
+    let depth = 0;
+    for (let i = 0; i < rest.length; i += 1) {
+      depth += rest[i] === "(" ? 1 : rest[i] === ")" ? -1 : 0;
+      if (depth === 0 && rest[i] === ":" && rest[i + 1] === " ") {
+        shield.name = rest.slice(0, i).trim();
+        shield.summary = rest.slice(i + 2).trim();
+        return shield;
+      }
+    }
+    shield.name = rest;
+    shield.summary = "";
+    return shield;
+  }
+
+  /**
+   * Every shield one registered category holds, by name.
+   *
+   * :param id: The category ID.
+   * :return: A Map from name to the list of {type, summary} it appears with.
+   */
+  static knownShields(id) {
+    const known = new Map();
+    const data = PrescriptionRules.getCategory(id);
+    if (!data.ok) {
+      return known;
+    }
+    const all = data.gates.flatMap((gate) => gate.shields.map((shield) => ({ ...shield, at: String(gate.gate).split(":")[0].trim() })))
+      .concat(data.worst_case_shields.map((shield) => ({ ...shield, at: "worst" })));
+    for (const shield of all) {
+      if (!known.has(shield.name)) {
+        known.set(shield.name, []);
+      }
+      known.get(shield.name).push(shield);
+    }
+    return known;
+  }
+
+  /**
+   * Fill in a missing shield type or actor from the knowledge base, for a registered map
+   * that has passed check. Smaller models sometimes leave these out.
+   *
+   * :param map: A map that passed check.
+   * :return: A copy of the map with type and actor filled in where the knowledge base has them.
+   */
+  static fillFromKb(map) {
+    const copy = structuredClone(map);
+    if (!KB.categories[copy?.category]) {
+      return copy;
+    }
+    const known = PrescriptionRules.knownShields(copy.category);
+    const lists = (copy.threats || []).map((gate) => gate.shields || [])
+      .concat((copy.worst_cases || []).map((item) => item.shields || []));
+    for (const shields of lists) {
+      for (const shield of shields) {
+        const match = (known.get(String(shield.name || "").trim()) || [])
+          .find((item) => item.summary === String(shield.summary || "").trim());
+        if (!match) {
+          continue;
+        }
+        if (!shield.type && match.type) {
+          shield.type = match.type;
+        }
+        if (!shield.actor && match.actor) {
+          shield.actor = match.actor;
+        }
+      }
+    }
+    return copy;
+  }
+
+  /**
+   * Return the catalogue of general shields for worries that are not in the knowledge base.
+   *
+   * :param domain: Optional domain to keep, such as "money and cards".
+   * :return: {domains, shields: [{domain, name, type, actor, stops}]}.
+   */
+  static getCatalogue(domain) {
+    const shields = CATALOGUE.shields.filter((item) => !domain || item.domain === domain);
+    return {
+      domains: [...new Set(CATALOGUE.shields.map((item) => item.domain))],
+      shields: shields.map((item) => ({ ...item })),
+    };
+  }
+
+  /**
+   * Return the common axioms.
+   *
+   * :return: A copy of the axioms.
+   */
+  static getAxioms() {
+    return structuredClone(KB.common_axioms);
+  }
+
+  /**
+   * Split a gate ID into its level letter and number.
+   *
+   * :param id: The gate ID.
+   * :return: {letter, number}, or null when it is not a gate ID.
+   */
+  static parseId(id) {
+    const match = PrescriptionRules.GATE_ID.exec(String(id || ""));
+    return match ? { letter: match[1], number: match[2] } : null;
+  }
+
+  /**
+   * Check a whole prescription map. Changes nothing.
+   *
+   * :param map: The prescription map.
+   * :return: {ok: true} or {ok: false, reason, problems}.
+   */
+  static check(map) {
+    const problems = [];
+    const gates = Array.isArray(map?.threats) ? map.threats : [];
+    if (!String(map?.stop_rule || "").trim()) {
+      problems.push("stop_rule is empty.");
+    }
+    if (map?.category !== PrescriptionRules.UNREGISTERED && !KB.categories[map?.category]) {
+      problems.push(`category "${map?.category}" is neither a registered worry nor "${PrescriptionRules.UNREGISTERED}".`);
+    }
+    if (!/^(?:You|Your)\b/.test(String(map?.subject || "").trim())) {
+      problems.push(`subject ("${String(map?.subject || "").slice(0, 40)}") must be the visitor: "You" or "Your ..." (such as "Your company" or "Your agency"). For news about someone else, map the same threat for the visitor or the visitor's organization.`);
+    }
+    const fits = PrescriptionRules.AUDIENCES[map?.audience];
+    if (!fits) {
+      problems.push('audience must be "individual" (a person or family) or "organization" (a company, school or group).');
+    }
+    if (gates.length < 2) {
+      problems.push("A map needs at least two gates.");
+    }
+    const texts = [["subject", map?.subject], ["protect", map?.protect], ["stop_rule", map?.stop_rule], ["start_threat", map?.start_threat]]
+      .concat(gates.map((gate) => [gate.id, gate.description]))
+      .concat((Array.isArray(map?.worst_cases) ? map.worst_cases : []).map((item, index) => [`Worst case ${index + 1}`, item.description]));
+    for (const [where, text] of texts) {
+      if (PrescriptionRules.FOREIGN_SCRIPT.test(String(text || ""))) {
+        problems.push(`${where} has words in another language. Write it in plain English.`);
+      }
+    }
+    (map?.category === PrescriptionRules.UNREGISTERED && Array.isArray(map?.worst_cases) ? map.worst_cases : []).forEach((item, index) => {
+      if (/\bor\b/i.test(String(item?.description || ""))) {
+        problems.push(`Worst case ${index + 1} ("${String(item.description).slice(0, 60)}") joins outcomes with "or". Give one realistic outcome per worst case; split it if both are real.`);
+      }
+    });
+    const worstList = Array.isArray(map?.worst_cases) ? map.worst_cases : [];
+    const shieldSet = (item) => (item?.shields || []).map((shield) => String(shield.name || "").trim()).sort().join("|");
+    const gatesIn = (text) => [...String(text || "").matchAll(/Gate [A-Z][0-9]*/g)].map((found) => found[0]).sort().join("|");
+    worstList.forEach((item, index) => {
+      for (let other = 0; other < index; other += 1) {
+        if (shieldSet(item) && shieldSet(item) === shieldSet(worstList[other]) && gatesIn(item.description) === gatesIn(worstList[other].description)) {
+          problems.push(`Worst cases ${other + 1} and ${index + 1} have the same shields and come from the same gate. Merge them into one worst case that names the shared outcome without "or", such as "severe injury away from home".`);
+        }
+      }
+    });
+    if (map?.category === PrescriptionRules.UNREGISTERED) {
+      const order = (id) => {
+        const found = /^Gate ([A-Z])/.exec(id);
+        return found ? found[1].charCodeAt(0) : 0;
+      };
+      for (const gate of gates) {
+        for (const shield of gate.shields || []) {
+          const target = /breaks the chain to (Gate [A-Z][0-9]*)/.exec(String(shield.summary || ""));
+          if (target && order(target[1]) <= order(gate.id)) {
+            problems.push(`"${String(shield.name || "").slice(0, 60)}" at ${gate.id} says it breaks the chain to ${target[1]}, which is not after ${gate.id}. A shield at a gate stops a later gate.`);
+          }
+        }
+      }
+    }
+    const harms = texts.map(([, text]) => String(text || "")).join(" ");
+    if (!/bankrupt/i.test(harms)) {
+      const shieldTexts = gates.flatMap((gate) => gate.shields || []).concat((Array.isArray(map?.worst_cases) ? map.worst_cases : []).flatMap((item) => item.shields || []));
+      if (shieldTexts.some((shield) => /bankrupt/i.test(String(shield.summary || "")) && !/bankrupt/i.test(String(shield.name || "")))) {
+        problems.push("A shield summary says bankruptcy, but no gate or worst case is bankruptcy. Name the worst case the shield really cuts off.");
+      }
+    }
+    if (map?.audience === "individual") {
+      for (const [where, text] of texts.slice(4)) {
+        if (PrescriptionRules.ORG_ONLY_HARM.test(String(text || ""))) {
+          problems.push(`${where} ("${String(text).slice(0, 60)}") only happens to an organization. Leave it out of an individual's map, and make the gate before it final if nothing else follows.`);
+        }
+      }
+    }
+    const byId = new Map();
+    for (const gate of gates) {
+      if (!PrescriptionRules.parseId(gate.id)) {
+        problems.push(`"${gate.id}" is not a gate ID such as "Gate A", "Gate B1" or "Gate D23".`);
+      } else if (byId.has(gate.id)) {
+        problems.push(`${gate.id} appears twice.`);
+      }
+      byId.set(gate.id, gate);
+    }
+    const parents = new Map();
+    for (const gate of gates) {
+      const here = PrescriptionRules.parseId(gate.id);
+      const nexts = gate.next_threats || [];
+      if (gate.is_final && nexts.length) {
+        problems.push(`${gate.id} is final, so its next_threats must be empty.`);
+      }
+      if (!gate.is_final && !nexts.length) {
+        problems.push(`${gate.id} has no next_threats, so it must be final (is_final true).`);
+      }
+      for (const next of nexts) {
+        const there = PrescriptionRules.parseId(next);
+        if (!byId.has(next)) {
+          problems.push(`${gate.id} leads to ${next}, which is not in the map.`);
+        } else if (here && there && there.letter <= here.letter) {
+          problems.push(`${gate.id} leads to ${next}: a gate can lead only to a later level (a letter after ${here.letter}).`);
+        }
+        parents.set(next, (parents.get(next) || 0) + 1);
+      }
+    }
+    for (const gate of gates) {
+      const here = PrescriptionRules.parseId(gate.id);
+      if (here && here.letter !== "A" && !parents.has(gate.id)) {
+        problems.push(`No gate leads to ${gate.id}. Only A gates are starting points.`);
+      }
+    }
+    if (!gates.some((gate) => PrescriptionRules.parseId(gate.id)?.letter === "A")) {
+      problems.push("The map has no A gate to start from.");
+    }
+    const worst = Array.isArray(map?.worst_cases) ? map.worst_cases : [];
+    if (!worst.length) {
+      problems.push("The map has no worst case.");
+    }
+    const seen = new Map();
+    const known = KB.categories[map?.category] ? PrescriptionRules.knownShields(map.category) : null;
+    const places = gates.map((gate) => [gate.id, gate.shields || []]);
+    worst.forEach((item, index) => places.push([`Worst case ${index + 1}`, item.shields || []]));
+    for (const [where, shields] of places) {
+      for (const shield of shields) {
+        const name = String(shield.name || "").trim();
+        const words = `${name} ${shield.summary || ""}`;
+        if (!name || !String(shield.summary || "").trim()) {
+          problems.push(`A shield at ${where} has no name or summary.`);
+          continue;
+        }
+        if (where.startsWith("Gate") && seen.has(name)) {
+          problems.push(`"${name}" is at ${seen.get(name)} and ${where}. Name it "Product (its function at that gate)" so each name differs.`);
+        }
+        seen.set(name, where);
+        if (PrescriptionRules.PERSONAL.test(words)) {
+          problems.push(`"${name}" at ${where} depends on the person's attention or behaviour, so it is not a shield.`);
+        }
+        if (PrescriptionRules.REPORT.test(name) && !PrescriptionRules.LEGAL_ORDER.test(name)) {
+          problems.push(`"${name}" at ${where} is a report or notification, which is not a shield.`);
+        }
+        if (!known && map?.category === PrescriptionRules.UNREGISTERED) {
+          const listed = CATALOGUE.shields.find((item) => item.name === name);
+          if (!listed && shield.new !== true) {
+            problems.push(`"${name}" at ${where} is not in the shield catalogue. Use a catalogue shield's name word for word, or set new: true if no catalogue shield fits.`);
+          } else if (listed && shield.type && shield.type !== listed.type) {
+            problems.push(`"${name}" at ${where} has type ${shield.type}, but the catalogue gives ${listed.type}.`);
+          } else if (listed && !shield.actor) {
+            shield.actor = listed.actor;
+          }
+        }
+        const kbActor = known?.get(name)?.[0]?.actor ?? (map?.category === PrescriptionRules.UNREGISTERED ? CATALOGUE.shields.find((item) => item.name === name)?.actor : undefined);
+        const actor = kbActor || shield.actor;
+        if (fits && actor && !fits.includes(actor)) {
+          problems.push(`"${name}" at ${where} is for ${actor === "organization" ? "organizations" : "individuals"}, but this map is for ${map.audience === "organization" ? "an organization" : "an individual"}. Leave it out.`);
+          continue;
+        }
+        const extra = known && !known.get(name) && shield.catalogue === true ? CATALOGUE.shields.find((item) => item.name === name) : null;
+        if (extra) {
+          if (shield.type && shield.type !== extra.type) {
+            problems.push(`"${name}" at ${where} has type ${shield.type}, but the catalogue gives ${extra.type}.`);
+          }
+          if (fits && !fits.includes(extra.actor)) {
+            problems.push(`"${name}" at ${where} is for ${extra.actor === "organization" ? "organizations" : "individuals"}. Leave it out.`);
+          }
+          if (!shield.actor) {
+            shield.actor = extra.actor;
+          }
+          continue;
+        }
+        if (known) {
+          const matches = known.get(name);
+          if (!matches) {
+            problems.push(`"${name}" at ${where} is not a shield of ${map.category}${shield.catalogue === true ? " or of the shield catalogue" : ""}. Copy name and summary exactly as get_category gives them, or add a catalogue shield with catalogue: true.`);
+          } else if (!matches.some((item) => item.summary === String(shield.summary).trim())) {
+            problems.push(`The summary of "${name}" at ${where} differs from the knowledge base. Copy it exactly.`);
+          } else if (!matches.some((item) => item.at === (where.startsWith("Gate") ? where : "worst")) && (where.startsWith("Gate") ? gates.some((gate) => gate.id === matches[0].at) || matches[0].at === "worst" : true)) {
+            const home = matches[0].at === "worst" ? "the worst cases" : matches[0].at;
+            problems.push(`"${name}" sits at ${home} in the knowledge base, not at ${where}. Move it there.`);
+          } else if (shield.type && !matches.some((item) => !item.type || item.type === shield.type)) {
+            problems.push(`"${name}" at ${where} has type ${shield.type}, but the knowledge base gives ${matches[0].type}.`);
+          }
+        }
+      }
+    }
+    if (known) {
+      const mapIds = new Set(gates.map((gate) => gate.id));
+      const absent = new Set();
+      for (const [where, shields] of places) {
+        for (const shield of shields) {
+          const match = (known.get(String(shield.name || "").trim()) || [])[0];
+          if (!match) {
+            continue;
+          }
+          const text = `${match.name} ${match.summary}`;
+          const named = [...text.matchAll(/Gates? ([A-Z][0-9]*(?:(?:, | and | \/ |\/)[A-Z]?[0-9]*)*)/g)]
+            .flatMap((found) => found[1].split(/, | and | \/ |\//)).map((part) => `Gate ${part.trim()}`)
+            .concat(match.via && /^Gate [A-Z][0-9]*$/.test(match.via) ? [match.via] : []);
+          for (const id of named) {
+            if (PrescriptionRules.GATE_ID.test(id) && id !== where && !mapIds.has(id) && !absent.has(`${id}|${match.name}`)) {
+              absent.add(`${id}|${match.name}`);
+              problems.push(`"${match.name.slice(0, 60)}" at ${where} protects ${id}, which is not in the map. Keep ${id} as the knowledge base has it.`);
+            }
+          }
+        }
+      }
+      const short = (name) => (name.length > 60 ? `${name.slice(0, 57)}...` : name);
+      const used = new Map();
+      for (const [where, shields] of places) {
+        used.set(where, new Set(shields.map((shield) => String(shield.name || "").trim())));
+      }
+      const inWorst = new Set(worst.flatMap((item) => (item.shields || []).map((shield) => String(shield.name || "").trim())));
+      const missing = new Map();
+      for (const [name, matches] of known) {
+        if (fits && matches[0].actor && !fits.includes(matches[0].actor)) {
+          continue;
+        }
+        const home = matches[0].at;
+        const there = home === "worst" ? inWorst : used.get(home);
+        if (there && !there.has(name)) {
+          missing.set(home, (missing.get(home) || []).concat(`"${short(name)}"`));
+        }
+      }
+      for (const [home, names] of missing) {
+        const where = home === "worst" ? "The worst cases" : home;
+        problems.push(`${where} leave${home === "worst" ? "" : "s"} out the knowledge base's shields: ${names.join(", ")}. Copy every one exactly as get_category gives it.`);
+      }
+    }
+    if (problems.length) {
+      return { ok: false, reason: problems.slice(0, 8).join(" "), problems: problems };
+    }
+    return { ok: true };
+  }
+}

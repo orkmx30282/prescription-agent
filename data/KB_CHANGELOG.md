@@ -1,0 +1,47 @@
+# Knowledge base changelog (English)
+
+Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
+
+## 2026-11-28
+
+- phishing: SPF/DKIM/DMARC marked Organization (set by the owner of the sending domain, not by the person who receives mail).
+- impersonation_combined, bec_fraud: SPF/DKIM/DMARC marked Organization, for the same reason.
+- ransomware: MFA on remote logins, Windows account lockout policy and MFA for internal systems marked Organization.
+- phishing: protective DNS filtering moved from Gate A to Gate C1 (it stops the fake site behind a clicked link, not the email's arrival).
+- phishing: added Google Account Enhanced Safe Browsing (Gate C1, stops D1), attachment scanning by the mail service (Gate B, stops C2) and disabling links in suspected phishing messages (Gate B, stops C1), for individuals.
+- ransomware: added Smart App Control (Gate A3, stops B2), a standard account for daily use (Gate B2, stops D1), Controlled folder access on a home PC (Gate C2, stops E2) and OneDrive file restore (Gate E2, stops G2), for individuals.
+- sns_leakage: added turning off camera location recording (Gate A2, stops B) and a private account (Gate B, stops C2), for individuals.
+- stalker: added filtering messages from strangers (Gate A, stops B2).
+- earthquake_collapse: added location sharing with family (Gate B, stops C2).
+
+## 2026-11-26
+
+- Added stranded_away_from_home, fake_online_shop and subscription_trap.
+
+## 2026-11-21
+
+- Checked smishing, impersonation_combined, phone_scam and service_breach.
+
+## 2026-11-28 (later)
+
+- phishing: the worst case via Gate G22 (personal bankruptcy after a login with stolen data) now has the same individual shields as Gate G1: legal protection for unauthorized transfers and debt relief. Before, it had only an organization shield, so an individual's map showed it empty.
+
+## 2026-11-28 (shield catalogue)
+
+- Added data/shield_catalogue.json: 72 general shields (with a carbon monoxide alarm, a cold-weather kit and a heat source that needs no mains power) in 8 domains, drawn from the knowledge base and generalised (no product, programme, law or phone number), for worries that are not in the knowledge base. Added from gaps found in testing: credit freeze, card controls, SIM-swap lock, image and name alerts, pipe heating cable, draining pipes before an absence, low-temperature sensor, backup power, platform payment holding.
+
+## 2026-11-28 (storm wind)
+
+- storm_wind: added a second path for a long power cut: Gate B → C2 (the power is cut for a long time) → D2 (the home gets dangerously cold, or a generator or heater poisons people with carbon monoxide). Backup power moved from Gate C to C2; added a cold-weather kit, a battery carbon monoxide alarm and a heat source that needs no mains power at C2. Gate C became C1 and Gate D became D1.
+
+## 2026-11-28 (review, first batch)
+
+- Checked and unchanged: UK APP fraud reimbursement (cap £85,000), Australia's Confirmation of Payee (live at participating banks), the US FTC Cooling-Off Rule ($25 at home, $130 at temporary locations).
+- Scams Prevention Framework (phone_scam, romance_fraud, sns_investment_fraud, impersonation_combined): most obligations start on 31 March 2027; complain to the firm first, then to AFCA.
+- FEMA Individual Assistance (natural_disaster, storm_wind, storm_flood, earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake): added that it is paid only when a declaration includes it and has been refused for some recent disasters.
+- NFIP (natural_disaster, storm_flood): added that it cannot sell or renew policies during a lapse in authorization.
+- storm_flood: removed Queensland's Resilient Homes Fund (closed to registrations in July 2023 and to applications on 1 December 2025).
+- car_theft: removed LoJack as a US example (the legacy US LoJack RF network was decommissioned on 26 March 2026).
+- child_safety, bullying: noted Australia's social media minimum age (from 10 December 2025).
+- romance_fraud fully checked. The other categories keep no date until the second batch checks their remaining shields.
+- storm_wind: split the worst cases. Losing the home (via C1) keeps home insurance and public disaster assistance; injury or harm to health (via D1 and D2) now has personal accident insurance.

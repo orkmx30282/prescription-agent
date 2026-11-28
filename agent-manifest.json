@@ -1,0 +1,83 @@
+{
+  "brand": "Prescriptions for Peace of Mind",
+  "networks": [
+    {
+      "name": "prescription_map",
+      "front_man": "prescription_coordinator",
+      "hocon": "./prescription_map.network.json",
+      "description": "Describe an everyday worry and get a prescription map from its root cause to the worst case, with safeguards at each gate.",
+      "tags": [
+        "agentified-website",
+        "risk-management",
+        "safety"
+      ],
+      "sample_queries": [
+        "A caller says he is from my bank and wants me to move my savings to a safe account.",
+        "Our company could be hit by ransomware through our VPN.",
+        "I am worried a thief will steal my keyless car with a relay attack.",
+        "Heavy rain could stop the trains and leave me stranded in the city.",
+        "My knee hurts when I climb stairs. What should I do?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "prescription_map",
+    "front_man": "prescription_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "prescription_map",
+        "front_man": "prescription_coordinator",
+        "aliases": [
+          "prescription_map",
+          "prescription_coordinator"
+        ],
+        "url": "prescription_map"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_categories",
+      "get_category",
+      "get_axioms",
+      "get_map",
+      "get_shield_catalogue",
+      "show_prescription"
+    ]
+  }
+}

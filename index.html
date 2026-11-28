@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prescriptions for Peace of Mind — agent edition</title>
+    <meta name="description" content="Describe an everyday worry, such as a scam, a cyberattack, a disaster or a break-in, and get a map from its root cause to the worst case, with safeguards at each gate.">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+    <h1>🛡️ Prescriptions for Peace of Mind</h1>
+    <p class="lead">A prescription for everyday risks, not medical advice. Describe a worry, and the assistant traces the chain from its root cause (the STOP Rule) to the worst case, and places safeguards (shields) at each gate. It follows the method of the paper by Norihiko Omiya and Yoshihiro Mizota (Risk Management Today, 2026).</p>
+</header>
+<main>
+    <section class="panel" aria-labelledby="map-heading">
+        <h2 id="map-heading">Your prescription map</h2>
+        <p id="map-empty">No map yet. Ask the assistant below, for example: "a scam call pretending to be my bank".</p>
+        <p id="map-banner" class="banner" hidden>This worry is not in the knowledge base. The map follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
+        <div id="map-meta"></div>
+        <div id="map-gates"></div>
+        <h3 id="map-worst-heading" hidden>💀 Worst cases</h3>
+        <div id="map-worst"></div>
+        <button id="clear-map" type="button" hidden>Clear the map</button>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask for a prescription</h2>
+        <p>Tell the assistant what worries you. It picks the matching worry from the knowledge base, builds the map, has a second agent check it against the axioms, and draws it above.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing on this site can be bought, booked or sent: the assistant only reads the knowledge base and draws the map.</p>
+        <details class="start-guide" open>
+          <summary>How to start</summary>
+          <p class="start-note">This site is free. The assistant runs on an AI service that you connect yourself, and your key stays in this browser.</p>
+          <h3>1. Try it free</h3>
+          <p>Open <strong>⚙ AI model settings</strong> below, press <strong>Connect with OpenRouter</strong> and approve. That is all.</p>
+          <p>The free model can be busy at peak times. If you see "LLM HTTP 429", wait a few minutes and try again, or use step 2.</p>
+          <h3>2. If the free model is busy or the map does not finish</h3>
+          <p>Switch to a low-cost model. It costs about 1 US cent for each question you send, paid from a small credit on your OpenRouter account.</p>
+          <details class="start-credit">
+            <summary>No credit on OpenRouter yet? Here is how to add some (about 3 minutes)</summary>
+            <ol>
+              <li>Open the <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">OpenRouter Credits page</a>. Sign in with the same account you used for <strong>Connect with OpenRouter</strong>.</li>
+              <li>Press <strong>Add Credits</strong> and enter an amount. A small amount is enough: for example, $5 covers hundreds of questions on this site.</li>
+              <li>Pay with a credit card (AliPay and USDC also work). OpenRouter adds a fee of 5.5%, at least $0.80, so $5 of credit costs about $5.80.</li>
+              <li>Leave <strong>auto top-up</strong> off, so nothing is charged again without you.</li>
+              <li>Come back to this page and follow the steps below.</li>
+            </ol>
+            <p class="start-note">Good to know: when you approve <strong>Connect with OpenRouter</strong>, you can set a <strong>Credit limit</strong> such as 1, so this site's key can never spend more than $1. Unused credit can be refunded within 24 hours of buying it (the fee is not refunded), and OpenRouter may expire unused credit a year after purchase. See the <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">OpenRouter FAQ</a>.</p>
+          </details>
+          <ol>
+            <li>After step 1, open <strong>Advanced settings</strong> and fill in:
+              <table class="start-fields">
+                <tr><th>Setup name</th><td><code>OpenRouter paid</code></td></tr>
+                <tr><th>Model</th><td><code>google/gemma-4-31b-it</code> (type it; do not pick from the list)</td></tr>
+                <tr><th>Provider URL</th><td><code>https://openrouter.ai/api/v1</code></td></tr>
+              </table>
+            </li>
+            <li>Press <strong>Save and start</strong>. "In use" should show <code>google/gemma-4-31b-it</code>.</li>
+          </ol>
+          <h3>Already have an Anthropic or OpenAI key?</h3>
+          <p>Paste it into <strong>API key</strong> and press <strong>Save and start</strong>. The model is chosen for you.</p>
+          <p class="start-note">Works well with mid-size models such as <code>google/gemma-4-31b-it</code> and <code>claude-sonnet-4-6</code>. Small models may not finish the map: <code>qwen/qwen3.5-9b</code> did not. Avoid models whose names end in a small size such as 8b or 9b, or contain mini, nano or lite.</p>
+        </details>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the knowledge base below.</p>
+        <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="kb-heading">
+        <h2 id="kb-heading">Browse the knowledge base</h2>
+        <p>Each registered worry has gates from the root cause to the worst case, and the shields placed at each gate. Medical and health worries are not covered.</p>
+        <label for="category-select">Worry</label>
+        <select id="category-select">
+            <option value="">Choose a worry…</option>
+        </select>
+        <div id="kb-panel"></div>
+        <noscript><p>Please turn on JavaScript to browse the knowledge base. The raw file is <a href="data/knowledge_base_en.json">knowledge_base_en.json</a>.</p></noscript>
+    </section>
+</main>
+<footer>
+    <p>Code: MIT. Knowledge base and axioms (<a href="data/knowledge_base_en.json">knowledge_base_en.json</a>): CC BY 4.0, Norihiko Omiya and Yoshihiro Mizota. Not medical, legal or financial advice. In an emergency call 911 (US), 999 (UK) or 000 (Australia).</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "prescription_map",
+      "front_man": "prescription_coordinator",
+      "aliases": [
+        "prescription_map",
+        "prescription_coordinator"
+      ],
+      "url": "prescription_map"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

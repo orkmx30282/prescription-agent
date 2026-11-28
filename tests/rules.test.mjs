@@ -1,0 +1,295 @@
+// Checks the site's own rules (js/rules.js) and the reads the bridge shares.
+// Run: node --test "tests/*.test.mjs"
+import assert from "node:assert/strict";
+import test from "node:test";
+import { PrescriptionRules } from "../js/rules.js";
+import { registerActions as registerBridge } from "../bridge/bridge-actions.js";
+import { MapFixtures } from "./map_fixtures.mjs";
+
+const MEDICAL = ["prostate_cancer", "cancer_general", "knee_osteoarthritis", "overseas_health"];
+
+/**
+ * Change a copy of the valid map and return the check's answer.
+ *
+ * :param change: A function that changes the map.
+ * :return: The check's result.
+ */
+function checkChanged(change) {
+  const map = MapFixtures.phoneScam();
+  change(map);
+  return PrescriptionRules.check(map);
+}
+
+/**
+ * Find a gate in a map.
+ *
+ * :param map: The map.
+ * :param id: The gate ID.
+ * :return: The gate.
+ */
+function gate(map, id) {
+  return map.threats.find((item) => item.id === id);
+}
+
+test("the list has the 30 non-medical worries and no medical ones", () => {
+  const list = PrescriptionRules.listCategories();
+  assert.equal(list.count, 30);
+  const ids = list.categories.map((entry) => entry.id);
+  for (const id of MEDICAL) {
+    assert.ok(!ids.includes(id), `${id} should not be listed.`);
+    assert.equal(PrescriptionRules.getCategory(id).ok, false);
+  }
+  assert.ok(ids.includes("phone_scam") && ids.includes("service_breach"));
+});
+
+test("get_category returns the knowledge base entry and refuses an unknown id", () => {
+  const entry = PrescriptionRules.getCategory("phone_scam");
+  assert.equal(entry.ok, true);
+  assert.ok(entry.gates.some((item) => item.gate.startsWith("Gate A1")));
+  assert.equal(entry.key_shields, undefined, "Only the parsed shields are returned.");
+  // A copy: changing it does not change the knowledge base.
+  entry.gates = [];
+  assert.notDeepEqual(PrescriptionRules.getCategory("phone_scam").gates, []);
+  assert.deepEqual(PrescriptionRules.getCategory("no_such"), { ok: false, reason: '"no_such" is not a registered worry.' });
+});
+
+test("the axioms leave out the medical-only parts", () => {
+  const axioms = PrescriptionRules.getAxioms();
+  assert.ok(axioms.shield_rules.length > 5);
+  assert.equal(axioms.self_obligation_concept, undefined);
+  assert.equal(axioms.stop_rule_taxonomy.medical_infectious_disease.design_principle, undefined);
+});
+
+test("a valid map passes, registered or unregistered", () => {
+  assert.deepEqual(PrescriptionRules.check(MapFixtures.phoneScam()), { ok: true });
+  assert.equal(checkChanged((map) => { MapFixtures.asUnregistered(map); }).ok, true);
+});
+
+const REFUSALS = [
+  ["an unknown category", (map) => { map.category = "flu"; }, /neither a registered worry/],
+  ["an empty STOP Rule", (map) => { map.stop_rule = " "; }, /stop_rule is empty/],
+  ["a bad gate ID", (map) => { gate(map, "Gate A2").id = "Threat A2"; }, /not a gate ID/],
+  ["a repeated gate ID", (map) => { gate(map, "Gate A2").id = "Gate A1"; }, /appears twice/],
+  ["a link to a missing gate", (map) => { gate(map, "Gate B").next_threats = ["Gate C9"]; }, /not in the map/],
+  ["a link within one level", (map) => { gate(map, "Gate D1").next_threats = ["Gate D2"]; }, /only to a later level/],
+  ["a link back up", (map) => { gate(map, "Gate C").next_threats = ["Gate B"]; }, /only to a later level/],
+  ["a final gate with next gates", (map) => { gate(map, "Gate D1").is_final = true; }, /is final, so its next_threats must be empty/],
+  ["a gate with no next gate that is not final", (map) => { gate(map, "Gate E").is_final = false; }, /must be final/],
+  ["a gate nothing leads to", (map) => { gate(map, "Gate B").next_threats = ["Gate D1"]; }, /No gate leads to Gate C/],
+  ["no A gate", (map) => { map.threats = map.threats.filter((item) => !item.id.startsWith("Gate A")); }, /no A gate/],
+  ["no worst case", (map) => { map.worst_cases = []; }, /no worst case/],
+  ["a shield with no summary", (map) => { gate(map, "Gate B").shields[0].summary = ""; }, /no name or summary/],
+  ["the same shield name at two gates", (map) => { gate(map, "Gate A2").shields[0] = structuredClone(gate(map, "Gate A1").shields[0]); }, /Name it "Product \(its function at that gate\)"/],
+  ["a shield that depends on the person", (map) => { gate(map, "Gate B").shields.push(MapFixtures.shield("deterrence", "Be careful with callers", "Gate C")); }, /depends on the person's attention/],
+  ["a report used as a shield", (map) => { gate(map, "Gate D1").shields.push(MapFixtures.shield("detection", "Filing a report to the police", "Gate E")); }, /report or notification/],
+];
+
+for (const [label, change, message] of REFUSALS) {
+  test(`the check refuses ${label}`, () => {
+    const result = checkChanged(change);
+    assert.equal(result.ok, false);
+    assert.match(result.reason, message);
+  });
+}
+
+test("a court order stays a shield", () => {
+  const result = checkChanged((map) => {
+    MapFixtures.asUnregistered(map);
+    gate(map, "Gate D2").shields.push({ ...MapFixtures.shield("deterrence", "Protection order (bars contact; filing a report to the police enforces it)", "Gate E"), new: true });
+  });
+  assert.equal(result.ok, true, result.reason);
+});
+
+test("the bridge shares the three knowledge-base reads with every site, and nothing else", async () => {
+  const shared = [];
+  await registerBridge({ register: shared.push.bind(shared) });
+  assert.deepEqual(shared.map((item) => item.name), ["list_categories", "get_category", "get_axioms"]);
+  for (const item of shared) {
+    assert.equal(item.effect, "read");
+    assert.equal(item.availability, "bridge");
+    assert.deepEqual(item.callerOrigins, ["*"]);
+  }
+  assert.equal((await shared[0].execute({})).count, 30);
+  assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
+});
+
+test("knowledge-base shield lines split into via, type, actor, name and summary", () => {
+  assert.deepEqual(
+    PrescriptionRules.parseShield("(via Gate G1, B→C1) [Recovery][Individual] Debt relief (e.g. an IVA: UK): Formal procedures help."),
+    { via: "via Gate G1, B→C1", type: "recovery", actor: "individual", name: "Debt relief (e.g. an IVA: UK)", summary: "Formal procedures help." },
+  );
+  // Every non-medical shield in the knowledge base has a name and a summary.
+  for (const entry of PrescriptionRules.listCategories().categories) {
+    const data = PrescriptionRules.getCategory(entry.id);
+    for (const shield of data.gates.flatMap((item) => item.shields).concat(data.worst_case_shields)) {
+      assert.ok(shield.name && shield.summary, `${entry.id}: ${shield.name}`);
+    }
+  }
+});
+
+test("a registered map must copy each shield word for word", () => {
+  let result = checkChanged((map) => { gate(map, "Gate A1").shields[0].summary += " Extra words."; });
+  assert.match(result.reason, /differs from the knowledge base/);
+  result = checkChanged((map) => { gate(map, "Gate A1").shields[0].name = "Silence unknown callers"; });
+  assert.match(result.reason, /is not a shield of phone_scam/);
+  result = checkChanged((map) => { gate(map, "Gate A1").shields[0].type = "recovery"; });
+  assert.match(result.reason, /has type recovery, but the knowledge base gives deterrence/);
+  // A worst-case shield is checked too.
+  result = checkChanged((map) => { map.worst_cases[0].shields[0].summary = "Banks refund victims."; });
+  assert.match(result.reason, /at Worst case 1 differs from the knowledge base/);
+});
+
+test("a shield sent without its type gets the knowledge base's type", () => {
+  const map = MapFixtures.phoneScam();
+  const expected = map.threats[0].shields[0].type;
+  delete map.threats[0].shields[0].type;
+  delete map.threats[0].shields[0].actor;
+  assert.deepEqual(PrescriptionRules.check(map), { ok: true });
+  const filled = PrescriptionRules.fillFromKb(map);
+  assert.equal(filled.threats[0].shields[0].type, expected);
+  assert.ok(filled.threats[0].shields[0].actor);
+  assert.equal(map.threats[0].shields[0].type, undefined);
+});
+
+test("a registered shield must sit at the gate the knowledge base gives", () => {
+  const map = MapFixtures.phoneScam();
+  const from = map.threats.find((gate) => (gate.shields || []).length && gate.id !== "Gate D2");
+  const to = map.threats.find((gate) => gate.id === "Gate D2");
+  assert.ok(from && to);
+  to.shields.push(from.shields.pop());
+  const result = PrescriptionRules.check(map);
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /in the knowledge base, not at Gate D2\. Move it there\./);
+});
+
+test("a registered map must keep every knowledge-base shield of the gates it uses", () => {
+  const map = MapFixtures.phoneScam();
+  const gate = map.threats.find((item) => item.id === "Gate C");
+  gate.shields = [];
+  map.worst_cases[0].shields.pop();
+  const result = PrescriptionRules.check(map);
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /Gate C leaves out the knowledge base's shields/);
+  assert.match(result.reason, /The worst cases leave out/);
+});
+
+test("the built network carries the latest instructions of the hocon", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const network = await readFile(new URL("../prescription_map.network.json", import.meta.url), "utf8");
+  for (const phrase of ["At most three reviews", "never refuse a non-medical worry", "never for a small loss", "News about others"]) {
+    assert.ok(network.includes(phrase), `rebuild the network: "${phrase}" is missing`);
+  }
+});
+
+test("individual and organization maps keep only their own shields", () => {
+  const kb = PrescriptionRules.getCategory("phishing");
+  const gateB = kb.gates.find((gate) => gate.gate.startsWith("Gate B"));
+  const org = kb.gates.flatMap((gate) => gate.shields).find((shield) => shield.actor === "organization");
+  assert.ok(org, "phishing has an organization shield");
+  const map = MapFixtures.phoneScam();
+  map.audience = "individual";
+  map.threats[0].shields.push({ type: org.type, actor: org.actor, name: org.name, summary: org.summary });
+  map.category = "unregistered";
+  const result = PrescriptionRules.check(map);
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /is for organizations, but this map is for an individual/);
+  const noAudience = MapFixtures.phoneScam();
+  delete noAudience.audience;
+  assert.match(PrescriptionRules.check(noAudience).reason, /audience must be/);
+  assert.ok(gateB);
+});
+
+test("an individual map does not have to list organization-only shields", () => {
+  for (const id of PrescriptionRules.categoryIds()) {
+    const kb = PrescriptionRules.getCategory(id);
+    const individualOnly = kb.gates.every((gate) => gate.shields.every((shield) => shield.actor !== "organization"));
+    if (individualOnly) {
+      continue;
+    }
+    // A category with organization shields: the required set for an individual leaves them out.
+    const known = PrescriptionRules.knownShields(id);
+    const kept = [...known.values()].filter((list) => PrescriptionRules.AUDIENCES.individual.includes(list[0].actor));
+    assert.ok(kept.length < known.size, id);
+    return;
+  }
+});
+
+test("an individual's map refuses organization-only harms and other scripts", () => {
+  const map = MapFixtures.phoneScam();
+  map.worst_cases.push({ description: "loss of trust", shields: [] });
+  map.stop_rule += " (cannot beควบคุม)";
+  const result = PrescriptionRules.check(map);
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /only happens to an organization/);
+  assert.match(result.reason, /stop_rule has words in another language/);
+  const org = MapFixtures.phoneScam();
+  org.audience = "organization";
+  org.threats.at(-1).description = "trust in the organization collapses";
+  assert.doesNotMatch(PrescriptionRules.check(org).reason || "", /only happens to an organization/);
+});
+
+test("a shield that names a later gate needs that gate in the map", () => {
+  const map = MapFixtures.phoneScam();
+  const named = map.threats.find((gate) => (gate.shields || []).some((shield) => /\(Gate [A-Z][0-9]*\)/.test(shield.name)));
+  assert.ok(named, "the fixture has a shield that names its gate");
+  const target = named.shields.find((shield) => /\(Gate [A-Z][0-9]*\)/.test(shield.name)).name.match(/\((Gate [A-Z][0-9]*)\)/)[1];
+  map.threats = map.threats.filter((gate) => gate.id !== target);
+  for (const gate of map.threats) {
+    gate.next_threats = (gate.next_threats || []).filter((id) => id !== target);
+    if (!gate.next_threats.length) gate.is_final = true;
+  }
+  assert.match(PrescriptionRules.check(map).reason, new RegExp(`protects ${target}, which is not in the map`));
+});
+
+test("an unregistered map takes shields from the catalogue or marks them new", () => {
+  const listed = PrescriptionRules.getCatalogue().shields.find((item) => item.actor !== "organization");
+  const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  map.threats[1].shields.push({ type: listed.type, name: listed.name, summary: "It stops the next step, which breaks the chain to Gate C." });
+  assert.deepEqual(PrescriptionRules.check(map), { ok: true });
+  delete map.threats[0].shields[0].new;
+  assert.match(PrescriptionRules.check(map).reason, /is not in the shield catalogue/);
+  assert.ok(PrescriptionRules.getCatalogue().shields.length >= 60);
+});
+
+test("a worst case names one outcome, and a summary does not invent bankruptcy", () => {
+  const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  map.worst_cases[0].description = "severe damage to your reputation or financial ruin";
+  assert.match(PrescriptionRules.check(map).reason, /joins outcomes with "or"/);
+  const pipes = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  pipes.worst_cases = [{ description: "flood damage to the home", shields: [{ type: "recovery", name: "Home insurance", summary: "It pays for repairs, which breaks the chain to personal bankruptcy.", new: true }] }];
+  for (const gate of pipes.threats) gate.description = gate.description.replace(/bankrupt\w*/gi, "loss");
+  assert.match(PrescriptionRules.check(pipes).reason, /no gate or worst case is bankruptcy/);
+});
+
+test("twin worst cases are merged and a shield never points back", () => {
+  const map = MapFixtures.phoneScam();
+  map.worst_cases.push({ ...structuredClone(map.worst_cases[0]), description: "The person loses their savings again (via Gate E)" });
+  assert.match(PrescriptionRules.check(map).reason, /Merge them into one worst case/);
+  const back = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  back.threats[1].shields[0].summary = "It blocks scam ads, which breaks the chain to Gate A.";
+  assert.match(PrescriptionRules.check(back).reason, /which is not after/);
+});
+
+test("a registered worst case may keep the knowledge base's 'or'", () => {
+  const map = MapFixtures.phoneScam();
+  map.worst_cases[0].description = "The person loses their savings or their home (via Gate E)";
+  assert.doesNotMatch(PrescriptionRules.check(map).reason || "", /joins outcomes with "or"/);
+});
+
+test("the subject is the visitor, not someone in the news", () => {
+  const map = MapFixtures.phoneScam();
+  map.audience = "organization";
+  map.subject = "The U.S. Air Force";
+  assert.match(PrescriptionRules.check(map).reason, /must be the visitor/);
+  map.subject = "Your agency";
+  assert.doesNotMatch(PrescriptionRules.check(map).reason || "", /must be the visitor/);
+});
+
+test("a registered map may add a catalogue shield marked catalogue", () => {
+  const map = MapFixtures.phoneScam();
+  const extra = PrescriptionRules.getCatalogue().shields.find((item) => item.actor === "individual");
+  map.threats[1].shields.push({ type: extra.type, name: extra.name, summary: "It helps here, which breaks the chain to Gate C.", catalogue: true });
+  assert.deepEqual(PrescriptionRules.check(map), { ok: true });
+  delete map.threats[1].shields.at(-1).catalogue;
+  assert.match(PrescriptionRules.check(map).reason, /is not a shield of phone_scam/);
+});

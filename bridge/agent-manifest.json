@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "prescription_map"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
