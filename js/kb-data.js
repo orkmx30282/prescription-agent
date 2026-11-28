@@ -554,7 +554,7 @@ export const KB = {
     ],
     "Gate A3: an impersonation email is delivered": [
      "[Deterrence][Organization] SPF + DKIM + DMARC p=reject: Mail spoofing your domain is rejected by receiving servers, which breaks the chain to Gate A4.",
-     "[Deterrence][Organization] AI email security (e.g. Abnormal Security, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate A4."
+     "[Deterrence][Organization] AI email security (e.g. Abnormal AI, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate A4."
     ],
     "Gate A4: one person can approve a large payment": [
      "[Deterrence][Organization] Dual approval enforced in the ERP or payment system: Payments over a threshold need two approvers and bank-detail changes requested by email are refused by the system, which breaks the chain to Gate B.",
@@ -579,7 +579,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Organization] Cyber or crime insurance with social-engineering fraud cover: Part of the loss after funds leave the country is covered within the policy.",
     "[Recovery][Organization] Legal action through a lawyer: Civil claims and asset tracing are pursued to recover what can be recovered."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "romance_fraud": {
    "keywords": [
@@ -655,7 +656,8 @@ export const KB = {
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim; payments into crypto accounts in your own name are not covered): UK banks must refund most victims of authorized push payment scams.",
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "money_mule": {
    "keywords": [
@@ -690,7 +692,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "[Recovery][Individual] Criminal defense lawyer or legal aid: Legal representation limits the consequences that can no longer be undone."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "sns_leakage": {
    "keywords": [
@@ -798,7 +801,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Comprehensive insurance claim (total loss): The insurer pays the car's value so a replacement can be bought.",
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "stalker": {
    "keywords": [
@@ -888,7 +892,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "bullying": {
    "keywords": [
@@ -928,7 +933,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "[Recovery][Individual] Crisis support for self-harm or suicidal thoughts (US: 988 Suicide & Crisis Lifeline; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) and urgent mental-health services: Parents or others can call on the child's behalf and help starts immediately."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "home_invasion": {
    "keywords": [
@@ -971,7 +977,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime financial assistance): Public schemes pay for injury and related costs.",
     "[Recovery][Individual] Trauma-focused treatment (covered by health insurance, the NHS or Medicare) and victim support services: Psychological injury is treated and support is arranged."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "doorstep_scam": {
    "keywords": [
@@ -1012,7 +1019,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): Bank transfers to rogue traders made because of a scam can be reimbursed.",
     "[Recovery][Individual] Card chargebacks and consumer-law remedies through Trading Standards, a state consumer agency or a lawyer: Money paid can be pursued under consumer law."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "financial_elderly": {
    "keywords": [
@@ -1050,7 +1058,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and legal aid (US: nonprofit credit counseling and legal aid; UK: StepChange, Citizens Advice; Australia: National Debt Helpline): Debts are restructured or formally discharged."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "animal_disease": {
    "keywords": [
@@ -1093,7 +1102,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Organization] Government compensation for culled animals (US: USDA APHIS indemnity; UK: APHA compensation for healthy birds culled; Australia: owner reimbursement under the Emergency Animal Disease Response Agreement): Payments for culled birds limit the financial loss.",
     "[Recovery][Organization] Business interruption or livestock disease insurance where available: Lost income during restocking is covered within the policy."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "bear_damage": {
    "keywords": [

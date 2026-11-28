@@ -45,3 +45,9 @@ Each entry says what changed, in which category, and why. The date of each check
 - child_safety, bullying: noted Australia's social media minimum age (from 10 December 2025).
 - romance_fraud fully checked. The other categories keep no date until the second batch checks their remaining shields.
 - storm_wind: split the worst cases. Losing the home (via C1) keeps home insurance and public disaster assistance; injury or harm to health (via D1 and D2) now has personal accident insurance.
+
+## 2026-11-28 (review, second batch)
+
+- bec_fraud: the AI email security example now says Abnormal AI (the company renamed itself from Abnormal Security on 16 April 2025).
+- Checked and unchanged: Microsoft Defender for Office 365 impersonation protection, Confirmation of Payee (UK), FINRA Rule 4512 trusted contact, Google Family Link and Apple Screen Time / Ask to Buy / Communication Safety, Gabb Watch and Bark Watch, Bark and Qustodio, Autowatch Ghost, Thatcham-approved trackers, Disklok and The Club, Ring and Google Nest shared access, trueCall, the eSafety cyberbullying scheme, the Criminal Injuries Compensation Scheme, the Medicare Part D annual cap ($2,100 in 2026), the Equity Release Council standards, the Home Equity Access Scheme, the National Debt Helpline, crisis lines (988, Samaritans 116 123, Lifeline 13 11 14), the NPIP avian influenza monitoring, the APHIS biosecurity audit before indemnity (interim rule of December 2024), APHA compensation and EADRA owner reimbursement.
+- Fully checked: bec_fraud, sns_investment_fraud, money_mule, car_theft, child_safety, bullying, home_invasion, doorstep_scam, financial_elderly, animal_disease. Left for the next run: bear_damage, natural_disaster, storm_flood, earthquake_shaking, earthquake_fire, mega_earthquake.
