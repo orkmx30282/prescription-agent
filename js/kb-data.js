@@ -1131,7 +1131,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "[Recovery][Individual] Health insurance and accident cover: Medical costs from injuries are paid within the policy."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "natural_disaster": {
    "keywords": [
@@ -1165,7 +1166,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Flood insurance that covers tsunami flooding (US: NFIP flood insurance; check private policies in other countries): Damage to the home and contents is paid for so the household can rebuild. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early.",
     "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; UK: local authority hardship support; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "storm_wind": {
    "keywords": [
@@ -1263,7 +1265,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
     "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "earthquake_shaking": {
    "keywords": [
@@ -1305,7 +1308,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Repairs and living costs are paid for within the policy.",
     "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "earthquake_collapse": {
    "keywords": [
@@ -1384,7 +1388,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Home insurance covering fire following an earthquake (check your policy): Rebuilding and living costs are paid for within the policy.",
     "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "mega_earthquake": {
    "keywords": [
@@ -1431,7 +1436,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
     "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
-   ]
+   ],
+   "last_checked": "2026-11-28"
   },
   "stranded_away_from_home": {
    "keywords": [
