@@ -429,6 +429,16 @@ export class PrescriptionRules {
     }
     if (known) {
       const mapIds = new Set(gates.map((gate) => gate.id));
+      // The gates a knowledge-base shield protects: those its name or summary names, and its via gate.
+      const targetsOf = (match) => [...`${match.name} ${match.summary}`.matchAll(/Gates? ([A-Z][0-9]*(?:(?:, | and | \/ |\/)[A-Z]?[0-9]*)*)/g)]
+        .flatMap((found) => found[1].split(/, | and | \/ |\//)).map((part) => `Gate ${part.trim()}`)
+        .concat((String(match.via || "").match(/Gate [A-Z][0-9]*/) || []).slice(0, 1))
+        .filter((id) => PrescriptionRules.GATE_ID.test(id) && id !== match.at);
+      // A shield whose gates are all left out guards a route the map does not draw.
+      const offRoute = (match) => {
+        const targets = targetsOf(match);
+        return targets.length > 0 && !targets.some((id) => mapIds.has(id));
+      };
       const absent = new Set();
       for (const [where, shields] of places) {
         for (const shield of shields) {
@@ -436,14 +446,12 @@ export class PrescriptionRules {
           if (!match) {
             continue;
           }
-          const text = `${match.name} ${match.summary}`;
-          const named = [...text.matchAll(/Gates? ([A-Z][0-9]*(?:(?:, | and | \/ |\/)[A-Z]?[0-9]*)*)/g)]
-            .flatMap((found) => found[1].split(/, | and | \/ |\//)).map((part) => `Gate ${part.trim()}`)
-            .concat(match.via && /^Gate [A-Z][0-9]*$/.test(match.via) ? [match.via] : []);
-          for (const id of named) {
-            if (PrescriptionRules.GATE_ID.test(id) && id !== where && !mapIds.has(id) && !absent.has(`${id}|${match.name}`)) {
+          const named = targetsOf(match).filter((id) => id !== where);
+          if (named.length && !named.some((id) => mapIds.has(id))) {
+            const id = named[0];
+            if (!absent.has(`${id}|${match.name}`)) {
               absent.add(`${id}|${match.name}`);
-              problems.push(`"${match.name.slice(0, 60)}" at ${where} protects ${id}, which is not in the map. Keep ${id} as the knowledge base has it.`);
+              problems.push(`"${match.name.slice(0, 60)}" at ${where} protects ${named.join(", ")}, which the map does not draw. Keep that route as the knowledge base has it, or leave this shield out if the worry does not take that route.`);
             }
           }
         }
@@ -460,6 +468,9 @@ export class PrescriptionRules {
           continue;
         }
         const home = matches[0].at;
+        if (matches.every((item) => offRoute(item))) {
+          continue;
+        }
         const there = home === "worst" ? inWorst : used.get(home);
         if (there && !there.has(name)) {
           missing.set(home, (missing.get(home) || []).concat(`"${short(name)}"`));

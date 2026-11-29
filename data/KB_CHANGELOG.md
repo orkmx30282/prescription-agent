@@ -56,3 +56,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 - Checked and unchanged: IGBC bear-resistant certification, FEMA app, NOAA Weather Radio with SAME, Environment Agency / SEPA / Natural Resources Wales flood warnings, Hazards Near Me NSW and VicEmergency, the UK Priority Services Register, Flood Re Build Back Better (up to £10,000 through participating insurers after a flood claim), FEMA mitigation grants (BRIC was ended in April 2025, a court ruled the ending unlawful in December 2025 and FEMA reopened a combined FY2024–FY2025 funding round in 2026), iPhone Emergency SOS via satellite, the Australian Government Disaster Recovery Payment, California's Earthquake Brace + Bolt (up to $3,000 per house, plus supplemental grants for lower-income households), ShakeAlert, MyShake and Android Earthquake Alerts, the California Earthquake Authority, utility medical baseline programmes, and UL / UKCA / RCM marks.
 - Fully checked: bear_damage, natural_disaster, storm_flood, earthquake_shaking, earthquake_fire, mega_earthquake. No category is now due for review.
+
+## 2026-11-29
+
+- phishing: a map may draw only the route the worry describes (link → C1, attachment → C2, otherwise both). The page no longer requires shields that guard a route the map does not draw.

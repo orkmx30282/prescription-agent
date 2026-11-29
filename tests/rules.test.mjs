@@ -238,7 +238,7 @@ test("a shield that names a later gate needs that gate in the map", () => {
     gate.next_threats = (gate.next_threats || []).filter((id) => id !== target);
     if (!gate.next_threats.length) gate.is_final = true;
   }
-  assert.match(PrescriptionRules.check(map).reason, new RegExp(`protects ${target}, which is not in the map`));
+  assert.match(PrescriptionRules.check(map).reason, new RegExp(`protects ${target}, which the map does not draw`));
 });
 
 test("an unregistered map takes shields from the catalogue or marks them new", () => {
@@ -292,4 +292,28 @@ test("a registered map may add a catalogue shield marked catalogue", () => {
   assert.deepEqual(PrescriptionRules.check(map), { ok: true });
   delete map.threats[1].shields.at(-1).catalogue;
   assert.match(PrescriptionRules.check(map).reason, /is not a shield of phone_scam/);
+});
+
+test("a phishing map may draw only the link route the worry describes", () => {
+  const kb = PrescriptionRules.getCategory("phishing");
+  const onRoute = (shield) => !/Gates? C2|Gates? D2/.test(`${shield.name} ${shield.summary}`);
+  const at = (prefix) => structuredClone(kb.gates.find((item) => item.gate.startsWith(prefix)).shields)
+    .filter(onRoute).filter((shield) => String(shield.actor).toLowerCase() !== "organization").map(({ via, ...shield }) => shield);
+  const ids = ["Gate A", "Gate B", "Gate C1", "Gate D1", "Gate E1", "Gate F1"];
+  const threats = ids.map((id, index) => ({ id: id, description: `Step ${id}`, is_final: false,
+    next_threats: [ids[index + 1] || "Gate G1"], shields: at(`${id}:`) }));
+  threats.push({ id: "Gate G1", description: "Personal bankruptcy", is_final: true, next_threats: [], shields: [] });
+  const map = {
+    category: "phishing", audience: "individual", subject: "You", protect: "Your savings",
+    stop_rule: "Attackers who send scam emails, and their activity (cannot be controlled)",
+    start_threat: "A scam email arrives", threats: threats,
+    worst_cases: [{ description: "Personal bankruptcy after a fraudulent transfer (via Gate G1)",
+      shields: kb.worst_case_shields.filter((shield) => /Gate G1\b/.test(shield.via || "") && String(shield.actor).toLowerCase() !== "organization").map(({ via, ...shield }) => shield) }],
+  };
+  const result = PrescriptionRules.check(map);
+  assert.deepEqual(result, { ok: true }, result.reason);
+  const b = map.threats.find((gate) => gate.id === "Gate B");
+  const c2 = kb.gates.find((item) => item.gate.startsWith("Gate B:")).shields.find((shield) => !onRoute(shield));
+  b.shields.push((({ via, ...shield }) => shield)(structuredClone(c2)));
+  assert.match(PrescriptionRules.check(map).reason, /which the map does not draw/);
 });
