@@ -1766,6 +1766,241 @@
         "(via Gate C) [Recovery][Individual] Australia: cancelling a direct debit through your bank (ePayments Code subscribers) and chargebacks for card payments: Banks that subscribe to the ePayments Code must promptly process a request to cancel a direct debit, and the card issuer can be asked to dispute card charges."
       ],
       "last_checked": "2026-11-26 21:55"
+    },
+    "account_takeover": {
+      "keywords": [
+        "account takeover",
+        "account hacked",
+        "someone logged into my account",
+        "unrecognized login",
+        "login from a device I don't know",
+        "I reuse the same password",
+        "credential stuffing",
+        "SIM swap",
+        "my phone number was hijacked",
+        "locked out of my account",
+        "hacked social media account",
+        "WhatsApp account hijacked",
+        "hacked email account"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "E",
+      "entry_routes": [
+        "A1: attackers try a password leaked from another service or guessed (credential stuffing) on the person's account → B (the attacker signs in: starting threat)",
+        "A2: attackers ask the person's mobile carrier to move the phone number to their own SIM (SIM swap or number transfer) to receive sign-in codes → B"
+      ],
+      "note": "[Structure (must follow)] Two STOP Rules: (1) criminals collect usernames and passwords leaked from other services, buy them on criminal markets or guess them, and try them on many sites; (2) criminals impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled). A1 (a leaked or guessed password is tried) and A2 (a SIM swap or number transfer is requested) converge on B (the attacker signs in: starting threat). B → C1 (the attacker changes the password and recovery details, and the person is locked out) → D1 (the account and its data, such as mail, photos, contacts and pages, are lost for good). B → C2 (the attacker pays or transfers money through saved cards, linked bank accounts or stored value) → D2 (the person loses the money). B → C3 (the attacker messages the person's contacts while posing as them, asking for money or codes) → D3 (friends and family are defrauded and trust is damaged). For an organization: B → C4 (the attacker uses the staff account to get into the company's network, servers or cloud systems through VPN, remote desktop or admin consoles) → D4 (the attacker gains administrator rights and moves through the network) → E4 (ransomware: data is stolen and encrypted and a ransom is demanded; the rest of the chain is the ransomware category). Draw only the routes the worry describes: a SIM swap → A2; a reused or leaked password → A1; if the worry names neither, draw both. After B, draw the routes the worry names (lockout C1, money C2, messages to contacts C3, the company network C4); if it names none, draw C1 to C3 for an individual and C1 and C4 for an organization. Leave out the shields of a route you do not draw. Each worst_case description must state '(via Gate XX)'. 'Use a strong password', 'do not reuse passwords' and 'change your password after an alert' depend on the person's ongoing behavior and are not shields; a password manager that generates and fills unique passwords is. Sign-in alerts are [Detection]. Data breaches at a company that holds the person's data are service_breach; fake login pages reached from an email are phishing.",
+      "structure": {
+        "stop_rule": "(1) Criminals who collect leaked or guessed usernames and passwords and try them on many sites; (2) criminals who impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled)",
+        "start_threat": "The attacker signs in to the person's account",
+        "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2 / C3 → D3 / C4 → D4 → E4 (organizations)"
+      },
+      "key_shields": {
+        "Gate A1: attackers try a password leaked from another service or guessed (credential stuffing)": [
+          "[Deterrence][Both] Passkeys on accounts that support them (e.g. Google Account, Microsoft account, WhatsApp): Signing in needs the person's device and its fingerprint, face or PIN, so a leaked or guessed password cannot open the account, which breaks the chain to Gate B.",
+          "[Deterrence][Both] A password manager generating a unique password for every service (e.g. 1Password, Bitwarden, Apple Passwords, Google Password Manager): Each service has a different random password, so a password leaked from another service does not open this account, which breaks the chain to Gate B.",
+          "[Deterrence][Both] Two-step verification with an authenticator app or security key: Every sign-in needs a second factor that a list of stolen passwords does not contain, so a leaked password alone cannot be used, which breaks the chain to Gate B.",
+          "[Detection][Both] Compromised-password checks in the password manager (e.g. Password Checkup in Google Password Manager, security recommendations in Apple Passwords): Saved passwords that appear in a known data breach are flagged, so they can be replaced before attackers try them, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Risk-based sign-in policies (e.g. Microsoft Entra ID Protection with Conditional Access): Sign-ins with leaked credentials or other risk signals are blocked or must pass stronger verification, so stolen passwords alone cannot open staff accounts, which breaks the chain to Gate B."
+        ],
+        "Gate A2: attackers ask the mobile carrier to move the phone number to their own SIM (SIM swap or number transfer)": [
+          "[Deterrence][Individual] SIM-swap and number-transfer lock at the mobile carrier (US: T-Mobile SIM Protection and Port Out Protection, Verizon SIM Protection and Number Lock, AT&T Wireless Account Lock): While the lock is on, the carrier refuses SIM changes and number transfers, so the attacker cannot take over the number to receive sign-in codes, which breaks the chain to Gate B.",
+          "[Deterrence][Both] Two-step verification that does not use text messages (authenticator app, security key or passkey): Sign-in codes do not travel by text, so a hijacked phone number receives nothing that opens the account, which breaks the chain to Gate B.",
+          "[Deterrence][Individual] WhatsApp two-step verification password: Registering the number on a new phone also needs the password, so a hijacked number or a stolen registration code is not enough to take over WhatsApp, which breaks the chain to Gate B."
+        ],
+        "Gate B: the attacker signs in to the person's account (starting threat)": [
+          "[Detection][Both] New sign-in alerts (e.g. Google security alerts, Facebook alerts about unrecognized logins): A sign-in from a new device triggers an alert with its time and place, so the session can be ended before the attacker changes the password or recovery details, which breaks the chain to Gate C1.",
+          "[Deterrence][Organization] Access to internal systems only from managed, compliant devices (e.g. Microsoft Entra Conditional Access with Intune device compliance; ZTNA such as Zscaler Private Access or Cloudflare Access): A stolen staff account used from the attacker's own device cannot reach the VPN, servers or admin consoles, which breaks the chain to Gate C4."
+        ],
+        "Gate C1: the attacker changes the password and recovery details, and the person is locked out": [
+          "[Recovery][Individual] Account recovery contact or recovery key set up in advance (e.g. Apple Account recovery contact or recovery key; recovery phone and email for a Google Account): A trusted person or a saved key can confirm the owner's identity, so the account can be regained after the password is changed, which breaks the chain to Gate D1.",
+          "[Recovery][Both] A separate copy of the account's important data (e.g. a scheduled export with Google Takeout, a local copy of photos and files): The data survives outside the account, so it is not lost even if the account cannot be recovered, which breaks the chain to Gate D1."
+        ],
+        "Gate C2: the attacker pays or transfers money through saved cards, linked bank accounts or stored value": [
+          "[Detection][Individual] Alerts for every payment and transfer: Each payment or transfer triggers an alert, so misuse is stopped before the balance is drained, which breaks the chain to Gate D2.",
+          "[Defense][Individual] Low limits on transfers and payments (online banking transfer limits, payment-app limits): Low limits keep each payment small, so linked bank balances cannot be emptied before the misuse is stopped, which breaks the chain to Gate D2."
+        ],
+        "Gate C3: the attacker messages the person's contacts while posing as them": [],
+        "Gate C4: the attacker uses the staff account to get into the company's network, servers or cloud systems": [
+          "[Detection][Organization] Identity threat detection and response (ITDR, e.g. Microsoft Defender for Identity, CrowdStrike Falcon Identity Protection): Suspicious authentication and privilege activity after login is detected and the account is disabled automatically, which breaks the chain to Gate D4.",
+          "[Deterrence][Organization] Privileged access management (PAM, e.g. CyberArk, BeyondTrust): Standing admin rights are removed and elevation is granted only for approved, time-limited sessions, which breaks the chain to Gate D4."
+        ],
+        "Gate D4: the attacker gains administrator rights and moves through the network": [
+          "[Deterrence][Organization] Network segmentation (VLANs, micro-segmentation): Business systems, sensitive servers, backups and user devices are separated and only necessary traffic is allowed, so the attacker cannot reach other hosts, which breaks the chain to Gate E4.",
+          "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection stops EDR-killer tools from switching the agent off first, which breaks the chain to Gate E4."
+        ]
+      },
+      "worst_case_shields": [
+        "(via Gate D2) [Recovery][Individual] Refunds for unauthorized bank transfers (US Regulation E; UK Payment Services Regulations; Australia ePayments Code): Banks must refund transfers you did not authorize when reported promptly.",
+        "(via Gate D2) [Recovery][Individual] Card fraud protection (US Fair Credit Billing Act and zero-liability policies; UK Consumer Credit Act and Payment Services Regulations; Australia card chargebacks): Unauthorized charges are refunded when reported under the card terms.",
+        "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
+        "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
+      ],
+      "last_checked": "2026-12-05 22:10"
+    },
+    "deepfake_scam": {
+      "keywords": [
+        "deepfake scam",
+        "AI voice clone",
+        "cloned voice",
+        "voice cloning scam",
+        "the call sounded exactly like my son",
+        "my grandchild's voice asked for money",
+        "fake video call from a relative",
+        "virtual kidnapping",
+        "AI scam call",
+        "deepfake video call"
+      ],
+      "stop_rule_type": "single",
+      "max_depth": "E",
+      "subject_type": "individual",
+      "entry_routes": [
+        "A: attackers collect voice and video clips of a relative or friend from public posts → B (a call, video call or voice message in that person's cloned voice or face arrives, claiming an emergency: starting threat)"
+      ],
+      "note": "Single type. [Subject] An individual. Deepfake executives in company calls are bec_fraud; deepfake celebrity investment ads are sns_investment_fraud; ordinary scam calls without a cloned voice or face are phone_scam. STOP Rule: criminals who clone a person's voice or face with AI from short clips posted online and use it to impersonate them (cannot be controlled). A (clips of a relative or friend are collected from public posts) → B (a call, video call or voice message in the cloned voice or face arrives, claiming an accident, an arrest or a kidnapping: starting threat) → C (the person believes it is their relative and is pushed to pay at once) → D (sends money by bank transfer, wire, gift cards or crypto) → E (the money is moved on and cannot be recovered). The worst case is E; state '(via Gate E)'. A family code word and 'hang up and call the relative back' depend on the person's judgment in the moment and are not shields. Listening for odd tones or word choice is not a shield. Deepfake detection software works only on audio and video played on a computer, not on ordinary phone calls.",
+      "structure": {
+        "stop_rule": "Criminals who clone a person's voice or face with AI from clips posted online and use it to impersonate them (cannot be controlled)",
+        "start_threat": "A call, video call or voice message in a relative's cloned voice or face arrives, claiming an emergency",
+        "threat_chain": "A → B (starting threat) → C → D → E"
+      },
+      "key_shields": {
+        "Gate A: attackers collect voice and video clips of a relative or friend from public posts": [
+          "[Deterrence][Individual] Private social-media accounts with followers limited to people you know (privacy settings on Instagram, Facebook, TikTok and similar): Voice and video clips are no longer public, so strangers have fewer samples to clone, which breaks the chain to Gate B."
+        ],
+        "Gate B: a call, video call or voice message in a relative's cloned voice or face arrives, claiming an emergency (starting threat)": [
+          "[Deterrence][Individual] Silencing calls from unknown numbers (iPhone: Silence Unknown Callers; Android: Call Screen; WhatsApp: Silence Unknown Callers): A call from a number not in your contacts is screened or does not ring, so the cloned voice does not reach you live, which breaks the chain to Gate C. It does not stop calls that spoof a number saved in your contacts.",
+          "[Deterrence][Individual] Carrier scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK: e.g. BT Call Protect; Australia: your carrier's scam-call filter): Known scam numbers are blocked or labeled 'Scam Likely' before the phone rings, which breaks the chain to Gate C.",
+          "[Detection][Individual] Deepfake detection software on the computer (e.g. McAfee Deepfake Detector, Norton Deepfake Protection): An alert appears when a video or audio played on the computer contains an AI-generated voice, so a faked video message is flagged before it is believed, which breaks the chain to Gate C. It does not cover ordinary phone calls."
+        ],
+        "Gate C: the person believes it is their relative and is pushed to pay at once": [
+          "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D.",
+          "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D."
+        ],
+        "Gate D: the person sends money by transfer, wire, gift cards or crypto": [
+          "[Deterrence][Individual] Confirmation of Payee (UK and Australia) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate E.",
+          "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member: Alerts let a family member spot the payment and call the bank at once, which breaks the chain to Gate E."
+        ]
+      },
+      "worst_case_shields": [
+        "(via Gate E) [Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): UK banks must refund most victims of authorized push payment scams.",
+        "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
+        "(via Gate E) [Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
+      ],
+      "last_checked": "2026-12-05 21:10"
+    },
+    "home_fire": {
+      "keywords": [
+        "house fire",
+        "home fire",
+        "kitchen fire",
+        "cooking fire",
+        "grease fire",
+        "electrical fire",
+        "e-bike battery fire",
+        "lithium-ion battery fire",
+        "space heater fire",
+        "apartment fire",
+        "fire spreading from next door",
+        "fire at home"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "individual",
+      "entry_routes": [
+        "A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
+        "A2: a pan of oil on the stove or a heater overheats next to something that burns → B",
+        "A3: a fire in a neighbouring home or building spreads toward the home → B"
+      ],
+      "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; and fires in neighbouring buildings. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) and A3 (a neighbour's fire spreads toward the home) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery or electrical worry → A1; cooking or a heater → A2; a neighbour's fire → A3; if it names none, draw all three. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
+      "structure": {
+        "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, and fires in neighbouring buildings",
+        "start_threat": "A fire starts and spreads in the home",
+        "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+      },
+      "key_shields": {
+        "Gate A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating)": [
+          "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power before it can ignite anything, which breaks the chain to Gate B.",
+          "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B."
+        ],
+        "Gate A2: a pan of oil on the stove or a heater overheats next to something that burns": [
+          "[Deterrence][Individual] Cooktop that limits pan temperature (US: electric coil ranges certified to UL 858 since 2019; temperature-sensing burners): The burner turns itself down or off when the pan nears the temperature at which oil ignites, so a forgotten pan does not catch fire, which breaks the chain to Gate B.",
+          "[Deterrence][Individual] Space heater with tip-over and overheat shut-off: The heater switches itself off if it is knocked over or overheats, so it cannot set nearby things alight, which breaks the chain to Gate B.",
+          "[Defense][Individual] Automatic cooktop fire suppressor under the range hood (e.g. StoveTop FireStop): Direct flame releases a powder onto the pan and puts out a cooking fire even when no one is in the kitchen, which breaks the chain to Gate B."
+        ],
+        "Gate A3: a fire in a neighbouring home or building spreads toward the home": [
+          "[Deterrence][Individual] Fire-resistant exterior when building or renovating (non-combustible cladding and roofing, ember-resistant vents, fire-rated windows): Flames and embers from a neighbour's fire cannot easily ignite the walls, roof or openings, which breaks the chain to Gate B."
+        ],
+        "Gate B: a fire starts and spreads in the home (starting threat)": [
+          "[Detection][Individual] Interconnected smoke alarms in every bedroom and on every level (wireless or hard-wired, with sealed 10-year batteries): When one alarm detects smoke, every alarm sounds, so people anywhere in the home are woken early enough to get out, which breaks the chain to Gate C1.",
+          "[Defense][Individual] Home fire sprinkler system: Heat opens the sprinkler over the fire, which holds the fire back so people have time to escape and it does not spread through the home, which breaks the chain to Gates C1 and C2."
+        ],
+        "Gate C1: people are trapped by smoke and flames": [
+          "[Defense][Individual] Escape ladder kept in upper-floor bedrooms: The ladder gives a second way out through the window when the stairs are blocked, which breaks the chain to Gate D1."
+        ],
+        "Gate C2: the home and belongings burn": []
+      },
+      "worst_case_shields": [
+        "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
+      ],
+      "last_checked": "2026-12-05 21:40"
+    },
+    "traffic_accident": {
+      "keywords": [
+        "traffic accident",
+        "car crash",
+        "road accident",
+        "hit by a car",
+        "pedestrian accident",
+        "cycling accident",
+        "my elderly parent still drives",
+        "pressed the wrong pedal",
+        "drunk driver",
+        "driver-assistance fault",
+        "self-driving car fault",
+        "liable for an accident"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "individual",
+      "entry_routes": [
+        "A1: another vehicle enters the person's path (a driver who is distracted, drunk or speeding, or runs a red light) → B (a collision happens: starting threat)",
+        "A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed (fatigue, a lapse, a slippery road, or a fault in the vehicle or its driver-assistance software) → B",
+        "A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them (at night, at a crossing or junction) → B"
+      ],
+      "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) and A3 (a vehicle approaches the person walking or cycling unseen) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; if it names none, draw all three. Drivers' attention, 'drive carefully', wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
+      "structure": {
+        "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
+        "start_threat": "A collision happens",
+        "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+      },
+      "key_shields": {
+        "Gate A1: another vehicle enters the person's path": [
+          "[Deterrence][Individual] Car with automatic emergency braking (AEB), including junction and crossing-traffic braking where offered (check Euro NCAP, IIHS or ANCAP ratings): The car brakes by itself when a vehicle crosses or stops in its path, so a collision is avoided or made much milder, which breaks the chain to Gate B."
+        ],
+        "Gate A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed": [
+          "[Deterrence][Individual] Car with forward automatic emergency braking and lane keeping assist: The car brakes for a vehicle ahead and steers back when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash, which breaks the chain to Gate B.",
+          "[Deterrence][Individual] Acceleration suppression for pedal misapplication (e.g. the pedal-misapplication function of Japan's Safety Support Car vehicles, or a retrofit device for some older models): When the accelerator is pressed hard with an obstacle ahead or from a standstill, the car limits engine power, so pressing the wrong pedal does not cause a surge into people or walls, which breaks the chain to Gate B.",
+          "[Deterrence][Individual] Automatic over-the-air software updates turned on (for cars that support them): Fixes for faults in driver-assistance and other vehicle software are installed without a visit to the dealer, which breaks the chain to Gate B."
+        ],
+        "Gate A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them": [
+          "[Deterrence][Individual] Bicycle lights that switch on by themselves (hub-dynamo lights or lights with a light sensor): The bicycle is lit at night and in poor light without the rider having to remember, so drivers see it in time, which breaks the chain to Gate B.",
+          "[Deterrence][Individual] For a car the person drives: pedestrian and cyclist automatic emergency braking: The car brakes by itself for people walking or cycling in its path, which breaks the chain to Gate B."
+        ],
+        "Gate B: a collision happens (starting threat)": [
+          "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate C1."
+        ],
+        "Gate C1: the person is seriously injured": [
+          "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response): A serious crash automatically calls the emergency services with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate D1."
+        ],
+        "Gate C2: the person is held liable for injury or damage to others": [
+          "[Detection][Individual] Dashcam that records continuously: The video shows what really happened, so the person is not wrongly held liable for a crash they did not cause, which breaks the chain to Gate D2."
+        ]
+      },
+      "worst_case_shields": [
+        "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
+        "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
+      ],
+      "last_checked": "2026-12-05 22:30"
     }
   }
 }
