@@ -36,7 +36,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | mega_earthquake | 2026-11-28 | 7 | 90 | no | 5 / 12 |
 | account_takeover | 2026-12-05 | 0 | 90 | no | 16 / 22 |
 | deepfake_scam | 2026-12-05 | 0 | 90 | no | 8 / 11 |
-| home_fire | 2026-12-05 | 0 | 90 | no | 5 / 10 |
+| home_fire | 2026-12-05 | 0 | 90 | no | 6 / 11 |
 | traffic_accident | 2026-12-05 | 0 | 90 | no | 3 / 11 |
 
 ## Shields to check in the categories that are due

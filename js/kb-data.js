@@ -1731,6 +1731,7 @@ export const KB = {
     ],
     "Gate B: a fire starts and spreads in the home (starting threat)": [
      "[Detection][Individual] Interconnected smoke alarms in every bedroom and on every level (wireless or hard-wired, with sealed 10-year batteries): When one alarm detects smoke, every alarm sounds, so people anywhere in the home are woken early enough to get out, which breaks the chain to Gate C1.",
+     "[Detection][Individual] Professionally monitored smoke and heat detection (e.g. ADT, Ring Alarm Smoke & CO Pro Monitoring, SimpliSafe; Japan: home security from ALSOK or SECOM): When a detector senses smoke or heat, a monitoring center is alerted at once and requests the fire department or sends a responder even if no one is home or awake, which breaks the chain to Gates C1 and C2.",
      "[Defense][Individual] Home fire sprinkler system: Heat opens the sprinkler over the fire, which holds the fire back so people have time to escape and it does not spread through the home, which breaks the chain to Gates C1 and C2."
     ],
     "Gate C1: people are trapped by smoke and flames": [
