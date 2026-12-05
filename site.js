@@ -14,7 +14,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Tell me what worries you, such as a scam call, ransomware or a flood. I will trace it from its root cause to the worst case and draw a prescription map with safeguards at each gate. I do not answer medical or health worries.";
+  static GREETING = "Tell me what worries you, such as a scam call, ransomware or a flood. I will trace it from its root cause to the worst case and draw a prescription with safeguards at each gate. I do not answer medical or health worries.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
