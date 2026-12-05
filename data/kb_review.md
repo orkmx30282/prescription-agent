@@ -1,39 +1,43 @@
-# Knowledge base review — 2026-11-28
+# Knowledge base review — 2026-12-05
 
 Cycles: shields that name a law, programme, product or service every 90 days; other shields every 365 days.
 
 | Category | Last checked | Age (days) | Cycle | Due | Volatile shields / all |
 |---|---|---|---|---|---|
-| smishing | 2026-11-21 | 7 | 90 | no | 12 / 16 |
-| impersonation_combined | 2026-11-21 | 7 | 90 | no | 8 / 14 |
-| phone_scam | 2026-11-21 | 7 | 90 | no | 10 / 15 |
-| service_breach | 2026-11-21 | 7 | 90 | no | 9 / 21 |
-| stranded_away_from_home | 2026-11-26 | 2 | 90 | no | 2 / 6 |
-| fake_online_shop | 2026-11-26 | 2 | 90 | no | 6 / 7 |
-| subscription_trap | 2026-11-26 | 2 | 90 | no | 5 / 7 |
-| phishing | 2026-11-28 | 0 | 90 | no | 18 / 50 |
-| ransomware | 2026-11-28 | 0 | 90 | no | 25 / 40 |
-| bec_fraud | 2026-11-28 | 0 | 90 | no | 2 / 15 |
-| romance_fraud | 2026-11-28 | 0 | 90 | no | 4 / 9 |
-| sns_investment_fraud | 2026-11-28 | 0 | 90 | no | 6 / 11 |
-| money_mule | 2026-11-28 | 0 | 90 | no | 3 / 5 |
-| sns_leakage | 2026-11-28 | 0 | 90 | no | 5 / 21 |
-| car_theft | 2026-11-28 | 0 | 90 | no | 3 / 13 |
-| stalker | 2026-11-28 | 0 | 90 | no | 7 / 12 |
-| child_safety | 2026-11-28 | 0 | 90 | no | 5 / 8 |
-| bullying | 2026-11-28 | 0 | 90 | no | 6 / 10 |
-| home_invasion | 2026-11-28 | 0 | 90 | no | 3 / 12 |
-| doorstep_scam | 2026-11-28 | 0 | 90 | no | 6 / 10 |
-| financial_elderly | 2026-11-28 | 0 | 90 | no | 5 / 6 |
-| animal_disease | 2026-11-28 | 0 | 90 | no | 3 / 11 |
-| bear_damage | 2026-11-28 | 0 | 90 | no | 1 / 5 |
-| natural_disaster | 2026-11-28 | 0 | 90 | no | 4 / 5 |
-| storm_wind | 2026-11-28 | 0 | 90 | no | 5 / 12 |
-| storm_flood | 2026-11-28 | 0 | 90 | no | 7 / 9 |
-| earthquake_shaking | 2026-11-28 | 0 | 90 | no | 5 / 9 |
-| earthquake_collapse | 2026-11-28 | 0 | 90 | no | 3 / 9 |
-| earthquake_fire | 2026-11-28 | 0 | 90 | no | 2 / 8 |
-| mega_earthquake | 2026-11-28 | 0 | 90 | no | 5 / 12 |
+| smishing | 2026-11-21 | 14 | 90 | no | 12 / 16 |
+| impersonation_combined | 2026-11-21 | 14 | 90 | no | 8 / 14 |
+| phone_scam | 2026-11-21 | 14 | 90 | no | 10 / 15 |
+| service_breach | 2026-11-21 | 14 | 90 | no | 9 / 21 |
+| stranded_away_from_home | 2026-11-26 | 9 | 90 | no | 2 / 6 |
+| fake_online_shop | 2026-11-26 | 9 | 90 | no | 6 / 7 |
+| subscription_trap | 2026-11-26 | 9 | 90 | no | 5 / 7 |
+| phishing | 2026-11-28 | 7 | 90 | no | 18 / 50 |
+| ransomware | 2026-11-28 | 7 | 90 | no | 25 / 40 |
+| bec_fraud | 2026-11-28 | 7 | 90 | no | 2 / 15 |
+| romance_fraud | 2026-11-28 | 7 | 90 | no | 4 / 9 |
+| sns_investment_fraud | 2026-11-28 | 7 | 90 | no | 6 / 11 |
+| money_mule | 2026-11-28 | 7 | 90 | no | 3 / 5 |
+| sns_leakage | 2026-11-28 | 7 | 90 | no | 5 / 21 |
+| car_theft | 2026-11-28 | 7 | 90 | no | 3 / 13 |
+| stalker | 2026-11-28 | 7 | 90 | no | 7 / 12 |
+| child_safety | 2026-11-28 | 7 | 90 | no | 5 / 8 |
+| bullying | 2026-11-28 | 7 | 90 | no | 6 / 10 |
+| home_invasion | 2026-11-28 | 7 | 90 | no | 3 / 12 |
+| doorstep_scam | 2026-11-28 | 7 | 90 | no | 6 / 10 |
+| financial_elderly | 2026-11-28 | 7 | 90 | no | 5 / 6 |
+| animal_disease | 2026-11-28 | 7 | 90 | no | 3 / 11 |
+| bear_damage | 2026-11-28 | 7 | 90 | no | 1 / 5 |
+| natural_disaster | 2026-11-28 | 7 | 90 | no | 4 / 5 |
+| storm_wind | 2026-11-28 | 7 | 90 | no | 5 / 12 |
+| storm_flood | 2026-11-28 | 7 | 90 | no | 7 / 9 |
+| earthquake_shaking | 2026-11-28 | 7 | 90 | no | 5 / 9 |
+| earthquake_collapse | 2026-11-28 | 7 | 90 | no | 3 / 9 |
+| earthquake_fire | 2026-11-28 | 7 | 90 | no | 2 / 9 |
+| mega_earthquake | 2026-11-28 | 7 | 90 | no | 5 / 12 |
+| account_takeover | 2026-12-05 | 0 | 90 | no | 16 / 22 |
+| deepfake_scam | 2026-12-05 | 0 | 90 | no | 8 / 11 |
+| home_fire | 2026-12-05 | 0 | 90 | no | 6 / 13 |
+| traffic_accident | 2026-12-05 | 0 | 90 | no | 3 / 11 |
 
 ## Shields to check in the categories that are due
 
