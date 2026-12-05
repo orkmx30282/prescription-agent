@@ -1374,7 +1374,8 @@ export const KB = {
      "[Deterrence][Individual] Automatic seismic gas shutoff valve and excess-flow valves: Gas flow stops automatically in strong shaking or when a line breaks, which breaks the chain to Gate B."
     ],
     "Gate A2: damaged wiring starts a fire, including when power comes back": [
-     "[Deterrence][Individual] Arc-fault circuit interrupters (AFCI) and a main breaker you can switch off before leaving: Faulty circuits trip before they ignite, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Arc-fault circuit interrupters (AFCI): Faulty circuits trip before they ignite, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Seismic circuit breaker (Japan: kanshin breaker, built into the distribution board or added as a retrofit unit): Strong shaking (around Japanese seismic intensity 5+) cuts the main power automatically, and it stays off until someone checks and resets it, so damaged wiring and toppled heaters cannot ignite when the power comes back, which breaks the chain to Gate B."
     ],
     "Gate A3: a heater tips over onto flammable items": [
      "[Deterrence][Individual] Space heaters with automatic tip-over shutoff (check for a safety certification mark such as UL, UKCA or the Australian RCM): The heater switches off if it falls over, which breaks the chain to Gate B.",
@@ -1719,11 +1720,13 @@ export const KB = {
    "key_shields": {
     "Gate A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating)": [
      "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power before it can ignite anything, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Tracking-resistant plugs and outlets (insulated plug pins or outlet covers; plugs and power strips with a built-in thermal cut-off): Dust and moisture around a plug cannot form a conducting path, and the power cuts off if the plug overheats, so a plug left in behind furniture does not start a fire, which breaks the chain to Gate B.",
      "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B."
     ],
     "Gate A2: a pan of oil on the stove or a heater overheats next to something that burns": [
-     "[Deterrence][Individual] Cooktop that limits pan temperature (US: electric coil ranges certified to UL 858 since 2019; temperature-sensing burners): The burner turns itself down or off when the pan nears the temperature at which oil ignites, so a forgotten pan does not catch fire, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Cooktop that limits pan temperature (US: electric coil ranges certified to UL 858 since 2019; temperature-sensing burners; Japan: gas hobs with Si sensors on every burner): The burner turns itself down or off when the pan nears the temperature at which oil ignites, so a forgotten pan does not catch fire, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Space heater with tip-over and overheat shut-off: The heater switches itself off if it is knocked over or overheats, so it cannot set nearby things alight, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Flame-retardant curtains, rugs and bedding (Japan: products with the flame-retardant label; US: curtains tested to NFPA 701): The fabric does not catch easily and stops burning when the heat is taken away, so a heater or a stray flame next to it does not grow into a room fire, which breaks the chain to Gate B.",
      "[Defense][Individual] Automatic cooktop fire suppressor under the range hood (e.g. StoveTop FireStop): Direct flame releases a powder onto the pan and puts out a cooking fire even when no one is in the kitchen, which breaks the chain to Gate B."
     ],
     "Gate A3: a fire in a neighbouring home or building spreads toward the home": [
