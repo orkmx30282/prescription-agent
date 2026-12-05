@@ -5,7 +5,7 @@
       "name": "prescription_map",
       "front_man": "prescription_coordinator",
       "hocon": "./prescription_map.network.json",
-      "description": "Describe an everyday worry and get a prescription map from its root cause to the worst case, with safeguards at each gate.",
+      "description": "Describe an everyday worry and get a prescription from its root cause to the worst case, with safeguards at each gate.",
       "tags": [
         "agentified-website",
         "risk-management",
