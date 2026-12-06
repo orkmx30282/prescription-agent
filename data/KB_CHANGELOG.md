@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (product recall: injury route for organizations)
+
+- product_recall: the STOP Rule now names software, and organizations always get Gate C1 (people are hurt) as well as Gate C2 (recall costs), since injury is the main risk of automated-driving systems.
+
 ## 2026-12-06 (software and automated-driving recalls)
 
 - product_recall: new route A2 for defects in software, including automated-driving systems, that reach products when they ship or through an update. Organization shields: release gates in the build pipeline (regression tests and scenario simulation) and staged over-the-air rollout with automatic halt and rollback (software update management under UN Regulation No. 156). The note mentions that Japan is considering recall duties for automated vehicles that also cover system developers and makers of retrofitted devices.
