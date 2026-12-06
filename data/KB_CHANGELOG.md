@@ -4,7 +4,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 ## 2026-12-06 (violence toward transport crew, on-board alarm)
 
-- workplace_violence: an on-board alarm shield (to the flight deck, driver or control centre, with police at the next stop) replaces desk panic buttons on route A2, and Gate D now reads 'a site closes or a route stops'.
+- workplace_violence: an on-board alarm shield (to the flight deck, driver or control centre, with police at the next stop) replaces desk panic buttons on route A2, and Gate D now reads 'a site closes or a route stops'. Ground staff at airports, stations and ports follow route A1, with the automatic rebooking shield when customers are angry about a disrupted trip.
 
 ## 2026-12-06 (violence toward transport crew)
 
