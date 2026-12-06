@@ -74,6 +74,8 @@ export class App {
     school_safety: "Child safety at a school or nursery",
     job_loss: "Losing a job or income",
     rental_marketplace_scam: "Rental or marketplace scam",
+    building_equipment: "Elevator, escalator or door accident",
+    family_care: "Caring for an ageing relative",
     earthquake_shaking: "Earthquake shaking",
     earthquake_collapse: "Building collapse in an earthquake",
     earthquake_fire: "Fire after an earthquake",

@@ -3411,6 +3411,86 @@
         "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): Banks refund most victims of payment scams."
       ],
       "last_checked": "2026-12-06 15:30"
+    },
+    "building_equipment": {
+      "keywords": [
+        "elevator accident",
+        "lift accident",
+        "escalator accident",
+        "someone trapped in our elevator",
+        "elevator door accident",
+        "our building's elevator safety",
+        "automatic door accident",
+        "mechanical parking accident"
+      ],
+      "stop_rule_type": "single",
+      "max_depth": "D",
+      "subject_type": "organization",
+      "entry_routes": [
+        "A: wear, a fault or a failed part in an elevator, escalator, automatic door or mechanical car park → B (the equipment moves when it should not, stops suddenly or traps someone: starting threat)"
+      ],
+      "note": "Single type. [Subject] An organization that owns or manages a building: a building owner, property manager, shop, station, hospital or apartment management association. STOP Rule: wear, faults and failed parts in building machinery (cannot be removed entirely). A → B (the equipment moves when it should not, stops suddenly or traps someone: starting threat) → C1 (someone is crushed, falls or is injured: final threat) / C2 (the owner is held liable and the building cannot be used) → D (lasting losses: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Warning signs and staff watching depend on people and are not shields; maintenance contracts, safety devices and remote monitoring are.",
+      "structure": {
+        "stop_rule": "Wear, faults and failed parts in building machinery (cannot be removed entirely)",
+        "start_threat": "The equipment moves when it should not, stops suddenly or traps someone",
+        "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+      },
+      "key_shields": {
+        "Gate A: wear, a fault or a failed part in an elevator, escalator, automatic door or mechanical car park": [
+          "[Deterrence][Organization] A full maintenance contract with the legally required periodic inspections (Japan: periodic inspection reports under the Building Standards Act; US: ASME A17.1 inspections; UK: LOLER thorough examinations): Worn parts are replaced before they fail, which breaks the chain to Gate B.",
+          "[Detection][Organization] Remote monitoring of elevators by the maintenance company, with automatic fault alerts: A developing fault is seen and fixed before anyone is hurt, which breaks the chain to Gate B."
+        ],
+        "Gate B: the equipment moves when it should not, stops suddenly or traps someone (starting threat)": [
+          "[Defense][Organization] Protection against unintended car movement and earthquake-controlled landing (Japan: required for new elevators since 2009; EU: EN 81-20), and door safety edges and light curtains on elevators and automatic doors: The car cannot move with the doors open, stops at the nearest floor in an earthquake, and doors reopen when they touch a person, which breaks the chain to Gate C1.",
+          "[Detection][Organization] An emergency phone in the car connected to a 24-hour monitoring centre: A trapped passenger reaches help at once, which breaks the chain to Gate C1."
+        ],
+        "Gate C2: the owner is held liable and the building cannot be used": []
+      },
+      "worst_case_shields": [
+        "(via Gate C1) [Recovery][Organization] Facility or premises liability insurance: Compensation for people injured by the building's equipment is paid.",
+        "(via Gate D) [Recovery][Organization] Machinery breakdown insurance and business interruption cover: Repairs and lost income while the equipment is out of use are paid."
+      ],
+      "last_checked": "2026-12-06 16:00"
+    },
+    "family_care": {
+      "keywords": [
+        "caring for my parent",
+        "my mother needs care",
+        "elderly parent living alone",
+        "dementia care at home",
+        "can't keep caring for my father",
+        "quitting my job to care for a parent",
+        "nursing care costs",
+        "care burden",
+        "my parent might wander off"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "individual",
+      "entry_routes": [
+        "A1: a parent or partner needs more care as they age, after an illness or with dementia → B (the family carer cannot keep up the care alone: starting threat)",
+        "A2: a relative with dementia may wander or have an accident while alone → B"
+      ],
+      "note": "Multi type. [Subject] An individual or family who cares for a relative. The relative's illness and treatment are medical and are not covered; this covers the arrangements around care. For falls and bath accidents, see home_accident. STOP Rule: ageing, illness and dementia in a family member (cannot be controlled). A1 and A2 converge on B (the family carer cannot keep up the care alone: starting threat) → C (the carer's health, work or money gives out) → D (the carer must leave work or the family's finances collapse). The worst case is D; state '(via Gate D)'. Trying harder and asking relatives for help now and then depend on people and are not shields; public care services, sensors and insurance are.",
+      "structure": {
+        "stop_rule": "Ageing, illness and dementia in a family member (cannot be controlled)",
+        "start_threat": "The family carer cannot keep up the care alone",
+        "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+      },
+      "key_shields": {
+        "Gate A2: a relative with dementia may wander or have an accident while alone": [
+          "[Detection][Individual] GPS trackers in shoes or a pendant and door sensors that alert the family's phones (and local registration schemes for people who may wander, such as Japan's SOS networks): The family is told as soon as the relative leaves home and can find them quickly, which breaks the chain to Gate B."
+        ],
+        "Gate B: the family carer cannot keep up the care alone (starting threat)": [
+          "[Recovery][Individual] Public long-term care services arranged through an assessment (Japan: long-term care insurance with a care manager, day services and short stays; UK: a council care needs and carer's assessment; Australia: My Aged Care; US: Medicaid home and community-based services where eligible): Professional care and respite take part of the load, which breaks the chain to Gate C.",
+          "[Defense][Individual] Care leave and flexible work rights (Japan: family care leave and family care allowance under the Child Care and Family Care Leave Act; UK: Carer's Leave; US: FMLA): The carer can take time off without losing the job, which breaks the chain to Gate C."
+        ],
+        "Gate C: the carer's health, work or money gives out": []
+      },
+      "worst_case_shields": [
+        "(via Gate D) [Recovery][Individual] Private long-term care insurance and carer benefits (UK: Carer's Allowance; Australia: Carer Payment; Japan: private nursing care insurance): Income lost to caring and the cost of care are partly paid."
+      ],
+      "last_checked": "2026-12-06 16:00"
     }
   }
 }

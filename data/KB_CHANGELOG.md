@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (building equipment, family care)
+
+- Added building_equipment (elevators, escalators, automatic doors and mechanical car parks; organizations) and family_care (caring for an ageing relative; public care services, wander alerts, care leave). The knowledge base now has 64 non-medical categories.
+
 ## 2026-12-06 (violence at work, schools, job loss, rental and marketplace scams)
 
 - Added workplace_violence (customer harassment and attacks on staff), school_safety (intruders, children left behind, abuse by staff; organizations), job_loss (income loss; public programs and kinds of cover, no product advice) and rental_marketplace_scam. bear_damage now covers Japan and organizations (fencing, waste stations, AI camera alerts). The knowledge base now has 62 non-medical categories.
