@@ -49,6 +49,7 @@ export class App {
     sns_leakage: "Leaks through social media posts",
     car_theft: "Car theft",
     bicycle_theft: "Bicycle theft",
+    belongings_theft: "Stolen or lost phone, wallet or bag",
     stalker: "Stalking",
     child_safety: "Child safety",
     bullying: "Bullying and cyberbullying",

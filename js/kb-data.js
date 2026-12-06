@@ -1934,6 +1934,65 @@ export const KB = {
     "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy."
    ],
    "last_checked": "2026-12-06 10:00"
+  },
+  "belongings_theft": {
+   "keywords": [
+    "phone stolen",
+    "smartphone stolen",
+    "lost my phone",
+    "phone snatched",
+    "bag snatching",
+    "purse snatching",
+    "pickpocket",
+    "pickpocketing",
+    "wallet stolen",
+    "bag stolen from my seat",
+    "left my bag and it was taken",
+    "lost my wallet",
+    "theft on the train",
+    "snatched from my bicycle basket"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket → B (the phone, wallet or bag is in someone else's hands: starting threat)",
+    "A2: a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat → B",
+    "A3: a phone or wallet is dropped or left behind and someone keeps it → B"
+   ],
+   "note": "Multi type. [Subject] An individual. STOP Rule: thieves who snatch bags and phones, pick pockets or take unattended belongings (cannot be controlled); a phone or wallet can also be dropped or left behind. A1, A2 and A3 converge on B (the phone, wallet or bag is in someone else's hands: starting threat). B → C1 (the phone is unlocked or its SIM is used to get into accounts and payment apps) → D1 (money is taken and accounts are lost; the full route is account_takeover); B → C2 (cards in the wallet are used) → D2 (the money is spent); B → C3 (the phone is wiped and resold, and photos and data kept only on it are gone: final threat). The worst cases are D1, D2 and C3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate C3)'. Holding the bag on the side away from the road, wearing it across the body, not walking while looking at the phone and not leaving bags on seats depend on the person's attention and are not shields. Reporting to the police is not a shield.",
+   "structure": {
+    "stop_rule": "Thieves who snatch bags and phones, pick pockets or take unattended belongings (cannot be controlled); a phone or wallet can also be dropped or left behind",
+    "start_threat": "The phone, wallet or bag is in someone else's hands",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2 / C3"
+   },
+   "key_shields": {
+    "Gate A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket": [
+     "[Defense][Individual] Anti-snatch cover fitted over the bicycle's front basket (recommended by Japanese police): A bag in the basket cannot be grabbed in passing, which breaks the chain to Gate B.",
+     "[Defense][Individual] Anti-theft bag with a cut-resistant strap and body (e.g. Pacsafe and similar bags with steel-reinforced straps): The strap cannot be cut through in a quick grab, so the bag stays with you, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat": [
+     "[Deterrence][Individual] Bag with locking or hidden zips and pockets that sit against the body: A wallet or phone cannot be lifted out without unfastening a lock, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a phone or wallet is dropped or left behind and someone keeps it": [
+     "[Detection][Individual] Left-behind alerts (e.g. Apple Find My's Notify When Left Behind with an AirTag in the wallet, Samsung SmartTag, Tile): Your phone or watch alerts you as soon as you walk away from the item, so you go back for it at once, which breaks the chain to Gate B."
+    ],
+    "Gate B: the phone, wallet or bag is in someone else's hands (starting threat)": [
+     "[Defense][Individual] Phone theft protection turned on (Android: Theft Detection Lock and Offline Device Lock; iPhone: Stolen Device Protection) with a six-digit or longer passcode and biometrics: A phone snatched while unlocked locks itself, and changing the passcode or account settings away from familiar places needs your face or fingerprint, which breaks the chain to Gate C1.",
+     "[Defense][Individual] SIM PIN on the phone's SIM or eSIM: The SIM cannot be put in another phone to receive your text-message codes, which breaks the chain to Gate C1.",
+     "[Detection][Individual] Instant card transaction alerts and card controls in the bank app: The first use of a stolen card is shown on your phone or watch so the card can be frozen at once, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Find My (iPhone) with Activation Lock, or Find Hub (Android) with factory reset protection: A stolen phone cannot be set up again without your account, so it is worth little to resell, and you can locate, lock or erase it, which breaks the chain to Gate C3.",
+     "[Recovery][Individual] Automatic cloud backup of photos and data (e.g. iCloud Backup, Google One backup): Photos, contacts and messages are kept in your account, so nothing is lost with the phone, which breaks the chain to Gate C3."
+    ],
+    "Gate C1: the phone is unlocked or its SIM is used to get into accounts and payment apps": [],
+    "Gate C2: cards in the wallet are used": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Refunds of unauthorized payments (US: Regulation E and card zero-liability policies; UK: refunds of unauthorized payments under the Payment Services Regulations; Japan: depositor protection and card issuers' fraud cover): Payments you did not make are refunded when reported promptly.",
+    "(via Gate D2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and zero-liability policies; UK and Australia: card issuers' fraud refunds; Japan: card issuers' fraud cover): Charges made with a stolen card are refunded.",
+    "(via Gate C3) [Recovery][Individual] Phone insurance with theft and loss cover (e.g. AppleCare+ with Theft and Loss, carriers' device insurance, or personal-possessions cover on home contents insurance): A replacement phone is paid for within the policy."
+   ],
+   "last_checked": "2026-12-06 10:30"
   }
  }
 };
