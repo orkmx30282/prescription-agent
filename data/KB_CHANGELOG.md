@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (same shield name at two final gates)
+- Site check: a shield whose name appears at two places (for example the same insurance via two final gates) is now judged by the copy whose gates the map draws. Before, a map that drew only one route could fail (home_accident B4, phishing G22, storm_wind D2).
+- home_accident: the B4 insurance has its own name, "Child accident insurance that covers swallowing injuries".
+
 ## 2026-12-06 (test cases from the web: fixes found by simulation)
 - home_accident: new route A6 for a small child swallowing a button battery, magnet, tobacco, detergent or medicine (B4), with screw-fastened battery compartments and child locks, and insurance at B4.
 - care_safety: new route A5 for food served in a form a resident cannot swallow safely, with meal texture ordered in the record and printed on the tray label.

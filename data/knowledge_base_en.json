@@ -2308,9 +2308,9 @@
         "(via Gate D1) [Recovery][Individual] Life insurance and personal accident insurance: A death or lasting injury benefit is paid, so the family is not left without money.",
         "(via Gate D2) [Recovery][Individual] Personal accident insurance and public long-term care (Japan: long-term care insurance services; UK: council adult social care; Australia: My Aged Care): Treatment costs, care and home help after a serious injury are paid for or provided.",
         "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy.",
-        "(via Gate B4) [Recovery][Individual] Personal accident insurance covering children: Treatment costs after a child swallows something harmful are paid within the policy."
+        "(via Gate B4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy."
       ],
-      "last_checked": "2026-12-06 17:00"
+      "last_checked": "2026-12-06 19:55"
     },
     "belongings_theft": {
       "keywords": [

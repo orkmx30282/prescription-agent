@@ -444,7 +444,10 @@ export class PrescriptionRules {
       const absent = new Set();
       for (const [where, shields] of places) {
         for (const shield of shields) {
-          const match = (known.get(String(shield.name || "").trim()) || [])[0];
+          // A name can sit at more than one place (the same insurance via two final gates):
+          // judge it by the copy whose gates the map draws.
+          const all = known.get(String(shield.name || "").trim()) || [];
+          const match = all.find((item) => targetsOf(item).some((id) => mapIds.has(id))) || all[0];
           if (!match) {
             continue;
           }
