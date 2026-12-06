@@ -70,6 +70,7 @@ export class App {
     account_takeover: "Account takeover",
     deepfake_scam: "Deepfake scam (cloned voice or face)",
     home_fire: "Home fire",
+    home_accident: "Accident at home (bath, falls, children)",
     traffic_accident: "Traffic accident",
     deterrence: "Deterrence",
     defense: "Defense",

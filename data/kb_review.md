@@ -39,6 +39,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | home_fire | 2026-12-05 | 1 | 90 | no | 6 / 13 |
 | traffic_accident | 2026-12-05 | 1 | 90 | no | 3 / 11 |
 | bicycle_theft | 2026-12-06 | 0 | 90 | no | 6 / 10 |
+| home_accident | 2026-12-06 | 0 | 90 | no | 3 / 12 |
 
 ## Shields to check in the categories that are due
 

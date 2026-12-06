@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (accidents at home)
+
+- Added home_accident (bath drowning, falls at home, and children falling from windows or balconies; individuals and households). Shields: bathroom and changing-room heating on a timer, bath filling fixed at 41°C or lower, grab bars and non-slip floors, baby gates, water heaters with bath monitoring, handrails and step removal, motion-sensor night lights, fall detection, window stops and guards; worst cases: life and personal accident insurance and public long-term care. Choking on food is left out as a health matter. The medical exclusion now says that preventing accidents at home or on the road is not medical. The knowledge base now has 36 non-medical categories.
+
 ## 2026-12-06 (bicycle theft)
 
 - Added bicycle_theft (bikes parked away from home or kept at home, and e-bike batteries and parts; individuals). Shields: rated locks with a frame mount, alarm locks, staffed or locked bike parking, locked storage with an anchor, cameras, battery locks and security fasteners, hidden trackers, registration and marking; worst cases: bicycle theft insurance and e-bike battery theft compensation. The knowledge base now has 35 non-medical categories.
