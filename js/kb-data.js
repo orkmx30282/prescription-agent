@@ -2628,6 +2628,147 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Business interruption cover that includes loss of telecommunications (an extension to property or cyber insurance where available): Lost income during a long outage is paid within the policy."
    ],
    "last_checked": "2026-12-06 14:00"
+  },
+  "volcanic_eruption": {
+   "keywords": [
+    "volcanic eruption",
+    "volcano",
+    "volcanic ash",
+    "ash fall",
+    "pyroclastic flow",
+    "volcanic gas",
+    "Mount Fuji eruption",
+    "eruption near our town",
+    "ash on our roof",
+    "volcano near our factory"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: an eruption spreads ash over a wide area → B (ash covers roofs, roads, power lines and machines: starting threat)",
+    "A2: people are near the crater when it erupts (ballistic rocks, pyroclastic flows, volcanic gas) → C1 (people are killed or injured)"
+   ],
+   "note": "Multi type. [Subject] An individual or household, or an organization near or downwind of a volcano; keep their shields apart. STOP Rule: volcanic eruptions (cannot be controlled). A1 → B (ash covers roofs, roads, power lines and machines: starting threat) → C2 (homes and sites are damaged and power, water and transport stop) → D (lasting losses: for an organization, business bankruptcy or closure); B → C1 (people are hurt by collapsing roofs or ash); A2 → C1 (people are killed or injured: final threat). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Checking alerts and choosing not to climb depend on people and are not shields; access closures that the authorities enforce by alert level are a public program and count.",
+   "structure": {
+    "stop_rule": "Volcanic eruptions (cannot be controlled)",
+    "start_threat": "Ash covers roofs, roads, power lines and machines",
+    "threat_chain": "A1 → B (starting threat) → C1 / C2 → D; A2 → C1"
+   },
+   "key_shields": {
+    "Gate A2: people are near the crater when it erupts (ballistic rocks, pyroclastic flows, volcanic gas)": [
+     "[Deterrence][Both] Entry restrictions tied to official volcanic alert levels (Japan: the Japan Meteorological Agency's volcanic alert levels; US: USGS volcano alert levels; New Zealand: GeoNet volcanic alert levels): Areas near the crater are closed when activity rises, so people are not there when it erupts, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Shelters built near craters and on trails by the land manager or operator (reinforced huts that withstand falling rocks): People caught near the crater have somewhere to shelter at once, which breaks the chain to Gate C1."
+    ],
+    "Gate A1: an eruption spreads ash over a wide area": [
+     "[Detection][Individual] Emergency alerts pushed to phones (Japan: J-Alert and emergency area mail; US: Wireless Emergency Alerts; UK: Emergency Alerts): Ash-fall and evacuation warnings reach you without searching for them, which breaks the chain to Gate B."
+    ],
+    "Gate B: ash covers roofs, roads, power lines and machines (starting threat)": [
+     "[Defense][Both] Roofs built or reinforced for the expected ash load, with steep pitches where ash falls often: Wet ash does not collapse the roof, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Filtered air intakes and sealed enclosures for machinery, generators and data rooms: Fine ash does not get into engines, cooling and electronics, which breaks the chain to Gate C2.",
+     "[Defense][Both] Backup power and stored water (a generator or a home battery, and a water tank): The home or site keeps running while ash cuts power and fouls water supplies, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: homes and sites are damaged and power, water and transport stop": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
+    "(via Gate D) [Recovery][Both] Insurance that covers volcanic eruption (Japan: earthquake insurance, which covers eruption, attached to fire insurance; US and elsewhere: check that the home or commercial policy covers volcanic eruption and ash): Repairs and, for organizations, lost income are paid within the policy."
+   ],
+   "last_checked": "2026-12-06 14:30"
+  },
+  "extreme_weather": {
+   "keywords": [
+    "heat wave",
+    "extreme heat",
+    "air conditioner broke in the heat",
+    "cold snap",
+    "extreme cold",
+    "frozen pipes",
+    "burst pipes",
+    "heavy snow",
+    "snow on the roof",
+    "snow load",
+    "drought",
+    "water restrictions",
+    "power cut in the heat",
+    "elderly parent alone in a heat wave"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: a heat wave → B (the home or site cannot be kept at a safe temperature or keeps running: starting threat)",
+    "A2: a cold snap or heavy snow (freezing pipes, snow loads on roofs, roads closed) → B",
+    "A3: a drought and water restrictions → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. Heat illness itself is a health matter: describe the risk, but build only on the home, the site and the systems; never give medical advice. For workers' heat stress, use workplace_injury. STOP Rule: extreme heat, cold, snow and drought (cannot be controlled). A1, A2 and A3 converge on B (the home or site cannot be kept at a safe temperature or keeps running: starting threat). B → C1 (people are harmed: an older person alone in a hot room, or someone hurt clearing snow from a roof: final threat); B → C2 (property is damaged or work stops: burst pipes, a roof that gives way, crops or production lost) → D (lasting losses: for an organization, business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Drinking water, checking on neighbours and remembering to switch on the air conditioner depend on people and are not shields; automatic controls and alerts are.",
+   "structure": {
+    "stop_rule": "Extreme heat, cold, snow and drought (cannot be controlled)",
+    "start_threat": "The home or site cannot be kept at a safe temperature or keeps running",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: a heat wave": [
+     "[Deterrence][Individual] Air conditioner or smart thermostat that switches cooling on automatically above a set room temperature, with insulation, shading and heat-reflective windows: The room never reaches a dangerous temperature, even if no one remembers to turn the cooling on, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a cold snap or heavy snow (freezing pipes, snow loads on roofs, roads closed)": [
+     "[Deterrence][Both] Freeze protection on water pipes (heat tracing, insulation, automatic drain or frost-protection valves) and a heating system with a frost setting: Pipes do not freeze and burst while it is cold or the building is empty, which breaks the chain to Gate B.",
+     "[Defense][Both] Roof snow-melting systems or snow-sliding roofs, snow guards over doors and walkways, and roof snow-load sensors on large buildings: Snow does not build up to a load that breaks the roof, and no one has to climb up to clear it, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a drought and water restrictions": [
+     "[Defense][Both] Rainwater tanks and, for organizations, water recycling and a contract for delivered water: Water for the home, crops or production lasts through restrictions, which breaks the chain to Gate B."
+    ],
+    "Gate B: the home or site cannot be kept at a safe temperature or keeps running (starting threat)": [
+     "[Detection][Individual] Room temperature sensors that alert family members' phones when an older relative's room gets too hot or cold (smart home sensors or a monitoring service): Someone is told at once and can act, which breaks the chain to Gate C1.",
+     "[Defense][Both] Backup power for cooling and heating (a generator or a home or site battery): Cooling and heating keep running through a power cut in a heat wave or cold snap, which breaks the chain to Gates C1 and C2."
+    ],
+    "Gate C2: property is damaged or work stops": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
+    "(via Gate D) [Recovery][Both] Home, commercial property and crop insurance that cover burst pipes, snow-load damage and weather losses (and business interruption for organizations): Repairs and lost income are paid within the policy."
+   ],
+   "last_checked": "2026-12-06 14:30"
+  },
+  "wildfire": {
+   "keywords": [
+    "wildfire",
+    "bushfire",
+    "forest fire",
+    "wildfire near my home",
+    "embers",
+    "fire season",
+    "evacuation for a wildfire",
+    "wildfire smoke",
+    "our site is in a wildfire area",
+    "can't get home insurance because of wildfire"
+   ],
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "entry_routes": [
+    "A: a wildfire driven by heat, wind and dry vegetation (started by lightning, power lines or people) approaches → B (embers and flames reach the home or site: starting threat)"
+   ],
+   "note": "Single type. [Subject] An individual or household, or an organization in or near wildland; keep their shields apart. For a fire that starts inside a building, use home_fire or workplace_fire. STOP Rule: wildfires driven by heat, wind and dry vegetation (cannot be controlled). A (a wildfire approaches) → B (embers and flames reach the home or site: starting threat) → C1 (people are trapped: final threat) / C2 (buildings and contents burn) → D (lasting losses: for an organization, business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Clearing leaves and watching the news depend on people and are not shields; non-combustible construction and the zone around the building are.",
+   "structure": {
+    "stop_rule": "Wildfires driven by heat, wind and dry vegetation (cannot be controlled)",
+    "start_threat": "Embers and flames reach the home or site",
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A: a wildfire driven by heat, wind and dry vegetation (started by lightning, power lines or people) approaches": [
+     "[Detection][Individual] Emergency alerts and wildfire alert apps pushed to phones (US: Wireless Emergency Alerts and apps such as Watch Duty; Australia: Emergency Alert and state fire apps; Japan: emergency area mail): Evacuation warnings arrive early enough to leave safely, which breaks the chain to Gate C1."
+    ],
+    "Gate B: embers and flames reach the home or site (starting threat)": [
+     "[Defense][Both] Ember-resistant construction: a Class A roof, ember-resistant vents, non-combustible siding and double-pane tempered windows (US: California Chapter 7A; Australia: AS 3959 bushfire construction): Embers cannot get in or set the building alight, which breaks the chain to Gate C2.",
+     "[Defense][Both] A non-combustible zone around the building (gravel, paving and no plants or wood within about 1.5 m, US: Zone 0): Embers landing next to the walls find nothing to burn, which breaks the chain to Gate C2.",
+     "[Defense][Both] Exterior sprinklers on the roof and walls with their own water supply and pump: Roof and walls are kept wet as the fire passes, even without mains water or power, which breaks the chain to Gate C2.",
+     "[Defense][Organization] A bushfire refuge or fire-rated shelter room on remote sites (Australia: private bushfire shelters to AS 5414 or equivalent): Staff who cannot leave in time have a protected place to wait, which breaks the chain to Gate C1."
+    ],
+    "Gate C2: buildings and contents burn": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
+    "(via Gate D) [Recovery][Both] Home or commercial property insurance with wildfire cover, and the insurer of last resort where private cover is refused (US: state FAIR Plans such as the California FAIR Plan; Australia: home and contents insurance): Rebuilding and, for organizations, lost income are paid."
+   ],
+   "last_checked": "2026-12-06 14:30"
   }
  }
 };

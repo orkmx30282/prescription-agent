@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (volcanoes, extreme weather, wildfires)
+
+- Added volcanic_eruption, extreme_weather (heat waves, cold snaps, heavy snow, drought) and wildfire, each for individuals and organizations. The knowledge base now has 52 non-medical categories. The get_category tool no longer lists every category id in its schema (the draw tool still does), which keeps each model call under the 16,000-character budget as categories grow.
+
 ## 2026-12-06 (country hints)
 
 - The assistant never asks for a country; when the worry shows one (a place, currency, agency or law), it names that country's programs first in its reply, while shields stay word for word. Cooling-off and platform-removal shields now list UK, EU and US equivalents beside Japan's.
