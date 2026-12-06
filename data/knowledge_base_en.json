@@ -3373,7 +3373,9 @@
         "passengers abusing cabin crew",
         "unruly passengers",
         "violence against train staff",
-        "angry passengers after a cancelled flight"
+        "angry passengers after a cancelled flight",
+        "abuse of airport ground staff",
+        "angry passengers at the check-in counter"
       ],
       "stop_rule_type": "single",
       "max_depth": "D",
@@ -3382,7 +3384,7 @@
         "A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff → B (staff are threatened or attacked: starting threat)",
         "A2: a passenger on a plane, train, bus or ship becomes abusive or violent toward crew, often when a trip is delayed, diverted or cancelled → B (staff are threatened or attacked: starting threat)"
       ],
-      "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, school, local government office or call centre, or a transport operator such as an airline or railway. For harassment by bosses or colleagues, use workplace_harassment; for sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A1 (customers, patients or visitors at a site) or A2 (passengers on a plane, train, bus or ship) → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: closure of the site). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are. In Japan, employers must take measures against customer harassment from 1 October 2026 (policies and consultation desks, which are not shields). Draw only the route the worry describes: A2 for crew on board a plane, train, bus or ship, A1 otherwise. On board, staff cannot leave, so for A2 leave out the counter, screen and phone-system shields of Gate A1.",
+      "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, school, local government office or call centre, or a transport operator such as an airline or railway. For harassment by bosses or colleagues, use workplace_harassment; for sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A1 (customers, patients or visitors at a site) or A2 (passengers on a plane, train, bus or ship) → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: a site closes or a route stops). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are. In Japan, employers must take measures against customer harassment from 1 October 2026 (policies and consultation desks, which are not shields). Draw only the route the worry describes: A2 for crew on board a plane, train, bus or ship, A1 otherwise. Ground staff at airports, stations and ports are A1; when their customers are angry about a delayed, diverted or cancelled trip, include the automatic rebooking shield of Gate A1. On board, staff cannot leave, so for A2 leave out the counter, screen and phone-system shields of Gate A1. Use the panic-button shield for A1 and the on-board alarm shield for A2.",
       "structure": {
         "stop_rule": "People who abuse or attack staff (cannot be controlled)",
         "start_threat": "Staff are threatened or attacked",
@@ -3392,14 +3394,16 @@
         "Gate A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff": [
           "[Deterrence][Organization] Counters and reception desks designed with a safe distance or screen and a staff-only exit, and access control to back offices: An angry visitor cannot reach staff, and staff can leave, which breaks the chain to Gate B.",
           "[Deterrence][Organization] Visible cameras and body cameras with notices, and call recording with an announcement at the start of each call: People know they are recorded, which deters abuse and breaks the chain to Gate B.",
-          "[Deterrence][Organization] Phone and chat systems that end a call after a set time or when abuse is flagged, with automated replies for repeat abusers: Abusive callers cannot hold staff on the line, which breaks the chain to Gate B."
+          "[Deterrence][Organization] Phone and chat systems that end a call after a set time or when abuse is flagged, with automated replies for repeat abusers: Abusive callers cannot hold staff on the line, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Automatic rebooking and notices sent to every passenger's phone when a trip is delayed, diverted or cancelled (transport operators): Passengers get a new plan without queuing at the counter, which removes a main trigger of anger and breaks the chain to Gate B."
         ],
         "Gate A2: a passenger on a plane, train, bus or ship becomes abusive or violent toward crew, often when a trip is delayed, diverted or cancelled": [
           "[Deterrence][Organization] Legal penalties for disrupting crew, announced on board (Japan: the Civil Aeronautics Act lets the captain order a passenger to stop, and ignoring the order can lead to a fine of up to 500,000 yen; US: FAA civil penalties per violation): Passengers know abuse has legal consequences, which breaks the chain to Gate B.",
           "[Deterrence][Organization] Automatic rebooking and notices sent to every passenger's phone when a trip is diverted or cancelled: Passengers get a new plan without queuing at crew, which removes a main trigger of anger and breaks the chain to Gate B."
         ],
         "Gate B: staff are threatened or attacked (starting threat)": [
-          "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police: Help comes at once without anyone having to make a call, which breaks the chain to Gate C1."
+          "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police (on a site): Help comes at once without anyone having to make a call, which breaks the chain to Gate C1.",
+          "[Detection][Organization] On-board alarms that reach the flight deck, driver or control centre at a press, with police waiting at the next stop (on board): Help is arranged at once, which breaks the chain to Gate C1."
         ],
         "Gate C2: staff leave and the organization is held liable": []
       },

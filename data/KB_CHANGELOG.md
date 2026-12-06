@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (violence toward transport crew, on-board alarm)
+
+- workplace_violence: an on-board alarm shield (to the flight deck, driver or control centre, with police at the next stop) replaces desk panic buttons on route A2, and Gate D now reads 'a site closes or a route stops'. Ground staff at airports, stations and ports follow route A1, with the automatic rebooking shield when customers are angry about a disrupted trip.
+
 ## 2026-12-06 (violence toward transport crew)
 
 - workplace_violence: new route A2 for passengers who abuse crew on planes, trains, buses or ships, often when a trip is disrupted. Shields: legal penalties for disrupting crew announced on board (Japan's Civil Aeronautics Act: the captain's order and a fine of up to 500,000 yen; FAA civil penalties in the US), and automatic rebooking with notices to every passenger's phone. Counter and phone-system shields are left out on board.
