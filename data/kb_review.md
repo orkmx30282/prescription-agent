@@ -65,6 +65,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | payment_outage | 2026-12-06 | 0 | 90 | no | 2 / 4 |
 | product_recall | 2026-12-06 | 0 | 90 | no | 2 / 6 |
 | workplace_violence | 2026-12-06 | 0 | 90 | no | 1 / 6 |
+| workplace_harassment | 2026-12-06 | 0 | 90 | no | 3 / 8 |
 | school_safety | 2026-12-06 | 0 | 90 | no | 1 / 7 |
 | job_loss | 2026-12-06 | 0 | 90 | no | 3 / 5 |
 | cost_of_living | 2026-12-06 | 0 | 90 | no | 6 / 10 |

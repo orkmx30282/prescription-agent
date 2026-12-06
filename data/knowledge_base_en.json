@@ -1903,7 +1903,7 @@
         ]
       },
       "worst_case_shields": [
-        "(via Gate D1) [Recovery][Individual] Refunds for unauthorized bank transfers and card charges (US: Regulation E and the Fair Credit Billing Act; UK: bank and card fraud refunds; Japan: banks' compensation for unauthorized internet banking transfers): Money taken from accounts is refunded under the rules.",
+        "(via Gate D1) [Recovery][Individual] Refunds for unauthorized bank transfers and card charges (US: Regulation E and the Fair Credit Billing Act; UK: bank and card fraud refunds; Japan: banks' compensation for unauthorized internet banking transfers): Money taken from accounts is refunded under the rules. Limit: in Japan, when money was taken through malware or phishing, each bank decides case by case.",
         "(via Gate D1) [Recovery][Organization] Cyber insurance with incident response services: Investigation, recovery and losses are covered.",
         "(via Gate D2) [Recovery][Individual] Factory reset and restore from a backup made before the infection (iPhone or Android backup, Windows reset): The malware is removed and the device can be used safely again."
       ],
@@ -3211,7 +3211,7 @@
       },
       "key_shields": {
         "Gate A1: drinking water is contaminated (lead pipes, PFAS, bacteria, chemicals)": [
-          "[Defense][Both] A certified point-of-use or whole-house water filter for the pollutant concerned (US and elsewhere: NSF/ANSI 53 for lead, NSF/ANSI 53 or 58 for PFAS), with replacement cartridges on subscription: Water at the tap is filtered before anyone drinks it, which breaks the chain to Gate B.",
+          "[Defense][Both] A certified point-of-use or whole-house water filter for the pollutant concerned (US and elsewhere: NSF/ANSI 53 for lead, NSF/ANSI 53 or 58 for PFAS), with replacement cartridges on subscription: Water at the tap is filtered before anyone drinks it, which breaks the chain to Gate B. Limit: PFAS certifications mainly cover PFOA and PFOS.",
           "[Deterrence][Both] Replacing lead service lines and lead plumbing (US: lead service line replacement programs under the Lead and Copper Rule): There is no lead in the pipes to leach into the water, which breaks the chain to Gate B."
         ],
         "Gate A2: outdoor air is polluted (traffic, industry, wildfire smoke) or radon builds up indoors": [
@@ -3377,7 +3377,7 @@
       "entry_routes": [
         "A: a customer, patient, visitor or intruder becomes abusive or violent toward staff → B (staff are threatened or attacked: starting threat)"
       ],
-      "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, school, local government office or call centre. For sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: closure of the site). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are.",
+      "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, school, local government office or call centre. For harassment by bosses or colleagues, use workplace_harassment; for sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: closure of the site). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are. In Japan, employers must take measures against customer harassment from 1 October 2026 (policies and consultation desks, which are not shields).",
       "structure": {
         "stop_rule": "People who abuse or attack staff (cannot be controlled)",
         "start_threat": "Staff are threatened or attacked",
@@ -3399,6 +3399,49 @@
         "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Claims from staff are paid within the policy."
       ],
       "last_checked": "2026-12-06 15:30"
+    },
+    "workplace_harassment": {
+      "keywords": [
+        "power harassment",
+        "my boss shouts at me",
+        "bullied by my manager",
+        "harassment at work",
+        "workplace bullying",
+        "harassed for taking maternity leave",
+        "pawahara",
+        "matahara",
+        "our company has a harassment problem",
+        "abusive supervisor",
+        "excluded by colleagues"
+      ],
+      "stop_rule_type": "single",
+      "max_depth": "D",
+      "entry_routes": [
+        "A: a boss or colleague harasses someone (abusive words, isolation, impossible demands, or pressure over pregnancy, childcare or care leave) → B (the harassment goes on unseen and unchecked: starting threat)"
+      ],
+      "note": "Single type. [Subject] An individual who is harassed at work, or an organization as an employer; keep their shields apart. For abuse by customers, use workplace_violence; for sexual harassment, see sexual_offence; for bullying at school, use bullying. STOP Rule: people at work who abuse their position or relationships to harass others (cannot be controlled). Never use 'the person being too sensitive' or 'a weak personality' as the STOP Rule. A → B (the harassment goes on unseen and unchecked: starting threat) → C1 (the person can no longer work: sick leave or resignation) → D1 (the person loses income) / C2 (staff leave and the organization is held liable) → D2 (the organization pays claims and loses trust). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Policies, training, consultation desks and keeping a diary depend on people and are not shields; automatic recording, retained logs and HR rules built into systems are. Recording or notes made by the person each time are not shields; in the reply, outside the prescription, mention that they help the recovery shields work, that secretly recording one's own conversations at work is in principle accepted as evidence in civil cases in Japan, and that some countries and US states require everyone's consent. In Japan, employers must take measures against power harassment, and against customer harassment from 1 October 2026; these duties are policies and desks, not shields.",
+      "structure": {
+        "stop_rule": "People at work who abuse their position or relationships to harass others (cannot be controlled)",
+        "start_threat": "The harassment goes on unseen and unchecked",
+        "threat_chain": "A → B (starting threat) → C1 → D1 / C2 → D2"
+      },
+      "key_shields": {
+        "Gate A: a boss or colleague harasses someone (abusive words, isolation, impossible demands, or pressure over pregnancy, childcare or care leave)": [
+          "[Deterrence][Organization] Automatic recording of calls and online meetings with a notice, and work chat and email kept where users cannot delete them (journaling or legal hold): What is said is on record and everyone knows it, which deters abuse and breaks the chain to Gate B.",
+          "[Detection][Organization] Automatic detection of abusive language in work chat and email, with alerts sent to a team outside the line management: Repeated abuse is flagged without anyone having to come forward, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Evaluations, transfers and dismissals that one manager cannot decide alone (several reviewers and HR approval built into the HR system): A harasser cannot use ratings or transfers as a weapon, which breaks the chain to Gate B.",
+          "[Detection][Individual] A safety app that starts recording on its own when it detects shouting or abusive words, used only where recording is lawful and only for conversations the person takes part in: Repeated abuse is recorded without the person having to start it, which breaks the chain to Gate B. Limit: detection is not certain, and such apps are not available on every phone or in every country."
+        ],
+        "Gate C1: the person can no longer work (sick leave or resignation)": [
+          "[Recovery][Individual] Workers' compensation and sick pay for illness caused by work (Japan: workers' accident compensation, whose criteria for mental illness have listed power harassment since 2020, and the health insurance injury and sickness allowance; UK: Statutory Sick Pay): Part of the lost income is paid, which breaks the chain to Gate D1.",
+          "[Recovery][Individual] Unemployment benefit on better terms when the person leaves because of harassment (Japan: a person who left because of repeated harassment by a boss or colleagues is a specified qualified recipient, with no waiting period and possibly more benefit days): Income continues while looking for work, which breaks the chain to Gate D1."
+        ]
+      },
+      "worst_case_shields": [
+        "(via Gate D1) [Recovery][Individual] Legal costs insurance and free or low-cost dispute resolution (Japan: lawyer-fee insurance and the labour bureau's mediation; UK: Acas early conciliation): Damages and settlements can be pursued without large legal costs.",
+        "(via Gate D2) [Recovery][Organization] Employment practices liability insurance covering harassment claims: Damages and defence costs are paid within the policy."
+      ],
+      "last_checked": "2026-12-06"
     },
     "school_safety": {
       "keywords": [
