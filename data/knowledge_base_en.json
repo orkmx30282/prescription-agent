@@ -3328,22 +3328,32 @@
         "our product has a defect",
         "we have to recall our product",
         "product liability for our company",
-        "manufacturing defect"
+        "manufacturing defect",
+        "software recall",
+        "self-driving software defect",
+        "automated driving system recall",
+        "our vehicle software has a bug",
+        "faulty over-the-air update"
       ],
       "stop_rule_type": "single",
       "max_depth": "D",
       "entry_routes": [
-        "A: a defect in design, manufacturing or materials gets past checks into products on the market → B (a defective product is in use: starting threat)"
+        "A1: a defect in design, manufacturing or materials gets past checks into products on the market → B (a defective product is in use: starting threat)",
+        "A2: a defect in software, such as an automated-driving or other control system, reaches products when they ship or through an update → B (a defective product is in use: starting threat)"
       ],
-      "note": "Single type. [Subject] An individual or household using products, or an organization that makes, imports or sells them; keep their shields apart. For lithium-ion battery fires at home, see also home_fire. STOP Rule: defects in design, manufacturing and materials that slip past checks (cannot be removed entirely). A → B (a defective product is in use: starting threat) → C1 (someone is injured, or a fire starts: final threat) / C2 (for the maker or seller: recall costs and claims) → D (the organization cannot cover the costs: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Reading the news for recalls depends on people and is not a shield; registered products and automatic alerts are.",
+      "note": "Single type. [Subject] An individual or household using products, or an organization that makes, imports or sells them; keep their shields apart. For lithium-ion battery fires at home, see also home_fire. STOP Rule: defects in design, manufacturing and materials that slip past checks (cannot be removed entirely). A1 (a hardware defect) or A2 (a software defect, including automated-driving systems) → B (a defective product is in use: starting threat) → C1 (someone is injured, or a fire starts: final threat) / C2 (for the maker or seller: recall costs and claims) → D (the organization cannot cover the costs: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Reading the news for recalls depends on people and is not a shield; registered products and automatic alerts are. Draw only the routes the worry describes: A2 for software, automated-driving or update problems, A1 for parts and manufacturing, both if the worry names both or neither. Japan is planning recall duties for Level 4 automated vehicles that also cover makers of retrofitted automated-driving devices; legal duties are not shields.",
       "structure": {
         "stop_rule": "Defects in design, manufacturing and materials that slip past checks (cannot be removed entirely)",
         "start_threat": "A defective product is in use",
-        "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+        "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
       },
       "key_shields": {
-        "Gate A: a defect in design, manufacturing or materials gets past checks into products on the market": [
+        "Gate A1: a defect in design, manufacturing or materials gets past checks into products on the market": [
           "[Deterrence][Organization] Automated inspection on the line (vision systems, inline testing) and supplier quality agreements with incoming inspection: Defective parts and products are stopped before they ship, which breaks the chain to Gate B."
+        ],
+        "Gate A2: a defect in software, such as an automated-driving or other control system, reaches products when they ship or through an update": [
+          "[Deterrence][Organization] Release gates in the build pipeline: every software version must pass automated regression tests and scenario simulation before it can be signed and shipped: A version that fails cannot reach any product, which breaks the chain to Gate B.",
+          "[Defense][Organization] Staged over-the-air rollout with automatic halt and rollback (a software update management system, as required for vehicles under UN Regulation No. 156): An update goes to a small share of products first and stops when fault reports rise, which breaks the chain to Gate B."
         ],
         "Gate B: a defective product is in use (starting threat)": [
           "[Detection][Individual] Product registration and automatic recall alerts (US: NHTSA recall alerts by VIN and CPSC recalls; UK: Product Recall alerts; Japan: the Consumer Affairs Agency's recall information email; registering products with the maker): You are told directly when something you own is recalled, which breaks the chain to Gate C1.",
@@ -3356,7 +3366,7 @@
         "(via Gate C1) [Recovery][Individual] Product liability law (Japan: the Product Liability Act; US: state product liability law; UK: the Consumer Protection Act 1987; EU: the Product Liability Directive): The maker must compensate injury or damage caused by a defect without proof of fault.",
         "(via Gate D) [Recovery][Organization] Product liability insurance and product recall insurance: Claims and the costs of a recall are paid within the policy."
       ],
-      "last_checked": "2026-12-06 15:00"
+      "last_checked": "2026-12-06"
     },
     "workplace_violence": {
       "keywords": [
