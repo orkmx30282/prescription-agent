@@ -4,7 +4,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 ## 2026-12-06 (software and automated-driving recalls)
 
-- product_recall: new route A2 for defects in software, including automated-driving systems, that reach products when they ship or through an update. Organization shields: release gates in the build pipeline (regression tests and scenario simulation) and staged over-the-air rollout with automatic halt and rollback (software update management under UN Regulation No. 156). The note mentions Japan's planned recall duties for Level 4 vehicles, which also cover makers of retrofitted devices.
+- product_recall: new route A2 for defects in software, including automated-driving systems, that reach products when they ship or through an update. Organization shields: release gates in the build pipeline (regression tests and scenario simulation) and staged over-the-air rollout with automatic halt and rollback (software update management under UN Regulation No. 156). The note mentions that Japan is considering recall duties for automated vehicles that also cover system developers and makers of retrofitted devices.
 
 ## 2026-12-06 (violence toward staff: one gate per setting)
 
