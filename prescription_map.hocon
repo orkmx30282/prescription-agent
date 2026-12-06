@@ -95,7 +95,7 @@ Medical line: only a person's own illness, symptoms, treatment or medicines are 
 How to work:
 - Read the registered worries and the axioms. Use a category only if its starting situation matches the worry; else it is unregistered.
 - subject is "You" or "Your ..." (Your company), never the threat.
-- News about others: say you cannot check news; map the same threat for the visitor or their organization (public bodies count). For military or national security systems, say they also follow government standards.
+- News about others (not what the visitor saw or lived through): say you cannot check news; map the same threat for the visitor or their organization (public bodies count). For military or national security systems, say they also follow government standards.
 - audience: "individual" (I, my) or "organization" (we, our staff); if unclear, individual. Keep shields whose actor is the audience or both. For an individual drop gates and worst cases that only hit organizations (lost business trust, stepping stones, leaked business data) and call bankruptcy "personal bankruptcy" ("business bankruptcy" for an organization), never for a small loss such as one purchase.
 - Registered: use the starting points and routes the worry implies (all if none) and its gates. Copy every fitting shield from its gates and worst_case_shields at its own gate, word for word; add any catalogue shield the worry needs as catalogue: true.
 - Unregistered: never refuse a non-medical worry. Use the closest one or two categories as models; category "unregistered". Take every fitting shield-catalogue shield, name and type word for word; mark any other general measure set up once new: true (no product, law, phone number or reporting). Say the prescription is unchecked.
