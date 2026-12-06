@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (transport, nuclear, pollution, sexual offences, payments, recalls)
+
+- Added public_transport_accident (rail, air and sea; passengers and operators), nuclear_accident, environmental_pollution, sexual_offence (individuals and organizations, with no victim-blaming), payment_outage and product_recall. The knowledge base now has 58 non-medical categories.
+
 ## 2026-12-06 (volcanoes, extreme weather, wildfires)
 
 - Added volcanic_eruption, extreme_weather (heat waves, cold snaps, heavy snow, drought) and wildfire, each for individuals and organizations. The knowledge base now has 52 non-medical categories. The get_category tool no longer lists every category id in its schema (the draw tool still does), which keeps each model call under the 16,000-character budget as categories grow.
