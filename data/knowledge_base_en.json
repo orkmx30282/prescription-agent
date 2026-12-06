@@ -2439,6 +2439,64 @@
         "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Damages awarded for a serious workplace accident are paid within the policy, so the organization is not ruined by one claim."
       ],
       "last_checked": "2026-12-06 12:30"
+    },
+    "care_safety": {
+      "keywords": [
+        "medication error at our hospital",
+        "wrong drug given to a patient",
+        "patient safety for our hospital",
+        "infusion pump error",
+        "ventilator failure",
+        "patient fell in our hospital",
+        "resident fell in our care home",
+        "wrong patient surgery",
+        "specimen mix-up",
+        "retained surgical item",
+        "care home safety",
+        "our clinic's safety management"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "organization",
+      "entry_routes": [
+        "A1: the wrong drug, dose or patient at the moment medication is prescribed or given → B (a patient is harmed in care: starting threat)",
+        "A2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors) → B",
+        "A3: a frail patient or resident gets up alone, falls or wanders off → B",
+        "A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery → B"
+      ],
+      "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A4 converge on B (a patient is harmed in care: starting threat). B → C1 (the patient dies or is left with lasting harm: final threat); B → C2 (the organization is held liable and loses trust) → D (the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning that the system enforces, hard limits in devices and sensors are. Reporting is not a shield.",
+      "structure": {
+        "stop_rule": "The hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely",
+        "start_threat": "A patient is harmed in care",
+        "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D"
+      },
+      "key_shields": {
+        "Gate A1: the wrong drug, dose or patient at the moment medication is prescribed or given": [
+          "[Deterrence][Organization] Barcode medication administration (the patient's wristband and the drug are scanned, and the record cannot be completed without a match): A wrong patient, drug or dose is stopped at the bedside, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Electronic prescribing with dose-range, allergy and interaction checks, and automated dispensing cabinets: An out-of-range dose or a drug the patient is allergic to is blocked when prescribed, and only the ordered drug is released, which breaks the chain to Gate B."
+        ],
+        "Gate A2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)": [
+          "[Deterrence][Organization] Smart infusion pumps with a drug library and hard dose limits, preferably linked to the electronic record: A rate or dose outside the safe range cannot be started, which breaks the chain to Gate B.",
+          "[Detection][Organization] Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered, and preventive maintenance under contract: A device fault or a patient's alarm reaches someone at once, and devices are serviced before they fail, which breaks the chain to Gate B."
+        ],
+        "Gate A3: a frail patient or resident gets up alone, falls or wanders off": [
+          "[Detection][Organization] Bed- and chair-exit sensors or monitoring cameras that alert staff, and door sensors for residents who may wander: Staff are called as soon as a patient starts to get up or leaves, which breaks the chain to Gate B.",
+          "[Defense][Organization] Low beds, floor mats beside beds, handrails and slip-resistant floors: A fall from bed or on the floor causes far less harm, which breaks the chain to Gate B."
+        ],
+        "Gate A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery": [
+          "[Deterrence][Organization] Barcode labels printed at the bedside for specimens, and patient identity scanned before tests and procedures: A specimen or procedure cannot be matched to the wrong patient, which breaks the chain to Gate B.",
+          "[Detection][Organization] RFID- or barcode-tagged surgical sponges with an automated count: A sponge left in the patient is detected before the wound is closed, which breaks the chain to Gate B."
+        ],
+        "Gate B: a patient is harmed in care (starting threat)": [
+          "[Detection][Organization] Early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate C1."
+        ],
+        "Gate C2: the organization is held liable and loses trust": []
+      },
+      "worst_case_shields": [
+        "(via Gate C1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid.",
+        "(via Gate D) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
+      ],
+      "last_checked": "2026-12-06 13:00"
     }
   }
 }

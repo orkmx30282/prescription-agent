@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (patient safety in hospitals and care homes)
+
+- Added care_safety (medication errors, device settings and failures, falls and wandering, wrong patient or specimen and retained items; hospitals, clinics, pharmacies and care homes as organizations, not medical advice to a person). Shields: barcode medication administration, electronic prescribing checks and dispensing cabinets, smart infusion pumps, alarm management and device maintenance, bed-exit and door sensors, low beds and floor mats, bedside specimen labels, tagged sponge counts, automatic early warning scores; worst cases: medical liability insurance and high-limit liability cover. The knowledge base now has 42 non-medical categories.
+
 ## 2026-12-06 (workplace accidents)
 
 - Added workplace_injury (falls from height, machinery, falling loads and forklifts, electric shock, harmful substances, heat and long hours; organizations as employers). Shields: fixed edge protection and guardrail-first scaffolding, work platforms instead of ladders, machine guards, interlocks and light curtains, two-hand controls and pull-cord stops, netting and anchored racking, forklift pedestrian detection and crane limiters, earth-leakage breakers and interlocked switchgear, substitution and local exhaust ventilation, fixed gas detectors, heat-stress sensors and cool rest areas, overtime limits enforced by the attendance system, man-down alarms; worst cases: workers' compensation and employer's liability insurance. The knowledge base now has 41 non-medical categories.

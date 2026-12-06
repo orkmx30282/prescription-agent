@@ -73,6 +73,7 @@ export class App {
     home_fire: "Home fire",
     workplace_fire: "Fire at a factory, warehouse, shop or office",
     workplace_injury: "Injury or illness at work",
+    care_safety: "Patient safety in a hospital or care home",
     home_accident: "Accident at home (bath, falls, children)",
     business_disaster: "Natural disaster hitting an organization",
     traffic_accident: "Traffic accident",
