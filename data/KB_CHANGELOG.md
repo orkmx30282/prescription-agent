@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (cyber incidents: full coverage)
+
+- Added malware_infection (information stealers, banking trojans, spyware and botnets; individuals and organizations) and data_leak_org (misdirected email, lost devices and USB sticks, insiders who copy data out; organizations). account_takeover gains route A3: a stolen signed-in session replayed by an attacker, with token protection for organizations. The knowledge base now has 68 non-medical categories.
+
 ## 2026-12-06 (source check, first pass)
 
 - Checked 14 shields that name a law, a date or a standard against official sources; all were correct. sexual_offence and school_safety now give the start date of the Japanese DBS system (25 December 2026). The checks and their sources are listed in the coverage sheet's source-check tab.
