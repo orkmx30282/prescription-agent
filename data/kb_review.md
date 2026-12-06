@@ -40,6 +40,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | account_takeover | 2026-12-06 | 0 | 90 | no | 17 / 23 |
 | malware_infection | 2026-12-06 | 0 | 90 | no | 12 / 17 |
 | data_leak_org | 2026-12-06 | 0 | 90 | no | 3 / 11 |
+| it_vendor_risk | 2026-12-06 | 0 | 365 | no | 0 / 5 |
 | bicycle_theft | 2026-12-06 | 0 | 90 | no | 6 / 10 |
 | home_accident | 2026-12-06 | 0 | 90 | no | 3 / 16 |
 | belongings_theft | 2026-12-06 | 0 | 90 | no | 9 / 12 |

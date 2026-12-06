@@ -1962,6 +1962,49 @@
       ],
       "last_checked": "2026-12-06"
     },
+    "it_vendor_risk": {
+      "keywords": [
+        "attacked through our IT vendor",
+        "our vendor's VPN was hacked",
+        "supply chain attack through a contractor",
+        "the vendor left the firewall open",
+        "outsourced system was breached",
+        "who pays after a cyberattack on a system we outsourced",
+        "our customer is suing us over a breach",
+        "IT vendor liability",
+        "managed service provider breach",
+        "maintenance connection was used by attackers"
+      ],
+      "stop_rule_type": "single",
+      "max_depth": "D",
+      "subject_type": "organization",
+      "entry_routes": [
+        "A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network) → B (attackers are inside the organization's systems: starting threat)",
+        "A2: a system that a vendor built or runs is left with a security gap (firewall rules left at test settings, default or shared passwords, missing updates) → B (attackers are inside the organization's systems: starting threat)"
+      ],
+      "note": "Single type. [Subject] An organization that outsources IT systems, or an IT vendor that builds or runs them for customers; keep their shields apart where the actor differs. For the attack after Gate B (escalation, encryption, extortion), use ransomware; for data leaked by staff mistakes, use data_leak_org. STOP Rule: attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled). Never use 'a careless vendor' as the STOP Rule. A1 (a vendor's maintenance connection) or A2 (a security gap a vendor left) → B (attackers are inside the organization's systems: starting threat) → C (systems stop or personal data leaks) → D1 (the organization bears recovery costs and lost business) / D2 (the vendor pays damages or a settlement to its customer). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry describes: A1 for remote maintenance or a contractor's network, A2 for settings or passwords a vendor left, both if the worry names neither. Checklists, vendor questionnaires and security training depend on people and are not shields; a gateway that controls vendor access, automated configuration scanning and contract terms are. In Japan, Maebashi City sued NTT East over firewall settings in its school network and settled in the appeal court, and the 2022 ransomware attack on Osaka General Medical Center came in through a meal-service contractor's VPN.",
+      "structure": {
+        "stop_rule": "Attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled)",
+        "start_threat": "Attackers are inside the organization's systems",
+        "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2"
+      },
+      "key_shields": {
+        "Gate A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network)": [
+          "[Deterrence][Organization] Vendor access only through the organization's own access gateway, opened for each job with multi-factor sign-in and recorded (zero trust network access or privileged access management), with no always-on vendor VPN: An attacker in the vendor's network finds no open path in, which breaks the chain to Gate B."
+        ],
+        "Gate A2: a system that a vendor built or runs is left with a security gap (firewall rules left at test settings, default or shared passwords, missing updates)": [
+          "[Detection][Organization] Automated scanning of firewall, server and cloud settings (firewall policy analysis, cloud security posture management) that flags open rules, test settings and default passwords: A gap left behind is found and closed, which breaks the chain to Gate B."
+        ],
+        "Gate C: systems stop or personal data leaks": [
+          "[Recovery][Organization] Contracts that set out each side's security duties and the vendor's liability for its part: The organization can recover part of its costs from the vendor, which breaks the chain to Gate D1."
+        ]
+      },
+      "worst_case_shields": [
+        "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
+        "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
+      ],
+      "last_checked": "2026-12-06"
+    },
     "deepfake_scam": {
       "keywords": [
         "deepfake scam",

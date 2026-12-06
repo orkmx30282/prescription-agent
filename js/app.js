@@ -87,6 +87,7 @@ export class App {
     fake_online_shop: "Fake online shop",
     subscription_trap: "Subscription trap",
     malware_infection: "Malware (stolen passwords, spyware, botnets)",
+    it_vendor_risk: "Cyberattacks through IT vendors and contractors",
     data_leak_org: "Data leaks by mistake or by insiders",
     account_takeover: "Account takeover",
     deepfake_scam: "Deepfake scam (cloned voice or face)",

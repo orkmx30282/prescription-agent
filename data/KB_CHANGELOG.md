@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (cyberattacks through IT vendors)
+
+- Added it_vendor_risk (organizations that outsource IT, and IT vendors): attackers coming in through a vendor's maintenance connection (A1) or a gap a vendor left (A2), and who bears the costs. Shields: a gateway that controls vendor access, automated scanning of firewall and cloud settings, contracts that set out security duties and liability, cyber insurance and the vendor's professional liability insurance. Checked against the Osaka General Medical Center report (2023) and Maebashi City's releases on its case against NTT East. The knowledge base now has 70 non-medical categories.
+
 ## 2026-12-06 (product recall: injury route for organizations)
 
 - product_recall: the STOP Rule now names software, and organizations always get Gate C1 (people are hurt) as well as Gate C2 (recall costs), since injury is the main risk of automated-driving systems. Route A2 adds a fail-safe that stops the vehicle or machine safely by itself (a minimal risk manoeuvre) before Gate C1.
