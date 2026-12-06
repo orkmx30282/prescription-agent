@@ -65,8 +65,8 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | workplace_violence | 2026-12-06 | 0 | 90 | no | 1 / 6 |
 | school_safety | 2026-12-06 | 0 | 90 | no | 1 / 7 |
 | job_loss | 2026-12-06 | 0 | 90 | no | 3 / 5 |
-| cost_of_living | 2026-12-06 | 0 | 90 | no | 5 / 7 |
-| business_cost_rise | 2026-12-06 | 0 | 90 | no | 3 / 6 |
+| cost_of_living | 2026-12-06 | 0 | 90 | no | 6 / 10 |
+| business_cost_rise | 2026-12-06 | 0 | 90 | no | 3 / 9 |
 | rental_marketplace_scam | 2026-12-06 | 0 | 90 | no | 4 / 4 |
 | building_equipment | 2026-12-06 | 0 | 90 | no | 1 / 6 |
 | family_care | 2026-12-06 | 0 | 90 | no | 3 / 4 |
