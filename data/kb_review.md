@@ -42,13 +42,13 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | data_leak_org | 2026-12-06 | 0 | 90 | no | 3 / 11 |
 | it_vendor_risk | 2026-12-06 | 0 | 365 | no | 0 / 5 |
 | bicycle_theft | 2026-12-06 | 0 | 90 | no | 6 / 10 |
-| home_accident | 2026-12-06 | 0 | 90 | no | 3 / 16 |
+| home_accident | 2026-12-06 | 0 | 90 | no | 4 / 19 |
 | belongings_theft | 2026-12-06 | 0 | 90 | no | 9 / 12 |
 | business_disaster | 2026-12-06 | 0 | 90 | no | 2 / 14 |
 | fleet_accident | 2026-12-06 | 0 | 90 | no | 6 / 12 |
 | workplace_fire | 2026-12-06 | 0 | 90 | no | 6 / 14 |
 | workplace_injury | 2026-12-06 | 0 | 90 | no | 2 / 14 |
-| care_safety | 2026-12-06 | 0 | 90 | no | 1 / 11 |
+| care_safety | 2026-12-06 | 0 | 90 | no | 1 / 12 |
 | outbreak_business | 2026-12-06 | 0 | 90 | no | 2 / 8 |
 | business_theft | 2026-12-06 | 0 | 90 | no | 3 / 10 |
 | service_outage | 2026-12-06 | 0 | 90 | no | 1 / 8 |
@@ -73,7 +73,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | business_cost_rise | 2026-12-06 | 0 | 90 | no | 3 / 9 |
 | rental_marketplace_scam | 2026-12-06 | 0 | 90 | no | 4 / 4 |
 | building_equipment | 2026-12-06 | 0 | 90 | no | 1 / 6 |
-| family_care | 2026-12-06 | 0 | 90 | no | 3 / 4 |
+| family_care | 2026-12-06 | 0 | 90 | no | 3 / 6 |
 
 ## Shields to check in the categories that are due
 
