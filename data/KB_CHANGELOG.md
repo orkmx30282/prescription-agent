@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (bicycle theft)
+
+- Added bicycle_theft (bikes parked away from home or kept at home, and e-bike batteries and parts; individuals). Shields: rated locks with a frame mount, alarm locks, staffed or locked bike parking, locked storage with an anchor, cameras, battery locks and security fasteners, hidden trackers, registration and marking; worst cases: bicycle theft insurance and e-bike battery theft compensation. The knowledge base now has 35 non-medical categories.
+
 ## 2026-12-05 (four new categories)
 
 - Added account_takeover (credential stuffing and SIM swaps; lockout, money, messages to contacts, and for organizations a route into the company network that continues as ransomware), deepfake_scam (cloned voice or face of a relative; individuals), home_fire (everyday fires from faults, cooking and heating, and neighbouring fires) and traffic_accident (other drivers, the person's own car including driver-assistance software faults, and walking or cycling). The knowledge base now has 34 non-medical categories.

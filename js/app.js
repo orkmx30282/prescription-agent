@@ -48,6 +48,7 @@ export class App {
     money_mule: "Money mule recruitment",
     sns_leakage: "Leaks through social media posts",
     car_theft: "Car theft",
+    bicycle_theft: "Bicycle theft",
     stalker: "Stalking",
     child_safety: "Child safety",
     bullying: "Bullying and cyberbullying",
