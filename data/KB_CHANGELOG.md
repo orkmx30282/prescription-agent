@@ -4,7 +4,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 ## 2026-12-06 (source check, second pass)
 
-- Checked 9 more shields against official sources; all were correct. Two limits were added from the sources: in Japan, refunds for internet banking theft through malware or phishing are decided case by case by each bank (malware_infection), and PFAS filter certifications mainly cover PFOA and PFOS (environmental_pollution).
+- Checked 8 more shields against official sources; none was wrong. Two limits were added from the sources: in Japan, refunds for internet banking theft through malware or phishing are decided case by case by each bank (malware_infection), and PFAS filter certifications mainly cover PFOA and PFOS (environmental_pollution).
 
 ## 2026-12-06 (cyber incidents: full coverage)
 
