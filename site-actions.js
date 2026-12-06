@@ -53,7 +53,7 @@ class SiteActions {
         additionalProperties: false,
         required: ["id"],
         properties: {
-          id: { type: "string", enum: PrescriptionRules.categoryIds(), description: "Category id from website_list_categories." },
+          id: { type: "string", description: "Category id from website_list_categories." },
         },
       },
       execute: (args) => PrescriptionRules.getCategory(args.id),

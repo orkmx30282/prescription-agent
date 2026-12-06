@@ -2,6 +2,35 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (cost of living)
+
+- Added cost_of_living (households facing rising prices, energy costs and interest rates; fixed-price energy contracts, fixed-rate or payment-capped mortgages, automatic emergency savings, public support, borrowing self-exclusion and a legal pause on collection) and business_cost_rise (organizations whose costs outrun their prices; fixed-price contracts, fixed-rate loans, price adjustment clauses, committed credit lines, public emergency finance and business rescue). Neither gives product or investment advice. Both also hold spending shields that work after one setup: lower fixed-cost contracts, payday account splitting with a capped spending card and energy-saving equipment for households; demand controllers, on-site solar or fixed-price PPAs and corporate card limits for organizations. A spending-analysis tool is named in the reply only, outside the map, because it depends on people. Retirement money worries stay in financial_elderly. The knowledge base now has 66 non-medical categories.
+
+## 2026-12-06 (building equipment, family care)
+
+- Added building_equipment (elevators, escalators, automatic doors and mechanical car parks; organizations) and family_care (caring for an ageing relative; public care services, wander alerts, care leave). The knowledge base now has 64 non-medical categories.
+
+## 2026-12-06 (violence at work, schools, job loss, rental and marketplace scams)
+
+- Added workplace_violence (customer harassment and attacks on staff), school_safety (intruders, children left behind, abuse by staff; organizations), job_loss (income loss; public programs and kinds of cover, no product advice) and rental_marketplace_scam. bear_damage now covers Japan and organizations (fencing, waste stations, AI camera alerts). The knowledge base now has 62 non-medical categories.
+
+## 2026-12-06 (transport, nuclear, pollution, sexual offences, payments, recalls)
+
+- Added public_transport_accident (rail, air and sea; passengers and operators), nuclear_accident, environmental_pollution, sexual_offence (individuals and organizations, with no victim-blaming), payment_outage and product_recall. The knowledge base now has 58 non-medical categories.
+
+## 2026-12-06 (volcanoes, extreme weather, wildfires)
+
+- Added volcanic_eruption, extreme_weather (heat waves, cold snaps, heavy snow, drought) and wildfire, each for individuals and organizations. The knowledge base now has 52 non-medical categories. The get_category tool no longer lists every category id in its schema (the draw tool still does), which keeps each model call under the 16,000-character budget as categories grow.
+
+## 2026-12-06 (country hints)
+
+- The assistant never asks for a country; when the worry shows one (a place, currency, agency or law), it names that country's programs first in its reply, while shields stay word for word. Cooling-off and platform-removal shields now list UK, EU and US equivalents beside Japan's.
+
+## 2026-12-06 (defamation, fake jobs, embezzlement, network outages)
+
+- Added online_defamation (false or abusive posts and impersonation accounts; individuals and organizations), fake_job_scam (fake jobs, side jobs and task scams; individuals), embezzlement (insider payment, payroll, cash and expense fraud; organizations) and comms_outage (carrier and internet outages; individuals and organizations, with JAPAN Roaming and no consumer backup lines). The knowledge base now has 49 non-medical categories.
+- The site no longer refuses a knowledge-base shield because its name contains a word such as "education" (bullying's shields name education departments); invented shields are still checked.
+
 ## 2026-12-06 (medical line)
 
 - The assistant's instructions now say that only a person's own illness, symptoms, treatment or medicines are medical, with "Our hospital wants to prevent medication errors" as an example of a worry to build with care_safety. The greeting and the knowledge-base note say the same.
