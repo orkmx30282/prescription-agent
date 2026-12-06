@@ -3152,7 +3152,8 @@ export const KB = {
     ],
     "Gate A2: a defect in software, such as an automated-driving or other control system, reaches products when they ship or through an update": [
      "[Deterrence][Organization] Release gates in the build pipeline: every software version must pass automated regression tests and scenario simulation before it can be signed and shipped: A version that fails cannot reach any product, which breaks the chain to Gate B.",
-     "[Defense][Organization] Staged over-the-air rollout with automatic halt and rollback (a software update management system, as required for vehicles under UN Regulation No. 156): An update goes to a small share of products first and stops when fault reports rise, which breaks the chain to Gate B."
+     "[Defense][Organization] Staged over-the-air rollout with automatic halt and rollback (a software update management system, as required for vehicles under UN Regulation No. 156): An update goes to a small share of products first and stops when fault reports rise, which breaks the chain to Gate B.",
+     "[Defense][Organization] A fail-safe that brings the vehicle or machine to a safe stop by itself when the system detects a fault or leaves its operating conditions (a minimal risk manoeuvre, as automated-driving safety standards require): A software fault ends in a controlled stop instead of a crash, which breaks the chain to Gate C1."
     ],
     "Gate B: a defective product is in use (starting threat)": [
      "[Detection][Individual] Product registration and automatic recall alerts (US: NHTSA recall alerts by VIN and CPSC recalls; UK: Product Recall alerts; Japan: the Consumer Affairs Agency's recall information email; registering products with the maker): You are told directly when something you own is recalled, which breaks the chain to Gate C1.",

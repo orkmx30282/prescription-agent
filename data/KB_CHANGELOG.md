@@ -4,7 +4,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 ## 2026-12-06 (product recall: injury route for organizations)
 
-- product_recall: the STOP Rule now names software, and organizations always get Gate C1 (people are hurt) as well as Gate C2 (recall costs), since injury is the main risk of automated-driving systems.
+- product_recall: the STOP Rule now names software, and organizations always get Gate C1 (people are hurt) as well as Gate C2 (recall costs), since injury is the main risk of automated-driving systems. Route A2 adds a fail-safe that stops the vehicle or machine safely by itself (a minimal risk manoeuvre) before Gate C1.
 
 ## 2026-12-06 (software and automated-driving recalls)
 
