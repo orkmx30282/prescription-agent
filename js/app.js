@@ -70,6 +70,7 @@ export class App {
     sexual_offence: "Sexual harassment or assault",
     payment_outage: "Bank or payment system outage",
     product_recall: "Defective or recalled product",
+    workplace_harassment: "Harassment by bosses or colleagues",
     workplace_violence: "Violence or abuse toward staff",
     school_safety: "Child safety at a school or nursery",
     job_loss: "Losing a job or income",

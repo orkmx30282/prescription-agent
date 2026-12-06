@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (harassment at work)
+
+- Added workplace_harassment (power harassment, harassment over pregnancy, childcare or care leave, and bullying among colleagues; individuals and organizations). Organization shields record and keep what is said, flag abusive language and stop one manager deciding ratings or transfers alone; individual shields are an automatic recording app (where lawful), workers' compensation and sick pay, better unemployment terms, and low-cost dispute resolution. Recording done by hand is named in the reply only. workplace_violence now points to it and notes Japan's customer harassment duty from 1 October 2026. The knowledge base now has 69 non-medical categories.
+
 ## 2026-12-06 (source check, second pass)
 
 - Checked 8 more shields against official sources; none was wrong. Two limits were added from the sources: in Japan, refunds for internet banking theft through malware or phishing are decided case by case by each bank (malware_infection), and PFAS filter certifications mainly cover PFOA and PFOS (environmental_pollution).
