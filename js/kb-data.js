@@ -2947,7 +2947,7 @@ export const KB = {
      "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C."
     ],
     "Gate A3: offenders inside an organization (a workplace, school, club or care setting) who use their position or private spaces": [
-     "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system from 2026; UK: DBS checks; US: state background checks): People with sexual offence records cannot be placed in these roles, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system, from 25 December 2026; UK: DBS checks; US: state background checks): People with sexual offence records cannot be placed in these roles, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Rooms designed so no one is out of sight (glass panels in doors, cameras in corridors, door access logs): Private spaces where offences happen are removed, which breaks the chain to Gate B."
     ],
     "Gate B: a sexual offence happens (starting threat)": [
@@ -3117,7 +3117,7 @@ export const KB = {
      "[Detection][Organization] Child-left-behind alarms on buses (a button at the back that the driver must press, or a seat sensor), and gate sensors that alert staff when a door to the street opens (Japan: safety devices required on nursery buses since 2023): A child left on a bus or leaving the grounds is noticed at once, which breaks the chain to Gate B."
     ],
     "Gate A3: a staff member or volunteer abuses a child": [
-     "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system from 2026; UK: enhanced DBS checks; US: state background checks): People with records of offences against children cannot be placed with them, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system, from 25 December 2026; UK: enhanced DBS checks; US: state background checks): People with records of offences against children cannot be placed with them, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Rooms designed so no adult is alone with a child out of sight (glass panels in doors, open-plan spaces, cameras in corridors): The private spaces where abuse happens are removed, which breaks the chain to Gate B."
     ],
     "Gate B: a child is harmed or goes missing in the organization's care (starting threat)": []

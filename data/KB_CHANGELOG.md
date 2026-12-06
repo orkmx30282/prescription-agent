@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (source check, first pass)
+
+- Checked 18 shields that name a law, a date or a standard against official sources; all were correct. sexual_offence and school_safety now give the start date of the Japanese DBS system (25 December 2026). The checks and their sources are listed in the coverage sheet's source-check tab.
+
 ## 2026-12-06 (cost of living)
 
 - Added cost_of_living (households facing rising prices, energy costs and interest rates; fixed-price energy contracts, fixed-rate or payment-capped mortgages, automatic emergency savings, public support, borrowing self-exclusion and a legal pause on collection) and business_cost_rise (organizations whose costs outrun their prices; fixed-price contracts, fixed-rate loans, price adjustment clauses, committed credit lines, public emergency finance and business rescue). Neither gives product or investment advice. Both also hold spending shields that work after one setup: lower fixed-cost contracts, payday account splitting with a capped spending card and energy-saving equipment for households; demand controllers, on-site solar or fixed-price PPAs and corporate card limits for organizations. A spending-analysis tool is named in the reply only, outside the map, because it depends on people. Retirement money worries stay in financial_elderly. The knowledge base now has 66 non-medical categories. Two organization shields were shortened so that models copy them exactly, and currency forwards and interest rate swaps were left out as closer to financial advice.
