@@ -26,7 +26,6 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | doorstep_scam | 2026-11-28 | 8 | 90 | no | 6 / 10 |
 | financial_elderly | 2026-11-28 | 8 | 90 | no | 5 / 6 |
 | animal_disease | 2026-11-28 | 8 | 90 | no | 3 / 11 |
-| bear_damage | 2026-11-28 | 8 | 90 | no | 1 / 5 |
 | natural_disaster | 2026-11-28 | 8 | 90 | no | 4 / 5 |
 | storm_wind | 2026-11-28 | 8 | 90 | no | 5 / 12 |
 | storm_flood | 2026-11-28 | 8 | 90 | no | 7 / 9 |
@@ -38,6 +37,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | deepfake_scam | 2026-12-05 | 1 | 90 | no | 8 / 11 |
 | home_fire | 2026-12-05 | 1 | 90 | no | 6 / 13 |
 | traffic_accident | 2026-12-05 | 1 | 90 | no | 3 / 11 |
+| bear_damage | 2026-12-06 | 0 | 90 | no | 1 / 7 |
 | bicycle_theft | 2026-12-06 | 0 | 90 | no | 6 / 10 |
 | home_accident | 2026-12-06 | 0 | 90 | no | 3 / 16 |
 | belongings_theft | 2026-12-06 | 0 | 90 | no | 9 / 12 |
@@ -62,6 +62,10 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | sexual_offence | 2026-12-06 | 0 | 90 | no | 4 / 8 |
 | payment_outage | 2026-12-06 | 0 | 90 | no | 2 / 4 |
 | product_recall | 2026-12-06 | 0 | 90 | no | 2 / 6 |
+| workplace_violence | 2026-12-06 | 0 | 90 | no | 1 / 6 |
+| school_safety | 2026-12-06 | 0 | 90 | no | 1 / 7 |
+| job_loss | 2026-12-06 | 0 | 90 | no | 3 / 5 |
+| rental_marketplace_scam | 2026-12-06 | 0 | 90 | no | 4 / 4 |
 
 ## Shields to check in the categories that are due
 

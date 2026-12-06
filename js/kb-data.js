@@ -1113,26 +1113,32 @@ export const KB = {
     "black bear",
     "grizzly bear",
     "bear in town",
-    "dangerous wildlife near home"
+    "dangerous wildlife near home",
+    "bear near our school",
+    "bears at our campsite",
+    "bears in our town",
+    "bear damage to our farm"
    ],
    "stop_rule_type": "single",
    "max_depth": "C",
-   "note": "Single type. Bears appearing near homes is the STOP Rule (cannot be controlled). Mainly the US and Canada; the UK and Australia have no wild bears. A (a route into the neighborhood forms) → B (bears approach homes) → C (people are hurt).",
+   "note": "Single type. Bears appearing near homes and sites is the STOP Rule (cannot be controlled). Mainly the US, Canada and Japan, where bears increasingly enter towns; the UK and Australia have no wild bears. [Subject] An individual or household, or an organization (a town, school, campsite, resort or farm); keep their shields apart. A (a route into the neighborhood forms) → B (bears approach homes and sites) → C (people are hurt).",
    "key_shields": {
     "Gate A: bears are drawn into the neighborhood": [
      "[Deterrence][Individual] Bear-resistant trash containers (IGBC-certified) or the city's bear-resistant cart program: Garbage cannot be reached, so bears are not drawn to the house, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Electric fencing around chicken coops, beehives, fruit trees and compost: Bears receive a shock and learn to avoid the property, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Electric fencing around chicken coops, beehives, fruit trees and compost: Bears receive a shock and learn to avoid the property, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Electric fencing around farmland, orchards, schools and campsites, and bear-resistant waste stations on public sites: Food and rubbish cannot draw bears in, which breaks the chain to Gate B."
     ],
     "Gate B: bears approach homes": [
      "[Deterrence][Individual] Motion-activated lights and alarms: Lights and noise startle bears and drive them away from the house, which breaks the chain to Gate C.",
-     "[Detection][Individual] Signing up for local wildlife alerts where your city or state wildlife agency offers them: Alerts about bear activity nearby are received automatically, which breaks the chain to Gate C."
+     "[Detection][Individual] Signing up for local wildlife alerts where your city or state wildlife agency offers them: Alerts about bear activity nearby are received automatically, which breaks the chain to Gate C.",
+     "[Detection][Organization] AI camera systems that detect bears and send alerts to staff, residents and schools (used by towns in Japan and North America): A bear near the site is reported within minutes, so doors are shut and people kept inside, which breaks the chain to Gate C."
     ],
     "Gate C: a bear injures someone": []
    },
    "worst_case_shields": [
     "[Recovery][Individual] Health insurance and accident cover: Medical costs from injuries are paid within the policy."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-12-06 15:30"
   },
   "natural_disaster": {
    "keywords": [
@@ -3033,6 +3039,177 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Product liability insurance and product recall insurance: Claims and the costs of a recall are paid within the policy."
    ],
    "last_checked": "2026-12-06 15:00"
+  },
+  "workplace_violence": {
+   "keywords": [
+    "violence against our staff",
+    "customer attacked our employee",
+    "abusive customers",
+    "customer harassment",
+    "workplace violence",
+    "aggressive patients toward nurses",
+    "threats to our receptionist",
+    "attack at our office",
+    "staff safety at our shop",
+    "kasuhara"
+   ],
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: a customer, patient, visitor or intruder becomes abusive or violent toward staff → B (staff are threatened or attacked: starting threat)"
+   ],
+   "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, school, local government office or call centre. For sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: closure of the site). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are.",
+   "structure": {
+    "stop_rule": "People who abuse or attack staff (cannot be controlled)",
+    "start_threat": "Staff are threatened or attacked",
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A: a customer, patient, visitor or intruder becomes abusive or violent toward staff": [
+     "[Deterrence][Organization] Counters and reception desks designed with a safe distance or screen and a staff-only exit, and access control to back offices: An angry visitor cannot reach staff, and staff can leave, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Visible cameras and body cameras with notices, and call recording with an announcement at the start of each call: People know they are recorded, which deters abuse and breaks the chain to Gate B.",
+     "[Deterrence][Organization] Phone and chat systems that end a call after a set time or when abuse is flagged, with automated replies for repeat abusers: Abusive callers cannot hold staff on the line, which breaks the chain to Gate B."
+    ],
+    "Gate B: staff are threatened or attacked (starting threat)": [
+     "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police: Help comes at once without anyone having to make a call, which breaks the chain to Gate C1."
+    ],
+    "Gate C2: staff leave and the organization is held liable": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance, with an employee assistance program for counselling: Treatment, lost wages and support for injured staff are paid.",
+    "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Claims from staff are paid within the policy."
+   ],
+   "last_checked": "2026-12-06 15:30"
+  },
+  "school_safety": {
+   "keywords": [
+    "intruder at our school",
+    "school safety",
+    "keeping our pupils safe",
+    "child abuse by staff at our school",
+    "missing child from our nursery",
+    "child left in the school bus",
+    "our daycare's safety",
+    "school lockdown",
+    "bullying at our school as a school"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: an intruder tries to enter the school, nursery or club → B (a child is harmed or goes missing in the organization's care: starting threat)",
+    "A2: a child leaves the site alone, or is left behind on a bus or outing → B",
+    "A3: a staff member or volunteer abuses a child → B"
+   ],
+   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2 and A3 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are.",
+   "structure": {
+    "stop_rule": "Intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled)",
+    "start_threat": "A child is harmed or goes missing in the organization's care",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C / D"
+   },
+   "key_shields": {
+    "Gate A1: an intruder tries to enter the school, nursery or club": [
+     "[Deterrence][Organization] A single controlled entrance with locked doors, a video intercom and visitor sign-in, and fencing around the grounds: No one can walk in unchecked, which breaks the chain to Gate B.",
+     "[Detection][Organization] Lockdown alarms that lock doors and alert the police from any classroom: The whole building is secured and help is called in seconds, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a child leaves the site alone, or is left behind on a bus or outing": [
+     "[Detection][Organization] Child-left-behind alarms on buses (a button at the back that the driver must press, or a seat sensor), and gate sensors that alert staff when a door to the street opens (Japan: safety devices required on nursery buses since 2023): A child left on a bus or leaving the grounds is noticed at once, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a staff member or volunteer abuses a child": [
+     "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system from 2026; UK: enhanced DBS checks; US: state background checks): People with records of offences against children cannot be placed with them, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Rooms designed so no adult is alone with a child out of sight (glass panels in doors, open-plan spaces, cameras in corridors): The private spaces where abuse happens are removed, which breaks the chain to Gate B."
+    ],
+    "Gate B: a child is harmed or goes missing in the organization's care (starting threat)": []
+   },
+   "worst_case_shields": [
+    "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries): Treatment and compensation for injured children are paid.",
+    "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy."
+   ],
+   "last_checked": "2026-12-06 15:30"
+  },
+  "job_loss": {
+   "keywords": [
+    "afraid of losing my job",
+    "laid off",
+    "redundancy",
+    "my company may go bankrupt",
+    "income drop",
+    "can't work because of illness or injury",
+    "what if I lose my income",
+    "freelancer with no income",
+    "unemployment"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: the employer cuts jobs, closes or goes bankrupt → B (the person's income stops or falls sharply: starting threat)",
+    "A2: an illness or injury stops the person from working → B",
+    "A3: a freelancer or self-employed person loses clients → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household. This gives no financial advice on products or investments: it names public programs and kinds of cover only. Illness itself is medical and is not covered; only the income side is. STOP Rule: layoffs, closures, illness and the loss of clients (cannot be controlled). A1, A2 and A3 converge on B (the person's income stops or falls sharply: starting threat) → C (savings run out and bills and loans cannot be paid) → D (the home is lost or debts become unmanageable: personal bankruptcy). The worst case is D; state '(via Gate D)'. Budgeting and saving from each pay depend on people and are not shields; automatic transfers, insurance and public programs are.",
+   "structure": {
+    "stop_rule": "Layoffs, closures, illness and the loss of clients (cannot be controlled)",
+    "start_threat": "The person's income stops or falls sharply",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate B: the person's income stops or falls sharply (starting threat)": [
+     "[Recovery][Individual] Unemployment and sickness benefits (Japan: employment insurance basic allowance and health insurance injury and sickness allowance; US: state unemployment insurance; UK: New Style Jobseeker's Allowance and Statutory Sick Pay; Australia: JobSeeker Payment): Part of the lost income is paid while looking for work or recovering, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Income protection or disability income insurance (and, for the self-employed, mutual aid schemes such as Japan's small enterprise mutual aid): A share of income is paid if illness or injury stops work, which breaks the chain to Gate C.",
+     "[Defense][Individual] An emergency fund built by an automatic monthly transfer into a separate savings account: Several months of costs are set aside without relying on willpower, which breaks the chain to Gate C."
+    ],
+    "Gate C: savings run out and bills and loans cannot be paid": [
+     "[Recovery][Individual] Payment relief schemes from lenders and public housing support (Japan: housing security benefit; US: mortgage forbearance; UK: Support for Mortgage Interest loans): Rent or loan payments are reduced or paused, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
+   ],
+   "last_checked": "2026-12-06 15:30"
+  },
+  "rental_marketplace_scam": {
+   "keywords": [
+    "rental scam",
+    "fake apartment listing",
+    "paid a deposit for a flat that doesn't exist",
+    "landlord scam",
+    "marketplace scam",
+    "Facebook Marketplace scam",
+    "Mercari trouble",
+    "buyer didn't pay",
+    "seller didn't send the item",
+    "fake payment confirmation",
+    "overpayment scam",
+    "ticket resale scam"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: fake rental listings using real photos, with a 'landlord' who cannot show the home → B (the person is asked to pay or send goods outside a protected payment: starting threat)",
+    "A2: scam buyers and sellers on second-hand marketplaces and ticket resale (fake payment screens, overpayment, items never sent) → B"
+   ],
+   "note": "Multi type. [Subject] An individual. For fake online shops, use fake_online_shop. STOP Rule: scammers who pose as landlords, buyers or sellers (cannot be controlled). A1 and A2 converge on B (the person is asked to pay or send goods outside a protected payment: starting threat) → C (the money or goods are sent) → D (they are not recovered). The worst case is D; state '(via Gate D)'. Viewing the property first and checking reviews depend on people and are not shields; payment systems that hold the money and refund rights are.",
+   "structure": {
+    "stop_rule": "Scammers who pose as landlords, buyers or sellers (cannot be controlled)",
+    "start_threat": "The person is asked to pay or send goods outside a protected payment",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate B: the person is asked to pay or send goods outside a protected payment (starting threat)": [
+     "[Defense][Individual] Paying and selling only through the platform's own escrow payment (e.g. Mercari's escrow, eBay's managed payments, a letting agent's client money account protected by a scheme such as the UK's client money protection): The money is held until the item or keys arrive, so a scammer cannot take it, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Low transfer limits and Confirmation of Payee (UK) or payee name checks in the banking app: A large payment to a stranger is slowed and a name mismatch is shown, which breaks the chain to Gate C."
+    ],
+    "Gate C: the money or goods are sent": [
+     "[Recovery][Individual] Card and platform buyer protection (US: Fair Credit Billing Act; UK: Section 75 and chargeback, and APP fraud reimbursement for bank transfers; platform money-back guarantees): Payments made by card or within the platform are refunded, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): Banks refund most victims of payment scams."
+   ],
+   "last_checked": "2026-12-06 15:30"
   }
  }
 };
