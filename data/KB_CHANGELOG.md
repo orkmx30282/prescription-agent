@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (violence toward staff: one gate per setting)
+
+- workplace_violence: the site check asks for every shield at a gate it draws, so shields that fit only one setting now sit at that setting's gate. A1 (sites) keeps the counter, recording, call-ending and panic-button shields; A2 (on board) has the legal penalties, rebooking and the on-board alarm; new A3 (ground staff at airports, stations and ports facing anger over a disrupted trip, drawn with A1) has automatic rebooking. The two insurance shields for the worst cases are shorter so smaller models copy them exactly.
+- Concierge: never says it cannot check news when the visitor tells what they saw or went through.
+
 ## 2026-12-06 (violence toward transport crew, on-board alarm)
 
 - workplace_violence: an on-board alarm shield (to the flight deck, driver or control centre, with police at the next stop) replaces desk panic buttons on route A2, and Gate D now reads 'a site closes or a route stops'. Ground staff at airports, stations and ports follow route A1, with the automatic rebooking shield when customers are angry about a disrupted trip.
