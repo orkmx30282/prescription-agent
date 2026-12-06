@@ -73,7 +73,7 @@ export class PrescriptionRules {
   static listCategories() {
     return {
       count: PrescriptionRules.categoryIds().length,
-      notCovered: "Medical and health worries (illness, symptoms, treatment of an illness or injury, medication) are not covered. Preventing accidents at home or on the road is covered.",
+      notCovered: "A person's own medical and health worries (illness, symptoms, treatment of an illness or injury, medication) are not covered. Preventing accidents at home or on the road is covered, and so is a hospital's or care home's safety management as an organization (medication errors, device failures, falls).",
       categories: Object.entries(KB.categories).map(([id, data]) => ({
         id: id,
         keywords: data.keywords || [],
