@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (test cases from the web: fixes found by simulation)
+- home_accident: new route A6 for a small child swallowing a button battery, magnet, tobacco, detergent or medicine (B4), with screw-fastened battery compartments and child locks, and insurance at B4.
+- care_safety: new route A5 for food served in a form a resident cannot swallow safely, with meal texture ordered in the record and printed on the tray label.
+- rental_marketplace_scam: counterfeit items on marketplaces are now part of A2.
+- Keywords added so real cases route to the right category: business_disaster (landslide, water outage, blackout, ports closed), public_transport_accident (runway excursion), workplace_injury (electrocution, roller, chemical leak), online_defamation (fake news, AI-generated images), product_recall, care_safety, home_accident.
+
 ## 2026-12-06 (IT vendors: one side per prescription)
 
 - it_vendor_risk: a prescription for an organization that outsources draws D1, and one for a vendor draws D2, so a vendor no longer gets the customer's contract shield.

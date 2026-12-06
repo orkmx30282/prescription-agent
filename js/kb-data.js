@@ -2045,7 +2045,11 @@ export const KB = {
     "toddler climbing the balcony railing",
     "air conditioner unit on the balcony",
     "child could fall from the window",
-    "window safety for children"
+    "window safety for children",
+    "child swallowed a button battery",
+    "toddler swallowed a magnet",
+    "baby ate a cigarette",
+    "child drank detergent"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2055,13 +2059,14 @@ export const KB = {
     "A2: a small child gets into the bathroom alone → B1",
     "A3: stairs, steps, wet floors or a dark hallway at night → B2 (a person falls at home)",
     "A4: a small child opens a window or screen, or sits on a window sill → B3 (the child falls from a window or balcony)",
-    "A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step → B3"
+    "A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step → B3",
+    "A6: a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine) → B4 (the child swallows something harmful)"
    ],
-   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 (windows) and A5 (balconies) converge on B3 (a child falls from a window or balcony: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are D1, D2 and B3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate B3)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows depend on the person's attention and are not shields.",
+   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 (windows) and A5 (balconies) converge on B3 (a child falls from a window or balcony: final threat). A6 → B4 (a small child swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are D1, D2, B3 and B4; state '(via Gate D1)', '(via Gate D2)', '(via Gate B3)' or '(via Gate B4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields.",
    "structure": {
     "stop_rule": "Hazards built into an ordinary home: deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be removed entirely)",
     "start_threat": "A person goes under the water in the bath",
-    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 / A5 → B3"
+    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 / A5 → B3 / A6 → B4"
    },
    "key_shields": {
     "Gate A1: the changing room and bathroom are cold and the bath is deep and hot": [
@@ -2092,14 +2097,19 @@ export const KB = {
      "[Defense][Individual] Climb-resistant panels or mesh fitted over railings with horizontal bars or gaps: A child has no foothold to climb the railing, which breaks the chain to Gate B3."
     ],
     "Gate C1: no one notices in time": [],
-    "Gate C2: the person lies injured and cannot call for help": []
+    "Gate C2: the person lies injured and cannot call for help": [],
+    "Gate A6: a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)": [
+     "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263; Japan: toys for under-3s carry the PSC mark from 25 December 2025): A child cannot get the battery out, which breaks the chain to Gate B4.",
+     "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child cannot open them, which breaks the chain to Gate B4."
+    ]
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Life insurance and personal accident insurance: A death or lasting injury benefit is paid, so the family is not left without money.",
     "(via Gate D2) [Recovery][Individual] Personal accident insurance and public long-term care (Japan: long-term care insurance services; UK: council adult social care; Australia: My Aged Care): Treatment costs, care and home help after a serious injury are paid for or provided.",
-    "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy."
+    "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy.",
+    "(via Gate B4) [Recovery][Individual] Personal accident insurance covering children: Treatment costs after a child swallows something harmful are paid within the policy."
    ],
-   "last_checked": "2026-12-06 10:00"
+   "last_checked": "2026-12-06 17:00"
   },
   "belongings_theft": {
    "keywords": [
@@ -2172,7 +2182,11 @@ export const KB = {
     "our supplier was hit by a disaster",
     "power cut stops our factory",
     "our school or hospital after an earthquake",
-    "disaster recovery for our business"
+    "disaster recovery for our business",
+    "a landslide hit our site",
+    "water outage stops our business",
+    "a long blackout stops our business",
+    "a typhoon closed the ports and our supplies stopped"
    ],
    "stop_rule_type": "multi",
    "max_depth": "E",
@@ -2351,7 +2365,11 @@ export const KB = {
     "heatstroke at work",
     "overwork",
     "occupational safety for our company",
-    "our factory's safety"
+    "our factory's safety",
+    "worker was electrocuted",
+    "arm caught in a roller",
+    "chemical leak at our plant",
+    "acid leak from a pipe"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2418,7 +2436,10 @@ export const KB = {
     "specimen mix-up",
     "retained surgical item",
     "care home safety",
-    "our clinic's safety management"
+    "our clinic's safety management",
+    "resident choked while eating",
+    "aspiration in our care home",
+    "medical device malfunction harmed a patient"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2427,13 +2448,14 @@ export const KB = {
     "A1: the wrong drug, dose or patient at the moment medication is prescribed or given → B (a patient is harmed in care: starting threat)",
     "A2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors) → B",
     "A3: a frail patient or resident gets up alone, falls or wanders off → B",
-    "A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery → B"
+    "A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery → B",
+    "A5: a frail patient or resident is served food in a form they cannot swallow safely → B"
    ],
-   "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A4 converge on B (a patient is harmed in care: starting threat). B → C1 (the patient dies or is left with lasting harm: final threat); B → C2 (the organization is held liable and loses trust) → D (the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning that the system enforces, hard limits in devices and sensors are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A5 converge on B (a patient is harmed in care: starting threat). B → C1 (the patient dies or is left with lasting harm: final threat); B → C2 (the organization is held liable and loses trust) → D (the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. A5 covers how meals are served, not a person's swallowing problem. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning that the system enforces, hard limits in devices and sensors are. Reporting is not a shield.",
    "structure": {
     "stop_rule": "The hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely",
     "start_threat": "A patient is harmed in care",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 / C2 → D"
    },
    "key_shields": {
     "Gate A1: the wrong drug, dose or patient at the moment medication is prescribed or given": [
@@ -2452,6 +2474,9 @@ export const KB = {
      "[Deterrence][Organization] Barcode labels printed at the bedside for specimens, and patient identity scanned before tests and procedures: A specimen or procedure cannot be matched to the wrong patient, which breaks the chain to Gate B.",
      "[Detection][Organization] RFID- or barcode-tagged surgical sponges with an automated count: A sponge left in the patient is detected before the wound is closed, which breaks the chain to Gate B."
     ],
+    "Gate A5: a frail patient or resident is served food in a form they cannot swallow safely": [
+     "[Deterrence][Organization] Meal texture ordered in the electronic record from the swallowing assessment and printed on each tray label (IDDSI levels; Japan: the Japanese Society of Dysphagia Rehabilitation's food classification): The kitchen can only serve the ordered texture to that resident, which breaks the chain to Gate B."
+    ],
     "Gate B: a patient is harmed in care (starting threat)": [
      "[Detection][Organization] Early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate C1."
     ],
@@ -2461,7 +2486,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid.",
     "(via Gate D) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
    ],
-   "last_checked": "2026-12-06 13:00"
+   "last_checked": "2026-12-06 17:00"
   },
   "outbreak_business": {
    "keywords": [
@@ -2626,7 +2651,11 @@ export const KB = {
     "rumours about our company online",
     "negative posts about me",
     "smear campaign",
-    "flaming on social media"
+    "flaming on social media",
+    "fake news about our company",
+    "AI-generated fake images about us",
+    "disinformation about our company",
+    "our reputation is being damaged online"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2950,7 +2979,11 @@ export const KB = {
     "public transport safety",
     "our railway's safety",
     "our airline's safety",
-    "our ferry company's safety"
+    "our ferry company's safety",
+    "plane ran off the runway",
+    "runway excursion",
+    "our aircraft's safety",
+    "a train hit a car at our level crossing"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -3175,7 +3208,9 @@ export const KB = {
     "self-driving software defect",
     "automated driving system recall",
     "our vehicle software has a bug",
-    "faulty over-the-air update"
+    "faulty over-the-air update",
+    "our appliance has a defect that causes fires",
+    "power bank caught fire"
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
@@ -3513,14 +3548,16 @@ export const KB = {
     "seller didn't send the item",
     "fake payment confirmation",
     "overpayment scam",
-    "ticket resale scam"
+    "ticket resale scam",
+    "bought a fake brand item on a flea market app",
+    "counterfeit item from a marketplace"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
     "A1: fake rental listings using real photos, with a 'landlord' who cannot show the home → B (the person is asked to pay or send goods outside a protected payment: starting threat)",
-    "A2: scam buyers and sellers on second-hand marketplaces and ticket resale (fake payment screens, overpayment, items never sent) → B"
+    "A2: scam buyers and sellers on second-hand marketplaces and ticket resale (fake payment screens, overpayment, items never sent, counterfeit items) → B"
    ],
    "note": "Multi type. [Subject] An individual. For fake online shops, use fake_online_shop. STOP Rule: scammers who pose as landlords, buyers or sellers (cannot be controlled). A1 and A2 converge on B (the person is asked to pay or send goods outside a protected payment: starting threat) → C (the money or goods are sent) → D (they are not recovered). The worst case is D; state '(via Gate D)'. Viewing the property first and checking reviews depend on people and are not shields; payment systems that hold the money and refund rights are.",
    "structure": {
@@ -3540,7 +3577,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): Banks refund most victims of payment scams."
    ],
-   "last_checked": "2026-12-06 15:30"
+   "last_checked": "2026-12-06 17:00"
   },
   "building_equipment": {
    "keywords": [
