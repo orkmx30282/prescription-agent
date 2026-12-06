@@ -46,6 +46,9 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | workplace_fire | 2026-12-06 | 0 | 90 | no | 6 / 14 |
 | workplace_injury | 2026-12-06 | 0 | 90 | no | 2 / 14 |
 | care_safety | 2026-12-06 | 0 | 90 | no | 1 / 11 |
+| outbreak_business | 2026-12-06 | 0 | 90 | no | 2 / 8 |
+| business_theft | 2026-12-06 | 0 | 90 | no | 3 / 10 |
+| service_outage | 2026-12-06 | 0 | 90 | no | 1 / 8 |
 
 ## Shields to check in the categories that are due
 

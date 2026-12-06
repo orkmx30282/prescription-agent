@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (outbreaks, theft and outages for organizations)
+
+- Added outbreak_business (infectious disease outbreaks and food poisoning at restaurants, kitchens, care homes and workplaces), business_theft (shoplifting and break-ins at shops, offices, warehouses and sites) and service_outage (DDoS attacks, provider outages and faulty updates, and failures of the organization's own systems); all for organizations. The knowledge base now has 45 non-medical categories.
+
 ## 2026-12-06 (patient safety in hospitals and care homes)
 
 - Added care_safety (medication errors, device settings and failures, falls and wandering, wrong patient or specimen and retained items; hospitals, clinics, pharmacies and care homes as organizations, not medical advice to a person). Shields: barcode medication administration, electronic prescribing checks and dispensing cabinets, smart infusion pumps, alarm management and device maintenance, bed-exit and door sensors, low beds and floor mats, bedside specimen labels, tagged sponge counts, automatic early warning scores; worst cases: medical liability insurance and high-limit liability cover. The knowledge base now has 42 non-medical categories.

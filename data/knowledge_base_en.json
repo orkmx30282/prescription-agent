@@ -2497,6 +2497,156 @@
         "(via Gate D) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
       ],
       "last_checked": "2026-12-06 13:00"
+    },
+    "outbreak_business": {
+      "keywords": [
+        "infection outbreak at our workplace",
+        "norovirus at our care home",
+        "flu outbreak among our staff",
+        "pandemic business continuity",
+        "food poisoning at our restaurant",
+        "food poisoning in our school lunches",
+        "our kitchen's food safety",
+        "business suspension for food poisoning",
+        "outbreak at our hotel",
+        "our factory's hygiene"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "organization",
+      "entry_routes": [
+        "A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors → B (an outbreak among staff, residents or customers: starting threat)",
+        "A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms) → B"
+      ],
+      "note": "Multi type. [Subject] An organization: a restaurant, school or company kitchen, food maker, hotel, care home, hospital ward, factory or office, as an organization managing hygiene and business continuity. A person's own illness, symptoms or treatment are medical and are not covered (suggest a doctor or pharmacist). STOP Rule: germs and toxins carried in by people, food and water (cannot be controlled). Never use 'poor hygiene awareness' as the STOP Rule. A1 and A2 converge on B (an outbreak among staff, residents or customers: starting threat). B → C1 (people fall seriously ill, and vulnerable residents or patients may die: final threat); B → C2 (operations stop: staff are absent, or a food business is ordered to suspend) → D (customers and trust are lost and the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hand-washing reminders, masks, temperature checks at the door and training depend on people and are not shields; ventilation, temperature-controlled storage with alarms, touch-free fittings and systems that let work go on are. Reporting to the health authority is not a shield.",
+      "structure": {
+        "stop_rule": "Germs and toxins carried in by people, food and water (cannot be controlled)",
+        "start_threat": "An outbreak among staff, residents or customers",
+        "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
+      },
+      "key_shields": {
+        "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors": [
+          "[Deterrence][Organization] Mechanical ventilation sized for the room, with CO2 monitors and HEPA air cleaners in shared rooms: Airborne germs are diluted and removed, so one infected person does not infect many, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Touch-free fittings (automatic doors, sensor taps and soap dispensers, foot-operated bins) in toilets, kitchens and entrances: Hands do not pick up germs from shared surfaces, which breaks the chain to Gate B."
+        ],
+        "Gate A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms)": [
+          "[Detection][Organization] Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones (part of a HACCP-based system): Food that drifts out of the safe temperature is flagged at once, before bacteria multiply, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Blast chillers, and buying only from suppliers certified under a food-safety standard (e.g. FSSC 22000, or HACCP in Japan) with that written into the purchase contract: Cooked food cools quickly through the danger zone, and contaminated or toxic ingredients do not come in, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Water treatment and backflow prevention on the site's water supply: Contaminated water cannot enter taps, ice machines or cooking water, which breaks the chain to Gate B."
+        ],
+        "Gate B: an outbreak among staff, residents or customers (starting threat)": [
+          "[Defense][Organization] Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency: Work goes on while sick staff stay home, which breaks the chain to Gate C2."
+        ],
+        "Gate C2: operations stop: staff are absent, or a food business is ordered to suspend": []
+      },
+      "worst_case_shields": [
+        "(via Gate C1) [Recovery][Organization] Product liability and facility liability insurance covering food poisoning (Japan: product liability insurance and food business liability cover; US and UK: general and product liability insurance): Compensation for customers who fell ill is paid.",
+        "(via Gate D) [Recovery][Organization] Business interruption insurance that covers a closure ordered for food poisoning or an infectious disease (Japan: shop business-interruption cover for food poisoning suspension orders; elsewhere, check that disease and contamination are not excluded): Lost income during the suspension is paid, so the organization can reopen."
+      ],
+      "last_checked": "2026-12-06 13:30"
+    },
+    "business_theft": {
+      "keywords": [
+        "shoplifting",
+        "organized retail crime",
+        "theft from our shop",
+        "our office was burgled",
+        "break-in at our warehouse",
+        "tools stolen from our construction site",
+        "copper theft",
+        "cash stolen from our till",
+        "stock shrinkage",
+        "burglary at our store",
+        "theft at our business"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "organization",
+      "entry_routes": [
+        "A1: shoplifters, including organized gangs, take goods while the shop is open → B (goods, cash or equipment are stolen: starting threat)",
+        "A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment) → B"
+      ],
+      "note": "Multi type. [Subject] An organization: a shop, office, warehouse, factory or construction site. For a household, use home_invasion, car_theft, bicycle_theft or belongings_theft; for theft by staff, the knowledge base has no category yet. STOP Rule: thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled). Never use 'lax security' as the STOP Rule. A1 and A2 converge on B (goods, cash or equipment are stolen: starting threat). B → C1 (staff are hurt confronting thieves: final threat); B → C2 (losses mount and stock goes missing) → D (the business can no longer cover its losses: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Staff vigilance, greeting customers and chasing thieves depend on people and are not shields; a no-confrontation rule protects staff but is not a shield either. Reporting to the police is not a shield.",
+      "structure": {
+        "stop_rule": "Thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled)",
+        "start_threat": "Goods, cash or equipment are stolen",
+        "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
+      },
+      "key_shields": {
+        "Gate A1: shoplifters, including organized gangs, take goods while the shop is open": [
+          "[Detection][Organization] Electronic article surveillance tags and exit gates (or RFID tags that also count stock): Unpaid goods set off an alarm at the door, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Locked display cases or dispensers for high-value goods, and self-checkouts with weight checks or camera checks: The most-stolen goods cannot be taken without staff, and items not scanned are flagged, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Visible CCTV with public-view monitors at the entrance: People see that they are recorded as they come in, which deters theft and breaks the chain to Gate B."
+        ],
+        "Gate A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment)": [
+          "[Detection][Organization] Monitored intruder alarm (US: UL-listed central station; UK: NSI or SSAIB-approved; Japan: security company monitoring) with sensors on doors, windows and roofs: A break-in sends a guard and the police at once, which breaks the chain to Gate B.",
+          "[Defense][Organization] Security shutters, reinforced doors and locks, and site fencing with locked tool containers: Getting in takes so long that burglars give up, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Cash kept in a time-lock safe or a cash recycler that drops takings out of reach: There is little cash to take, which breaks the chain to Gate B."
+        ],
+        "Gate B: goods, cash or equipment are stolen (starting threat)": [
+          "[Detection][Organization] GPS trackers on vehicles, plant and high-value tools, and marking with a forensic marker (e.g. SmartWater): Stolen equipment can be traced and identified, so the police recover it before it is resold, which breaks the chain to Gate C2.",
+          "[Detection][Organization] Panic buttons and staff body cameras linked to the security company: Staff can call help without confronting anyone, which breaks the chain to Gate C1."
+        ],
+        "Gate C2: losses mount and stock goes missing": []
+      },
+      "worst_case_shields": [
+        "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance: Treatment and compensation for staff hurt in a theft or robbery are paid.",
+        "(via Gate D) [Recovery][Organization] Commercial property insurance with theft and money cover (Japan: store comprehensive insurance with theft cover; US and UK: commercial property and crime insurance): Stolen stock, cash and equipment and the damage done are paid for within the policy."
+      ],
+      "last_checked": "2026-12-06 13:30"
+    },
+    "service_outage": {
+      "keywords": [
+        "DDoS attack",
+        "our website is down",
+        "our online shop went offline",
+        "cloud outage",
+        "AWS outage",
+        "our systems went down",
+        "server failure",
+        "faulty software update crashed our systems",
+        "internet outage at our office",
+        "our app is unavailable",
+        "IT outage",
+        "system failure"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "organization",
+      "entry_routes": [
+        "A1: attackers flood the website, app or network with traffic (DDoS) → B (the website, app or systems are unavailable: starting threat)",
+        "A2: a cloud, data-centre, network or software provider fails (an outage or a faulty update) → B",
+        "A3: the organization's own servers, network equipment or power supply fail → B"
+      ],
+      "note": "Multi type. [Subject] An organization that depends on its website, app or IT systems. For ransomware, use ransomware. STOP Rule: attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled). Never use 'no IT department' as the STOP Rule. A1, A2 and A3 converge on B (the website, app or systems are unavailable: starting threat) → C (sales and services stop: customers cannot order, pay or be served) → D (customers leave and penalties mount: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. A manual workaround on paper and staff ringing customers depend on people and are not shields. Reporting is not a shield.",
+      "structure": {
+        "stop_rule": "Attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled)",
+        "start_threat": "The website, app or systems are unavailable",
+        "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+      },
+      "key_shields": {
+        "Gate A1: attackers flood the website, app or network with traffic (DDoS)": [
+          "[Defense][Organization] DDoS protection service and a content delivery network in front of the site (e.g. Cloudflare, Akamai, AWS Shield Advanced, Azure DDoS Protection), with rate limiting and a web application firewall: Attack traffic is absorbed and filtered before it reaches the servers, which breaks the chain to Gate B."
+        ],
+        "Gate A2: a cloud, data-centre, network or software provider fails (an outage or a faulty update)": [
+          "[Defense][Organization] Running across more than one cloud region or provider, with automatic failover, and two internet lines from different carriers: When one region, provider or line fails, traffic moves to the other by itself, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Staged roll-out of updates to a test group of machines before the rest (update rings for operating systems and security software): A faulty update stops at the test group instead of crashing every machine, which breaks the chain to Gate B."
+        ],
+        "Gate A3: the organization's own servers, network equipment or power supply fail": [
+          "[Defense][Organization] Redundant hardware (clustered servers, mirrored disks, dual power supplies and network switches) with UPS and a generator: One failed part does not stop the service, which breaks the chain to Gate B."
+        ],
+        "Gate B: the website, app or systems are unavailable (starting threat)": [
+          "[Detection][Organization] External uptime monitoring from several locations, with alerts to the on-call engineer's phone: An outage is found within a minute, not when customers complain, which breaks the chain to Gate C.",
+          "[Recovery][Organization] A standby site or backups that can be restored in another region, tested on a schedule by an automated job: The service comes back from the standby within the planned time, which breaks the chain to Gate C."
+        ],
+        "Gate C: sales and services stop: customers cannot order, pay or be served": [
+          "[Recovery][Organization] Service level agreements with providers that pay service credits, and force majeure clauses in customer contracts: Part of the loss is paid back by the provider and penalties to customers are limited, which breaks the chain to Gate D."
+        ]
+      },
+      "worst_case_shields": [
+        "(via Gate D) [Recovery][Organization] Cyber insurance with business interruption cover for attacks and system failures, including outages at providers where the policy offers it (dependent business interruption): Lost income and recovery costs during the outage are paid, so the organization survives."
+      ],
+      "last_checked": "2026-12-06 13:30"
     }
   }
 }
