@@ -4,7 +4,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 ## 2026-12-06 (accidents at home)
 
-- Added home_accident (bath drowning, falls at home, and children falling from windows or balconies; individuals and households). Shields: bathroom and changing-room heating on a timer, bath filling fixed at 41°C or lower, grab bars and non-slip floors, baby gates, water heaters with bath monitoring, handrails and step removal, motion-sensor night lights, fall detection, window stops and guards; worst cases: life and personal accident insurance and public long-term care. Choking on food is left out as a health matter. The medical exclusion now says that preventing accidents at home or on the road is not medical. The knowledge base now has 36 non-medical categories.
+- Added home_accident (bath drowning, falls at home, and children falling from windows or balconies, each with its own route; individuals and households). Shields: bathroom and changing-room heating on a timer, bath filling fixed at 41°C or lower, grab bars and non-slip floors, baby gates, water heaters with bath monitoring, handrails and step removal, motion-sensor night lights, fall detection, high window and balcony-door locks, rails on low windows, air-conditioner units kept 60 cm from balcony railings, climb-resistant railing panels; worst cases: life and personal accident insurance and public long-term care. Choking on food is left out as a health matter. The medical exclusion now says that preventing accidents at home or on the road is not medical. The knowledge base now has 36 non-medical categories.
 
 ## 2026-12-06 (bicycle theft)
 

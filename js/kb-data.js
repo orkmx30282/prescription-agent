@@ -1874,7 +1874,12 @@ export const KB = {
     "can't get up after a fall",
     "child drowning in the bathtub",
     "child fell from a balcony",
-    "child fell out of a window"
+    "child fell out of a window",
+    "child fell off the balcony",
+    "toddler climbing the balcony railing",
+    "air conditioner unit on the balcony",
+    "child could fall from the window",
+    "window safety for children"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -1883,13 +1888,14 @@ export const KB = {
     "A1: the changing room and bathroom are cold and the bath is deep and hot → B1 (a person goes under the water in the bath: starting threat)",
     "A2: a small child gets into the bathroom alone → B1",
     "A3: stairs, steps, wet floors or a dark hallway at night → B2 (a person falls at home)",
-    "A4: a small child climbs onto a window sill or a balcony railing → B3 (the child falls from a height)"
+    "A4: a small child opens a window or screen, or sits on a window sill → B3 (the child falls from a window or balcony)",
+    "A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step → B3"
    ],
-   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 → B3 (a child falls from a window or balcony: final threat). The worst cases are D1, D2 and B3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate B3)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, and watching children depend on the person's attention and are not shields.",
+   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 (windows) and A5 (balconies) converge on B3 (a child falls from a window or balcony: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are D1, D2 and B3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate B3)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows depend on the person's attention and are not shields.",
    "structure": {
     "stop_rule": "Hazards built into an ordinary home: deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be removed entirely)",
     "start_threat": "A person goes under the water in the bath",
-    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 → B3"
+    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 / A5 → B3"
    },
    "key_shields": {
     "Gate A1: the changing room and bathroom are cold and the bath is deep and hot": [
@@ -1910,8 +1916,14 @@ export const KB = {
     "Gate B2: a person falls at home": [
      "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A fall is detected and help is called even if the person cannot reach a phone, which breaks the chain to Gate C2."
     ],
-    "Gate A4: a small child climbs onto a window sill or a balcony railing": [
-     "[Deterrence][Individual] Window stops or window guards on upper floors (US: devices tested to ASTM F2090), and a high-mounted extra lock on the balcony door: Windows cannot open wide enough for a child to fall through and a small child cannot open the balcony door alone, which breaks the chain to Gate B3."
+    "Gate A4: a small child opens a window or screen, or sits on a window sill": [
+     "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B3.",
+     "[Defense][Individual] Fall-prevention rails on low windows: A rail across a low window keeps a child who climbs onto the sill from falling out, which breaks the chain to Gate B3."
+    ],
+    "Gate A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step": [
+     "[Deterrence][Individual] Extra lock fitted high on the balcony door: A small child cannot go out onto the balcony alone, which breaks the chain to Gate B3.",
+     "[Deterrence][Individual] Air-conditioner outdoor unit placed at least 60 cm from the balcony railing, or fenced off where it cannot be moved (Japanese government guidance): The unit cannot be used as a step to climb over the railing, which breaks the chain to Gate B3.",
+     "[Defense][Individual] Climb-resistant panels or mesh fitted over railings with horizontal bars or gaps: A child has no foothold to climb the railing, which breaks the chain to Gate B3."
     ],
     "Gate C1: no one notices in time": [],
     "Gate C2: the person lies injured and cannot call for help": []
