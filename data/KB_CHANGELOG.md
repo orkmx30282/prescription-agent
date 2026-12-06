@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (country hints)
+
+- The assistant never asks for a country; when the worry shows one (a place, currency, agency or law), it names that country's programs first in its reply, while shields stay word for word. Cooling-off and platform-removal shields now list UK, EU and US equivalents beside Japan's.
+
 ## 2026-12-06 (defamation, fake jobs, embezzlement, network outages)
 
 - Added online_defamation (false or abusive posts and impersonation accounts; individuals and organizations), fake_job_scam (fake jobs, side jobs and task scams; individuals), embezzlement (insider payment, payroll, cash and expense fraud; organizations) and comms_outage (carrier and internet outages; individuals and organizations, with JAPAN Roaming and no consumer backup lines). The knowledge base now has 49 non-medical categories.

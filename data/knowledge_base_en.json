@@ -2684,7 +2684,7 @@
           "[Deterrence][Both] Verified official accounts on the main platforms, and the platforms' brand and impersonation protection programs (e.g. Meta Brand Rights Protection): People can tell the real account from a fake, and copies are found and removed, which breaks the chain to Gate B."
         ],
         "Gate B: the posts spread and are seen widely (starting threat)": [
-          "[Recovery][Both] Removal requests under laws that require large platforms to answer quickly (Japan: the Information Distribution Platform Act, under which designated platforms must decide on a removal request and reply within seven days; EU: the Digital Services Act's notice-and-action duties): Unlawful posts are taken down within days instead of staying up, which breaks the chain to Gate C.",
+          "[Recovery][Both] Removal requests under laws that require large platforms to answer quickly (Japan: the Information Distribution Platform Act, under which designated platforms must decide on a removal request and reply within seven days; EU: the Digital Services Act's notice-and-action duties; UK: the Online Safety Act's duties to take down illegal content): Unlawful posts are taken down within days instead of staying up, which breaks the chain to Gate C.",
           "[Recovery][Both] A lawyer or reputation-management firm retained in advance, with legal costs insurance (Japan: lawyer-fee insurance or personal cyber insurance covering online defamation): Takedowns and disclosure of the poster's identity start at once, without waiting to find and pay a lawyer, which breaks the chain to Gate C."
         ],
         "Gate C: reputation is damaged": []
@@ -2732,7 +2732,7 @@
           "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion; UK: protective registration with Cifas): Loans and credit cannot be opened in your name with your ID, which breaks the chain to Gate D2."
         ],
         "Gate C1: the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more": [
-          "[Recovery][Individual] Cooling-off for work-at-home sales (Japan: under the Act on Specified Commercial Transactions, contracts sold with the promise of work can be cancelled within 20 days of receiving the contract document, with a full refund): The contract is cancelled and the money comes back, which breaks the chain to Gate D1."
+          "[Recovery][Individual] Cooling-off and cancellation rights (Japan: under the Act on Specified Commercial Transactions, contracts sold with the promise of work can be cancelled within 20 days of receiving the contract document, with a full refund; UK and EU: a 14-day right to cancel most online and distance contracts; US: the FTC Cooling-Off Rule for sales made at home or away from the seller's place of business): The contract is cancelled and the money comes back, which breaks the chain to Gate D1."
         ],
         "Gate C2: the person's ID and bank details are handed over": []
       },
