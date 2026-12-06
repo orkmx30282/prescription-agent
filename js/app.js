@@ -72,6 +72,7 @@ export class App {
     deepfake_scam: "Deepfake scam (cloned voice or face)",
     home_fire: "Home fire",
     workplace_fire: "Fire at a factory, warehouse, shop or office",
+    workplace_injury: "Injury or illness at work",
     home_accident: "Accident at home (bath, falls, children)",
     business_disaster: "Natural disaster hitting an organization",
     traffic_accident: "Traffic accident",

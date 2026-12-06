@@ -2167,6 +2167,77 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Property and business interruption insurance (Japan: corporate fire insurance with business interruption cover; US and UK: commercial property and business interruption insurance): Rebuilding and lost income are paid, so the organization can reopen."
    ],
    "last_checked": "2026-12-06 12:00"
+  },
+  "workplace_injury": {
+   "keywords": [
+    "workplace accident",
+    "industrial accident",
+    "worker fell from scaffolding",
+    "fall from a ladder at work",
+    "caught in a machine",
+    "press machine accident",
+    "conveyor accident",
+    "forklift hit a worker",
+    "falling objects at work",
+    "electric shock at work",
+    "chemical exposure at work",
+    "toxic gas at work",
+    "heatstroke at work",
+    "overwork",
+    "occupational safety for our company",
+    "our factory's safety"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: work at height (scaffolds, roofs, ladders, openings, loading docks) → B (a worker falls, is caught, struck, shocked or exposed: starting threat)",
+    "A2: moving machinery (presses, conveyors, rollers, robots, cutting machines) → B",
+    "A3: loads, tools or stock that can fall, and moving forklifts and cranes → B",
+    "A4: live electrical equipment and wiring → B",
+    "A5: harmful chemicals, dust, fumes or gases → B",
+    "A6: heat and long working hours → B"
+   ],
+   "note": "Multi type. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A6 converge on B (a worker falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "The hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely",
+    "start_threat": "A worker falls, is caught, struck, shocked or exposed",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
+     "[Defense][Organization] Fixed edge protection: guardrails with toe boards on platforms, roofs and loading docks, covers or rails over floor openings and skylights, and scaffolds erected with their guardrails in place first (Japan: the guardrail-first scaffolding method): There is no open edge to fall from, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Mobile elevated work platforms or fixed work stands in place of ladders for routine work at height: Workers stand inside a guarded platform instead of on a ladder, which breaks the chain to Gate B."
+    ],
+    "Gate A2: moving machinery (presses, conveyors, rollers, robots, cutting machines)": [
+     "[Defense][Organization] Fixed guards and interlocked doors on machines, and light curtains or safety laser scanners at the danger zone (e.g. to ISO 13849 or IEC 62061 safety levels): The machine stops as soon as a hand or body enters the danger zone, which breaks the chain to Gate B.",
+     "[Defense][Organization] Two-hand controls on presses, and pull-cord emergency stops along conveyors: The press cannot cycle while a hand is in the tool, and anyone caught on a conveyor can stop it at once, which breaks the chain to Gate B."
+    ],
+    "Gate A3: loads, tools or stock that can fall, and moving forklifts and cranes": [
+     "[Defense][Organization] Netting, toe boards and overhead protection where work goes on above people, and anchored racking with load-retaining mesh: Tools and stock cannot fall onto people below, which breaks the chain to Gate B.",
+     "[Detection][Organization] Pedestrian detection on forklifts (AI cameras or tags that sound an alarm and slow the truck) and overload limiters and anti-collision sensors on cranes: A forklift slows when a person is near, and a crane cannot lift beyond its limit or swing into a person or structure, which breaks the chain to Gate B."
+    ],
+    "Gate A4: live electrical equipment and wiring": [
+     "[Defense][Organization] Earth-leakage circuit breakers (RCDs) on all circuits for tools and wet areas, and interlocked enclosures on switchgear: Power cuts off within milliseconds when current leaks to a person, and live parts cannot be reached while energized, which breaks the chain to Gate B."
+    ],
+    "Gate A5: harmful chemicals, dust, fumes or gases": [
+     "[Deterrence][Organization] Switching to a less harmful substance or a closed process, and local exhaust ventilation at the source: Workers do not breathe in or touch the harmful substance, which breaks the chain to Gate B.",
+     "[Detection][Organization] Fixed gas detectors with alarms and automatic shut-off or ventilation (oxygen deficiency, toxic or flammable gases): A leak sets off alarms and starts ventilation or closes valves before anyone is overcome, which breaks the chain to Gate B."
+    ],
+    "Gate A6: heat and long working hours": [
+     "[Detection][Organization] Heat-stress (WBGT) sensors in the workplace that alert supervisors and workers' devices when limits are reached, with spot cooling and air-conditioned rest areas: Rising heat is flagged at once and there is a cool place to recover, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Attendance and scheduling systems that will not allow overtime beyond the legal or agreed limit (Japan: the upper limits on overtime under Article 36 agreements): No one can be scheduled into excessive hours, which breaks the chain to Gate B."
+    ],
+    "Gate B: a worker falls, is caught, struck, shocked or exposed (starting threat)": [
+     "[Detection][Organization] Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically): A worker who is hurt and cannot call is found at once, which breaks the chain to Gate C1."
+    ],
+    "Gate C2: the organization is held liable, and inspectors stop the work": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary top-up cover; US: workers' compensation; UK: employers' liability insurance; Australia: workers' compensation): Treatment, lost wages and compensation for the worker or family are paid.",
+    "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Damages awarded for a serious workplace accident are paid within the policy, so the organization is not ruined by one claim."
+   ],
+   "last_checked": "2026-12-06 12:30"
   }
  }
 };
