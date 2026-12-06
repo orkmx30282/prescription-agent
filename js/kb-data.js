@@ -3250,13 +3250,13 @@ export const KB = {
    },
    "key_shields": {
     "Gate A1: prices of raw materials, parts and energy rise, or the currency weakens": [
-     "[Deterrence][Organization] Fixed-price or capped supply and energy contracts for a set term, and forward contracts for foreign currency set by a written policy: Input prices are locked for the term, which breaks the chain to Gate B. Limit: prices reset when the contracts end.",
+     "[Deterrence][Organization] Fixed-price supply and energy contracts for a set term: Input prices are locked for the term, which breaks the chain to Gate B. Limit: prices reset when the contracts end.",
      "[Deterrence][Organization] A demand controller or energy management system that automatically trims air conditioning, lighting and other loads as use nears a set limit: Energy bought stays under the limit, which breaks the chain to Gate B.",
      "[Deterrence][Organization] On-site solar for the organization's own use, or a long-term power purchase agreement (PPA) at a fixed price: Part of the electricity is secured at a set price for years, which breaks the chain to Gate B. Limit: only part of the energy use is covered.",
      "[Deterrence][Organization] Corporate cards and expense systems with spending limits by employee and purpose and a built-in approval step: Spending over a limit is stopped automatically, which breaks the chain to Gate B."
     ],
     "Gate A3: interest rates on the organization's loans rise": [
-     "[Deterrence][Organization] Fixed-rate business loans, or an interest rate swap or cap on variable-rate loans: Interest costs cannot jump when rates rise, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Fixed-rate business loans: Interest costs cannot jump when rates rise, which breaks the chain to Gate B."
     ],
     "Gate B: costs rise faster than the prices the organization charges, and margins disappear (starting threat)": [
      "[Defense][Organization] Price adjustment clauses in customer contracts that move prices with a published index of materials, energy or wages, backed in Japan by the Act on Ensuring Fair Transactions with SME Contractors (Toritekiho, from January 2026), which bars a buyer from setting prices one-sidedly without consultation when a small contractor asks: Cost rises are passed on without a new negotiation each time, which breaks the chain to Gate C. Limit: customers on short contracts may still leave."
