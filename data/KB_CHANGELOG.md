@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (IT vendors: one side per prescription)
+
+- it_vendor_risk: a prescription for an organization that outsources draws D1, and one for a vendor draws D2, so a vendor no longer gets the customer's contract shield.
+
 ## 2026-12-06 (cyberattacks through IT vendors)
 
 - Added it_vendor_risk (organizations that outsource IT, and IT vendors): attackers coming in through a vendor's maintenance connection (A1) or a gap a vendor left (A2), and who bears the costs. Shields: a gateway that controls vendor access, automated scanning of firewall and cloud settings, contracts that set out security duties and liability, cyber insurance and the vendor's professional liability insurance. Checked against the Osaka General Medical Center report (2023) and Maebashi City's releases on its case against NTT East. The knowledge base now has 70 non-medical categories.
