@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (violence toward transport crew)
+
+- workplace_violence: new route A2 for passengers who abuse crew on planes, trains, buses or ships, often when a trip is disrupted. Shields: legal penalties for disrupting crew announced on board (Japan's Civil Aeronautics Act: the captain's order and a fine of up to 500,000 yen; FAA civil penalties in the US), and automatic rebooking with notices to every passenger's phone. Counter and phone-system shields are left out on board.
+- The concierge no longer treats something the visitor saw or lived through as news it cannot check.
+
 ## 2026-12-06 (harassment at work, both routes)
 
 - workplace_harassment: the agents now draw both routes for organizations too, so the staff income shield appears, and describe the worst cases in the words of the final gates instead of 'bankruptcy' or 'total loss'.
