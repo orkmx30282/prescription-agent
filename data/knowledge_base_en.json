@@ -1903,7 +1903,7 @@
         ]
       },
       "worst_case_shields": [
-        "(via Gate D1) [Recovery][Individual] Refunds for unauthorized bank transfers and card charges (US: Regulation E and the Fair Credit Billing Act; UK: bank and card fraud refunds; Japan: banks' compensation for unauthorized internet banking transfers): Money taken from accounts is refunded under the rules.",
+        "(via Gate D1) [Recovery][Individual] Refunds for unauthorized bank transfers and card charges (US: Regulation E and the Fair Credit Billing Act; UK: bank and card fraud refunds; Japan: banks' compensation for unauthorized internet banking transfers): Money taken from accounts is refunded under the rules. Limit: in Japan, when money was taken through malware or phishing, each bank decides case by case.",
         "(via Gate D1) [Recovery][Organization] Cyber insurance with incident response services: Investigation, recovery and losses are covered.",
         "(via Gate D2) [Recovery][Individual] Factory reset and restore from a backup made before the infection (iPhone or Android backup, Windows reset): The malware is removed and the device can be used safely again."
       ],
@@ -3211,7 +3211,7 @@
       },
       "key_shields": {
         "Gate A1: drinking water is contaminated (lead pipes, PFAS, bacteria, chemicals)": [
-          "[Defense][Both] A certified point-of-use or whole-house water filter for the pollutant concerned (US and elsewhere: NSF/ANSI 53 for lead, NSF/ANSI 53 or 58 for PFAS), with replacement cartridges on subscription: Water at the tap is filtered before anyone drinks it, which breaks the chain to Gate B.",
+          "[Defense][Both] A certified point-of-use or whole-house water filter for the pollutant concerned (US and elsewhere: NSF/ANSI 53 for lead, NSF/ANSI 53 or 58 for PFAS), with replacement cartridges on subscription: Water at the tap is filtered before anyone drinks it, which breaks the chain to Gate B. Limit: PFAS certifications mainly cover PFOA and PFOS.",
           "[Deterrence][Both] Replacing lead service lines and lead plumbing (US: lead service line replacement programs under the Lead and Copper Rule): There is no lead in the pipes to leach into the water, which breaks the chain to Gate B."
         ],
         "Gate A2: outdoor air is polluted (traffic, industry, wildfire smoke) or radon builds up indoors": [
