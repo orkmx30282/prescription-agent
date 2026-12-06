@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (company vehicles)
+
+- Added fleet_accident (collisions of company cars, vans, trucks and buses; organizations). Shields: emergency braking and blind-spot systems, speed limiters, driver monitoring cameras, alcohol interlocks or breath tests the dispatch system requires, digital tachographs and hours limits in dispatch, maintenance contracts and tyre pressure monitoring, load weighing and restraint fittings, automatic crash notification, top crash-test ratings, event-uploading dashcams; worst cases: workers' compensation and employer's liability, fleet motor insurance with unlimited liability cover. The knowledge base now has 39 non-medical categories.
+
 ## 2026-12-06 (disasters for organizations)
 
 - Added business_disaster (earthquakes, floods, storm surges, landslides and typhoons that strike an organization's site, or its suppliers and lifelines; organizations). Shields: seismic retrofit and base isolation, anchoring and bracing, earthquake early warning linked to equipment, raised critical equipment, flood barriers and backflow valves, wind-resistant roofing, suppliers in different regions, backup power and water, off-site backups and standby IT, alternate sites and mutual-support agreements, force majeure and disaster-recovery contracts; worst cases: employer's liability and workers' compensation, property and business interruption insurance, public disaster recovery loans. The knowledge base now has 38 non-medical categories.

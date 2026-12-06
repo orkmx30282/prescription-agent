@@ -74,6 +74,7 @@ export class App {
     home_accident: "Accident at home (bath, falls, children)",
     business_disaster: "Natural disaster hitting an organization",
     traffic_accident: "Traffic accident",
+    fleet_accident: "Accident with a company vehicle",
     deterrence: "Deterrence",
     defense: "Defense",
     detection: "Detection",

@@ -2052,6 +2052,62 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed."
    ],
    "last_checked": "2026-12-06 11:00"
+  },
+  "fleet_accident": {
+   "keywords": [
+    "company car accident",
+    "our delivery driver crashed",
+    "fleet safety",
+    "our trucks",
+    "commercial vehicle accident",
+    "our driver fell asleep at the wheel",
+    "driver drink-driving at work",
+    "transport company accident",
+    "our van hit a pedestrian",
+    "logistics accident",
+    "work vehicle collision",
+    "our bus company"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: other road users, road works or weather put a company vehicle in danger → B (a company vehicle is in a collision: starting threat)",
+    "A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking → B",
+    "A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load → B"
+   ],
+   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars or vans, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2 and A3 converge on B (a company vehicle is in a collision: starting threat). B → C1 (people are killed or seriously injured, staff or others: final threat); B → C2 (the organization is held liable: damages, and for licensed operators a suspension order) → D (contracts and licences are lost: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield.",
+   "structure": {
+    "stop_rule": "Hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction)",
+    "start_threat": "A company vehicle is in a collision",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: other road users, road works or weather put a company vehicle in danger": [
+     "[Deterrence][Organization] Fleet vehicles bought or leased only with automatic emergency braking for vehicles, pedestrians and cyclists, lane keeping and blind-spot monitoring (and, on trucks and buses, side and rear cameras or sensors): The vehicle brakes or warns by itself before a collision, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Speed limiters or intelligent speed assistance set on every vehicle (EU: intelligent speed assistance on new vehicles since 2024; Japan and UK: speed limiters on large trucks): The vehicle cannot exceed the set speed, so there is time to stop, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking": [
+     "[Detection][Organization] In-cab driver monitoring camera that detects drowsiness and distraction and alerts the driver and the operations office at once (e.g. Seeing Machines Guardian, Lytx, Samsara): A nodding or distracted driver is woken and the office can stop the trip, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Alcohol interlock fitted to the vehicle, or a connected breath tester that the dispatch system requires before a trip can start: The vehicle or the trip will not start after drinking, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Digital tachograph and dispatch software that block shifts over the legal driving-hours limits (Japan: digital tachographs and the 2024 limits on truck drivers' hours; EU and UK: tachograph driving-time rules): No driver is scheduled into the hours when fatigue builds, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load": [
+     "[Deterrence][Organization] Maintenance contract or lease with scheduled inspections, and tyre pressure monitoring on every vehicle: Brakes, tyres and lights are serviced on a fixed schedule and a soft tyre is shown at once, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] On-board load weighing and fixed load-restraint fittings (anchor rails, straps or nets fitted to the vehicle): An overloaded or unsecured load is shown before departure and cannot shift in transit, which breaks the chain to Gate B."
+    ],
+    "Gate B: a company vehicle is in a collision (starting threat)": [
+     "[Detection][Organization] Telematics with automatic crash notification (eCall in the EU and UK; fleet telematics that call the office and emergency services): Help is sent at once to the place of the crash, even if the driver cannot call, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Fleet vehicles chosen for top crash-test ratings (Euro NCAP, IIHS, ANCAP or JNCAP five stars): The vehicle's structure and airbags protect the people inside, which breaks the chain to Gate C1.",
+     "[Detection][Organization] Forward- and driver-facing dashcams that upload each event automatically: An exact record of what happened shows who was at fault, so the organization is not held liable for a crash it did not cause, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: the organization is held liable (damages, and for licensed operators a suspension order)": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
+    "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
+   ],
+   "last_checked": "2026-12-06 11:30"
   }
  }
 };
