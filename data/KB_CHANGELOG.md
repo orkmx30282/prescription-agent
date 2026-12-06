@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (harassment at work, both routes)
+
+- workplace_harassment: the agents now draw both routes for organizations too, so the staff income shield appears, and describe the worst cases in the words of the final gates instead of 'bankruptcy' or 'total loss'.
+
 ## 2026-12-06 (harassment at work, organization income shield)
 
 - workplace_harassment: added group long-term disability income insurance as an organization shield before Gate D1 (with the limit that mental illness is often paid for a shorter period), and told the agents not to call the individual worst case bankruptcy.
