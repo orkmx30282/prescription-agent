@@ -1593,13 +1593,14 @@ export const KB = {
    "max_depth": "E",
    "entry_routes": [
     "A1: attackers try a password leaked from another service or guessed (credential stuffing) on the person's account → B (the attacker signs in: starting threat)",
-    "A2: attackers ask the person's mobile carrier to move the phone number to their own SIM (SIM swap or number transfer) to receive sign-in codes → B"
+    "A2: attackers ask the person's mobile carrier to move the phone number to their own SIM (SIM swap or number transfer) to receive sign-in codes → B",
+    "A3: attackers steal a signed-in session (a session cookie taken by information-stealing malware or by an adversary-in-the-middle phishing page) and replay it → B"
    ],
-   "note": "[Structure (must follow)] Two STOP Rules: (1) criminals collect usernames and passwords leaked from other services, buy them on criminal markets or guess them, and try them on many sites; (2) criminals impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled). A1 (a leaked or guessed password is tried) and A2 (a SIM swap or number transfer is requested) converge on B (the attacker signs in: starting threat). B → C1 (the attacker changes the password and recovery details, and the person is locked out) → D1 (the account and its data, such as mail, photos, contacts and pages, are lost for good). B → C2 (the attacker pays or transfers money through saved cards, linked bank accounts or stored value) → D2 (the person loses the money). B → C3 (the attacker messages the person's contacts while posing as them, asking for money or codes) → D3 (friends and family are defrauded and trust is damaged). For an organization: B → C4 (the attacker uses the staff account to get into the company's network, servers or cloud systems through VPN, remote desktop or admin consoles) → D4 (the attacker gains administrator rights and moves through the network) → E4 (ransomware: data is stolen and encrypted and a ransom is demanded; the rest of the chain is the ransomware category). Draw only the routes the worry describes: a SIM swap → A2; a reused or leaked password → A1; if the worry names neither, draw both. After B, draw the routes the worry names (lockout C1, money C2, messages to contacts C3, the company network C4); if it names none, draw C1 to C3 for an individual and C1 and C4 for an organization. Leave out the shields of a route you do not draw. Each worst_case description must state '(via Gate XX)'. 'Use a strong password', 'do not reuse passwords' and 'change your password after an alert' depend on the person's ongoing behavior and are not shields; a password manager that generates and fills unique passwords is. Sign-in alerts are [Detection]. Data breaches at a company that holds the person's data are service_breach; fake login pages reached from an email are phishing.",
+   "note": "[Structure (must follow)] Two STOP Rules: (1) criminals collect usernames and passwords leaked from other services, buy them on criminal markets or guess them, and try them on many sites; (2) criminals impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled). A1 (a leaked or guessed password is tried), A2 (a SIM swap or number transfer is requested) and A3 (a stolen signed-in session is replayed) converge on B (the attacker signs in: starting threat). B → C1 (the attacker changes the password and recovery details, and the person is locked out) → D1 (the account and its data, such as mail, photos, contacts and pages, are lost for good). B → C2 (the attacker pays or transfers money through saved cards, linked bank accounts or stored value) → D2 (the person loses the money). B → C3 (the attacker messages the person's contacts while posing as them, asking for money or codes) → D3 (friends and family are defrauded and trust is damaged). For an organization: B → C4 (the attacker uses the staff account to get into the company's network, servers or cloud systems through VPN, remote desktop or admin consoles) → D4 (the attacker gains administrator rights and moves through the network) → E4 (ransomware: data is stolen and encrypted and a ransom is demanded; the rest of the chain is the ransomware category). Draw only the routes the worry describes: a SIM swap → A2; a reused or leaked password → A1; a stolen session, an infostealer or a sign-in that bypassed MFA → A3; if the worry names none of these, draw A1 and A2. After B, draw the routes the worry names (lockout C1, money C2, messages to contacts C3, the company network C4); if it names none, draw C1 to C3 for an individual and C1 and C4 for an organization. Leave out the shields of a route you do not draw. Each worst_case description must state '(via Gate XX)'. 'Use a strong password', 'do not reuse passwords' and 'change your password after an alert' depend on the person's ongoing behavior and are not shields; a password manager that generates and fills unique passwords is. Sign-in alerts are [Detection]. Data breaches at a company that holds the person's data are service_breach; fake login pages reached from an email are phishing.",
    "structure": {
     "stop_rule": "(1) Criminals who collect leaked or guessed usernames and passwords and try them on many sites; (2) criminals who impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled)",
     "start_threat": "The attacker signs in to the person's account",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2 / C3 → D3 / C4 → D4 → E4 (organizations)"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2 / C3 → D3 / C4 → D4 → E4 (organizations)"
    },
    "key_shields": {
     "Gate A1: attackers try a password leaked from another service or guessed (credential stuffing)": [
@@ -1613,6 +1614,9 @@ export const KB = {
      "[Deterrence][Individual] SIM-swap and number-transfer lock at the mobile carrier (US: T-Mobile SIM Protection and Port Out Protection, Verizon SIM Protection and Number Lock, AT&T Wireless Account Lock): While the lock is on, the carrier refuses SIM changes and number transfers, so the attacker cannot take over the number to receive sign-in codes, which breaks the chain to Gate B.",
      "[Deterrence][Both] Two-step verification that does not use text messages (authenticator app, security key or passkey): Sign-in codes do not travel by text, so a hijacked phone number receives nothing that opens the account, which breaks the chain to Gate B.",
      "[Deterrence][Individual] WhatsApp two-step verification password: Registering the number on a new phone also needs the password, so a hijacked number or a stolen registration code is not enough to take over WhatsApp, which breaks the chain to Gate B."
+    ],
+    "Gate A3: attackers steal a signed-in session (a session cookie taken by information-stealing malware or by an adversary-in-the-middle phishing page) and replay it": [
+     "[Deterrence][Organization] Token protection that binds sign-in sessions to the device, with short session lifetimes (e.g. Microsoft Entra token protection and continuous access evaluation): A stolen session cookie does not work from another device, which breaks the chain to Gate B."
     ],
     "Gate B: the attacker signs in to the person's account (starting threat)": [
      "[Detection][Both] New sign-in alerts (e.g. Google security alerts, Facebook alerts about unrecognized logins): A sign-in from a new device triggers an alert with its time and place, so the session can be ended before the attacker changes the password or recovery details, which breaks the chain to Gate C1.",
@@ -1642,7 +1646,120 @@ export const KB = {
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-05 22:10"
+   "last_checked": "2026-12-06"
+  },
+  "malware_infection": {
+   "keywords": [
+    "malware",
+    "virus on my computer",
+    "infostealer",
+    "banking trojan",
+    "spyware on my phone",
+    "stalkerware",
+    "my computer is part of a botnet",
+    "downloaded a fake app",
+    "cracked software",
+    "fake update",
+    "keylogger",
+    "our PCs are infected"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: attackers hide malware in fake downloads, cracked software, malicious ads and fake update prompts on computers → B (the malware runs on the device: starting threat)",
+    "A2: attackers spread fake or malicious phone apps, or send spyware to a phone → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For malware that encrypts data for a ransom, use ransomware; for malware that arrives as an email attachment, use phishing; for a malicious app installed from a scam text, use smishing. STOP Rule: criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled). Never use 'downloading carelessly' as the STOP Rule. A1 and A2 converge on B (the malware runs on the device: starting threat). B → C1 (saved passwords, signed-in sessions and card details are stolen) → D1 (accounts are taken over and money is stolen, or attackers enter the organization's systems). B → C2 (the device is controlled remotely: it is spied on, or used in a botnet to attack others) → D2 (private information is exposed, or the device is used in attacks on others). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry names; if it names none, draw both. 'Do not download from unknown sites' and 'be careful with apps' depend on people and are not shields; settings that block unknown programs and apps are.",
+   "structure": {
+    "stop_rule": "Criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled)",
+    "start_threat": "The malware runs on the device",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: attackers hide malware in fake downloads, cracked software, malicious ads and fake update prompts on computers": [
+     "[Deterrence][Individual] Smart App Control on Windows 11, or Gatekeeper left at its default on a Mac: Only apps from known, signed developers can run, so a fake download or cracked program does not start, which breaks the chain to Gate B.",
+     "[Deterrence][Both] Browser download protection (Google Enhanced Safe Browsing, Microsoft Defender SmartScreen): Known malicious files and sites are blocked before the file is saved, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Application control that lets only approved software run (App Control for Business or AppLocker): Programs that are not on the list cannot run, which breaks the chain to Gate B."
+    ],
+    "Gate A2: attackers spread fake or malicious phone apps, or send spyware to a phone": [
+     "[Deterrence][Both] Keeping Android's 'Install unknown apps' permission off (the default), with Google Play Protect on: Apps from outside the store cannot be installed and installed apps are scanned, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Mobile device management that allows only approved apps on work phones (e.g. Microsoft Intune, Jamf): Unapproved apps cannot be installed, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Lockdown Mode on an iPhone, iPad or Mac for people who may be targeted by spyware (journalists, activists, people in public roles): Most message attachments, link previews and other common entry points are blocked, which breaks the chain to Gate B."
+    ],
+    "Gate B: the malware runs on the device (starting threat)": [
+     "[Deterrence][Both] Antivirus that stays on and updates itself (e.g. Microsoft Defender Antivirus, built into Windows): Known malware is stopped when it starts, which breaks the chain to Gate C1 and Gate C2.",
+     "[Detection][Organization] EDR with tamper protection and automatic isolation (e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): Malicious behaviour is detected and the device is cut off from the network, which breaks the chain to Gate C1 and Gate C2.",
+     "[Deterrence][Individual] A standard (non-administrator) account for daily use on the computer: Malware cannot install itself deeply or read other users' data, which breaks the chain to Gate C2."
+    ],
+    "Gate C1: saved passwords, signed-in sessions and card details are stolen": [
+     "[Deterrence][Both] Passkeys, or two-step verification with an authenticator app or security key: A stolen password alone cannot sign in, which breaks the chain to Gate D1. Limit: a stolen signed-in session can still be used until it ends.",
+     "[Deterrence][Organization] Token protection that binds sign-in sessions to the device, with short session lifetimes (e.g. Microsoft Entra token protection and continuous access evaluation): A stolen session cookie does not work from another device, which breaks the chain to Gate D1.",
+     "[Defense][Individual] Low limits on online banking transfers and card payments: The amount that can be taken is capped, which breaks the chain to Gate D1."
+    ],
+    "Gate C2: the device is controlled remotely: it is spied on, or used in a botnet to attack others": [
+     "[Deterrence][Both] Protective DNS that blocks known malicious domains on the home or office network (e.g. Quad9, Cloudflare 1.1.1.2, Cisco Umbrella): The malware cannot reach its command servers, which breaks the chain to Gate D2.",
+     "[Deterrence][Organization] Egress filtering that allows only approved outbound connections (next-generation firewall): The malware cannot receive orders or send data out, which breaks the chain to Gate D2."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Refunds for unauthorized bank transfers and card charges (US: Regulation E and the Fair Credit Billing Act; UK: bank and card fraud refunds; Japan: banks' compensation for unauthorized internet banking transfers): Money taken from accounts is refunded under the rules.",
+    "(via Gate D1) [Recovery][Organization] Cyber insurance with incident response services: Investigation, recovery and losses are covered.",
+    "(via Gate D2) [Recovery][Individual] Factory reset and restore from a backup made before the infection (iPhone or Android backup, Windows reset): The malware is removed and the device can be used safely again."
+   ],
+   "last_checked": "2026-12-06"
+  },
+  "data_leak_org": {
+   "keywords": [
+    "sent an email to the wrong person",
+    "misdirected email",
+    "wrong attachment",
+    "lost a laptop",
+    "lost a USB stick",
+    "lost documents with personal data",
+    "an employee took customer data",
+    "insider data theft",
+    "staff leaked customer list",
+    "personal data leak at our company",
+    "data breach by mistake"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: email or files are sent to the wrong recipient → B (personal or confidential data reaches people outside: starting threat)",
+    "A2: a laptop, phone, USB stick or papers are lost or stolen → B",
+    "A3: an insider copies data out on purpose → B"
+   ],
+   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1, A2 and A3 converge on B (personal or confidential data reaches people outside: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield.",
+   "structure": {
+    "stop_rule": "The limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data (cannot be controlled)",
+    "start_threat": "Personal or confidential data reaches people outside",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: email or files are sent to the wrong recipient": [
+     "[Deterrence][Organization] Sending sensitive attachments outside only as encrypted messages or protected links that need the intended recipient's sign-in (e.g. Microsoft Purview Message Encryption): A wrong recipient cannot open the file, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] DLP rules that block outgoing email carrying personal data (lists of names, card or ID numbers) to outside addresses: The message is stopped before it leaves, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a laptop, phone, USB stick or papers are lost or stolen": [
+     "[Deterrence][Organization] Full-disk encryption on every laptop and phone, enforced by device management (BitLocker, FileVault, built-in phone encryption): The data on a lost device cannot be read, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Blocking USB storage by device policy, or allowing only hardware-encrypted USB drives: Data cannot be carried on an unprotected stick, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Cloud-based work with no local copies (virtual desktops or managed cloud storage) instead of printed or downloaded files: Little or no data is on the device or paper that is lost, which breaks the chain to Gate B."
+    ],
+    "Gate A3: an insider copies data out on purpose": [
+     "[Deterrence][Organization] DLP on devices and cloud services that blocks copying personal data to USB, personal cloud storage or personal email: The copy is stopped, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Automatic removal of access when staff leave or change roles (identity lifecycle management): Former staff cannot reach the data, which breaks the chain to Gate B.",
+     "[Detection][Organization] Insider risk detection with automatic blocking of mass downloads (e.g. Microsoft Purview Insider Risk Management with adaptive protection): A large download is flagged and the account's downloads are blocked, which breaks the chain to Gate B."
+    ],
+    "Gate B: personal or confidential data reaches people outside (starting threat)": [
+     "[Defense][Organization] Sensitivity labels with encryption that travel with each file (information rights management): A file that reaches the wrong person cannot be opened, which breaks the chain to Gate C.",
+     "[Defense][Organization] Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf): A lost laptop or phone is locked or wiped when it next connects, which breaks the chain to Gate C."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
+   ],
+   "last_checked": "2026-12-06"
   },
   "deepfake_scam": {
    "keywords": [
@@ -2947,7 +3064,7 @@ export const KB = {
      "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C."
     ],
     "Gate A3: offenders inside an organization (a workplace, school, club or care setting) who use their position or private spaces": [
-     "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system from 2026; UK: DBS checks; US: state background checks): People with sexual offence records cannot be placed in these roles, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system, from 25 December 2026; UK: DBS checks; US: state background checks): People with sexual offence records cannot be placed in these roles, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Rooms designed so no one is out of sight (glass panels in doors, cameras in corridors, door access logs): Private spaces where offences happen are removed, which breaks the chain to Gate B."
     ],
     "Gate B: a sexual offence happens (starting threat)": [
@@ -3117,7 +3234,7 @@ export const KB = {
      "[Detection][Organization] Child-left-behind alarms on buses (a button at the back that the driver must press, or a seat sensor), and gate sensors that alert staff when a door to the street opens (Japan: safety devices required on nursery buses since 2023): A child left on a bus or leaving the grounds is noticed at once, which breaks the chain to Gate B."
     ],
     "Gate A3: a staff member or volunteer abuses a child": [
-     "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system from 2026; UK: enhanced DBS checks; US: state background checks): People with records of offences against children cannot be placed with them, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system, from 25 December 2026; UK: enhanced DBS checks; US: state background checks): People with records of offences against children cannot be placed with them, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Rooms designed so no adult is alone with a child out of sight (glass panels in doors, open-plan spaces, cameras in corridors): The private spaces where abuse happens are removed, which breaks the chain to Gate B."
     ],
     "Gate B: a child is harmed or goes missing in the organization's care (starting threat)": []

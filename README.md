@@ -3,8 +3,11 @@
 An open agentic website (Worldwide Agentic Web MVP spec) for the "Prescription Map for
 Peace of Mind" method of Omiya and Mizota (Risk Management Today, 2026). A visitor
 describes an everyday worry; the assistant traces the chain from the root cause (STOP
-Rule) to the worst case and draws a map with shields at each gate. It runs in the
-visitor's browser on the visitor's own LLM key. Medical and health worries are not covered.
+Rule) to the worst case and draws a prescription with shields at each gate. Every shield is
+a system, a public program or a setting, never "be careful". It runs in the visitor's
+browser on the visitor's own LLM key. The knowledge base covers 66 categories of worries from
+individuals and organizations. A person's own medical and health worries are not covered;
+an organization's safety management, hospitals' included, is.
 
 ## Run locally
 
@@ -18,15 +21,15 @@ low spending limit, then delete the saved setup and close the tab afterwards.
 
 | Agent | Job |
 | --- | --- |
-| `prescription_coordinator` (front) | Picks the category, reads it and the axioms, builds the map, asks the reviewer, draws the map |
+| `prescription_coordinator` (front) | Picks the category, reads it and the axioms, builds the prescription, asks the reviewer, draws it |
 | `axiom_reviewer` | Checks the draft against the axioms and the knowledge base, lists problems with fixes |
 
-Worries in the knowledge base use only its gates and shields. For other worries the map
+Worries in the knowledge base use only its gates and shields. For other worries the prescription
 follows the axioms and the closest categories, and takes its shields from the shield
 catalogue (72 general measures drawn from the knowledge base, `data/shield_catalogue.json`).
 A shield the AI writes itself, when no catalogue shield fits, is written as a general kind
 of measure (no product, programme, law or phone number) and labelled as not in the
-catalogue. The page shows that such a map is not checked against the knowledge base.
+catalogue. The page shows that such a prescription is not checked against the knowledge base.
 
 ## Actions
 
@@ -37,10 +40,10 @@ catalogue. The page shows that such a map is not checked against the knowledge b
 | `get_axioms` | read | `PrescriptionRules.getAxioms` |
 | `get_shield_catalogue` | read | `PrescriptionRules.getCatalogue`: the general shields for a worry outside the knowledge base |
 | `get_map` | read | `App.page.getState` (js/app.js) |
-| `show_prescription` | write | `App.page.showPrescription`: checks the structure and the checkable axioms (`PrescriptionRules.check`), refuses with `ok: false`, else draws the map |
+| `show_prescription` | write | `App.page.showPrescription`: checks the structure and the checkable axioms (`PrescriptionRules.check`), refuses with `ok: false`, else draws the prescription |
 
 The bridge (`bridge/bridge-actions.js`) shares the three knowledge-base reads with every
-agent site (`callerOrigins: ["*"]`). Drawing the map stays on this page.
+agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page.
 
 ## Files
 
@@ -59,6 +62,8 @@ Shields that name a law, programme, product or service are reviewed every 90 day
 every 365 days. Each month a scheduled agent runs `node tools/check_kb.mjs`, checks the
 due categories against official sources and opens a pull request with a table of changes
 and sources. A person reviews and merges it. Changes are logged in `data/KB_CHANGELOG.md`.
+Shields that name a law, a date or a standard are also being checked one by one against
+official sources, with the source and check date recorded for each.
 
 ## Tests
 

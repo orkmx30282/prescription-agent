@@ -33,11 +33,13 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | earthquake_collapse | 2026-11-28 | 8 | 90 | no | 3 / 9 |
 | mega_earthquake | 2026-11-28 | 8 | 90 | no | 5 / 12 |
 | earthquake_fire | 2026-12-05 | 1 | 90 | no | 2 / 9 |
-| account_takeover | 2026-12-05 | 1 | 90 | no | 16 / 22 |
 | deepfake_scam | 2026-12-05 | 1 | 90 | no | 8 / 11 |
 | home_fire | 2026-12-05 | 1 | 90 | no | 6 / 13 |
 | traffic_accident | 2026-12-05 | 1 | 90 | no | 3 / 11 |
 | bear_damage | 2026-12-06 | 0 | 90 | no | 1 / 7 |
+| account_takeover | 2026-12-06 | 0 | 90 | no | 17 / 23 |
+| malware_infection | 2026-12-06 | 0 | 90 | no | 12 / 17 |
+| data_leak_org | 2026-12-06 | 0 | 90 | no | 3 / 11 |
 | bicycle_theft | 2026-12-06 | 0 | 90 | no | 6 / 10 |
 | home_accident | 2026-12-06 | 0 | 90 | no | 3 / 16 |
 | belongings_theft | 2026-12-06 | 0 | 90 | no | 9 / 12 |

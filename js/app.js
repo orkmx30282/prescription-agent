@@ -85,6 +85,8 @@ export class App {
     stranded_away_from_home: "Stranded away from home",
     fake_online_shop: "Fake online shop",
     subscription_trap: "Subscription trap",
+    malware_infection: "Malware (stolen passwords, spyware, botnets)",
+    data_leak_org: "Data leaks by mistake or by insiders",
     account_takeover: "Account takeover",
     deepfake_scam: "Deepfake scam (cloned voice or face)",
     home_fire: "Home fire",
