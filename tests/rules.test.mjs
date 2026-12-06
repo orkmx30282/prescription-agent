@@ -31,9 +31,9 @@ function gate(map, id) {
   return map.threats.find((item) => item.id === id);
 }
 
-test("the list has the 45 non-medical worries and no medical ones", () => {
+test("the list has the 49 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 45);
+  assert.equal(list.count, 49);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
@@ -92,6 +92,18 @@ for (const [label, change, message] of REFUSALS) {
   });
 }
 
+test("a personal measure is refused, but a knowledge-base shield is not judged by its words", () => {
+  const added = checkChanged((map) => {
+    map.threats[0].shields.push({ type: "Deterrence", actor: "individual", name: "Staff education on scams", summary: "Staff learn the signs." });
+  });
+  assert.ok(added.problems.some((problem) => problem.includes("Staff education on scams") && problem.includes("not a shield")));
+  const known = checkChanged((map) => {
+    const shield = map.threats.flatMap((threat) => threat.shields)[0];
+    shield.summary = `${shield.summary} Education departments recommend it.`;
+  });
+  assert.ok(!known.problems?.some((problem) => problem.includes("attention or behaviour")));
+});
+
 test("a court order stays a shield", () => {
   const result = checkChanged((map) => {
     MapFixtures.asUnregistered(map);
@@ -109,7 +121,7 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 45);
+  assert.equal((await shared[0].execute({})).count, 49);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 

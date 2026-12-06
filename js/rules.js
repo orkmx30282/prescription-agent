@@ -377,7 +377,9 @@ export class PrescriptionRules {
           problems.push(`"${name}" is at ${seen.get(name)} and ${where}. Name it "Product (its function at that gate)" so each name differs.`);
         }
         seen.set(name, where);
-        if (PrescriptionRules.PERSONAL.test(words)) {
+        // A shield copied from the knowledge base was vetted when it was written, so words
+        // such as "education department" in its name do not make it a personal measure.
+        if (!(known && known.has(name)) && PrescriptionRules.PERSONAL.test(words)) {
           problems.push(`"${name}" at ${where} depends on the person's attention or behaviour, so it is not a shield.`);
         }
         if (PrescriptionRules.REPORT.test(name) && !PrescriptionRules.LEGAL_ORDER.test(name)) {

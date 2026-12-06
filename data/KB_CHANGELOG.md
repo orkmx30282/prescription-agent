@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (defamation, fake jobs, embezzlement, network outages)
+
+- Added online_defamation (false or abusive posts and impersonation accounts; individuals and organizations), fake_job_scam (fake jobs, side jobs and task scams; individuals), embezzlement (insider payment, payroll, cash and expense fraud; organizations) and comms_outage (carrier and internet outages; individuals and organizations, with JAPAN Roaming and no consumer backup lines). The knowledge base now has 49 non-medical categories.
+- The site no longer refuses a knowledge-base shield because its name contains a word such as "education" (bullying's shields name education departments); invented shields are still checked.
+
 ## 2026-12-06 (medical line)
 
 - The assistant's instructions now say that only a person's own illness, symptoms, treatment or medicines are medical, with "Our hospital wants to prevent medication errors" as an example of a worry to build with care_safety. The greeting and the knowledge-base note say the same.

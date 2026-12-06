@@ -49,6 +49,10 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | outbreak_business | 2026-12-06 | 0 | 90 | no | 2 / 8 |
 | business_theft | 2026-12-06 | 0 | 90 | no | 3 / 10 |
 | service_outage | 2026-12-06 | 0 | 90 | no | 1 / 8 |
+| online_defamation | 2026-12-06 | 0 | 90 | no | 3 / 7 |
+| fake_job_scam | 2026-12-06 | 0 | 90 | no | 4 / 6 |
+| embezzlement | 2026-12-06 | 0 | 90 | no | 1 / 7 |
+| comms_outage | 2026-12-06 | 0 | 90 | no | 1 / 5 |
 
 ## Shields to check in the categories that are due
 

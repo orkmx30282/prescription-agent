@@ -2647,6 +2647,188 @@
         "(via Gate D) [Recovery][Organization] Cyber insurance with business interruption cover for attacks and system failures, including outages at providers where the policy offers it (dependent business interruption): Lost income and recovery costs during the outage are paid, so the organization survives."
       ],
       "last_checked": "2026-12-06 13:30"
+    },
+    "online_defamation": {
+      "keywords": [
+        "online defamation",
+        "slander on social media",
+        "someone is spreading lies about me online",
+        "fake reviews attacking our business",
+        "online harassment",
+        "impersonation account",
+        "someone made a fake account in my name",
+        "doxxing",
+        "rumours about our company online",
+        "negative posts about me",
+        "smear campaign",
+        "flaming on social media"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "entry_routes": [
+        "A1: someone posts false or abusive claims about the person or organization on social media, review sites or forums → B (the posts spread and are seen widely: starting threat)",
+        "A2: someone creates an account that impersonates the person or organization, using its name and photos → B"
+      ],
+      "note": "Multi type. [Subject] An individual, or an organization; keep their shields apart. For a staff member's post that leaks company information, use sns_leakage; for bullying among pupils, use bullying; for stalking, use stalker. STOP Rule: people who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled). Never use 'being too visible online' as the STOP Rule. A1 and A2 converge on B (the posts spread and are seen widely: starting threat) → C (reputation is damaged: for a person, harassment, lost work or relationships; for an organization, lost customers and staff) → D (lasting harm: for an organization, business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Not replying, ignoring posts and checking one's name now and then depend on people and are not shields. A request to the platform under a law that sets a deadline for its answer is a public program and counts; a report with no such duty does not.",
+      "structure": {
+        "stop_rule": "People who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled)",
+        "start_threat": "The posts spread and are seen widely",
+        "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+      },
+      "key_shields": {
+        "Gate A1: someone posts false or abusive claims about the person or organization on social media, review sites or forums": [
+          "[Deterrence][Individual] Who-can-reply and who-can-mention limits and hidden-word filters for your accounts (e.g. X reply settings, Instagram Hidden Words and Limits, TikTok comment filters): Abuse cannot pile up under your posts and is hidden from you and others, which breaks the chain to Gate B.",
+          "[Detection][Organization] Brand and name monitoring service with alerts (social listening tools, or a reputation-management firm under contract): A damaging post is found within hours, while it is still small, which breaks the chain to Gate B."
+        ],
+        "Gate A2: someone creates an account that impersonates the person or organization, using its name and photos": [
+          "[Deterrence][Both] Verified official accounts on the main platforms, and the platforms' brand and impersonation protection programs (e.g. Meta Brand Rights Protection): People can tell the real account from a fake, and copies are found and removed, which breaks the chain to Gate B."
+        ],
+        "Gate B: the posts spread and are seen widely (starting threat)": [
+          "[Recovery][Both] Removal requests under laws that require large platforms to answer quickly (Japan: the Information Distribution Platform Act, under which designated platforms must decide on a removal request and reply within seven days; EU: the Digital Services Act's notice-and-action duties): Unlawful posts are taken down within days instead of staying up, which breaks the chain to Gate C.",
+          "[Recovery][Both] A lawyer or reputation-management firm retained in advance, with legal costs insurance (Japan: lawyer-fee insurance or personal cyber insurance covering online defamation): Takedowns and disclosure of the poster's identity start at once, without waiting to find and pay a lawyer, which breaks the chain to Gate C."
+        ],
+        "Gate C: reputation is damaged": []
+      },
+      "worst_case_shields": [
+        "(via Gate D) [Recovery][Individual] Legal costs and personal cyber insurance that cover online defamation (Japan: lawyer-fee insurance and personal cyber insurance; elsewhere, legal expenses insurance): The cost of having posts removed and of claiming damages is paid.",
+        "(via Gate D) [Recovery][Organization] Cyber or media liability insurance with reputation crisis cover: The cost of a crisis response and lost income after a smear campaign are paid within the policy."
+      ],
+      "last_checked": "2026-12-06 14:00"
+    },
+    "fake_job_scam": {
+      "keywords": [
+        "fake job offer",
+        "side job scam",
+        "work from home scam",
+        "easy money online job",
+        "task scam",
+        "paid to like videos",
+        "had to pay a fee to start the job",
+        "bought a course to earn money",
+        "money-making manual scam",
+        "recruiter asked for my ID",
+        "job scam on LINE",
+        "job scam on WhatsApp"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "individual",
+      "entry_routes": [
+        "A1: fake job or side-job ads on social media, job sites or video ads ('easy work from home', 'earn with just your phone') → B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat)",
+        "A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews) → B"
+      ],
+      "note": "Multi type. [Subject] An individual. For jobs that move money through the person's account, use money_mule; for investment groups, use sns_investment_fraud. STOP Rule: scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents (cannot be controlled). Never use 'wanting easy money' as the STOP Rule. A1 and A2 converge on B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat). B → C1 (the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more) → D1 (the money is lost, sometimes with a loan taken out to pay); B → C2 (the person's ID and bank details are handed over) → D2 (accounts and loans are opened in the person's name, or the person is drawn into moving money). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Being wary of offers that sound too good and checking a company's name depend on people and are not shields. Reporting is not a shield.",
+      "structure": {
+        "stop_rule": "Scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents (cannot be controlled)",
+        "start_threat": "The person signs up and is asked to pay or to hand over ID and bank details",
+        "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+      },
+      "key_shields": {
+        "Gate A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews)": [
+          "[Deterrence][Individual] Messaging privacy settings that block messages from people not in your contacts (LINE: refuse messages from non-friends; WhatsApp: silence unknown callers and restrict who can add you to groups; Telegram: restrict who can message you): Strangers' job offers never reach you, which breaks the chain to Gate B."
+        ],
+        "Gate B: the person signs up and is asked to pay or to hand over ID and bank details (starting threat)": [
+          "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking crypto and gift-card purchases on your cards: A large fee or deposit cannot be paid in a hurry, which breaks the chain to Gate C1.",
+          "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion; UK: protective registration with Cifas): Loans and credit cannot be opened in your name with your ID, which breaks the chain to Gate D2."
+        ],
+        "Gate C1: the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more": [
+          "[Recovery][Individual] Cooling-off for work-at-home sales (Japan: under the Act on Specified Commercial Transactions, contracts sold with the promise of work can be cancelled within 20 days of receiving the contract document, with a full refund): The contract is cancelled and the money comes back, which breaks the chain to Gate D1."
+        ],
+        "Gate C2: the person's ID and bank details are handed over": []
+      },
+      "worst_case_shields": [
+        "(via Gate D1) [Recovery][Individual] Card dispute rights and chargebacks (US: Fair Credit Billing Act; UK: Section 75 and chargeback; Japan: requests to the card issuer to stop payment under the Installment Sales Act): Card payments to the scammer can be disputed and refunded.",
+        "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan): The cost of closing fraudulent accounts and restoring your identity is paid."
+      ],
+      "last_checked": "2026-12-06 14:00"
+    },
+    "embezzlement": {
+      "keywords": [
+        "embezzlement",
+        "employee stole money",
+        "fraud by our accountant",
+        "payroll fraud",
+        "fake supplier invoices from inside",
+        "breach of trust",
+        "occupational fraud",
+        "expense fraud",
+        "cash skimming by staff",
+        "insider fraud at our company",
+        "misappropriation of funds"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "organization",
+      "entry_routes": [
+        "A1: a trusted employee or manager who controls payments sets up fake suppliers, changes payee bank details or adds ghost staff to payroll → B (money is diverted from the organization: starting threat)",
+        "A2: staff who handle cash, expenses or company cards skim takings, claim false expenses or make personal purchases → B"
+      ],
+      "note": "Multi type. [Subject] An organization: a company, nonprofit, school or local government. For outsiders who trick staff into paying, use bec_fraud; for staff who leak or post information, use sns_leakage. STOP Rule: insiders who abuse the trust and access their job gives them (cannot be controlled). Never use 'trusting staff too much' as the STOP Rule. A1 and A2 converge on B (money is diverted from the organization: starting threat) → C (losses grow unnoticed, often for years) → D (the organization cannot cover the losses and loses the trust of funders and customers: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Trust, codes of conduct, training and spot checks depend on people and are not shields; separation of duties enforced by the system, approvals that the bank enforces, automated reconciliation and external audit under contract are. A whistleblowing line depends on someone reporting and is not a shield.",
+      "structure": {
+        "stop_rule": "Insiders who abuse the trust and access their job gives them (cannot be controlled)",
+        "start_threat": "Money is diverted from the organization",
+        "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+      },
+      "key_shields": {
+        "Gate A1: a trusted employee or manager who controls payments sets up fake suppliers, changes payee bank details or adds ghost staff to payroll": [
+          "[Deterrence][Organization] Separation of duties enforced in the accounting or ERP system: no one user can both create or change a supplier or employee record and approve a payment to it: One person cannot set up and pay a fake supplier or ghost employee alone, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Dual authorization for payments in online banking (a second person must approve each payment or each new payee): A payment cannot leave the bank on one person's say-so, which breaks the chain to Gate B."
+        ],
+        "Gate A2: staff who handle cash, expenses or company cards skim takings, claim false expenses or make personal purchases": [
+          "[Deterrence][Organization] Cash recyclers or smart safes and POS systems with a full audit trail: Takings are counted and locked by the machine, so cash cannot be skimmed unseen, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] Company cards and an expense system with built-in spending controls (merchant blocks, limits, receipts matched automatically): Personal purchases and claims without a matching receipt are refused, which breaks the chain to Gate B."
+        ],
+        "Gate B: money is diverted from the organization (starting threat)": [
+          "[Detection][Organization] Automated reconciliation and anomaly detection on payments (duplicate invoices, new payees, round amounts, payments to staff bank accounts): Unusual payments are flagged within days, which breaks the chain to Gate C.",
+          "[Detection][Organization] External audit and surprise cash counts by an outside firm under contract: Diversions are found by people the insider does not control, which breaks the chain to Gate C."
+        ],
+        "Gate C: losses grow unnoticed, often for years": []
+      },
+      "worst_case_shields": [
+        "(via Gate D) [Recovery][Organization] Crime or fidelity insurance covering employee dishonesty (Japan: employee dishonesty cover and fidelity guarantee insurance; US and UK: commercial crime insurance): Money lost to staff theft and fraud is paid back within the policy."
+      ],
+      "last_checked": "2026-12-06 14:00"
+    },
+    "comms_outage": {
+      "keywords": [
+        "mobile network outage",
+        "phone signal down",
+        "carrier outage",
+        "internet outage",
+        "can't make calls",
+        "KDDI outage",
+        "communications failure",
+        "our office internet is down",
+        "can't call for help when the network is down",
+        "card payments stopped because the network is down",
+        "backup line"
+      ],
+      "stop_rule_type": "single",
+      "max_depth": "D",
+      "entry_routes": [
+        "A: a carrier's network fails, or cables and base stations are cut by a disaster or accident → B (mobile phones or the internet stop working: starting threat)"
+      ],
+      "note": "Single type. [Subject] An individual, or an organization; keep their shields apart. For a website or IT systems that go down, use service_outage. STOP Rule: failures in carriers' networks, and damage to cables and base stations from disasters and accidents (cannot be controlled). A (the network fails) → B (mobile phones or the internet stop working: starting threat) → C1 (a person cannot call for help in an emergency: final threat) / C2 (work, payments and sales that depend on the connection stop) → D (losses mount: for an organization, customers are lost). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. In Japan, carriers' consumer backup-line services ended in 2026 after JAPAN Roaming began; do not suggest them for individuals.",
+      "structure": {
+        "stop_rule": "Failures in carriers' networks, and damage to cables and base stations from disasters and accidents (cannot be controlled)",
+        "start_threat": "Mobile phones or the internet stop working",
+        "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+      },
+      "key_shields": {
+        "Gate A: a carrier's network fails, or cables and base stations are cut by a disaster or accident": [
+          "[Defense][Organization] Two internet lines from different carriers on different routes, with a router that fails over to mobile data (4G or 5G) automatically, and a corporate backup line from a second mobile carrier: When one carrier fails, the office and staff phones switch to the other by themselves, which breaks the chain to Gate B."
+        ],
+        "Gate B: mobile phones or the internet stop working (starting threat)": [
+          "[Recovery][Individual] Emergency roaming between carriers (Japan: JAPAN Roaming since April 2026, free and with no sign-up, giving calls, SMS and slow data on another carrier's network, or emergency calls only; elsewhere, emergency calls on any available network): You can still call for help on another network, which breaks the chain to Gate C1.",
+          "[Recovery][Individual] A phone with satellite emergency messaging (e.g. Emergency SOS via satellite on recent iPhones, or satellite messaging on supported Android phones and carriers): You can reach emergency services where no network works, which breaks the chain to Gate C1.",
+          "[Defense][Organization] Card terminals and POS with an offline mode that stores transactions and sends them later: Sales go on during the outage, which breaks the chain to Gate C2."
+        ],
+        "Gate C2: work, payments and sales that depend on the connection stop": []
+      },
+      "worst_case_shields": [
+        "(via Gate D) [Recovery][Organization] Business interruption cover that includes loss of telecommunications (an extension to property or cyber insurance where available): Lost income during a long outage is paid within the policy."
+      ],
+      "last_checked": "2026-12-06 14:00"
     }
   }
 }
