@@ -1859,6 +1859,593 @@ export const KB = {
     "(via Gate C2) [Recovery][Individual] E-bike battery theft compensation from the maker (Japan: Panasonic's Sakizonae pays 70% of a new battery; Yamaha's e-Anshin Plus One replaces the battery for 30% of its price): A stolen battery is replaced for a fraction of its price."
    ],
    "last_checked": "2026-12-06 09:30"
+  },
+  "home_accident": {
+   "keywords": [
+    "accident at home",
+    "home safety",
+    "drowning in the bath",
+    "bath accident",
+    "heat shock in the bath",
+    "afraid my mother will drown in the bath",
+    "fall at home",
+    "fell down the stairs",
+    "elderly parent living alone might fall",
+    "can't get up after a fall",
+    "child drowning in the bathtub",
+    "child fell from a balcony",
+    "child fell out of a window",
+    "child fell off the balcony",
+    "toddler climbing the balcony railing",
+    "air conditioner unit on the balcony",
+    "child could fall from the window",
+    "window safety for children"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: the changing room and bathroom are cold and the bath is deep and hot → B1 (a person goes under the water in the bath: starting threat)",
+    "A2: a small child gets into the bathroom alone → B1",
+    "A3: stairs, steps, wet floors or a dark hallway at night → B2 (a person falls at home)",
+    "A4: a small child opens a window or screen, or sits on a window sill → B3 (the child falls from a window or balcony)",
+    "A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step → B3"
+   ],
+   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 (windows) and A5 (balconies) converge on B3 (a child falls from a window or balcony: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are D1, D2 and B3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate B3)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows depend on the person's attention and are not shields.",
+   "structure": {
+    "stop_rule": "Hazards built into an ordinary home: deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be removed entirely)",
+    "start_threat": "A person goes under the water in the bath",
+    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 / A5 → B3"
+   },
+   "key_shields": {
+    "Gate A1: the changing room and bathroom are cold and the bath is deep and hot": [
+     "[Deterrence][Individual] Bathroom heater and a heater in the changing room set on a timer before the usual bath time (Japan: a bathroom heater-dryer, or a wall heater in the changing room): The rooms are already warm, so there is no sudden step from cold air into hot water, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Automatic bath filling with the temperature fixed at 41°C or lower on the water heater's remote (Japan: the Consumer Affairs Agency's guide is 41°C or lower): The bath is never filled hotter than the set temperature, which breaks the chain to Gate B1.",
+     "[Defense][Individual] Grab bars beside the bath and a non-slip bathroom floor: There is something to hold when stepping in and out, so a slip does not end in the water, which breaks the chain to Gate B1."
+    ],
+    "Gate A2: a small child gets into the bathroom alone": [
+     "[Deterrence][Individual] Baby gate or a door lock fitted out of a child's reach on the bathroom and changing-room door: A small child cannot get to the bath on their own, which breaks the chain to Gate B1."
+    ],
+    "Gate B1: a person goes under the water in the bath (starting threat)": [
+     "[Detection][Individual] Water heater with bath monitoring (Japan: models from Noritz, Rinnai and others with a door or motion sensor and a water-level sensor): The remote shows that someone is in the bath, sounds an alarm when the set bathing time passes and, on connected models, alerts family members' phones, so someone checks at once, which breaks the chain to Gate C1."
+    ],
+    "Gate A3: stairs, steps, wet floors or a dark hallway at night": [
+     "[Defense][Individual] Handrails on stairs and in hallways, the toilet and the bathroom, and removing steps between rooms (Japan: long-term care insurance helps pay for these changes for people certified as needing care): There is always something to hold and nothing to trip on, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Motion-sensor night lights in hallways and on stairs, and non-slip stair treads: The way is lit as soon as someone gets up at night and feet do not slip, which breaks the chain to Gate B2."
+    ],
+    "Gate B2: a person falls at home": [
+     "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A fall is detected and help is called even if the person cannot reach a phone, which breaks the chain to Gate C2."
+    ],
+    "Gate A4: a small child opens a window or screen, or sits on a window sill": [
+     "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B3.",
+     "[Defense][Individual] Fall-prevention rails on low windows: A rail across a low window keeps a child who climbs onto the sill from falling out, which breaks the chain to Gate B3."
+    ],
+    "Gate A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step": [
+     "[Deterrence][Individual] Extra lock fitted high on the balcony door: A small child cannot go out onto the balcony alone, which breaks the chain to Gate B3.",
+     "[Deterrence][Individual] Air-conditioner outdoor unit placed at least 60 cm from the balcony railing, or fenced off where it cannot be moved (Japanese government guidance): The unit cannot be used as a step to climb over the railing, which breaks the chain to Gate B3.",
+     "[Defense][Individual] Climb-resistant panels or mesh fitted over railings with horizontal bars or gaps: A child has no foothold to climb the railing, which breaks the chain to Gate B3."
+    ],
+    "Gate C1: no one notices in time": [],
+    "Gate C2: the person lies injured and cannot call for help": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Life insurance and personal accident insurance: A death or lasting injury benefit is paid, so the family is not left without money.",
+    "(via Gate D2) [Recovery][Individual] Personal accident insurance and public long-term care (Japan: long-term care insurance services; UK: council adult social care; Australia: My Aged Care): Treatment costs, care and home help after a serious injury are paid for or provided.",
+    "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy."
+   ],
+   "last_checked": "2026-12-06 10:00"
+  },
+  "belongings_theft": {
+   "keywords": [
+    "phone stolen",
+    "smartphone stolen",
+    "lost my phone",
+    "phone snatched",
+    "bag snatching",
+    "purse snatching",
+    "pickpocket",
+    "pickpocketing",
+    "wallet stolen",
+    "bag stolen from my seat",
+    "left my bag and it was taken",
+    "lost my wallet",
+    "theft on the train",
+    "snatched from my bicycle basket"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket → B (the phone, wallet or bag is in someone else's hands: starting threat)",
+    "A2: a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat → B",
+    "A3: a phone or wallet is dropped or left behind and someone keeps it → B"
+   ],
+   "note": "Multi type. [Subject] An individual. STOP Rule: thieves who snatch bags and phones, pick pockets or take unattended belongings (cannot be controlled); a phone or wallet can also be dropped or left behind. A1, A2 and A3 converge on B (the phone, wallet or bag is in someone else's hands: starting threat). B → C1 (the phone is unlocked or its SIM is used to get into accounts and payment apps) → D1 (money is taken and accounts are lost; the full route is account_takeover); B → C2 (cards in the wallet are used) → D2 (the money is spent); B → C3 (the phone is wiped and resold, and photos and data kept only on it are gone: final threat). The worst cases are D1, D2 and C3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate C3)'. Holding the bag on the side away from the road, wearing it across the body, not walking while looking at the phone and not leaving bags on seats depend on the person's attention and are not shields. Reporting to the police is not a shield.",
+   "structure": {
+    "stop_rule": "Thieves who snatch bags and phones, pick pockets or take unattended belongings (cannot be controlled); a phone or wallet can also be dropped or left behind",
+    "start_threat": "The phone, wallet or bag is in someone else's hands",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2 / C3"
+   },
+   "key_shields": {
+    "Gate A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket": [
+     "[Defense][Individual] Anti-snatch cover fitted over the bicycle's front basket (recommended by Japanese police): A bag in the basket cannot be grabbed in passing, which breaks the chain to Gate B.",
+     "[Defense][Individual] Anti-theft bag with a cut-resistant strap and body (e.g. Pacsafe and similar bags with steel-reinforced straps): The strap cannot be cut through in a quick grab, so the bag stays with you, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat": [
+     "[Deterrence][Individual] Bag with locking or hidden zips and pockets that sit against the body: A wallet or phone cannot be lifted out without unfastening a lock, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a phone or wallet is dropped or left behind and someone keeps it": [
+     "[Detection][Individual] Left-behind alerts (e.g. Apple Find My's Notify When Left Behind with an AirTag in the wallet, Samsung SmartTag, Tile): Your phone or watch alerts you as soon as you walk away from the item, so you go back for it at once, which breaks the chain to Gate B."
+    ],
+    "Gate B: the phone, wallet or bag is in someone else's hands (starting threat)": [
+     "[Defense][Individual] Phone theft protection turned on (Android: Theft Detection Lock and Offline Device Lock; iPhone: Stolen Device Protection) with a six-digit or longer passcode and biometrics: A phone snatched while unlocked locks itself, and changing the passcode or account settings away from familiar places needs your face or fingerprint, which breaks the chain to Gate C1.",
+     "[Defense][Individual] SIM PIN on the phone's SIM or eSIM: The SIM cannot be put in another phone to receive your text-message codes, which breaks the chain to Gate C1.",
+     "[Detection][Individual] Instant card transaction alerts and card controls in the bank app: The first use of a stolen card is shown on your phone or watch so the card can be frozen at once, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Find My (iPhone) with Activation Lock, or Find Hub (Android) with factory reset protection: A stolen phone cannot be set up again without your account, so it is worth little to resell, and you can locate, lock or erase it, which breaks the chain to Gate C3.",
+     "[Recovery][Individual] Automatic cloud backup of photos and data (e.g. iCloud Backup, Google One backup): Photos, contacts and messages are kept in your account, so nothing is lost with the phone, which breaks the chain to Gate C3."
+    ],
+    "Gate C1: the phone is unlocked or its SIM is used to get into accounts and payment apps": [],
+    "Gate C2: cards in the wallet are used": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Refunds of unauthorized payments (US: Regulation E and card zero-liability policies; UK: refunds of unauthorized payments under the Payment Services Regulations; Japan: depositor protection and card issuers' fraud cover): Payments you did not make are refunded when reported promptly.",
+    "(via Gate D2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and zero-liability policies; UK and Australia: card issuers' fraud refunds; Japan: card issuers' fraud cover): Charges made with a stolen card are refunded.",
+    "(via Gate C3) [Recovery][Individual] Phone insurance with theft and loss cover (e.g. AppleCare+ with Theft and Loss, carriers' device insurance, or personal-possessions cover on home contents insurance): A replacement phone is paid for within the policy."
+   ],
+   "last_checked": "2026-12-06 10:30"
+  },
+  "business_disaster": {
+   "keywords": [
+    "earthquake hits our factory",
+    "our office was flooded",
+    "typhoon damaged our plant",
+    "business continuity after a disaster",
+    "BCP for earthquakes",
+    "our company's disaster preparedness",
+    "flood stops our production",
+    "our supplier was hit by a disaster",
+    "power cut stops our factory",
+    "our school or hospital after an earthquake",
+    "disaster recovery for our business"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "E",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: strong shaking from an earthquake hits the site → B (buildings, equipment, stock or IT are damaged: starting threat)",
+    "A2: a flood, storm surge, landslide or typhoon-force wind hits the site → B",
+    "A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged → C2 (operations stop)"
+   ],
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rule: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on (cannot be controlled)",
+    "start_threat": "Buildings, equipment, stock or IT are damaged",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 → C2"
+   },
+   "key_shields": {
+    "Gate A1: strong shaking from an earthquake hits the site": [
+     "[Deterrence][Organization] Seismic retrofit or base isolation of buildings (Japan: seismic assessment and retrofit to current standards, base isolation for hospitals and data rooms; US: seismic retrofit of older concrete and soft-story buildings): The building stays standing and usable after strong shaking, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Anchoring and bracing of machinery, racks, shelving and server racks (anchor bolts, seismic bracing, rack restraints): Equipment and stock do not topple or slide, so they are not damaged and do not fall on people, which breaks the chain to Gate B.",
+     "[Defense][Organization] Earthquake early warning linked to equipment (Japan: automatic control linked to the Japan Meteorological Agency's earthquake early warnings; US: ShakeAlert-linked automatic actions): Seconds before strong shaking arrives, machines stop, gas valves close and lifts go to the nearest floor automatically, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a flood, storm surge, landslide or typhoon-force wind hits the site": [
+     "[Deterrence][Organization] Critical equipment raised above the expected flood depth (electrical rooms, generators, servers and key machines placed above the depth on the local hazard map): Water that enters the site does not reach what keeps the business running, which breaks the chain to Gate B.",
+     "[Defense][Organization] Flood barriers fitted at entrances and openings (flood boards that drop into fixed frames, automatic flood gates) and backflow valves on drains: Water is kept out of the building, which breaks the chain to Gate B.",
+     "[Defense][Organization] Wind-resistant roofing, cladding and shutters on openings: Roofs and windows hold in typhoon-force wind, so rain does not pour in, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged": [
+     "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
+     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2."
+    ],
+    "Gate B: buildings, equipment, stock or IT are damaged (starting threat)": [
+     "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
+     "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: operations stop": [
+     "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D."
+    ],
+    "Gate D: customers and contracts are lost to competitors": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Employer's liability and workers' compensation insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt at work are paid.",
+    "(via Gate E) [Recovery][Organization] Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies): Repairs and lost income are paid, so the organization can reopen.",
+    "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed."
+   ],
+   "last_checked": "2026-12-06 11:00"
+  },
+  "fleet_accident": {
+   "keywords": [
+    "company car accident",
+    "our delivery driver crashed",
+    "fleet safety",
+    "our trucks",
+    "commercial vehicle accident",
+    "our driver fell asleep at the wheel",
+    "driver drink-driving at work",
+    "transport company accident",
+    "our van hit a pedestrian",
+    "logistics accident",
+    "work vehicle collision",
+    "our bus company"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: other road users, road works or weather put a company vehicle in danger → B (a company vehicle is in a collision: starting threat)",
+    "A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking → B",
+    "A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load → B"
+   ],
+   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars or vans, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2 and A3 converge on B (a company vehicle is in a collision: starting threat). B → C1 (people are killed or seriously injured, staff or others: final threat); B → C2 (the organization is held liable: damages, and for licensed operators a suspension order) → D (contracts and licences are lost: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield.",
+   "structure": {
+    "stop_rule": "Hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction)",
+    "start_threat": "A company vehicle is in a collision",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: other road users, road works or weather put a company vehicle in danger": [
+     "[Deterrence][Organization] Fleet vehicles bought or leased only with automatic emergency braking for vehicles, pedestrians and cyclists, lane keeping and blind-spot monitoring (and, on trucks and buses, side and rear cameras or sensors): The vehicle brakes or warns by itself before a collision, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Speed limiters or intelligent speed assistance set on every vehicle (EU: intelligent speed assistance on new vehicles since 2024; Japan and UK: speed limiters on large trucks): The vehicle cannot exceed the set speed, so there is time to stop, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking": [
+     "[Detection][Organization] In-cab driver monitoring camera that detects drowsiness and distraction and alerts the driver and the operations office at once (e.g. Seeing Machines Guardian, Lytx, Samsara): A nodding or distracted driver is woken and the office can stop the trip, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Alcohol interlock fitted to the vehicle, or a connected breath tester that the dispatch system requires before a trip can start: The vehicle or the trip will not start after drinking, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Digital tachograph and dispatch software that block shifts over the legal driving-hours limits (Japan: digital tachographs and the 2024 limits on truck drivers' hours; EU and UK: tachograph driving-time rules): No driver is scheduled into the hours when fatigue builds, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load": [
+     "[Deterrence][Organization] Maintenance contract or lease with scheduled inspections, and tyre pressure monitoring on every vehicle: Brakes, tyres and lights are serviced on a fixed schedule and a soft tyre is shown at once, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] On-board load weighing and fixed load-restraint fittings (anchor rails, straps or nets fitted to the vehicle): An overloaded or unsecured load is shown before departure and cannot shift in transit, which breaks the chain to Gate B."
+    ],
+    "Gate B: a company vehicle is in a collision (starting threat)": [
+     "[Detection][Organization] Telematics with automatic crash notification (eCall in the EU and UK; fleet telematics that call the office and emergency services): Help is sent at once to the place of the crash, even if the driver cannot call, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Fleet vehicles chosen for top crash-test ratings (Euro NCAP, IIHS, ANCAP or JNCAP five stars): The vehicle's structure and airbags protect the people inside, which breaks the chain to Gate C1.",
+     "[Detection][Organization] Forward- and driver-facing dashcams that upload each event automatically: An exact record of what happened shows who was at fault, so the organization is not held liable for a crash it did not cause, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: the organization is held liable (damages, and for licensed operators a suspension order)": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
+    "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
+   ],
+   "last_checked": "2026-12-06 11:30"
+  },
+  "workplace_fire": {
+   "keywords": [
+    "factory fire",
+    "warehouse fire",
+    "fire at our shop",
+    "fire at our office",
+    "fire in our plant",
+    "dust explosion",
+    "sparks from welding or cutting",
+    "laser cutter fire",
+    "lithium battery fire in our warehouse",
+    "arson at our premises",
+    "fire safety for our business",
+    "school or hospital fire"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery → B (a fire starts and grows in the building: starting threat)",
+    "A2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust → B",
+    "A3: arson, or a fire spreading from a neighbouring building or yard → B"
+   ],
+   "note": "Multi type. [Subject] An organization's premises: a factory, warehouse, shop, office, school, hospital or care home. For a household's home, use home_fire; for a fire caused by an earthquake, use earthquake_fire or business_disaster. STOP Rule: fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled). Never use 'careless staff' or 'poor housekeeping' as the STOP Rule. A1, A2 and A3 converge on B (a fire starts and grows in the building: starting threat). B → C1 (staff, customers, patients or pupils are trapped by smoke and flames: final threat); B → C2 (the building, equipment and stock burn) → D (operations stop and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hot-work permits, fire drills, patrols and tidying depend on people and are not shields; automatic detection, suppression, compartments and the equipment that a plan installs are. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "Fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled)",
+    "start_threat": "A fire starts and grows in the building",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery": [
+     "[Detection][Organization] Infrared thermography of switchboards and machines under a yearly maintenance contract, or permanent temperature sensors on switchgear: Hot connections and overheating parts are found and fixed before they ignite, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Fire-rated battery storage and charging cabinets with automatic power cut-off and built-in suppression, for forklift, tool and stock batteries: A battery that overheats is cut off and contained, so the fire does not spread to the building, which breaks the chain to Gate B."
+    ],
+    "Gate A2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust": [
+     "[Detection][Organization] Spark detection and extinguishing systems in ducts and dust collectors (e.g. Firefly, GreCon): A spark carried into the duct is detected and quenched with a water mist in milliseconds, before it reaches the collected dust, which breaks the chain to Gate B.",
+     "[Defense][Organization] Machines with built-in fire detection and extinguishing (e.g. laser cutters and CNC machines with an automatic CO2 or clean-agent system in the enclosure): A fire inside the machine is put out at once, which breaks the chain to Gate B.",
+     "[Defense][Organization] Explosion venting or suppression on dust collectors and silos: A dust ignition is vented or suppressed before it bursts the collector and spreads, which breaks the chain to Gate B."
+    ],
+    "Gate A3: arson, or a fire spreading from a neighbouring building or yard": [
+     "[Deterrence][Organization] Pallets, waste and combustible stock kept in a fenced area away from the building walls, with perimeter lighting and monitored cameras: There is nothing for an arsonist or a neighbour's fire to set alight against the building, which breaks the chain to Gate B.",
+     "[Defense][Organization] Fire-resistant external walls and fire walls between buildings: Flames from outside cannot easily pass into the building, which breaks the chain to Gate B."
+    ],
+    "Gate B: a fire starts and grows in the building (starting threat)": [
+     "[Detection][Organization] Automatic fire alarm system linked to the fire service (Japan: automatic fire alarm equipment with direct notification to the fire department where required; US and UK: monitored fire alarm systems): Smoke or heat sets off alarms throughout the building and calls the fire service at once, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Automatic sprinklers suited to the hazard (e.g. ESFR sprinklers in high-rack warehouses): The fire is held back or put out where it starts, which breaks the chain to Gates C1 and C2.",
+     "[Defense][Organization] Fire compartments with automatic fire doors and shutters, and smoke vents: Fire and smoke are held in one section while people get out and the rest of the building is saved, which breaks the chain to Gates C1 and C2.",
+     "[Defense][Organization] Inert-gas or clean-agent suppression in server rooms and electrical rooms: A fire there is put out without water damage, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: the building, equipment and stock burn": [
+     "[Recovery][Organization] Off-site or cloud backups and an alternate site arranged in advance: Data and work move elsewhere while the building is rebuilt, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation, employer's liability and public liability insurance (Japan: workers' accident compensation insurance and facility liability insurance; US: workers' compensation and general liability; UK: employers' and public liability insurance): Treatment and compensation for staff and visitors hurt in the fire are paid.",
+    "(via Gate D) [Recovery][Organization] Property and business interruption insurance (Japan: corporate fire insurance with business interruption cover; US and UK: commercial property and business interruption insurance): Rebuilding and lost income are paid, so the organization can reopen."
+   ],
+   "last_checked": "2026-12-06 12:00"
+  },
+  "workplace_injury": {
+   "keywords": [
+    "workplace accident",
+    "industrial accident",
+    "worker fell from scaffolding",
+    "fall from a ladder at work",
+    "caught in a machine",
+    "press machine accident",
+    "conveyor accident",
+    "forklift hit a worker",
+    "falling objects at work",
+    "electric shock at work",
+    "chemical exposure at work",
+    "toxic gas at work",
+    "heatstroke at work",
+    "overwork",
+    "occupational safety for our company",
+    "our factory's safety"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: work at height (scaffolds, roofs, ladders, openings, loading docks) → B (a worker falls, is caught, struck, shocked or exposed: starting threat)",
+    "A2: moving machinery (presses, conveyors, rollers, robots, cutting machines) → B",
+    "A3: loads, tools or stock that can fall, and moving forklifts and cranes → B",
+    "A4: live electrical equipment and wiring → B",
+    "A5: harmful chemicals, dust, fumes or gases → B",
+    "A6: heat and long working hours → B"
+   ],
+   "note": "Multi type. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A6 converge on B (a worker falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "The hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely",
+    "start_threat": "A worker falls, is caught, struck, shocked or exposed",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
+     "[Defense][Organization] Fixed edge protection: guardrails with toe boards on platforms, roofs and loading docks, covers or rails over floor openings and skylights, and scaffolds erected with their guardrails in place first (Japan: the guardrail-first scaffolding method): There is no open edge to fall from, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Mobile elevated work platforms or fixed work stands in place of ladders for routine work at height: Workers stand inside a guarded platform instead of on a ladder, which breaks the chain to Gate B."
+    ],
+    "Gate A2: moving machinery (presses, conveyors, rollers, robots, cutting machines)": [
+     "[Defense][Organization] Fixed guards and interlocked doors on machines, and light curtains or safety laser scanners at the danger zone (e.g. to ISO 13849 or IEC 62061 safety levels): The machine stops as soon as a hand or body enters the danger zone, which breaks the chain to Gate B.",
+     "[Defense][Organization] Two-hand controls on presses, and pull-cord emergency stops along conveyors: The press cannot cycle while a hand is in the tool, and anyone caught on a conveyor can stop it at once, which breaks the chain to Gate B."
+    ],
+    "Gate A3: loads, tools or stock that can fall, and moving forklifts and cranes": [
+     "[Defense][Organization] Netting, toe boards and overhead protection where work goes on above people, and anchored racking with load-retaining mesh: Tools and stock cannot fall onto people below, which breaks the chain to Gate B.",
+     "[Detection][Organization] Pedestrian detection on forklifts (AI cameras or tags that sound an alarm and slow the truck) and overload limiters and anti-collision sensors on cranes: A forklift slows when a person is near, and a crane cannot lift beyond its limit or swing into a person or structure, which breaks the chain to Gate B."
+    ],
+    "Gate A4: live electrical equipment and wiring": [
+     "[Defense][Organization] Earth-leakage circuit breakers (RCDs) on all circuits for tools and wet areas, and interlocked enclosures on switchgear: Power cuts off within milliseconds when current leaks to a person, and live parts cannot be reached while energized, which breaks the chain to Gate B."
+    ],
+    "Gate A5: harmful chemicals, dust, fumes or gases": [
+     "[Deterrence][Organization] Switching to a less harmful substance or a closed process, and local exhaust ventilation at the source: Workers do not breathe in or touch the harmful substance, which breaks the chain to Gate B.",
+     "[Detection][Organization] Fixed gas detectors with alarms and automatic shut-off or ventilation (oxygen deficiency, toxic or flammable gases): A leak sets off alarms and starts ventilation or closes valves before anyone is overcome, which breaks the chain to Gate B."
+    ],
+    "Gate A6: heat and long working hours": [
+     "[Detection][Organization] Heat-stress (WBGT) sensors in the workplace that alert supervisors and workers' devices when limits are reached, with spot cooling and air-conditioned rest areas: Rising heat is flagged at once and there is a cool place to recover, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Attendance and scheduling systems that will not allow overtime beyond the legal or agreed limit (Japan: the upper limits on overtime under Article 36 agreements): No one can be scheduled into excessive hours, which breaks the chain to Gate B."
+    ],
+    "Gate B: a worker falls, is caught, struck, shocked or exposed (starting threat)": [
+     "[Detection][Organization] Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically): A worker who is hurt and cannot call is found at once, which breaks the chain to Gate C1."
+    ],
+    "Gate C2: the organization is held liable, and inspectors stop the work": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary top-up cover; US: workers' compensation; UK: employers' liability insurance; Australia: workers' compensation): Treatment, lost wages and compensation for the worker or family are paid.",
+    "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Damages awarded for a serious workplace accident are paid within the policy, so the organization is not ruined by one claim."
+   ],
+   "last_checked": "2026-12-06 12:30"
+  },
+  "care_safety": {
+   "keywords": [
+    "medication error at our hospital",
+    "wrong drug given to a patient",
+    "patient safety for our hospital",
+    "infusion pump error",
+    "ventilator failure",
+    "patient fell in our hospital",
+    "resident fell in our care home",
+    "wrong patient surgery",
+    "specimen mix-up",
+    "retained surgical item",
+    "care home safety",
+    "our clinic's safety management"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: the wrong drug, dose or patient at the moment medication is prescribed or given → B (a patient is harmed in care: starting threat)",
+    "A2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors) → B",
+    "A3: a frail patient or resident gets up alone, falls or wanders off → B",
+    "A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery → B"
+   ],
+   "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A4 converge on B (a patient is harmed in care: starting threat). B → C1 (the patient dies or is left with lasting harm: final threat); B → C2 (the organization is held liable and loses trust) → D (the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning that the system enforces, hard limits in devices and sensors are. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "The hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely",
+    "start_threat": "A patient is harmed in care",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: the wrong drug, dose or patient at the moment medication is prescribed or given": [
+     "[Deterrence][Organization] Barcode medication administration (the patient's wristband and the drug are scanned, and the record cannot be completed without a match): A wrong patient, drug or dose is stopped at the bedside, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Electronic prescribing with dose-range, allergy and interaction checks, and automated dispensing cabinets: An out-of-range dose or a drug the patient is allergic to is blocked when prescribed, and only the ordered drug is released, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)": [
+     "[Deterrence][Organization] Smart infusion pumps with a drug library and hard dose limits, preferably linked to the electronic record: A rate or dose outside the safe range cannot be started, which breaks the chain to Gate B.",
+     "[Detection][Organization] Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered, and preventive maintenance under contract: A device fault or a patient's alarm reaches someone at once, and devices are serviced before they fail, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a frail patient or resident gets up alone, falls or wanders off": [
+     "[Detection][Organization] Bed- and chair-exit sensors or monitoring cameras that alert staff, and door sensors for residents who may wander: Staff are called as soon as a patient starts to get up or leaves, which breaks the chain to Gate B.",
+     "[Defense][Organization] Low beds, floor mats beside beds, handrails and slip-resistant floors: A fall from bed or on the floor causes far less harm, which breaks the chain to Gate B."
+    ],
+    "Gate A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery": [
+     "[Deterrence][Organization] Barcode labels printed at the bedside for specimens, and patient identity scanned before tests and procedures: A specimen or procedure cannot be matched to the wrong patient, which breaks the chain to Gate B.",
+     "[Detection][Organization] RFID- or barcode-tagged surgical sponges with an automated count: A sponge left in the patient is detected before the wound is closed, which breaks the chain to Gate B."
+    ],
+    "Gate B: a patient is harmed in care (starting threat)": [
+     "[Detection][Organization] Early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate C1."
+    ],
+    "Gate C2: the organization is held liable and loses trust": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid.",
+    "(via Gate D) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
+   ],
+   "last_checked": "2026-12-06 13:00"
+  },
+  "outbreak_business": {
+   "keywords": [
+    "infection outbreak at our workplace",
+    "norovirus at our care home",
+    "flu outbreak among our staff",
+    "pandemic business continuity",
+    "food poisoning at our restaurant",
+    "food poisoning in our school lunches",
+    "our kitchen's food safety",
+    "business suspension for food poisoning",
+    "outbreak at our hotel",
+    "our factory's hygiene"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors → B (an outbreak among staff, residents or customers: starting threat)",
+    "A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms) → B"
+   ],
+   "note": "Multi type. [Subject] An organization: a restaurant, school or company kitchen, food maker, hotel, care home, hospital ward, factory or office, as an organization managing hygiene and business continuity. A person's own illness, symptoms or treatment are medical and are not covered (suggest a doctor or pharmacist). STOP Rule: germs and toxins carried in by people, food and water (cannot be controlled). Never use 'poor hygiene awareness' as the STOP Rule. A1 and A2 converge on B (an outbreak among staff, residents or customers: starting threat). B → C1 (people fall seriously ill, and vulnerable residents or patients may die: final threat); B → C2 (operations stop: staff are absent, or a food business is ordered to suspend) → D (customers and trust are lost and the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hand-washing reminders, masks, temperature checks at the door and training depend on people and are not shields; ventilation, temperature-controlled storage with alarms, touch-free fittings and systems that let work go on are. Reporting to the health authority is not a shield.",
+   "structure": {
+    "stop_rule": "Germs and toxins carried in by people, food and water (cannot be controlled)",
+    "start_threat": "An outbreak among staff, residents or customers",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors": [
+     "[Deterrence][Organization] Mechanical ventilation sized for the room, with CO2 monitors and HEPA air cleaners in shared rooms: Airborne germs are diluted and removed, so one infected person does not infect many, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Touch-free fittings (automatic doors, sensor taps and soap dispensers, foot-operated bins) in toilets, kitchens and entrances: Hands do not pick up germs from shared surfaces, which breaks the chain to Gate B."
+    ],
+    "Gate A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms)": [
+     "[Detection][Organization] Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones (part of a HACCP-based system): Food that drifts out of the safe temperature is flagged at once, before bacteria multiply, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Blast chillers, and buying only from suppliers certified under a food-safety standard (e.g. FSSC 22000, or HACCP in Japan) with that written into the purchase contract: Cooked food cools quickly through the danger zone, and contaminated or toxic ingredients do not come in, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Water treatment and backflow prevention on the site's water supply: Contaminated water cannot enter taps, ice machines or cooking water, which breaks the chain to Gate B."
+    ],
+    "Gate B: an outbreak among staff, residents or customers (starting threat)": [
+     "[Defense][Organization] Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency: Work goes on while sick staff stay home, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: operations stop: staff are absent, or a food business is ordered to suspend": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Product liability and facility liability insurance covering food poisoning (Japan: product liability insurance and food business liability cover; US and UK: general and product liability insurance): Compensation for customers who fell ill is paid.",
+    "(via Gate D) [Recovery][Organization] Business interruption insurance that covers a closure ordered for food poisoning or an infectious disease (Japan: shop business-interruption cover for food poisoning suspension orders; elsewhere, check that disease and contamination are not excluded): Lost income during the suspension is paid, so the organization can reopen."
+   ],
+   "last_checked": "2026-12-06 13:30"
+  },
+  "business_theft": {
+   "keywords": [
+    "shoplifting",
+    "organized retail crime",
+    "theft from our shop",
+    "our office was burgled",
+    "break-in at our warehouse",
+    "tools stolen from our construction site",
+    "copper theft",
+    "cash stolen from our till",
+    "stock shrinkage",
+    "burglary at our store",
+    "theft at our business"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: shoplifters, including organized gangs, take goods while the shop is open → B (goods, cash or equipment are stolen: starting threat)",
+    "A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment) → B"
+   ],
+   "note": "Multi type. [Subject] An organization: a shop, office, warehouse, factory or construction site. For a household, use home_invasion, car_theft, bicycle_theft or belongings_theft; for theft by staff, the knowledge base has no category yet. STOP Rule: thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled). Never use 'lax security' as the STOP Rule. A1 and A2 converge on B (goods, cash or equipment are stolen: starting threat). B → C1 (staff are hurt confronting thieves: final threat); B → C2 (losses mount and stock goes missing) → D (the business can no longer cover its losses: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Staff vigilance, greeting customers and chasing thieves depend on people and are not shields; a no-confrontation rule protects staff but is not a shield either. Reporting to the police is not a shield.",
+   "structure": {
+    "stop_rule": "Thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled)",
+    "start_threat": "Goods, cash or equipment are stolen",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: shoplifters, including organized gangs, take goods while the shop is open": [
+     "[Detection][Organization] Electronic article surveillance tags and exit gates (or RFID tags that also count stock): Unpaid goods set off an alarm at the door, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Locked display cases or dispensers for high-value goods, and self-checkouts with weight checks or camera checks: The most-stolen goods cannot be taken without staff, and items not scanned are flagged, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Visible CCTV with public-view monitors at the entrance: People see that they are recorded as they come in, which deters theft and breaks the chain to Gate B."
+    ],
+    "Gate A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment)": [
+     "[Detection][Organization] Monitored intruder alarm (US: UL-listed central station; UK: NSI or SSAIB-approved; Japan: security company monitoring) with sensors on doors, windows and roofs: A break-in sends a guard and the police at once, which breaks the chain to Gate B.",
+     "[Defense][Organization] Security shutters, reinforced doors and locks, and site fencing with locked tool containers: Getting in takes so long that burglars give up, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Cash kept in a time-lock safe or a cash recycler that drops takings out of reach: There is little cash to take, which breaks the chain to Gate B."
+    ],
+    "Gate B: goods, cash or equipment are stolen (starting threat)": [
+     "[Detection][Organization] GPS trackers on vehicles, plant and high-value tools, and marking with a forensic marker (e.g. SmartWater): Stolen equipment can be traced and identified, so the police recover it before it is resold, which breaks the chain to Gate C2.",
+     "[Detection][Organization] Panic buttons and staff body cameras linked to the security company: Staff can call help without confronting anyone, which breaks the chain to Gate C1."
+    ],
+    "Gate C2: losses mount and stock goes missing": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance: Treatment and compensation for staff hurt in a theft or robbery are paid.",
+    "(via Gate D) [Recovery][Organization] Commercial property insurance with theft and money cover (Japan: store comprehensive insurance with theft cover; US and UK: commercial property and crime insurance): Stolen stock, cash and equipment and the damage done are paid for within the policy."
+   ],
+   "last_checked": "2026-12-06 13:30"
+  },
+  "service_outage": {
+   "keywords": [
+    "DDoS attack",
+    "our website is down",
+    "our online shop went offline",
+    "cloud outage",
+    "AWS outage",
+    "our systems went down",
+    "server failure",
+    "faulty software update crashed our systems",
+    "internet outage at our office",
+    "our app is unavailable",
+    "IT outage",
+    "system failure"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: attackers flood the website, app or network with traffic (DDoS) → B (the website, app or systems are unavailable: starting threat)",
+    "A2: a cloud, data-centre, network or software provider fails (an outage or a faulty update) → B",
+    "A3: the organization's own servers, network equipment or power supply fail → B"
+   ],
+   "note": "Multi type. [Subject] An organization that depends on its website, app or IT systems. For ransomware, use ransomware. STOP Rule: attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled). Never use 'no IT department' as the STOP Rule. A1, A2 and A3 converge on B (the website, app or systems are unavailable: starting threat) → C (sales and services stop: customers cannot order, pay or be served) → D (customers leave and penalties mount: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. A manual workaround on paper and staff ringing customers depend on people and are not shields. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "Attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled)",
+    "start_threat": "The website, app or systems are unavailable",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: attackers flood the website, app or network with traffic (DDoS)": [
+     "[Defense][Organization] DDoS protection service and a content delivery network in front of the site (e.g. Cloudflare, Akamai, AWS Shield Advanced, Azure DDoS Protection), with rate limiting and a web application firewall: Attack traffic is absorbed and filtered before it reaches the servers, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a cloud, data-centre, network or software provider fails (an outage or a faulty update)": [
+     "[Defense][Organization] Running across more than one cloud region or provider, with automatic failover, and two internet lines from different carriers: When one region, provider or line fails, traffic moves to the other by itself, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Staged roll-out of updates to a test group of machines before the rest (update rings for operating systems and security software): A faulty update stops at the test group instead of crashing every machine, which breaks the chain to Gate B."
+    ],
+    "Gate A3: the organization's own servers, network equipment or power supply fail": [
+     "[Defense][Organization] Redundant hardware (clustered servers, mirrored disks, dual power supplies and network switches) with UPS and a generator: One failed part does not stop the service, which breaks the chain to Gate B."
+    ],
+    "Gate B: the website, app or systems are unavailable (starting threat)": [
+     "[Detection][Organization] External uptime monitoring from several locations, with alerts to the on-call engineer's phone: An outage is found within a minute, not when customers complain, which breaks the chain to Gate C.",
+     "[Recovery][Organization] A standby site or backups that can be restored in another region, tested on a schedule by an automated job: The service comes back from the standby within the planned time, which breaks the chain to Gate C."
+    ],
+    "Gate C: sales and services stop: customers cannot order, pay or be served": [
+     "[Recovery][Organization] Service level agreements with providers that pay service credits, and force majeure clauses in customer contracts: Part of the loss is paid back by the provider and penalties to customers are limited, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Cyber insurance with business interruption cover for attacks and system failures, including outages at providers where the policy offers it (dependent business interruption): Lost income and recovery costs during the outage are paid, so the organization survives."
+   ],
+   "last_checked": "2026-12-06 13:30"
   }
  }
 };
