@@ -3830,35 +3830,44 @@
         "quitting my job to care for a parent",
         "nursing care costs",
         "care burden",
-        "my parent might wander off"
+        "my parent might wander off",
+        "my father with dementia wanders",
+        "dementia wandering",
+        "elderly parent went missing",
+        "my mother gets lost outside",
+        "dementia person hit by a train"
       ],
       "stop_rule_type": "multi",
       "max_depth": "D",
       "subject_type": "individual",
       "entry_routes": [
         "A1: a parent or partner needs more care as they age, after an illness or with dementia → B (the family carer cannot keep up the care alone: starting threat)",
-        "A2: a relative with dementia may wander or have an accident while alone → B"
+        "A2: a relative with dementia leaves home alone and wanders → B2 (the relative goes missing: starting threat)"
       ],
-      "note": "Multi type. [Subject] An individual or family who cares for a relative. The relative's illness and treatment are medical and are not covered; this covers the arrangements around care. For falls and bath accidents, see home_accident. STOP Rule: ageing, illness and dementia in a family member (cannot be controlled). A1 and A2 converge on B (the family carer cannot keep up the care alone: starting threat) → C (the carer's health, work or money gives out) → D (the carer must leave work or the family's finances collapse). The worst case is D; state '(via Gate D)'. Trying harder and asking relatives for help now and then depend on people and are not shields; public care services, sensors and insurance are.",
+      "note": "Multi type. [Subject] An individual or family who cares for a relative. The relative's illness and treatment are medical and are not covered; this covers the arrangements around care. For falls and bath accidents, see home_accident. STOP Rule: ageing, illness and dementia in a family member (cannot be controlled). A1 → B (the family carer cannot keep up the care alone: starting threat) → C (the carer's health, work or money gives out) → D (the carer must leave work or the family's finances collapse). A2 (wandering) → B2 (the relative goes missing: starting threat) → C2 (the relative is hurt or dies, or causes an accident that harms others or their property, and the family is asked to pay: final threat). Draw A2 when the worry is about wandering or getting lost; draw A1 when it is about the burden of care; draw both when it is about both. The worst cases are D and C2; state '(via Gate D)' or '(via Gate C2)'. Watching the relative all the time, locking them in, trying harder and asking relatives for help now and then depend on people and are not shields; public care services, sensors and insurance are.",
       "structure": {
         "stop_rule": "Ageing, illness and dementia in a family member (cannot be controlled)",
-        "start_threat": "The family carer cannot keep up the care alone",
-        "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+        "start_threat": "The family carer cannot keep up the care alone, or a relative with dementia goes missing",
+        "threat_chain": "A1 → B (starting threat) → C → D / A2 → B2 (starting threat) → C2"
       },
       "key_shields": {
-        "Gate A2: a relative with dementia may wander or have an accident while alone": [
-          "[Detection][Individual] GPS trackers in shoes or a pendant and door sensors that alert the family's phones (and local registration schemes for people who may wander, such as Japan's SOS networks): The family is told as soon as the relative leaves home and can find them quickly, which breaks the chain to Gate B."
+        "Gate A2: a relative with dementia leaves home alone and wanders": [
+          "[Detection][Individual] Door sensors that alert the family's phones when the relative goes out: The family can follow at once, which breaks the chain to Gate B2."
         ],
         "Gate B: the family carer cannot keep up the care alone (starting threat)": [
           "[Recovery][Individual] Public long-term care services arranged through an assessment (Japan: long-term care insurance with a care manager, day services and short stays; UK: a council care needs and carer's assessment; Australia: My Aged Care; US: Medicaid home and community-based services where eligible): Professional care and respite take part of the load, which breaks the chain to Gate C.",
           "[Defense][Individual] Care leave and flexible work rights (Japan: family care leave and family care allowance under the Child Care and Family Care Leave Act; UK: Carer's Leave; US: FMLA): The carer can take time off without losing the job, which breaks the chain to Gate C."
         ],
-        "Gate C: the carer's health, work or money gives out": []
+        "Gate C: the carer's health, work or money gives out": [],
+        "Gate B2: the relative goes missing (starting threat)": [
+          "[Detection][Individual] GPS trackers in shoes or a pendant, and local registration for people who may wander (Japan: SOS networks and QR code stickers): The relative is found quickly, which breaks the chain to Gate C2."
+        ]
       },
       "worst_case_shields": [
-        "(via Gate D) [Recovery][Individual] Private long-term care insurance and carer benefits (UK: Carer's Allowance; Australia: Carer Payment; Japan: private nursing care insurance): Income lost to caring and the cost of care are partly paid."
+        "(via Gate D) [Recovery][Individual] Private long-term care insurance and carer benefits (UK: Carer's Allowance; Australia: Carer Payment; Japan: private nursing care insurance): Income lost to caring and the cost of care are partly paid.",
+        "(via Gate C2) [Recovery][Individual] Personal liability insurance that covers a relative with dementia (Japan: city schemes that pay the premium, such as Kobe's, up to 200 million yen): Damage the relative causes to others is paid within the policy."
       ],
-      "last_checked": "2026-12-06 16:00"
+      "last_checked": "2026-12-06 19:30"
     }
   }
 }
