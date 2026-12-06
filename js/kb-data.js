@@ -1687,8 +1687,8 @@ export const KB = {
      "[Deterrence][Individual] Lockdown Mode on an iPhone, iPad or Mac for people who may be targeted by spyware (journalists, activists, people in public roles): Most message attachments, link previews and other common entry points are blocked, which breaks the chain to Gate B."
     ],
     "Gate B: the malware runs on the device (starting threat)": [
-     "[Deterrence][Both] Antivirus that stays on and updates itself (e.g. Microsoft Defender Antivirus, built into Windows): Known malware is stopped when it starts, which breaks the chain to Gate C1 and Gate C2.",
-     "[Detection][Organization] EDR with tamper protection and automatic isolation (e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): Malicious behaviour is detected and the device is cut off from the network, which breaks the chain to Gate C1 and Gate C2.",
+     "[Deterrence][Both] Antivirus that stays on and updates itself (e.g. Microsoft Defender Antivirus, built into Windows): Known malware is stopped when it starts, before it can steal passwords, which breaks the chain to Gate C1.",
+     "[Detection][Organization] EDR with tamper protection and automatic isolation (e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): Malicious behaviour is detected and the device is cut off from the network, so it cannot be controlled remotely, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] A standard (non-administrator) account for daily use on the computer: Malware cannot install itself deeply or read other users' data, which breaks the chain to Gate C2."
     ],
     "Gate C1: saved passwords, signed-in sessions and card details are stolen": [

@@ -4,7 +4,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 ## 2026-12-06 (cyber incidents: full coverage)
 
-- Added malware_infection (information stealers, banking trojans, spyware and botnets; individuals and organizations) and data_leak_org (misdirected email, lost devices and USB sticks, insiders who copy data out; organizations). account_takeover gains route A3: a stolen signed-in session replayed by an attacker, with token protection for organizations. The knowledge base now has 68 non-medical categories.
+- Added malware_infection (information stealers, banking trojans, spyware and botnets; individuals and organizations) and data_leak_org (misdirected email, lost devices and USB sticks, insiders who copy data out; organizations). account_takeover gains route A3: a stolen signed-in session replayed by an attacker, with token protection for organizations. The knowledge base now has 68 non-medical categories. In malware_infection, antivirus now names Gate C1 and EDR names Gate C2, so an organization's prescription shows a shield in front of remote control (Gate C2) too.
 
 ## 2026-12-06 (source check, first pass)
 
