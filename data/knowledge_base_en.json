@@ -2005,6 +2005,61 @@
         "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
       ],
       "last_checked": "2026-12-05 22:30"
+    },
+    "bicycle_theft": {
+      "keywords": [
+        "bike theft",
+        "bicycle theft",
+        "bike stolen",
+        "my bike was stolen",
+        "bicycle stolen at the station",
+        "e-bike theft",
+        "e-bike battery stolen",
+        "bike lock cut",
+        "bike parts stolen",
+        "wheel stolen",
+        "saddle stolen",
+        "bike stolen from my garage"
+      ],
+      "stop_rule_type": "multi",
+      "max_depth": "D",
+      "subject_type": "individual",
+      "entry_routes": [
+        "A1: thieves pick out a bike parked at a station, shop, school or workplace → B1 (the lock is cut or the bike is lifted away: starting threat)",
+        "A2: thieves pick out a bike kept at home (a shared bike park, a garage or in front of the house) → B1",
+        "A3: thieves target the battery of a parked e-bike, or its wheels or saddle → B2 (the battery or parts are removed)"
+      ],
+      "note": "Multi type. [Subject] An individual. STOP Rule: bicycle thieves, from opportunists to groups that resell or export stolen bikes and batteries (cannot be controlled). Never use 'forgot to lock it' as the STOP Rule. A1 (parked away from home) and A2 (kept at home) converge on B1 (the bike is taken: starting threat) → C1 (the bike is moved on: resold online, exported or stripped for parts) → D1 (it is never recovered). A3 → B2 (an e-bike battery, wheels or saddle are removed) → C2 (the bike cannot be used until they are replaced). The worst cases are D1 and C2; state '(via Gate D1)' or '(via Gate C2)'. Remembering to lock, parking where it is busy and lit, and taking the battery with you depend on the person's attention and are not shields. A rated lock is described like a steering-wheel lock: it adds minutes of noisy cutting so thieves choose another bike; no lock makes a bike impossible to steal. Reporting the theft to the police is not a shield.",
+      "structure": {
+        "stop_rule": "Bicycle thieves, from opportunists to groups that resell or export stolen bikes and batteries (cannot be controlled)",
+        "start_threat": "The lock is cut or the bike is lifted away",
+        "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2"
+      },
+      "key_shields": {
+        "Gate A1: thieves pick out a bike parked at a station, shop, school or workplace": [
+          "[Deterrence][Individual] High-security lock with a frame mount, so it always travels with the bike (rated Sold Secure Gold or Diamond, with the Powered cycle rating for e-bikes, or ART 3 or 4 stars; Japan: a second lock added to the built-in ring lock): Cutting it takes minutes of noisy work with power tools, so thieves pass over the bike for an easier one, which breaks the chain to Gate B1.",
+          "[Detection][Individual] Alarm lock or a bike with a built-in motion alarm (e.g. alarm U-locks and disc locks; e-bikes whose app arms an alarm): Moving or cutting sets off a loud siren and, on connected models, a phone alert, which breaks the chain to Gate B1.",
+          "[Deterrence][Individual] A contract for staffed or locked bike parking (Japan: a monthly pass for a staffed station bike park; UK: secure cycle hubs at stations; US: bike lockers or bike rooms at transit stations and workplaces): The bike stands behind an attendant, a gate or a locker door, which breaks the chain to Gate B1."
+        ],
+        "Gate A2: thieves pick out a bike kept at home (a shared bike park, a garage or in front of the house)": [
+          "[Deterrence][Individual] Locked storage at home (a lockable bike shed, garage or bike locker) with a ground or wall anchor rated by Sold Secure: The bike is out of sight and chained to the building, which breaks the chain to Gate B1.",
+          "[Detection][Individual] Security camera with motion alerts covering where the bike is kept: An approach is recorded and sent to your phone at once, which deters thieves and breaks the chain to Gate B1."
+        ],
+        "Gate A3: thieves target the battery of a parked e-bike, or its wheels or saddle": [
+          "[Deterrence][Individual] Battery lock and security fasteners for wheels and saddle (e.g. Hexlox, Pinhead, locking skewers): The battery, wheels and saddle cannot be removed without the matching key, which breaks the chain to Gate B2."
+        ],
+        "Gate B1: the lock is cut or the bike is lifted away (starting threat)": [
+          "[Detection][Individual] Hidden tracker (e.g. an Apple AirTag in a hidden mount under the bottle cage or saddle, a GPS tracker with its own SIM, or an e-bike with built-in GPS): The bike's location is shown on your phone, so the police can recover it before it is resold or stripped, which breaks the chain to Gate C1.",
+          "[Deterrence][Individual] Registration and marking (Japan: crime-prevention registration, required by law for every bicycle; US and Canada: 529 Garage or Bike Index with a tamper-proof decal; UK: BikeRegister marking): A registered, marked bike is hard to sell and the police can identify the owner, which breaks the chain to Gate C1."
+        ],
+        "Gate B2: the battery, wheels or saddle are removed": [],
+        "Gate C1: the bike is moved on: resold online, exported or stripped for parts": []
+      },
+      "worst_case_shields": [
+        "(via Gate D1) [Recovery][Individual] Bicycle theft insurance or theft compensation (Japan: theft compensation sold with a new bicycle by the maker or shop; UK: specialist cycle insurance, which often requires a Sold Secure Gold or Diamond lock; US: homeowners or renters insurance, or a recovery warranty such as 529 Garage's): The cost of a replacement bike is paid within the policy.",
+        "(via Gate C2) [Recovery][Individual] E-bike battery theft compensation from the maker (Japan: Panasonic's Sakizonae pays 70% of a new battery; Yamaha's e-Anshin Plus One replaces the battery for 30% of its price): A stolen battery is replaced for a fraction of its price."
+      ],
+      "last_checked": "2026-12-06 09:30"
     }
   }
 }
