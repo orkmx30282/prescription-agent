@@ -73,6 +73,8 @@ export class App {
     workplace_violence: "Violence or abuse toward staff",
     school_safety: "Child safety at a school or nursery",
     job_loss: "Losing a job or income",
+    cost_of_living: "The cost of living",
+    business_cost_rise: "Rising business costs",
     rental_marketplace_scam: "Rental or marketplace scam",
     building_equipment: "Elevator, escalator or door accident",
     family_care: "Caring for an ageing relative",

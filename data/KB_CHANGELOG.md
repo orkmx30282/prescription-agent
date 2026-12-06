@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (cost of living)
+
+- Added cost_of_living (households facing rising prices, energy costs and interest rates; fixed-price energy contracts, fixed-rate or payment-capped mortgages, automatic emergency savings, public support, borrowing self-exclusion and a legal pause on collection) and business_cost_rise (organizations whose costs outrun their prices; fixed-price contracts, fixed-rate loans, price adjustment clauses, committed credit lines, public emergency finance and business rescue). Neither gives product or investment advice. Retirement money worries stay in financial_elderly. The knowledge base now has 66 non-medical categories.
+
 ## 2026-12-06 (building equipment, family care)
 
 - Added building_equipment (elevators, escalators, automatic doors and mechanical car parks; organizations) and family_care (caring for an ageing relative; public care services, wander alerts, care leave). The knowledge base now has 64 non-medical categories.

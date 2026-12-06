@@ -3169,6 +3169,102 @@ export const KB = {
    ],
    "last_checked": "2026-12-06 15:30"
   },
+  "cost_of_living": {
+   "keywords": [
+    "cost of living",
+    "prices keep going up",
+    "inflation",
+    "can't afford food and bills",
+    "energy bills too high",
+    "rent going up",
+    "rising interest rates on my mortgage",
+    "household budget in the red",
+    "living costs worry",
+    "running out of money each month"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "E",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: prices of food, energy and rent rise faster than income → B (the household spends more each month than it earns: starting threat)",
+    "A2: interest rates rise and payments on a variable-rate loan go up → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household of working age. For worries about money in retirement, use financial_elderly; for losing a job or income, use job_loss. This gives no financial advice on products or investments: it names kinds of contract and public programs only. STOP Rule: rising prices, energy costs and interest rates (cannot be controlled). A1 and A2 converge on B (the household spends more each month than it earns: starting threat) → C (savings run out) → D (bills are covered by high-interest borrowing and debts pile up) → E (arrears, disconnection, loss of the home: personal bankruptcy). The worst case is E; state '(via Gate E)'. Budgeting, comparing prices and cutting back depend on people and are not shields; fixed-price contracts, automatic transfers, registrations and public programs are.",
+   "structure": {
+    "stop_rule": "Rising prices, energy costs and interest rates (cannot be controlled)",
+    "start_threat": "The household spends more each month than it earns",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E"
+   },
+   "key_shields": {
+    "Gate A1: prices of food, energy and rent rise faster than income": [
+     "[Deterrence][Individual] A fixed-price energy contract for a set term (UK: a fixed-rate tariff; US: a fixed-rate electricity plan in states with retail choice, such as Texas; Japan: a fixed-unit-price plan where a retailer offers one): The price of electricity and gas cannot rise during the term, which breaks the chain to Gate B. Limit: food and rent are not covered, and the price is reset at the end of the term."
+    ],
+    "Gate A2: interest rates rise and payments on a variable-rate loan go up": [
+     "[Deterrence][Individual] A fixed-rate mortgage, or a variable rate with a cap on payment rises (Japan: Flat 35; the 5-year rule and 125% rule of many variable-rate mortgages repaid in equal instalments, which keep the payment unchanged for 5 years and limit each rise to 125% of the previous payment; UK: a fixed-rate deal; US: a 30-year fixed-rate mortgage): The monthly payment cannot jump when rates rise, which breaks the chain to Gate B. Limit: under the Japanese rules, interest not covered by the payment is deferred, not waived."
+    ],
+    "Gate B: the household spends more each month than it earns (starting threat)": [
+     "[Defense][Individual] An emergency fund built by an automatic transfer on payday into a separate savings account: A buffer of several months' costs builds up without relying on willpower and covers the monthly shortfall, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Public support that grows when household income falls (UK: Universal Credit, assessed every month; US: SNAP and the Low Income Home Energy Assistance Program; Japan: housing security benefit when income falls after losing work or hours): Part of the shortfall is paid, which breaks the chain to Gate C."
+    ],
+    "Gate C: savings run out": [
+     "[Deterrence][Individual] Registering to block new borrowing (Japan: the lending self-restraint system, registered once with the Japan Financial Services Association or the Japanese Bankers Association's credit center and shared with all three credit bureaus for up to 5 years; US: a credit freeze at Equifax, Experian and TransUnion): New card loans and credit applications are refused, which breaks the chain to Gate D. Limit: in Japan the registration informs lenders' checks but does not bind them."
+    ],
+    "Gate D: bills are covered by high-interest borrowing and debts pile up": [
+     "[Recovery][Individual] A legal pause on collection while a debt plan is made (UK, England and Wales: Breathing Space, which freezes most interest and charges and stops most enforcement for up to 60 days; Japan: once a lawyer or judicial scrivener takes on debt consolidation, lenders stop demanding payment from the debtor): The household is not pursued while a plan is set up (and in the UK most interest stops too), which breaks the chain to Gate E."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate E) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services such as StepChange and Citizens Advice, and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
+   ],
+   "last_checked": "2026-12-06"
+  },
+  "business_cost_rise": {
+   "keywords": [
+    "rising costs for our business",
+    "raw material prices up",
+    "energy costs for our factory",
+    "can't pass on price increases",
+    "minimum wage rise squeezes our margins",
+    "interest rates on business loans",
+    "weak yen import costs",
+    "our margins are disappearing",
+    "inflation hurting our company",
+    "supplier price hikes"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: prices of raw materials, parts and energy rise, or the currency weakens → B (costs rise faster than the prices the organization charges, and margins disappear: starting threat)",
+    "A2: wages rise, for example with the minimum wage → B",
+    "A3: interest rates on the organization's loans rise → B"
+   ],
+   "note": "Multi type. [Subject] An organization (a company, a shop, a nonprofit). This gives no financial advice on products or investments: it names kinds of contract and public programs only. For supply stopping after a disaster, use business_disaster. STOP Rule: rising prices of materials, energy, labour and money, and currency moves (cannot be controlled). A1, A2 and A3 converge on B (costs rise faster than the prices the organization charges, and margins disappear: starting threat) → C (cash runs short and suppliers, wages or loans cannot be paid) → D (the organization defaults: insolvency or closure). The worst case is D; state '(via Gate D)'. Watching markets and negotiating case by case depend on people and are not shields; contract clauses, fixed-price and fixed-rate contracts, credit lines and public programs are.",
+   "structure": {
+    "stop_rule": "Rising prices of materials, energy, labour and money, and currency moves (cannot be controlled)",
+    "start_threat": "Costs rise faster than the prices the organization charges, and margins disappear",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: prices of raw materials, parts and energy rise, or the currency weakens": [
+     "[Deterrence][Organization] Fixed-price or capped supply and energy contracts for a set term, and forward contracts for foreign currency set by a written policy: Input prices are locked for the term, which breaks the chain to Gate B. Limit: prices reset when the contracts end."
+    ],
+    "Gate A3: interest rates on the organization's loans rise": [
+     "[Deterrence][Organization] Fixed-rate business loans, or an interest rate swap or cap on variable-rate loans: Interest costs cannot jump when rates rise, which breaks the chain to Gate B."
+    ],
+    "Gate B: costs rise faster than the prices the organization charges, and margins disappear (starting threat)": [
+     "[Defense][Organization] Price adjustment clauses in customer contracts that move prices with a published index of materials, energy or wages, backed in Japan by the Act on Ensuring Fair Transactions with SME Contractors (Toritekiho, from January 2026), which bars a buyer from setting prices one-sidedly without consultation when a small contractor asks: Cost rises are passed on without a new negotiation each time, which breaks the chain to Gate C. Limit: customers on short contracts may still leave."
+    ],
+    "Gate C: cash runs short and suppliers, wages or loans cannot be paid": [
+     "[Defense][Organization] A committed credit line arranged with a bank in advance: Cash can be drawn at once when it runs short, which breaks the chain to Gate D.",
+     "[Recovery][Organization] Public emergency finance for firms hit by cost rises (Japan: Japan Finance Corporation safety-net loans and credit guarantees under the safety-net guarantee scheme; US: SBA loans; UK: British Business Bank schemes through lenders): Funds are lent on public terms, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Business rescue procedures that keep the business running while debts are restructured (Japan: the SME Revitalization Support Council and civil rehabilitation; US: Chapter 11, including Subchapter V for small businesses; UK: administration, restructuring plans and company voluntary arrangements): Debts are reorganized while trading continues, with liquidation only as a last resort."
+   ],
+   "last_checked": "2026-12-06"
+  },
   "rental_marketplace_scam": {
    "keywords": [
     "rental scam",
