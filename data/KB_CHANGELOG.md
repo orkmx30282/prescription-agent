@@ -4,7 +4,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 ## 2026-12-06 (source check, first pass)
 
-- Checked 18 shields that name a law, a date or a standard against official sources; all were correct. sexual_offence and school_safety now give the start date of the Japanese DBS system (25 December 2026). The checks and their sources are listed in the coverage sheet's source-check tab.
+- Checked 14 shields that name a law, a date or a standard against official sources; all were correct. sexual_offence and school_safety now give the start date of the Japanese DBS system (25 December 2026). The checks and their sources are listed in the coverage sheet's source-check tab.
 
 ## 2026-12-06 (cost of living)
 
