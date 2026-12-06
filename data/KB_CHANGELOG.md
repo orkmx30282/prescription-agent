@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (fires at work premises)
+
+- Added workplace_fire (fires at factories, warehouses, shops, offices, schools and hospitals from electrical faults, batteries, sparks and heat from work, dust, arson and neighbouring fires; organizations). Shields: infrared thermography or switchgear sensors, fire-rated battery cabinets, spark detection and extinguishing in ducts, machines with built-in suppression, explosion venting, combustibles kept away from walls, fire-resistant walls, fire alarms linked to the fire service, sprinklers, fire compartments and smoke vents, gas suppression in server rooms, off-site backups and alternate sites; worst cases: workers' compensation, employer's and public liability, property and business interruption insurance. The knowledge base now has 40 non-medical categories.
+
 ## 2026-12-06 (company vehicles)
 
 - Added fleet_accident (collisions of company cars, vans, trucks and buses; organizations). Shields: emergency braking and blind-spot systems, speed limiters, driver monitoring cameras, alcohol interlocks or breath tests the dispatch system requires, digital tachographs and hours limits in dispatch, maintenance contracts and tyre pressure monitoring, load weighing and restraint fittings, automatic crash notification, top crash-test ratings, event-uploading dashcams; worst cases: workers' compensation and employer's liability, fleet motor insurance with unlimited liability cover. The knowledge base now has 39 non-medical categories.

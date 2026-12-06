@@ -43,6 +43,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | belongings_theft | 2026-12-06 | 0 | 90 | no | 9 / 12 |
 | business_disaster | 2026-12-06 | 0 | 90 | no | 2 / 14 |
 | fleet_accident | 2026-12-06 | 0 | 90 | no | 6 / 12 |
+| workplace_fire | 2026-12-06 | 0 | 90 | no | 6 / 14 |
 
 ## Shields to check in the categories that are due
 

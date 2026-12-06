@@ -2108,6 +2108,65 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
    ],
    "last_checked": "2026-12-06 11:30"
+  },
+  "workplace_fire": {
+   "keywords": [
+    "factory fire",
+    "warehouse fire",
+    "fire at our shop",
+    "fire at our office",
+    "fire in our plant",
+    "dust explosion",
+    "sparks from welding or cutting",
+    "laser cutter fire",
+    "lithium battery fire in our warehouse",
+    "arson at our premises",
+    "fire safety for our business",
+    "school or hospital fire"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery → B (a fire starts and grows in the building: starting threat)",
+    "A2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust → B",
+    "A3: arson, or a fire spreading from a neighbouring building or yard → B"
+   ],
+   "note": "Multi type. [Subject] An organization's premises: a factory, warehouse, shop, office, school, hospital or care home. For a household's home, use home_fire; for a fire caused by an earthquake, use earthquake_fire or business_disaster. STOP Rule: fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled). Never use 'careless staff' or 'poor housekeeping' as the STOP Rule. A1, A2 and A3 converge on B (a fire starts and grows in the building: starting threat). B → C1 (staff, customers, patients or pupils are trapped by smoke and flames: final threat); B → C2 (the building, equipment and stock burn) → D (operations stop and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hot-work permits, fire drills, patrols and tidying depend on people and are not shields; automatic detection, suppression, compartments and the equipment that a plan installs are. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "Fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled)",
+    "start_threat": "A fire starts and grows in the building",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery": [
+     "[Detection][Organization] Infrared thermography of switchboards and machines under a yearly maintenance contract, or permanent temperature sensors on switchgear: Hot connections and overheating parts are found and fixed before they ignite, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Fire-rated battery storage and charging cabinets with automatic power cut-off and built-in suppression, for forklift, tool and stock batteries: A battery that overheats is cut off and contained, so the fire does not spread to the building, which breaks the chain to Gate B."
+    ],
+    "Gate A2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust": [
+     "[Detection][Organization] Spark detection and extinguishing systems in ducts and dust collectors (e.g. Firefly, GreCon): A spark carried into the duct is detected and quenched with a water mist in milliseconds, before it reaches the collected dust, which breaks the chain to Gate B.",
+     "[Defense][Organization] Machines with built-in fire detection and extinguishing (e.g. laser cutters and CNC machines with an automatic CO2 or clean-agent system in the enclosure): A fire inside the machine is put out at once, which breaks the chain to Gate B.",
+     "[Defense][Organization] Explosion venting or suppression on dust collectors and silos: A dust ignition is vented or suppressed before it bursts the collector and spreads, which breaks the chain to Gate B."
+    ],
+    "Gate A3: arson, or a fire spreading from a neighbouring building or yard": [
+     "[Deterrence][Organization] Pallets, waste and combustible stock kept in a fenced area away from the building walls, with perimeter lighting and monitored cameras: There is nothing for an arsonist or a neighbour's fire to set alight against the building, which breaks the chain to Gate B.",
+     "[Defense][Organization] Fire-resistant external walls and fire walls between buildings: Flames from outside cannot easily pass into the building, which breaks the chain to Gate B."
+    ],
+    "Gate B: a fire starts and grows in the building (starting threat)": [
+     "[Detection][Organization] Automatic fire alarm system linked to the fire service (Japan: automatic fire alarm equipment with direct notification to the fire department where required; US and UK: monitored fire alarm systems): Smoke or heat sets off alarms throughout the building and calls the fire service at once, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Automatic sprinklers suited to the hazard (e.g. ESFR sprinklers in high-rack warehouses): The fire is held back or put out where it starts, which breaks the chain to Gates C1 and C2.",
+     "[Defense][Organization] Fire compartments with automatic fire doors and shutters, and smoke vents: Fire and smoke are held in one section while people get out and the rest of the building is saved, which breaks the chain to Gates C1 and C2.",
+     "[Defense][Organization] Inert-gas or clean-agent suppression in server rooms and electrical rooms: A fire there is put out without water damage, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: the building, equipment and stock burn": [
+     "[Recovery][Organization] Off-site or cloud backups and an alternate site arranged in advance: Data and work move elsewhere while the building is rebuilt, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation, employer's liability and public liability insurance (Japan: workers' accident compensation insurance and facility liability insurance; US: workers' compensation and general liability; UK: employers' and public liability insurance): Treatment and compensation for staff and visitors hurt in the fire are paid.",
+    "(via Gate D) [Recovery][Organization] Property and business interruption insurance (Japan: corporate fire insurance with business interruption cover; US and UK: commercial property and business interruption insurance): Rebuilding and lost income are paid, so the organization can reopen."
+   ],
+   "last_checked": "2026-12-06 12:00"
   }
  }
 };
