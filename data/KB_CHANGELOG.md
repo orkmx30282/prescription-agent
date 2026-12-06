@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-06 (medical line)
+
+- The assistant's instructions now say that only a person's own illness, symptoms, treatment or medicines are medical, with "Our hospital wants to prevent medication errors" as an example of a worry to build with care_safety. The greeting and the knowledge-base note say the same.
+
 ## 2026-12-06 (outbreaks, theft and outages for organizations)
 
 - Added outbreak_business (infectious disease outbreaks and food poisoning at restaurants, kitchens, care homes and workplaces), business_theft (shoplifting and break-ins at shops, offices, warehouses and sites) and service_outage (DDoS attacks, provider outages and faulty updates, and failures of the organization's own systems); all for organizations. The knowledge base now has 45 non-medical categories.
