@@ -140,7 +140,7 @@ class SiteActions {
         additionalProperties: false,
         required: ["category", "audience", "subject", "protect", "stop_rule", "start_threat", "threats", "worst_cases"],
         properties: {
-          category: { type: "string", enum: [...PrescriptionRules.categoryIds(), PrescriptionRules.UNREGISTERED], description: "Category id, or unregistered when none fits." },
+          category: { type: "string", description: "Category id from website_list_categories, or unregistered when none fits." },
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group. Keep only shields whose actor fits." },
           subject: { type: "string", maxLength: 200, description: "The visitor: \"You\" or \"Your ...\" (Your company, Your agency). Never the threat or someone in the news." },
           protect: { type: "string", maxLength: 200 },
