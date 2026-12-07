@@ -64,7 +64,7 @@ export class MapFixtures {
         { id: "Gate E", description: "The money is moved on and cannot be recovered", is_final: true, next_threats: [], shields: [] },
       ],
       worst_cases: [
-        { description: "The person loses their savings (via Gate E)",
+        { description: "The money is moved on and cannot be recovered (via Gate E)",
           shields: kb.worst_case_shields.map(({ via, ...shield }) => shield) },
       ],
     };

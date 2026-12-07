@@ -329,3 +329,22 @@ test("a phishing map may draw only the link route the worry describes", () => {
   b.shields.push((({ via, ...shield }) => shield)(structuredClone(c2)));
   assert.match(PrescriptionRules.check(map).reason, /which the map does not draw/);
 });
+
+test("fillFromKb titles each worst case with its final gate's own words", () => {
+  const map = {
+    category: "ransomware",
+    threats: [
+      { id: "Gate G1", description: "the stolen data is published on a leak site and trust in the organization is lost", shields: [] },
+      { id: "Gate G2", description: "operations stay down for a long period and the business cannot continue", shields: [] },
+    ],
+    worst_cases: [
+      { description: "Data leakage leads to a severe loss of business trust", shields: [{ name: "Cyber insurance (data breach and liability cover)" }] },
+      { description: "Total inability to continue business (via Gate G2)", shields: [] },
+    ],
+  };
+  const titles = PrescriptionRules.fillFromKb(map).worst_cases.map((item) => item.description);
+  assert.deepEqual(titles, [
+    "The stolen data is published on a leak site and trust in the organization is lost (via Gate G1)",
+    "Operations stay down for a long period and the business cannot continue (via Gate G2)",
+  ]);
+});
