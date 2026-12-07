@@ -944,6 +944,52 @@
       ],
       "last_checked": "2026-11-28"
     },
+    "child_social_media": {
+      "keywords": [
+        "my child is addicted to social media",
+        "my child cannot stop using TikTok",
+        "my teenager is on the phone all night",
+        "too much screen time",
+        "SNS addiction",
+        "smartphone dependence",
+        "my child stays up late on Instagram",
+        "my child spends money in games and apps",
+        "students use phones all day at school",
+        "our students are glued to social media"
+      ],
+      "stop_rule_type": "single",
+      "max_depth": "C",
+      "entry_routes": [
+        "A1: the child gets social media apps or accounts with no limits set → B (the child uses social media for hours and late at night: starting threat)",
+        "A2: endless feeds, notifications and streaks pull the child back day and night → B"
+      ],
+      "note": "Single type. [Subject] Parents (Individual) or a school (Organization); keep their shields apart. STOP Rule: apps built to keep people scrolling (endless feeds, notifications, streaks, recommendations), together with children's still-developing self-control (cannot be controlled). Never use 'the child is weak-willed' as the STOP Rule. A1 and A2 converge on B (the child uses social media for hours and late at night: starting threat) → C1 (sleep, schoolwork and daily life break down: final threat) / C2 (the child spends money in apps and games: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Draw C2 only when the worry mentions spending or payments. For contact with strangers use child_safety, for bullying use bullying, for posting personal information use sns_leakage. Dependence as a diagnosis (gaming disorder) and its treatment are medical and are not covered; this covers how use is limited. House rules, talks with the child and taking the phone away by hand depend on people and are not shields; limits that the device, the app or the network enforce are. Australia: since 10 December 2025, age-restricted platforms must stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
+      "structure": {
+        "stop_rule": "Apps built to keep people scrolling, together with children's still-developing self-control (cannot be controlled)",
+        "start_threat": "The child uses social media for hours and late at night",
+        "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2"
+      },
+      "key_shields": {
+        "Gate A1: the child gets social media apps or accounts with no limits set": [
+          "[Deterrence][Individual] Parental controls that need a parent's approval for every app download (Apple Ask to Buy, Google Family Link): New apps cannot be installed without the parent, which breaks the chain to Gate B.",
+          "[Deterrence][Organization] School-issued devices managed centrally with app and time limits (mobile device management): Students cannot add social media apps or use them in lessons, which breaks the chain to Gate B."
+        ],
+        "Gate A2: endless feeds, notifications and streaks pull the child back day and night": [
+          "[Deterrence][Individual] Teen account settings that apps turn on by default (Instagram Teen Accounts: sleep mode from 10 PM to 7 AM and a reminder after 60 minutes; under-16s need a parent to loosen them): Night notifications are muted, which breaks the chain to Gate B.",
+          "[Defense][Organization] Phones locked away during the school day (lockable pouches or lockers): Students cannot reach their phones in class or at break, which breaks the chain to Gate B."
+        ],
+        "Gate B: the child uses social media for hours and late at night (starting threat)": [
+          "[Defense][Individual] Daily time limits and downtime that lock the apps (Apple Screen Time, Google Family Link): Apps stop at the limit and at night, which breaks the chain to Gate C1.",
+          "[Defense][Individual] A home Wi-Fi schedule that cuts the internet to the child's devices at night: Late-night use stops, which breaks the chain to Gate C1.",
+          "[Deterrence][Individual] Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only): The child cannot pay in apps without the parent, which breaks the chain to Gate C2."
+        ]
+      },
+      "worst_case_shields": [
+        "(via Gate C1) [Recovery][Individual] Local child and family support services (Japan: Children and Family Centers in each municipality; UK: Family Hubs): Families get free advice and support for the child's daily life.",
+        "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered."
+      ],
+      "last_checked": "2026-12-07"
+    },
     "home_invasion": {
       "keywords": [
         "home invasion",

@@ -53,6 +53,7 @@ export class App {
     stalker: "Stalking",
     child_safety: "Child safety",
     bullying: "Bullying and cyberbullying",
+    child_social_media: "A child's heavy use of social media",
     home_invasion: "Home break-in",
     doorstep_scam: "Doorstep scam",
     financial_elderly: "Running out of money in retirement",
