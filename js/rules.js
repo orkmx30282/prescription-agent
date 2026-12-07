@@ -206,6 +206,24 @@ export class PrescriptionRules {
         }
       }
     }
+    // Title each worst case with its final gate's own words, so the model's wording cannot make it
+    // sound worse than the knowledge base. The gate comes from the description, else from the
+    // knowledge-base copy of its shields.
+    const drawn = new Map((copy.threats || []).map((gate) => [String(gate.id || "").trim(), gate]));
+    for (const item of copy.worst_cases || []) {
+      let ids = [...String(item.description || "").matchAll(/Gate [A-Z][0-9]*/g)].map((found) => found[0]).filter((id) => drawn.has(id));
+      if (!ids.length) {
+        ids = (item.shields || []).flatMap((shield) => (known.get(String(shield.name || "").trim()) || [])
+          .filter((entry) => entry.at === "worst")
+          .flatMap((entry) => [...String(entry.via || "").matchAll(/Gate [A-Z][0-9]*/g)].map((found) => found[0])))
+          .filter((id) => drawn.has(id));
+      }
+      ids = [...new Set(ids)];
+      if (ids.length === 1 && String(drawn.get(ids[0]).description || "").trim()) {
+        const words = String(drawn.get(ids[0]).description).trim().replace(/\s*\((?:starting|final) threat\)\s*$/i, "");
+        item.description = `${words.charAt(0).toUpperCase()}${words.slice(1)} (via ${ids[0]})`;
+      }
+    }
     return copy;
   }
 
