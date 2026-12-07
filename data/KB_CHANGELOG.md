@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-08 (ransomware: management servers and a standby way of working)
+- ransomware: tiered administration for management servers (Active Directory, virtual desktop and device management) at Gate C2 (stops D2), and a standby way of working (spare laptops or a second virtual desktop service) as a worst-case shield via G2. Found by testing a December 2026 report of an attack on a group's cloud PC (VDI) management servers.
+
 ## 2026-12-07 (new category: child_social_media)
 - child_social_media (parents and schools): A1 (apps with no limits) / A2 (endless feeds and notifications) → B (hours of use, late at night) → C1 (sleep and schoolwork break down) / C2 (spending in apps). Shields: app download approval, teen account defaults, time limits and downtime, a Wi-Fi schedule, purchase approval; for schools, managed devices and phones locked away. Worst cases: local family support services, a minor's right to cancel purchases. Diagnosis and treatment stay medical and out of scope.
 - child_social_media: for schools, filtering on the school network (Gate B → C1) and outside support from school social workers (worst case via C1).
