@@ -5,6 +5,7 @@ Each entry says what changed, in which category, and why. The date of each check
 ## 2026-12-07 (new category: child_social_media)
 - child_social_media (parents and schools): A1 (apps with no limits) / A2 (endless feeds and notifications) → B (hours of use, late at night) → C1 (sleep and schoolwork break down) / C2 (spending in apps). Shields: app download approval, teen account defaults, time limits and downtime, a Wi-Fi schedule, purchase approval; for schools, managed devices and phones locked away. Worst cases: local family support services, a minor's right to cancel purchases. Diagnosis and treatment stay medical and out of scope.
 - child_social_media: for schools, filtering on the school network (Gate B → C1) and outside support from school social workers (worst case via C1).
+- child_social_media: worst cases are described in the words of their final gate, with no added mental health crisis.
 
 ## 2026-12-06 (same shield name at two final gates)
 - Site check: a shield whose name appears at two places (for example the same insurance via two final gates) is now judged by the copy whose gates the map draws. Before, a map that drew only one route could fail (home_accident B4, phishing G22, storm_wind D2).
