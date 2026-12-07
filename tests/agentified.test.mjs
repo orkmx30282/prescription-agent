@@ -460,7 +460,9 @@ class AgentifiedSiteTest {
     assert.ok(gateB.children[3].children.length >= 1);
     assert.equal(document.getElementById("map-worst-heading").hidden, false);
     assert.equal(document.getElementById("map-worst").children.length, 1);
-    await assert.rejects(dispatchToolCall(ctx, entry, {...MapFixtures.phoneScam(), category: "no-such-id"}, null, []), /Invalid arguments/);
+    // The schema lists no category ids (they would grow every call's size); the site check refuses an unknown one.
+    const refused = await dispatchToolCall(ctx, entry, {...MapFixtures.phoneScam(), category: "no-such-id"}, null, []);
+    assert.match(JSON.stringify(refused), /neither a registered worry/);
     assert.deepEqual(await AgentifiedSiteTest.readState(registry), after);
   }
 
