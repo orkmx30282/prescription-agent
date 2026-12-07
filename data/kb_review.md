@@ -74,7 +74,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | rental_marketplace_scam | 2026-12-06 | 1 | 90 | no | 4 / 4 |
 | building_equipment | 2026-12-06 | 1 | 90 | no | 1 / 6 |
 | family_care | 2026-12-06 | 1 | 90 | no | 3 / 6 |
-| child_social_media | 2026-12-07 | 0 | 90 | no | 6 / 9 |
+| child_social_media | 2026-12-07 | 0 | 90 | no | 8 / 11 |
 
 ## Shields to check in the categories that are due
 
