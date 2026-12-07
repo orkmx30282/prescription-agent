@@ -973,14 +973,16 @@ export const KB = {
     "Gate B: the child uses social media for hours and late at night (starting threat)": [
      "[Defense][Individual] Daily time limits and downtime that lock the apps (Apple Screen Time, Google Family Link): Apps stop at the limit and at night, which breaks the chain to Gate C1.",
      "[Defense][Individual] A home Wi-Fi schedule that cuts the internet to the child's devices at night: Late-night use stops, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only): The child cannot pay in apps without the parent, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only): The child cannot pay in apps without the parent, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Filtering on the school network that blocks social media apps and sites (UK: DfE filtering and monitoring standards; US: CIPA): Students cannot use social media on school Wi-Fi, which breaks the chain to Gate C1."
     ]
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Local child and family support services (Japan: Children and Family Centers in each municipality; UK: Family Hubs): Families get free advice and support for the child's daily life.",
-    "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered."
+    "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered.",
+    "(via Gate C1) [Recovery][Organization] School social workers and the local education office's support services (Japan: school social workers; UK: education welfare officers): The school gets outside help for students whose daily life has broken down."
    ],
-   "last_checked": "2026-12-07"
+   "last_checked": "2026-12-07 20:10"
   },
   "home_invasion": {
    "keywords": [
