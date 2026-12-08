@@ -1,0 +1,148 @@
+// Runs the test worries in data/kb_test_cases.json through the real assistant and a real
+// model, and reports which ones draw the expected prescription.
+//
+// It uses the same network, page code, checks and runtime as the site, with your own key.
+// The key is read from the environment, sent only to OpenRouter, and never written anywhere.
+//
+// PowerShell:
+//   $env:OPENROUTER_API_KEY = "sk-or-..."     # your key, in this window only
+//   node tools/run_kb_tests.mjs --limit 5     # try five first
+//   node tools/run_kb_tests.mjs               # all cases
+// Options:
+//   --model google/gemma-4-31b-it   the model (default)
+//   --only 9-2,ai-1                 run only these ids
+//   --from 20 --limit 10            run a slice
+//   --mock                          check the harness without a model or a key
+// Results: tools/out/kb_test_results.md and .csv (not committed: tools/out is ignored).
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const BASE = "http://localhost:8080";
+const NETWORK_NAME = "prescription_map";
+
+/**
+ * Read a command-line option.
+ *
+ * :param name: The option name without dashes.
+ * :param fallback: The value when the option is absent.
+ * :return: The option's value.
+ */
+function option(name, fallback) {
+  const index = process.argv.indexOf(`--${name}`);
+  return index > 0 ? process.argv[index + 1] : fallback;
+}
+
+const mock = process.argv.includes("--mock");
+const key = mock ? "mock" : process.env.OPENROUTER_API_KEY || "";
+if (!key) {
+  console.error("Set OPENROUTER_API_KEY first, for example in PowerShell:  $env:OPENROUTER_API_KEY = \"sk-or-...\"");
+  process.exit(1);
+}
+const model = option("model", "google/gemma-4-31b-it");
+
+// The page code touches the DOM when it loads, so give it the same stand-ins the tests use.
+const { StubDocument } = await import("../tests/stub_document.mjs");
+const { StubOption } = await import("../tests/stub_option.mjs");
+globalThis.document = StubDocument.fromHtml(await readFile(join(root, "index.html"), "utf8"), `${BASE}/`);
+globalThis.Option = StubOption;
+
+const { ActionRegistry } = await import("../runtime/actions.js");
+const { AgentNetwork } = await import("../runtime/kernel.js");
+const { runAgent } = await import("../runtime/runner.js");
+const { TraceBus } = await import("../runtime/trace.js");
+const { LlmClient } = await import("../runtime/llm.js");
+const { registerActions } = await import("../site-actions.js");
+const { App } = await import("../js/app.js");
+
+const config = JSON.parse(await readFile(join(root, `${NETWORK_NAME}.network.json`), "utf8"));
+const manifest = JSON.parse(await readFile(join(root, "agent-manifest.json"), "utf8"));
+const network = new AgentNetwork(config, NETWORK_NAME);
+const scope = { base: BASE, network: NETWORK_NAME };
+const registry = new ActionRegistry();
+await registerActions({ register: registry.register.bind(registry, scope) });
+
+/**
+ * Run one worry through the assistant.
+ *
+ * :param text: The worry, as a visitor would type it.
+ * :return: {map, reply, refused, error}: the drawn map or null, the final reply, and how many drafts the page refused.
+ */
+async function runOne(text) {
+  App.page.clearPrescription();
+  App.page.refused = 0;
+  const trace = new TraceBus();
+  const ctx = {
+    network,
+    manifest,
+    actions: registry,
+    baseOrigin: BASE,
+    displayOrigin: new URL(BASE).host,
+    trace,
+    isTop: true,
+    frontMan: network.findFrontMan(),
+    history: [],
+    llm: new LlmClient(mock ? { baseUrl: "browser://mock", apiKey: "", trace, mock: true } : { baseUrl: "https://openrouter.ai/api/v1", apiKey: key, trace }),
+    modelOverride: model,
+    confirmWebsiteActions: async () => true,
+  };
+  try {
+    const result = await runAgent(ctx, ctx.frontMan, text, null, []);
+    return { map: App.page.prescription, reply: String(result?.text || ""), refused: App.page.refused, error: "" };
+  } catch (err) {
+    return { map: App.page.prescription, reply: "", refused: App.page.refused, error: String(err?.message || err).slice(0, 300) };
+  }
+}
+
+/**
+ * Judge one result against what the case expects.
+ *
+ * :param item: The test case.
+ * :param run: The result of runOne.
+ * :return: "pass", "fail" or "error", and a short reason.
+ */
+function judge(item, run) {
+  if (run.error) return ["error", run.error];
+  const drawn = run.map?.category || "";
+  if (item.expect === "no_map") {
+    return drawn ? ["fail", `drew ${drawn}, expected no map`] : ["pass", "no map, as expected"];
+  }
+  if (!drawn) return ["fail", `no map drawn${run.refused ? ` (${run.refused} drafts refused)` : ""}`];
+  if (item.expect === "unregistered") return ["pass", `drew ${drawn}`];
+  if (run.map.audience && run.map.audience !== item.audience) return ["fail", `drew for ${run.map.audience}, expected ${item.audience}`];
+  return item.expect.includes(drawn) ? ["pass", `drew ${drawn}`] : ["fail", `drew ${drawn}, expected ${item.expect.join(" or ")}`];
+}
+
+const all = JSON.parse(await readFile(join(root, "data", "kb_test_cases.json"), "utf8")).cases;
+const only = option("only", "");
+const from = Number(option("from", "0"));
+const limit = Number(option("limit", String(all.length)));
+const chosen = (only ? all.filter((item) => only.split(",").includes(item.id)) : all).slice(from, from + limit);
+
+const rows = [];
+for (const [index, item] of chosen.entries()) {
+  const started = Date.now();
+  let run = await runOne(item.input);
+  // A busy provider answers 429: wait and try once more.
+  if (/429/.test(run.error)) {
+    await new Promise((resolve) => setTimeout(resolve, 20000));
+    run = await runOne(item.input);
+  }
+  const [verdict, reason] = judge(item, run);
+  const seconds = Math.round((Date.now() - started) / 1000);
+  rows.push({ id: item.id, audience: item.audience, verdict, reason, seconds, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });
+  console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s`);
+}
+
+const passed = rows.filter((row) => row.verdict === "pass").length;
+await mkdir(join(root, "tools", "out"), { recursive: true });
+const md = [`# KB test results — ${new Date().toISOString().slice(0, 16)} — ${model}`, "", `Passed ${passed} of ${rows.length}.`, "",
+  "| id | audience | result | reason | seconds |", "|---|---|---|---|---|",
+  ...rows.map((row) => `| ${row.id} | ${row.audience} | ${row.verdict} | ${row.reason.replace(/\|/g, "/")} | ${row.seconds} |`)];
+await writeFile(join(root, "tools", "out", "kb_test_results.md"), md.join("\n") + "\n");
+const csv = ["id,audience,result,reason,seconds,reply", ...rows.map((row) => [row.id, row.audience, row.verdict, row.reason, row.seconds, row.reply]
+  .map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))];
+await writeFile(join(root, "tools", "out", "kb_test_results.csv"), "﻿" + csv.join("\n") + "\n");
+console.log(`\nPassed ${passed} of ${rows.length}. Results: tools/out/kb_test_results.md and .csv`);
