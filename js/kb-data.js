@@ -774,7 +774,7 @@ export const KB = {
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car.",
+   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car is broken up for parts, resold or shipped abroad: final threat). A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car.",
    "entry_routes": [
     "A1: relay attack relaying the keyless fob's signal to unlock and start the car",
     "A2: CAN injection or OBD-port access to bypass the immobilizer",
@@ -1004,7 +1004,7 @@ export const KB = {
    ],
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: burglars and organized gangs plan and carry out break-ins and robberies at homes (cannot be controlled). Casing the house is the biggest chance to intervene. After entry (Gate C onward), shields assume no resistance or negotiation: a 'give them everything, don't resist' plan is the protection of life. Never use 'lack of security awareness' or 'forgetting to lock up' as the STOP Rule.",
+   "note": "Single type. STOP Rule: burglars and organized gangs plan and carry out break-ins and robberies at homes (cannot be controlled). Gates run in order: A (the home is chosen and cased) → B (preparing to break in) → C (the intruders get in) → D (violence escalates) → E (financial and psychological damage after they leave: final threat). Casing the house is the biggest chance to intervene. After entry (Gate C onward), shields assume no resistance or negotiation: a 'give them everything, don't resist' plan is the protection of life. Never use 'lack of security awareness' or 'forgetting to lock up' as the STOP Rule.",
    "key_shields": {
     "Gate A: the home is chosen as a target and cased": [
      "[Deterrence][Individual] Visible security cameras with night vision and motion-activated lights: Approaches are recorded and lit automatically, which deters casing and breaks the chain to Gate B.",

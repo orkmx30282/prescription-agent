@@ -80,3 +80,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 ## Shields to check in the categories that are due
 
 For each item: check that the law, programme, product or feature still exists, is in force, keeps its name and still works as the summary says. Then update the shield and set the category's last_checked to the date of the check.
+
+## Structure checks for mid-size models
+
+No structure problems found.
