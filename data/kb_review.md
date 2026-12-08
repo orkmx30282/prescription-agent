@@ -74,7 +74,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | family_care | 2026-12-06 | 2 | 90 | no | 3 / 6 |
 | child_social_media | 2026-12-07 | 1 | 90 | no | 8 / 11 |
 | ransomware | 2026-12-08 | 0 | 90 | no | 25 / 42 |
-| ai_loss_of_control | 2026-12-08 | 0 | 90 | no | 2 / 6 |
+| ai_loss_of_control | 2026-12-08 | 0 | 90 | no | 1 / 5 |
 | job_loss | 2026-12-08 | 0 | 90 | no | 3 / 5 |
 
 ## Shields to check in the categories that are due

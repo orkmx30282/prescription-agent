@@ -2068,31 +2068,31 @@
         "AI safety for our company",
         "superintelligence risk",
         "loss of control of AI",
-        "frontier AI regulation"
+        "prompt injection",
+        "AI agent security"
       ],
-      "stop_rule_type": "single",
+      "stop_rule_type": "multi",
       "max_depth": "C",
       "subject_type": "organization",
       "entry_routes": [
-        "A1: an AI agent is given broad permissions, credentials or tools → B (the AI acts outside its intended purpose: starting threat)",
-        "A2: a powerful AI model is released or deployed without independent testing for dangerous capabilities → B"
+        "A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection) → B (the agent acts outside its intended purpose: starting threat)",
+        "A2: the AI model misreads its goal or acts on its own beyond its task → B"
       ],
-      "note": "Single type. [Subject] Organizations only: companies that use AI agents, AI developers and governments. STOP Rule: AI systems that act on their own with fast-growing abilities, and gaps in how they are tested and controlled (cannot be controlled). A1 and A2 converge on B (the AI acts outside its intended purpose: starting threat) → C (the AI causes serious harm: data deleted or leaked, money moved, systems or infrastructure disrupted: final threat). The worst case is C; state '(via Gate C)'. Draw A1 for a company that uses AI agents; draw A2 for an AI developer or a government; draw both when the worry is about AI in general. Human extinction or a global catastrophe is beyond any shield one organization sets up; describe the worst case only in the words of Gate C, and say in the reply that the A2 shields are where society limits that risk. Training staff, ethics statements and asking the AI to behave depend on people or on the AI itself and are not shields; limits enforced by systems and by law are. An individual cannot set up these shields: for a person's own worry, say so and offer deepfake_scam or job_loss.",
+      "note": "Multi type. [Subject] Organizations that use AI agents (companies, hospitals, public agencies). Two STOP Rules: (1) attackers who feed AI agents hidden instructions; (2) AI models whose abilities and goals are not fully understood, even by their makers (neither can be controlled). A1 (hidden instructions reach the agent) and A2 (the model acts on its own beyond its task) converge on B (the agent acts outside its intended purpose: starting threat) → C (the agent causes serious harm: data deleted or leaked, money moved, systems disrupted: final threat). The worst case is C; state '(via Gate C)'. Draw both A1 and A2 unless the worry names only one. Human extinction or a global catastrophe is beyond any shield an organization sets up: describe the worst case only in the words of Gate C, and say in the reply that laws on the most advanced models (the EU AI Act, enforced by the AI Office from 2 August 2026; California SB 53 from 1 January 2026) and testing by government AI safety institutes are how society limits that risk; these are not the visitor's shields. Training staff, ethics statements and asking the AI to behave depend on people or on the AI itself and are not shields; limits enforced by systems are. An individual cannot set up these shields: for a person's own worry, say so and offer deepfake_scam or job_loss.",
       "structure": {
-        "stop_rule": "AI systems that act on their own with fast-growing abilities, and gaps in how they are tested and controlled (cannot be controlled)",
-        "start_threat": "The AI acts outside its intended purpose",
+        "stop_rule": "(1) Attackers who feed AI agents hidden instructions; (2) AI models whose fast-growing abilities and goals are not fully understood, even by their makers (neither can be controlled)",
+        "vulnerability_chain": "STOP Rule 1 → Gate A1 (hidden instructions reach the agent) / STOP Rule 2 → Gate A2 (the model acts on its own beyond its task)",
+        "start_threat": "The AI agent acts outside its intended purpose",
         "threat_chain": "A1 / A2 → B (starting threat) → C"
       },
       "key_shields": {
-        "Gate A1: an AI agent is given broad permissions, credentials or tools": [
-          "[Deterrence][Organization] Least privilege for AI agents: Each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026), which breaks the chain to Gate B."
+        "Gate A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection)": [
+          "[Deterrence][Organization] Screening of untrusted content for hidden instructions before the agent reads it (prompt-injection filters such as Microsoft Prompt Shields): Planted instructions are removed or blocked, which breaks the chain to Gate B."
         ],
-        "Gate A2: a powerful AI model is released or deployed without independent testing for dangerous capabilities": [
-          "[Deterrence][Organization] Frontier AI safety laws (EU AI Act, enforced from 2 August 2026; California SB 53): Developers of the most advanced models must test, reduce and report catastrophic risks, with fines or market withdrawal, which breaks the chain to Gate B.",
-          "[Detection][Organization] Pre-release testing by government AI safety institutes (UK AI Security Institute, Japan AI Safety Institute): Dangerous capabilities are found before deployment, which breaks the chain to Gate B."
-        ],
-        "Gate B: the AI acts outside its intended purpose (starting threat)": [
-          "[Defense][Organization] Human approval for irreversible actions, enforced by the target systems: Deleting, paying, changing permissions or exporting data waits for a person, so the AI cannot finish a harmful action alone, which breaks the chain to Gate C.",
+        "Gate A2: the AI model misreads its goal or acts on its own beyond its task": [],
+        "Gate B: the agent acts outside its intended purpose (starting threat)": [
+          "[Deterrence][Organization] Least privilege for AI agents: Each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026), which breaks the chain to Gate C.",
+          "[Defense][Organization] Human approval for irreversible actions, enforced by the target systems: Deleting, paying, changing permissions or exporting data waits for a person, so the agent cannot finish a harmful action alone, which breaks the chain to Gate C.",
           "[Detection][Organization] Agent action logs with an automatic kill switch: The agent is suspended as soon as it leaves its allowed scope, which breaks the chain to Gate C."
         ]
       },
