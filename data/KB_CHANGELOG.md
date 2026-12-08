@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-08 (structure checks in check_kb)
+- tools/check_kb.mjs now also lists structure problems that trip mid-size models: a shield name used twice at one place, a gate never named in the note, structure or entry routes, and an entry gate left empty without saying so.
+- car_theft and home_invasion: the note spells out the gate order (found by the new check).
+
 ## 2026-12-08 (ai_loss_of_control: explicit gate links)
 - ai_loss_of_control: Gate C listed, and the note spells out each gate's next gate, that A2 stays empty and that backups go only in the worst case (Gemma left next_threats empty, copied the A1 shield to A2 and put backups at Gate C).
 
