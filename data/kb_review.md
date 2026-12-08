@@ -67,7 +67,6 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | workplace_violence | 2026-12-06 | 2 | 90 | no | 1 / 10 |
 | workplace_harassment | 2026-12-06 | 2 | 90 | no | 3 / 9 |
 | school_safety | 2026-12-06 | 2 | 90 | no | 1 / 7 |
-| job_loss | 2026-12-06 | 2 | 90 | no | 3 / 5 |
 | cost_of_living | 2026-12-06 | 2 | 90 | no | 6 / 10 |
 | business_cost_rise | 2026-12-06 | 2 | 90 | no | 3 / 9 |
 | rental_marketplace_scam | 2026-12-06 | 2 | 90 | no | 4 / 4 |
@@ -76,6 +75,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | child_social_media | 2026-12-07 | 1 | 90 | no | 8 / 11 |
 | ransomware | 2026-12-08 | 0 | 90 | no | 25 / 42 |
 | ai_loss_of_control | 2026-12-08 | 0 | 90 | no | 2 / 6 |
+| job_loss | 2026-12-08 | 0 | 90 | no | 3 / 5 |
 
 ## Shields to check in the categories that are due
 

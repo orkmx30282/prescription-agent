@@ -3498,7 +3498,11 @@ export const KB = {
     "can't work because of illness or injury",
     "what if I lose my income",
     "freelancer with no income",
-    "unemployment"
+    "unemployment",
+    "AI will take my job",
+    "replaced by AI",
+    "my job may be automated",
+    "AI is taking work from freelancers"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -3508,7 +3512,7 @@ export const KB = {
     "A2: an illness or injury stops the person from working → B",
     "A3: a freelancer or self-employed person loses clients → B"
    ],
-   "note": "Multi type. [Subject] An individual or household. This gives no financial advice on products or investments: it names public programs and kinds of cover only. Illness itself is medical and is not covered; only the income side is. STOP Rule: layoffs, closures, illness and the loss of clients (cannot be controlled). A1, A2 and A3 converge on B (the person's income stops or falls sharply: starting threat) → C (savings run out and bills and loans cannot be paid) → D (the home is lost or debts become unmanageable: personal bankruptcy). The worst case is D; state '(via Gate D)'. Budgeting and saving from each pay depend on people and are not shields; automatic transfers, insurance and public programs are.",
+   "note": "Multi type. [Subject] An individual or household. This gives no financial advice on products or investments: it names public programs and kinds of cover only. Illness itself is medical and is not covered; only the income side is. STOP Rule: layoffs, closures, illness and the loss of clients (cannot be controlled). Job cuts from AI or automation are A1; freelance work taken over by AI is A3. A1, A2 and A3 converge on B (the person's income stops or falls sharply: starting threat) → C (savings run out and bills and loans cannot be paid) → D (the home is lost or debts become unmanageable: personal bankruptcy). The worst case is D; state '(via Gate D)'. Budgeting and saving from each pay depend on people and are not shields; automatic transfers, insurance and public programs are.",
    "structure": {
     "stop_rule": "Layoffs, closures, illness and the loss of clients (cannot be controlled)",
     "start_threat": "The person's income stops or falls sharply",
@@ -3527,7 +3531,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
    ],
-   "last_checked": "2026-12-06 15:30"
+   "last_checked": "2026-12-08"
   },
   "cost_of_living": {
    "keywords": [
