@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-08 (ai_loss_of_control: shorter shield names)
+- ai_loss_of_control: shorter shield names, so mid-size models copy them exactly (an organization map failed the check).
+
 ## 2026-12-08 (new category: ai_loss_of_control; world-scale threats)
 - ai_loss_of_control (organizations: companies using AI agents, AI developers, governments): A1 (agents with broad permissions) / A2 (powerful models released without independent testing) → B (the AI acts outside its purpose) → C (serious harm). Shields: least privilege for agents, frontier AI laws (EU AI Act enforcement from 2 August 2026, California SB 53), independent testing by AI safety institutes, human approval for irreversible actions, a kill switch; worst case: isolated backups and a manual way to run critical operations.
 - job_loss: AI and automation keywords; job cuts from AI are A1, freelance work taken by AI is A3.

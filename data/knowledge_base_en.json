@@ -2085,19 +2085,19 @@
       },
       "key_shields": {
         "Gate A1: an AI agent is given broad permissions, credentials or tools": [
-          "[Deterrence][Organization] Least privilege for AI agents: each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026): The agent has no means to act beyond its task, which breaks the chain to Gate B."
+          "[Deterrence][Organization] Least privilege for AI agents: Each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026), which breaks the chain to Gate B."
         ],
         "Gate A2: a powerful AI model is released or deployed without independent testing for dangerous capabilities": [
-          "[Deterrence][Organization] Laws that make frontier AI developers test, reduce and report catastrophic risks (EU AI Act: obligations for the most advanced models, enforced by the AI Office from 2 August 2026 with fines and market withdrawal; California SB 53 from 1 January 2026): Dangerous models are found and restricted before wide use, which breaks the chain to Gate B.",
-          "[Detection][Organization] Independent testing of frontier models before release by government AI safety institutes (UK AI Security Institute, Japan AI Safety Institute): Dangerous capabilities are found before deployment, which breaks the chain to Gate B."
+          "[Deterrence][Organization] Frontier AI safety laws (EU AI Act, enforced from 2 August 2026; California SB 53): Developers of the most advanced models must test, reduce and report catastrophic risks, with fines or market withdrawal, which breaks the chain to Gate B.",
+          "[Detection][Organization] Pre-release testing by government AI safety institutes (UK AI Security Institute, Japan AI Safety Institute): Dangerous capabilities are found before deployment, which breaks the chain to Gate B."
         ],
         "Gate B: the AI acts outside its intended purpose (starting threat)": [
-          "[Defense][Organization] Explicit human approval for high-impact or irreversible actions (deleting, paying, changing permissions, exporting data), enforced by the target systems rather than by the AI: The AI cannot complete a harmful action on its own, which breaks the chain to Gate C.",
-          "[Detection][Organization] Logs of every agent action with automatic suspension of the agent when it leaves its allowed scope (a kill switch): Out-of-scope behaviour is stopped at once, which breaks the chain to Gate C."
+          "[Defense][Organization] Human approval for irreversible actions, enforced by the target systems: Deleting, paying, changing permissions or exporting data waits for a person, so the AI cannot finish a harmful action alone, which breaks the chain to Gate C.",
+          "[Detection][Organization] Agent action logs with an automatic kill switch: The agent is suspended as soon as it leaves its allowed scope, which breaks the chain to Gate C."
         ]
       },
       "worst_case_shields": [
-        "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical operations without AI: Data and services are restored and work continues while the AI is switched off."
+        "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off."
       ],
       "last_checked": "2026-12-08"
     },
