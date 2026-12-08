@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-08 (ai_loss_of_control: explicit gate links)
+- ai_loss_of_control: Gate C listed, and the note spells out each gate's next gate, that A2 stays empty and that backups go only in the worst case (Gemma left next_threats empty, copied the A1 shield to A2 and put backups at Gate C).
+
 ## 2026-12-08 (ai_loss_of_control: rebuilt on the axioms)
 - ai_loss_of_control: two STOP Rules that are outside forces (attackers who plant hidden instructions; AI models whose goals are not fully understood) instead of a missing measure; A1 (prompt injection) / A2 (the model acts beyond its task) → B → C. Shields are only ones the organization sets up (prompt-injection screening, least privilege, human approval, kill switch); frontier AI laws and government testing move to the note as society's measures, since a company cannot choose them.
 
