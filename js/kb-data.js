@@ -1857,6 +1857,49 @@ export const KB = {
    ],
    "last_checked": "2026-12-06"
   },
+  "ai_loss_of_control": {
+   "keywords": [
+    "runaway AI",
+    "AI goes out of control",
+    "human extinction caused by AI",
+    "rogue AI agent",
+    "our AI agent did something we did not intend",
+    "AI safety for our company",
+    "superintelligence risk",
+    "loss of control of AI",
+    "frontier AI regulation"
+   ],
+   "stop_rule_type": "single",
+   "max_depth": "C",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: an AI agent is given broad permissions, credentials or tools → B (the AI acts outside its intended purpose: starting threat)",
+    "A2: a powerful AI model is released or deployed without independent testing for dangerous capabilities → B"
+   ],
+   "note": "Single type. [Subject] Organizations only: companies that use AI agents, AI developers and governments. STOP Rule: AI systems that act on their own with fast-growing abilities, and gaps in how they are tested and controlled (cannot be controlled). A1 and A2 converge on B (the AI acts outside its intended purpose: starting threat) → C (the AI causes serious harm: data deleted or leaked, money moved, systems or infrastructure disrupted: final threat). The worst case is C; state '(via Gate C)'. Draw A1 for a company that uses AI agents; draw A2 for an AI developer or a government; draw both when the worry is about AI in general. Human extinction or a global catastrophe is beyond any shield one organization sets up; describe the worst case only in the words of Gate C, and say in the reply that the A2 shields are where society limits that risk. Training staff, ethics statements and asking the AI to behave depend on people or on the AI itself and are not shields; limits enforced by systems and by law are. An individual cannot set up these shields: for a person's own worry, say so and offer deepfake_scam or job_loss.",
+   "structure": {
+    "stop_rule": "AI systems that act on their own with fast-growing abilities, and gaps in how they are tested and controlled (cannot be controlled)",
+    "start_threat": "The AI acts outside its intended purpose",
+    "threat_chain": "A1 / A2 → B (starting threat) → C"
+   },
+   "key_shields": {
+    "Gate A1: an AI agent is given broad permissions, credentials or tools": [
+     "[Deterrence][Organization] Least privilege for AI agents: each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026): The agent has no means to act beyond its task, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a powerful AI model is released or deployed without independent testing for dangerous capabilities": [
+     "[Deterrence][Organization] Laws that make frontier AI developers test, reduce and report catastrophic risks (EU AI Act: obligations for the most advanced models, enforced by the AI Office from 2 August 2026 with fines and market withdrawal; California SB 53 from 1 January 2026): Dangerous models are found and restricted before wide use, which breaks the chain to Gate B.",
+     "[Detection][Organization] Independent testing of frontier models before release by government AI safety institutes (UK AI Security Institute, Japan AI Safety Institute): Dangerous capabilities are found before deployment, which breaks the chain to Gate B."
+    ],
+    "Gate B: the AI acts outside its intended purpose (starting threat)": [
+     "[Defense][Organization] Explicit human approval for high-impact or irreversible actions (deleting, paying, changing permissions, exporting data), enforced by the target systems rather than by the AI: The AI cannot complete a harmful action on its own, which breaks the chain to Gate C.",
+     "[Detection][Organization] Logs of every agent action with automatic suspension of the agent when it leaves its allowed scope (a kill switch): Out-of-scope behaviour is stopped at once, which breaks the chain to Gate C."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical operations without AI: Data and services are restored and work continues while the AI is switched off."
+   ],
+   "last_checked": "2026-12-08"
+  },
   "deepfake_scam": {
    "keywords": [
     "deepfake scam",

@@ -100,6 +100,7 @@ How to work:
 - Registered: use the starting points and routes the worry implies (all if none) and its gates. Copy every fitting shield from its gates and worst_case_shields at its own gate, word for word; add any catalogue shield the worry needs as catalogue: true.
 - Unregistered: never refuse a non-medical worry. Use the closest one or two categories as models; category "unregistered". Take every fitting shield-catalogue shield, name and type word for word; mark any other general measure set up once new: true (no product, law, phone number or reporting). Say the prescription is unchecked.
 - Describe each worst case in its final gate's words; add no harm, death or crisis that gate does not name.
+- World-scale threats no person can stop (runaway AI, nuclear war, an asteroid): build no individual map; say so plainly, say that governments and AI developers hold the shields (ai_loss_of_control for organizations), and offer nearby concrete worries such as deepfake_scam or job_loss.
 - Send the whole draft as JSON to axiom_reviewer and fix every problem before drawing. At most three reviews and three drawing attempts; then draw nothing, give the main problems in two lines and suggest a larger model in ⚙ AI model settings.
 - Then draw the map and answer in three to five lines: root cause, first shields, worst case. Never give the map as text instead. In your reply, call it a prescription, never a map.
 {cruse_rules}
@@ -137,6 +138,7 @@ How to work:
   8. audience: every shield's actor fits it (individual or both for an individual; organization or both for an organization).
   9. An individual's map has no gate or worst case that only happens to an organization, such as loss of business trust.
   10. Each worst case repeats its final gate's words and adds no harm that gate does not name.
+  11. Each shield can really stop its gate; a gate with no real shield stays empty.
 - Return a short numbered list: the gate, the shield, the problem and the fix. If there is none, return "No problems found."
 - Do not ask the visitor questions yourself: where the rules above say to tell or ask the visitor, say it in your answer.
 """,
