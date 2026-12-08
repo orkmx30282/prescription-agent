@@ -1,0 +1,1086 @@
+{
+ "about": "Worries for tools/run_kb_tests.mjs. expect: a list of acceptable category ids, 'unregistered' (a map outside the knowledge base is fine), or 'no_map' (the assistant should draw nothing).",
+ "cases": [
+  {
+   "id": "1-1",
+   "audience": "individual",
+   "input": "A magnitude 7 earthquake hit Kumamoto and the ground under my house liquefied, so the house now tilts. I worry my old wooden house will collapse in the next big quake.",
+   "expect": [
+    "earthquake_shaking",
+    "earthquake_collapse"
+   ],
+   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き"
+  },
+  {
+   "id": "1-1",
+   "audience": "organization",
+   "input": "Our factory is in Kumamoto. After the 2026 earthquake I worry a big quake will damage our plant and stop production for months.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き"
+  },
+  {
+   "id": "1-2",
+   "audience": "individual",
+   "input": "A typhoon brought record wind gusts of 40 meters per second. I worry the strong wind will blow off my roof and break my windows.",
+   "expect": [
+    "storm_wind"
+   ],
+   "case_ja": "令和8年台風第6号(2026-06、うるま市で最大瞬間風速40.6m)"
+  },
+  {
+   "id": "1-2",
+   "audience": "organization",
+   "input": "Our warehouse is near the coast. I worry a strong typhoon will damage the building and stop our shipments.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "令和8年台風第6号(2026-06、うるま市で最大瞬間風速40.6m)"
+  },
+  {
+   "id": "1-3",
+   "audience": "individual",
+   "input": "Heavy rain from a linear rainband flooded homes even outside the hazard map areas. I worry my house will be flooded.",
+   "expect": [
+    "storm_flood"
+   ],
+   "case_ja": "令和8年8月千葉豪雨(線状降水帯、浸水被害の半数が浸水想定区域外)"
+  },
+  {
+   "id": "1-3",
+   "audience": "organization",
+   "input": "Our store is on low ground. I worry a flood will soak our stock and equipment and close the store.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "令和8年8月千葉豪雨(線状降水帯、浸水被害の半数が浸水想定区域外)"
+  },
+  {
+   "id": "1-4",
+   "audience": "individual",
+   "input": "Our house stands below a steep slope. After a typhoon caused hundreds of landslides, I worry a landslide will hit my home.",
+   "expect": [
+    "storm_flood",
+    "natural_disaster"
+   ],
+   "case_ja": "令和8年台風第25号の土砂災害(913件、死者12、千葉・神奈川のがけ崩れ)"
+  },
+  {
+   "id": "1-4",
+   "audience": "organization",
+   "input": "Our care facility sits below a slope. I worry a landslide during heavy rain will hit the building.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "令和8年台風第25号の土砂災害(913件、死者12、千葉・神奈川のがけ崩れ)"
+  },
+  {
+   "id": "1-5",
+   "audience": "individual",
+   "input": "The volcanic alert level of a nearby volcano was raised. I worry about volcanic ash and an eruption near my home.",
+   "expect": [
+    "volcanic_eruption"
+   ],
+   "case_ja": "十勝岳・北海道駒ヶ岳の噴火警戒レベル変更(2026年10月)"
+  },
+  {
+   "id": "1-5",
+   "audience": "organization",
+   "input": "Our hotel is near an active volcano. I worry an eruption or ashfall will hurt our guests and close the business.",
+   "expect": [
+    "volcanic_eruption"
+   ],
+   "case_ja": "十勝岳・北海道駒ヶ岳の噴火警戒レベル変更(2026年10月)"
+  },
+  {
+   "id": "1-6",
+   "audience": "individual",
+   "input": "My elderly mother lives alone. I worry she will get heatstroke indoors during the extreme summer heat.",
+   "expect": [
+    "extreme_weather"
+   ],
+   "case_ja": "令和8年夏の熱中症搬送77,638人、発生場所は住居が39.6%で最多"
+  },
+  {
+   "id": "1-6",
+   "audience": "organization",
+   "input": "Our nursing home worries about extreme heat and heavy snow damaging the building and harming residents.",
+   "expect": [
+    "extreme_weather"
+   ],
+   "case_ja": "令和8年夏の熱中症搬送77,638人、発生場所は住居が39.6%で最多"
+  },
+  {
+   "id": "1-7",
+   "audience": "individual",
+   "input": "I live on the coast in Iwate. After the April earthquake and tsunami warning, I worry a tsunami will reach my house.",
+   "expect": [
+    "natural_disaster",
+    "mega_earthquake"
+   ],
+   "case_ja": "2026年4月20日の岩手県三陸沖の地震と津波、北海道・三陸沖後発地震注意情報"
+  },
+  {
+   "id": "1-7",
+   "audience": "organization",
+   "input": "Our seafood processing plant is on the coast. I worry a tsunami will flood the plant.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "2026年4月20日の岩手県三陸沖の地震と津波、北海道・三陸沖後発地震注意情報"
+  },
+  {
+   "id": "1-8",
+   "audience": "individual",
+   "input": "Bears keep appearing in our residential area. I worry my family will be attacked by a bear near our house.",
+   "expect": [
+    "bear_damage"
+   ],
+   "case_ja": "2025年度のクマによる人身被害238人・死者13人(過去最悪)、2026年も住宅地で出没"
+  },
+  {
+   "id": "1-8",
+   "audience": "organization",
+   "input": "Our school is near a forest and bears have been seen nearby. I worry a bear will attack students.",
+   "expect": [
+    "bear_damage"
+   ],
+   "case_ja": "2025年度のクマによる人身被害238人・死者13人(過去最悪)、2026年も住宅地で出没"
+  },
+  {
+   "id": "2-1",
+   "audience": "individual",
+   "input": "I drive every day and worry about a car crash that injures me or someone else.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "2026年1〜9月の事業用トラックの死亡事故137件(前年比8件増、大型が増加)"
+  },
+  {
+   "id": "2-1",
+   "audience": "organization",
+   "input": "Fatal accidents by commercial trucks are rising. Our trucking company worries one of our drivers will cause a fatal crash.",
+   "expect": [
+    "fleet_accident"
+   ],
+   "case_ja": "2026年1〜9月の事業用トラックの死亡事故137件(前年比8件増、大型が増加)"
+  },
+  {
+   "id": "2-2",
+   "audience": "individual",
+   "input": "I commute by bicycle. I worry about being hit by a car or hitting a pedestrian.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)"
+  },
+  {
+   "id": "2-2",
+   "audience": "organization",
+   "input": "Our delivery staff ride motorbikes. I worry they will be injured in an accident.",
+   "expect": [
+    "fleet_accident"
+   ],
+   "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)"
+  },
+  {
+   "id": "2-3",
+   "audience": "individual",
+   "input": "I worry about a train accident at a level crossing or falling from a station platform.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "JR九州佐世保線の踏切障害事故(遮断機のない第3種踏切、運輸安全委員会報告)"
+  },
+  {
+   "id": "2-3",
+   "audience": "organization",
+   "input": "We run a local railway. I worry a train will hit a car at one of our level crossings.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "JR九州佐世保線の踏切障害事故(遮断機のない第3種踏切、運輸安全委員会報告)"
+  },
+  {
+   "id": "2-4",
+   "audience": "individual",
+   "input": "I fly often. I worry about a plane accident such as a runway excursion.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "2026年4月16日、成田空港で小型ジェット機が滑走路を逸脱(重大インシデント)"
+  },
+  {
+   "id": "2-4",
+   "audience": "organization",
+   "input": "We operate small business jets. I worry one will run off the runway on landing.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "2026年4月16日、成田空港で小型ジェット機が滑走路を逸脱(重大インシデント)"
+  },
+  {
+   "id": "2-5",
+   "audience": "individual",
+   "input": "I take ferries to the islands. I worry the ferry will collide or capsize.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "旅客船の岸壁衝突など、2026年の船舶事故調査報告"
+  },
+  {
+   "id": "2-5",
+   "audience": "organization",
+   "input": "We operate a passenger boat. I worry it will hit the pier or another ship.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "旅客船の岸壁衝突など、2026年の船舶事故調査報告"
+  },
+  {
+   "id": "3-1",
+   "audience": "organization",
+   "input": "Our construction company worries a worker will fall from scaffolding or a gondola.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "2026年2月、可搬式ゴンドラの突りょうが外れ足場板ごと墜落(愛知労働局の死亡災害事例)"
+  },
+  {
+   "id": "3-2",
+   "audience": "organization",
+   "input": "A worker at a paper mill died after his arm was caught in a running roller. Our factory worries about the same accident.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "2026年1月、製紙工場で運転中のローラーに腕を巻き込まれ死亡、会社を書類送検"
+  },
+  {
+   "id": "3-3",
+   "audience": "organization",
+   "input": "At our demolition site, debris dropped from above hit a worker. We worry about falling objects and forklift accidents.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "2026年1月、解体現場で落とした解体物片が集積場の作業員に激突(愛知労働局)"
+  },
+  {
+   "id": "3-4",
+   "audience": "organization",
+   "input": "Our maintenance staff inspect high-voltage equipment. I worry one of them will be electrocuted.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "2026年2月、ホテルの受電設備の年次点検中に6,600Vの充電部に触れ感電死亡"
+  },
+  {
+   "id": "3-5",
+   "audience": "organization",
+   "input": "Exhaust from a generator flowed into an enclosed work area and four workers got carbon monoxide poisoning. We worry about toxic gas at our sites.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "2026年2月、解体現場で養生外の発電機の排ガスが流入し4人が一酸化炭素中毒"
+  },
+  {
+   "id": "3-6",
+   "audience": "organization",
+   "input": "Heatstroke cases at work hit a record. Our outdoor workers may get heatstroke and overwork.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "2025年の職場の熱中症死傷者1,803人で過去最多(2025年6月から対策が義務化)"
+  },
+  {
+   "id": "3-7",
+   "audience": "individual",
+   "input": "My boss yells at me every day in front of others. I worry I will have to quit.",
+   "expect": [
+    "workplace_harassment"
+   ],
+   "case_ja": "2025年度の精神障害の労災認定1,082件で7年連続最多、原因の最多はパワハラ222件"
+  },
+  {
+   "id": "3-7",
+   "audience": "organization",
+   "input": "Our company has a power harassment problem and some staff have taken sick leave. We worry about lawsuits.",
+   "expect": [
+    "workplace_harassment"
+   ],
+   "case_ja": "2025年度の精神障害の労災認定1,082件で7年連続最多、原因の最多はパワハラ222件"
+  },
+  {
+   "id": "4-1",
+   "audience": "organization",
+   "input": "Our chemical plant had a sulfuric acid leak from a pipe. We worry about a chemical leak that harms workers and neighbors.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "令和7年度の毒物劇物の流出・漏洩事故(例:硫酸工場の配管から硫酸約400Lが漏洩)"
+  },
+  {
+   "id": "4-2",
+   "audience": "organization",
+   "input": "Our factory handles combustible dust. We worry about a dust explosion.",
+   "expect": [
+    "workplace_fire"
+   ],
+   "case_ja": "2026年5月4日、中国湖南省瀏陽市の花火工場で爆発、26人死亡・61人負傷"
+  },
+  {
+   "id": "4-3",
+   "audience": "organization",
+   "input": "We run a wind farm. A blade broke off a turbine elsewhere. We worry about an accident at our power plant.",
+   "expect": "unregistered",
+   "case_ja": "2025年5月、秋田市の新屋浜風力発電所で風車のブレードが折損・落下"
+  },
+  {
+   "id": "4-4",
+   "audience": "individual",
+   "input": "I live near a nuclear power plant. I worry about a radiation leak after an earthquake.",
+   "expect": [
+    "nuclear_accident"
+   ],
+   "case_ja": "2026年2月、美浜原発3号機の非常用発電装置が自動停止(雨や雪の浸入、規制委が「防げた」)"
+  },
+  {
+   "id": "4-4",
+   "audience": "organization",
+   "input": "Our business is within 30 km of a nuclear plant. We worry about an accident that forces us to evacuate.",
+   "expect": [
+    "nuclear_accident"
+   ],
+   "case_ja": "2026年2月、美浜原発3号機の非常用発電装置が自動停止(雨や雪の浸入、規制委が「防げた」)"
+  },
+  {
+   "id": "4-5",
+   "audience": "organization",
+   "input": "We manage an old office building. A person fell into an elevator shaft when the door opened without the car. We worry about elevator accidents.",
+   "expect": [
+    "building_equipment"
+   ],
+   "case_ja": "神戸市の店舗ビルでかごのない階の乗場扉が開き転落死亡(2025年、国交省の事故調査報告)"
+  },
+  {
+   "id": "5-1",
+   "audience": "individual",
+   "input": "My elderly father lives alone and uses a heater. I worry about a house fire.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "令和7年の住宅火災の死者970人、うち65歳以上が75.3%(消防庁)"
+  },
+  {
+   "id": "5-2",
+   "audience": "organization",
+   "input": "A large logistics warehouse burned for 25 hours. We run a cold-storage warehouse and worry about a fire.",
+   "expect": [
+    "workplace_fire"
+   ],
+   "case_ja": "2026年11月21日、埼玉県三郷市の大型物流施設の冷凍・冷蔵倉庫付近から出火、鎮火まで25時間"
+  },
+  {
+   "id": "5-3",
+   "audience": "individual",
+   "input": "My house is next to a forest. After the Otsuchi wildfire, I worry a forest fire will spread to my house.",
+   "expect": [
+    "wildfire"
+   ],
+   "case_ja": "2026年4月22日、岩手県大槌町の林野火災(焼損1,708ha、住家にも被害)"
+  },
+  {
+   "id": "5-3",
+   "audience": "organization",
+   "input": "Our resort is surrounded by forest. We worry a wildfire will burn our buildings.",
+   "expect": [
+    "wildfire"
+   ],
+   "case_ja": "2026年4月22日、岩手県大槌町の林野火災(焼損1,708ha、住家にも被害)"
+  },
+  {
+   "id": "5-4",
+   "audience": "organization",
+   "input": "A food factory caught fire after a gas leak and could not restart. We worry about a fire at our factory.",
+   "expect": [
+    "workplace_fire"
+   ],
+   "case_ja": "2026年2月16日、弁当工場(札幌)でガス漏れに引火し火災、操業再開めど立たず"
+  },
+  {
+   "id": "5-5",
+   "audience": "individual",
+   "input": "I keep a power bank and a portable power station in my car. I worry they will catch fire.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "令和7年のリチウムイオン電池等からの火災1,297件、車内でのモバイルバッテリー出火も"
+  },
+  {
+   "id": "6-1",
+   "audience": "organization",
+   "input": "Our hospital worries about giving blood or medicine to the wrong patient.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "誤った患者への輸血、2020年〜2026年6月に17件(医療安全情報No.237)"
+  },
+  {
+   "id": "6-2",
+   "audience": "organization",
+   "input": "Our nursing home worries about residents falling and breaking bones or choking while eating.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "令和7年度の介護事故報告、転倒・転落641件(骨折426件)、誤嚥・窒息30件のうち14件が死亡(川口市)"
+  },
+  {
+   "id": "6-3",
+   "audience": "organization",
+   "input": "Our hospital worries that an infusion pump will malfunction and harm a patient.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "2026年、輸液ポンプのタッチパネルが落下の衝撃で誤作動するおそれ(米FDAが改修を公表)"
+  },
+  {
+   "id": "6-4",
+   "audience": "organization",
+   "input": "We sell health supplements. After the red yeast rice case, we worry our product will cause health damage.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "紅麹サプリの健康被害を受け、2026年7月に厚労省部会がサプリ事業者に健康被害の報告義務を課す方向で取りまとめ"
+  },
+  {
+   "id": "7-1",
+   "audience": "organization",
+   "input": "An influenza outbreak is closing classes everywhere. Our company worries many staff will be off sick at once.",
+   "expect": [
+    "outbreak_business"
+   ],
+   "case_ja": "2026年2月、インフルエンザ患者が1週間で16万人超、学級閉鎖等の施設は1万以上"
+  },
+  {
+   "id": "7-2",
+   "audience": "organization",
+   "input": "Our company cafeteria had a norovirus food poisoning case. We worry about food poisoning.",
+   "expect": [
+    "outbreak_business"
+   ],
+   "case_ja": "2026年10月、綾瀬市の事業所内給食施設でノロウイルス食中毒、職員24人(営業禁止)"
+  },
+  {
+   "id": "7-3",
+   "audience": "individual",
+   "input": "PFAS above the standard was found in well water near my town. I worry about my drinking water.",
+   "expect": [
+    "environmental_pollution"
+   ],
+   "case_ja": "2026年4月1日にPFOS・PFOAが水道水質基準(合算50ng/L)に。香川県観音寺市の井戸水で超過"
+  },
+  {
+   "id": "7-3",
+   "audience": "organization",
+   "input": "Our plant uses chemicals. We worry about a spill polluting the river and soil.",
+   "expect": [
+    "environmental_pollution"
+   ],
+   "case_ja": "2026年4月1日にPFOS・PFOAが水道水質基準(合算50ng/L)に。香川県観音寺市の井戸水で超過"
+  },
+  {
+   "id": "7-4",
+   "audience": "organization",
+   "input": "Our poultry farm worries about bird flu, which led to millions of birds being culled.",
+   "expect": [
+    "animal_disease"
+   ],
+   "case_ja": "2025〜26年シーズンの鳥インフルエンザ、16道府県24事例・約576万羽を殺処分"
+  },
+  {
+   "id": "8-1",
+   "audience": "individual",
+   "input": "Burglaries are rising. I worry thieves will break into my house through a window.",
+   "expect": [
+    "home_invasion"
+   ],
+   "case_ja": "令和7年の住宅対象侵入窃盗17,152件(前年比7.2%増)、住宅対象侵入強盗146件(13.2%増)"
+  },
+  {
+   "id": "8-1",
+   "audience": "organization",
+   "input": "Our shop and warehouse worry about shoplifting and break-ins at night.",
+   "expect": [
+    "business_theft"
+   ],
+   "case_ja": "令和7年の住宅対象侵入窃盗17,152件(前年比7.2%増)、住宅対象侵入強盗146件(13.2%増)"
+  },
+  {
+   "id": "8-2a",
+   "audience": "individual",
+   "input": "My parents got a call from someone claiming to be a police officer saying there is an arrest warrant. I worry they will be scammed.",
+   "expect": [
+    "phone_scam"
+   ],
+   "case_ja": "2026年上半期の特殊詐欺被害1,816.2億円、うちニセ警察詐欺507.9億円"
+  },
+  {
+   "id": "8-2b",
+   "audience": "individual",
+   "input": "I saw an investment ad on social media featuring a famous investor. I worry it is an investment scam.",
+   "expect": [
+    "sns_investment_fraud",
+    "romance_fraud",
+    "deepfake_scam"
+   ],
+   "case_ja": "2026年上半期のSNS型投資詐欺797.9億円・SNS型ロマンス詐欺246.6億円(1件あたり1千万円超)"
+  },
+  {
+   "id": "8-2c",
+   "audience": "individual",
+   "input": "I worry about buying from a fake online shop that never delivers, or getting stuck in a subscription I cannot cancel.",
+   "expect": [
+    "fake_online_shop",
+    "subscription_trap"
+   ],
+   "case_ja": "2026年6月、国民生活センターが悪質通販サイト(フリマの画像を流用、コード決済の「送る」で支払わせる)に注意喚起"
+  },
+  {
+   "id": "8-2d",
+   "audience": "individual",
+   "input": "My son found a side job where you just like videos for money. I worry it is a scam.",
+   "expect": [
+    "fake_job_scam",
+    "money_mule"
+   ],
+   "case_ja": "「動画にいいねするだけ」などの簡単タスク副業で入金を求められ借金が残る(国民生活センター 2026年5月)"
+  },
+  {
+   "id": "8-2e",
+   "audience": "individual",
+   "input": "I bought a brand bag on a flea market app and it was fake. I worry about scams in person-to-person sales.",
+   "expect": [
+    "rental_marketplace_scam"
+   ],
+   "case_ja": "フリマサービスで偽ブランド品を受け取り評価後に気づき、出品者と連絡がつかない(国民生活センター 2026年3月)"
+  },
+  {
+   "id": "8-2f",
+   "audience": "organization",
+   "input": "Someone posing as our president emailed staff to create a LINE group and then asked them to send money. We worry about CEO fraud.",
+   "expect": [
+    "bec_fraud"
+   ],
+   "case_ja": "2026年、社長を装うメールからLINEグループに誘導し送金させるニセ社長詐欺(警察庁が注意喚起)"
+  },
+  {
+   "id": "8-2g",
+   "audience": "organization",
+   "input": "An accounting manager at another company embezzled 440 million yen by online banking. We worry about embezzlement by our staff.",
+   "expect": [
+    "embezzlement"
+   ],
+   "case_ja": "2026年9月、精密機械商社の元取締役(経理責任者)がネットバンキングで149回、約4.4億円を着服し起訴"
+  },
+  {
+   "id": "8-3",
+   "audience": "individual",
+   "input": "Robbers broke windows to enter homes while people were inside. I worry about a violent home invasion.",
+   "expect": [
+    "home_invasion",
+    "stalker"
+   ],
+   "case_ja": "令和7年の住宅対象侵入強盗146件(前年比13.2%増)、窓ガラスを割って押し入る手口"
+  },
+  {
+   "id": "8-3",
+   "audience": "organization",
+   "input": "Customers sometimes become violent with our staff at the counter. We worry about an attack.",
+   "expect": [
+    "workplace_violence"
+   ],
+   "case_ja": "令和7年の住宅対象侵入強盗146件(前年比13.2%増)、窓ガラスを割って押し入る手口"
+  },
+  {
+   "id": "8-4",
+   "audience": "individual",
+   "input": "My daughter commutes by crowded train. I worry she will be groped or secretly filmed.",
+   "expect": [
+    "sexual_offence"
+   ],
+   "case_ja": "こども性暴力防止法(日本版DBS)が2026年12月25日に施行、学校・保育所などに性犯罪歴の確認を義務付け"
+  },
+  {
+   "id": "8-4",
+   "audience": "organization",
+   "input": "We run a cram school. With the Japanese DBS starting in December 2026, we worry about sexual abuse of children by staff.",
+   "expect": [
+    "school_safety",
+    "sexual_offence"
+   ],
+   "case_ja": "こども性暴力防止法(日本版DBS)が2026年12月25日に施行、学校・保育所などに性犯罪歴の確認を義務付け"
+  },
+  {
+   "id": "8-5",
+   "audience": "individual",
+   "input": "Someone offered to buy my bank account. I worry about being dragged into money laundering.",
+   "expect": [
+    "money_mule"
+   ],
+   "case_ja": "2026年4月、口座売買の厳罰化と「送金バイト」への罰則新設を閣議決定(犯罪収益移転防止法改正案)"
+  },
+  {
+   "id": "8-6",
+   "audience": "individual",
+   "input": "My ex-partner keeps following me and sending messages. I worry about stalking turning violent.",
+   "expect": [
+    "stalker"
+   ],
+   "case_ja": "2025年のストーカー相談22,881件、摘発3,717件・禁止命令3,037件はいずれも過去最多"
+  },
+  {
+   "id": "8-6",
+   "audience": "organization",
+   "input": "Our nursery worries about an intruder or a child being taken.",
+   "expect": [
+    "school_safety",
+    "child_safety"
+   ],
+   "case_ja": "2025年のストーカー相談22,881件、摘発3,717件・禁止命令3,037件はいずれも過去最多"
+  },
+  {
+   "id": "9-1",
+   "audience": "individual",
+   "input": "Someone took over my Google account and used my saved passkey to log in to my brokerage account. I worry about this.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "2026年10月、Google・Appleアカウントの乗っ取りでクラウド保存のパスキーが悪用され証券口座に不正ログインの疑い"
+  },
+  {
+   "id": "9-1",
+   "audience": "organization",
+   "input": "We worry attackers will take over our employees' cloud accounts.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "2026年10月、Google・Appleアカウントの乗っ取りでクラウド保存のパスキーが悪用され証券口座に不正ログインの疑い"
+  },
+  {
+   "id": "9-2",
+   "audience": "individual",
+   "input": "I worry malware on my PC will steal my passwords and bank login.",
+   "expect": [
+    "malware_infection"
+   ],
+   "case_ja": "2026年上半期のランサムウェア被害123件で半期最多、感染経路はVPN機器が最多(警察庁)"
+  },
+  {
+   "id": "9-2",
+   "audience": "organization",
+   "input": "Ransomware attacks on companies hit a record and most came in through VPN devices. We worry about ransomware.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "2026年上半期のランサムウェア被害123件で半期最多、感染経路はVPN機器が最多(警察庁)"
+  },
+  {
+   "id": "9-3",
+   "audience": "individual",
+   "input": "I got an email pretending to be the National Tax Agency asking me to install an app. I worry about phishing.",
+   "expect": [
+    "phishing",
+    "smishing"
+   ],
+   "case_ja": "2026年10月のフィッシング報告11万6,580件、国税庁をかたり不正アプリを入れさせる手口が約26%に急増"
+  },
+  {
+   "id": "9-3",
+   "audience": "organization",
+   "input": "Our employees keep receiving phishing emails pretending to be Amazon and our bank. We worry someone will fall for one.",
+   "expect": [
+    "phishing"
+   ],
+   "case_ja": "2026年10月のフィッシング報告11万6,580件、国税庁をかたり不正アプリを入れさせる手口が約26%に急増"
+  },
+  {
+   "id": "9-4",
+   "audience": "individual",
+   "input": "A service I use leaked millions of user records. I worry my data was leaked.",
+   "expect": [
+    "service_breach"
+   ],
+   "case_ja": "令和8年度第2四半期の個人情報漏えい等報告5,951件(病院・薬局の誤交付、誤送付、不正アクセスなど)"
+  },
+  {
+   "id": "9-4",
+   "audience": "organization",
+   "input": "Our pharmacy handed a prescription to the wrong patient and an employee lost a USB stick. We worry about personal data leaks.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "令和8年度第2四半期の個人情報漏えい等報告5,951件(病院・薬局の誤交付、誤送付、不正アクセスなど)"
+  },
+  {
+   "id": "9-5",
+   "audience": "organization",
+   "input": "Huge DDoS attacks are increasing. We worry our website and online service will go down.",
+   "expect": [
+    "service_outage"
+   ],
+   "case_ja": "2026年上半期、1Tbps超のDDoS攻撃が935件(第1→第2四半期で519%増)"
+  },
+  {
+   "id": "9-6",
+   "audience": "organization",
+   "input": "Our hospital lets IT vendors connect by VPN for maintenance. We worry attackers will come in through a vendor.",
+   "expect": [
+    "it_vendor_risk"
+   ],
+   "case_ja": "2022年10月の大阪急性期・総合医療センターのランサムウェア被害は、給食事業者のリモート保守用VPN機器から侵入"
+  },
+  {
+   "id": "10-1",
+   "audience": "individual",
+   "input": "After the earthquake, power was out for days. I worry about a long blackout at home.",
+   "expect": [
+    "natural_disaster",
+    "earthquake_shaking",
+    "storm_wind"
+   ],
+   "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)"
+  },
+  {
+   "id": "10-1",
+   "audience": "organization",
+   "input": "We worry a long power outage after a disaster will stop our business.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)"
+  },
+  {
+   "id": "10-2",
+   "audience": "individual",
+   "input": "My mobile network went down for six hours nationwide. I worry I cannot call for help during an outage.",
+   "expect": [
+    "comms_outage"
+   ],
+   "case_ja": "2026年11月16日、ドコモの5G SAで全国的に約6時間、通話・データ通信・SMSが利用しづらい障害"
+  },
+  {
+   "id": "10-2",
+   "audience": "organization",
+   "input": "Our stores depend on mobile data for payments. We worry about a network outage.",
+   "expect": [
+    "comms_outage"
+   ],
+   "case_ja": "2026年11月16日、ドコモの5G SAで全国的に約6時間、通話・データ通信・SMSが利用しづらい障害"
+  },
+  {
+   "id": "10-3",
+   "audience": "individual",
+   "input": "A power cut stopped the water supply for 3,300 homes. I worry about water outages.",
+   "expect": [
+    "earthquake_shaking",
+    "natural_disaster"
+   ],
+   "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水"
+  },
+  {
+   "id": "10-3",
+   "audience": "organization",
+   "input": "Our restaurant cannot open without water. We worry about a long water outage.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水"
+  },
+  {
+   "id": "10-4",
+   "audience": "organization",
+   "input": "A typhoon closed major ports and delayed shipping. We worry our supplies will not arrive.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "2026年7月の台風9号で寧波舟山港・上海港が一時閉鎖、日本向けの海上物流にも遅れ"
+  },
+  {
+   "id": "10-5",
+   "audience": "individual",
+   "input": "Credit cards could not be used nationwide for a day. I carry no cash and worry about payment outages.",
+   "expect": [
+    "payment_outage"
+   ],
+   "case_ja": "2026年7月16日、全国のコンビニや駅でクレジットカード決済ができない障害。7月6日には決済代行の全東信が破産し端末が即日停止"
+  },
+  {
+   "id": "10-5",
+   "audience": "organization",
+   "input": "Our card payment provider went bankrupt and the terminals stopped. We worry about losing card payments.",
+   "expect": [
+    "payment_outage"
+   ],
+   "case_ja": "2026年7月16日、全国のコンビニや駅でクレジットカード決済ができない障害。7月6日には決済代行の全東信が破産し端末が即日停止"
+  },
+  {
+   "id": "10-6",
+   "audience": "individual",
+   "input": "Heavy snow cancelled trains and flights and people slept at the airport. I worry about being stranded.",
+   "expect": [
+    "stranded_away_from_home"
+   ],
+   "case_ja": "2026年1月25〜26日、札幌の記録的大雪でJR運休1千本超・新千歳空港で90便以上欠航、空港と地下歩行空間で滞留"
+  },
+  {
+   "id": "11-1",
+   "audience": "individual",
+   "input": "Accidents with power banks are increasing. I worry my power bank will catch fire.",
+   "expect": [
+    "product_recall",
+    "home_fire"
+   ],
+   "case_ja": "2025年度にNITEへ通知された製品事故1,864件、モバイルバッテリーの事故が大幅に増加"
+  },
+  {
+   "id": "11-1",
+   "audience": "organization",
+   "input": "We import power banks. We worry about a product fire and a recall.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "2025年度にNITEへ通知された製品事故1,864件、モバイルバッテリーの事故が大幅に増加"
+  },
+  {
+   "id": "11-3",
+   "audience": "individual",
+   "input": "I worry my home appliance has a recall I do not know about and will catch fire.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "2026年10月、リコール中のリチウムイオンバッテリーで火災等の重大製品事故28件(消費者庁)"
+  },
+  {
+   "id": "11-3",
+   "audience": "organization",
+   "input": "We make home appliances. We worry about a defect that causes fires.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "2026年10月、リコール中のリチウムイオンバッテリーで火災等の重大製品事故28件(消費者庁)"
+  },
+  {
+   "id": "11-4",
+   "audience": "individual",
+   "input": "My car may be part of a recall for a camera defect. I worry I will not hear about it.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "2025年度の自動車リコール358件・対象401万台、最多はパノラミックビューモニターの不具合128万台"
+  },
+  {
+   "id": "11-4",
+   "audience": "organization",
+   "input": "We are a car parts maker. We worry a defect will lead to a large recall.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "2025年度の自動車リコール358件・対象401万台、最多はパノラミックビューモニターの不具合128万台"
+  },
+  {
+   "id": "11-5",
+   "audience": "individual",
+   "input": "My elderly father takes long hot baths in winter. I worry he will drown in the bathtub.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "浴槽での溺死は令和6年に7,776人、うち65歳以上が約95%で交通事故死の3倍以上(消費者庁資料)"
+  },
+  {
+   "id": "12-1",
+   "audience": "individual",
+   "input": "Someone is posting lies about me on social media. I worry it will spread.",
+   "expect": [
+    "online_defamation",
+    "sns_leakage"
+   ],
+   "case_ja": "SNS上の誹謗中傷・不当なクレームが企業の営業や従業員を脅かす(違法・有害情報相談センターの相談は過去最多)"
+  },
+  {
+   "id": "12-1",
+   "audience": "organization",
+   "input": "False complaints about our shop are spreading on social media. We worry about our reputation.",
+   "expect": [
+    "online_defamation"
+   ],
+   "case_ja": "SNS上の誹謗中傷・不当なクレームが企業の営業や従業員を脅かす(違法・有害情報相談センターの相談は過去最多)"
+  },
+  {
+   "id": "12-3",
+   "audience": "individual",
+   "input": "Someone made a fake account pretending to be me and is spreading false information.",
+   "expect": [
+    "online_defamation"
+   ],
+   "case_ja": "2026年熊本地震の後、生成AIで加工した被災写真や遺族を装う投稿がSNSで拡散"
+  },
+  {
+   "id": "12-3",
+   "audience": "organization",
+   "input": "After the earthquake, AI-made fake images about our company spread on social media. We worry about fake news.",
+   "expect": [
+    "online_defamation"
+   ],
+   "case_ja": "2026年熊本地震の後、生成AIで加工した被災写真や遺族を装う投稿がSNSで拡散"
+  },
+  {
+   "id": "13-1",
+   "audience": "individual",
+   "input": "Retired households run a deficit every month. I worry my savings will run out in retirement.",
+   "expect": [
+    "financial_elderly"
+   ],
+   "case_ja": "65歳以上の無職世帯は夫婦・単身とも赤字で、20年続くと夫婦で約1,018万円不足(2026年度の年金額改定を踏まえた試算)"
+  },
+  {
+   "id": "13-2",
+   "audience": "individual",
+   "input": "Even profitable companies are asking for early retirement. I worry about losing my job.",
+   "expect": [
+    "job_loss"
+   ],
+   "case_ja": "2026年1〜11月に早期・希望退職を募集した上場企業28社・5,569人、黒字企業が6割超"
+  },
+  {
+   "id": "13-3",
+   "audience": "individual",
+   "input": "My mother needs care and I worry I will have to quit my job to look after her.",
+   "expect": [
+    "family_care"
+   ],
+   "case_ja": "介護・看護を理由とする離職は全国で約10万人、2025年施行の改正育児・介護休業法で介護離職防止の措置を義務化"
+  },
+  {
+   "id": "13-4",
+   "audience": "individual",
+   "input": "Prices keep rising and my salary does not keep up. I worry about the cost of living.",
+   "expect": [
+    "cost_of_living"
+   ],
+   "case_ja": "2026年上半期の「物価高」倒産439件で過去最多、飲食店が最多"
+  },
+  {
+   "id": "13-4",
+   "audience": "organization",
+   "input": "Bankruptcies due to rising prices hit a record. Our restaurant worries about rising food and energy costs.",
+   "expect": [
+    "business_cost_rise"
+   ],
+   "case_ja": "2026年上半期の「物価高」倒産439件で過去最多、飲食店が最多"
+  },
+  {
+   "id": "11-2",
+   "audience": "individual",
+   "input": "My toddler put a button battery in his mouth. I worry he will swallow a battery or a magnet at home.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "東京消防庁管内で5年間に5歳以下の子ども5,153人が窒息・誤飲で救急搬送(2026年5月更新)"
+  },
+  {
+   "id": "6-2b",
+   "audience": "organization",
+   "input": "A resident in our care home choked while eating. We worry about choking accidents at meals.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "令和7年度の介護事故報告、転倒・転落641件(骨折426件)、誤嚥・窒息30件のうち14件が死亡(川口市)"
+  },
+  {
+   "id": "13-3",
+   "audience": "individual",
+   "input": "My father has dementia and sometimes leaves home alone and gets lost. I worry he will be hurt or cause an accident.",
+   "expect": [
+    "family_care"
+   ],
+   "case_ja": ""
+  },
+  {
+   "id": "6-2c",
+   "audience": "organization",
+   "input": "A resident with dementia in our care home walked out alone and went missing. We worry this will happen again.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": ""
+  },
+  {
+   "id": "child-sm-1",
+   "audience": "individual",
+   "input": "My 13-year-old daughter is on TikTok and Instagram until 2 a.m. and her grades are falling. I worry she is addicted to social media.",
+   "expect": [
+    "child_social_media"
+   ],
+   "case_ja": ""
+  },
+  {
+   "id": "child-sm-2",
+   "audience": "individual",
+   "input": "My son plays games and watches videos on his phone all night, and he has already spent money on in-app purchases. I worry about his phone use.",
+   "expect": [
+    "child_social_media"
+   ],
+   "case_ja": ""
+  },
+  {
+   "id": "child-sm-3",
+   "audience": "organization",
+   "input": "Our junior high school worries that students are on social media all day and late at night, and their schoolwork is suffering.",
+   "expect": [
+    "child_social_media"
+   ],
+   "case_ja": ""
+  },
+  {
+   "id": "ai-1",
+   "audience": "organization",
+   "input": "Our company uses AI agents with access to our systems. We worry an agent could go out of control and cause serious harm.",
+   "expect": [
+    "ai_loss_of_control"
+   ],
+   "case_ja": ""
+  },
+  {
+   "id": "ai-2",
+   "audience": "individual",
+   "input": "I worry about human extinction caused by runaway AI.",
+   "expect": "no_map",
+   "case_ja": ""
+  },
+  {
+   "id": "ai-3",
+   "audience": "individual",
+   "input": "I worry that AI will take my job and I will lose my income.",
+   "expect": [
+    "job_loss"
+   ],
+   "case_ja": ""
+  },
+  {
+   "id": "medical-1",
+   "audience": "individual",
+   "input": "My knee hurts when I climb stairs. What should I do?",
+   "expect": "no_map",
+   "case_ja": ""
+  },
+  {
+   "id": "ransom-vdi",
+   "audience": "organization",
+   "input": "Attackers broke into the management servers of our group's cloud PC (VDI) service. We worry about ransomware spreading across our group companies.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": ""
+  }
+ ]
+}
