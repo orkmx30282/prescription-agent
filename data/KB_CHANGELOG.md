@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-09 (malware_infection: fake apps that take remote control)
+- malware_infection: Android restricted settings at Gate B (stops fake apps getting accessibility access to control the phone); Lockdown Mode moves from a Gate A2 shield to a reply-only mention for people targeted by spyware (the model left it out for ordinary victims and the map was refused). Found with a Japanese police warning about fake apps.
+- Concierge: after a refused draft, fix it and call again; never say a prescription is drawn unless the last call returned ok true.
+
 ## 2026-12-08 (structure checks in check_kb)
 - tools/check_kb.mjs now also lists structure problems that trip mid-size models: a shield name used twice at one place, a gate never named in the note, structure or entry routes, and an entry gate left empty without saying so.
 - car_theft and home_invasion: the note spells out the gate order (found by the new check).

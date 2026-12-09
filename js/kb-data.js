@@ -1714,7 +1714,10 @@ export const KB = {
     "cracked software",
     "fake update",
     "keylogger",
-    "our PCs are infected"
+    "our PCs are infected",
+    "fake app took control of my phone",
+    "accessibility permission abused",
+    "remote control of my smartphone by a fake app"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -1722,7 +1725,7 @@ export const KB = {
     "A1: attackers hide malware in fake downloads, cracked software, malicious ads and fake update prompts on computers → B (the malware runs on the device: starting threat)",
     "A2: attackers spread fake or malicious phone apps, or send spyware to a phone → B"
    ],
-   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For malware that encrypts data for a ransom, use ransomware; for malware that arrives as an email attachment, use phishing; for a malicious app installed from a scam text, use smishing. STOP Rule: criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled). Never use 'downloading carelessly' as the STOP Rule. A1 and A2 converge on B (the malware runs on the device: starting threat). B → C1 (saved passwords, signed-in sessions and card details are stolen) → D1 (accounts are taken over and money is stolen, or attackers enter the organization's systems). B → C2 (the device is controlled remotely: it is spied on, or used in a botnet to attack others) → D2 (private information is exposed, or the device is used in attacks on others). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry names; if it names none, draw both. 'Do not download from unknown sites' and 'be careful with apps' depend on people and are not shields; settings that block unknown programs and apps are.",
+   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For malware that encrypts data for a ransom, use ransomware; for malware that arrives as an email attachment, use phishing; for a malicious app installed from a scam text, use smishing. STOP Rule: criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled). Never use 'downloading carelessly' as the STOP Rule. A1 and A2 converge on B (the malware runs on the device: starting threat). B → C1 (saved passwords, signed-in sessions and card details are stolen) → D1 (accounts are taken over and money is stolen, or attackers enter the organization's systems). B → C2 (the device is controlled remotely: it is spied on, or used in a botnet to attack others) → D2 (private information is exposed, or the device is used in attacks on others). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry names; if it names none, draw both. 'Do not download from unknown sites' and 'be careful with apps' depend on people and are not shields; settings that block unknown programs and apps are. For people who may be targeted by spyware (journalists, activists, people in public roles), mention Lockdown Mode on an iPhone, iPad or Mac in the reply only. Fake apps that ask for accessibility (assistive) access to control the phone remotely are A2; Android restricted settings is the shield at Gate B.",
    "structure": {
     "stop_rule": "Criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled)",
     "start_threat": "The malware runs on the device",
@@ -1736,13 +1739,13 @@ export const KB = {
     ],
     "Gate A2: attackers spread fake or malicious phone apps, or send spyware to a phone": [
      "[Deterrence][Both] Keeping Android's 'Install unknown apps' permission off (the default), with Google Play Protect on: Apps from outside the store cannot be installed and installed apps are scanned, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Mobile device management that allows only approved apps on work phones (e.g. Microsoft Intune, Jamf): Unapproved apps cannot be installed, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Lockdown Mode on an iPhone, iPad or Mac for people who may be targeted by spyware (journalists, activists, people in public roles): Most message attachments, link previews and other common entry points are blocked, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Mobile device management that allows only approved apps on work phones (e.g. Microsoft Intune, Jamf): Unapproved apps cannot be installed, which breaks the chain to Gate B."
     ],
     "Gate B: the malware runs on the device (starting threat)": [
      "[Deterrence][Both] Antivirus that stays on and updates itself (e.g. Microsoft Defender Antivirus, built into Windows): Known malware is stopped when it starts, before it can steal passwords, which breaks the chain to Gate C1.",
      "[Detection][Organization] EDR with tamper protection and automatic isolation (e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): Malicious behaviour is detected and the device is cut off from the network, so it cannot be controlled remotely, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] A standard (non-administrator) account for daily use on the computer: Malware cannot install itself deeply or read other users' data, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] A standard (non-administrator) account for daily use on the computer: Malware cannot install itself deeply or read other users' data, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Android restricted settings left on (Android 13 and later): Apps installed from outside the store cannot simply be given accessibility access, which fake apps use to control the phone remotely, which breaks the chain to Gate C2."
     ],
     "Gate C1: saved passwords, signed-in sessions and card details are stolen": [
      "[Deterrence][Both] Passkeys, or two-step verification with an authenticator app or security key: A stolen password alone cannot sign in, which breaks the chain to Gate D1. Limit: a stolen signed-in session can still be used until it ends.",
@@ -1759,7 +1762,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Cyber insurance with incident response services: Investigation, recovery and losses are covered.",
     "(via Gate D2) [Recovery][Individual] Factory reset and restore from a backup made before the infection (iPhone or Android backup, Windows reset): The malware is removed and the device can be used safely again."
    ],
-   "last_checked": "2026-12-06"
+   "last_checked": "2026-12-09"
   },
   "data_leak_org": {
    "keywords": [
