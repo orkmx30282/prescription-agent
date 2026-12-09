@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-09 (small fixes from site tests)
+- malware_infection: draw A1 for a computer and A2 for a phone (a phone worry drew the computer route too).
+- ai_loss_of_control: Gate C no longer repeats "(final threat)" in its own words.
+
 ## 2026-12-09 (malware_infection: fake apps that take remote control)
 - malware_infection: Android restricted settings at Gate B (stops fake apps getting accessibility access to control the phone); Lockdown Mode moves from a Gate A2 shield to a reply-only mention for people targeted by spyware (the model left it out for ordinary victims and the map was refused). Found with a Japanese police warning about fake apps.
 - Concierge: after a refused draft, fix it and call again; never say a prescription is drawn unless the last call returned ok true.
