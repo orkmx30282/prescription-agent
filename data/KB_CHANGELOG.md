@@ -5,6 +5,10 @@ Each entry says what changed, in which category, and why. The date of each check
 ## 2026-12-09 (household wording for Gate D)
 - volcanic_eruption, extreme_weather, wildfire, nuclear_accident, online_defamation: Gate D now gives the household or personal wording beside the organization's, and an individual's map must not say bankruptcy (a volcano map for a person showed "personal bankruptcy").
 
+## 2026-12-09 (bec_fraud: one level per step)
+- bec_fraud: the time-ordered chain A1→A2→A3→A4→B→C→D1/D2→E broke the site's rule that a gate leads only to a later letter, so no map could pass. It is now A→B→C→D→E→F→G1/G2→H, the worst cases state "(via Gate H)", and the whole chain is drawn from Gate A. Found by the regression run (8-2f, three refused drafts).
+- tools/run_kb_tests.mjs: a failed case now shows the site's last refusal reason.
+
 ## 2026-12-09 (small fixes from site tests)
 - malware_infection: draw A1 for a computer and A2 for a phone (a phone worry drew the computer route too).
 - ai_loss_of_control: Gate C no longer repeats "(final threat)" in its own words.
