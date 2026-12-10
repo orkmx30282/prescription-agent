@@ -66,3 +66,18 @@ test("the visitor's own stop is not retried", async () => {
     assert.equal(state.calls, 1);
   });
 });
+
+test("every request caps the answer's length", async () => {
+  const saved = globalThis.fetch;
+  let sent = null;
+  globalThis.fetch = async (url, init) => {
+    sent = JSON.parse(init.body);
+    return new Response('data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\n', { status: 200 });
+  };
+  try {
+    await client().chat(request);
+  } finally {
+    globalThis.fetch = saved;
+  }
+  assert.equal(sent.max_tokens, LlmClient.MAX_OUTPUT_TOKENS);
+});
