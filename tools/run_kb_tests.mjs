@@ -49,6 +49,16 @@ const { StubOption } = await import("../tests/stub_option.mjs");
 globalThis.document = StubDocument.fromHtml(await readFile(join(root, "index.html"), "utf8"), `${BASE}/`);
 globalThis.Option = StubOption;
 
+// A provider sometimes keeps the connection open without answering, and the page code has no time
+// limit. Give every request here two minutes; a case that hits it is run once more.
+const CALL_LIMIT_MS = 120000;
+const plainFetch = globalThis.fetch;
+globalThis.fetch = (url, init = {}) => {
+  const limit = AbortSignal.timeout(CALL_LIMIT_MS);
+  const signal = init.signal ? AbortSignal.any([init.signal, limit]) : limit;
+  return plainFetch(url, { ...init, signal });
+};
+
 const { ActionRegistry } = await import("../runtime/actions.js");
 const { AgentNetwork } = await import("../runtime/kernel.js");
 const { runAgent } = await import("../runtime/runner.js");
@@ -162,8 +172,13 @@ const rows = [];
 for (const [index, item] of chosen.entries()) {
   const started = Date.now();
   let run = await runOne(item.input);
-  // A busy provider answers 429: wait and try once more.
-  if (/429/.test(run.error)) {
+  // Stop at once when the key cannot be used any more; every later case would fail the same way.
+  if (/HTTP (?:401|402|403)/.test(run.error)) {
+    console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: stopped — ${run.error.slice(0, 200)}`);
+    break;
+  }
+  // A busy provider answers 429, or a call ran past the time limit: wait and try once more.
+  if (/429|timeout|timed out|aborted|connect to the AI router/i.test(run.error)) {
     await new Promise((resolve) => setTimeout(resolve, 20000));
     run = await runOne(item.input);
   }
