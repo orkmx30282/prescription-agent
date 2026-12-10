@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-10 (the site drops placeholder shields)
+- js/rules.js, js/app.js: before checking a map, the site takes out shields that only stand for "nothing here" (named "[]", "none", "n/a" and the like). In the regression run, Gemma wrote a shield named "[]" at gates with no shields, and the check refused it as unknown three times in a row (1-7, 3-2, 3-3 for organizations).
+
 ## 2026-12-10 (the site fills in missing links between gates)
 - js/rules.js, js/app.js: before checking a map, the site fills in the next_threats a model left empty, from the category's threat_chain (45 categories), or else by linking each gate to the drawn gates one level later, keeping numbered paths apart. The regression run on Gemma showed most refused drafts had the right gates and shields but empty links ("Gate A2 has no next_threats", "No gate leads to Gate B"). With all links removed, 141 of 144 full maps (category × audience) pass the check after filling; the other 3 only draw organization-only gates for an individual. Links the model gives are kept.
 
