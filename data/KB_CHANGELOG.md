@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-10 (the site stops a model request that gets no answer)
+- runtime/llm.js: a model request that receives nothing for 90 seconds is stopped. If nothing was shown yet, it is tried once more (the router usually picks another provider); otherwise the visitor is asked to send the message again. In the regression run a provider kept the connection open without answering for over 9 minutes, and the page had no time limit. The visitor's own Stop is not retried.
+
 ## 2026-12-10 (the site drops placeholder shields)
 - js/rules.js, js/app.js: before checking a map, the site takes out shields that only stand for "nothing here" (named "[]", "none", "n/a" and the like). In the regression run, Gemma wrote a shield named "[]" at gates with no shields, and the check refused it as unknown three times in a row (1-7, 3-2, 3-3 for organizations).
 
