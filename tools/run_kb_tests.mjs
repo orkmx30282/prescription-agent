@@ -12,10 +12,12 @@
 //   --model google/gemma-4-31b-it   the model (default)
 //   --only 9-2,ai-1                 run only these ids
 //   --from 20 --limit 10            run a slice
+// Results are written after every case: tools/out/kb_test_results.md and .csv, and
+// tools/out/kb_test_details.txt with every refused draft (passed cases too).
 //   --mock                          check the harness without a model or a key
 // Results: tools/out/kb_test_results.md and .csv (not committed: tools/out is ignored).
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, appendFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -83,12 +85,14 @@ await registerActions({ register: registry.register.bind(registry, scope) });
 // Keep the site's last refusal, so a failed case says why.
 let lastRefusal = "";
 let refusedTotal = 0;
+let refusals = [];
 const showPrescription = App.page.showPrescription.bind(App.page);
 App.page.showPrescription = (map) => {
   const check = showPrescription(map);
   if (check && check.ok === false) {
     lastRefusal = String(check.reason || "");
     refusedTotal += 1;
+    refusals.push(lastRefusal);
   }
   return check;
 };
@@ -112,7 +116,7 @@ function usage(trace) {
       waited += event.t - started.get(event.id);
     }
   }
-  return { calls, modelSeconds: Math.round(waited / 1000), refusedTotal };
+  return { calls, modelSeconds: Math.round(waited / 1000), refusedTotal, refusals: [...refusals] };
 }
 
 async function runOne(text) {
@@ -120,6 +124,7 @@ async function runOne(text) {
   App.page.refused = 0;
   lastRefusal = "";
   refusedTotal = 0;
+  refusals = [];
   const trace = new TraceBus();
   const ctx = {
     network,
@@ -168,6 +173,27 @@ const from = Number(option("from", "0"));
 const limit = Number(option("limit", String(all.length)));
 const chosen = (only ? all.filter((item) => only.split(",").includes(item.id)) : all).slice(from, from + limit);
 
+/**
+ * Write the results so far, so a stopped run still leaves them.
+ */
+async function writeResults() {
+  const passed = rows.filter((row) => row.verdict === "pass").length;
+  await mkdir(join(root, "tools", "out"), { recursive: true });
+  const md = [`# KB test results — ${new Date().toISOString().slice(0, 16)} — ${model}`, "", `Passed ${passed} of ${rows.length}.`, "",
+    "| id | audience | result | reason | seconds | calls, refused, model time |", "|---|---|---|---|---|---|",
+    ...rows.map((row) => `| ${row.id} | ${row.audience} | ${row.verdict} | ${row.reason.replace(/\|/g, "/")} | ${row.seconds} | ${row.cost} |`)];
+  await writeFile(join(root, "tools", "out", "kb_test_results.md"), md.join("\n") + "\n");
+  const csv = ["id,audience,result,reason,seconds,cost,reply", ...rows.map((row) => [row.id, row.audience, row.verdict, row.reason, row.seconds, row.cost, row.reply]
+    .map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))];
+  await writeFile(join(root, "tools", "out", "kb_test_results.csv"), "﻿" + csv.join("\n") + "\n");
+  return passed;
+}
+
+const out = join(root, "tools", "out");
+await mkdir(out, { recursive: true });
+const details = join(out, "kb_test_details.txt");
+await writeFile(details, `KB test details — ${new Date().toISOString().slice(0, 16)} — ${model}\nEvery refused draft is listed, for passed cases too.\n`);
+
 const rows = [];
 for (const [index, item] of chosen.entries()) {
   const started = Date.now();
@@ -186,16 +212,13 @@ for (const [index, item] of chosen.entries()) {
   const seconds = Math.round((Date.now() - started) / 1000);
   const cost = `${run.calls || 0} calls, ${run.refusedTotal || 0} refused, model ${run.modelSeconds || 0}s`;
   rows.push({ id: item.id, audience: item.audience, verdict, reason, seconds, cost, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });
+  await writeResults();
+  const lines = [``, `=== [${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${seconds}s [${cost}]`, `Input: ${item.input}`, `Result: ${reason}`];
+  (run.refusals || []).forEach((why, n) => lines.push(`Refusal ${n + 1}: ${why}`));
+  if (run.reply) lines.push(`Reply: ${run.reply.replace(/\s+/g, " ").slice(0, 400)}`);
+  await appendFile(details, lines.join("\n") + "\n");
   console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s [${cost}]`);
 }
 
-const passed = rows.filter((row) => row.verdict === "pass").length;
-await mkdir(join(root, "tools", "out"), { recursive: true });
-const md = [`# KB test results — ${new Date().toISOString().slice(0, 16)} — ${model}`, "", `Passed ${passed} of ${rows.length}.`, "",
-  "| id | audience | result | reason | seconds | calls, refused, model time |", "|---|---|---|---|---|---|",
-  ...rows.map((row) => `| ${row.id} | ${row.audience} | ${row.verdict} | ${row.reason.replace(/\|/g, "/")} | ${row.seconds} | ${row.cost} |`)];
-await writeFile(join(root, "tools", "out", "kb_test_results.md"), md.join("\n") + "\n");
-const csv = ["id,audience,result,reason,seconds,cost,reply", ...rows.map((row) => [row.id, row.audience, row.verdict, row.reason, row.seconds, row.cost, row.reply]
-  .map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))];
-await writeFile(join(root, "tools", "out", "kb_test_results.csv"), "﻿" + csv.join("\n") + "\n");
+const passed = await writeResults();
 console.log(`\nPassed ${passed} of ${rows.length}. Results: tools/out/kb_test_results.md and .csv`);
