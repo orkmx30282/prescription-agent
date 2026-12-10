@@ -50,15 +50,10 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | outbreak_business | 2026-12-06 | 3 | 90 | no | 2 / 8 |
 | business_theft | 2026-12-06 | 3 | 90 | no | 3 / 10 |
 | service_outage | 2026-12-06 | 3 | 90 | no | 1 / 8 |
-| online_defamation | 2026-12-06 | 3 | 90 | no | 3 / 7 |
 | fake_job_scam | 2026-12-06 | 3 | 90 | no | 4 / 6 |
 | embezzlement | 2026-12-06 | 3 | 90 | no | 1 / 7 |
 | comms_outage | 2026-12-06 | 3 | 90 | no | 1 / 5 |
-| volcanic_eruption | 2026-12-06 | 3 | 90 | no | 1 / 8 |
-| extreme_weather | 2026-12-06 | 3 | 365 | no | 0 / 8 |
-| wildfire | 2026-12-06 | 3 | 90 | no | 4 / 7 |
 | public_transport_accident | 2026-12-06 | 3 | 90 | no | 2 / 8 |
-| nuclear_accident | 2026-12-06 | 3 | 90 | no | 2 / 5 |
 | environmental_pollution | 2026-12-06 | 3 | 90 | no | 3 / 8 |
 | sexual_offence | 2026-12-06 | 3 | 90 | no | 4 / 8 |
 | payment_outage | 2026-12-06 | 3 | 90 | no | 2 / 4 |
@@ -76,6 +71,11 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | ai_loss_of_control | 2026-12-08 | 1 | 90 | no | 1 / 5 |
 | job_loss | 2026-12-08 | 1 | 90 | no | 3 / 5 |
 | malware_infection | 2026-12-09 | 0 | 90 | no | 12 / 17 |
+| online_defamation | 2026-12-09 | 0 | 90 | no | 3 / 7 |
+| volcanic_eruption | 2026-12-09 | 0 | 90 | no | 1 / 8 |
+| extreme_weather | 2026-12-09 | 0 | 365 | no | 0 / 8 |
+| wildfire | 2026-12-09 | 0 | 90 | no | 4 / 7 |
+| nuclear_accident | 2026-12-09 | 0 | 90 | no | 2 / 5 |
 
 ## Shields to check in the categories that are due
 

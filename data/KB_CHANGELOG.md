@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-09 (household wording for Gate D)
+- volcanic_eruption, extreme_weather, wildfire, nuclear_accident, online_defamation: Gate D now gives the household or personal wording beside the organization's, and an individual's map must not say bankruptcy (a volcano map for a person showed "personal bankruptcy").
+
 ## 2026-12-09 (small fixes from site tests)
 - malware_infection: draw A1 for a computer and A2 for a phone (a phone worry drew the computer route too).
 - ai_loss_of_control: Gate C no longer repeats "(final threat)" in its own words.
