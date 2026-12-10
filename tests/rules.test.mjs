@@ -348,3 +348,35 @@ test("fillFromKb titles each worst case with its final gate's own words", () => 
     "Operations stay down for a long period and the business cannot continue (via Gate G2)",
   ]);
 });
+
+test("links a model left out are taken from the knowledge base's threat chain", () => {
+  const ids = ["Gate A1", "Gate A2", "Gate A3", "Gate B", "Gate C2", "Gate D", "Gate E"];
+  const map = { category: "business_disaster", threats: ids.map((id) => ({ id, description: id, next_threats: [], is_final: false, shields: [] })) };
+  const next = Object.fromEntries(PrescriptionRules.linkFromKb(map).threats.map((gate) => [gate.id, gate.next_threats]));
+  assert.deepEqual(next, {
+    "Gate A1": ["Gate B"], "Gate A2": ["Gate B"], "Gate A3": ["Gate C2"], "Gate B": ["Gate C2"],
+    "Gate C2": ["Gate D"], "Gate D": ["Gate E"], "Gate E": [],
+  });
+  assert.equal(PrescriptionRules.linkFromKb(map).threats.find((gate) => gate.id === "Gate E").is_final, true);
+});
+
+test("a chain like C1 → D1 / C2 → D2 is read as two paths from the gate before", () => {
+  const links = PrescriptionRules.chainLinks("home_fire");
+  assert.deepEqual(links.get("Gate B"), ["Gate C1", "Gate C2"]);
+  assert.deepEqual(links.get("Gate C1"), ["Gate D1"]);
+  assert.deepEqual(links.get("Gate C2"), ["Gate D2"]);
+});
+
+test("without a readable chain, a gate leads to the next level, keeping numbered paths apart", () => {
+  const ids = ["Gate A1", "Gate A2", "Gate B1", "Gate B2", "Gate B3", "Gate C"];
+  const map = { category: "service_breach", threats: ids.map((id) => ({ id, description: id, next_threats: [], shields: [] })) };
+  const next = Object.fromEntries(PrescriptionRules.linkFromKb(map).threats.map((gate) => [gate.id, gate.next_threats]));
+  assert.deepEqual(next["Gate A1"], ["Gate B1", "Gate B3"]);
+  assert.deepEqual(next["Gate A2"], ["Gate B2", "Gate B3"]);
+  assert.deepEqual(next["Gate B2"], ["Gate C"]);
+});
+
+test("links the model gave are kept", () => {
+  const map = { category: "business_disaster", threats: [{ id: "Gate A1", next_threats: ["Gate C2"], shields: [] }, { id: "Gate B", shields: [] }, { id: "Gate C2", shields: [] }] };
+  assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate C2"]);
+});
