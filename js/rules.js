@@ -228,6 +228,115 @@ export class PrescriptionRules {
   }
 
   /**
+   * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
+   * A slash between gates of one level lists alternatives; a slash before a gate of another level
+   * starts a new path, which comes from the last gate group one level before it.
+   *
+   * :param id: The category ID.
+   * :return: A Map from gate ID to the gate IDs it leads to, or null when the chain is missing or
+   *     leaves out a gate that has shields.
+   */
+  static chainLinks(id) {
+    const data = KB.categories[id];
+    const chain = String(data?.structure?.threat_chain || "");
+    if (!chain) {
+      return null;
+    }
+    const links = new Map();
+    const level = (gate) => gate.charCodeAt(0);
+    for (const part of chain.replace(/\([^)]*\)/g, "").split(";")) {
+      const done = [];
+      let previous = null;
+      for (const chunk of part.split(/→|->/)) {
+        const ids = chunk.split("/").map((piece) => (/\b([A-J][0-9]*)\b/.exec(piece) || [])[1]).filter(Boolean);
+        let group = [];
+        let first = true;
+        const close = () => {
+          if (!group.length) {
+            return;
+          }
+          const from = first ? previous : [...done].reverse().find((item) => level(item[0]) === level(group[0]) - 1) || null;
+          for (const gate of group) {
+            if (!links.has(gate)) {
+              links.set(gate, []);
+            }
+            for (const source of from || []) {
+              if (!links.has(source)) {
+                links.set(source, []);
+              }
+              if (!links.get(source).includes(gate)) {
+                links.get(source).push(gate);
+              }
+            }
+          }
+          done.push(group);
+          previous = group;
+          first = false;
+          group = [];
+        };
+        for (const gate of ids) {
+          if (group.length && gate[0] !== group[0][0]) {
+            close();
+          }
+          group.push(gate);
+        }
+        close();
+      }
+    }
+    const kbGates = Object.keys(data.key_shields || {}).map((gate) => gate.split(":")[0].replace(/^Gate /, ""));
+    const named = [...links.keys()];
+    if (kbGates.some((gate) => !links.has(gate))) {
+      return null;
+    }
+    return new Map(named.map((gate) => [`Gate ${gate}`, links.get(gate).map((next) => `Gate ${next}`)]));
+  }
+
+  /**
+   * Fill in the links a smaller model left out. A drawn gate with no next_threats gets the drawn
+   * gates the knowledge base's threat chain leads it to; when the chain cannot be read, it gets the
+   * drawn gates one level later (those with its own number when there are any). Gates that already
+   * have links are left as they are.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with missing links and is_final filled in.
+   */
+  static linkFromKb(map) {
+    const copy = structuredClone(map);
+    if (!KB.categories[copy?.category] || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const chain = PrescriptionRules.chainLinks(copy.category);
+    const ids = copy.threats.map((gate) => String(gate?.id || "").trim());
+    for (const gate of copy.threats) {
+      if (!gate || (Array.isArray(gate.next_threats) && gate.next_threats.length)) {
+        continue;
+      }
+      const id = String(gate.id || "").trim();
+      const own = PrescriptionRules.parseId(id);
+      if (!own) {
+        continue;
+      }
+      let next;
+      if (chain && chain.has(id)) {
+        next = chain.get(id).filter((target) => ids.includes(target));
+      } else {
+        const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === own.letter.charCodeAt(0) + 1);
+        // A later gate with its own number follows the gate with that number; a later gate whose
+        // number no gate at this level has follows every gate at this level.
+        const numbers = ids.map((other) => PrescriptionRules.parseId(other)).filter((other) => other && other.letter === own.letter).map((other) => other.number);
+        const same = later.filter((target) => {
+          const number = PrescriptionRules.parseId(target).number;
+          return number === own.number || !numbers.includes(number);
+        });
+        next = same.length ? same : later;
+      }
+      gate.next_threats = next;
+      gate.is_final = next.length === 0;
+    }
+    return copy;
+  }
+
+  /**
    * Return the catalogue of general shields for worries that are not in the knowledge base.
    *
    * :param domain: Optional domain to keep, such as "money and cards".

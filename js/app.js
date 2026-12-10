@@ -197,6 +197,8 @@ export class App {
    * :return: {ok: true, version, gates, shields} or {ok: false, reason, problems}.
    */
   showPrescription(map) {
+    // Smaller models often leave out the links between gates; take them from the knowledge base.
+    map = PrescriptionRules.linkFromKb(map);
     const check = PrescriptionRules.check(map);
     if (!check.ok) {
       this.refused += 1;
