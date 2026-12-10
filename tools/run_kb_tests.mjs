@@ -72,17 +72,44 @@ await registerActions({ register: registry.register.bind(registry, scope) });
  */
 // Keep the site's last refusal, so a failed case says why.
 let lastRefusal = "";
+let refusedTotal = 0;
 const showPrescription = App.page.showPrescription.bind(App.page);
 App.page.showPrescription = (map) => {
   const check = showPrescription(map);
-  if (check && check.ok === false) lastRefusal = String(check.reason || "");
+  if (check && check.ok === false) {
+    lastRefusal = String(check.reason || "");
+    refusedTotal += 1;
+  }
   return check;
 };
+
+/**
+ * Count what one run cost: model calls, the seconds spent waiting for the model, and refused drafts.
+ *
+ * :param trace: The run's trace.
+ * :return: {calls, modelSeconds, refusedTotal}.
+ */
+function usage(trace) {
+  const started = new Map();
+  let calls = 0;
+  let waited = 0;
+  for (const event of trace.events) {
+    if (event.kind !== "model_call") continue;
+    if (event.phase === "start") {
+      calls += 1;
+      started.set(event.id, event.t);
+    } else if (event.phase === "end" && started.has(event.id)) {
+      waited += event.t - started.get(event.id);
+    }
+  }
+  return { calls, modelSeconds: Math.round(waited / 1000), refusedTotal };
+}
 
 async function runOne(text) {
   App.page.clearPrescription();
   App.page.refused = 0;
   lastRefusal = "";
+  refusedTotal = 0;
   const trace = new TraceBus();
   const ctx = {
     network,
@@ -100,9 +127,9 @@ async function runOne(text) {
   };
   try {
     const result = await runAgent(ctx, ctx.frontMan, text, null, []);
-    return { map: App.page.prescription, reply: String(result?.text || ""), refused: App.page.refused, why: lastRefusal, error: "" };
+    return { map: App.page.prescription, reply: String(result?.text || ""), refused: App.page.refused, why: lastRefusal, error: "", ...usage(trace) };
   } catch (err) {
-    return { map: App.page.prescription, reply: "", refused: App.page.refused, error: String(err?.message || err).slice(0, 300) };
+    return { map: App.page.prescription, reply: "", refused: App.page.refused, error: String(err?.message || err).slice(0, 300), ...usage(trace) };
   }
 }
 
@@ -142,17 +169,18 @@ for (const [index, item] of chosen.entries()) {
   }
   const [verdict, reason] = judge(item, run);
   const seconds = Math.round((Date.now() - started) / 1000);
-  rows.push({ id: item.id, audience: item.audience, verdict, reason, seconds, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });
-  console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s`);
+  const cost = `${run.calls || 0} calls, ${run.refusedTotal || 0} refused, model ${run.modelSeconds || 0}s`;
+  rows.push({ id: item.id, audience: item.audience, verdict, reason, seconds, cost, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });
+  console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s [${cost}]`);
 }
 
 const passed = rows.filter((row) => row.verdict === "pass").length;
 await mkdir(join(root, "tools", "out"), { recursive: true });
 const md = [`# KB test results — ${new Date().toISOString().slice(0, 16)} — ${model}`, "", `Passed ${passed} of ${rows.length}.`, "",
-  "| id | audience | result | reason | seconds |", "|---|---|---|---|---|",
-  ...rows.map((row) => `| ${row.id} | ${row.audience} | ${row.verdict} | ${row.reason.replace(/\|/g, "/")} | ${row.seconds} |`)];
+  "| id | audience | result | reason | seconds | calls, refused, model time |", "|---|---|---|---|---|---|",
+  ...rows.map((row) => `| ${row.id} | ${row.audience} | ${row.verdict} | ${row.reason.replace(/\|/g, "/")} | ${row.seconds} | ${row.cost} |`)];
 await writeFile(join(root, "tools", "out", "kb_test_results.md"), md.join("\n") + "\n");
-const csv = ["id,audience,result,reason,seconds,reply", ...rows.map((row) => [row.id, row.audience, row.verdict, row.reason, row.seconds, row.reply]
+const csv = ["id,audience,result,reason,seconds,cost,reply", ...rows.map((row) => [row.id, row.audience, row.verdict, row.reason, row.seconds, row.cost, row.reply]
   .map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))];
 await writeFile(join(root, "tools", "out", "kb_test_results.csv"), "﻿" + csv.join("\n") + "\n");
 console.log(`\nPassed ${passed} of ${rows.length}. Results: tools/out/kb_test_results.md and .csv`);
