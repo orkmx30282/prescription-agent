@@ -54,6 +54,9 @@ export function browserMockCompletion(messages = [], tools = []) {
 export class LlmClient {
   // Seconds without any answer after which a model request is stopped (see _chatOnce).
   static STALL_MS = 90000;
+  // Most tokens one answer may have. A full map is a few thousand; a model that starts repeating
+  // itself was seen writing 70,000 tokens for ten minutes before this limit.
+  static MAX_OUTPUT_TOKENS = 8192;
 
   constructor({ baseUrl, apiKey, trace, mock, publisherFunded }) {
     this.baseUrl = (baseUrl || "").replace(/\/$/, "");
@@ -106,6 +109,7 @@ export class LlmClient {
       model,
       messages,
       stream: true,
+      max_tokens: LlmClient.MAX_OUTPUT_TOKENS,
     };
     if (tools && tools.length) {
       body.tools = tools;

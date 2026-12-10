@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-10 (answers have a length limit)
+- runtime/llm.js: every model request now sets max_tokens to 8192. The "hang" in the regression run was not silence: OpenRouter's log shows one Gemma answer of 70,110 tokens, a model repeating itself for about ten minutes. A full map needs a few thousand tokens, so the limit only stops runaway answers.
+
 ## 2026-12-10 (the site stops a model request that gets no answer)
 - runtime/llm.js: a model request that receives nothing for 90 seconds is stopped. If nothing was shown yet, it is tried once more (the router usually picks another provider); otherwise the visitor is asked to send the message again. In the regression run a provider kept the connection open without answering for over 9 minutes, and the page had no time limit. The visitor's own Stop is not retried.
 
