@@ -380,3 +380,13 @@ test("links the model gave are kept", () => {
   const map = { category: "business_disaster", threats: [{ id: "Gate A1", next_threats: ["Gate C2"], shields: [] }, { id: "Gate B", shields: [] }, { id: "Gate C2", shields: [] }] };
   assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate C2"]);
 });
+
+test("placeholder shields such as \"[]\" are taken out, real ones stay", () => {
+  const map = {
+    threats: [{ id: "Gate C1", shields: [{ name: "[]", summary: "[]" }, { name: "none", summary: "" }, { name: "Smoke alarms", summary: "x" }] }],
+    worst_cases: [{ description: "x", shields: [{ name: " [ ] ", summary: "" }] }],
+  };
+  const tidy = PrescriptionRules.dropPlaceholders(map);
+  assert.deepEqual(tidy.threats[0].shields.map((shield) => shield.name), ["Smoke alarms"]);
+  assert.deepEqual(tidy.worst_cases[0].shields, []);
+});

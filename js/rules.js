@@ -227,6 +227,26 @@ export class PrescriptionRules {
     return copy;
   }
 
+  static PLACEHOLDER = /^(?:[\s[\]{}()"'.,:;\-–—]*|none|n\/a|no shields?|empty|null)$/i;
+
+  /**
+   * Take out shields that only stand for "nothing here", such as a shield named "[]" or "none".
+   * Smaller models sometimes write one at a gate with no shields.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map without placeholder shields.
+   */
+  static dropPlaceholders(map) {
+    const copy = structuredClone(map);
+    const lists = (Array.isArray(copy?.threats) ? copy.threats : []).concat(Array.isArray(copy?.worst_cases) ? copy.worst_cases : []);
+    for (const item of lists) {
+      if (item && Array.isArray(item.shields)) {
+        item.shields = item.shields.filter((shield) => !(shield && typeof shield === "object" && PrescriptionRules.PLACEHOLDER.test(String(shield.name ?? "").trim())));
+      }
+    }
+    return copy;
+  }
+
   /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
