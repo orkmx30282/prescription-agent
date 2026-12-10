@@ -52,6 +52,9 @@ export function browserMockCompletion(messages = [], tools = []) {
 // Authorization.
 
 export class LlmClient {
+  // Seconds without any answer after which a model request is stopped (see _chatOnce).
+  static STALL_MS = 90000;
+
   constructor({ baseUrl, apiKey, trace, mock, publisherFunded }) {
     this.baseUrl = (baseUrl || "").replace(/\/$/, "");
     this.trace = trace;
@@ -65,7 +68,20 @@ export class LlmClient {
   // messages: [{role, content, tool_calls?, tool_call_id?, name?}]
   // tools: [{type:'function', function:{name, description, parameters}}]
   // onContentDelta: (text) => void  — streamed natural-language tokens
-  async chat({ model, messages, tools, origin, parentSpan, onContentDelta, signal }) {
+  async chat(request) {
+    try {
+      return await this._chatOnce(request);
+    } catch (err) {
+      // A provider that stops answering before anything was shown is tried once more; the router
+      // usually sends the second request to another provider.
+      if (err?.stalled && !err.shownText && !request.signal?.aborted) {
+        return await this._chatOnce(request);
+      }
+      throw err;
+    }
+  }
+
+  async _chatOnce({ model, messages, tools, origin, parentSpan, onContentDelta, signal }) {
     model = normalizeModelName(model);
     // A real (non-mock) router with no API key: refuse rather than forward the
     // placeholder "demo" to a live provider (which returns a confusing 401). This
@@ -116,45 +132,75 @@ export class LlmClient {
         });
         return result;
       }
-      const headers = {
-        "Content-Type": "application/json",
-        ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}),
+      // Stop a request when nothing arrives for a while: some providers keep the connection
+      // open without answering, and the visitor would wait forever.
+      const stall = new AbortController();
+      let stallTimer = null;
+      const touch = () => {
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(() => stall.abort(), LlmClient.STALL_MS);
       };
-      if (hostOf(this.baseUrl) === "api.anthropic.com") {
-        headers["anthropic-dangerous-direct-browser-access"] = "true";
-      }
-      const resp = await fetch(`${this.baseUrl}/chat/completions`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(body),
-        signal,
-      });
-      if (!resp.ok) {
-        const txt = await resp.text().catch(() => "");
-        // A publisher-funded router's plain-text refusal (its free allowance is used
-        // up, say) is written for the visitor, so show it as it is. The trace keeps the
-        // status, and an empty body falls back to the usual message.
-        if (this.publisherFunded && txt.trim() && (resp.headers.get("Content-Type") || "").startsWith("text/plain")) {
-          this.trace?.update(span, { httpStatus: resp.status });
-          throw new Error(txt.slice(0, 300));
+      const forward = () => stall.abort(signal.reason);
+      signal?.addEventListener("abort", forward, { once: true });
+      if (signal?.aborted) forward();
+      touch();
+      let shownText = false;
+      const showDelta = (text) => {
+        shownText = true;
+        onContentDelta?.(text);
+      };
+      try {
+        const headers = {
+          "Content-Type": "application/json",
+          ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}),
+        };
+        if (hostOf(this.baseUrl) === "api.anthropic.com") {
+          headers["anthropic-dangerous-direct-browser-access"] = "true";
         }
-        throw new Error(`LLM HTTP ${resp.status}: ${txt.slice(0, 300)}`);
-      }
+        const resp = await fetch(`${this.baseUrl}/chat/completions`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(body),
+          signal: stall.signal,
+        });
+        if (!resp.ok) {
+          const txt = await resp.text().catch(() => "");
+          // A publisher-funded router's plain-text refusal (its free allowance is used
+          // up, say) is written for the visitor, so show it as it is. The trace keeps the
+          // status, and an empty body falls back to the usual message.
+          if (this.publisherFunded && txt.trim() && (resp.headers.get("Content-Type") || "").startsWith("text/plain")) {
+            this.trace?.update(span, { httpStatus: resp.status });
+            throw new Error(txt.slice(0, 300));
+          }
+          throw new Error(`LLM HTTP ${resp.status}: ${txt.slice(0, 300)}`);
+        }
 
-      const routeKind = resp.headers.get("X-Nsdeploy-LLM-Route") || "";
-      const result = await this._readSse(resp, onContentDelta, span, signal);
-      const respMock = isMockResponse(this.mock, routeKind, result.model);
-      this.trace?.end(span, {
-        finishReason: result.finishReason,
-        contentChars: result.content.length,
-        toolCalls: result.toolCalls.map((t) => t.function.name),
-        usage: result.usage,
-        mock: respMock,
-        verifiedReal: !respMock && !!result.model,
-        respModel: result.model,
-        routeKind,
-      });
-      return result;
+        const routeKind = resp.headers.get("X-Nsdeploy-LLM-Route") || "";
+        const result = await this._readSse(resp, showDelta, span, stall.signal, touch);
+        const respMock = isMockResponse(this.mock, routeKind, result.model);
+        this.trace?.end(span, {
+          finishReason: result.finishReason,
+          contentChars: result.content.length,
+          toolCalls: result.toolCalls.map((t) => t.function.name),
+          usage: result.usage,
+          mock: respMock,
+          verifiedReal: !respMock && !!result.model,
+          respModel: result.model,
+          routeKind,
+        });
+        return result;
+      } catch (err) {
+        if (stall.signal.aborted && !signal?.aborted) {
+          const stalled = new Error(`The AI provider sent nothing for ${LlmClient.STALL_MS / 1000} seconds, so the request was stopped. Please send your message again.`);
+          stalled.stalled = true;
+          stalled.shownText = shownText;
+          throw stalled;
+        }
+        throw err;
+      } finally {
+        clearTimeout(stallTimer);
+        signal?.removeEventListener("abort", forward);
+      }
     } catch (err) {
       const friendlyError = ProviderError.friendly(err, this.baseUrl);
       if (err?.name === "AbortError" && signal?.aborted) {
@@ -166,7 +212,7 @@ export class LlmClient {
     }
   }
 
-  async _readSse(resp, onContentDelta, span, signal) {
+  async _readSse(resp, onContentDelta, span, signal, touch = () => {}) {
     const reader = resp.body.getReader();
     const cancel = () => reader.cancel(signal?.reason).catch(() => {});
     signal?.addEventListener("abort", cancel, { once: true });
@@ -214,6 +260,7 @@ export class LlmClient {
       for (;;) {
         const { value, done } = await reader.read();
         signal?.throwIfAborted();
+        touch();
         if (done) break;
         buf += dec.decode(value, { stream: true });
         let nl;
