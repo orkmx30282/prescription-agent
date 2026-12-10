@@ -12,7 +12,6 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | fake_online_shop | 2026-11-26 | 13 | 90 | no | 6 / 7 |
 | subscription_trap | 2026-11-26 | 13 | 90 | no | 5 / 7 |
 | phishing | 2026-11-28 | 11 | 90 | no | 18 / 50 |
-| bec_fraud | 2026-11-28 | 11 | 90 | no | 2 / 15 |
 | romance_fraud | 2026-11-28 | 11 | 90 | no | 4 / 9 |
 | sns_investment_fraud | 2026-11-28 | 11 | 90 | no | 6 / 11 |
 | money_mule | 2026-11-28 | 11 | 90 | no | 3 / 5 |
@@ -70,6 +69,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | ransomware | 2026-12-08 | 1 | 90 | no | 25 / 42 |
 | ai_loss_of_control | 2026-12-08 | 1 | 90 | no | 1 / 5 |
 | job_loss | 2026-12-08 | 1 | 90 | no | 3 / 5 |
+| bec_fraud | 2026-12-09 | 0 | 90 | no | 2 / 15 |
 | malware_infection | 2026-12-09 | 0 | 90 | no | 12 / 17 |
 | online_defamation | 2026-12-09 | 0 | 90 | no | 3 / 7 |
 | volcanic_eruption | 2026-12-09 | 0 | 90 | no | 1 / 8 |

@@ -70,9 +70,19 @@ await registerActions({ register: registry.register.bind(registry, scope) });
  * :param text: The worry, as a visitor would type it.
  * :return: {map, reply, refused, error}: the drawn map or null, the final reply, and how many drafts the page refused.
  */
+// Keep the site's last refusal, so a failed case says why.
+let lastRefusal = "";
+const showPrescription = App.page.showPrescription.bind(App.page);
+App.page.showPrescription = (map) => {
+  const check = showPrescription(map);
+  if (check && check.ok === false) lastRefusal = String(check.reason || "");
+  return check;
+};
+
 async function runOne(text) {
   App.page.clearPrescription();
   App.page.refused = 0;
+  lastRefusal = "";
   const trace = new TraceBus();
   const ctx = {
     network,
@@ -90,7 +100,7 @@ async function runOne(text) {
   };
   try {
     const result = await runAgent(ctx, ctx.frontMan, text, null, []);
-    return { map: App.page.prescription, reply: String(result?.text || ""), refused: App.page.refused, error: "" };
+    return { map: App.page.prescription, reply: String(result?.text || ""), refused: App.page.refused, why: lastRefusal, error: "" };
   } catch (err) {
     return { map: App.page.prescription, reply: "", refused: App.page.refused, error: String(err?.message || err).slice(0, 300) };
   }
@@ -109,7 +119,7 @@ function judge(item, run) {
   if (item.expect === "no_map") {
     return drawn ? ["fail", `drew ${drawn}, expected no map`] : ["pass", "no map, as expected"];
   }
-  if (!drawn) return ["fail", `no map drawn${run.refused ? ` (${run.refused} drafts refused)` : ""}`];
+  if (!drawn) return ["fail", `no map drawn${run.refused ? ` (${run.refused} drafts refused)` : ""}${run.why ? `; last refusal: ${run.why.slice(0, 300)}` : ""}`];
   if (item.expect === "unregistered") return ["pass", `drew ${drawn}`];
   if (run.map.audience && run.map.audience !== item.audience) return ["fail", `drew for ${run.map.audience}, expected ${item.audience}`];
   return item.expect.includes(drawn) ? ["pass", `drew ${drawn}`] : ["fail", `drew ${drawn}, expected ${item.expect.join(" or ")}`];

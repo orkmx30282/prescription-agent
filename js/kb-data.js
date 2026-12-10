@@ -548,44 +548,44 @@ export const KB = {
    ],
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The vulnerability chain is in time order: A1→A2→A3→A4→B→C→D1/D2→E (A1–A4 are a time sequence, not parallel starting points). A1: executives' details collected from public sources. A2: email accounts taken over. A3: impersonation email delivered. A4: a single person can approve large payments. B: the finance staff member is manipulated by urgency and secrecy. C: moved to a chat app outside email security. D1: deepfake video or voice. D2: standard pressure to pay alone. D1 and D2 converge on E (money moved through mule accounts and abroad). Required placement: A2 FIDO2 first, MFA second; A3 DMARC p=reject first, AI email security second; A4 dual approval enforced in the ERP or payment system and bank payee verification; D1 call-back to a pre-registered number with a passphrase; D2 bank transfer limits and alerts.",
+   "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The chain is in time order, one level per step: A (executives' details collected from public sources) → B (email accounts taken over) → C (an impersonation email is delivered) → D (one person can approve a large payment) → E (the finance staff member is manipulated by urgency and secrecy) → F (the conversation moves to a chat app outside email security) → G1 (deepfake video or voice) / G2 (pressure leads to a payment by one person) → H (money is moved through mule accounts and abroad: final threat). Always draw the whole chain from Gate A: only A can start a map. The worst case is H; state '(via Gate H)'. Required placement: B FIDO2 first, MFA second; C DMARC p=reject first, AI email security second; D dual approval enforced in the ERP or payment system and bank payee verification; G1 call-back to a pre-registered number with a passphrase; G2 bank transfer limits and alerts.",
    "key_shields": {
-    "Gate A1: executives' details are collected from public sources (website, social media, earnings videos)": [
-     "[Deterrence][Organization] Removing metadata and limiting executive voice and video in published content (metadata removal tools; publishing policy enforced in the CMS): Published files carry no metadata and executive voice samples are limited, so less material is available for impersonation and voice cloning, which breaks the chain to Gate A2."
+    "Gate A: executives' details are collected from public sources (website, social media, earnings videos)": [
+     "[Deterrence][Organization] Removing metadata and limiting executive voice and video in published content (metadata removal tools; publishing policy enforced in the CMS): Published files carry no metadata and executive voice samples are limited, so less material is available for impersonation and voice cloning, which breaks the chain to Gate B."
     ],
-    "Gate A2: email accounts are taken over by phishing or unauthorized access": [
-     "[Deterrence][Both] FIDO2 / passkeys: Sign-in without passwords means stolen credentials cannot be used to take over mailboxes, which breaks the chain to Gate A3.",
-     "[Deterrence][Both] Multi-factor authentication for systems without FIDO2: A second factor is always required, so a password alone cannot log in, which breaks the chain to Gate A3."
+    "Gate B: email accounts are taken over by phishing or unauthorized access": [
+     "[Deterrence][Both] FIDO2 / passkeys: Sign-in without passwords means stolen credentials cannot be used to take over mailboxes, which breaks the chain to Gate C.",
+     "[Deterrence][Both] Multi-factor authentication for systems without FIDO2: A second factor is always required, so a password alone cannot log in, which breaks the chain to Gate C."
     ],
-    "Gate A3: an impersonation email is delivered": [
-     "[Deterrence][Organization] SPF + DKIM + DMARC p=reject: Mail spoofing your domain is rejected by receiving servers, which breaks the chain to Gate A4.",
-     "[Deterrence][Organization] AI email security (e.g. Abnormal AI, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate A4."
+    "Gate C: an impersonation email is delivered": [
+     "[Deterrence][Organization] SPF + DKIM + DMARC p=reject: Mail spoofing your domain is rejected by receiving servers, which breaks the chain to Gate D.",
+     "[Deterrence][Organization] AI email security (e.g. Abnormal AI, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate D."
     ],
-    "Gate A4: one person can approve a large payment": [
-     "[Deterrence][Organization] Dual approval enforced in the ERP or payment system: Payments over a threshold need two approvers and bank-detail changes requested by email are refused by the system, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Payee verification by the bank (Confirmation of Payee in the UK and Australia; account-validation services or ACH Positive Pay in the US): The bank checks the payee name or only releases pre-approved payments, so money is not sent to an unknown account, which breaks the chain to Gate B."
+    "Gate D: one person can approve a large payment": [
+     "[Deterrence][Organization] Dual approval enforced in the ERP or payment system: Payments over a threshold need two approvers and bank-detail changes requested by email are refused by the system, which breaks the chain to Gate E.",
+     "[Deterrence][Organization] Payee verification by the bank (Confirmation of Payee in the UK and Australia; account-validation services or ACH Positive Pay in the US): The bank checks the payee name or only releases pre-approved payments, so money is not sent to an unknown account, which breaks the chain to Gate E."
     ],
-    "Gate B: the finance staff member is manipulated by urgency and secrecy": [
-     "[Detection][Organization] AI email analysis for urgency and secrecy phrases: Incoming and internal mail is analyzed for BEC phrases and a warning is raised automatically, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Payment system that refuses single-person payments regardless of who asks: Even a request from a senior executive cannot bypass dual approval in the system, which breaks the chain to Gate C."
+    "Gate E: the finance staff member is manipulated by urgency and secrecy": [
+     "[Detection][Organization] AI email analysis for urgency and secrecy phrases: Incoming and internal mail is analyzed for BEC phrases and a warning is raised automatically, which breaks the chain to Gate F.",
+     "[Deterrence][Organization] Payment system that refuses single-person payments regardless of who asks: Even a request from a senior executive cannot bypass dual approval in the system, which breaks the chain to Gate F."
     ],
-    "Gate C: the conversation is moved to a chat app outside email security": [
-     "[Deterrence][Organization] Approved-communication-tools policy enforced by MDM: MDM blocks unapproved messaging apps on work devices, so the attacker cannot move the conversation outside monitored channels, which breaks the chain to Gates D1 and D2."
+    "Gate F: the conversation is moved to a chat app outside email security": [
+     "[Deterrence][Organization] Approved-communication-tools policy enforced by MDM: MDM blocks unapproved messaging apps on work devices, so the attacker cannot move the conversation outside monitored channels, which breaks the chain to Gates G1 and G2."
     ],
-    "Gate D1: deepfake video or voice impersonates an executive": [
-     "[Deterrence][Organization] Call-back to a pre-registered number and a passphrase check for payment instructions: Payment instructions given in calls or video meetings are executed only after a call-back to the number on file and a passphrase match, so an impersonated instruction cannot be completed, which breaks the chain to Gate E."
+    "Gate G1: deepfake video or voice impersonates an executive": [
+     "[Deterrence][Organization] Call-back to a pre-registered number and a passphrase check for payment instructions: Payment instructions given in calls or video meetings are executed only after a call-back to the number on file and a passphrase match, so an impersonated instruction cannot be completed, which breaks the chain to Gate H."
     ],
-    "Gate D2: pressure leads to a payment by one person": [
-     "[Defense][Organization] Bank transfer limits (Gate E): The bank enforces daily payment limits, which caps the loss and breaks the chain to Gate E.",
-     "[Detection][Organization] Bank payment alerts and fraud holds (Gate E): Payments trigger alerts and unusual ones are held automatically, which breaks the chain to Gate E."
+    "Gate G2: pressure leads to a payment by one person": [
+     "[Defense][Organization] Bank transfer limits (Gate H): The bank enforces daily payment limits, which caps the loss and breaks the chain to Gate H.",
+     "[Detection][Organization] Bank payment alerts and fraud holds (Gate H): Payments trigger alerts and unusual ones are held automatically, which breaks the chain to Gate H."
     ],
-    "Gate E: money is moved through mule accounts and abroad": []
+    "Gate H: money is moved through mule accounts and abroad": []
    },
    "worst_case_shields": [
-    "[Recovery][Organization] Cyber or crime insurance with social-engineering fraud cover: Part of the loss after funds leave the country is covered within the policy.",
-    "[Recovery][Organization] Legal action through a lawyer: Civil claims and asset tracing are pursued to recover what can be recovered."
+    "(via Gate H) [Recovery][Organization] Cyber or crime insurance with social-engineering fraud cover: Part of the loss after funds leave the country is covered within the policy.",
+    "(via Gate H) [Recovery][Organization] Legal action through a lawyer: Civil claims and asset tracing are pursued to recover what can be recovered."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-12-09"
   },
   "romance_fraud": {
    "keywords": [
