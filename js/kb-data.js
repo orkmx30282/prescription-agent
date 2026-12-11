@@ -2727,7 +2727,8 @@ export const KB = {
     ],
     "Gate B: the website, app or systems are unavailable (starting threat)": [
      "[Detection][Organization] External uptime monitoring from several locations, with alerts to the on-call engineer's phone: An outage is found within a minute, not when customers complain, which breaks the chain to Gate C.",
-     "[Recovery][Organization] A standby site or backups that can be restored in another region, tested on a schedule by an automated job: The service comes back from the standby within the planned time, which breaks the chain to Gate C."
+     "[Recovery][Organization] A standby site or backups that can be restored in another region, tested on a schedule by an automated job: The service comes back from the standby within the planned time, which breaks the chain to Gate C.",
+     "[Defense][Organization] Sales and booking systems with an offline mode or a second sales route (offline ticket issuing at the counter, tills that store sales and send them when the line is back, a separate backup booking service): Customers can still be served and paid while the main system is down, which breaks the chain to Gate C."
     ],
     "Gate C: sales and services stop: customers cannot order, pay or be served": [
      "[Recovery][Organization] Service level agreements with providers that pay service credits, and force majeure clauses in customer contracts: Part of the loss is paid back by the provider and penalties to customers are limited, which breaks the chain to Gate D."
@@ -2736,7 +2737,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance with business interruption cover for attacks and system failures, including outages at providers where the policy offers it (dependent business interruption): Lost income and recovery costs during the outage are paid, so the organization survives."
    ],
-   "last_checked": "2026-12-06 13:30"
+   "last_checked": "2026-12-12 09:00"
   },
   "online_defamation": {
    "keywords": [
