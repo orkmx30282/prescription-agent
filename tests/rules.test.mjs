@@ -470,3 +470,18 @@ test("worst cases with the same shields from the same gate are merged; different
   const merged = PrescriptionRules.mergeWorstCases(map);
   assert.deepEqual(merged.worst_cases.map((item) => item.description), ["Severe injury (via Gate D)", "Lost income (via Gate E)"]);
 });
+
+test("a knowledge-base shield name lengthened with words in brackets is put back", () => {
+  const kb = PrescriptionRules.knownShields("phishing").get("Endpoint protection platform (EPP, e.g. Microsoft Defender Antivirus)")[0];
+  const map = {
+    category: "phishing",
+    threats: [{ id: "Gate C2", shields: [
+      { name: `${kb.name} (detection of malware before execution)`, summary: "made up" },
+      { name: "Something else (made up)", summary: "y" },
+    ] }],
+  };
+  const mended = PrescriptionRules.restoreKbNames(map).threats[0].shields;
+  assert.equal(mended[0].name, kb.name);
+  assert.equal(mended[0].summary, kb.summary);
+  assert.equal(mended[1].name, "Something else (made up)");
+});

@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (the site restores lengthened shield names)
+- js/rules.js, js/app.js: before checking a map, a shield whose name is a knowledge-base name followed by the model's own words in brackets is given back the knowledge-base name and summary. In the full regression run 9-3 (individual) was refused three times for "Endpoint protection platform (EPP, ...) (detection of malware before execution)".
+
 ## 2026-12-11 (the site merges duplicate worst cases)
 - js/rules.js, js/app.js: before checking a map, worst cases with the same shields from the same gate are merged into the first one, by the same test the check uses. In the full regression run 4-3 (organization) was refused three times for two such worst cases.
 
