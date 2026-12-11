@@ -568,34 +568,52 @@ export class PrescriptionRules {
     }
     const chain = PrescriptionRules.chainLinks(copy.category);
     const ids = copy.threats.map((gate) => String(gate?.id || "").trim());
+    // The drawn gates a gate leads to, by the threat chain or else by level.
+    const successors = (id) => {
+      const own = PrescriptionRules.parseId(id);
+      if (!own) {
+        return [];
+      }
+      if (chain && chain.has(id)) {
+        return chain.get(id).filter((target) => ids.includes(target));
+      }
+      const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === own.letter.charCodeAt(0) + 1);
+      // A later gate with its own number follows the gate with that number; a later gate whose
+      // number no gate at this level has follows every gate at this level.
+      const numbers = ids.map((other) => PrescriptionRules.parseId(other)).filter((other) => other && other.letter === own.letter).map((other) => other.number);
+      const same = later.filter((target) => {
+        const number = PrescriptionRules.parseId(target).number;
+        return number === own.number || !numbers.includes(number);
+      });
+      return same.length ? same : later;
+    };
     for (const gate of copy.threats) {
       if (!gate || (Array.isArray(gate.next_threats) && gate.next_threats.length)) {
         continue;
       }
-      const id = String(gate.id || "").trim();
-      const own = PrescriptionRules.parseId(id);
-      if (!own) {
-        continue;
-      }
-      let next;
-      if (chain && chain.has(id)) {
-        next = chain.get(id).filter((target) => ids.includes(target));
-      } else {
-        const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === own.letter.charCodeAt(0) + 1);
-        // A later gate with its own number follows the gate with that number; a later gate whose
-        // number no gate at this level has follows every gate at this level.
-        const numbers = ids.map((other) => PrescriptionRules.parseId(other)).filter((other) => other && other.letter === own.letter).map((other) => other.number);
-        const same = later.filter((target) => {
-          const number = PrescriptionRules.parseId(target).number;
-          return number === own.number || !numbers.includes(number);
-        });
-        next = same.length ? same : later;
-      }
+      const next = successors(String(gate.id || "").trim());
       gate.next_threats = next;
       gate.is_final = next.length === 0;
     }
+    // A gate after the first level that no drawn gate leads to gets its links from the gates the
+    // chain puts before it (a model often lists only one of two branches).
+    const incoming = (id) => copy.threats.some((gate) => Array.isArray(gate?.next_threats) && gate.next_threats.some((target) => String(target).trim() === id));
+    for (const id of ids) {
+      const own = PrescriptionRules.parseId(id);
+      if (!own || own.letter === "A" || incoming(id)) {
+        continue;
+      }
+      for (const gate of copy.threats) {
+        const from = String(gate?.id || "").trim();
+        if (from !== id && successors(from).includes(id)) {
+          gate.next_threats = [...(Array.isArray(gate.next_threats) ? gate.next_threats : []), id];
+          gate.is_final = false;
+        }
+      }
+    }
     return copy;
   }
+
 
   /**
    * Return the catalogue of general shields for worries that are not in the knowledge base.

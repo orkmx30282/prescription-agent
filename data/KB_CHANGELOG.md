@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (the site links gates that nothing leads to)
+- js/rules.js: linkFromKb now also gives a drawn gate after the first level that no drawn gate leads to a link from the gates the threat chain puts before it. Gemma often lists only one of two branches ("Gate B" → "Gate C1" but not "Gate C2"); 10-5 (organization) was refused three times with "No gate leads to Gate C2". Links the model gave are kept.
+
 ## 2026-12-11 (the site restores lengthened shield names)
 - js/rules.js, js/app.js: before checking a map, a shield whose name is a knowledge-base name followed by the model's own words in brackets is given back the knowledge-base name and summary. In the full regression run 9-3 (individual) was refused three times for "Endpoint protection platform (EPP, ...) (detection of malware before execution)".
 
