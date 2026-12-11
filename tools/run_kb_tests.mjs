@@ -54,6 +54,18 @@ globalThis.Option = StubOption;
 // A provider sometimes keeps the connection open without answering, and the page code has no time
 // limit. Give every request here two minutes; a case that hits it is run once more.
 const CALL_LIMIT_MS = 120000;
+
+// If a connection closes without an answer, Node can find nothing left to wait for and end the
+// run without a word. A timer keeps it running until the per-call limit stops that call, and any
+// other early end is reported.
+const keepAlive = setInterval(() => {}, 60000);
+let finished = false;
+process.on("unhandledRejection", (err) => console.log(`Unhandled error: ${String(err?.message || err).slice(0, 300)}`));
+process.on("exit", (code) => {
+  if (!finished) {
+    console.log(`\nThe run ended early (exit code ${code}). Results so far: tools/out/kb_test_results.md; run the rest with --from.`);
+  }
+});
 const plainFetch = globalThis.fetch;
 globalThis.fetch = (url, init = {}) => {
   const limit = AbortSignal.timeout(CALL_LIMIT_MS);
@@ -221,4 +233,6 @@ for (const [index, item] of chosen.entries()) {
 }
 
 const passed = await writeResults();
+finished = true;
+clearInterval(keepAlive);
 console.log(`\nPassed ${passed} of ${rows.length}. Results: tools/out/kb_test_results.md and .csv`);
