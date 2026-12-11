@@ -378,7 +378,8 @@ test("without a readable chain, a gate leads to the next level, keeping numbered
 
 test("links the model gave are kept", () => {
   const map = { category: "business_disaster", threats: [{ id: "Gate A1", next_threats: ["Gate C2"], shields: [] }, { id: "Gate B", shields: [] }, { id: "Gate C2", shields: [] }] };
-  assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate C2"]);
+  // A1 → C2 is kept; Gate B, which nothing led to, also gets its link from A1.
+  assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate C2", "Gate B"]);
 });
 
 test("placeholder shields such as \"[]\" are taken out, real ones stay", () => {
@@ -484,4 +485,17 @@ test("a knowledge-base shield name lengthened with words in brackets is put back
   assert.equal(mended[0].name, kb.name);
   assert.equal(mended[0].summary, kb.summary);
   assert.equal(mended[1].name, "Something else (made up)");
+});
+
+test("a gate no drawn gate leads to gets a link from the gate the chain puts before it", () => {
+  const map = { category: "payment_outage", threats: [
+    { id: "Gate A", next_threats: ["Gate B"], shields: [] },
+    { id: "Gate B", next_threats: ["Gate C1"], shields: [] },
+    { id: "Gate C1", next_threats: ["Gate D"], shields: [] },
+    { id: "Gate C2", next_threats: ["Gate D"], shields: [] },
+    { id: "Gate D", next_threats: [], is_final: true, shields: [] },
+  ] };
+  const linked = PrescriptionRules.linkFromKb(map).threats;
+  assert.deepEqual(linked.find((gate) => gate.id === "Gate B").next_threats, ["Gate C1", "Gate C2"]);
+  assert.deepEqual(linked.find((gate) => gate.id === "Gate D").next_threats, []);
 });
