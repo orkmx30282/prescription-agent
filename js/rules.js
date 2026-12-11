@@ -320,6 +320,56 @@ export class PrescriptionRules {
   }
 
   /**
+   * The gates a knowledge-base shield protects: those its name or summary names, and its via gate.
+   *
+   * :param match: A shield from knownShields.
+   * :return: Gate IDs such as "Gate C1".
+   */
+  static shieldTargets(match) {
+    return [...`${match.name} ${match.summary}`.matchAll(/Gates? ([A-Z][0-9]*(?:(?:, | and | \/ |\/)[A-Z]?[0-9]*)*)/g)]
+      .flatMap((found) => found[1].split(/, | and | \/ |\//)).map((part) => `Gate ${part.trim()}`)
+      .concat((String(match.via || "").match(/Gate [A-Z][0-9]*/) || []).slice(0, 1))
+      .filter((id) => PrescriptionRules.GATE_ID.test(id) && id !== match.at);
+  }
+
+  /**
+   * Take out knowledge-base shields that protect only gates the map does not draw. The check
+   * asks for exactly this ("leave this shield out if the worry does not take that route"), and
+   * smaller models often keep such a shield after leaving its gate out.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map without shields for undrawn gates.
+   */
+  static dropOffRoute(map) {
+    const copy = structuredClone(map);
+    if (!KB.categories[copy?.category] || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const known = PrescriptionRules.knownShields(copy.category);
+    const drawn = new Set(copy.threats.filter(Boolean).map((gate) => String(gate.id || "").trim()));
+    const keep = (where) => (shield) => {
+      const all = known.get(String(shield?.name ?? "").trim()) || [];
+      const match = all.find((item) => PrescriptionRules.shieldTargets(item).some((id) => drawn.has(id))) || all[0];
+      if (!match) {
+        return true;
+      }
+      const named = PrescriptionRules.shieldTargets(match).filter((id) => id !== where);
+      return !(named.length && !named.some((id) => drawn.has(id)));
+    };
+    for (const gate of copy.threats) {
+      if (gate && Array.isArray(gate.shields)) {
+        gate.shields = gate.shields.filter(keep(String(gate.id || "").trim()));
+      }
+    }
+    for (const worst of Array.isArray(copy.worst_cases) ? copy.worst_cases : []) {
+      if (worst && Array.isArray(worst.shields)) {
+        worst.shields = worst.shields.filter(keep("worst"));
+      }
+    }
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.
@@ -651,10 +701,7 @@ export class PrescriptionRules {
     if (known) {
       const mapIds = new Set(gates.map((gate) => gate.id));
       // The gates a knowledge-base shield protects: those its name or summary names, and its via gate.
-      const targetsOf = (match) => [...`${match.name} ${match.summary}`.matchAll(/Gates? ([A-Z][0-9]*(?:(?:, | and | \/ |\/)[A-Z]?[0-9]*)*)/g)]
-        .flatMap((found) => found[1].split(/, | and | \/ |\//)).map((part) => `Gate ${part.trim()}`)
-        .concat((String(match.via || "").match(/Gate [A-Z][0-9]*/) || []).slice(0, 1))
-        .filter((id) => PrescriptionRules.GATE_ID.test(id) && id !== match.at);
+      const targetsOf = (match) => PrescriptionRules.shieldTargets(match);
       // A shield whose gates are all left out guards a route the map does not draw.
       const offRoute = (match) => {
         const targets = targetsOf(match);
