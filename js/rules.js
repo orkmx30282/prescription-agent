@@ -447,6 +447,48 @@ export class PrescriptionRules {
   }
 
   /**
+   * Restore a knowledge-base shield whose name a smaller model lengthened with its own words in
+   * brackets, such as "Endpoint protection platform (EPP, ...) (detection of malware before
+   * execution)". The longest knowledge-base name that the shield's name starts with, followed by
+   * " (", is taken, with the knowledge base's summary for that place when it has one.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with such names put back.
+   */
+  static restoreKbNames(map) {
+    const copy = structuredClone(map);
+    if (!KB.categories[copy?.category]) {
+      return copy;
+    }
+    const known = PrescriptionRules.knownShields(copy.category);
+    const names = [...known.keys()].sort((a, b) => b.length - a.length);
+    const mend = (where) => (shield) => {
+      const name = String(shield?.name ?? "").trim();
+      if (!name || known.has(name)) {
+        return shield;
+      }
+      const base = names.find((item) => name.startsWith(`${item} (`));
+      if (!base) {
+        return shield;
+      }
+      const copies = known.get(base);
+      const match = copies.find((item) => item.at === where) || copies[0];
+      return { ...shield, name: base, summary: match.summary };
+    };
+    for (const gate of Array.isArray(copy.threats) ? copy.threats : []) {
+      if (gate && Array.isArray(gate.shields)) {
+        gate.shields = gate.shields.map(mend(String(gate.id || "").trim()));
+      }
+    }
+    for (const worst of Array.isArray(copy.worst_cases) ? copy.worst_cases : []) {
+      if (worst && Array.isArray(worst.shields)) {
+        worst.shields = worst.shields.map(mend("worst"));
+      }
+    }
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.
