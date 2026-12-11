@@ -241,7 +241,10 @@ export class PrescriptionRules {
     const lists = (Array.isArray(copy?.threats) ? copy.threats : []).concat(Array.isArray(copy?.worst_cases) ? copy.worst_cases : []);
     for (const item of lists) {
       if (item && Array.isArray(item.shields)) {
-        item.shields = item.shields.filter((shield) => !(shield && typeof shield === "object" && PrescriptionRules.PLACEHOLDER.test(String(shield.name ?? "").trim())));
+        // A shield that is not an object, or has neither a real name nor a summary, stands for nothing.
+        item.shields = item.shields.filter((shield) => shield && typeof shield === "object"
+          && !PrescriptionRules.PLACEHOLDER.test(String(shield.name ?? "").trim())
+          && String(shield.name ?? "").trim() !== "");
       }
     }
     return copy;
@@ -512,7 +515,11 @@ export class PrescriptionRules {
         const match = copies.find((item) => item.at === where) || copies[0];
         return { ...shield, summary: match.summary };
       }
-      const base = byKey.get(PrescriptionRules.nameKey(name)) || byLooseKey.get(PrescriptionRules.looseKey(name)) || names.find((item) => name.startsWith(`${item} (`));
+      // A name that only drops the knowledge base's last bracket, such as "(Gate E)", is matched
+      // when exactly one knowledge-base name continues it.
+      const longer = names.filter((item) => item.startsWith(`${name} (`));
+      const base = byKey.get(PrescriptionRules.nameKey(name)) || byLooseKey.get(PrescriptionRules.looseKey(name))
+        || names.find((item) => name.startsWith(`${item} (`)) || (longer.length === 1 ? longer[0] : undefined);
       if (!base) {
         return shield;
       }
@@ -588,6 +595,33 @@ export class PrescriptionRules {
         copy.worst_cases.push(target);
       }
       target.shields = [...(Array.isArray(target.shields) ? target.shields : []), asShield(matches[0])];
+    }
+    return copy;
+  }
+
+  /**
+   * Take out shields that a registered worry cannot have: neither a knowledge-base shield of the
+   * category nor a shield-catalogue shield (by name). The check refuses them every time;
+   * fillMissingShields then adds the knowledge base's own shields. Run after restoreKbNames.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map without unknown shields.
+   */
+  static dropUnknownShields(map) {
+    const copy = structuredClone(map);
+    if (!KB.categories[copy?.category]) {
+      return copy;
+    }
+    const known = PrescriptionRules.knownShields(copy.category);
+    const listed = new Set(CATALOGUE.shields.map((item) => item.name));
+    const lists = (Array.isArray(copy.threats) ? copy.threats : []).concat(Array.isArray(copy.worst_cases) ? copy.worst_cases : []);
+    for (const item of lists) {
+      if (item && Array.isArray(item.shields)) {
+        item.shields = item.shields.filter((shield) => {
+          const name = String(shield?.name ?? "").trim();
+          return known.has(name) || (shield?.catalogue === true && listed.has(name));
+        });
+      }
     }
     return copy;
   }
@@ -672,6 +706,17 @@ export class PrescriptionRules {
     }
     // An unregistered worry has no threat chain, so its gates are linked by level.
     const chain = KB.categories[copy.category] ? PrescriptionRules.chainLinks(copy.category) : null;
+    // Without a chain, a category's entry routes ("A1: ... → C2 (...)") still say where each entry
+    // gate leads.
+    const entries = new Map();
+    for (const route of chain ? [] : KB.categories[copy.category]?.entry_routes || []) {
+      const [head, ...rest] = String(route).split(/→|->/);
+      const from = /^\s*([A-Z][0-9]*)\s*:/.exec(head)?.[1];
+      const to = rest.length ? [...rest.join(" ").replace(/\([^)]*\)/g, "").matchAll(/\b([A-Z][0-9]*)\b/g)].map((found) => `Gate ${found[1]}`) : [];
+      if (from && to.length) {
+        entries.set(`Gate ${from}`, to);
+      }
+    }
     const ids = copy.threats.map((gate) => String(gate?.id || "").trim());
     // The drawn gates a gate leads to, by the threat chain or else by level.
     const successors = (id) => {
@@ -681,6 +726,9 @@ export class PrescriptionRules {
       }
       if (chain && chain.has(id)) {
         return chain.get(id).filter((target) => ids.includes(target));
+      }
+      if (entries.has(id)) {
+        return entries.get(id).filter((target) => ids.includes(target));
       }
       const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === own.letter.charCodeAt(0) + 1);
       // A later gate with its own number follows the gate with that number; a later gate whose
