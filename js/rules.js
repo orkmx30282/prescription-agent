@@ -421,6 +421,32 @@ export class PrescriptionRules {
   }
 
   /**
+   * Merge worst cases that the check would call duplicates: the same shields and the same gate.
+   * The first one's description is kept; for a registered worry fillFromKb titles it later from
+   * the final gate's words.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with duplicate worst cases merged.
+   */
+  static mergeWorstCases(map) {
+    const copy = structuredClone(map);
+    if (!Array.isArray(copy?.worst_cases)) {
+      return copy;
+    }
+    const shieldSet = (item) => (item?.shields || []).map((shield) => String(shield?.name || "").trim()).sort().join("|");
+    const gatesIn = (text) => [...String(text || "").matchAll(/Gate [A-Z][0-9]*/g)].map((found) => found[0]).sort().join("|");
+    const kept = [];
+    for (const item of copy.worst_cases) {
+      const same = kept.find((other) => shieldSet(item) && shieldSet(item) === shieldSet(other) && gatesIn(item?.description) === gatesIn(other?.description));
+      if (!same) {
+        kept.push(item);
+      }
+    }
+    copy.worst_cases = kept;
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.

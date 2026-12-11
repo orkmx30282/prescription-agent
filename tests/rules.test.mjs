@@ -457,3 +457,16 @@ test("an empty or garbled subject is filled in by audience; My/Our becomes Your"
   assert.equal(PrescriptionRules.fixSubject({ subject: "The neighbour", audience: "individual" }).subject, "The neighbour");
   assert.equal(PrescriptionRules.fixSubject({ subject: "Your family", audience: "individual" }).subject, "Your family");
 });
+
+test("worst cases with the same shields from the same gate are merged; different ones stay", () => {
+  const insurance = { name: "Insurance", summary: "x" };
+  const map = {
+    worst_cases: [
+      { description: "Severe injury (via Gate D)", shields: [insurance] },
+      { description: "Death (via Gate D)", shields: [insurance] },
+      { description: "Lost income (via Gate E)", shields: [insurance] },
+    ],
+  };
+  const merged = PrescriptionRules.mergeWorstCases(map);
+  assert.deepEqual(merged.worst_cases.map((item) => item.description), ["Severe injury (via Gate D)", "Lost income (via Gate E)"]);
+});
