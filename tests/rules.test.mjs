@@ -369,11 +369,25 @@ test("a chain like C1 → D1 / C2 → D2 is read as two paths from the gate befo
 
 test("without a readable chain, a gate leads to the next level, keeping numbered paths apart", () => {
   const ids = ["Gate A1", "Gate A2", "Gate B1", "Gate B2", "Gate B3", "Gate C"];
-  const map = { category: "service_breach", threats: ids.map((id) => ({ id, description: id, next_threats: [], shields: [] })) };
+  const map = { category: "unregistered", threats: ids.map((id) => ({ id, description: id, next_threats: [], shields: [] })) };
   const next = Object.fromEntries(PrescriptionRules.linkFromKb(map).threats.map((gate) => [gate.id, gate.next_threats]));
   assert.deepEqual(next["Gate A1"], ["Gate B1", "Gate B3"]);
   assert.deepEqual(next["Gate A2"], ["Gate B2", "Gate B3"]);
   assert.deepEqual(next["Gate B2"], ["Gate C"]);
+});
+
+test("without a chain, a category's entry routes say where each entry gate leads", () => {
+  const ids = ["Gate A1", "Gate A2", "Gate B1", "Gate B2", "Gate B3", "Gate C"];
+  const map = { category: "service_breach", threats: ids.map((id) => ({ id, next_threats: [], shields: [] })) };
+  const next = Object.fromEntries(PrescriptionRules.linkFromKb(map).threats.map((gate) => [gate.id, gate.next_threats]));
+  assert.deepEqual(next["Gate A1"], ["Gate B1", "Gate B2", "Gate B3"]);
+  assert.deepEqual(next["Gate A2"], ["Gate B1", "Gate B2"]);
+  const ransomware = { category: "ransomware", threats: [
+    { id: "Gate A1", next_threats: [], shields: [] },
+    { id: "Gate C2", next_threats: ["Gate D2"], shields: [] },
+    { id: "Gate D2", next_threats: [], shields: [] },
+  ] };
+  assert.deepEqual(PrescriptionRules.linkFromKb(ransomware).threats[0].next_threats, ["Gate C2"]);
 });
 
 test("links the model gave are kept", () => {
@@ -557,4 +571,16 @@ test("an unregistered map's empty links are filled by level, and catalogue names
   assert.deepEqual(tidy.threats[0].next_threats, ["Gate B"]);
   assert.equal(tidy.threats[1].is_final, true);
   assert.equal(tidy.threats[0].shields[0].name, "An emergency kit with water, food and medicines at home and at work");
+});
+
+test("a name that drops the knowledge base's last bracket is put back", () => {
+  const map = { category: "sns_investment_fraud", threats: [{ id: "Gate D", shields: [{ name: "Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer)", summary: "x" }] }] };
+  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].name, "Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer) (Gate E)");
+});
+
+test("empty shields and shields a registered worry cannot have are taken out", () => {
+  const kbName = [...PrescriptionRules.knownShields("bear_damage").keys()][0];
+  const map = { category: "bear_damage", threats: [{ id: "Gate A", shields: [{}, { name: "", summary: "" }, "text", { name: "Made-up shield", summary: "x" }, { name: kbName, summary: "y" }] }] };
+  const tidy = PrescriptionRules.dropUnknownShields(PrescriptionRules.dropPlaceholders(map));
+  assert.deepEqual(tidy.threats[0].shields.map((shield) => shield.name), [kbName]);
 });

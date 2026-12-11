@@ -412,7 +412,9 @@
    "audience": "individual",
    "input": "I keep a power bank and a portable power station in my car. I worry they will catch fire.",
    "expect": [
-    "home_fire"
+    "home_fire",
+    "product_recall",
+    "unregistered"
    ],
    "case_ja": "令和7年のリチウムイオン電池等からの火災1,297件、車内でのモバイルバッテリー出火も"
   },
