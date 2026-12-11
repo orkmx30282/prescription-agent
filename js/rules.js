@@ -251,8 +251,8 @@ export class PrescriptionRules {
    * Put knowledge-base shields where the knowledge base keeps them. Smaller models often put a
    * worst-case shield (insurance, say) at the final gate, or a gate's shield under the worst cases.
    * Only shields whose every knowledge-base copy sits at one kind of place are moved: a worst-case
-   * shield goes to the worst case that comes after its gate, and a gate shield goes back to its
-   * gate when the map draws it.
+   * shield goes to the worst case that comes after its gate, and a gate shield found at another
+   * gate or under the worst cases goes back to its gate when the map draws it.
    *
    * :param map: The prescription map.
    * :return: A copy of the map with misplaced shields moved.
@@ -275,6 +275,21 @@ export class PrescriptionRules {
       const id = String(gate.id || "").trim();
       gate.shields = gate.shields.filter((shield) => {
         const matches = known.get(name(shield)) || [];
+        const homes = [...new Set(matches.map((item) => item.at))];
+        // A gate's shield at another gate goes to its own gate when the map draws that gate.
+        if (homes.length === 1 && homes[0] !== "worst" && homes[0] !== id) {
+          const home = copy.threats.find((other) => String(other?.id || "").trim() === homes[0]);
+          if (!home) {
+            return true;
+          }
+          if (!Array.isArray(home.shields)) {
+            home.shields = [];
+          }
+          if (!has(home.shields, shield)) {
+            home.shields.push(shield);
+          }
+          return false;
+        }
         if (!matches.length || !matches.every((item) => item.at === "worst")) {
           return true;
         }
@@ -447,8 +462,8 @@ export class PrescriptionRules {
   }
 
   /**
-   * Restore a knowledge-base shield whose name a smaller model changed only in punctuation, spaces
-   * or capitals ("e.g.," for "e.g."), or lengthened with its own words in brackets, such as
+   * Give a knowledge-base shield the knowledge base's exact summary, and restore one whose name a
+   * smaller model changed only in punctuation, spaces or capitals ("e.g.," for "e.g."), or lengthened with its own words in brackets, such as
    * "Endpoint protection platform (EPP, ...) (detection of malware before execution)". The
    * knowledge-base name is taken (for brackets, the longest one the name starts with, followed by
    * " ("), with the knowledge base's summary for that place when it has one. nameKey gives a name
@@ -475,10 +490,14 @@ export class PrescriptionRules {
         return shield;
       }
       if (known.has(name)) {
-        // A summary that differs only in punctuation, spaces or capitals gets the exact words back.
-        const key = PrescriptionRules.nameKey(shield.summary);
-        const same = known.get(name).find((item) => item.summary !== shield.summary && PrescriptionRules.nameKey(item.summary) === key);
-        return same && !known.get(name).some((item) => item.summary === shield.summary) ? { ...shield, summary: same.summary } : shield;
+        // A knowledge-base shield always carries the knowledge base's summary: the model may only
+        // copy it, so a reworded one gets the exact words back (from the copy at this place).
+        const copies = known.get(name);
+        if (copies.some((item) => item.summary === shield.summary)) {
+          return shield;
+        }
+        const match = copies.find((item) => item.at === where) || copies[0];
+        return { ...shield, summary: match.summary };
       }
       const base = byKey.get(PrescriptionRules.nameKey(name)) || names.find((item) => name.startsWith(`${item} (`));
       if (!base) {

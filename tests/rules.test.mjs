@@ -513,3 +513,15 @@ test("a summary changed only in punctuation is put back", () => {
   const map = { category: "online_defamation", threats: [{ id: copies[0].at, shields: [{ name, summary: `${copies[0].summary.replace(/\.$/, "")} .` }] }] };
   assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].summary, copies[0].summary);
 });
+
+test("a gate's shield at another gate moves to its own gate, with the knowledge base's summary", () => {
+  const name = "Unemployment and sickness benefits (Japan: employment insurance basic allowance and health insurance injury and sickness allowance; US: state unemployment insurance; UK: New Style Jobseeker's Allowance and Statutory Sick Pay; Australia: JobSeeker Payment)";
+  const kb = PrescriptionRules.knownShields("job_loss").get(name)[0];
+  const map = { category: "job_loss", threats: [
+    { id: "Gate A1", shields: [{ name, summary: "Money while out of work." }] },
+    { id: "Gate B", shields: [] },
+  ] };
+  const tidy = PrescriptionRules.placeShieldsFromKb(PrescriptionRules.restoreKbNames(map));
+  assert.deepEqual(tidy.threats[0].shields, []);
+  assert.equal(tidy.threats[1].shields[0].summary, kb.summary);
+});
