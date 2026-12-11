@@ -227,7 +227,7 @@ export class PrescriptionRules {
     return copy;
   }
 
-  static PLACEHOLDER = /^(?:[\s[\]{}()"'.,:;\-–—]*|none|n\/a|no shields?|empty|null)$/i;
+  static PLACEHOLDER = /^(?:[\s[\]{}()"'.,:;\-–—]*|none|n\/a|no shields?|empty|null|no (?:effective |known |real )?shields? (?:is |are )?(?:available|exists?|possible|needed)\.?)$/i;
 
   /**
    * Take out shields that only stand for "nothing here", such as a shield named "[]" or "none".
@@ -476,14 +476,27 @@ export class PrescriptionRules {
     return String(name || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
   }
 
+  // A looser key that also drops short linking words ("home and work" for "home and at work").
+  static STOP_WORDS = new Set(["a", "an", "the", "at", "of", "and", "or", "to", "in", "on", "for", "with", "by", "from", "as", "is", "are", "be"]);
+
+  static looseKey(name) {
+    return String(name || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word && !PrescriptionRules.STOP_WORDS.has(word)).join(" ");
+  }
+
   static restoreKbNames(map) {
     const copy = structuredClone(map);
-    if (!KB.categories[copy?.category]) {
+    let known;
+    if (KB.categories[copy?.category]) {
+      known = PrescriptionRules.knownShields(copy.category);
+    } else if (copy?.category === PrescriptionRules.UNREGISTERED) {
+      // An unregistered worry copies its shields from the shield catalogue.
+      known = new Map(CATALOGUE.shields.map((item) => [item.name, [{ ...item, at: "catalogue" }]]));
+    } else {
       return copy;
     }
-    const known = PrescriptionRules.knownShields(copy.category);
     const names = [...known.keys()].sort((a, b) => b.length - a.length);
     const byKey = new Map(names.map((item) => [PrescriptionRules.nameKey(item), item]));
+    const byLooseKey = new Map(names.map((item) => [PrescriptionRules.looseKey(item), item]));
     const mend = (where) => (shield) => {
       const name = String(shield?.name ?? "").trim();
       if (!name) {
@@ -499,7 +512,7 @@ export class PrescriptionRules {
         const match = copies.find((item) => item.at === where) || copies[0];
         return { ...shield, summary: match.summary };
       }
-      const base = byKey.get(PrescriptionRules.nameKey(name)) || names.find((item) => name.startsWith(`${item} (`));
+      const base = byKey.get(PrescriptionRules.nameKey(name)) || byLooseKey.get(PrescriptionRules.looseKey(name)) || names.find((item) => name.startsWith(`${item} (`));
       if (!base) {
         return shield;
       }
@@ -516,6 +529,65 @@ export class PrescriptionRules {
       if (worst && Array.isArray(worst.shields)) {
         worst.shields = worst.shields.map(mend("worst"));
       }
+    }
+    return copy;
+  }
+
+  /**
+   * Add the knowledge-base shields a smaller model left out, by the same test the check uses: a
+   * shield for this audience whose gates the map draws belongs at its gate (when drawn) or under
+   * the worst cases (the one after its via gate, else the first; one is made from the final gate
+   * when none is drawn). Shields are copied with the knowledge base's name, summary, type and actor.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with missing knowledge-base shields added.
+   */
+  static fillMissingShields(map) {
+    const copy = structuredClone(map);
+    const fits = PrescriptionRules.AUDIENCES[copy?.audience];
+    if (!KB.categories[copy?.category] || !fits || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const known = PrescriptionRules.knownShields(copy.category);
+    const drawn = new Map(copy.threats.filter(Boolean).map((gate) => [String(gate.id || "").trim(), gate]));
+    const offRoute = (match) => {
+      const targets = PrescriptionRules.shieldTargets(match);
+      return targets.length > 0 && !targets.some((id) => drawn.has(id));
+    };
+    const named = (list, name) => (list || []).some((shield) => String(shield?.name ?? "").trim() === name);
+    const asShield = (match) => ({ name: match.name, summary: match.summary, ...(match.type ? { type: match.type } : {}), ...(match.actor ? { actor: match.actor } : {}) });
+    if (!Array.isArray(copy.worst_cases)) {
+      copy.worst_cases = [];
+    }
+    for (const [name, matches] of known) {
+      if (matches[0].actor && !fits.includes(matches[0].actor)) {
+        continue;
+      }
+      if (matches.every((item) => offRoute(item))) {
+        continue;
+      }
+      const home = matches[0].at;
+      if (home !== "worst") {
+        const gate = drawn.get(home);
+        if (gate && !named(gate.shields, name)) {
+          gate.shields = [...(Array.isArray(gate.shields) ? gate.shields : []), asShield(matches[0])];
+        }
+        continue;
+      }
+      if (copy.worst_cases.some((item) => named(item?.shields, name))) {
+        continue;
+      }
+      const via = String(matches.find((item) => item.via)?.via || "").match(/Gate [A-Z][0-9]*/)?.[0];
+      let target = (via && copy.worst_cases.find((item) => String(item?.description || "").includes(`(via ${via})`))) || copy.worst_cases[0];
+      if (!target) {
+        const final = (via && drawn.get(via)) || copy.threats.find((gate) => gate && (gate.is_final === true || !(gate.next_threats || []).length));
+        if (!final) {
+          continue;
+        }
+        target = { description: `${String(final.description || final.id).trim()} (via ${String(final.id).trim()})`, shields: [] };
+        copy.worst_cases.push(target);
+      }
+      target.shields = [...(Array.isArray(target.shields) ? target.shields : []), asShield(matches[0])];
     }
     return copy;
   }
@@ -595,10 +667,11 @@ export class PrescriptionRules {
    */
   static linkFromKb(map) {
     const copy = structuredClone(map);
-    if (!KB.categories[copy?.category] || !Array.isArray(copy.threats)) {
+    if (!Array.isArray(copy?.threats) || (!KB.categories[copy.category] && copy.category !== PrescriptionRules.UNREGISTERED)) {
       return copy;
     }
-    const chain = PrescriptionRules.chainLinks(copy.category);
+    // An unregistered worry has no threat chain, so its gates are linked by level.
+    const chain = KB.categories[copy.category] ? PrescriptionRules.chainLinks(copy.category) : null;
     const ids = copy.threats.map((gate) => String(gate?.id || "").trim());
     // The drawn gates a gate leads to, by the threat chain or else by level.
     const successors = (id) => {

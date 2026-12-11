@@ -525,3 +525,36 @@ test("a gate's shield at another gate moves to its own gate, with the knowledge 
   assert.deepEqual(tidy.threats[0].shields, []);
   assert.equal(tidy.threats[1].shields[0].summary, kb.summary);
 });
+
+test("knowledge-base shields a model left out are added to their gate and to the worst cases", () => {
+  const map = {
+    category: "earthquake_collapse",
+    audience: "individual",
+    threats: [
+      { id: "Gate A", description: "a", next_threats: ["Gate B"], shields: [] },
+      { id: "Gate B", description: "b", next_threats: ["Gate D"], shields: [] },
+      { id: "Gate D", description: "Loss of life", next_threats: [], is_final: true, shields: [] },
+    ],
+  };
+  const filled = PrescriptionRules.fillMissingShields(map);
+  const atA = PrescriptionRules.getCategory("earthquake_collapse").gates.find((gate) => gate.gate.startsWith("Gate A:")).shields.filter((shield) => shield.actor !== "organization");
+  assert.deepEqual(filled.threats[0].shields.map((shield) => shield.name).sort(), atA.map((shield) => shield.name).sort());
+  assert.ok(filled.worst_cases.length >= 1);
+  assert.ok(filled.worst_cases[0].shields.some((shield) => /insurance/i.test(shield.name)));
+});
+
+test("\"No shield available\" counts as a placeholder", () => {
+  const map = { threats: [{ id: "Gate B", shields: [{ name: "No shield available", summary: "" }, { name: "No effective shield exists", summary: "" }] }] };
+  assert.deepEqual(PrescriptionRules.dropPlaceholders(map).threats[0].shields, []);
+});
+
+test("an unregistered map's empty links are filled by level, and catalogue names are put back", () => {
+  const map = { category: "unregistered", threats: [
+    { id: "Gate A", shields: [{ name: "An emergency kit with water, food and medicines at home and work", summary: "x" }] },
+    { id: "Gate B", shields: [] },
+  ] };
+  const tidy = PrescriptionRules.linkFromKb(PrescriptionRules.restoreKbNames(map));
+  assert.deepEqual(tidy.threats[0].next_threats, ["Gate B"]);
+  assert.equal(tidy.threats[1].is_final, true);
+  assert.equal(tidy.threats[0].shields[0].name, "An emergency kit with water, food and medicines at home and at work");
+});
