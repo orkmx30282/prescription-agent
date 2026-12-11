@@ -370,6 +370,35 @@ export class PrescriptionRules {
   }
 
   /**
+   * Take out shields the knowledge base or the shield catalogue gives to the other audience
+   * (individual insurance on an organization's map, say). The check asks to leave them out, and
+   * smaller models often copy every shield of a gate.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map without shields for the other audience.
+   */
+  static dropOtherAudience(map) {
+    const copy = structuredClone(map);
+    const fits = PrescriptionRules.AUDIENCES[copy?.audience];
+    if (!fits) {
+      return copy;
+    }
+    const known = KB.categories[copy.category] ? PrescriptionRules.knownShields(copy.category) : new Map();
+    const fitsShield = (shield) => {
+      const name = String(shield?.name ?? "").trim();
+      const actor = known.get(name)?.[0]?.actor ?? CATALOGUE.shields.find((item) => item.name === name)?.actor;
+      return !actor || fits.includes(actor);
+    };
+    const lists = (Array.isArray(copy.threats) ? copy.threats : []).concat(Array.isArray(copy.worst_cases) ? copy.worst_cases : []);
+    for (const item of lists) {
+      if (item && Array.isArray(item.shields)) {
+        item.shields = item.shields.filter(fitsShield);
+      }
+    }
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.

@@ -198,9 +198,10 @@ export class App {
    */
   showPrescription(map) {
     // Smaller models often write a placeholder shield such as "[]", leave out the links between
-    // gates, put a worst-case shield at a gate and keep shields for gates they left out; tidy
-    // these from the knowledge base.
-    map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(PrescriptionRules.dropPlaceholders(map))));
+    // gates, put a worst-case shield at a gate, keep shields for gates they left out and copy
+    // shields meant for the other audience; tidy these from the knowledge base.
+    map = PrescriptionRules.dropOtherAudience(PrescriptionRules.dropPlaceholders(map));
+    map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(map)));
     const check = PrescriptionRules.check(map);
     if (!check.ok) {
       this.refused += 1;

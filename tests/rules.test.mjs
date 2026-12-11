@@ -433,3 +433,18 @@ test("a shield for a gate the map leaves out is taken out; with that gate drawn 
   const withGate = { category: "traffic_accident", threats: [{ id: "Gate C1", shields: [shield] }, { id: "Gate D1", shields: [] }] };
   assert.equal(PrescriptionRules.dropOffRoute(withGate).threats[0].shields.length, 1);
 });
+
+test("a shield for the other audience is taken out", () => {
+  const known = PrescriptionRules.knownShields("bear_damage");
+  const personal = known.get("Health insurance and accident cover")[0];
+  const fence = [...known.values()].map((list) => list[0]).find((item) => item.actor === "organization");
+  const map = {
+    category: "bear_damage",
+    audience: "organization",
+    threats: [{ id: "Gate A", shields: [{ name: fence.name, summary: fence.summary }] }],
+    worst_cases: [{ description: "x (via Gate C)", shields: [{ name: personal.name, summary: personal.summary }] }],
+  };
+  const tidy = PrescriptionRules.dropOtherAudience(map);
+  assert.equal(tidy.threats[0].shields.length, 1);
+  assert.deepEqual(tidy.worst_cases[0].shields, []);
+});
