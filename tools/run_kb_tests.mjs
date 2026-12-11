@@ -12,6 +12,7 @@
 //   --model google/gemma-4-31b-it   the model (default)
 //   --only 9-2,ai-1                 run only these ids
 //   --from 20 --limit 10            run a slice
+//   --resume                        go on after a run that stopped (keeps finished cases)
 // Results are written after every case: tools/out/kb_test_results.md and .csv, and
 // tools/out/kb_test_details.txt with every refused draft (passed cases too).
 //   --mock                          check the harness without a model or a key
@@ -63,14 +64,56 @@ let finished = false;
 process.on("unhandledRejection", (err) => console.log(`Unhandled error: ${String(err?.message || err).slice(0, 300)}`));
 process.on("exit", (code) => {
   if (!finished) {
-    console.log(`\nThe run ended early (exit code ${code}). Results so far: tools/out/kb_test_results.md; run the rest with --from.`);
+    console.log(`\nThe run ended early (exit code ${code}). Results so far: tools/out/kb_test_results.md; run again with --resume to go on.`);
   }
 });
 const plainFetch = globalThis.fetch;
 globalThis.fetch = (url, init = {}) => {
-  const limit = AbortSignal.timeout(CALL_LIMIT_MS);
-  const signal = init.signal ? AbortSignal.any([init.signal, limit]) : limit;
-  return plainFetch(url, { ...init, signal });
+  // One controller per call, stopped by the time limit or by the caller's own signal. (Built by
+  // hand: AbortSignal.any is not used, as Node on Windows crashed during a long run.)
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error("timed out after two minutes")), CALL_LIMIT_MS);
+  const forward = () => controller.abort(init.signal.reason);
+  if (init.signal) {
+    if (init.signal.aborted) forward();
+    else init.signal.addEventListener("abort", forward, { once: true });
+  }
+  const done = () => {
+    clearTimeout(timer);
+    init.signal?.removeEventListener("abort", forward);
+  };
+  return plainFetch(url, { ...init, signal: controller.signal }).then((response) => {
+    if (!response.body) {
+      done();
+      return response;
+    }
+    // Keep the limit until the streamed body has been read to the end.
+    const reader = response.body.getReader();
+    const body = new ReadableStream({
+      async pull(stream) {
+        try {
+          const { value, done: ended } = await reader.read();
+          if (ended) {
+            done();
+            stream.close();
+          } else {
+            stream.enqueue(value);
+          }
+        } catch (err) {
+          done();
+          stream.error(err);
+        }
+      },
+      cancel(reason) {
+        done();
+        return reader.cancel(reason);
+      },
+    });
+    return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
+  }, (err) => {
+    done();
+    throw err;
+  });
 };
 
 const { ActionRegistry } = await import("../runtime/actions.js");
@@ -184,6 +227,9 @@ const only = option("only", "");
 const from = Number(option("from", "0"));
 const limit = Number(option("limit", String(all.length)));
 const chosen = (only ? all.filter((item) => only.split(",").includes(item.id)) : all).slice(from, from + limit);
+// --resume keeps the cases already finished (tools/out/kb_test_rows.json) and runs the rest, so a
+// run that Windows or Node stopped can go on where it ended.
+const resume = process.argv.includes("--resume");
 
 /**
  * Write the results so far, so a stopped run still leaves them.
@@ -198,16 +244,30 @@ async function writeResults() {
   const csv = ["id,audience,result,reason,seconds,cost,reply", ...rows.map((row) => [row.id, row.audience, row.verdict, row.reason, row.seconds, row.cost, row.reply]
     .map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))];
   await writeFile(join(root, "tools", "out", "kb_test_results.csv"), "﻿" + csv.join("\n") + "\n");
+  await writeFile(join(root, "tools", "out", "kb_test_rows.json"), JSON.stringify(rows));
   return passed;
 }
 
 const out = join(root, "tools", "out");
 await mkdir(out, { recursive: true });
 const details = join(out, "kb_test_details.txt");
-await writeFile(details, `KB test details — ${new Date().toISOString().slice(0, 16)} — ${model}\nEvery refused draft is listed, for passed cases too.\n`);
-
 const rows = [];
+if (resume) {
+  try {
+    rows.push(...JSON.parse(await readFile(join(out, "kb_test_rows.json"), "utf8")));
+  } catch {
+    // Nothing finished yet: start from the first case.
+  }
+  await appendFile(details, `\n--- resumed ${new Date().toISOString().slice(0, 16)} after ${rows.length} cases ---\n`);
+  console.log(`Resuming after ${rows.length} finished cases.`);
+} else {
+  await writeFile(details, `KB test details — ${new Date().toISOString().slice(0, 16)} — ${model}\nEvery refused draft is listed, for passed cases too.\n`);
+}
+const doneAt = new Set(rows.map((row) => row.n));
 for (const [index, item] of chosen.entries()) {
+  if (doneAt.has(index)) {
+    continue;
+  }
   const started = Date.now();
   let run = await runOne(item.input);
   // Stop at once when the key cannot be used any more; every later case would fail the same way.
@@ -223,7 +283,7 @@ for (const [index, item] of chosen.entries()) {
   const [verdict, reason] = judge(item, run);
   const seconds = Math.round((Date.now() - started) / 1000);
   const cost = `${run.calls || 0} calls, ${run.refusedTotal || 0} refused, model ${run.modelSeconds || 0}s`;
-  rows.push({ id: item.id, audience: item.audience, verdict, reason, seconds, cost, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });
+  rows.push({ n: index, id: item.id, audience: item.audience, verdict, reason, seconds, cost, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });
   await writeResults();
   const lines = [``, `=== [${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${seconds}s [${cost}]`, `Input: ${item.input}`, `Result: ${reason}`];
   (run.refusals || []).forEach((why, n) => lines.push(`Refusal ${n + 1}: ${why}`));
