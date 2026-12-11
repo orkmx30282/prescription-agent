@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (knowledge-base summaries and gate shields at the wrong gate)
+- js/rules.js: restoreKbNames now gives every knowledge-base shield the knowledge base's exact summary (the model may only copy it), and placeShieldsFromKb moves a gate's shield found at another gate to its own gate when the map draws it. In the full regression run 13-2 (individual) was refused three times for an unemployment-benefit shield placed at Gate A1 (its home is Gate B) with a reworded summary.
+
 ## 2026-12-11 (shield names and summaries that differ only in punctuation)
 - js/rules.js: restoreKbNames now also puts back a knowledge-base shield name, or its summary, that the model changed only in punctuation, spaces or capitals. In the full regression run 12-1 (organization) was refused three times for writing "e.g.," where the knowledge base has "e.g.". No two names in one category differ only in this way, so the match is unambiguous.
 
