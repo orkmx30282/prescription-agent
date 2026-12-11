@@ -448,3 +448,12 @@ test("a shield for the other audience is taken out", () => {
   assert.equal(tidy.threats[0].shields.length, 1);
   assert.deepEqual(tidy.worst_cases[0].shields, []);
 });
+
+test("an empty or garbled subject is filled in by audience; My/Our becomes Your", () => {
+  assert.equal(PrescriptionRules.fixSubject({ subject: ":", audience: "organization" }).subject, "Your organization");
+  assert.equal(PrescriptionRules.fixSubject({ subject: "", audience: "individual" }).subject, "You");
+  assert.equal(PrescriptionRules.fixSubject({ subject: "My company", audience: "organization" }).subject, "Your company");
+  assert.equal(PrescriptionRules.fixSubject({ subject: "Our school", audience: "organization" }).subject, "Your school");
+  assert.equal(PrescriptionRules.fixSubject({ subject: "The neighbour", audience: "individual" }).subject, "The neighbour");
+  assert.equal(PrescriptionRules.fixSubject({ subject: "Your family", audience: "individual" }).subject, "Your family");
+});
