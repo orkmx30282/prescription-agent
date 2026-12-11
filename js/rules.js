@@ -447,14 +447,20 @@ export class PrescriptionRules {
   }
 
   /**
-   * Restore a knowledge-base shield whose name a smaller model lengthened with its own words in
-   * brackets, such as "Endpoint protection platform (EPP, ...) (detection of malware before
-   * execution)". The longest knowledge-base name that the shield's name starts with, followed by
-   * " (", is taken, with the knowledge base's summary for that place when it has one.
+   * Restore a knowledge-base shield whose name a smaller model changed only in punctuation, spaces
+   * or capitals ("e.g.," for "e.g."), or lengthened with its own words in brackets, such as
+   * "Endpoint protection platform (EPP, ...) (detection of malware before execution)". The
+   * knowledge-base name is taken (for brackets, the longest one the name starts with, followed by
+   * " ("), with the knowledge base's summary for that place when it has one. nameKey gives a name
+   * with only its letters and digits, in lower case.
    *
    * :param map: The prescription map.
    * :return: A copy of the map with such names put back.
    */
+  static nameKey(name) {
+    return String(name || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  }
+
   static restoreKbNames(map) {
     const copy = structuredClone(map);
     if (!KB.categories[copy?.category]) {
@@ -462,12 +468,19 @@ export class PrescriptionRules {
     }
     const known = PrescriptionRules.knownShields(copy.category);
     const names = [...known.keys()].sort((a, b) => b.length - a.length);
+    const byKey = new Map(names.map((item) => [PrescriptionRules.nameKey(item), item]));
     const mend = (where) => (shield) => {
       const name = String(shield?.name ?? "").trim();
-      if (!name || known.has(name)) {
+      if (!name) {
         return shield;
       }
-      const base = names.find((item) => name.startsWith(`${item} (`));
+      if (known.has(name)) {
+        // A summary that differs only in punctuation, spaces or capitals gets the exact words back.
+        const key = PrescriptionRules.nameKey(shield.summary);
+        const same = known.get(name).find((item) => item.summary !== shield.summary && PrescriptionRules.nameKey(item.summary) === key);
+        return same && !known.get(name).some((item) => item.summary === shield.summary) ? { ...shield, summary: same.summary } : shield;
+      }
+      const base = byKey.get(PrescriptionRules.nameKey(name)) || names.find((item) => name.startsWith(`${item} (`));
       if (!base) {
         return shield;
       }

@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (shield names and summaries that differ only in punctuation)
+- js/rules.js: restoreKbNames now also puts back a knowledge-base shield name, or its summary, that the model changed only in punctuation, spaces or capitals. In the full regression run 12-1 (organization) was refused three times for writing "e.g.," where the knowledge base has "e.g.". No two names in one category differ only in this way, so the match is unambiguous.
+
 ## 2026-12-11 (the site links gates that nothing leads to)
 - js/rules.js: linkFromKb now also gives a drawn gate after the first level that no drawn gate leads to a link from the gates the threat chain puts before it. Gemma often lists only one of two branches ("Gate B" → "Gate C1" but not "Gate C2"); 10-5 (organization) was refused three times with "No gate leads to Gate C2". Links the model gave are kept.
 

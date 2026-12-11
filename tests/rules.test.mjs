@@ -499,3 +499,17 @@ test("a gate no drawn gate leads to gets a link from the gate the chain puts bef
   assert.deepEqual(linked.find((gate) => gate.id === "Gate B").next_threats, ["Gate C1", "Gate C2"]);
   assert.deepEqual(linked.find((gate) => gate.id === "Gate D").next_threats, []);
 });
+
+test("a knowledge-base shield name changed only in punctuation is put back", () => {
+  const name = "Verified official accounts on the main platforms, and the platforms' brand and impersonation protection programs (e.g. Meta Brand Rights Protection)";
+  const map = { category: "online_defamation", threats: [{ id: "Gate A2", shields: [{ name: name.replace("e.g.", "e.g.,"), summary: "z" }] }] };
+  const mended = PrescriptionRules.restoreKbNames(map).threats[0].shields[0];
+  assert.equal(mended.name, name);
+  assert.equal(mended.summary, PrescriptionRules.knownShields("online_defamation").get(name)[0].summary);
+});
+
+test("a summary changed only in punctuation is put back", () => {
+  const [name, copies] = [...PrescriptionRules.knownShields("online_defamation")][0];
+  const map = { category: "online_defamation", threats: [{ id: copies[0].at, shields: [{ name, summary: `${copies[0].summary.replace(/\.$/, "")} .` }] }] };
+  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].summary, copies[0].summary);
+});
