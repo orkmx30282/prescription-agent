@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (the site mends an empty subject)
+- js/rules.js, js/app.js: before checking a map, an empty or garbled subject (":") becomes "You" or "Your organization" by the audience, and "My ..."/"Our ..." becomes "Your ...". Other subjects are still left to the check. In the full regression run 3-5 (organization) was refused three times with the subject ":".
+
 ## 2026-12-11 (the site leaves out shields for the other audience)
 - js/rules.js, js/app.js: before checking a map, a shield the knowledge base or the shield catalogue gives to the other audience is taken out, as the check asks. In the full regression run 1-8 (organization) was refused three times for keeping "Health insurance and accident cover", an individual's shield.
 

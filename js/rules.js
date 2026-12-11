@@ -399,6 +399,28 @@ export class PrescriptionRules {
   }
 
   /**
+   * Mend a subject a smaller model left empty or garbled (":", say), or wrote from the visitor's
+   * side ("My company", "Our school"). An empty one becomes "You" or "Your organization" by the
+   * audience; "My"/"Our" becomes "Your". Any other subject is left for the check.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with the subject mended where that is safe.
+   */
+  static fixSubject(map) {
+    const copy = structuredClone(map);
+    if (!copy || typeof copy !== "object") {
+      return copy;
+    }
+    const subject = String(copy.subject ?? "").trim();
+    if (!/\p{L}/u.test(subject)) {
+      copy.subject = copy.audience === "organization" ? "Your organization" : "You";
+    } else if (/^(?:My|Our)\s+\S/i.test(subject)) {
+      copy.subject = subject.replace(/^(?:My|Our)\s+/i, "Your ");
+    }
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.
