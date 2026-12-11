@@ -241,10 +241,11 @@ export class PrescriptionRules {
     const lists = (Array.isArray(copy?.threats) ? copy.threats : []).concat(Array.isArray(copy?.worst_cases) ? copy.worst_cases : []);
     for (const item of lists) {
       if (item && Array.isArray(item.shields)) {
-        // A shield that is not an object, or has neither a real name nor a summary, stands for nothing.
+        // A shield that is not an object, or lacks a real name or a summary, stands for nothing.
         item.shields = item.shields.filter((shield) => shield && typeof shield === "object"
           && !PrescriptionRules.PLACEHOLDER.test(String(shield.name ?? "").trim())
-          && String(shield.name ?? "").trim() !== "");
+          && String(shield.name ?? "").trim() !== ""
+          && String(shield.summary ?? "").trim() !== "");
       }
     }
     return copy;
@@ -509,7 +510,8 @@ export class PrescriptionRules {
         // A knowledge-base shield always carries the knowledge base's summary: the model may only
         // copy it, so a reworded one gets the exact words back (from the copy at this place).
         const copies = known.get(name);
-        if (copies.some((item) => item.summary === shield.summary)) {
+        // Catalogue shields have no summary of their own: keep the model's.
+        if (copies.some((item) => item.summary === shield.summary) || typeof copies[0].summary !== "string") {
           return shield;
         }
         const match = copies.find((item) => item.at === where) || copies[0];
@@ -525,7 +527,7 @@ export class PrescriptionRules {
       }
       const copies = known.get(base);
       const match = copies.find((item) => item.at === where) || copies[0];
-      return { ...shield, name: base, summary: match.summary };
+      return typeof match.summary === "string" ? { ...shield, name: base, summary: match.summary } : { ...shield, name: base };
     };
     for (const gate of Array.isArray(copy.threats) ? copy.threats : []) {
       if (gate && Array.isArray(gate.shields)) {

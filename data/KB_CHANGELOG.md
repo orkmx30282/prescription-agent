@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (fix: catalogue names no longer wipe the summary)
+- js/rules.js: restoreKbNames (PR #62) wrote the catalogue's summary over the model's when it put back a shield-catalogue name on an unregistered map, but catalogue shields have no summary, so the shield was left with none and the check refused it ("has no name or summary"; 5-5). The model's summary is now kept for catalogue shields. dropPlaceholders also takes out a shield whose summary is empty.
+
 ## 2026-12-12 (one harm named by its severity range is not two outcomes)
 - js/rules.js: the "or" rule for unregistered worst cases now ignores phrases that name one harm by its range of severity ("killed or seriously injured", "death or lasting disability"), as the knowledge base itself writes them. It still catches two different outcomes joined together ("injury or business bankruptcy"). 2-4 (organization, drawn as unregistered) was refused three times for "passengers are killed or seriously injured"; splitting it would only have met the rule that merges worst cases with the same shields.
 
