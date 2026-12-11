@@ -584,3 +584,9 @@ test("empty shields and shields a registered worry cannot have are taken out", (
   const tidy = PrescriptionRules.dropUnknownShields(PrescriptionRules.dropPlaceholders(map));
   assert.deepEqual(tidy.threats[0].shields.map((shield) => shield.name), [kbName]);
 });
+
+test("an unregistered worst case may name one harm by its severity range, but not two outcomes", () => {
+  assert.equal(/\bor\b/i.test(PrescriptionRules.withoutSeverityRange("Passengers are killed or seriously injured (via Gate C1)")), false);
+  assert.equal(/\bor\b/i.test(PrescriptionRules.withoutSeverityRange("Death or lasting disability")), false);
+  assert.equal(/\bor\b/i.test(PrescriptionRules.withoutSeverityRange("Injury or business bankruptcy")), true);
+});

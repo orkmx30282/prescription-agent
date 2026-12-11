@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (one harm named by its severity range is not two outcomes)
+- js/rules.js: the "or" rule for unregistered worst cases now ignores phrases that name one harm by its range of severity ("killed or seriously injured", "death or lasting disability"), as the knowledge base itself writes them. It still catches two different outcomes joined together ("injury or business bankruptcy"). 2-4 (organization, drawn as unregistered) was refused three times for "passengers are killed or seriously injured"; splitting it would only have met the rule that merges worst cases with the same shields.
+
 ## 2026-12-12 (run after PR #62: 81 of 85 — entry routes, dropped brackets, empty and unknown shields)
 - js/rules.js, js/app.js: linkFromKb reads a category's entry_routes ("A1: ... → C2 (...)") when it has no threat_chain; ransomware 9-2 (organization) was refused three times with "No gate leads to Gate C2". restoreKbNames puts back a name that drops the knowledge base's last bracket, such as "(Gate E)" (8-2b). dropPlaceholders also takes out shields with no name or that are not objects (8-2c). dropUnknownShields takes out shields a registered worry cannot have (neither its knowledge-base shields nor catalogue shields); fillMissingShields then adds the knowledge base's own.
 - data/kb_test_cases.json: 5-5 (a power bank in a car) also accepts product_recall and unregistered; Gemma drew an unchecked map for it, which is a fair reading.

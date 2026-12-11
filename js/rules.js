@@ -627,6 +627,20 @@ export class PrescriptionRules {
   }
 
   /**
+   * Remove the ways of naming one harm by its range of severity ("killed or seriously injured",
+   * "death or lasting disability"), which the knowledge base itself uses, so the "or" rule only
+   * catches two different outcomes joined together.
+   *
+   * :param text: A worst case's description.
+   * :return: The text without such phrases.
+   */
+  static withoutSeverityRange(text) {
+    const harm = "(?:killed|kill|die|dies|died|dead|death|deaths|fatal|fatally|drown|drowns|drowned|injured|injury|injuries|hurt|harmed|harm|disabled|disability|maimed|poisoned|sick|ill)";
+    const degree = "(?:(?:seriously|severely|critically|badly|permanently|fatally|lasting|serious|severe|critical|permanent|long-term|lifelong)\\s+)?";
+    return String(text || "").replace(new RegExp(`\\b${degree}${harm}\\s+or\\s+${degree}${harm}\\b`, "gi"), "");
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.
@@ -836,7 +850,7 @@ export class PrescriptionRules {
       }
     }
     (map?.category === PrescriptionRules.UNREGISTERED && Array.isArray(map?.worst_cases) ? map.worst_cases : []).forEach((item, index) => {
-      if (/\bor\b/i.test(String(item?.description || ""))) {
+      if (/\bor\b/i.test(PrescriptionRules.withoutSeverityRange(item?.description))) {
         problems.push(`Worst case ${index + 1} ("${String(item.description).slice(0, 60)}") joins outcomes with "or". Give one realistic outcome per worst case; split it if both are real.`);
       }
     });
