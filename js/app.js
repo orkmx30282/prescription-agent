@@ -197,9 +197,9 @@ export class App {
    * :return: {ok: true, version, gates, shields} or {ok: false, reason, problems}.
    */
   showPrescription(map) {
-    // Smaller models often write a placeholder shield such as "[]" and leave out the links between
-    // gates; drop the one and take the other from the knowledge base.
-    map = PrescriptionRules.linkFromKb(PrescriptionRules.dropPlaceholders(map));
+    // Smaller models often write a placeholder shield such as "[]", leave out the links between
+    // gates and put a worst-case shield at a gate; tidy these from the knowledge base.
+    map = PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(PrescriptionRules.dropPlaceholders(map)));
     const check = PrescriptionRules.check(map);
     if (!check.ok) {
       this.refused += 1;
