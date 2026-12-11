@@ -202,7 +202,7 @@ export class App {
     // shields meant for the other audience; tidy these from the knowledge base.
     map = PrescriptionRules.dropOtherAudience(PrescriptionRules.dropPlaceholders(PrescriptionRules.restoreKbNames(PrescriptionRules.fixSubject(map))));
     map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(map)));
-    map = PrescriptionRules.mergeWorstCases(map);
+    map = PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(map));
     const check = PrescriptionRules.check(map);
     if (!check.ok) {
       this.refused += 1;

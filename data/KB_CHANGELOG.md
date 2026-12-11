@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (after the full run: 94 of 119 — left-out shields, unregistered links, false refusals)
+- The full regression run passed 94 of 119; 16 of the 25 failures were already handled by PR #55–#61. For the rest:
+- js/rules.js, js/app.js: fillMissingShields adds the knowledge-base shields a model left out (for this audience, on a drawn route), at their gate or under the worst cases, by the check's own test. "Leaves out the knowledge base's shields" was the most common refusal in the details log, also in passed cases. With every shield removed, all full maps whose category fits the audience pass the check after filling.
+- "No shield available" and similar phrases count as placeholder shields.
+- linkFromKb also links an unregistered map's gates by level; restoreKbNames puts back shield-catalogue names for unregistered maps, and now also matches names that differ only in short linking words ("home and work" for "home and at work"; no clashes in any category or in the catalogue).
+- prescription_map.hocon / .network.json: the medical line says staff off sick at once (outbreak_business), a child's social media or game habits (child_social_media) and savings running out (cost_of_living) are not medical or financial advice. Gemma refused 7-1, child-sm-1 and 13-1 as medical or financial. Each call now sends 15,264 characters (budget 16,000).
+
 ## 2026-12-11 (knowledge-base summaries and gate shields at the wrong gate)
 - js/rules.js: restoreKbNames now gives every knowledge-base shield the knowledge base's exact summary (the model may only copy it), and placeShieldsFromKb moves a gate's shield found at another gate to its own gate when the map draws it. In the full regression run 13-2 (individual) was refused three times for an unemployment-benefit shield placed at Gate A1 (its home is Gate B) with a reworded summary.
 
