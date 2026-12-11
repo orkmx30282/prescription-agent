@@ -424,3 +424,12 @@ test("a gate's shield put under the worst cases goes back to its gate", () => {
   assert.deepEqual(placed.threats[0].shields.map((item) => item.name), [shield.name]);
   assert.deepEqual(placed.worst_cases[0].shields, []);
 });
+
+test("a shield for a gate the map leaves out is taken out; with that gate drawn it stays", () => {
+  const gate = PrescriptionRules.getCategory("traffic_accident").gates.find((item) => item.gate.startsWith("Gate C1:"));
+  const shield = { name: gate.shields[0].name, summary: gate.shields[0].summary };
+  const without = { category: "traffic_accident", threats: [{ id: "Gate C1", shields: [shield] }] };
+  assert.deepEqual(PrescriptionRules.dropOffRoute(without).threats[0].shields, []);
+  const withGate = { category: "traffic_accident", threats: [{ id: "Gate C1", shields: [shield] }, { id: "Gate D1", shields: [] }] };
+  assert.equal(PrescriptionRules.dropOffRoute(withGate).threats[0].shields.length, 1);
+});

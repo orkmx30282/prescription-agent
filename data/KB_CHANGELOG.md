@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (the site leaves out shields for undrawn gates)
+- js/rules.js, js/app.js: before checking a map, a knowledge-base shield that protects only gates the map does not draw is taken out, as the check itself asks ("leave this shield out if the worry does not take that route"). In the full regression run this refused 1-5, 1-6 and 2-1 (individual) three times each. The rule for finding a shield's gates is now one method (shieldTargets) shared with the check.
+
 ## 2026-12-11 (the site puts misplaced shields back)
 - js/rules.js, js/app.js: before checking a map, a shield the knowledge base keeps only under the worst cases (insurance, public assistance) that the model put at a gate is moved to the worst case after that gate (one is made if none is drawn); a gate's shield put under the worst cases goes back to its gate when the map draws it. The regression runs refused 1-1 (individual) and 3-3 (organization) three times each for this.
 
