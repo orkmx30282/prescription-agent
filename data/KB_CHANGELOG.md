@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-11 (the site puts misplaced shields back)
+- js/rules.js, js/app.js: before checking a map, a shield the knowledge base keeps only under the worst cases (insurance, public assistance) that the model put at a gate is moved to the worst case after that gate (one is made if none is drawn); a gate's shield put under the worst cases goes back to its gate when the map draws it. The regression runs refused 1-1 (individual) and 3-3 (organization) three times each for this.
+
 ## 2026-12-10 (answers have a length limit)
 - runtime/llm.js: every model request now sets max_tokens to 8192. The "hang" in the regression run was not silence: OpenRouter's log shows one Gemma answer of 70,110 tokens, a model repeating itself for about ten minutes. A full map needs a few thousand tokens, so the limit only stops runaway answers.
 

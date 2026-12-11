@@ -248,6 +248,78 @@ export class PrescriptionRules {
   }
 
   /**
+   * Put knowledge-base shields where the knowledge base keeps them. Smaller models often put a
+   * worst-case shield (insurance, say) at the final gate, or a gate's shield under the worst cases.
+   * Only shields whose every knowledge-base copy sits at one kind of place are moved: a worst-case
+   * shield goes to the worst case that comes after its gate, and a gate shield goes back to its
+   * gate when the map draws it.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with misplaced shields moved.
+   */
+  static placeShieldsFromKb(map) {
+    const copy = structuredClone(map);
+    if (!KB.categories[copy?.category] || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const known = PrescriptionRules.knownShields(copy.category);
+    const name = (shield) => String(shield?.name ?? "").trim();
+    const has = (list, shield) => list.some((other) => name(other) === name(shield));
+    if (!Array.isArray(copy.worst_cases)) {
+      copy.worst_cases = [];
+    }
+    for (const gate of copy.threats) {
+      if (!gate || !Array.isArray(gate.shields)) {
+        continue;
+      }
+      const id = String(gate.id || "").trim();
+      gate.shields = gate.shields.filter((shield) => {
+        const matches = known.get(name(shield)) || [];
+        if (!matches.length || !matches.every((item) => item.at === "worst")) {
+          return true;
+        }
+        const via = String(matches.find((item) => item.via)?.via || "").match(/Gate [A-Z][0-9]*/)?.[0];
+        let target = copy.worst_cases.find((worst) => String(worst?.description || "").includes(`(via ${id})`))
+          || (via && copy.worst_cases.find((worst) => String(worst?.description || "").includes(`(via ${via})`)))
+          || (copy.worst_cases.length === 1 ? copy.worst_cases[0] : null);
+        if (!target) {
+          target = { description: `${String(gate.description || id).trim()} (via ${id})`, shields: [] };
+          copy.worst_cases.push(target);
+        }
+        if (!Array.isArray(target.shields)) {
+          target.shields = [];
+        }
+        if (!has(target.shields, shield)) {
+          target.shields.push(shield);
+        }
+        return false;
+      });
+    }
+    const drawn = new Map(copy.threats.filter(Boolean).map((gate) => [String(gate.id || "").trim(), gate]));
+    for (const worst of copy.worst_cases) {
+      if (!worst || !Array.isArray(worst.shields)) {
+        continue;
+      }
+      worst.shields = worst.shields.filter((shield) => {
+        const matches = known.get(name(shield)) || [];
+        const homes = [...new Set(matches.map((item) => item.at))];
+        if (homes.length !== 1 || homes[0] === "worst" || !drawn.has(homes[0])) {
+          return true;
+        }
+        const gate = drawn.get(homes[0]);
+        if (!Array.isArray(gate.shields)) {
+          gate.shields = [];
+        }
+        if (!has(gate.shields, shield)) {
+          gate.shields.push(shield);
+        }
+        return false;
+      });
+    }
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.

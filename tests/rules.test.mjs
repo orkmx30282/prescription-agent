@@ -390,3 +390,37 @@ test("placeholder shields such as \"[]\" are taken out, real ones stay", () => {
   assert.deepEqual(tidy.threats[0].shields.map((shield) => shield.name), ["Smoke alarms"]);
   assert.deepEqual(tidy.worst_cases[0].shields, []);
 });
+
+test("a worst-case shield put at a gate is moved to the worst case after that gate", () => {
+  const insurance = PrescriptionRules.knownShields("earthquake_collapse").get("Public disaster assistance (US: FEMA Individual Assistance)")[0];
+  const shield = { name: insurance.name, summary: insurance.summary, type: insurance.type };
+  const map = {
+    category: "earthquake_collapse",
+    threats: [{ id: "Gate D", description: "Loss of life", shields: [shield] }],
+    worst_cases: [{ description: "Loss of life (via Gate D)", shields: [] }],
+  };
+  const placed = PrescriptionRules.placeShieldsFromKb(map);
+  assert.deepEqual(placed.threats[0].shields, []);
+  assert.deepEqual(placed.worst_cases[0].shields.map((item) => item.name), [shield.name]);
+});
+
+test("with no worst case drawn, one is made for the gate the shield was at", () => {
+  const insurance = PrescriptionRules.knownShields("earthquake_collapse").get("Public disaster assistance (US: FEMA Individual Assistance)")[0];
+  const map = { category: "earthquake_collapse", threats: [{ id: "Gate D", description: "Loss of life", shields: [{ name: insurance.name, summary: insurance.summary }] }] };
+  const placed = PrescriptionRules.placeShieldsFromKb(map);
+  assert.equal(placed.worst_cases.length, 1);
+  assert.equal(placed.worst_cases[0].description, "Loss of life (via Gate D)");
+});
+
+test("a gate's shield put under the worst cases goes back to its gate", () => {
+  const gate = PrescriptionRules.getCategory("earthquake_collapse").gates.find((item) => item.gate.startsWith("Gate A:"));
+  const shield = { name: gate.shields[0].name, summary: gate.shields[0].summary };
+  const map = {
+    category: "earthquake_collapse",
+    threats: [{ id: "Gate A", description: "x", shields: [] }],
+    worst_cases: [{ description: "y (via Gate D)", shields: [shield] }],
+  };
+  const placed = PrescriptionRules.placeShieldsFromKb(map);
+  assert.deepEqual(placed.threats[0].shields.map((item) => item.name), [shield.name]);
+  assert.deepEqual(placed.worst_cases[0].shields, []);
+});
