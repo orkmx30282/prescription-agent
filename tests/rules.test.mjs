@@ -590,3 +590,13 @@ test("an unregistered worst case may name one harm by its severity range, but no
   assert.equal(/\bor\b/i.test(PrescriptionRules.withoutSeverityRange("Death or lasting disability")), false);
   assert.equal(/\bor\b/i.test(PrescriptionRules.withoutSeverityRange("Injury or business bankruptcy")), true);
 });
+
+test("putting back a catalogue name keeps the model's summary; a shield with no summary is taken out", () => {
+  const map = { category: "unregistered", threats: [{ id: "Gate A", shields: [
+    { name: "An emergency kit with water, food and medicines at home and work", summary: "Supplies last while shops are shut." },
+    { name: "An emergency kit with water, food and medicines at home and at work", summary: "Kept as it is." },
+  ] }], worst_cases: [{ description: "x", shields: [{ name: "Something", summary: "" }] }] };
+  const tidy = PrescriptionRules.dropPlaceholders(PrescriptionRules.restoreKbNames(map));
+  assert.deepEqual(tidy.threats[0].shields.map((shield) => shield.summary), ["Supplies last while shops are shut.", "Kept as it is."]);
+  assert.deepEqual(tidy.worst_cases[0].shields, []);
+});
