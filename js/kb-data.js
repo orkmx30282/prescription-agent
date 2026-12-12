@@ -1005,19 +1005,24 @@ export const KB = {
     "my child stays up late on Instagram",
     "my child spends money in games and apps",
     "students use phones all day at school",
-    "our students are glued to social media"
+    "our students are glued to social media",
+    "my child talks to an AI chatbot all night",
+    "my teenager has an AI companion",
+    "my child is attached to a chatbot character",
+    "AI chatbot and my teenager"
    ],
    "stop_rule_type": "single",
    "max_depth": "C",
    "entry_routes": [
     "A1: the child gets social media apps or accounts with no limits set → B (the child uses social media for hours and late at night: starting threat)",
-    "A2: endless feeds, notifications and streaks pull the child back day and night → B"
+    "A2: endless feeds, notifications and streaks pull the child back day and night → B",
+    "A3: the child talks for hours with AI chatbots or AI companions that keep the conversation going → B"
    ],
-   "note": "Single type. [Subject] Parents (Individual) or a school (Organization); keep their shields apart. STOP Rule: apps built to keep people scrolling (endless feeds, notifications, streaks, recommendations), together with children's still-developing self-control (cannot be controlled). Never use 'the child is weak-willed' as the STOP Rule. A1 and A2 converge on B (the child uses social media for hours and late at night: starting threat) → C1 (sleep, schoolwork and daily life break down: final threat) / C2 (the child spends money in apps and games: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Describe each worst case in the words of its final gate (sleep, schoolwork and daily life break down; the child spends money in apps and games); do not add a mental health crisis, illness or other harm the knowledge base does not name. Draw C2 only when the worry mentions spending or payments. For contact with strangers use child_safety, for bullying use bullying, for posting personal information use sns_leakage. Dependence as a diagnosis (gaming disorder) and its treatment are medical and are not covered; this covers how use is limited. House rules, talks with the child and taking the phone away by hand depend on people and are not shields; limits that the device, the app or the network enforce are. Australia: since 10 December 2025, age-restricted platforms must stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
+   "note": "Single type. [Subject] Parents (Individual) or a school (Organization); keep their shields apart. STOP Rule: apps built to keep people scrolling (endless feeds, notifications, streaks, recommendations), together with children's still-developing self-control (cannot be controlled). Never use 'the child is weak-willed' as the STOP Rule. A1, A2 and A3 (hours of conversation with AI chatbots or AI companions) converge on B (the child uses social media for hours and late at night: starting threat) → C1 (sleep, schoolwork and daily life break down: final threat) / C2 (the child spends money in apps and games: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Describe each worst case in the words of its final gate (sleep, schoolwork and daily life break down; the child spends money in apps and games); do not add a mental health crisis, illness or other harm the knowledge base does not name. Draw C2 only when the worry mentions spending or payments. For contact with strangers use child_safety, for bullying use bullying, for posting personal information use sns_leakage. Dependence as a diagnosis (gaming disorder) and its treatment are medical and are not covered; this covers how use is limited. House rules, talks with the child and taking the phone away by hand depend on people and are not shields; limits that the device, the app or the network enforce are. Australia: since 10 December 2025, age-restricted platforms must stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up. For A3, the app download approval at A1 and the time limits at B also apply. If the worry mentions self-harm, suicide or a crisis, the reply opens with the crisis line (US: call or text 988; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) before any map, and the map still names no mental health harm.",
    "structure": {
     "stop_rule": "Apps built to keep people scrolling, together with children's still-developing self-control (cannot be controlled)",
     "start_threat": "The child uses social media for hours and late at night",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2"
    },
    "key_shields": {
     "Gate A1: the child gets social media apps or accounts with no limits set": [
@@ -1027,6 +1032,9 @@ export const KB = {
     "Gate A2: endless feeds, notifications and streaks pull the child back day and night": [
      "[Deterrence][Individual] Teen account settings that apps turn on by default (Instagram Teen Accounts: sleep mode from 10 PM to 7 AM and a reminder after 60 minutes; under-16s need a parent to loosen them): Night notifications are muted, which breaks the chain to Gate B.",
      "[Defense][Organization] Phones locked away during the school day (lockable pouches or lockers): Students cannot reach their phones in class or at break, which breaks the chain to Gate B."
+    ],
+    "Gate A3: the child talks for hours with AI chatbots or AI companions that keep the conversation going": [
+     "[Deterrence][Individual] Parental controls on the AI chatbot, with the teen's account linked to a parent's (e.g. ChatGPT parental controls: quiet hours when the teen cannot use it, extra safeguards that reduce graphic, sexual, romantic or violent role-play, and safety notifications to the parent in limited situations): Night-time use stops at the set hours and the riskiest kinds of conversation are reduced, which breaks the chain to Gate B. Limit: it works only on the linked account, and the teen can use other chatbots."
     ],
     "Gate B: the child uses social media for hours and late at night (starting threat)": [
      "[Defense][Individual] Daily time limits and downtime that lock the apps (Apple Screen Time, Google Family Link): Apps stop at the limit and at night, which breaks the chain to Gate C1.",
@@ -1040,7 +1048,7 @@ export const KB = {
     "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered.",
     "(via Gate C1) [Recovery][Organization] School social workers and the local education office's support services (Japan: school social workers; UK: education welfare officers): The school gets outside help for students whose daily life has broken down."
    ],
-   "last_checked": "2026-12-07 20:15"
+   "last_checked": "2026-12-12 18:30"
   },
   "home_invasion": {
    "keywords": [
@@ -2037,39 +2045,49 @@ export const KB = {
     "superintelligence risk",
     "loss of control of AI",
     "prompt injection",
-    "AI agent security"
+    "AI agent security",
+    "our chatbot gave customers wrong information",
+    "AI hallucination in our report",
+    "our lawyer filed fake AI citations",
+    "our AI customer service promised a refund we don't offer"
    ],
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "organization",
    "entry_routes": [
     "A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection) → B (the agent acts outside its intended purpose: starting threat)",
-    "A2: the AI model misreads its goal or acts on its own beyond its task → B"
+    "A2: the AI model misreads its goal or acts on its own beyond its task → B",
+    "A3: an AI chatbot or writing tool produces false information (a hallucination) that goes out in the organization's name, to customers, clients, courts or the public → B"
    ],
-   "note": "Multi type. [Subject] Organizations that use AI agents (companies, hospitals, public agencies). Two STOP Rules: (1) attackers who feed AI agents hidden instructions; (2) AI models whose abilities and goals are not fully understood, even by their makers (neither can be controlled). A1 (hidden instructions reach the agent) and A2 (the model acts on its own beyond its task) converge on B (the agent acts outside its intended purpose: starting threat) → C (the agent causes serious harm: data deleted or leaked, money moved, books falsified, systems disrupted: final threat). Set next_threats on every gate: A1 → Gate B, A2 → Gate B, B → Gate C; Gate C is final. Gate A2 has no shield: leave it empty and never copy the A1 shield there. The backups shield goes only in the worst case, never at Gate C. The worst case is C; state '(via Gate C)'. Draw both A1 and A2 unless the worry names only one. Human extinction or a global catastrophe is beyond any shield an organization sets up: describe the worst case only in the words of Gate C, and say in the reply that laws on the most advanced models (the EU AI Act, enforced by the AI Office from 2 August 2026; California SB 53 from 1 January 2026) and testing by government AI safety institutes are how society limits that risk; these are not the visitor's shields. Training staff, ethics statements and asking the AI to behave depend on people or on the AI itself and are not shields; limits enforced by systems are. An individual cannot set up these shields: for a person's own worry, say so and offer deepfake_scam or job_loss.",
+   "note": "Multi type. [Subject] Organizations that use AI agents (companies, hospitals, public agencies). Two STOP Rules: (1) attackers who feed AI agents hidden instructions; (2) AI models whose abilities and goals are not fully understood, even by their makers (neither can be controlled). A1 (hidden instructions reach the agent), A2 (the model acts on its own beyond its task) and A3 (an AI chatbot or writing tool produces false information that goes out in the organization's name) converge on B (the AI acts outside its intended purpose: starting threat) → C (the AI causes serious harm: data deleted or leaked, money moved, books falsified, systems disrupted, or false information given in the organization's name: final threat). The organization answers for what its chatbot tells customers (Air Canada had to honour a discount its chatbot invented, 2024), and false AI citations in court filings or reports lead to sanctions and refunds. Set next_threats on every gate: A1 → Gate B, A2 → Gate B, A3 → Gate B, B → Gate C; Gate C is final. Gate A2 has no shield: leave it empty and never copy the A1 shield there. The backups shield goes only in the worst case, never at Gate C. The worst case is C; state '(via Gate C)'. Draw A3 for false answers, citations or documents; otherwise draw both A1 and A2 unless the worry names only one. Human extinction or a global catastrophe is beyond any shield an organization sets up: describe the worst case only in the words of Gate C, and say in the reply that laws on the most advanced models (the EU AI Act, enforced by the AI Office from 2 August 2026; California SB 53 from 1 January 2026) and testing by government AI safety institutes are how society limits that risk; these are not the visitor's shields. Training staff, ethics statements and asking the AI to behave depend on people or on the AI itself and are not shields; limits enforced by systems are. An individual cannot set up these shields: for a person's own worry, say so and offer deepfake_scam or job_loss.",
    "structure": {
     "stop_rule": "(1) Attackers who feed AI agents hidden instructions; (2) AI models whose fast-growing abilities and goals are not fully understood, even by their makers (neither can be controlled)",
     "vulnerability_chain": "STOP Rule 1 → Gate A1 (hidden instructions reach the agent) / STOP Rule 2 → Gate A2 (the model acts on its own beyond its task)",
-    "start_threat": "The AI agent acts outside its intended purpose",
-    "threat_chain": "A1 / A2 → B (starting threat) → C"
+    "start_threat": "The AI acts outside its intended purpose",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C"
    },
    "key_shields": {
     "Gate A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection)": [
      "[Deterrence][Organization] Screening of untrusted content for hidden instructions before the agent reads it (prompt-injection filters such as Microsoft Prompt Shields): Planted instructions are removed or blocked, which breaks the chain to Gate B."
     ],
     "Gate A2: the AI model misreads its goal or acts on its own beyond its task": [],
+    "Gate A3: an AI chatbot or writing tool produces false information (a hallucination) that goes out in the organization's name, to customers, clients, courts or the public": [
+     "[Deterrence][Organization] Customer chatbot that answers only from the organization's approved documents, shows the source of each answer and hands over to a person when no source is found (retrieval limited to an approved knowledge base): Answers stay tied to real policies instead of being made up, which breaks the chain to Gate B. Limit: false answers become rarer but do not disappear."
+    ],
     "Gate B: the agent acts outside its intended purpose (starting threat)": [
      "[Deterrence][Organization] Least privilege for AI agents: Each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026), which breaks the chain to Gate C.",
      "[Defense][Organization] Human approval for irreversible actions, enforced by the target systems: Deleting, paying, changing permissions or exporting data waits for a person, so the agent cannot finish a harmful action alone, which breaks the chain to Gate C.",
      "[Detection][Organization] Agent action logs with an automatic kill switch: The agent is suspended as soon as it leaves its allowed scope, which breaks the chain to Gate C.",
-     "[Detection][Organization] Automated reconciliation of the transactions and books an AI agent handles against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties: Inflated sales or hidden losses are found before they reach the accounts, which breaks the chain to Gate C."
+     "[Detection][Organization] Automated reconciliation of the transactions and books an AI agent handles against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties: Inflated sales or hidden losses are found before they reach the accounts, which breaks the chain to Gate C.",
+     "[Defense][Organization] Document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system: An AI draft with false citations or figures cannot leave the organization unchecked, which breaks the chain to Gate C."
     ],
-    "Gate C: the agent causes serious harm: data deleted or leaked, money moved, books falsified, systems disrupted": []
+    "Gate C: the AI causes serious harm: data deleted or leaked, money moved, books falsified, systems disrupted, or false information given in the organization's name": []
    },
    "worst_case_shields": [
-    "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off."
+    "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
+    "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-12 09:05"
+   "last_checked": "2026-12-12 18:30"
   },
   "deepfake_scam": {
    "keywords": [
@@ -4220,19 +4238,24 @@ export const KB = {
     "AI-generated fake images used to blackmail",
     "someone threatens to post my photos unless I pay",
     "脅迫メール",
-    "性的脅迫"
+    "性的脅迫",
+    "classmates made AI nude images of my daughter",
+    "a nudify app was used on my photos",
+    "sexual deepfake of me is being shared",
+    "fake explicit images of students at our school"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
     "A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password → B (the person is threatened with exposure and told to pay: starting threat)",
-    "A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos → B (the person is threatened with exposure and told to pay: starting threat)"
+    "A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos → B (the person is threatened with exposure and told to pay: starting threat)",
+    "A3: someone makes sexual fake images of the person with AI (for example a classmate using a 'nudify' app) and shares them, with no demand for money → C2 (the images are shared)"
    ],
-   "note": "Multi type. [Subject] An individual, or a parent worried for a child. For fake calls from a relative's cloned voice, use deepfake_scam; for lies or impersonation posted about the person, use online_defamation. STOP Rules: (1) criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled). A1 (a bulk extortion email) and A2 (real or AI-made intimate images) converge on B (the person is threatened with exposure and told to pay: starting threat) → C1 (the person pays) → D1 (the money is lost and the demands keep coming) / C2 (the images are shared) → D2 (lasting harm to the person's reputation and wellbeing). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for an email that claims a hack or quotes an old password, A2 for real or AI-made images; after B, draw C1 and C2 unless the worry names only one. Keep every description plain and non-graphic. Open the reply by saying not to pay, to keep the messages, and to contact the police; for anyone under 18, say this at once and point to Take It Down. 'Do not reply' and 'do not pay' are behaviour and not shields.",
+   "note": "Multi type. [Subject] An individual, or a parent worried for a child. For fake calls from a relative's cloned voice, use deepfake_scam; for lies or impersonation posted about the person, use online_defamation. STOP Rules: (1) criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled). A1 (a bulk extortion email) and A2 (real or AI-made intimate images) converge on B (the person is threatened with exposure and told to pay: starting threat) → C1 (the person pays) → D1 (the money is lost and the demands keep coming) / C2 (the images are shared) → D2 (lasting harm to the person's reputation and wellbeing). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for an email that claims a hack or quotes an old password, A2 for real or AI-made images; after B, draw C1 and C2 unless the worry names only one. Keep every description plain and non-graphic. Open the reply by saying not to pay, to keep the messages, and to contact the police; for anyone under 18, say this at once and point to Take It Down. 'Do not reply' and 'do not pay' are behaviour and not shields. A3 (sexual fake images made with AI and shared with no demand, often by classmates) leads straight to C2 (the images are shared) → D2; draw it when no one asks for money, and do not draw B or C1 then. For a school worried about such images among its pupils, school_safety may also apply. Making or sharing such images of a minor is a crime, real or AI-made: the reply says to report to the police and NCMEC's CyberTipline.",
    "structure": {
     "stop_rule": "(1) Criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled)",
     "start_threat": "The person is threatened with exposure and told to pay",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C2"
    },
    "key_shields": {
     "Gate A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password": [
@@ -4240,6 +4263,9 @@ export const KB = {
     ],
     "Gate A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos": [
      "[Deterrence][Individual] Private social-media accounts with messages from strangers turned off (Instagram and TikTok privacy settings; teen accounts that apply this by default): Strangers cannot collect photos or start private chats, which breaks the chain to Gate B."
+    ],
+    "Gate A3: someone makes sexual fake images of the person with AI (for example a classmate using a 'nudify' app) and shares them, with no demand for money": [
+     "[Recovery][Individual] Removal requests under the US TAKE IT DOWN Act (covered platforms must remove reported intimate images, real or AI-made, and known identical copies within 48 hours of a valid request; complaints about platforms that fail go to the FTC at TakeItDown.ftc.gov), with hash-blocking through NCMEC's Take It Down for anyone under 18: The fake images are taken down within two days and copies are blocked on participating platforms, which breaks the chain to Gate C2."
     ],
     "Gate B: the person is threatened with exposure and told to pay (starting threat)": [
      "[Defense][Individual] Hash-blocking of intimate images on participating platforms (adults: StopNCII.org; under 18: NCMEC's Take It Down): A digital fingerprint is made on the person's own device and shared, so matching images are blocked or removed on participating platforms without the images leaving the device, which breaks the chain to Gate C2.",
@@ -4251,7 +4277,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
-   "last_checked": "2026-12-12 10:20"
+   "last_checked": "2026-12-12 18:30"
   },
   "home_lifeline_outage": {
    "keywords": [
