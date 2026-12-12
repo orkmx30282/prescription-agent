@@ -4311,7 +4311,9 @@ export const KB = {
     "my broker went bankrupt",
     "assets held at a broker",
     "暗号資産の流出",
-    "量子コンピュータ 暗号解読"
+    "量子コンピュータ 暗号解読",
+    "a prediction market platform was hacked",
+    "my funds are stuck on a prediction market that collapsed"
    ],
    "stop_rule_type": "multi",
    "max_depth": "C",
@@ -4321,7 +4323,7 @@ export const KB = {
     "A2: a crypto exchange or broker fails or misuses customers' assets → B1",
     "A3: in the future, quantum computers work out private keys from public keys visible on the blockchain → B2 (coins in the person's own wallet are moved by an attacker)"
    ],
-   "note": "Multi type. [Subject] An individual who holds crypto assets or securities. For someone who logs into the person's own account, use account_takeover; for fake investment schemes, use sns_investment_fraud. Falling prices are investment risk and are not this category. STOP Rules: attackers who break into exchanges and brokers; providers that fail or misuse customers' assets; and quantum computers that may in future break the signatures that protect crypto wallets (cannot be controlled). A1 (the provider is hacked) and A2 (the provider fails or misuses assets) → B1 (assets held by the provider are stolen or frozen: starting threat) → C (the person's savings are lost). A3 (quantum computers work out private keys from public keys visible on the blockchain) → B2 (coins in the person's own wallet are moved by an attacker) → C. The worst case is C; state '(via Gate C)'. Draw A1 for a hack, A2 for a failure, A3 only when quantum computers or code-breaking are named. For A3, say calmly that no quantum computer can do this yet (2026): estimates of the machine needed have fallen, but it is still far larger than any that exists, and wallet and network developers are preparing post-quantum signatures.",
+   "note": "Multi type. [Subject] An individual who holds crypto assets or securities. For someone who logs into the person's own account, use account_takeover; for fake investment schemes, use sns_investment_fraud. Falling prices are investment risk and are not this category. STOP Rules: attackers who break into exchanges and brokers; providers that fail or misuse customers' assets; and quantum computers that may in future break the signatures that protect crypto wallets (cannot be controlled). A1 (the provider is hacked) and A2 (the provider fails or misuses assets) → B1 (assets held by the provider are stolen or frozen: starting threat) → C (the person's savings are lost). A3 (quantum computers work out private keys from public keys visible on the blockchain) → B2 (coins in the person's own wallet are moved by an attacker) → C. The worst case is C; state '(via Gate C)'. Draw A1 for a hack, A2 for a failure, A3 only when quantum computers or code-breaking are named. For A3, say calmly that no quantum computer can do this yet (2026): estimates of the machine needed have fallen, but it is still far larger than any that exists, and wallet and network developers are preparing post-quantum signatures. Money held at a prediction market platform that is hacked or fails counts here (A1 or A2). Losses from price moves or from the bets themselves are speculative_loss.",
    "structure": {
     "stop_rule": "Attackers who break into exchanges and brokers, providers that fail or misuse customers' assets, and quantum computers that may in future break the signatures protecting crypto wallets (cannot be controlled)",
     "start_threat": "Assets held by the provider are stolen or frozen",
@@ -4345,7 +4347,54 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Investor protection funds for securities brokers (Japan: the Japan Investor Protection Fund, up to 10 million yen per person when a failed broker cannot return segregated assets; US: SIPC): Securities a failed broker cannot return are paid for up to the limit; crypto assets have no such fund."
    ],
-   "last_checked": "2026-12-12 13:10"
+   "last_checked": "2026-12-12 18:00"
+  },
+  "speculative_loss": {
+   "keywords": [
+    "prediction market losses",
+    "losing money on Kalshi",
+    "losing money on Polymarket",
+    "sports betting losses",
+    "my son bets on prediction markets",
+    "betting app losses",
+    "crypto leverage liquidated",
+    "margin call wiped out my account",
+    "lost my savings day trading",
+    "gambling with my savings",
+    "chasing losses",
+    "borrowing money to keep trading"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a sharp price move hits a leveraged or margin position (crypto futures, margin trading, options) → B (losses grow beyond what the person can afford: starting threat)",
+    "A2: losses build up on prediction markets, sports betting or speculative trading apps that are open around the clock → B"
+   ],
+   "note": "Multi type. [Subject] An individual (or a family member worried about one). For a hacked or failed exchange or prediction market platform, use crypto_asset_loss; for a scam that only pretends to be an investment, use sns_investment_fraud. STOP Rules: sharp, unpredictable price swings in crypto and other markets, and the uncertain outcomes of events on prediction markets and betting apps, which are open around the clock (cannot be controlled). Never use 'greed', 'weak will' or 'poor judgment' as the STOP Rule, and never blame the person. A1 (a price move hits a leveraged or margin position) and A2 (losses build up on prediction markets, betting or trading apps) converge on B (losses grow beyond what the person can afford: starting threat) → C (savings and money for living costs are used up, or money is borrowed to keep going) → D (debt and the household's finances collapse). The worst case is D; state '(via Gate D)'. Gate C stays empty. This category does not judge whether to invest, trade or bet and gives no investment advice: it cuts the chain from losses to the household's living money. Stop-loss orders placed trade by trade, budgets kept in the head and 'deciding to stop' depend on the person's judgment each time and are not shields; limits, blocks and exclusions that hold once set are. When the worry suggests a gambling problem, the reply mentions the national problem-gambling helpline (US: 1-800-GAMBLER; UK: the National Gambling Helpline; Australia: 1800 858 858); treatment itself is medical and is not covered.",
+   "structure": {
+    "stop_rule": "Sharp, unpredictable price swings in crypto and other markets, and the uncertain outcomes of events on prediction markets and betting apps, which are open around the clock (cannot be controlled)",
+    "start_threat": "Losses grow beyond what the person can afford",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: a sharp price move hits a leveraged or margin position (crypto futures, margin trading, options)": [
+     "[Deterrence][Individual] Brokerage and exchange accounts kept as cash accounts, with margin, futures and options trading not enabled: A price move can only cost money already in the account, never more, and a position is never closed out by a margin call, which breaks the chain to Gate B."
+    ],
+    "Gate A2: losses build up on prediction markets, sports betting or speculative trading apps that are open around the clock": [
+     "[Defense][Individual] Deposit limits set in each prediction market or betting app (e.g. Kalshi monthly deposit limits; Polymarket daily, weekly or monthly caps for US users, which can be lowered at once but not raised at once): No more than the set amount can go in, however the bets go, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Self-exclusion across platforms (US: each platform's self-exclusion and SelfExclude.io for participating prediction markets; UK: GAMSTOP for licensed online gambling; Australia: BetStop, from 3 months to a lifetime, which cannot be shortened): The person cannot open an account or place a bet with the covered providers for the chosen period, which breaks the chain to Gate B. Limit: providers outside the scheme, and unlicensed offshore sites, are not covered."
+    ],
+    "Gate B: losses grow beyond what the person can afford (starting threat)": [
+     "[Deterrence][Individual] Gambling block on bank cards (UK: offered in the apps of many banks, e.g. Barclays, Halifax and RBS; Australia: e.g. Westpac and ANZ; US: some card issuers, e.g. Revolut's US card control): Card payments coded as gambling are refused, so living money in that account cannot be sent to betting sites, which breaks the chain to Gate C. Limit: it covers card payments only, not every transfer, wallet or crypto deposit.",
+     "[Defense][Individual] Pay split automatically on payday into a separate bills and savings account that no trading or betting account is linked to: Rent, bills and savings are set aside before any money reaches the spending account, which breaks the chain to Gate C."
+    ],
+    "Gate C: savings and money for living costs are used up, or money is borrowed to keep going": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (US: non-profit credit counselling through NFCC members; UK: free debt advice and the Breathing Space scheme, which pauses most creditor action for 60 days; Australia: the National Debt Helpline): Debts are reorganised and creditors are held off while a plan is made, so the household is not ruined."
+   ],
+   "last_checked": "2026-12-12 18:00"
   },
   "file_sharing_claim": {
    "keywords": [

@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (new category speculative_loss)
+- speculative_loss (new, individuals): a sharp price move hits a leveraged or margin position (A1), or losses build up on prediction markets, sports betting or trading apps (A2) → B (losses grow beyond what the person can afford) → C (living money used up or borrowed) → D (household finances collapse). The STOP Rule is the markets' swings and the uncertain outcomes, never the person's judgment; the category gives no investment advice. Shields: cash accounts without margin, futures or options; deposit limits in each app (Kalshi, Polymarket); self-exclusion (SelfExclude.io for participating prediction markets, GAMSTOP, BetStop); bank card gambling blocks (card payments only); pay split into a bills account no trading account is linked to. Worst case: free debt advice and Breathing Space. The reply mentions problem-gambling helplines; treatment is medical. crypto_asset_loss covers a hacked or failed prediction market platform. Sources: Kalshi Responsible Trading Hub and help pages; reports of Polymarket's US deposit limits and self-exclusion; ACMA (BetStop); UK Gambling Commission (bank blocks); a news report on Delphi Digital's 2027 outlook (prediction markets and young Americans).
+- 82 non-medical categories; new cases us-prediction-market, crypto-leverage, us-prediction-hack (215 cases).
+
 ## 2026-12-12 (first results of the targeted run)
 - 1-4 (individual, a house below a slope after typhoon landslides) drew landslide, which is now the right category; it is added to the expected list.
 - 5-5 (individual, a power bank and power station kept in the car) drew vehicle_fire. vehicle_fire A1 now names battery devices carried in the vehicle, with a shield: certified power banks and power stations with battery protection (US: UL 2056, UL 2743; Japan: PSE), registered for recalls. vehicle_fire is added to the expected list.

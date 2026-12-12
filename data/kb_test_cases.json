@@ -1976,6 +1976,33 @@
     "car_theft"
    ],
    "case_ja": "2026年12月報道:足立区の住宅から盗まれたランドクルーザーが千葉県内のヤードで翌日に分解され、海外へ輸出された可能性"
+  },
+  {
+   "id": "us-prediction-market",
+   "audience": "individual",
+   "input": "My 24-year-old son has lost thousands on Kalshi and Polymarket betting on sports and elections. I worry he will lose his savings.",
+   "expect": [
+    "speculative_loss"
+   ],
+   "case_ja": "米国:予測市場(カルシ・ポリマーケット)の取引高が過去最高に。住宅難やAIによる雇用不安を背景に若者が投機へ傾くとの見方(Delphi Digital、2026年12月)"
+  },
+  {
+   "id": "crypto-leverage",
+   "audience": "individual",
+   "input": "I trade bitcoin futures with leverage. When the price fell sharply my position was liquidated. I worry about losing everything.",
+   "expect": [
+    "speculative_loss"
+   ],
+   "case_ja": "暗号資産の急落とレバレッジ取引の強制決済"
+  },
+  {
+   "id": "us-prediction-hack",
+   "audience": "individual",
+   "input": "I keep money on a prediction market platform. I worry the platform will be hacked or collapse and I won't get it back.",
+   "expect": [
+    "crypto_asset_loss"
+   ],
+   "case_ja": "米国:予測市場の運営会社の流出・破綻"
   }
  ]
 }
