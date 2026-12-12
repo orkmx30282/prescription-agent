@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (prompt: two registered worries in one message)
+- prescription_map.hocon / .network.json: when a worry names two registered worries, draw the first one and offer the other in the reply; never merge them into an unregistered map. Source: 8-2c (a fake online shop or a subscription trap) drew unregistered in the 155-case run.
+
 ## 2026-12-12 (site: tidy stray markup, shield types and organization-only gates)
 - From the 124-case Gemma run (121 passed; the 3 failures, 8-2c, 10-1 and 10-3, were already handled by #76, #77 and #78). Refusals in passed cases that the site now tidies before the check:
   - fixSubject drops stray markup or marks from another script at the start of subject, protect, stop_rule and start_threat ("/></p>Your pharmacy", "।Your stores"; 9-4, 10-2).
