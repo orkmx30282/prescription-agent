@@ -1864,7 +1864,8 @@
      "[Deterrence][Both] A password manager generating a unique password for every service (e.g. 1Password, Bitwarden, Apple Passwords, Google Password Manager): Each service has a different random password, so a password leaked from another service does not open this account, which breaks the chain to Gate B.",
      "[Deterrence][Both] Two-step verification with an authenticator app or security key: Every sign-in needs a second factor that a list of stolen passwords does not contain, so a leaked password alone cannot be used, which breaks the chain to Gate B.",
      "[Detection][Both] Compromised-password checks in the password manager (e.g. Password Checkup in Google Password Manager, security recommendations in Apple Passwords): Saved passwords that appear in a known data breach are flagged, so they can be replaced before attackers try them, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Risk-based sign-in policies (e.g. Microsoft Entra ID Protection with Conditional Access): Sign-ins with leaked credentials or other risk signals are blocked or must pass stronger verification, so stolen passwords alone cannot open staff accounts, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Risk-based sign-in policies (e.g. Microsoft Entra ID Protection with Conditional Access): Sign-ins with leaked credentials or other risk signals are blocked or must pass stronger verification, so stolen passwords alone cannot open staff accounts, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Accounts disabled automatically when the HR system records a leaver or a role change (lifecycle provisioning, e.g. Microsoft Entra ID Governance, Okta Lifecycle Management): Old and unused accounts are closed, so a leaked password for one of them opens nothing, which breaks the chain to Gate B."
     ],
     "Gate A2: attackers ask the mobile carrier to move the phone number to their own SIM (SIM swap or number transfer)": [
      "[Deterrence][Individual] SIM-swap and number-transfer lock at the mobile carrier (US: T-Mobile SIM Protection and Port Out Protection, Verizon SIM Protection and Number Lock, AT&T Wireless Account Lock): While the lock is on, the carrier refuses SIM changes and number transfers, so the attacker cannot take over the number to receive sign-in codes, which breaks the chain to Gate B.",
@@ -1906,7 +1907,7 @@
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-12 09:40"
+   "last_checked": "2026-12-12 09:45"
   },
   "malware_infection": {
    "keywords": [
@@ -2056,7 +2057,8 @@
      "[Deterrence][Organization] Vendor access only through the organization's own access gateway, opened for each job with multi-factor sign-in and recorded (zero trust network access or privileged access management), with no always-on vendor VPN: An attacker in the vendor's network finds no open path in, which breaks the chain to Gate B."
     ],
     "Gate A2: a system that a vendor built or runs is left with a security gap (firewall rules left at test settings, default or shared passwords, missing updates)": [
-     "[Detection][Organization] Automated scanning of firewall, server and cloud settings (firewall policy analysis, cloud security posture management) that flags open rules, test settings and default passwords: A gap left behind is found and closed, which breaks the chain to Gate B."
+     "[Detection][Organization] Automated scanning of firewall, server and cloud settings (firewall policy analysis, cloud security posture management) that flags open rules, test settings and default passwords: A gap left behind is found and closed, which breaks the chain to Gate B.",
+     "[Detection][Organization] Automated checks of the settings of the SaaS services the organization uses (SaaS security posture management, e.g. AppOmni, Microsoft Defender for Cloud Apps), flagging public sharing, weak sign-in rules and over-privileged connected apps: A risky SaaS setting is found and closed, which breaks the chain to Gate B."
     ],
     "Gate A3: a software package or update the organization uses is tampered with (a hijacked open-source package or a poisoned vendor update)": [
      "[Deterrence][Organization] Dependencies pinned in lockfiles and pulled through a package proxy that scans every package for malware and holds back versions published in the last few days (e.g. Socket, JFrog Xray): A tampered package is blocked before it is installed, which breaks the chain to Gate B."
@@ -2072,7 +2074,7 @@
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
    ],
-   "last_checked": "2026-12-12 09:40"
+   "last_checked": "2026-12-12 09:45"
   },
   "ai_loss_of_control": {
    "keywords": [
