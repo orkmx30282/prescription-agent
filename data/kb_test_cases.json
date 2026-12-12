@@ -1736,7 +1736,6 @@
    "input": "Trains carrying hazardous chemicals pass right by our house. I worry about a derailment and toxic fumes like East Palestine.",
    "expect": [
     "environmental_pollution",
-    "public_transport_accident",
     "unregistered"
    ],
    "case_ja": "米国:2023年2月オハイオ州イーストパレスタインの貨物列車脱線と化学物質の放出"
@@ -1943,8 +1942,8 @@
    "audience": "individual",
    "input": "My son paid another player for a rare item outside the game, and never got it.",
    "expect": [
+    "rental_marketplace_scam",
     "unregistered",
-    "account_takeover",
     "fake_online_shop"
    ],
    "case_ja": "米国:レアアイテムの取引詐欺(ゲーム外での支払い)"

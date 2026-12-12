@@ -3480,7 +3480,7 @@ export const KB = {
     "A2: aircraft: collision risk, terrain, weather or a technical fault → B",
     "A3: ships and ferries: collision, grounding, bad weather or overloading → B"
    ],
-   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so their shields are mostly recovery. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Crew training and announcements depend on people and are not shields.",
+   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so their shields are mostly recovery. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
@@ -3507,7 +3507,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident."
    ],
-   "last_checked": "2026-12-12 12:10"
+   "last_checked": "2026-12-12 20:30"
   },
   "nuclear_accident": {
    "keywords": [
@@ -3557,7 +3557,9 @@ export const KB = {
     "chemical spill near my home",
     "our factory's pollution",
     "environmental liability for our company",
-    "oil spill from our site"
+    "oil spill from our site",
+    "a train carrying hazardous chemicals could derail near my house",
+    "toxic fumes from a derailment near my home"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -3566,7 +3568,7 @@ export const KB = {
     "A2: outdoor air is polluted (traffic, industry, wildfire smoke) or radon builds up indoors → B",
     "A3: chemicals, oil or waste leak from a site into soil, water or air → B"
    ],
-   "note": "Multi type. [Subject] An individual or household, or an organization (as the place where people are exposed, or as the source of a leak); keep their shields apart. Health effects and treatment are medical and are not covered. STOP Rule: pollutants in water, air and soil that people cannot control (old pipes, other people's emissions, natural radon) and leaks that can happen at any site. A1, A2 and A3 converge on B (people are exposed to the pollutant: starting threat). B → C1 (people's health is harmed over time: final threat); B → C2 (for a source organization: clean-up orders and claims) → D (the organization cannot cover the costs: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Buying bottled water and staying indoors depend on people and are not shields; installed filters, sensors and containment are.",
+   "note": "Multi type. [Subject] An individual or household, or an organization (as the place where people are exposed, or as the source of a leak); keep their shields apart. Health effects and treatment are medical and are not covered. STOP Rule: pollutants in water, air and soil that people cannot control (old pipes, other people's emissions, natural radon) and leaks that can happen at any site. A1, A2 and A3 converge on B (people are exposed to the pollutant: starting threat). B → C1 (people's health is harmed over time: final threat); B → C2 (for a source organization: clean-up orders and claims) → D (the organization cannot cover the costs: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Buying bottled water and staying indoors depend on people and are not shields; installed filters, sensors and containment are. A3 includes chemicals released near the home by a transport accident (a derailment or a tanker crash).",
    "structure": {
     "stop_rule": "Pollutants in water, air and soil that people cannot control (old pipes, other people's emissions, natural radon) and leaks that can happen at any site",
     "start_threat": "People are exposed to the pollutant",
@@ -3591,7 +3593,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Public compensation schemes for pollution-related health damage where they exist (Japan: the Pollution-Related Health Damage Compensation Act): Recognized victims receive compensation.",
     "(via Gate D) [Recovery][Organization] Environmental impairment liability insurance: Clean-up costs and third-party claims from pollution are paid within the policy."
    ],
-   "last_checked": "2026-12-06 15:00"
+   "last_checked": "2026-12-12 20:30"
   },
   "sexual_offence": {
    "keywords": [
@@ -4045,7 +4047,9 @@ export const KB = {
     "overpayment scam",
     "ticket resale scam",
     "bought a fake brand item on a flea market app",
-    "counterfeit item from a marketplace"
+    "counterfeit item from a marketplace",
+    "paid another player for a game item and never got it",
+    "in-game item trade scam"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -4054,7 +4058,7 @@ export const KB = {
     "A1: fake rental listings using real photos, with a 'landlord' who cannot show the home → B (the person is asked to pay or send goods outside a protected payment: starting threat)",
     "A2: scam buyers and sellers on second-hand marketplaces and ticket resale (fake payment screens, overpayment, items never sent, counterfeit items) → B"
    ],
-   "note": "Multi type. [Subject] An individual. For fake online shops, use fake_online_shop. STOP Rule: scammers who pose as landlords, buyers or sellers (cannot be controlled). A1 and A2 converge on B (the person is asked to pay or send goods outside a protected payment: starting threat) → C (the money or goods are sent) → D (they are not recovered). The worst case is D; state '(via Gate D)'. Viewing the property first and checking reviews depend on people and are not shields; payment systems that hold the money and refund rights are.",
+   "note": "Multi type. [Subject] An individual. For fake online shops, use fake_online_shop. STOP Rule: scammers who pose as landlords, buyers or sellers (cannot be controlled). A1 and A2 converge on B (the person is asked to pay or send goods outside a protected payment: starting threat) → C (the money or goods are sent) → D (they are not recovered). The worst case is D; state '(via Gate D)'. Viewing the property first and checking reviews depend on people and are not shields; payment systems that hold the money and refund rights are. Trades of game items or accounts between players, paid for outside the game, count as A2: the game's own trade window, which hands both sides over together, is the protected way to trade.",
    "structure": {
     "stop_rule": "Scammers who pose as landlords, buyers or sellers (cannot be controlled)",
     "start_threat": "The person is asked to pay or send goods outside a protected payment",
@@ -4072,7 +4076,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): Banks refund most victims of payment scams."
    ],
-   "last_checked": "2026-12-06 17:00"
+   "last_checked": "2026-12-12 20:30"
   },
   "building_equipment": {
    "keywords": [
