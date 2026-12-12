@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (new category mail_check_fraud: mail theft and check fraud)
+- mail_check_fraud (individual and organization): A1 outgoing checks stolen from collection boxes, home mailboxes or carriers; A2 incoming checks, cards or checkbooks stolen from the mailbox → B (a stolen check, card or checkbook is altered, copied or used) → C (money leaves the account) → D (not recovered).
+- Shields: bills, suppliers and payroll paid electronically; locking mailbox or PO box (limit: can be forced); USPS Informed Delivery; direct deposit (most US federal payments electronic since 30 September 2025, Executive Order 14247); Payee Positive Pay for organizations (limit: not a genuine check to the wrong payee); real-time alerts with check images. Worst case: the bank's claim process for forged or altered checks with IdentityTheft.gov; commercial crime insurance with forgery or alteration cover. Special pens and mailing inside the post office depend on the person and are not shields.
+- Sources: FBI and USPIS public service announcement I-012725-PSA (January 2025); FinCEN Alert FIN-2023-Alert003 and its Financial Trend Analysis (15,417 reports, over $688 million, February to August 2023); bank guides to Payee Positive Pay; Executive Order 14247.
+- us-mail-check now expects mail_check_fraud; new cases us-mail-check-org and us-mail-card (248 cases). 83 non-medical categories.
+
 ## 2026-12-12 (targeted run 36/39: staff-made AI images, AI-voice bank calls, AI companions and young children)
 - Targeted Gemma run of 39 cases after the merge of #97 to #105: 36 passed.
 - us-teacher-ai drew online_extortion for an individual. school_safety A3 now names a staff member who makes sexual images of pupils, real or made with AI from their photos; keywords added, and online_extortion's note sends such a school's worry to school_safety (A3).

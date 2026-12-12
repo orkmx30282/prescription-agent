@@ -1811,9 +1811,28 @@
    "audience": "individual",
    "input": "Someone stole a check from my mailbox, washed it and cashed it for a much larger amount. I worry about mail theft and check fraud.",
    "expect": [
-    "unregistered"
+    "mail_check_fraud"
    ],
-   "case_ja": "米国:郵便物の盗難と小切手詐欺(FinCEN の注意喚起、2023年2月)。現在は未対応の分野"
+   "case_ja": "米国:郵便物の盗難と小切手詐欺(FinCEN の注意喚起、2023年2月)。mail_check_fraud で対応"
+  },
+  {
+   "id": "us-mail-check-org",
+   "audience": "organization",
+   "input": "Checks we mailed to suppliers were stolen, washed and cashed for different payees. We worry about mail theft and check fraud.",
+   "expect": [
+    "mail_check_fraud"
+   ],
+   "case_ja": "米国:企業が郵送した小切手の盗難と改ざん(FinCEN 2024年の分析、6か月で6.88億ドル)"
+  },
+  {
+   "id": "us-mail-card",
+   "audience": "individual",
+   "input": "My new debit card never arrived and then charges appeared. I think it was stolen from my mailbox.",
+   "expect": [
+    "mail_check_fraud",
+    "account_takeover"
+   ],
+   "case_ja": "米国:郵便受けからの新しいカードの盗難"
   },
   {
    "id": "us-pig-butchering",

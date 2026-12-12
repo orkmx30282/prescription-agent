@@ -112,6 +112,7 @@ export class App {
     vehicle_fire: "Car, bus or EV fire",
     vehicle_flood: "Car flooded in heavy rain or a flood",
     speculative_loss: "Losses from trading, prediction markets or betting",
+    mail_check_fraud: "Mail theft and check fraud",
     crypto_asset_loss: "Crypto or brokerage assets lost to hacks, failures or quantum code-breaking",
     file_sharing_claim: "Settlement demands for file sharing on the home line",
     home_accident: "Accident at home (bath, falls, children)",

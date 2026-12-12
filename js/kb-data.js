@@ -4433,6 +4433,57 @@ export const KB = {
    ],
    "last_checked": "2026-12-12 18:00"
   },
+  "mail_check_fraud": {
+   "keywords": [
+    "mail theft",
+    "check washing",
+    "stolen check",
+    "someone stole a check from my mailbox",
+    "washed check",
+    "check fraud",
+    "my mailbox was broken into",
+    "stolen mail",
+    "my new bank card was stolen from the mail",
+    "checks stolen from our mail",
+    "an altered check cleared my account",
+    "collection box theft"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: checks the person or organization sends by mail are stolen (from a collection box, a home mailbox left with the flag up, or a carrier who is robbed) → B (a stolen check, card or checkbook is altered, copied or used: starting threat)",
+    "A2: checks, new cards or checkbooks sent to the person or organization are stolen from the mailbox → B"
+   ],
+   "note": "Multi type. [Subject] An individual or an organization that pays or is paid by paper check; keep their shields apart. Mostly a US worry (checks are still common there); in Japan, where people rarely use checks, mail theft of cards and documents follows A2. STOP Rules: thieves who steal mail from home mailboxes, collection boxes and carriers, and criminals who wash, alter or copy stolen checks (cannot be controlled). A1 (outgoing checks stolen) and A2 (incoming checks, cards or checkbooks stolen) converge on B (a stolen check, card or checkbook is altered, copied or used: starting threat) → C (money leaves the account) → D (the money is not recovered). The worst case is D; state '(via Gate D)'. Writing checks with special pens, mailing them inside the post office and collecting mail at once depend on the person each time and are not shields; paying and being paid electronically, locked mailboxes, mail-arrival notices, bank matching and alerts are. The reply says to report the theft to the US Postal Inspection Service and the bank at once, since banks set short deadlines for disputing a check. For a stolen identity used to open accounts or claim benefits, use service_breach (B4).",
+   "structure": {
+    "stop_rule": "Thieves who steal mail from home mailboxes, collection boxes and carriers, and criminals who wash, alter or copy stolen checks (cannot be controlled)",
+    "start_threat": "A stolen check, card or checkbook is altered, copied or used",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: checks the person or organization sends by mail are stolen (from a collection box, a home mailbox left with the flag up, or a carrier who is robbed)": [
+     "[Deterrence][Individual] Bills paid electronically instead of by mailed check (the bank's online bill pay, which sends payments electronically to most large billers, or automatic payments set up with each biller): No check is left in the mail for a thief to take, which breaks the chain to Gate B. Limit: some small payees are still paid by a paper check that the bill-pay service mails.",
+     "[Deterrence][Organization] Suppliers and payroll paid electronically (ACH, direct deposit or virtual cards) instead of by mailed check: No check leaves the organization in the mail, which breaks the chain to Gate B."
+    ],
+    "Gate A2: checks, new cards or checkbooks sent to the person or organization are stolen from the mailbox": [
+     "[Deterrence][Both] Locking mailbox or a post office box: A thief cannot simply open the box and take the mail, which breaks the chain to Gate B. Limit: a locking box can still be forced, and mail is not protected on the way to it.",
+     "[Detection][Individual] Mail-arrival notices with scanned images of the letters due that day (US: USPS Informed Delivery, free): A check, card or checkbook that should have come and did not is noticed the same day and can be cancelled, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Benefits, tax refunds and wages paid by direct deposit (US: most federal payments, including Social Security and tax refunds, are electronic since 30 September 2025, with limited exceptions): No check comes by mail for a thief to take, which breaks the chain to Gate B."
+    ],
+    "Gate B: a stolen check, card or checkbook is altered, copied or used (starting threat)": [
+     "[Deterrence][Organization] Payee Positive Pay from the bank (the organization sends the bank a file of every check it issues; the bank matches each check's number, amount and payee name and holds any mismatch for the organization to approve): A washed, altered or counterfeit check is not paid, which breaks the chain to Gate C. Limit: it does not stop a genuine check issued to the wrong payee, or payment fraud that is not by check."
+    ],
+    "Gate C: money leaves the account": [
+     "[Detection][Both] Real-time alerts for every check paid and every large withdrawal, with check images in online banking: A check paid to a stranger or for a changed amount is seen within a day and reported within the bank's deadline, which breaks the chain to Gate D."
+    ],
+    "Gate D: the money is not recovered": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] The bank's claim process for forged or altered checks, together with the recovery plan at IdentityTheft.gov (US) when other accounts are opened in the person's name: A check reported in time is usually refunded, and other misuse is closed down step by step.",
+    "(via Gate D) [Recovery][Organization] Commercial crime insurance with forgery or alteration cover: The organization's loss from forged or altered checks is paid within the policy."
+   ],
+   "last_checked": "2026-12-12 20:00"
+  },
   "speculative_loss": {
    "keywords": [
     "prediction market losses",
