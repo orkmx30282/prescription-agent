@@ -798,11 +798,13 @@ export const KB = {
     "vehicle theft",
     "catalytic converter theft",
     "car security",
-    "stolen car"
+    "stolen car",
+    "my Land Cruiser might be stolen",
+    "stolen cars broken up in yards and shipped abroad"
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car is broken up for parts, resold or shipped abroad: final threat). A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car.",
+   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car is broken up for parts, resold or shipped abroad: final threat). A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car. Theft gangs often take a stolen car to a walled yard, break it up within a day and ship the parts abroad (for example a Land Cruiser stolen in Tokyo and broken up in a yard in Chiba the next day), so shields upstream of Gate B matter most.",
    "entry_routes": [
     "A1: relay attack relaying the keyless fob's signal to unlock and start the car",
     "A2: CAN injection or OBD-port access to bypass the immobilizer",
@@ -811,12 +813,14 @@ export const KB = {
    "key_shields": {
     "Gate A1: relay attack on the keyless fob": [
      "[Deterrence][Individual] Signal-blocking (Faraday) pouch or box for the key fob: The fob's signal cannot leave the pouch, so there is nothing for thieves to relay, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Fob sleep mode or turning off keyless entry (where the manufacturer offers it): The fob stops transmitting when not in use, so a relay attack has no signal to capture, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Fob sleep mode or turning off keyless entry (where the manufacturer offers it): The fob stops transmitting when not in use, so a relay attack has no signal to capture, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] When choosing a car, one that will not start without the owner's fingerprint (e.g. the fingerprint start switch on the Toyota Land Cruiser 300 and Lexus LX sold in Japan; not on the US Lexus LX): The engine does not start unless a registered fingerprint matches, even if the keyless signal is relayed, which breaks the chain to Gate B."
     ],
     "Gate A2: CAN injection or OBD-port access bypasses the immobilizer": [
      "[Deterrence][Individual] OBD port lock: A physical lock covers the diagnostic port, so it cannot be used without a special tool, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Aftermarket immobilizer needing a PIN or key tag (UK: Thatcham-approved, e.g. Autowatch Ghost): The engine will not start without a PIN code or tag even if the car's own system is bypassed, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Steering-wheel lock that spans the spokes (e.g. Disklok, The Club): Removing it takes time and noisy cutting, which raises the risk of being seen so thieves move on, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Steering-wheel lock that spans the spokes (e.g. Disklok, The Club): Removing it takes time and noisy cutting, which raises the risk of being seen so thieves move on, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] When choosing a car, one that will not start without the owner's fingerprint (fingerprint start that still holds when the immobilizer is bypassed): Even with the car's network or immobilizer bypassed, the engine does not start without a registered fingerprint, which breaks the chain to Gate B."
     ],
     "Gate A3: forced entry by breaking glass or forcing the lock": [
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
@@ -824,7 +828,7 @@ export const KB = {
      "[Detection][Individual] Car alarm with tilt and motion sensors: Tampering triggers the alarm and a phone alert, which breaks the chain to Gate B."
     ],
     "Gate B: the car is driven or carried away": [
-     "[Detection][Individual] Hidden GPS tracker with its own battery (UK: Thatcham-approved trackers; US/Australia: a GPS tracker with its own battery and a monitoring subscription): The tracker reports the car's location so police can find it before it is broken up or shipped, which breaks the chain to Gate C.",
+     "[Detection][Individual] Hidden GPS tracker with its own battery that alerts the owner's phone the moment the car moves (UK: Thatcham-approved trackers; US/Australia: a GPS tracker with its own battery and a monitoring subscription): The owner and the police learn of the theft at once and can follow the car before it is broken up or shipped, which breaks the chain to Gate C. Limit: theft gangs often take the car into a walled yard and break it up within a day, and may block the signal or find and remove the tracker, so only an immediate alert gives time to act.",
      "[Deterrence][Individual] VIN etching on windows and parts marking: Marked parts are harder to sell, which reduces the value of breaking the car up and breaks the chain to Gate C."
     ],
     "Gate C: the car is broken up for parts, resold or shipped abroad": [
@@ -835,9 +839,11 @@ export const KB = {
     "[Recovery][Individual] Comprehensive insurance claim (total loss): The insurer pays the car's value so a replacement can be bought.",
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy."
    ],
-   "last_checked": "2026-11-28",
+   "last_checked": "2026-12-12 17:30",
    "structure": {
-    "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)"
+    "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)",
+    "start_threat": "The car is driven or carried away",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C"
    }
   },
   "stalker": {
