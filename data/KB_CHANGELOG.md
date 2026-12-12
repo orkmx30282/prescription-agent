@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (links skip a level that the map does not draw)
+- js/rules.js: when a category has no readable chain, linkFromKb links a gate to the nearest later level the map draws, not only the very next letter. earthquake_shaking's A3 (utilities stop) leads straight to C (life after the quake), skipping B; 10-1 (individual, a long blackout) drew A3 and C and was refused three times with "No gate leads to Gate C".
+
 ## 2026-12-12 (two new categories: account_suspension and gnss_space_disruption; repeated shields kept once)
 - data/knowledge_base_en.json account_suspension (new, individuals): a big account (Google, Apple, Microsoft) is suspended, locked or deleted by the provider's automated enforcement, a payment problem or inactivity (Google may delete personal accounts unused for two years). Shields: a backup payment method; scheduled exports outside the account (Google Takeout every two months for a year; Google Photos new-item exports; Apple data copies); automatic backup to a second service or a NAS; an own-domain email address for other services' sign-in and recovery; a password manager independent of the account. Worst case: out-of-court dispute settlement under Article 21 of the EU Digital Services Act. Gates A1 and A3 are empty on purpose.
 - gnss_space_disruption (new, organizations): jamming, spoofing, solar storms and satellite-system failures make satellite positioning or timing wrong. Shields: receivers with interference mitigation and anti-jam antennas; spoofing detection and signal authentication (Galileo OSNMA); space weather alerts (NOAA SWPC, NICT); multi-constellation receivers; GNSS/INS and odometry; holdover clocks and a second time feed by PTP. No individual map.

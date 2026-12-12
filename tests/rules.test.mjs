@@ -641,3 +641,11 @@ test("a shield repeated at a second gate is kept only at the first", () => {
   const tidy = PrescriptionRules.dedupeShields(map);
   assert.deepEqual(tidy.threats.map((gate) => gate.shields.map((shield) => shield.name)), [["Card-issuer protection and chargeback"], ["Other"]]);
 });
+
+test("without a chain, a gate links to the nearest later level the map draws", () => {
+  const map = { category: "earthquake_shaking", threats: [
+    { id: "Gate A3", next_threats: [], shields: [] },
+    { id: "Gate C", next_threats: [], shields: [] },
+  ] };
+  assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate C"]);
+});

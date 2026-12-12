@@ -863,7 +863,11 @@ export class PrescriptionRules {
       if (entries.has(id)) {
         return entries.get(id).filter((target) => ids.includes(target));
       }
-      const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === own.letter.charCodeAt(0) + 1);
+      // The nearest later level the map draws (a chain may skip a level, as earthquake_shaking's
+      // A3 → C does).
+      const levels = ids.map((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0)).filter((code) => code > own.letter.charCodeAt(0));
+      const nearest = levels.length ? Math.min(...levels) : -1;
+      const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === nearest);
       // A later gate with its own number follows the gate with that number; a later gate whose
       // number no gate at this level has follows every gate at this level.
       const numbers = ids.map((other) => PrescriptionRules.parseId(other)).filter((other) => other && other.letter === own.letter).map((other) => other.number);
