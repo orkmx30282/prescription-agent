@@ -726,6 +726,32 @@ export class PrescriptionRules {
   }
 
   /**
+   * Keep only the first copy of a shield that a map puts at several gates under the same name. The
+   * check refuses a repeated name; the knowledge base never repeats one, so a repeat is the
+   * model's. Run after placeShieldsFromKb, which puts knowledge-base shields at their own gate.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map without repeated shield names across gates.
+   */
+  static dedupeShields(map) {
+    const copy = structuredClone(map);
+    const seen = new Set();
+    for (const gate of Array.isArray(copy?.threats) ? copy.threats : []) {
+      if (gate && Array.isArray(gate.shields)) {
+        gate.shields = gate.shields.filter((shield) => {
+          const name = String(shield?.name ?? "").trim();
+          if (seen.has(name)) {
+            return false;
+          }
+          seen.add(name);
+          return true;
+        });
+      }
+    }
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.
