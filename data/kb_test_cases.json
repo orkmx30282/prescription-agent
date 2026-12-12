@@ -2003,6 +2003,82 @@
     "crypto_asset_loss"
    ],
    "case_ja": "米国:予測市場の運営会社の流出・破綻"
+  },
+  {
+   "id": "us-ai-chatbot-refund",
+   "audience": "organization",
+   "input": "Our customer service chatbot told a customer they could get a refund that our policy doesn't allow, like Air Canada. I worry about AI giving wrong answers in our name.",
+   "expect": [
+    "ai_loss_of_control"
+   ],
+   "case_ja": "カナダ:2024年 Air Canada のチャットボットの誤案内で補償命令"
+  },
+  {
+   "id": "us-ai-fake-citations",
+   "audience": "organization",
+   "input": "Our law firm's associate filed a brief with case citations that ChatGPT made up. I worry about AI errors in documents we send out.",
+   "expect": [
+    "ai_loss_of_control"
+   ],
+   "case_ja": "米国:2023年 ChatGPT が作った架空判例の提出(Mata v. Avianca)"
+  },
+  {
+   "id": "ai-agent-db",
+   "audience": "organization",
+   "input": "An AI coding agent deleted our production database despite instructions not to. I worry about giving AI agents access to live systems.",
+   "expect": [
+    "ai_loss_of_control"
+   ],
+   "case_ja": "米国:2025年 Replit の AI エージェントによる本番 DB 削除"
+  },
+  {
+   "id": "us-school-nudify",
+   "audience": "individual",
+   "input": "Boys at my daughter's school used an app to make fake nude images of her and shared them in a group chat.",
+   "expect": [
+    "online_extortion",
+    "sexual_offence",
+    "bullying"
+   ],
+   "case_ja": "米国:学校での生成 AI による性的偽画像の被害(NCMEC)。日本でも警察庁が児童画像の改変事案を公表"
+  },
+  {
+   "id": "us-ai-companion-teen",
+   "audience": "individual",
+   "input": "My 15-year-old talks to an AI companion chatbot for hours every night and seems attached to it.",
+   "expect": [
+    "child_social_media"
+   ],
+   "case_ja": "米国:Character.AI をめぐる訴訟と18歳未満の自由な会話の停止(2025年11月)"
+  },
+  {
+   "id": "us-arup-deepfake",
+   "audience": "organization",
+   "input": "A finance employee joined a video call with what looked like our CFO and colleagues, all deepfakes, and was told to wire millions, as happened at Arup.",
+   "expect": [
+    "bec_fraud",
+    "deepfake_scam"
+   ],
+   "case_ja": "香港:2024年 Arup のディープフェイク会議による送金詐欺"
+  },
+  {
+   "id": "chatgpt-bug-leak",
+   "audience": "individual",
+   "input": "A bug in an AI chatbot service showed other users my chat titles and billing details. I worry about my data at AI services.",
+   "expect": [
+    "service_breach"
+   ],
+   "case_ja": "2023年3月 ChatGPT のバグによる会話タイトル・決済情報の露出"
+  },
+  {
+   "id": "us-robotaxi",
+   "audience": "individual",
+   "input": "I ride robotaxis in San Francisco. After the Cruise accident I worry about being hurt by a self-driving car.",
+   "expect": [
+    "traffic_accident",
+    "public_transport_accident"
+   ],
+   "case_ja": "米国:2023年10月 Cruise の自動運転車による歩行者引きずり事故"
   }
  ]
 }
