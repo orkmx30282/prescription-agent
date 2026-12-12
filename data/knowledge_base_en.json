@@ -505,7 +505,7 @@
      "[Deterrence][Organization] Windows Defender Credential Guard: Virtualization-based security isolates hashes and Kerberos tickets, so they cannot be taken from memory to escalate, which breaks the chain to Gate D1."
     ],
     "Gate C2: malware keeps running and a remote-control foothold is set up": [
-     "[Deterrence][Organization] Network segmentation (VLANs, micro-segmentation): Business systems, sensitive servers, backups and user devices are separated and only necessary traffic is allowed, so the foothold cannot reach other hosts, which breaks the chain to Gate D2.",
+     "[Deterrence][Organization] Network segmentation (VLANs, micro-segmentation): Business systems, sensitive servers, backups, user devices and each factory's control network (OT, kept apart from office IT) are separated and only necessary traffic is allowed, so the foothold cannot reach other hosts or stop every plant at once, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Windows LAPS (Local Administrator Password Solution): Each device has a unique, regularly rotated local admin password, so a password taken from the foothold cannot be reused on other machines, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Management servers (Active Directory, virtual desktop and device management) reachable only from dedicated admin workstations on a separate admin network (tiered administration): A foothold on ordinary systems cannot reach the servers that control every PC, which breaks the chain to Gate D2.",
      "[Detection][Organization] EDR (command-and-control and in-memory threat detection, with tamper protection): Beaconing, process injection and fileless payloads are detected in real time and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate D2.",
@@ -540,7 +540,7 @@
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-08"
+   "last_checked": "2026-12-12 09:15"
   },
   "bec_fraud": {
    "keywords": [

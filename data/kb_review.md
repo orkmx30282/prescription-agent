@@ -64,7 +64,6 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | building_equipment | 2026-12-06 | 6 | 90 | no | 1 / 6 |
 | family_care | 2026-12-06 | 6 | 90 | no | 3 / 6 |
 | child_social_media | 2026-12-07 | 5 | 90 | no | 8 / 11 |
-| ransomware | 2026-12-08 | 4 | 90 | no | 25 / 42 |
 | job_loss | 2026-12-08 | 4 | 90 | no | 3 / 5 |
 | bec_fraud | 2026-12-09 | 3 | 90 | no | 2 / 15 |
 | malware_infection | 2026-12-09 | 3 | 90 | no | 12 / 17 |
@@ -74,6 +73,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | wildfire | 2026-12-09 | 3 | 90 | no | 4 / 7 |
 | nuclear_accident | 2026-12-09 | 3 | 90 | no | 2 / 5 |
 | phone_scam | 2026-12-12 | 0 | 90 | no | 10 / 16 |
+| ransomware | 2026-12-12 | 0 | 90 | no | 25 / 42 |
 | ai_loss_of_control | 2026-12-12 | 0 | 90 | no | 1 / 6 |
 | service_outage | 2026-12-12 | 0 | 90 | no | 1 / 9 |
 
