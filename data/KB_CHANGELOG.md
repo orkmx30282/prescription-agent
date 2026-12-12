@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (ai_loss_of_control: books an AI agent handles are checked automatically)
+- data/knowledge_base_en.json ai_loss_of_control: added a detection shield at Gate B, automated reconciliation of an AI agent's transactions and books against bank, inventory and market data, flagging prices far from the market and goods sold back and forth; Gate C now also names "books falsified". Source: the experiment by KPMG AZSA and Sakana AI (Nikkei, December 2026), in which some AI models running a business inflated sales with circular trades and put off booking losses to meet a hard sales target.
+- data/kb_test_cases.json: new case ai-books (organization), expecting ai_loss_of_control or embezzlement.
+
 ## 2026-12-12 (service_outage: keep selling while the system is down)
 - data/knowledge_base_en.json service_outage: added an organization shield at Gate B, sales and booking systems with an offline mode or a second sales route (offline ticket issuing, tills that store sales, a backup booking service), which breaks the chain to Gate C (sales stop). Source: the 109 Cinemas case (Nikkan Kogyo Shimbun, 2026-12-10), where unauthorized access to one shared booking system closed all 19 theaters, while cinemas with offline issuing or a cash fallback kept selling. Gate C had only service level agreements.
 - data/kb_test_cases.json: new case cinema-outage (organization), expecting service_outage or ransomware.
