@@ -683,3 +683,12 @@ test("fixSubject fills an empty root cause from the knowledge base for a registe
   assert.equal(out.start_threat, "Your father goes under the water");
   assert.equal(PrescriptionRules.fixSubject({ category: "unregistered", subject: "You", stop_rule: "" }).stop_rule, "");
 });
+
+test("every non-medical category has a STOP Rule the site can fill in when a model leaves it empty", async () => {
+  const { KB } = await import("../js/kb-data.js").catch(() => ({ KB: null }));
+  const kb = KB || JSON.parse((await import("node:fs")).readFileSync(new URL("../data/knowledge_base_en.json", import.meta.url), "utf8"));
+  const medical = new Set(["prostate_cancer", "cancer_general", "knee_osteoarthritis", "overseas_health"]);
+  const missing = Object.entries(kb.categories).filter(([id, data]) => !medical.has(id) && !data.structure?.stop_rule).map(([id]) => id);
+  assert.deepEqual(missing, []);
+  assert.match(PrescriptionRules.fixSubject({ category: "home_invasion", audience: "individual", subject: "You", stop_rule: "" }).stop_rule, /^Burglars/);
+});

@@ -376,7 +376,10 @@
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-12 09:10"
+   "last_checked": "2026-12-12 09:10",
+   "structure": {
+    "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)"
+   }
   },
   "service_breach": {
    "keywords": [
@@ -540,7 +543,10 @@
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-12 12:55"
+   "last_checked": "2026-12-12 12:55",
+   "structure": {
+    "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)"
+   }
   },
   "bec_fraud": {
    "keywords": [
@@ -594,7 +600,10 @@
     "(via Gate H) [Recovery][Organization] Cyber or crime insurance with social-engineering fraud cover: Part of the loss after funds leave the country is covered within the policy.",
     "(via Gate H) [Recovery][Organization] Legal action through a lawyer: Civil claims and asset tracing are pursued to recover what can be recovered."
    ],
-   "last_checked": "2026-12-09"
+   "last_checked": "2026-12-09",
+   "structure": {
+    "stop_rule": "The existence and organization of BEC criminal groups (cannot be controlled)"
+   }
   },
   "romance_fraud": {
    "keywords": [
@@ -630,7 +639,10 @@
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Civil claims against identifiable recipients are pursued where possible."
    ],
-   "last_checked": "2026-11-28 21:10"
+   "last_checked": "2026-11-28 21:10",
+   "structure": {
+    "stop_rule": "The existence and organization of scam groups who use fake profiles (cannot be controlled)"
+   }
   },
   "sns_investment_fraud": {
    "keywords": [
@@ -671,7 +683,10 @@
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)"
+   }
   },
   "money_mule": {
    "keywords": [
@@ -707,7 +722,10 @@
    "worst_case_shields": [
     "[Recovery][Individual] Criminal defense lawyer or legal aid: Legal representation limits the consequences that can no longer be undone."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "Criminal groups that recruit money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled)"
+   }
   },
   "sns_leakage": {
    "keywords": [
@@ -766,7 +784,10 @@
     "[Recovery][Organization] Takedown requests and legal claims through a lawyer: Removal of posts and damages are pursued through legal procedures.",
     "[Recovery][Organization] Cyber insurance: Damages and response costs are covered within the policy."
    ],
-   "last_checked": "2026-11-28 10:30"
+   "last_checked": "2026-11-28 10:30",
+   "structure": {
+    "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)"
+   }
   },
   "car_theft": {
    "keywords": [
@@ -816,7 +837,10 @@
     "[Recovery][Individual] Comprehensive insurance claim (total loss): The insurer pays the car's value so a replacement can be bought.",
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)"
+   }
   },
   "stalker": {
    "keywords": [
@@ -907,7 +931,10 @@
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "People who seek to harm children, in public places and online (cannot be controlled)"
+   }
   },
   "bullying": {
    "keywords": [
@@ -948,7 +975,10 @@
    "worst_case_shields": [
     "[Recovery][Individual] Crisis support for self-harm or suicidal thoughts (US: 988 Suicide & Crisis Lifeline; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) and urgent mental-health services: Parents or others can call on the child's behalf and help starts immediately."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "The existence of the bullies and their continued attacks (cannot be controlled)"
+   }
   },
   "child_social_media": {
    "keywords": [
@@ -1040,7 +1070,10 @@
     "[Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime financial assistance): Public schemes pay for injury and related costs.",
     "[Recovery][Individual] Trauma-focused treatment (covered by health insurance, the NHS or Medicare) and victim support services: Psychological injury is treated and support is arranged."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "Burglars and organized gangs who plan and carry out break-ins and robberies at homes (cannot be controlled)"
+   }
   },
   "doorstep_scam": {
    "keywords": [
@@ -1082,7 +1115,10 @@
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): Bank transfers to rogue traders made because of a scam can be reimbursed.",
     "[Recovery][Individual] Card chargebacks and consumer-law remedies through Trading Standards, a state consumer agency or a lawyer: Money paid can be pursued under consumer law."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "Rogue traders who use fake inspections or urgent repairs to push expensive contracts (cannot be controlled)"
+   }
   },
   "financial_elderly": {
    "keywords": [
@@ -1121,7 +1157,10 @@
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and legal aid (US: nonprofit credit counseling and legal aid; UK: StepChange, Citizens Advice; Australia: National Debt Helpline): Debts are restructured or formally discharged."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "Inflation and illness (cannot be controlled)"
+   }
   },
   "animal_disease": {
    "keywords": [
@@ -1165,7 +1204,10 @@
     "[Recovery][Organization] Government compensation for culled animals (US: USDA APHIS indemnity; UK: APHA compensation for healthy birds culled; Australia: owner reimbursement under the Emergency Animal Disease Response Agreement): Payments for culled birds limit the financial loss.",
     "[Recovery][Organization] Business interruption or livestock disease insurance where available: Lost income during restocking is covered within the policy."
    ],
-   "last_checked": "2026-11-28"
+   "last_checked": "2026-11-28",
+   "structure": {
+    "stop_rule": "The existence of animal disease viruses in wild birds, wild animals and the environment (cannot be controlled)"
+   }
   },
   "bear_damage": {
    "keywords": [
@@ -1200,7 +1242,10 @@
    "worst_case_shields": [
     "[Recovery][Individual] Health insurance and accident cover: Medical costs from injuries are paid within the policy."
    ],
-   "last_checked": "2026-12-06 15:30"
+   "last_checked": "2026-12-06 15:30",
+   "structure": {
+    "stop_rule": "The existence and activity of bears near homes and sites (cannot be controlled)"
+   }
   },
   "natural_disaster": {
    "keywords": [

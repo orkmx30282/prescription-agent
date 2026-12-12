@@ -751,7 +751,9 @@ test("a whole turn: read, review with axiom_reviewer, then draw", testWholeTurnW
 test("after three refused drafts the site tells the agent to stop", async () => {
   const { App } = await import("../js/app.js");
   const bad = MapFixtures.phoneScam();
-  bad.stop_rule = "";
+  // An empty stop_rule is filled from the knowledge base now, so a subject that is not the
+  // visitor makes the refused draft.
+  bad.subject = "The scammers";
   App.page.refused = 0;
   assert.doesNotMatch(App.page.showPrescription(bad).reason, /Stop trying/);
   assert.doesNotMatch(App.page.showPrescription(bad).reason, /Stop trying/);
