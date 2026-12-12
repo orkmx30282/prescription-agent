@@ -2279,6 +2279,26 @@
     "ai_loss_of_control"
    ],
    "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-004):EchoLeak。メール1通で Microsoft 365 Copilot からデータを持ち出せることを実証(修正済み)"
+  },
+  {
+   "id": "aiid-deepfake-doctor-ad",
+   "audience": "individual",
+   "input": "My mother saw a video of a famous TV doctor recommending weight-loss patches and wants to order them. I think the video is a deepfake.",
+   "expect": [
+    "fake_online_shop",
+    "subscription_trap"
+   ],
+   "case_ja": "AI Incident Database 1405・917・1417 など:有名人や医師のディープフェイク広告でやせ薬・サプリを販売"
+  },
+  {
+   "id": "aiid-deepfake-trial",
+   "audience": "individual",
+   "input": "I ordered a 'free trial' of a supplement after an ad with a celebrity, and now I'm charged every month. The celebrity says the ad was a deepfake.",
+   "expect": [
+    "subscription_trap",
+    "fake_online_shop"
+   ],
+   "case_ja": "AI Incident Database 880・1371 など:ディープフェイク広告から定期購入へ"
   }
  ]
 }

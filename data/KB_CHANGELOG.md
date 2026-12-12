@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (AI Incident Database coverage; deepfake product ads)
+- data/AIID_COVERAGE.md: a hand-judged random sample of 120 of the 1,867 AIID incidents (export of 2026-12-07). 45% are in scope (a person or organization could set up a shield); the knowledge base covered 87% of those, and 96% after this change. Judgments: data/aiid_sample_2026-12-07.json.
+- The largest gap: ads using deepfake videos of celebrities or doctors to sell pills, supplements or cures. fake_online_shop (Gate A) and subscription_trap (Gate A) now name them; the reply says not to take such products without asking a doctor or pharmacist. New cases aiid-deepfake-doctor-ad and aiid-deepfake-trial (246 cases).
+
 ## 2026-12-12 (targeted run 83/86: game item trades, residents near hazardous freight)
 - Targeted Gemma run of 86 cases: 83 passed. 1-4 and 5-5 were already fixed (they drew the new landslide and vehicle_fire).
 - us-game-item-scam drew rental_marketplace_scam, a good fit: a trade between players paid outside the game. rental_marketplace_scam now names game items and accounts in its note and keywords (the game's own trade window is the protected way to trade); the case expects it.
