@@ -52,7 +52,7 @@ agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page
 - `data/shield_catalogue.json`: the shield catalogue (72 general shields)
 - `tools/check_kb.mjs`: lists what in the knowledge base is due for review (writes `data/kb_review.md`)
 - `prescription_map.hocon`: source of the network. Build: `node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json`
-- Generated, do not edit: `prescription_map.network.json`, `agent-mcp.json`, `.well-known/`, `bridge/action-bridge.html`, `bridge/agent-manifest.json`
+- Generated, do not edit: `prescription_map.network.json`, `agent-mcp.json`, `.well-known/` (copied to `well-known/`, which `_redirects` serves at `/.well-known/` because Netlify leaves dot folders out of a manual deploy; a test checks the copies match), `bridge/action-bridge.html`, `bridge/agent-manifest.json`
 - `runtime/`: the agentify-website skill's browser runtime, unchanged
 - `_headers`: headers for Netlify (CORS on the public files, CSP on the sandbox worker)
 

@@ -1,0 +1,3 @@
+# Netlify drops files and folders whose names start with a dot from a manual (drag-and-drop or zip)
+# deploy, so the discovery files are also kept in well-known/ and served at their usual path.
+/.well-known/*  /well-known/:splat  200!
