@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (164-case run 159/164)
+- 164-case Gemma run: 159 passed. 2-4 (business jets) and snowflake were fixed by #86 and #87 after the run started.
+- change-hc and yamato-outage also accept business_disaster: since #82 its route A4 covers a key supplier stopped by a cyberattack or failure, which both worries describe (a claims processor, a delivery carrier).
+- ransomware note: data stolen through a targeted email with no encryption or ransom is phishing (or data_leak_org); pension-leak had drawn ransomware.
+- data/REAL_CASE_COVERAGE.md: the run's pass rate.
+
 ## 2026-12-12 (home power and water cuts; stranded staff)
 - New category home_lifeline_outage (individual): long power cuts and water outages at home, whatever their cause. Shields: home battery with solar, standby generator with automatic transfer, UPS or portable power station kept plugged in for medical devices and the router, an in-line water storage tank, a rainwater tank for toilets. Worst cases: priority registration for people who depend on medical equipment, public emergency water. Rotated stockpiles are not shields. Source: the coverage sheet showed social infrastructure lowest (10-1 and 10-3 only after disasters); 10-3 (a power cut stopped water for 3,300 homes) had drawn unregistered.
 - stranded_away_from_home also covers an organization whose staff are stranded: remote work systems, automatic alerts to staff on affected lines, long-life supplies under a replacement contract, and commuting cover under workers' accident compensation.

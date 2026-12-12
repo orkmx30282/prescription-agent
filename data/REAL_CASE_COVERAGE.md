@@ -9,7 +9,7 @@ well-known cases (mostly Japan, some worldwide) reviewed on 2026-12-12, with dup
 | Incidents in scope (leaving out medical harm, people-only prevention and unconfirmed reports) | 63 |
 | Covered among those in scope | **53 of 63 (84%)** |
 | Shields that are mechanisms, not "be careful" advice | **883 of 883 (100%, required by the axioms)** |
-| Regression run with a small model (Gemma 4 31B), 155 cases, 2026-12-12 | **149 of 155 passed (96%)**; the 6 failures are fixed in #81, #83 and #85 or under watch |
+| Regression run with a small model (Gemma 4 31B), 164 cases, 2026-12-12 | **159 of 164 passed (97%)**; earlier run 149 of 155 |
 | Covered incidents with a regression test case | see data/kb_test_cases.json (`case_ja`) |
 
 ## Covered (53)
