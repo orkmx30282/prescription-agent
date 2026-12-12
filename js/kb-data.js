@@ -1783,7 +1783,11 @@ export const KB = {
     "insider data theft",
     "staff leaked customer list",
     "personal data leak at our company",
-    "data breach by mistake"
+    "data breach by mistake",
+    "staff pasted confidential data into ChatGPT",
+    "generative AI data leak",
+    "employees use AI chatbots with customer data",
+    "source code leaked through an AI chatbot"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -1791,13 +1795,14 @@ export const KB = {
    "entry_routes": [
     "A1: email or files are sent to the wrong recipient → B (personal or confidential data reaches people outside: starting threat)",
     "A2: a laptop, phone, USB stick or papers are lost or stolen → B",
-    "A3: an insider copies data out on purpose → B"
+    "A3: an insider copies data out on purpose → B",
+    "A4: staff paste confidential or personal data into a public generative AI service → B"
    ],
-   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1, A2 and A3 converge on B (personal or confidential data reaches people outside: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1, A2, A3 and A4 (staff paste confidential data into a public generative AI service) converge on B (personal or confidential data reaches people outside: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named.",
    "structure": {
-    "stop_rule": "The limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data (cannot be controlled)",
+    "stop_rule": "The limits of any staff member (a mistyped address, a lost bag), insiders who mean to take data, and public generative AI services that may keep and reuse what is typed in (cannot be controlled)",
     "start_threat": "Personal or confidential data reaches people outside",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C → D"
    },
    "key_shields": {
     "Gate A1: email or files are sent to the wrong recipient": [
@@ -1814,6 +1819,10 @@ export const KB = {
      "[Deterrence][Organization] Automatic removal of access when staff leave or change roles (identity lifecycle management): Former staff cannot reach the data, which breaks the chain to Gate B.",
      "[Detection][Organization] Insider risk detection with automatic blocking of mass downloads (e.g. Microsoft Purview Insider Risk Management with adaptive protection): A large download is flagged and the account's downloads are blocked, which breaks the chain to Gate B."
     ],
+    "Gate A4: staff paste confidential or personal data into a public generative AI service": [
+     "[Deterrence][Organization] Only business AI plans that do not train on company data are allowed, signed in with company accounts, and consumer AI sites are blocked at the web gateway (e.g. ChatGPT Enterprise, Microsoft 365 Copilot, Gemini for Google Workspace): What staff type stays inside the company's contract, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] DLP for AI prompts that blocks pasting or uploading personal or confidential data into AI sites (e.g. Microsoft Purview DLP for browsers, Netskope): The paste is stopped before it is sent, which breaks the chain to Gate B."
+    ],
     "Gate B: personal or confidential data reaches people outside (starting threat)": [
      "[Defense][Organization] Sensitivity labels with encryption that travel with each file (information rights management): A file that reaches the wrong person cannot be opened, which breaks the chain to Gate C.",
      "[Defense][Organization] Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf): A lost laptop or phone is locked or wiped when it next connects, which breaks the chain to Gate C."
@@ -1822,7 +1831,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
-   "last_checked": "2026-12-06"
+   "last_checked": "2026-12-12 10:30"
   },
   "it_vendor_risk": {
    "keywords": [
@@ -1983,7 +1992,12 @@ export const KB = {
     "space heater fire",
     "apartment fire",
     "fire spreading from next door",
-    "fire at home"
+    "fire at home",
+    "gas leak at home",
+    "smell of gas in the house",
+    "gas explosion",
+    "propane leak",
+    "LP gas leak"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -1991,13 +2005,14 @@ export const KB = {
    "entry_routes": [
     "A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
     "A2: a pan of oil on the stove or a heater overheats next to something that burns → B",
-    "A3: a fire in a neighbouring home or building spreads toward the home → B"
+    "A3: a fire in a neighbouring home or building spreads toward the home → B",
+    "A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside → B"
    ],
-   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; and fires in neighbouring buildings. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) and A3 (a neighbour's fire spreads toward the home) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery or electrical worry → A1; cooking or a heater → A2; a neighbour's fire → A3; if it names none, draw all three. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) and A4 (gas leaks indoors) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery or electrical worry → A1; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all three. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
    "structure": {
-    "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, and fires in neighbouring buildings",
+    "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, and gas that leaks from pipes, hoses, appliances or a broken gas main",
     "start_threat": "A fire starts and spreads in the home",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2"
    },
    "key_shields": {
     "Gate A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating)": [
@@ -2014,6 +2029,10 @@ export const KB = {
     "Gate A3: a fire in a neighbouring home or building spreads toward the home": [
      "[Deterrence][Individual] Fire-resistant exterior when building or renovating (non-combustible cladding and roofing, ember-resistant vents, fire-rated windows): Flames and embers from a neighbour's fire cannot easily ignite the walls, roof or openings, which breaks the chain to Gate B."
     ],
+    "Gate A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside": [
+     "[Detection][Individual] Gas leak alarm fitted at the right height for the gas (Japan: gas leak alarms, near the ceiling for town gas and near the floor for LP gas; US: natural gas or propane detectors listed to UL 1484): The alarm sounds while the gas is still far below an explosive level, so people get out and the supplier is called before anything ignites, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Gas supply that shuts itself off (Japan: microcomputer gas meters and fuse gas taps that stop the flow on an unusual flow, a long flow or strong shaking; US: an excess flow valve on the service line, which utilities must fit on request): Gas stops flowing when a hose comes off or a pipe breaks, which breaks the chain to Gate B."
+    ],
     "Gate B: a fire starts and spreads in the home (starting threat)": [
      "[Detection][Individual] Interconnected smoke alarms in every bedroom and on every level (wireless or hard-wired, with sealed 10-year batteries): When one alarm detects smoke, every alarm sounds, so people anywhere in the home are woken early enough to get out, which breaks the chain to Gate C1.",
      "[Detection][Individual] Professionally monitored smoke and heat detection (e.g. ADT, Ring Alarm Smoke & CO Pro Monitoring, SimpliSafe; Japan: home security from ALSOK or SECOM): When a detector senses smoke or heat, a monitoring center is alerted at once and requests the fire department or sends a responder even if no one is home or awake, which breaks the chain to Gates C1 and C2.",
@@ -2027,7 +2046,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
-   "last_checked": "2026-12-05 21:40"
+   "last_checked": "2026-12-12 10:30"
   },
   "traffic_accident": {
    "keywords": [
@@ -2302,7 +2321,12 @@ export const KB = {
     "a landslide hit our site",
     "water outage stops our business",
     "a long blackout stops our business",
-    "a typhoon closed the ports and our supplies stopped"
+    "a typhoon closed the ports and our supplies stopped",
+    "Red Sea shipping disruption stops our supplies",
+    "a port strike stops our imports",
+    "a chip shortage stops our production",
+    "the Suez Canal is blocked",
+    "shipping costs and delays from route closures"
    ],
    "stop_rule_type": "multi",
    "max_depth": "E",
@@ -2310,13 +2334,14 @@ export const KB = {
    "entry_routes": [
     "A1: strong shaking from an earthquake hits the site → B (buildings, equipment, stock or IT are damaged: starting threat)",
     "A2: a flood, storm surge, landslide or typhoon-force wind hits the site → B",
-    "A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged → C2 (operations stop)"
+    "A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged → C2 (operations stop)",
+    "A4: a shipping route closes, a port strikes or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rule: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when suppliers, power, water, transport or ports are named. Draw all three only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, port strikes and worldwide shortages of parts far from the site (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port strikes or a key part runs short) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), port strikes or parts shortages (for example semiconductors) with no disaster named. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
-    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on (cannot be controlled)",
+    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, port strikes and worldwide shortages of parts (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 → C2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 → C2"
    },
    "key_shields": {
     "Gate A1: strong shaking from an earthquake hits the site": [
@@ -2333,6 +2358,10 @@ export const KB = {
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
      "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2."
     ],
+    "Gate A4: a shipping route closes, a port strikes or a key part runs short worldwide, with no disaster at the site or its suppliers": [
+     "[Deterrence][Organization] Contracts for a second shipping route and mode arranged in advance (a second forwarder using other ports, rail or air freight for urgent parts): When a sea route or port is closed, goods move another way, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Long-term supply agreements for scarce parts with a second approved part designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short, the other can be fitted without redesign, which breaks the chain to Gate C2."
+    ],
     "Gate B: buildings, equipment, stock or IT are damaged (starting threat)": [
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2."
@@ -2347,7 +2376,7 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies): Repairs and lost income are paid, so the organization can reopen.",
     "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed."
    ],
-   "last_checked": "2026-12-06 19:40"
+   "last_checked": "2026-12-12 10:30"
   },
   "fleet_accident": {
    "keywords": [
