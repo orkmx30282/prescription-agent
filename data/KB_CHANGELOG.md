@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (home power and water cuts; stranded staff)
+- New category home_lifeline_outage (individual): long power cuts and water outages at home, whatever their cause. Shields: home battery with solar, standby generator with automatic transfer, UPS or portable power station kept plugged in for medical devices and the router, an in-line water storage tank, a rainwater tank for toilets. Worst cases: priority registration for people who depend on medical equipment, public emergency water. Rotated stockpiles are not shields. Source: the coverage sheet showed social infrastructure lowest (10-1 and 10-3 only after disasters); 10-3 (a power cut stopped water for 3,300 homes) had drawn unregistered.
+- stranded_away_from_home also covers an organization whose staff are stranded: remote work systems, automatic alerts to staff on affected lines, long-life supplies under a replacement contract, and commuting cover under workers' accident compensation.
+- 76 non-medical categories; 10-1 and 10-3 (individual) also accept home_lifeline_outage; new case stranded-org.
+
 ## 2026-12-12 (test: snowflake also accepts ransomware)
 - data/kb_test_cases.json snowflake also accepts ransomware: the 2024 campaign stole data with stolen passwords and then demanded payment, which is ransomware's route A2 (stolen credentials) → data exfiltrated → ransom. Gemma drew ransomware in the 164-case run.
 
