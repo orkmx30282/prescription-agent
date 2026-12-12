@@ -1242,6 +1242,193 @@
     "online_extortion"
    ],
    "case_ja": "AI脅迫メール(性的脅迫・AI生成画像)"
+  },
+  {
+   "id": "red-sea",
+   "audience": "organization",
+   "input": "Our factory imports parts from Europe by sea. Since ships stopped using the Red Sea and Suez route, deliveries take weeks longer, and a port strike could stop them completely.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "紅海危機・港湾スト(海運途絶)"
+  },
+  {
+   "id": "ai-paste",
+   "audience": "organization",
+   "input": "Our engineers pasted source code and meeting notes into a public AI chatbot to get help, like the Samsung case. I worry our confidential data leaks this way.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "Samsung 生成AIへの社外秘入力"
+  },
+  {
+   "id": "gas-leak",
+   "audience": "individual",
+   "input": "A gas main broke near homes in Kitami and gas leaked into houses, killing people. I sometimes smell gas in my kitchen and worry about an explosion.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "北見市ガス漏れ事故(2007)"
+  },
+  {
+   "id": "kadokawa",
+   "audience": "organization",
+   "input": "Ransomware encrypted the servers of a publisher like KADOKAWA and its video service stopped for weeks. I worry the same will happen to our company's systems.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "KADOKAWAランサムウェア(2024)"
+  },
+  {
+   "id": "change-hc",
+   "audience": "organization",
+   "input": "Our clinic sends all insurance claims through one processing company. When Change Healthcare was hit by ransomware, clinics could not get paid for weeks. I worry about that.",
+   "expect": [
+    "it_vendor_risk",
+    "ransomware"
+   ],
+   "case_ja": "Change Healthcare(2024)"
+  },
+  {
+   "id": "brokerage-ato",
+   "audience": "individual",
+   "input": "Someone logged into my online brokerage account with my password, sold my funds and bought foreign stocks, as happened to many Rakuten Securities users. I worry about this.",
+   "expect": [
+    "account_takeover",
+    "phishing"
+   ],
+   "case_ja": "証券口座乗っ取り(楽天証券など)"
+  },
+  {
+   "id": "moveit",
+   "audience": "organization",
+   "input": "A file transfer product we use had a flaw, and attackers stole customer files from many companies through it, like MOVEit. I worry about our vendors' software.",
+   "expect": [
+    "it_vendor_risk"
+   ],
+   "case_ja": "MOVEit Transfer"
+  },
+  {
+   "id": "noto",
+   "audience": "individual",
+   "input": "I live in an old wooden house on the Noto Peninsula. After the 2024 quake I worry the next big earthquake will collapse my house.",
+   "expect": [
+    "earthquake_collapse",
+    "earthquake_shaking"
+   ],
+   "case_ja": "能登半島地震(2024)"
+  },
+  {
+   "id": "atami",
+   "audience": "individual",
+   "input": "Our house is below a slope where earth was piled up, like in Atami. I worry heavy rain will cause a debris flow.",
+   "expect": [
+    "storm_flood",
+    "natural_disaster"
+   ],
+   "case_ja": "熱海土石流(2021)"
+  },
+  {
+   "id": "ontake",
+   "audience": "individual",
+   "input": "I am going to climb an active volcano in autumn, like Mount Ontake. I worry it erupts while I am on the mountain.",
+   "expect": [
+    "volcanic_eruption"
+   ],
+   "case_ja": "御嶽山噴火(2014)"
+  },
+  {
+   "id": "fukuchiyama",
+   "audience": "individual",
+   "input": "I take a crowded commuter train every day. I worry about a derailment like the Fukuchiyama Line accident.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "JR福知山線脱線事故"
+  },
+  {
+   "id": "ikebukuro",
+   "audience": "individual",
+   "input": "My 85-year-old father still drives. I worry he will mistake the pedals and hit pedestrians, like the Ikebukuro accident.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "池袋暴走事故"
+  },
+  {
+   "id": "kazu-boat",
+   "audience": "individual",
+   "input": "We plan a sightseeing boat tour in cold northern seas. I worry the boat sinks, like the KAZU I off Shiretoko.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "知床観光船KAZU I沈没事故"
+  },
+  {
+   "id": "blackout",
+   "audience": "organization",
+   "input": "A whole-region blackout like Hokkaido's in 2018 could stop our dairy factory for days. I worry about that.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "北海道ブラックアウト(2018)"
+  },
+  {
+   "id": "refund-scam",
+   "audience": "individual",
+   "input": "My mother got a call from someone saying they were from the city office and she had a medical refund, and told her to go to an ATM. I worry she will be tricked.",
+   "expect": [
+    "phone_scam",
+    "financial_elderly"
+   ],
+   "case_ja": "還付金詐欺"
+  },
+  {
+   "id": "yamibaito",
+   "audience": "individual",
+   "input": "I worry robbers recruited online for quick cash will break into our house while we are home, like the recent string of robberies.",
+   "expect": [
+    "home_invasion"
+   ],
+   "case_ja": "闇バイト連続強盗"
+  },
+  {
+   "id": "scam-compound",
+   "audience": "individual",
+   "input": "My son got a high-paying job offer in Southeast Asia through social media. I worry he will be held in a scam compound.",
+   "expect": [
+    "fake_job_scam"
+   ],
+   "case_ja": "東南アジアの特殊詐欺拠点"
+  },
+  {
+   "id": "baito-tero",
+   "audience": "organization",
+   "input": "A part-time worker posted a prank video in our restaurant kitchen and it went viral. I worry it happens again.",
+   "expect": [
+    "sns_leakage",
+    "online_defamation"
+   ],
+   "case_ja": "バイトテロ"
+  },
+  {
+   "id": "benesse",
+   "audience": "organization",
+   "input": "A contractor's staff copied our customer database and sold it to list brokers, like the Benesse case. I worry about this.",
+   "expect": [
+    "data_leak_org",
+    "it_vendor_risk"
+   ],
+   "case_ja": "ベネッセ個人情報漏えい(2014)"
+  },
+  {
+   "id": "takata",
+   "audience": "organization",
+   "input": "We make parts for cars. I worry a defect in our part injures people and forces a huge recall, like the Takata airbags.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "タカタ製エアバッグ問題"
   }
  ]
 }

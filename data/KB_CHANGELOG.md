@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (shipping, generative AI and gas routes; 20 real-case tests)
+- business_disaster: new A4 (a shipping route closes, a port strikes or a key part runs short, with no disaster) → C2, with shields for a second shipping route and mode, and a second approved part for scarce parts. STOP Rules widened. Source: the user's list (Red Sea, Suez, US port strikes, chip shortage).
+- data_leak_org: new A4 (staff paste confidential data into a public generative AI service) → B, with shields for business AI plans only and DLP for AI prompts. Drawn only when AI is named. Source: Samsung case.
+- home_fire: new A4 (town gas or LP gas leaks indoors) → B, with gas leak alarms and self-closing gas supply (microcomputer meters, fuse gas taps, excess flow valves). Source: the Kitami gas leak.
+- Not added: medical errors, drug harm and personal infection (medical); quality fraud and governance scandals (only people can prevent them); KARTE and the 2026 European supermarket case (not confirmed); wind turbine blades (operators only).
+- data/kb_test_cases.json: 20 new cases from real events (red-sea, ai-paste, gas-leak, kadokawa, change-hc, brokerage-ato, moveit, noto, atami, ontake, fukuchiyama, ikebukuro, kazu-boat, blackout, refund-scam, yamibaito, scam-compound, baito-tero, benesse, takata).
+
 ## 2026-12-12 (new category online_extortion)
 - data/knowledge_base_en.json online_extortion (new, individuals): bulk extortion emails that bluff about a hacked webcam and quote an old leaked password, and threats to share real or AI-made intimate images. Shields: mail filtering plus a password manager that replaced reused passwords; private accounts with messages from strangers off; hash-blocking on participating platforms (StopNCII.org for adults, NCMEC Take It Down for under 18), made on the person's own device; low transfer limits and blocked gift-card and crypto purchases. Worst case: helplines that get images removed (UK Revenge Porn Helpline, NCMEC CyberTipline). The note asks for plain, non-graphic wording and a reply that opens with not paying, keeping the messages and contacting the police. Source: the user's review of AI-enabled crime (AI threat emails were not covered).
 - Of the user's other AI-crime examples, AI impersonation (deepfake_scam), AI fake jobs (fake_job_scam), AI fake executives (bec_fraud Gate G1) and AI fake news (online_defamation) were already covered; fake financial documents were left for later.
