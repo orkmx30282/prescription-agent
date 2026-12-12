@@ -203,7 +203,7 @@ export class App {
     // Smaller models often write a placeholder shield such as "[]", leave out the links between
     // gates, put a worst-case shield at a gate, keep shields for gates they left out and copy
     // shields meant for the other audience; tidy these from the knowledge base.
-    map = PrescriptionRules.dropOtherAudience(PrescriptionRules.dropUnknownShields(PrescriptionRules.dropPlaceholders(PrescriptionRules.restoreKbNames(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map))))));
+    map = PrescriptionRules.dropOrgOnlyGates(PrescriptionRules.dropOtherAudience(PrescriptionRules.dropUnknownShields(PrescriptionRules.dropPlaceholders(PrescriptionRules.restoreKbNames(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map)))))));
     map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(PrescriptionRules.addEntryGates(map))));
     map = PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(PrescriptionRules.dedupeShields(map)));
     const check = PrescriptionRules.check(map);

@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (site: tidy stray markup, shield types and organization-only gates)
+- From the 124-case Gemma run (121 passed; the 3 failures, 8-2c, 10-1 and 10-3, were already handled by #76, #77 and #78). Refusals in passed cases that the site now tidies before the check:
+  - fixSubject drops stray markup or marks from another script at the start of subject, protect, stop_rule and start_threat ("/></p>Your pharmacy", "।Your stores"; 9-4, 10-2).
+  - restoreKbNames gives a knowledge-base or catalogue shield the type the knowledge base gives (2-3, 13-1).
+  - New dropOrgOnlyGates: an individual's map leaves out harms that only happen to an organization (stepping stone, loss of trust, published confidential data), the gates only they lead to, and their worst cases (9-3).
+
 ## 2026-12-12 (shipping, generative AI and gas routes; 20 real-case tests)
 - business_disaster: new A4 (a shipping route closes, a port strikes or a key part runs short, with no disaster) → C2, with shields for a second shipping route and mode, and a second approved part for scarce parts. STOP Rules widened. Source: the user's list (Red Sea, Suez, US port strikes, chip shortage).
 - data_leak_org: new A4 (staff paste confidential data into a public generative AI service) → B, with shields for business AI plans only and DLP for AI prompts. Drawn only when AI is named. Source: Samsung case.
