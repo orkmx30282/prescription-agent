@@ -108,6 +108,8 @@ export class App {
     gnss_space_disruption: "GPS jamming, spoofing or solar storms",
     online_extortion: "Extortion with real or AI-made images",
     home_lifeline_outage: "Power or water cut at home",
+    landslide: "Landslide or debris flow above the home",
+    vehicle_fire: "Car, bus or EV fire",
     crypto_asset_loss: "Crypto or brokerage assets lost to hacks, failures or quantum code-breaking",
     file_sharing_claim: "Settlement demands for file sharing on the home line",
     home_accident: "Accident at home (bath, falls, children)",

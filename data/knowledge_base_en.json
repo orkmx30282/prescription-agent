@@ -1352,8 +1352,6 @@
     "flooding",
     "river flooding",
     "storm surge",
-    "landslide",
-    "mudslide",
     "heavy rain",
     "house flooded",
     "evacuation order",
@@ -1361,7 +1359,7 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (warnings do not reach residents) → B (residents cannot start evacuating) → C (flood or landslide reaches people on the way) → D (people are trapped in flooded buildings) → E (people drown or are injured). The final threat is E. Situation: residents at home. Being stranded away from home is out of scope.",
+   "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (warnings do not reach residents) → B (residents cannot start evacuating) → C (flood or landslide reaches people on the way) → D (people are trapped in flooded buildings) → E (people drown or are injured). The final threat is E. Situation: residents at home. Being stranded away from home is out of scope. For a slope above the home that may give way (a debris flow, a slope collapse or a landslide), use landslide.",
    "structure": {
     "stop_rule": "Heavy rain, a storm surge or a river flood occurs (cannot be controlled)",
     "start_threat": "Rain intensifies and the risk of flooding and landslides rises sharply",
@@ -1389,6 +1387,58 @@
     "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-11-28"
+  },
+  "landslide": {
+   "keywords": [
+    "landslide",
+    "mudslide",
+    "debris flow",
+    "slope failure",
+    "the slope behind my house might collapse",
+    "my house is at the foot of a steep slope",
+    "cliff collapse",
+    "rockfall onto my house",
+    "earth piled up on the slope above my house",
+    "like the Atami debris flow",
+    "sediment disaster warning area",
+    "landslide after an earthquake"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: heavy rain or snowmelt soaks the slope above the home (including earth or fill that others piled up on it) → B (the slope above the home gives way: starting threat)",
+    "A2: an earthquake shakes the slope above the home → B"
+   ],
+   "note": "Multi type. [Subject] An individual household whose home is below or on a slope. For an organization's site, use business_disaster (A2); for river or surface flooding, use storm_flood. STOP Rule: slopes loosened by heavy rain, snowmelt or earthquakes, and earth or fill that others have piled up on the slope above (cannot be controlled). Never use 'living in a dangerous place' as the STOP Rule. A1 (rain or snowmelt soaks the slope) and A2 (an earthquake shakes it) converge on B (the slope above the home gives way as a debris flow, a slope collapse or a landslide: starting threat). B → C1 (people at home are buried or hurt) → D1 (death or lasting injury). B → C2 (the home is crushed or swept away) → D2 (the household loses its home and cannot afford to rebuild). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for rain, snowmelt or piled-up fill, A2 for earthquakes, and both when no cause is named. Gate C2 stays empty. Leaving when an alert comes, checking the hazard map and asking the city whether the home is in a designated area are actions, not shields: the reply mentions them in words. A shield that removes the home from the slope's path (relocation) or a wall that takes the impact is a shield; a retaining wall only helps on land the household owns or can work on with the neighbour's agreement, and cannot stop a large landslide from far above.",
+   "structure": {
+    "stop_rule": "Slopes loosened by heavy rain, snowmelt or earthquakes, and earth or fill that others have piled up on the slope above (cannot be controlled)",
+    "start_threat": "The slope above the home gives way",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: heavy rain or snowmelt soaks the slope above the home (including earth or fill that others piled up on it)": [
+     "[Detection][Individual] Push alerts for landslide danger at the home's address (Japan: KiKiKuru notification services run with the Japan Meteorological Agency's cooperation, such as Yahoo! JAPAN's disaster app and NERV Disaster Prevention, which alert when the area reaches the purple 'danger' level; US: Wireless Emergency Alerts and NWS flash flood and debris-flow warnings; Australia: your state's emergency app): The household is warned while the slope is still holding, so it can leave before the slope gives way, which breaks the chain to Gate C1.",
+     "[Deterrence][Individual] Slope drainage and retaining works on land the household owns (drains and weep holes behind a retaining wall, surface channels, ground anchors or rock netting designed by an engineer; Japan: some cities subsidise works on privately owned slopes): Rainwater drains out instead of building up in the slope, so it keeps holding in heavy rain, which breaks the chain to Gate B. It cannot stop a large landslide from land the household does not control."
+    ],
+    "Gate A2: an earthquake shakes the slope above the home": [
+     "[Deterrence][Individual] Retaining wall rebuilt or reinforced to current seismic standards (an engineer's assessment of an old stone or block wall, then a reinforced-concrete wall or ground anchors): The wall holds when the ground shakes instead of collapsing onto or under the home, which breaks the chain to Gate B."
+    ],
+    "Gate B: the slope above the home gives way (starting threat)": [
+     "[Deterrence][Individual] Moving the home out of the slope's path with a relocation grant (Japan: the cliff-side dangerous housing relocation programme, which pays towards demolition, moving and the interest on a loan for the new home in designated areas such as sediment disaster special warning areas, only in cities that run it; US: FEMA hazard mitigation buyouts through your community when a program is open): Nobody lives where the earth will land, which breaks the chain to Gates C1 and C2.",
+     "[Defense][Individual] Reinforced-concrete wall or ground floor on the slope side of the home (Japan: required for new homes with living rooms in sediment disaster special warning areas, and subsidised for existing homes there in some cities): The wall takes the impact of the falling earth up to its design height, so the rooms behind it are not crushed, which breaks the chain to Gates C1 and C2."
+    ],
+    "Gate C1: people at home are buried or hurt": [
+     "[Detection][Individual] Phone with Emergency SOS and location sharing, including SOS by satellite where there is no signal (e.g. Emergency SOS via satellite on recent iPhone and Google Pixel models): A person trapped under debris can reach rescuers with their location, which breaks the chain to Gate D1."
+    ],
+    "Gate C2: the home is crushed or swept away": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Life insurance and income protection: The household is paid if someone dies or is left unable to work.",
+    "(via Gate D2) [Recovery][Individual] Home insurance that covers landslides (Japan: fire insurance with water-damage cover pays for landslides caused by heavy rain, while those caused by earthquakes need earthquake insurance; UK: buildings insurance usually covers landslip; US: standard homeowners policies exclude earth movement, and NFIP flood insurance pays for mudflow but not for landslides): The cost of rebuilding or repairing the home is paid within the policy, as long as the policy covers the cause.",
+    "(via Gate D2) [Recovery][Individual] Public support for rebuilding after a declared disaster (Japan: the support system for rebuilding the lives of disaster victims; US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help the household rebuild or move; they are paid only when the disaster is declared and they rarely cover the full cost."
+   ],
+   "last_checked": "2026-12-12 16:00"
   },
   "earthquake_shaking": {
    "keywords": [
@@ -2323,6 +2373,65 @@
    ],
    "last_checked": "2026-12-12 10:30"
   },
+  "vehicle_fire": {
+   "keywords": [
+    "car fire",
+    "my car caught fire",
+    "vehicle fire",
+    "engine fire",
+    "electric car fire",
+    "EV battery fire",
+    "EV caught fire while charging",
+    "thermal runaway in an electric car",
+    "my car is recalled for a fire risk",
+    "fire in a car park",
+    "car fire on a ferry",
+    "bus caught fire",
+    "our buses could catch fire",
+    "fire spreading between cars in our car park",
+    "an electric car fire in our parking garage",
+    "someone set my car on fire"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: a fault in the fuel or electrical system, or a defect covered by a recall, starts a fire in the vehicle → B (the vehicle is on fire: starting threat)",
+    "A2: the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding) → B",
+    "A3: fire spreads from another vehicle in a car park or on a ship, or someone sets the vehicle alight → B"
+   ],
+   "note": "Multi type. [Subject] An individual who owns or uses a vehicle, or an organization that runs vehicles or a car park (a bus or fleet operator, a car park or building owner, a ferry operator); keep their shields apart. For an e-bike or e-scooter battery, or a power bank, at home, use home_fire; for a collision, use traffic_accident or fleet_accident; for a maker's recall of its own product, use product_recall. STOP Rules: faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled). Never use 'poor maintenance' as the STOP Rule. A1 (a fault or a recalled defect starts a fire), A2 (a vehicle battery or its charger overheats) and A3 (fire spreads from another vehicle, or arson) converge on B (the vehicle is on fire: starting threat). B → C1 (people in or near the vehicle are burned or overcome by smoke) → D1 (death or lasting injury). B → C2 (the vehicle, the building it is parked in or its cargo is destroyed) → D2 (for a household, the loss is not paid for; for an organization, operations stop: business bankruptcy or closure). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for faults and recalls, A2 for electric vehicles and charging, A3 for car parks, ships and arson; draw all three when no cause is named. Gates C1 and C2 stay empty. Carrying an extinguisher, getting out at once and parking away from other cars depend on the person acting at the time and are not shields: the reply mentions getting everyone out and calling the fire service in words. A battery in thermal runaway is hard to put out, so detection and sprinklers hold the fire to one vehicle rather than save it.",
+   "structure": {
+    "stop_rule": "Faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled)",
+    "start_threat": "The vehicle is on fire",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: a fault in the fuel or electrical system, or a defect covered by a recall, starts a fire in the vehicle": [
+     "[Detection][Both] Recall alerts registered for each vehicle, with automatic over-the-air updates turned on where the vehicle supports them (US: NHTSA recall alerts by email; UK: the DVSA vehicle recall check; Japan: makers notify the registered owner): Fire-risk defects are reported to the owner as soon as a recall is issued and software fixes install themselves, which breaks the chain to Gate B.",
+     "[Defense][Organization] Automatic fire detection and suppression in the engine compartment of buses and coaches (systems approved to UN Regulation No. 107): A fire that starts in the engine bay is found and put out within seconds, before it reaches the passenger area, which breaks the chain to Gate B."
+    ],
+    "Gate A2: the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding)": [
+     "[Deterrence][Individual] Home charger installed by a qualified electrician on its own circuit with residual-current protection (UK: to the Wiring Regulations; US: to NEC Article 625; Japan: a dedicated EV outlet or charger fitted by an electrician): The charger and wiring are rated for hours of high current and cut off on a fault, so they do not overheat, which breaks the chain to Gate B.",
+     "[Detection][Organization] Heat detection or thermal-imaging cameras over EV charging bays, linked to an alarm and to the chargers' power: A battery that starts to heat up is found and charging is cut automatically, often before flames appear, which breaks the chain to Gate B."
+    ],
+    "Gate A3: fire spreads from another vehicle in a car park or on a ship, or someone sets the vehicle alight": [
+     "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate B.",
+     "[Defense][Organization] Sprinklers or a deluge system sized for vehicle fires in car parks and on vehicle decks: A burning vehicle is soaked and the fire is held to one bay, so it does not spread to the next vehicle, which breaks the chain to Gate B."
+    ],
+    "Gate B: the vehicle is on fire (starting threat)": [
+     "[Defense][Organization] Fire-separated charging bays with smoke ventilation (charging placed on open decks or in bays with fire-resistant walls and smoke extraction): Fire and smoke from one vehicle are kept away from people and the rest of the building, which breaks the chain to Gates C1 and C2."
+    ],
+    "Gate C1: people in or near the vehicle are burned or overcome by smoke": [],
+    "Gate C2: the vehicle, the building it is parked in or its cargo is destroyed": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Personal accident insurance and the passenger cover in motor insurance: Treatment and compensation are paid if someone is badly burned.",
+    "(via Gate D1) [Recovery][Organization] Employer's liability and workers' compensation insurance, and passenger liability insurance for bus and coach operators: Treatment and compensation for staff and passengers hurt in a vehicle fire are paid within the policy.",
+    "(via Gate D2) [Recovery][Individual] Motor insurance that covers fire (Japan: vehicle insurance; UK: comprehensive, or third party, fire and theft; US: comprehensive coverage): The burned vehicle is repaired or its value is paid within the policy.",
+    "(via Gate D2) [Recovery][Organization] Fleet motor insurance with fire cover, and property and business interruption insurance for the car park, depot or building: Lost vehicles, damage to the building and lost income are paid within the policy."
+   ],
+   "last_checked": "2026-12-12 16:00"
+  },
   "traffic_accident": {
    "keywords": [
     "traffic accident",
@@ -2336,7 +2445,11 @@
     "drunk driver",
     "driver-assistance fault",
     "self-driving car fault",
-    "liable for an accident"
+    "liable for an accident",
+    "motorcycle accident",
+    "my motorbike skidded",
+    "scooter crash",
+    "the bike's wheel locked when I braked"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2344,13 +2457,14 @@
    "entry_routes": [
     "A1: another vehicle enters the person's path (a driver who is distracted, drunk or speeding, or runs a red light) → B (a collision happens: starting threat)",
     "A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed (fatigue, a lapse, a slippery road, or a fault in the vehicle or its driver-assistance software) → B",
-    "A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them (at night, at a crossing or junction) → B"
+    "A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them (at night, at a crossing or junction) → B",
+    "A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend (a sudden stop, a slippery road) → B"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) and A3 (a vehicle approaches the person walking or cycling unseen) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; if it names none, draw all three. Drivers' attention, 'drive carefully', wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) and A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2"
    },
    "key_shields": {
     "Gate A1: another vehicle enters the person's path": [
@@ -2364,6 +2478,9 @@
     "Gate A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them": [
      "[Deterrence][Individual] Bicycle lights that switch on by themselves (hub-dynamo lights or lights with a light sensor): The bicycle is lit at night and in poor light without the rider having to remember, so drivers see it in time, which breaks the chain to Gate B.",
      "[Deterrence][Individual] For a car the person drives: pedestrian and cyclist automatic emergency braking: The car brakes by itself for people walking or cycling in its path, which breaks the chain to Gate B."
+    ],
+    "Gate A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend": [
+     "[Deterrence][Individual] Motorcycle or scooter with ABS or a combined braking system, and cornering ABS or traction control where offered (Japan: required on new models over 50 cc, ABS above 125 cc and ABS or CBS from 51 to 125 cc, for all new bikes since October 2021; EU: ABS on new motorcycles over 125 cc and ABS or CBS on smaller ones since 2016; mopeds of 50 cc or less are not covered): The brakes keep the wheels from locking and share braking between the wheels, so a hard stop does not throw the rider down, which breaks the chain to Gate B."
     ],
     "Gate B: a collision happens (starting threat)": [
      "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate C1."
@@ -2379,7 +2496,7 @@
     "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
     "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
    ],
-   "last_checked": "2026-12-05 22:30"
+   "last_checked": "2026-12-12 16:00"
   },
   "bicycle_theft": {
    "keywords": [
@@ -2629,7 +2746,9 @@
     "Gate A2: a flood, storm surge, landslide or typhoon-force wind hits the site": [
      "[Deterrence][Organization] Critical equipment raised above the expected flood depth (electrical rooms, generators, servers and key machines placed above the depth on the local hazard map): Water that enters the site does not reach what keeps the business running, which breaks the chain to Gate B.",
      "[Defense][Organization] Flood barriers fitted at entrances and openings (flood boards that drop into fixed frames, automatic flood gates) and backflow valves on drains: Water is kept out of the building, which breaks the chain to Gate B.",
-     "[Defense][Organization] Wind-resistant roofing, cladding and shutters on openings: Roofs and windows hold in typhoon-force wind, so rain does not pour in, which breaks the chain to Gate B."
+     "[Defense][Organization] Wind-resistant roofing, cladding and shutters on openings: Roofs and windows hold in typhoon-force wind, so rain does not pour in, which breaks the chain to Gate B.",
+     "[Detection][Organization] Slope monitoring with extensometers, tilt meters or ground-movement sensors that alert the site and the operations office: Movement of a slope above or below the site is found hours or days before it fails, so people and key equipment can be moved, which breaks the chain to Gate C1.",
+     "[Deterrence][Organization] Slope stabilisation works on slopes the organization owns (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not give way onto the site, which breaks the chain to Gate B."
     ],
     "Gate A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged": [
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
@@ -2653,7 +2772,7 @@
     "(via Gate E) [Recovery][Organization] Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies): Repairs and lost income are paid, so the organization can reopen.",
     "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed."
    ],
-   "last_checked": "2026-12-12 11:00"
+   "last_checked": "2026-12-12 16:00"
   },
   "fleet_accident": {
    "keywords": [
@@ -2668,7 +2787,9 @@
     "our van hit a pedestrian",
     "logistics accident",
     "work vehicle collision",
-    "our bus company"
+    "our bus company",
+    "our delivery riders' motorcycles",
+    "delivery scooter accident"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2678,7 +2799,7 @@
     "A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking → B",
     "A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load → B"
    ],
-   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars or vans, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2 and A3 converge on B (a company vehicle is in a collision: starting threat). B → C1 (people are killed or seriously injured, staff or others: final threat); B → C2 (the organization is held liable: damages, and for licensed operators a suspension order) → D (contracts and licences are lost: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield.",
+   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars, vans or delivery motorcycles and scooters, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2 and A3 converge on B (a company vehicle is in a collision: starting threat). B → C1 (people are killed or seriously injured, staff or others: final threat); B → C2 (the organization is held liable: damages, and for licensed operators a suspension order) → D (contracts and licences are lost: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield.",
    "structure": {
     "stop_rule": "Hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction)",
     "start_threat": "A company vehicle is in a collision",
@@ -2687,7 +2808,8 @@
    "key_shields": {
     "Gate A1: other road users, road works or weather put a company vehicle in danger": [
      "[Deterrence][Organization] Fleet vehicles bought or leased only with automatic emergency braking for vehicles, pedestrians and cyclists, lane keeping and blind-spot monitoring (and, on trucks and buses, side and rear cameras or sensors): The vehicle brakes or warns by itself before a collision, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Speed limiters or intelligent speed assistance set on every vehicle (EU: intelligent speed assistance on new vehicles since 2024; Japan and UK: speed limiters on large trucks): The vehicle cannot exceed the set speed, so there is time to stop, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Speed limiters or intelligent speed assistance set on every vehicle (EU: intelligent speed assistance on new vehicles since 2024; Japan and UK: speed limiters on large trucks): The vehicle cannot exceed the set speed, so there is time to stop, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Delivery motorcycles and scooters bought or leased only with ABS or a combined braking system (Japan: required on new models over 50 cc since October 2021; EU: required since 2016): The wheels do not lock under hard braking on a wet or slippery road, so the rider stays upright, which breaks the chain to Gate B."
     ],
     "Gate A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking": [
      "[Detection][Organization] In-cab driver monitoring camera that detects drowsiness and distraction and alerts the driver and the operations office at once (e.g. Seeing Machines Guardian, Lytx, Samsara): A nodding or distracted driver is woken and the office can stop the trip, which breaks the chain to Gate B.",
@@ -2709,7 +2831,7 @@
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
     "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
    ],
-   "last_checked": "2026-12-06 11:30"
+   "last_checked": "2026-12-12 16:00"
   },
   "workplace_fire": {
    "keywords": [
@@ -3078,19 +3200,23 @@
     "fake news about our company",
     "AI-generated fake images about us",
     "disinformation about our company",
-    "our reputation is being damaged online"
+    "our reputation is being damaged online",
+    "a deepfake video of our CEO",
+    "fake AI audio of our president",
+    "fake website pretending to be our company"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
     "A1: someone posts false or abusive claims about the person or organization on social media, review sites or forums → B (the posts spread and are seen widely: starting threat)",
-    "A2: someone creates an account that impersonates the person or organization, using its name and photos → B"
+    "A2: someone creates an account that impersonates the person or organization, using its name and photos → B",
+    "A3: someone makes and spreads fake images, video or audio of the organization or its executives with AI (deepfakes) → B"
    ],
-   "note": "Multi type. [Subject] An individual, or an organization; keep their shields apart. For a staff member's post that leaks company information, use sns_leakage; for bullying among pupils, use bullying; for stalking, use stalker. STOP Rule: people who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled). Never use 'being too visible online' as the STOP Rule. A1 and A2 converge on B (the posts spread and are seen widely: starting threat) → C (reputation is damaged: for a person, harassment, lost work or relationships; for an organization, lost customers and staff) → D (lasting harm: for a person, lasting damage to reputation, work and relationships; for an organization, business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Not replying, ignoring posts and checking one's name now and then depend on people and are not shields. A request to the platform under a law that sets a deadline for its answer is a public program and counts; a report with no such duty does not. For an individual, use the household wording of Gate D and never write bankruptcy.",
+   "note": "Multi type. [Subject] An individual, or an organization; keep their shields apart. For a staff member's post that leaks company information, use sns_leakage; for bullying among pupils, use bullying; for stalking, use stalker. STOP Rule: people who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled). Never use 'being too visible online' as the STOP Rule. A3 (fake images, video or audio of an organization or its executives made with AI) applies to organizations; draw it for deepfakes of a company, its products or its executives. When a deepfake is used to trick staff or family into paying, use deepfake_scam or bec_fraud. A1, A2 and A3 converge on B (the posts spread and are seen widely: starting threat) → C (reputation is damaged: for a person, harassment, lost work or relationships; for an organization, lost customers and staff) → D (lasting harm: for a person, lasting damage to reputation, work and relationships; for an organization, business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Not replying, ignoring posts and checking one's name now and then depend on people and are not shields. A request to the platform under a law that sets a deadline for its answer is a public program and counts; a report with no such duty does not. For an individual, use the household wording of Gate D and never write bankruptcy.",
    "structure": {
     "stop_rule": "People who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled)",
     "start_threat": "The posts spread and are seen widely",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
    },
    "key_shields": {
     "Gate A1: someone posts false or abusive claims about the person or organization on social media, review sites or forums": [
@@ -3099,6 +3225,10 @@
     ],
     "Gate A2: someone creates an account that impersonates the person or organization, using its name and photos": [
      "[Deterrence][Both] Verified official accounts on the main platforms, and the platforms' brand and impersonation protection programs (e.g. Meta Brand Rights Protection): People can tell the real account from a fake, and copies are found and removed, which breaks the chain to Gate B."
+    ],
+    "Gate A3: someone makes and spreads fake images, video or audio of the organization or its executives with AI (deepfakes)": [
+     "[Defense][Organization] Content Credentials (C2PA) attached to official images, video and audio (cameras and editing tools that sign content, e.g. Adobe Content Credentials): Real material carries a record of who made it that anyone can check, so the organization can show quickly which version is genuine, which breaks the chain to Gate B. Limit: many platforms strip the record and a missing record does not prove a fake, so it helps to rebut fakes rather than stop them being made.",
+     "[Detection][Organization] Brand-protection service that watches for deepfake videos and ads, fake websites and lookalike domains using the organization's name and has them taken down: Fakes are found within hours and removed before they spread, which breaks the chain to Gate B."
     ],
     "Gate B: the posts spread and are seen widely (starting threat)": [
      "[Recovery][Both] Removal requests under laws that require large platforms to answer quickly (Japan: the Information Distribution Platform Act, under which designated platforms must decide on a removal request and reply within seven days; EU: the Digital Services Act's notice-and-action duties; UK: the Online Safety Act's duties to take down illegal content): Unlawful posts are taken down within days instead of staying up, which breaks the chain to Gate C.",
@@ -3110,7 +3240,7 @@
     "(via Gate D) [Recovery][Individual] Legal costs and personal cyber insurance that cover online defamation (Japan: lawyer-fee insurance and personal cyber insurance; elsewhere, legal expenses insurance): The cost of having posts removed and of claiming damages is paid.",
     "(via Gate D) [Recovery][Organization] Cyber or media liability insurance with reputation crisis cover: The cost of a crisis response and lost income after a smear campaign are paid within the policy."
    ],
-   "last_checked": "2026-12-09"
+   "last_checked": "2026-12-12 16:00"
   },
   "fake_job_scam": {
    "keywords": [

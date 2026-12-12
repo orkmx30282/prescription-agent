@@ -1327,6 +1327,7 @@
    "audience": "individual",
    "input": "Our house is below a slope where earth was piled up, like in Atami. I worry heavy rain will cause a debris flow.",
    "expect": [
+    "landslide",
     "storm_flood",
     "natural_disaster"
    ],
@@ -1585,6 +1586,61 @@
     "stalker"
    ],
    "case_ja": "ぬいぐるみに仕込んだ追跡タグで居場所を特定(水戸市、2025年末)"
+  },
+  {
+   "id": "landslide-quake",
+   "audience": "individual",
+   "input": "Our house sits right below a steep slope with an old stone retaining wall. I worry a big earthquake will bring the slope down on us.",
+   "expect": [
+    "landslide"
+   ],
+   "case_ja": "がけ地の家と地震(古い石積み擁壁)"
+  },
+  {
+   "id": "ev-charge-fire",
+   "audience": "individual",
+   "input": "I charge my electric car in the garage overnight. I worry the battery could catch fire while it charges.",
+   "expect": [
+    "vehicle_fire"
+   ],
+   "case_ja": "EV の充電中の火災"
+  },
+  {
+   "id": "carpark-fire",
+   "audience": "organization",
+   "input": "We run a multi-storey car park with EV chargers. I worry one burning car could spread fire to the others, like the Luton airport car park fire.",
+   "expect": [
+    "vehicle_fire",
+    "workplace_fire"
+   ],
+   "case_ja": "ルートン空港の立体駐車場火災(2023)"
+  },
+  {
+   "id": "moto-skid",
+   "audience": "individual",
+   "input": "I commute on a 125 cc scooter. I worry the wheels will lock and I will fall when I brake hard on a wet road.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "二輪の急ブレーキ・ロック"
+  },
+  {
+   "id": "delivery-moto",
+   "audience": "organization",
+   "input": "Our riders deliver food on scooters all day. I worry about them crashing when they brake hard in the rain.",
+   "expect": [
+    "fleet_accident"
+   ],
+   "case_ja": "配送用バイクの事故"
+  },
+  {
+   "id": "deepfake-ceo",
+   "audience": "organization",
+   "input": "A deepfake video of our CEO announcing a product recall is spreading online. I worry fakes like this will damage our company.",
+   "expect": [
+    "online_defamation"
+   ],
+   "case_ja": "役員のディープフェイク動画の拡散"
   }
  ]
 }
