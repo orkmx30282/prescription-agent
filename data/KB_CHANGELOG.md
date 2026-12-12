@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (Accident Information Data Bank sample: play injuries, customers on premises, dementia and swallowing, ladders)
+- Sample of 120 records registered in 2025 in Japan's Accident Information Data Bank (Consumer Affairs Agency): 74 in scope, 69 covered (93%) before this change; gaps filled here.
+- school_safety A4: a child falls or is hurt in play (equipment, hard surfaces, the yard). Shields: impact-absorbing surfacing (EN 1177 / ASTM F1292); play equipment built to a safety standard and inspected under contract (JPFA SP mark, EN 1176, ASTM F1487).
+- workplace_injury A7: customers or visitors slip, trip or fall, or are hurt when furniture breaks. B now reads 'a worker, customer or visitor'. Shields: slip-resistant floors, stair nosings, handrails and lighting; commercial-grade furniture (EN 16139 / ANSI/BIFMA X5.1). Worst case: public liability insurance (Japan: facility liability insurance).
+- home_accident A3 now includes ladders, stepladders and stools (shield: a stepladder with platform and handrail to a safety standard, SG mark or ANSI A14, plus gutter guards, long-handled tools and lowered shelves); A6 now includes an older person with dementia (child locks).
+- New cases jiko-nursery-play, jiko-shop-fall, jiko-dementia-pod, jiko-stepladder (252 cases).
+
 ## 2026-12-12 (new category mail_check_fraud: mail theft and check fraud)
 - mail_check_fraud (individual and organization): A1 outgoing checks stolen from collection boxes, home mailboxes or carriers; A2 incoming checks, cards or checkbooks stolen from the mailbox → B (a stolen check, card or checkbook is altered, copied or used) → C (money leaves the account) → D (not recovered).
 - Shields: bills, suppliers and payroll paid electronically; locking mailbox or PO box (limit: can be forced); USPS Informed Delivery; direct deposit (most US federal payments electronic since 30 September 2025, Executive Order 14247); Payee Positive Pay for organizations (limit: not a genuine check to the wrong payee); real-time alerts with check images. Worst case: the bank's claim process for forged or altered checks with IdentityTheft.gov; commercial crime insurance with forgery or alteration cover. Special pens and mailing inside the post office depend on the person and are not shields.

@@ -2318,6 +2318,42 @@
     "fake_online_shop"
    ],
    "case_ja": "AI Incident Database 880・1371 など:ディープフェイク広告から定期購入へ"
+  },
+  {
+   "id": "jiko-nursery-play",
+   "audience": "organization",
+   "input": "At our nursery a child fell while playing on the concrete yard and broke an arm. We worry about children getting hurt in play.",
+   "expect": [
+    "school_safety"
+   ],
+   "case_ja": "事故情報データバンク(2025年3月):保育施設のコンクリート面で幼児が転倒し骨折"
+  },
+  {
+   "id": "jiko-shop-fall",
+   "audience": "organization",
+   "input": "A customer fell on the stairs in our restaurant and broke her leg. We worry about customers getting hurt on our premises.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "事故情報データバンク(2025年4月):飲食店の階段で客が転倒し骨折"
+  },
+  {
+   "id": "jiko-dementia-pod",
+   "audience": "individual",
+   "input": "My mother has dementia and swallowed a laundry detergent pod. I worry it will happen again.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "事故情報データバンク(2025年3月):認知症の人が洗剤パックを誤飲"
+  },
+  {
+   "id": "jiko-stepladder",
+   "audience": "individual",
+   "input": "My 78-year-old father climbs a stepladder to change light bulbs and clean the gutters. I worry he will fall.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "消費者白書:脚立・はしごからの転落(重大製品事故)"
   }
  ]
 }

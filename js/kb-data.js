@@ -2510,7 +2510,12 @@ export const KB = {
     "child swallowed a button battery",
     "toddler swallowed a magnet",
     "baby ate a cigarette",
-    "child drank detergent"
+    "child drank detergent",
+    "fell off a stepladder",
+    "fell from a ladder cleaning the gutters",
+    "my father climbs on a stool to reach shelves",
+    "my mother with dementia swallowed a detergent pod",
+    "dementia and swallowing detergent"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2518,12 +2523,12 @@ export const KB = {
    "entry_routes": [
     "A1: the changing room and bathroom are cold and the bath is deep and hot → B1 (a person goes under the water in the bath: starting threat)",
     "A2: a small child gets into the bathroom alone → B1",
-    "A3: stairs, steps, wet floors or a dark hallway at night → B2 (a person falls at home)",
+    "A3: stairs, steps, wet floors, a dark hallway at night, or climbing a ladder, stepladder or stool → B2 (a person falls at home)",
     "A4: a small child opens a window or screen, or sits on a window sill → B3 (the child falls from a window or balcony)",
     "A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step → B3",
-    "A6: a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine) → B4 (the child swallows something harmful)"
+    "A6: a small child, or an older person with dementia, finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine) → B4 (the person swallows something harmful)"
    ],
-   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 (windows) and A5 (balconies) converge on B3 (a child falls from a window or balcony: final threat). A6 → B4 (a small child swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are D1, D2, B3 and B4; state '(via Gate D1)', '(via Gate D2)', '(via Gate B3)' or '(via Gate B4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields.",
+   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 (including falls from ladders, stepladders and stools) → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 (windows) and A5 (balconies) converge on B3 (a child falls from a window or balcony: final threat). A6 → B4 (a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are D1, D2, B3 and B4; state '(via Gate D1)', '(via Gate D2)', '(via Gate B3)' or '(via Gate B4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields.",
    "structure": {
     "stop_rule": "Hazards built into an ordinary home: deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be removed entirely)",
     "start_threat": "A person goes under the water in the bath",
@@ -2541,9 +2546,10 @@ export const KB = {
     "Gate B1: a person goes under the water in the bath (starting threat)": [
      "[Detection][Individual] Water heater with bath monitoring (Japan: models from Noritz, Rinnai and others with a door or motion sensor and a water-level sensor): The remote shows that someone is in the bath, sounds an alarm when the set bathing time passes and, on connected models, alerts family members' phones, so someone checks at once, which breaks the chain to Gate C1."
     ],
-    "Gate A3: stairs, steps, wet floors or a dark hallway at night": [
+    "Gate A3: stairs, steps, wet floors, a dark hallway at night, or climbing a ladder, stepladder or stool": [
      "[Defense][Individual] Handrails on stairs and in hallways, the toilet and the bathroom, and removing steps between rooms (Japan: long-term care insurance helps pay for these changes for people certified as needing care): There is always something to hold and nothing to trip on, which breaks the chain to Gate B2.",
-     "[Deterrence][Individual] Motion-sensor night lights in hallways and on stairs, and non-slip stair treads: The way is lit as soon as someone gets up at night and feet do not slip, which breaks the chain to Gate B2."
+     "[Deterrence][Individual] Motion-sensor night lights in hallways and on stairs, and non-slip stair treads: The way is lit as soon as someone gets up at night and feet do not slip, which breaks the chain to Gate B2.",
+     "[Defense][Individual] A stepladder with a top platform, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate B2."
     ],
     "Gate B2: a person falls at home": [
      "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A fall is detected and help is called even if the person cannot reach a phone, which breaks the chain to Gate C2."
@@ -2559,9 +2565,9 @@ export const KB = {
     ],
     "Gate C1: no one notices in time": [],
     "Gate C2: the person lies injured and cannot call for help": [],
-    "Gate A6: a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)": [
+    "Gate A6: a small child, or an older person with dementia, finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)": [
      "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263; Japan: toys for under-3s carry the PSC mark from 25 December 2025): A child cannot get the battery out, which breaks the chain to Gate B4.",
-     "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child cannot open them, which breaks the chain to Gate B4."
+     "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child, or an older person with dementia, cannot open them, which breaks the chain to Gate B4."
     ]
    },
    "worst_case_shields": [
@@ -2570,7 +2576,7 @@ export const KB = {
     "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy.",
     "(via Gate B4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy."
    ],
-   "last_checked": "2026-12-06 19:55"
+   "last_checked": "2026-12-12 21:10"
   },
   "belongings_theft": {
    "keywords": [
@@ -2847,24 +2853,29 @@ export const KB = {
     "worker was electrocuted",
     "arm caught in a roller",
     "chemical leak at our plant",
-    "acid leak from a pipe"
+    "acid leak from a pipe",
+    "a customer fell on the stairs in our restaurant",
+    "a customer slipped on a wet floor in our shop",
+    "a chair broke and a customer was hurt at our gym",
+    "visitor injured on our premises"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: work at height (scaffolds, roofs, ladders, openings, loading docks) → B (a worker falls, is caught, struck, shocked or exposed: starting threat)",
+    "A1: work at height (scaffolds, roofs, ladders, openings, loading docks) → B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat)",
     "A2: moving machinery (presses, conveyors, rollers, robots, cutting machines) → B",
     "A3: loads, tools or stock that can fall, and moving forklifts and cranes → B",
     "A4: live electrical equipment and wiring → B",
     "A5: harmful chemicals, dust, fumes or gases → B",
-    "A6: heat and long working hours → B"
+    "A6: heat and long working hours → B",
+    "A7: customers or visitors slip, trip or fall on the premises, or are hurt when furniture or fittings break (stairs, wet floors, chairs) → B"
    ],
-   "note": "Multi type. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A6 converge on B (a worker falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A7 converge on B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield. A7 covers customers and visitors hurt on the premises of a shop, restaurant, hotel or gym; for C1 with a customer, read 'the customer is killed or permanently disabled', and the worst-case cover is public liability insurance.",
    "structure": {
     "stop_rule": "The hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely",
-    "start_threat": "A worker falls, is caught, struck, shocked or exposed",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 → B (starting threat) → C1 / C2 → D"
+    "start_threat": "A worker, customer or visitor falls, is caught, struck, shocked or exposed",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 → B (starting threat) → C1 / C2 → D"
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
@@ -2890,16 +2901,21 @@ export const KB = {
      "[Detection][Organization] Heat-stress (WBGT) sensors in the workplace that alert supervisors and workers' devices when limits are reached, with spot cooling and air-conditioned rest areas: Rising heat is flagged at once and there is a cool place to recover, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Attendance and scheduling systems that will not allow overtime beyond the legal or agreed limit (Japan: the upper limits on overtime under Article 36 agreements): No one can be scheduled into excessive hours, which breaks the chain to Gate B."
     ],
-    "Gate B: a worker falls, is caught, struck, shocked or exposed (starting threat)": [
+    "Gate A7: customers or visitors slip, trip or fall on the premises, or are hurt when furniture or fittings break": [
+     "[Defense][Organization] Slip-resistant flooring at entrances, in wet areas and on stairs, with contrasting stair nosings, handrails on both sides and lighting on every step: Customers do not slip, miss a step or fall without something to hold, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Commercial-grade furniture and equipment rated for public use (e.g. contract seating tested to EN 16139 or ANSI/BIFMA X5.1, in place of household furniture): Chairs and fittings do not break under heavy, constant use, which breaks the chain to Gate B."
+    ],
+    "Gate B: a worker, customer or visitor falls, is caught, struck, shocked or exposed (starting threat)": [
      "[Detection][Organization] Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically): A worker who is hurt and cannot call is found at once, which breaks the chain to Gate C1."
     ],
     "Gate C2: the organization is held liable, and inspectors stop the work": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary top-up cover; US: workers' compensation; UK: employers' liability insurance; Australia: workers' compensation): Treatment, lost wages and compensation for the worker or family are paid.",
-    "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Damages awarded for a serious workplace accident are paid within the policy, so the organization is not ruined by one claim."
+    "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Damages awarded for a serious workplace accident are paid within the policy, so the organization is not ruined by one claim.",
+    "(via Gate C1) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance, shisetsu baisho sekinin hoken): Claims from customers and visitors hurt on the premises are paid within the policy."
    ],
-   "last_checked": "2026-12-06 12:30"
+   "last_checked": "2026-12-12 21:10"
   },
   "care_safety": {
    "keywords": [
@@ -3869,7 +3885,10 @@ export const KB = {
     "bullying at our school as a school",
     "a teacher at our school made AI sexual images of pupils",
     "a staff member used AI to make images of our students",
-    "protecting our students from a staff member"
+    "protecting our students from a staff member",
+    "child injured on playground equipment at our nursery",
+    "a child fell and broke a bone at our daycare",
+    "children hurt while playing in the schoolyard"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -3877,13 +3896,14 @@ export const KB = {
    "entry_routes": [
     "A1: an intruder tries to enter the school, nursery or club → B (a child is harmed or goes missing in the organization's care: starting threat)",
     "A2: a child leaves the site alone, or is left behind on a bus or outing → B",
-    "A3: a staff member or volunteer abuses a child, or makes sexual images of pupils (including fake images made with AI from their photos) → B"
+    "A3: a staff member or volunteer abuses a child, or makes sexual images of pupils (including fake images made with AI from their photos) → B",
+    "A4: a child falls or is hurt while playing on equipment, hard surfaces or in the yard → B"
    ],
-   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2 and A3 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3).",
+   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2, A3 and A4 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3). A4 covers injuries in play (falls from equipment, hard ground, collisions); choosing games and watching children depend on staff and are not shields, while the surfaces and equipment are.",
    "structure": {
     "stop_rule": "Intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled)",
     "start_threat": "A child is harmed or goes missing in the organization's care",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C / D"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D"
    },
    "key_shields": {
     "Gate A1: an intruder tries to enter the school, nursery or club": [
@@ -3897,13 +3917,17 @@ export const KB = {
      "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system, from 25 December 2026; UK: enhanced DBS checks; US: state background checks): People with records of offences against children cannot be placed with them, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Rooms designed so no adult is alone with a child out of sight (glass panels in doors, open-plan spaces, cameras in corridors): The private spaces where abuse happens are removed, which breaks the chain to Gate B."
     ],
+    "Gate A4: a child falls or is hurt while playing on equipment, hard surfaces or in the yard": [
+     "[Defense][Organization] Impact-absorbing surfacing under and around play equipment and in play areas (rubber tiles, poured rubber or loose fill tested for impact, e.g. to EN 1177 or ASTM F1292, in place of concrete or packed earth): A fall lands on a surface that absorbs the impact, so it far less often ends in a fracture or head injury, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Play equipment built to a safety standard and inspected under contract (Japan: the JPFA SP mark of the Japan Park Facilities Association; EU: EN 1176; US: ASTM F1487): Gaps that trap heads or fingers, missing guardrails and worn parts are designed out or found and repaired, which breaks the chain to Gate B."
+    ],
     "Gate B: a child is harmed or goes missing in the organization's care (starting threat)": []
    },
    "worst_case_shields": [
     "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries): Treatment and compensation for injured children are paid.",
     "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy."
    ],
-   "last_checked": "2026-12-12 19:30"
+   "last_checked": "2026-12-12 21:10"
   },
   "job_loss": {
    "keywords": [
