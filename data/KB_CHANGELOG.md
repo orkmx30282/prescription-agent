@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (a STOP Rule for every category)
+- 15 categories had their STOP Rule only in the note, so #83 could not fill an empty stop_rule for them: phone_scam, ransomware, bec_fraud, romance_fraud, sns_investment_fraud, money_mule, sns_leakage, car_theft, child_safety, bullying, home_invasion, doorstep_scam, financial_elderly, animal_disease, bear_damage. Each now has structure.stop_rule in the note's words. Source: 8-3 (home invasion, individual) was refused three times for an empty stop_rule in the 165-case run. A test checks that every non-medical category has one.
+
 ## 2026-12-12 (new category crypto_asset_loss, with quantum code-breaking)
 - crypto_asset_loss (new, individuals): assets held at a crypto exchange or broker that is hacked (A1) or fails (A2), and coins in a person's own wallet if future quantum computers work out private keys from public keys on the blockchain (A3). Shields: registered exchanges with cold-wallet custody and reserves; providers that must segregate customers' assets; a hardware wallet with holdings spread across providers; wallets that use a new address for every receipt. Worst case: investor protection funds (Japan up to 10 million yen per person; US SIPC), none for crypto. The note asks for a calm reply on quantum risk: no machine can do it yet (2026), though Google Quantum AI's March 2026 estimate cut the size needed. Sources: FSA law summaries on cold-wallet custody and segregation; Japan Investor Protection Fund; Google Quantum AI (2026-03-31) as reported by NRI and others.
 - 77 non-medical categories; dmm-bitcoin now expects crypto_asset_loss (or service_breach); new cases ftx and quantum-crypto.
