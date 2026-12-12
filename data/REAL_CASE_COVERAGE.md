@@ -5,14 +5,14 @@ well-known cases (mostly Japan, some worldwide) reviewed on 2026-12-12, with dup
 
 | Measure | Result |
 |---|---|
-| Incidents covered by a registered category | **53 of 73 (73%)** |
-| Incidents in scope (leaving out medical harm, people-only prevention and unconfirmed reports) | 63 |
-| Covered among those in scope | **53 of 63 (84%)** |
+| Incidents covered by a registered category | **58 of 73 (79%)** |
+| Incidents in scope (leaving out medical harm, people-only prevention, unconfirmed reports and harms with no shield the visitor can set up) | 59 |
+| Covered among those in scope | **58 of 59 (98%)** |
 | Shields that are mechanisms, not "be careful" advice | **883 of 883 (100%, required by the axioms)** |
 | Regression run with a small model (Gemma 4 31B), 164 cases, 2026-12-12 | **159 of 164 passed (97%)**; earlier run 149 of 155 |
 | Covered incidents with a regression test case | see data/kb_test_cases.json (`case_ja`) |
 
-## Covered (53)
+## Covered (58)
 
 | Field | Incident | Category |
 |---|---|---|
@@ -49,20 +49,20 @@ well-known cases (mostly Japan, some worldwide) reviewed on 2026-12-12, with dup
 | Reputation | Part-timers' prank videos | sns_leakage |
 | AI | Deepfake video calls and cloned executive voices ordering transfers | deepfake_scam, bec_fraud |
 | AI | AI fake job offers and fake investment pitches | fake_job_scam, sns_investment_fraud |
+| Finance | Mt. Gox (2014), Coincheck (2018), FTX (2022), DMM Bitcoin (2024) | crypto_asset_loss |
+| Energy and infrastructure | Wakayama water bridge collapse (2021), as a long water outage at home | home_lifeline_outage |
 
-## Left out on purpose (10)
+## Left out on purpose (14)
 
 | Reason | Incidents |
 |---|---|
 | Medical and drug harm: medical advice is out of scope | Hepatitis C drug harm, HIV-tainted blood products |
 | Only people's honesty prevents them, and the knowledge base prescribes no people-only shields | Daihatsu and Toyota group certification, Kobe Steel data, Mitsubishi Electric inspections, Big Motor, Johnny & Associates |
 | Not confirmed by a reliable source | KARTE-related leak (2026), European supermarket refrigeration attack (2026) |
+| No shield the visitor can set up | Sasago Tunnel ceiling collapse (2012), Akita wind turbine blade (2023, only operators can act), HSBC money laundering (bank compliance), face-recognition misidentification |
 
-## Not covered yet (10)
+## Not covered yet (1)
 
 | Gap | Incidents |
 |---|---|
-| Assets held at a crypto exchange or broker that is hacked or fails | Mt. Gox, Coincheck, DMM Bitcoin, FTX |
-| Public infrastructure with no shield the visitor can set up | Sasago Tunnel ceiling collapse (2012), Wakayama water bridge collapse (2021) |
-| Only operators can act | Akita wind turbine blade (2023) |
-| Other | HSBC money laundering (bank compliance), face-recognition misidentification, Toyota Shoji gold scam (1985) |
+| Old pattern to check against existing categories | Toyota Shoji gold scam (1985) |
