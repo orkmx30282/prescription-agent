@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (new category crypto_asset_loss, with quantum code-breaking)
+- crypto_asset_loss (new, individuals): assets held at a crypto exchange or broker that is hacked (A1) or fails (A2), and coins in a person's own wallet if future quantum computers work out private keys from public keys on the blockchain (A3). Shields: registered exchanges with cold-wallet custody and reserves; providers that must segregate customers' assets; a hardware wallet with holdings spread across providers; wallets that use a new address for every receipt. Worst case: investor protection funds (Japan up to 10 million yen per person; US SIPC), none for crypto. The note asks for a calm reply on quantum risk: no machine can do it yet (2026), though Google Quantum AI's March 2026 estimate cut the size needed. Sources: FSA law summaries on cold-wallet custody and segregation; Japan Investor Protection Fund; Google Quantum AI (2026-03-31) as reported by NRI and others.
+- 77 non-medical categories; dmm-bitcoin now expects crypto_asset_loss (or service_breach); new cases ftx and quantum-crypto.
+- data/REAL_CASE_COVERAGE.md: 58 of 73 covered (98% of those in scope); Wakayama water bridge counted as a water outage; Sasago tunnel, Akita turbine, HSBC and face recognition moved to left out (no shield the visitor can set up).
+
 ## 2026-12-12 (164-case run 159/164)
 - 164-case Gemma run: 159 passed. 2-4 (business jets) and snowflake were fixed by #86 and #87 after the run started.
 - change-hc and yamato-outage also accept business_disaster: since #82 its route A4 covers a key supplier stopped by a cyberattack or failure, which both worries describe (a claims processor, a delivery carrier).

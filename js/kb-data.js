@@ -4031,6 +4031,54 @@ export const KB = {
     "(via Gate C2) [Recovery][Individual] Public emergency water supply (water trucks and supply points run by the water utility or the city): Drinking water is provided during a long outage; it depends on the city and may mean queuing."
    ],
    "last_checked": "2026-12-12 12:50"
+  },
+  "crypto_asset_loss": {
+   "keywords": [
+    "crypto exchange hacked",
+    "my crypto exchange went bankrupt",
+    "FTX collapse",
+    "bitcoin stolen from an exchange",
+    "can quantum computers steal my bitcoin",
+    "quantum computer breaks bitcoin",
+    "Q-Day",
+    "my broker went bankrupt",
+    "assets held at a broker",
+    "暗号資産の流出",
+    "量子コンピュータ 暗号解読"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "C",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a crypto exchange or broker that holds the person's assets is hacked → B1 (assets held by the provider are stolen or frozen: starting threat)",
+    "A2: a crypto exchange or broker fails or misuses customers' assets → B1",
+    "A3: in the future, quantum computers work out private keys from public keys visible on the blockchain → B2 (coins in the person's own wallet are moved by an attacker)"
+   ],
+   "note": "Multi type. [Subject] An individual who holds crypto assets or securities. For someone who logs into the person's own account, use account_takeover; for fake investment schemes, use sns_investment_fraud. Falling prices are investment risk and are not this category. STOP Rules: attackers who break into exchanges and brokers; providers that fail or misuse customers' assets; and quantum computers that may in future break the signatures that protect crypto wallets (cannot be controlled). A1 (the provider is hacked) and A2 (the provider fails or misuses assets) → B1 (assets held by the provider are stolen or frozen: starting threat) → C (the person's savings are lost). A3 (quantum computers work out private keys from public keys visible on the blockchain) → B2 (coins in the person's own wallet are moved by an attacker) → C. The worst case is C; state '(via Gate C)'. Draw A1 for a hack, A2 for a failure, A3 only when quantum computers or code-breaking are named. For A3, say calmly that no quantum computer can do this yet (2026): estimates of the machine needed have fallen, but it is still far larger than any that exists, and wallet and network developers are preparing post-quantum signatures.",
+   "structure": {
+    "stop_rule": "Attackers who break into exchanges and brokers, providers that fail or misuse customers' assets, and quantum computers that may in future break the signatures protecting crypto wallets (cannot be controlled)",
+    "start_threat": "Assets held by the provider are stolen or frozen",
+    "threat_chain": "A1 / A2 → B1 (starting threat) → C / A3 → B2 → C"
+   },
+   "key_shields": {
+    "Gate A1: a crypto exchange or broker that holds the person's assets is hacked": [
+     "[Deterrence][Individual] Using only registered exchanges that must keep customers' crypto offline in cold wallets and hold matching reserves for any kept online (Japan: crypto asset exchange service providers registered with the FSA): A break-in reaches only a small online share, and that share is backed by the provider's own reserves, which breaks the chain to Gate B1."
+    ],
+    "Gate A2: a crypto exchange or broker fails or misuses customers' assets": [
+     "[Deterrence][Individual] Using only providers that must keep customers' assets separate from their own (Japan: segregation under the Payment Services Act and the Financial Instruments and Exchange Act, with customer cash held in trust): If the provider fails, customers' assets are not mixed with its debts and can be returned, which breaks the chain to Gate B1."
+    ],
+    "Gate B1: assets held by the provider are stolen or frozen (starting threat)": [
+     "[Defense][Individual] Long-term crypto kept in a hardware wallet the person controls, with holdings spread across more than one provider (e.g. Ledger, Trezor): A single provider's hack or failure reaches only part of the savings, which breaks the chain to Gate C."
+    ],
+    "Gate A3: in the future, quantum computers work out private keys from public keys visible on the blockchain": [
+     "[Deterrence][Individual] Wallets that give a new address for every receipt and use current address types, which keep the public key hidden until coins are spent: Coins that have never been spent from show no public key for a quantum computer to work on, which breaks the chain to Gate B2; it does not protect coins once spent from, and post-quantum addresses are not yet available (2026)."
+    ],
+    "Gate B2: coins in the person's own wallet are moved by an attacker": []
+   },
+   "worst_case_shields": [
+    "(via Gate C) [Recovery][Individual] Investor protection funds for securities brokers (Japan: the Japan Investor Protection Fund, up to 10 million yen per person when a failed broker cannot return segregated assets; US: SIPC): Securities a failed broker cannot return are paid for up to the limit; crypto assets have no such fund."
+   ],
+   "last_checked": "2026-12-12 13:10"
   }
  }
 };

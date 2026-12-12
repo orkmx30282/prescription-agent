@@ -1517,8 +1517,8 @@
    "audience": "individual",
    "input": "A crypto exchange where I keep bitcoin was hacked and 48 billion yen was stolen, like DMM Bitcoin. I worry about losing my crypto.",
    "expect": [
-    "service_breach",
-    "unregistered"
+    "crypto_asset_loss",
+    "service_breach"
    ],
    "case_ja": "DMM Bitcoin流出(2024)"
   },
@@ -1530,6 +1530,24 @@
     "stranded_away_from_home"
    ],
    "case_ja": "大雨・大雪による運休で従業員が帰宅困難(組織)"
+  },
+  {
+   "id": "ftx",
+   "audience": "individual",
+   "input": "A big crypto exchange collapsed and customers could not withdraw their money, like FTX. I keep most of my savings on one exchange and worry the same will happen.",
+   "expect": [
+    "crypto_asset_loss"
+   ],
+   "case_ja": "FTX破綻(2022)"
+  },
+  {
+   "id": "quantum-crypto",
+   "audience": "individual",
+   "input": "I read that Google says quantum computers may break bitcoin's cryptography sooner than expected. I hold bitcoin in my own wallet and worry it will be stolen.",
+   "expect": [
+    "crypto_asset_loss"
+   ],
+   "case_ja": "量子コンピュータによる暗号資産の暗号解読リスク(Google Quantum AI 2026-03)"
   }
  ]
 }
