@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (165-case run 162/165; empty answers; targeted-email keywords)
+- 165-case Gemma run: 162 passed (98%). 8-3 (empty stop_rule) was fixed by #91 after the run started.
+- runtime/runner.js: when the front agent ends a turn with no tool call and no words, it is asked once to finish (draw, or say in two lines why it cannot). 8-5 and, earlier, panama-drought ended with no map and no reply.
+- phishing keywords for targeted email attacks: pension-leak still drew ransomware, because the ransomware note (#89) is read only after the category is chosen.
+- data/REAL_CASE_COVERAGE.md: the run's pass rate.
+
 ## 2026-12-12 (stalker: trackers hidden in gifts)
 - stalker: the unknown-tracker alert shield now states its limit (Bluetooth tags only; GPS trackers using the mobile network are not detected, and a tag that stays at home may not alert). The note adds trackers hidden in gifts and fake prizes, including ones sent to family (Mito, 2025), and asks the reply to mention checking unexpected gifts and talking to the police (actions, not shields): a manual Bluetooth scan, an RF detector (only while the tracker transmits), feeling the seams or X-raying or opening the item (surest, since a GPS tracker needs a board, SIM, antenna and battery), and the police. New case gift-tracker. Source: reports of the Mito case (Toyo Keizai) and an Osaka police case of a GPS device in a child's boots (ITmedia).
 

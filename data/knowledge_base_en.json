@@ -97,7 +97,11 @@
     "clicked a link in an email",
     "fake login page",
     "malicious attachment",
-    "spoofed email"
+    "spoofed email",
+    "targeted email attack",
+    "spear phishing",
+    "staff opened an email attachment and data was stolen",
+    "records leaked after a targeted email"
    ],
    "stop_rule_type": "single",
    "max_depth": "G",
@@ -195,7 +199,7 @@
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Legal protection for unauthorized transfers (US Regulation E, UK Payment Services Regulations, Australia's ePayments Code): Banks must refund unauthorized electronic transfers when they are reported promptly, within each country's conditions.",
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Debt relief through a lawyer or a free debt-advice service (e.g. bankruptcy or an IVA in the UK, Chapter 7/13 in the US, a debt agreement in Australia): Formal procedures give a fresh start after fraud leaves debts that cannot be paid."
    ],
-   "last_checked": "2026-11-28 17:00"
+   "last_checked": "2026-12-12 14:20"
   },
   "smishing": {
    "keywords": [
