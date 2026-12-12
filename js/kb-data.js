@@ -386,7 +386,11 @@ export const KB = {
     "my information was exposed",
     "breach notification",
     "hacked company has my data",
-    "identity theft after breach"
+    "identity theft after breach",
+    "someone filed for unemployment in my name",
+    "a tax return was filed in my name",
+    "someone claimed my tax refund",
+    "identity theft with my Social Security number"
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
@@ -394,11 +398,12 @@ export const KB = {
    "structure": {
     "stop_rule": "Attackers break into the servers of a service the person uses and steal the IDs, passwords, card details or identity-document data stored there",
     "start_threat": "Attackers try to use the stolen information to misuse the person's accounts, cards or identity",
-    "vulnerability_chain": "STOP Rule → Gate A1 / Gate A2 → Gates B1/B2/B3 → C1 → D1, C2, C3 → D3"
+    "vulnerability_chain": "STOP Rule → Gate A1 / Gate A2 → Gates B1/B2/B3/B4 → C1 → D1, C2, C3 → D3, C4",
+    "threat_chain": "A1 → B1 / B2 / B3 / B4; A2 → B1 / B2; B1 → C1 → D1; B2 → C2; B3 → C3 → D3; B4 → C4"
    },
-   "note": "[Subject] An individual (a user of the service). Shields are only those the individual can set up, sign up for or register; the company's own measures are not shields. [STOP Rule] 'Attackers break into the servers of a service the person uses and steal the IDs, passwords, card details or identity-document data stored there'. An individual cannot control the company's systems, so the intrusion and theft are the STOP Rule (common axiom: harm starting under someone else's control). [Structure] Two parallel starting points under the one STOP Rule. A1 (attackers try to use the stolen information directly) → B1 (unauthorized login) / B2 (card misuse) / B3 (new credit or contracts opened in the person's name). A2 (attackers send fake apology or compensation emails or texts to the leaked contact details, luring the person to a fake site) → B1 (login with the ID/password entered there) / B2 (misuse of card details entered there). A1 and A2 are parallel and must never list each other in next_threats; B1, B2 and B3 are parallel too and must never link to each other. Even if no card or identity data leaked, consider A2 when contact details leaked. Do not include gates that assume data not in the leak. B1 → C1 (purchases, transfers or points misused) → D1 (money in linked bank accounts or stored balances is drained). B2 → C2 (unauthorized charges are billed to the person). B3 → C3 (lenders demand repayment of debts taken out in the person's name) → D3 (the person's credit record is damaged and they cannot borrow). The final threats are D1, C2 and D3. [Reports] Contacting the police, consumer agencies or the company is not a shield.",
+   "note": "[Subject] An individual (a user of the service). Shields are only those the individual can set up, sign up for or register; the company's own measures are not shields. [STOP Rule] 'Attackers break into the servers of a service the person uses and steal the IDs, passwords, card details or identity-document data stored there'. An individual cannot control the company's systems, so the intrusion and theft are the STOP Rule (common axiom: harm starting under someone else's control). [Structure] Two parallel starting points under the one STOP Rule. A1 (attackers try to use the stolen information directly) → B1 (unauthorized login) / B2 (card misuse) / B3 (new credit or contracts opened in the person's name) / B4 (a tax refund or government benefits, such as unemployment or Social Security, claimed in the person's name). A2 (attackers send fake apology or compensation emails or texts to the leaked contact details, luring the person to a fake site) → B1 (login with the ID/password entered there) / B2 (misuse of card details entered there). A1 and A2 are parallel and must never list each other in next_threats; B1, B2, B3 and B4 are parallel too and must never link to each other. Even if no card or identity data leaked, consider A2 when contact details leaked. Do not include gates that assume data not in the leak. B1 → C1 (purchases, transfers or points misused) → D1 (money in linked bank accounts or stored balances is drained). B2 → C2 (unauthorized charges are billed to the person). B3 → C3 (lenders demand repayment of debts taken out in the person's name) → D3 (the person's credit record is damaged and they cannot borrow). B4 → C4 (the person's own refund or benefits are held up, or they must prove the claim was not theirs). Gate B4 stays empty. The final threats are D1, C2, D3 and C4. A credit freeze does not stop benefit claims: state unemployment claims in a stolen name have no lock the person can set; the reply says to report them to the state agency and IdentityTheft.gov (an action, not a shield). [Reports] Contacting the police, consumer agencies or the company is not a shield.",
    "entry_routes": [
-    "A1: attackers try to use the stolen information directly → B1 (unauthorized login), B2 (card misuse), B3 (credit opened in the person's name)",
+    "A1: attackers try to use the stolen information directly → B1 (unauthorized login), B2 (card misuse), B3 (credit opened in the person's name), B4 (a tax refund or government benefits claimed in the person's name)",
     "A2: attackers send fake apology or compensation emails or texts to the leaked contact details → B1 (login with the ID/password entered on the fake site), B2 (misuse of card details entered on the fake site)"
    ],
    "key_shields": {
@@ -408,7 +413,9 @@ export const KB = {
      "[Deterrence][Individual] Two-step verification with an authenticator app or security key: Every login needs a second factor, so a leaked password alone cannot be used, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] Not storing card details with services (pay with Apple Pay, Google Pay or PayPal instead): Wallets pass a token instead of your card number, so the company holds no card number to leak, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Credit freeze or protective registration (US: free freeze at Equifax, Experian and TransUnion; UK: Cifas Protective Registration; Australia: credit ban with Equifax and Experian, which absorbed illion in April 2026): In the US and Australia lenders cannot see a frozen or banned file, and in the UK Cifas members must run extra identity checks first, so stolen identity data cannot easily be used to borrow, which breaks the chain to Gate B3.",
-     "[Deterrence][Individual] Replacement card with a new number (requested from the card issuer once the breach is announced): The leaked card number stops working, which breaks the chain to Gate B2."
+     "[Deterrence][Individual] Replacement card with a new number (requested from the card issuer once the breach is announced): The leaked card number stops working, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] IRS Identity Protection PIN (US; open to anyone with an SSN or ITIN who can verify their identity): Every federal tax return in the person's name needs a six-digit number known only to them and the IRS, so a thief cannot file a return and take the refund, which breaks the chain to Gate B4. Limit: it covers federal tax returns only, and a new number is issued each January.",
+     "[Deterrence][Individual] Social Security record blocks (US: Block Electronic Access, and the Direct Deposit Fraud Prevention block): No one, including the person, can change the record, the address or the bank details online or by automated phone, so benefits cannot be redirected, which breaks the chain to Gate B4. Limit: the person must also call or visit to make changes."
     ],
     "Gate A2: attackers send fake apology or compensation emails or texts to the leaked contact details, luring the person to a fake site": [
      "[Deterrence][Individual] Spam filtering of email and screening of texts from unknown senders (iPhone: Screen Unknown Senders in iOS 26; Android: Google Messages spam protection): Fake apology or compensation messages are moved out of the main inbox before they are seen, which breaks the chain to Gates B1 and B2.",
@@ -427,6 +434,7 @@ export const KB = {
     "Gate B3: credit or contracts are opened in the person's name": [
      "[Detection][Individual] Credit monitoring with alerts for new accounts or searches (Gate C3): New applications on your credit file trigger an alert, so a fraudulent account can be disputed and closed before repayments fall due, which breaks the chain to Gate C3."
     ],
+    "Gate B4: a tax refund or government benefits (unemployment, Social Security) are claimed in the person's name": [],
     "Gate C1: purchases, transfers or points are misused through the hijacked account": [
      "[Defense][Individual] Low limits on transfers and payments (online banking transfer limits, payment-app limits) (Gate D1): Low limits keep the loss small, so linked bank balances cannot be emptied, which breaks the chain to Gate D1.",
      "[Detection][Individual] Alerts for every payment and transfer (Gate D1): Each payment or transfer triggers an alert, so misuse is stopped before the balance is drained, which breaks the chain to Gate D1."
@@ -438,9 +446,10 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate C2) [Recovery][Individual] Card fraud protection (US Fair Credit Billing Act and zero-liability policies; UK Consumer Credit Act and Payment Services Regulations; Australia card chargebacks): Unauthorized charges are refunded when reported under the card terms.",
     "(via Gate D1) [Recovery][Individual] Refunds for unauthorized bank transfers (US Regulation E; UK Payment Services Regulations; Australia ePayments Code): Banks must refund transfers you did not authorize when reported promptly.",
+    "(via Gate C4) [Recovery][Individual] Identity theft recovery plan and case support (US: IdentityTheft.gov from the FTC, which builds a recovery plan and a report for agencies; an identity theft restoration service under home insurance or from the bank): The fraudulent claim is disputed with the agency and the person's own refund or benefits are released sooner.",
     "(via Gate D3) [Recovery][Individual] Legal advice through a lawyer or legal aid: Fraudulent debts and wrong entries on the credit file are challenged formally."
    ],
-   "last_checked": "2026-11-21 13:50"
+   "last_checked": "2026-12-12 19:00"
   },
   "ransomware": {
    "keywords": [

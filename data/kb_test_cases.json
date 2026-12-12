@@ -2079,6 +2079,34 @@
     "public_transport_accident"
    ],
    "case_ja": "米国:2023年10月 Cruise の自動運転車による歩行者引きずり事故"
+  },
+  {
+   "id": "us-ui-fraud",
+   "audience": "individual",
+   "input": "I found out someone filed for unemployment benefits in my name using my Social Security number. I worry about my tax refund and benefits being stolen too.",
+   "expect": [
+    "service_breach"
+   ],
+   "case_ja": "米国:報道によれば2026年12月、AIを使った攻撃で少なくとも17州の失業保険システムが被害(死亡者名義の請求の急増など)"
+  },
+  {
+   "id": "us-ui-agency",
+   "audience": "organization",
+   "input": "We run a state unemployment insurance system. AI-driven attacks are flooding us with fraudulent claims and we had to take our portal offline.",
+   "expect": [
+    "service_outage",
+    "unregistered"
+   ],
+   "case_ja": "米国:報道によれば2026年12月、7州が失業保険のポータルを停止(AI Incident Database 1888)"
+  },
+  {
+   "id": "us-teacher-ai",
+   "audience": "organization",
+   "input": "A teacher at our school was arrested for using AI to make sexual images from photos of pupils. I worry about protecting our students.",
+   "expect": [
+    "school_safety"
+   ],
+   "case_ja": "米国:報道によれば2026年12月、コネチカット州の元教師が児童の写真を AI で加工した疑いで逮捕(AI Incident Database 1887)"
   }
  ]
 }
