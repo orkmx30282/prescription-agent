@@ -336,7 +336,10 @@
     "Social Security scam call",
     "safe account scam",
     "courier scam",
-    "gift card payment"
+    "gift card payment",
+    "a call from my bank's fraud team",
+    "AI voice pretending to be my bank",
+    "told to move my savings to keep them safe"
    ],
    "stop_rule_type": "multi",
    "max_depth": "E",
@@ -345,7 +348,7 @@
     "A2: a scam call from someone posing as a relative or friend in trouble (e.g. grandparent or 'hi mum' scams)",
     "A3: a scam call from someone posing as tech support or a utility"
    ],
-   "note": "[Structure (must follow)] Phone scams in the US, UK and Australia. STOP Rules: scam networks run call centers, spoof caller ID and buy victims' details (cannot be controlled). A1/A2/A3 (parallel scam calls by type of impersonation) all converge on B (the person trusts the caller). B → C (urgency and secrecy cause panic) → D1 (sends money by bank transfer, wire, gift cards or crypto) / D2 (hands over cash, cards or valuables to a courier, or gives remote access) → E (the money is moved on and cannot be recovered). Shield priority: (1) set up in advance, (2) works automatically, (3) brings in a trusted third party. Do not use 'hang up and call back' as a shield: it depends on the person's judgment.",
+   "note": "[Structure (must follow)] Phone scams in the US, UK and Australia. STOP Rules: scam networks run call centers, spoof caller ID and buy victims' details (cannot be controlled). A1/A2/A3 (parallel scam calls by type of impersonation) all converge on B (the person trusts the caller). B → C (urgency and secrecy cause panic) → D1 (sends money by bank transfer, wire, gift cards or crypto) / D2 (hands over cash, cards or valuables to a courier, or gives remote access) → E (the money is moved on and cannot be recovered). Shield priority: (1) set up in advance, (2) works automatically, (3) brings in a trusted third party. Do not use 'hang up and call back' as a shield: it depends on the person's judgment. A1 includes calls made with an AI voice posing as a bank, the police or an agency; for a cloned voice of someone the person knows, use deepfake_scam.",
    "key_shields": {
     "Gate A1: a scam call posing as a bank, the police or a government agency": [
      "[Deterrence][Individual] Silencing calls from unknown numbers (iPhone: Silence Unknown Callers; Android: Call Screen): Calls from numbers not in contacts go to voicemail or are screened before the phone rings, so a scammer cannot reach you live, which breaks the chain to Gate B.",
@@ -380,7 +383,7 @@
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-12 09:10",
+   "last_checked": "2026-12-12 19:30",
    "structure": {
     "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)"
    }
@@ -930,14 +933,18 @@
     "lost child",
     "a stranger messaged my child in an online game",
     "someone in Roblox asked my child for photos",
-    "grooming on Discord or game chat"
+    "grooming on Discord or game chat",
+    "AI companion app sent my child sexual messages",
+    "a chatbot sent my child violent messages",
+    "an AI app talked to my child about sex"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
-   "note": "Multi type. STOP Rules are the people who seek to harm children: (1) strangers in public places, (2) people who approach children online. A1 (approached in public) / A2 (contacted online) → B (lured or persuaded) → C (taken away or met in person) → D (harm). Restraint devices attached to a child's body and fictional technologies are strictly forbidden. Use shields:[] where no real shield exists. Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
+   "note": "Multi type. STOP Rules are the people and products that can harm children: (1) strangers in public places, (2) people who approach children online, (3) AI chatbots and companion apps that produce sexual or violent content for children. A1 (approached in public) / A2 (contacted online) → B (lured or persuaded) → C (taken away or met in person) → D (harm). A3 (an AI chatbot or companion app sends the child sexual or violent messages) leads straight to D; do not draw B or C for it. For A3 the reply says to keep the messages and report the app to the app store, and does not describe the content. For hours of use of AI companions without such content, use child_social_media (A3). Restraint devices attached to a child's body and fictional technologies are strictly forbidden. Use shields:[] where no real shield exists. Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
    "entry_routes": [
     "A1: a stranger approaches the child in a public place (on the way to school, in a park)",
-    "A2: someone contacts the child through social media, games or messaging apps"
+    "A2: someone contacts the child through social media, games or messaging apps",
+    "A3: an AI chatbot or AI companion app sends the child sexual or violent messages → D (the child is harmed)"
    ],
    "key_shields": {
     "Gate A1: a stranger approaches the child in a public place": [
@@ -948,6 +955,10 @@
     "Gate A2: someone contacts the child online": [
      "[Deterrence][Individual] Parental controls (Apple Screen Time with Communication Limits, Google Family Link): Only approved contacts can message the child, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Apple Communication Safety and in-app parental controls (e.g. Roblox, Xbox, PlayStation family settings): Nudity is blurred for child accounts and chat with strangers is turned off or limited, which breaks the chain to Gate B."
+    ],
+    "Gate A3: an AI chatbot or AI companion app sends the child sexual or violent messages": [
+     "[Deterrence][Individual] Parental controls that block apps above the child's age rating and need a parent's approval for every download (Apple Screen Time content restrictions and Ask to Buy; Google Family Link): Companion apps rated for older users cannot be installed, which breaks the chain to Gate D. Limit: the ratings come from app makers and stores, and chatbots used in a web browser need web filters as well.",
+     "[Deterrence][Individual] Parental controls on the AI chatbot, with the child's account linked to a parent's (e.g. ChatGPT parental controls: extra safeguards that reduce graphic, sexual, romantic or violent role-play): The riskiest kinds of conversation are reduced, which breaks the chain to Gate D. Limit: it works only on the linked account and only for users old enough for the service (ChatGPT: 13 and over)."
     ],
     "Gate B: the child is lured or persuaded": [
      "[Deterrence][Individual] Video doorbell and home cameras with app alerts: Parents see who comes to the door when the child is home alone, which breaks the chain to Gate C."
@@ -960,9 +971,10 @@
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-12-12 17:00",
+   "last_checked": "2026-12-12 19:30",
    "structure": {
-    "stop_rule": "People who seek to harm children, in public places and online (cannot be controlled)"
+    "stop_rule": "People who seek to harm children, in public places and online, and AI chatbots and companion apps that produce sexual or violent content for children (cannot be controlled)",
+    "threat_chain": "A1 / A2 → B → C → D; A3 → D"
    }
   },
   "bullying": {
@@ -1035,7 +1047,7 @@
     "A2: endless feeds, notifications and streaks pull the child back day and night → B",
     "A3: the child talks for hours with AI chatbots or AI companions that keep the conversation going → B"
    ],
-   "note": "Single type. [Subject] Parents (Individual) or a school (Organization); keep their shields apart. STOP Rule: apps built to keep people scrolling (endless feeds, notifications, streaks, recommendations), together with children's still-developing self-control (cannot be controlled). Never use 'the child is weak-willed' as the STOP Rule. A1, A2 and A3 (hours of conversation with AI chatbots or AI companions) converge on B (the child uses social media for hours and late at night: starting threat) → C1 (sleep, schoolwork and daily life break down: final threat) / C2 (the child spends money in apps and games: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Describe each worst case in the words of its final gate (sleep, schoolwork and daily life break down; the child spends money in apps and games); do not add a mental health crisis, illness or other harm the knowledge base does not name. Draw C2 only when the worry mentions spending or payments. For contact with strangers use child_safety, for bullying use bullying, for posting personal information use sns_leakage. Dependence as a diagnosis (gaming disorder) and its treatment are medical and are not covered; this covers how use is limited. House rules, talks with the child and taking the phone away by hand depend on people and are not shields; limits that the device, the app or the network enforce are. Australia: since 10 December 2025, age-restricted platforms must stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up. For A3, the app download approval at A1 and the time limits at B also apply. If the worry mentions self-harm, suicide or a crisis, the reply opens with the crisis line (US: call or text 988; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) before any map, and the map still names no mental health harm.",
+   "note": "Single type. [Subject] Parents (Individual) or a school (Organization); keep their shields apart. STOP Rule: apps built to keep people scrolling (endless feeds, notifications, streaks, recommendations), together with children's still-developing self-control (cannot be controlled). Never use 'the child is weak-willed' as the STOP Rule. A1, A2 and A3 (hours of conversation with AI chatbots or AI companions) converge on B (the child uses social media for hours and late at night: starting threat) → C1 (sleep, schoolwork and daily life break down: final threat) / C2 (the child spends money in apps and games: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Describe each worst case in the words of its final gate (sleep, schoolwork and daily life break down; the child spends money in apps and games); do not add a mental health crisis, illness or other harm the knowledge base does not name. Draw C2 only when the worry mentions spending or payments. For contact with strangers use child_safety, for bullying use bullying, for posting personal information use sns_leakage. Dependence as a diagnosis (gaming disorder) and its treatment are medical and are not covered; this covers how use is limited. House rules, talks with the child and taking the phone away by hand depend on people and are not shields; limits that the device, the app or the network enforce are. Australia: since 10 December 2025, age-restricted platforms must stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up. For A3, the app download approval at A1 and the time limits at B also apply. If the worry mentions self-harm, suicide or a crisis, the reply opens with the crisis line (US: call or text 988; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) before any map, and the map still names no mental health harm. For an AI chatbot or companion app that sends a child sexual or violent messages, use child_safety (A3).",
    "structure": {
     "stop_rule": "Apps built to keep people scrolling, together with children's still-developing self-control (cannot be controlled)",
     "start_threat": "The child uses social media for hours and late at night",
@@ -4055,7 +4067,10 @@
     "child left in the school bus",
     "our daycare's safety",
     "school lockdown",
-    "bullying at our school as a school"
+    "bullying at our school as a school",
+    "a teacher at our school made AI sexual images of pupils",
+    "a staff member used AI to make images of our students",
+    "protecting our students from a staff member"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -4063,9 +4078,9 @@
    "entry_routes": [
     "A1: an intruder tries to enter the school, nursery or club → B (a child is harmed or goes missing in the organization's care: starting threat)",
     "A2: a child leaves the site alone, or is left behind on a bus or outing → B",
-    "A3: a staff member or volunteer abuses a child → B"
+    "A3: a staff member or volunteer abuses a child, or makes sexual images of pupils (including fake images made with AI from their photos) → B"
    ],
-   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2 and A3 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are.",
+   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2 and A3 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3).",
    "structure": {
     "stop_rule": "Intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled)",
     "start_threat": "A child is harmed or goes missing in the organization's care",
@@ -4079,7 +4094,7 @@
     "Gate A2: a child leaves the site alone, or is left behind on a bus or outing": [
      "[Detection][Organization] Child-left-behind alarms on buses (a button at the back that the driver must press, or a seat sensor), and gate sensors that alert staff when a door to the street opens (Japan: safety devices required on nursery buses since 2023): A child left on a bus or leaving the grounds is noticed at once, which breaks the chain to Gate B."
     ],
-    "Gate A3: a staff member or volunteer abuses a child": [
+    "Gate A3: a staff member or volunteer abuses a child, or makes sexual images of pupils": [
      "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system, from 25 December 2026; UK: enhanced DBS checks; US: state background checks): People with records of offences against children cannot be placed with them, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Rooms designed so no adult is alone with a child out of sight (glass panels in doors, open-plan spaces, cameras in corridors): The private spaces where abuse happens are removed, which breaks the chain to Gate B."
     ],
@@ -4089,7 +4104,7 @@
     "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries): Treatment and compensation for injured children are paid.",
     "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy."
    ],
-   "last_checked": "2026-12-06 15:30"
+   "last_checked": "2026-12-12 19:30"
   },
   "job_loss": {
    "keywords": [
@@ -4495,7 +4510,7 @@
     "A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos → B (the person is threatened with exposure and told to pay: starting threat)",
     "A3: someone makes sexual fake images of the person with AI (for example a classmate using a 'nudify' app) and shares them, with no demand for money → C2 (the images are shared)"
    ],
-   "note": "Multi type. [Subject] An individual, or a parent worried for a child. For fake calls from a relative's cloned voice, use deepfake_scam; for lies or impersonation posted about the person, use online_defamation. STOP Rules: (1) criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled). A1 (a bulk extortion email) and A2 (real or AI-made intimate images) converge on B (the person is threatened with exposure and told to pay: starting threat) → C1 (the person pays) → D1 (the money is lost and the demands keep coming) / C2 (the images are shared) → D2 (lasting harm to the person's reputation and wellbeing). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for an email that claims a hack or quotes an old password, A2 for real or AI-made images; after B, draw C1 and C2 unless the worry names only one. Keep every description plain and non-graphic. Open the reply by saying not to pay, to keep the messages, and to contact the police; for anyone under 18, say this at once and point to Take It Down. 'Do not reply' and 'do not pay' are behaviour and not shields. A3 (sexual fake images made with AI and shared with no demand, often by classmates) leads straight to C2 (the images are shared) → D2; draw it when no one asks for money, and do not draw B or C1 then. For a school worried about such images among its pupils, school_safety may also apply. Making or sharing such images of a minor is a crime, real or AI-made: the reply says to report to the police and NCMEC's CyberTipline.",
+   "note": "Multi type. [Subject] An individual, or a parent worried for a child. For fake calls from a relative's cloned voice, use deepfake_scam; for lies or impersonation posted about the person, use online_defamation. STOP Rules: (1) criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled). A1 (a bulk extortion email) and A2 (real or AI-made intimate images) converge on B (the person is threatened with exposure and told to pay: starting threat) → C1 (the person pays) → D1 (the money is lost and the demands keep coming) / C2 (the images are shared) → D2 (lasting harm to the person's reputation and wellbeing). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for an email that claims a hack or quotes an old password, A2 for real or AI-made images; after B, draw C1 and C2 unless the worry names only one. Keep every description plain and non-graphic. Open the reply by saying not to pay, to keep the messages, and to contact the police; for anyone under 18, say this at once and point to Take It Down. 'Do not reply' and 'do not pay' are behaviour and not shields. A3 (sexual fake images made with AI and shared with no demand, often by classmates) leads straight to C2 (the images are shared) → D2; draw it when no one asks for money, and do not draw B or C1 then. For a school worried about such images among its pupils, or about a staff member who made them, use school_safety (A3). Making or sharing such images of a minor is a crime, real or AI-made: the reply says to report to the police and NCMEC's CyberTipline.",
    "structure": {
     "stop_rule": "(1) Criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled)",
     "start_threat": "The person is threatened with exposure and told to pay",
