@@ -573,6 +573,9 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
     const maxSteps = Math.min(spec.max_steps || network.config.max_steps || 12, ctx.maxSteps || Infinity);
 
     let finalText = "";
+    // A smaller model sometimes ends a turn with no tool call and no words at all, so the visitor
+    // sees nothing. The front agent is asked once to finish instead.
+    let emptyNudged = false;
     for (let step = 0; step < maxSteps; step++) {
       if (isTopFrontMan) {
         applyPendingSteering(ctx.turnControl, (text) => messages.push({ role: "user", content: text }));
@@ -590,6 +593,11 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
         continue;
       }
       if (res.toolCalls.length === 0) {
+        if (isTopFrontMan && !emptyNudged && !String(res.content || "").trim() && step + 1 < maxSteps) {
+          emptyNudged = true;
+          messages.push({ role: "user", content: "Your last reply was empty. Finish the task now: call the tools you need and draw the prescription, or tell the visitor in two short lines why you cannot." });
+          continue;
+        }
         finalText = res.content;
         break;
       }
