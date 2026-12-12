@@ -470,6 +470,10 @@ test("an empty or garbled subject is filled in by audience; My/Our becomes Your"
   assert.equal(PrescriptionRules.fixSubject({ subject: "My company", audience: "organization" }).subject, "Your company");
   assert.equal(PrescriptionRules.fixSubject({ subject: "Our school", audience: "organization" }).subject, "Your school");
   assert.equal(PrescriptionRules.fixSubject({ subject: "The neighbour", audience: "individual" }).subject, "The neighbour");
+  assert.equal(PrescriptionRules.fixSubject({ subject: "/></p>Your pharmacy", audience: "organization" }).subject, "Your pharmacy");
+  const junk = PrescriptionRules.fixSubject({ subject: "।Your stores", stop_rule: "।Carrier failures", audience: "organization" });
+  assert.equal(junk.subject, "Your stores");
+  assert.equal(junk.stop_rule, "Carrier failures");
   assert.equal(PrescriptionRules.fixSubject({ subject: "Your family", audience: "individual" }).subject, "Your family");
 });
 
@@ -648,4 +652,27 @@ test("without a chain, a gate links to the nearest later level the map draws", (
     { id: "Gate C", next_threats: [], shields: [] },
   ] };
   assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate C"]);
+});
+
+test("restoreKbNames gives a knowledge-base shield the knowledge base's type", () => {
+  const known = PrescriptionRules.knownShields("public_transport_accident");
+  const [name, copies] = [...known.entries()].find(([, items]) => items.some((item) => item.type === "detection" && item.at.startsWith("Gate")));
+  const at = copies.find((item) => item.type === "detection").at;
+  const map = { category: "public_transport_accident", audience: "organization", threats: [{ id: at, shields: [{ name, type: "defense", summary: copies[0].summary }] }], worst_cases: [] };
+  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].type, "detection");
+});
+
+test("dropOrgOnlyGates leaves organization-only harms out of an individual's map", () => {
+  const map = { audience: "individual", threats: [
+    { id: "Gate A1", next_threats: ["Gate B1"] },
+    { id: "Gate B1", description: "malware runs on the device", next_threats: ["Gate C1", "Gate E21"] },
+    { id: "Gate C1", description: "money is stolen", next_threats: [] },
+    { id: "Gate E21", description: "the device is used as a stepping stone", next_threats: ["Gate F21"] },
+    { id: "Gate F21", description: "partners are attacked", next_threats: [] }],
+    worst_cases: [{ description: "(via Gate C1) Money is lost" }, { description: "(via Gate F21) Partners sue" }] };
+  const out = PrescriptionRules.dropOrgOnlyGates(map);
+  assert.deepEqual(out.threats.map((gate) => gate.id), ["Gate A1", "Gate B1", "Gate C1"]);
+  assert.deepEqual(out.threats[1].next_threats, ["Gate C1"]);
+  assert.equal(out.worst_cases.length, 1);
+  assert.equal(PrescriptionRules.dropOrgOnlyGates({ ...map, audience: "organization" }).threats.length, 5);
 });

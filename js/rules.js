@@ -389,6 +389,55 @@ export class PrescriptionRules {
   }
 
   /**
+   * Leave harms that only happen to an organization out of an individual's map, as the check asks:
+   * such gates, the gates that only they lead to, and the worst cases that name them or come
+   * through them. A gate left with no next gate becomes final.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map without organization-only gates when the visitor is an individual.
+   */
+  static dropOrgOnlyGates(map) {
+    const copy = structuredClone(map);
+    if (copy?.audience !== "individual" || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const gates = copy.threats.filter((gate) => gate && typeof gate === "object");
+    const gone = new Set(gates.filter((gate) => PrescriptionRules.ORG_ONLY_HARM.test(String(gate.description || ""))).map((gate) => gate.id));
+    if (!gone.size) {
+      return copy;
+    }
+    // A gate that only removed gates lead to goes too.
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const gate of gates) {
+        if (gone.has(gate.id) || /^Gate A/.test(String(gate.id))) {
+          continue;
+        }
+        const from = gates.filter((other) => Array.isArray(other.next_threats) && other.next_threats.includes(gate.id));
+        if (from.length && from.every((other) => gone.has(other.id))) {
+          gone.add(gate.id);
+          changed = true;
+        }
+      }
+    }
+    copy.threats = copy.threats.filter((gate) => !gone.has(gate?.id));
+    for (const gate of copy.threats) {
+      if (gate && Array.isArray(gate.next_threats)) {
+        gate.next_threats = gate.next_threats.filter((id) => !gone.has(id));
+      }
+    }
+    if (Array.isArray(copy.worst_cases)) {
+      copy.worst_cases = copy.worst_cases.filter((worst) => {
+        const text = String(worst?.description || "");
+        const via = /\(via (Gate [A-Z][0-9]*)\)/.exec(text);
+        return !PrescriptionRules.ORG_ONLY_HARM.test(text) && !(via && gone.has(via[1]));
+      });
+    }
+    return copy;
+  }
+
+  /**
    * Take out shields the knowledge base or the shield catalogue gives to the other audience
    * (individual insurance on an organization's map, say). The check asks to leave them out, and
    * smaller models often copy every shield of a gate.
@@ -429,6 +478,13 @@ export class PrescriptionRules {
     const copy = structuredClone(map);
     if (!copy || typeof copy !== "object") {
       return copy;
+    }
+    // A smaller model sometimes starts a field with stray markup or a mark from another script
+    // ("/></p>Your pharmacy", "।Your stores"): drop what comes before the first letter or digit.
+    for (const field of ["subject", "protect", "stop_rule", "start_threat"]) {
+      if (typeof copy[field] === "string") {
+        copy[field] = copy[field].replace(/<\/?[a-z][^>]*>/gi, "").replace(/^[^\p{L}\p{N}("'“‘]+/u, "");
+      }
     }
     const subject = String(copy.subject ?? "").trim();
     if (!/\p{L}/u.test(subject)) {
@@ -510,12 +566,15 @@ export class PrescriptionRules {
         // A knowledge-base shield always carries the knowledge base's summary: the model may only
         // copy it, so a reworded one gets the exact words back (from the copy at this place).
         const copies = known.get(name);
+        const match = copies.find((item) => item.at === where) || copies[0];
+        // The type is the knowledge base's (or the catalogue's) too: a smaller model may call a
+        // detection shield "defense".
+        const typed = shield.type && match.type && !copies.some((item) => !item.type || item.type === shield.type) ? { ...shield, type: match.type } : shield;
         // Catalogue shields have no summary of their own: keep the model's.
         if (copies.some((item) => item.summary === shield.summary) || typeof copies[0].summary !== "string") {
-          return shield;
+          return typed;
         }
-        const match = copies.find((item) => item.at === where) || copies[0];
-        return { ...shield, summary: match.summary };
+        return { ...typed, summary: match.summary };
       }
       // A name that only drops the knowledge base's last bracket, such as "(Gate E)", is matched
       // when exactly one knowledge-base name continues it.
@@ -527,7 +586,8 @@ export class PrescriptionRules {
       }
       const copies = known.get(base);
       const match = copies.find((item) => item.at === where) || copies[0];
-      return typeof match.summary === "string" ? { ...shield, name: base, summary: match.summary } : { ...shield, name: base };
+      const type = shield.type && match.type && !copies.some((item) => !item.type || item.type === shield.type) ? match.type : shield.type;
+      return typeof match.summary === "string" ? { ...shield, name: base, type, summary: match.summary } : { ...shield, name: base, type };
     };
     for (const gate of Array.isArray(copy.threats) ? copy.threats : []) {
       if (gate && Array.isArray(gate.shields)) {
