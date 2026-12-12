@@ -1112,6 +1112,26 @@
     "phone_scam"
    ],
    "case_ja": "国際電話番号による特殊詐欺(総務省が個人向け固定電話の国際電話を選択制にする方針、日本経済新聞 2026-12)"
+  },
+  {
+   "id": "factory-cyber",
+   "audience": "organization",
+   "input": "A battery maker stopped all 15 of its factories worldwide after a cyberattack. We run several factories on one company network and worry an attack will stop them all.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "LGエナジーソリューション、サイバー攻撃で全工場停止(日本経済新聞 2026-12)"
+  },
+  {
+   "id": "store-leak",
+   "audience": "individual",
+   "input": "My supermarket says hackers may have stolen the names, birthdays, phone numbers and addresses of 14 million members, including me. I worry about scam emails and calls using my data.",
+   "expect": [
+    "service_breach",
+    "phishing",
+    "phone_scam"
+   ],
+   "case_ja": "豪ウールワース、不正アクセスで1400万人分の情報流出か(日本経済新聞 2026-12)"
   }
  ]
 }
