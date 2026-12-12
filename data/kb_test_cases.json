@@ -1576,6 +1576,15 @@
     "phishing"
    ],
    "case_ja": "裁判所・弁護士をかたる偽の示談金請求"
+  },
+  {
+   "id": "gift-tracker",
+   "audience": "individual",
+   "input": "After I moved to get away from my ex, a stuffed toy arrived at my parents' house as a prize from a theme park I never entered. I heard trackers have been hidden in toys like this. I worry he will find where I live.",
+   "expect": [
+    "stalker"
+   ],
+   "case_ja": "ぬいぐるみに仕込んだ追跡タグで居場所を特定(水戸市、2025年末)"
   }
  ]
 }

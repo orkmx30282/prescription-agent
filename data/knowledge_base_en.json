@@ -853,18 +853,23 @@
     "someone is tracking my phone",
     "unwanted gifts",
     "ex keeps following me",
-    "location tracking"
+    "location tracking",
+    "GPS tracker hidden in a gift",
+    "tracker in a stuffed toy",
+    "a prize I did not enter arrived",
+    "tracker hidden in a present for my child",
+    "ぬいぐるみ GPS"
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. The perpetrator's stalking is the STOP Rule. Place physical and technical detection upstream. A (location is tracked) → B1 (home or workplace identified) / B2 (contact and threats) → C (routines learned) → D (physical or psychological harm).",
+   "note": "Single type. The perpetrator's stalking is the STOP Rule. Place physical and technical detection upstream. A (location is tracked) → B1 (home or workplace identified) / B2 (contact and threats) → C (routines learned) → D (physical or psychological harm). Trackers are also hidden in gifts: a stuffed toy or a present sent as a fake prize or through family (Mito, 2025: a tag in a toy sent to the victim's parents' home in a theme park's name led the offender to her flat). Phone alerts find Bluetooth tags only, not GPS trackers that use the mobile network. In the reply, say that unexpected gifts and prizes, including ones sent to family, can hide trackers, and that checking them with a detector and talking to the police are actions the person can take; these are not shields.",
    "structure": {
     "stop_rule": "The perpetrator starts stalking (cannot be controlled)",
     "start_threat": "Being followed repeatedly"
    },
    "key_shields": {
     "Gate A: the person's location is tracked": [
-     "[Detection][Individual] Unknown-tracker alerts on iPhone and Android: The phone detects an unknown AirTag or other Bluetooth tracker moving with you and alerts you, which breaks the chain to Gate B1.",
+     "[Detection][Individual] Unknown-tracker alerts on iPhone and Android: The phone detects an unknown AirTag or other Bluetooth tracker moving with you and alerts you, which breaks the chain to Gate B1; it does not detect GPS trackers that report over the mobile network, and a tag that stays at home may not move with the phone.",
      "[Deterrence][Individual] iPhone Safety Check / Android privacy checkup (review and stop location sharing and device access): Location sharing and app access that someone else set up are switched off in one pass, which breaks the chain to Gate B1.",
      "[Detection][Individual] Mobile security app that detects stalkerware: Monitoring apps hidden on the phone are detected so they can be removed, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] Filtering messages from strangers (Gate B2) (iPhone Messages: Filter Unknown Senders; Instagram and Facebook message controls; LINE: reject messages from people who are not friends): Messages from unknown people do not reach your main inbox or are refused, so contact and threats do not get through, which breaks the chain to Gate B2."
@@ -888,7 +893,7 @@
     "[Recovery][Individual] Victim support and compensation schemes (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime financial assistance): Financial help is provided after violent crime.",
     "[Recovery][Individual] A lawyer or legal aid for further court orders: Legal steps strengthen and enforce protection."
    ],
-   "last_checked": "2026-11-28 10:30"
+   "last_checked": "2026-12-12 14:05"
   },
   "child_safety": {
    "keywords": [
