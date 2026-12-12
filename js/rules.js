@@ -486,6 +486,13 @@ export class PrescriptionRules {
         copy[field] = copy[field].replace(/<\/?[a-z][^>]*>/gi, "").replace(/^[^\p{L}\p{N}("'“‘]+/u, "");
       }
     }
+    // An empty root cause or starting situation of a registered worry is the knowledge base's own.
+    const structure = KB.categories[copy.category]?.structure;
+    for (const field of ["stop_rule", "start_threat"]) {
+      if (structure?.[field] && !String(copy[field] ?? "").trim()) {
+        copy[field] = structure[field];
+      }
+    }
     const subject = String(copy.subject ?? "").trim();
     if (!/\p{L}/u.test(subject)) {
       copy.subject = copy.audience === "organization" ? "Your organization" : "You";

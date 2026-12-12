@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (site: an empty root cause is filled from the knowledge base)
+- fixSubject fills an empty stop_rule or start_threat of a registered worry with the knowledge base's own words. Source: 11-5 (bath drowning, individual) was refused three times for an empty stop_rule in the 155-case run.
+
 ## 2026-12-12 (suppliers and ports stopped by cyberattacks; 9 Japanese cases)
 - business_disaster A4 also covers a port stopped by a cyberattack (Nagoya Port, 2023) and a key supplier stopped by a cyberattack (Kojima Press and Toyota, 2022). The shields for a second route and a second approved part and supplier now say so. An attack on the organization's own systems stays ransomware.
 - data/kb_test_cases.json: 9 cases (docomo-account, osaka-hospital, pension-leak, kojima-toyota, nagoya-port, yamato-outage, kyushu-rain, koganei-stalker, dmm-bitcoin). 164 cases in all.
