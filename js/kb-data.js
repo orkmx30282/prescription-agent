@@ -3143,7 +3143,10 @@ export const KB = {
     "plane ran off the runway",
     "runway excursion",
     "our aircraft's safety",
-    "a train hit a car at our level crossing"
+    "a train hit a car at our level crossing",
+    "our business jets",
+    "charter flights we operate",
+    "our small aircraft ran off the runway"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -3152,7 +3155,7 @@ export const KB = {
     "A2: aircraft: collision risk, terrain, weather or a technical fault → B",
     "A3: ships and ferries: collision, grounding, bad weather or overloading → B"
    ],
-   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so their shields are mostly recovery. For a company's own vehicles, use fleet_accident. STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Crew training and announcements depend on people and are not shields.",
+   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so their shields are mostly recovery. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Crew training and announcements depend on people and are not shields.",
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
@@ -3179,7 +3182,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident."
    ],
-   "last_checked": "2026-12-06 15:00"
+   "last_checked": "2026-12-12 12:10"
   },
   "nuclear_accident": {
    "keywords": [

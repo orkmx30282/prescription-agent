@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (business jets belong to public_transport_accident)
+- public_transport_accident note: aircraft, trains and ships an organization operates, including business jets and charter flights, are this category; fleet_accident is only for road vehicles. The old line "for a company's own vehicles, use fleet_accident" led 2-4 (organization, business jets) to an unregistered map in the 164-case run. Keywords for business jets and charter flights.
+
 ## 2026-12-12 (scam compounds abroad; 155-case run 149/155)
 - fake_job_scam: new A3 (a high-paying job offer abroad) → C3 (held in a scam compound and forced to work) → D3, with strangers' messages off, live location sharing with family, and registration of trips with the foreign ministry as recovery. Source: scam-compound drew unregistered because nothing covered being lured abroad.
 - sexual_offence: keywords for being groped or secretly filmed on a commute (8-4 individual drew unregistered).
