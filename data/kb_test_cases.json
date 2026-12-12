@@ -1548,6 +1548,15 @@
     "crypto_asset_loss"
    ],
    "case_ja": "量子コンピュータによる暗号資産の暗号解読リスク(Google Quantum AI 2026-03)"
+  },
+  {
+   "id": "snow-car-co",
+   "audience": "individual",
+   "input": "I drive on mountain expressways in winter. I worry about being trapped in my car in heavy snow, running the engine for heat, and getting carbon monoxide poisoning if the car is buried.",
+   "expect": [
+    "stranded_away_from_home"
+   ],
+   "case_ja": "JAFの雪中車両実験(埋もれたガソリン車は1分24秒でCO警報値)"
   }
  ]
 }

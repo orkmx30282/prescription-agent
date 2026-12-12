@@ -1559,38 +1559,52 @@ export const KB = {
     "stuck in the city",
     "our staff were stranded at work",
     "employees cannot get home when trains stop",
-    "our company and train suspensions"
+    "our company and train suspensions",
+    "stuck in my car in heavy snow",
+    "trapped on the expressway in snow",
+    "carbon monoxide in a car buried in snow",
+    "car stuck in a snowstorm",
+    "大雪 立ち往生 車"
    ],
-   "stop_rule_type": "single",
+   "stop_rule_type": "multi",
    "max_depth": "C",
    "entry_routes": [
-    "A: heavy rain or a storm suspends the train or bus line the person relies on → B (stranded away from home with no way back)"
+    "A1: heavy rain, snow or a storm suspends the train or bus line the person relies on → B (stranded away from home with no way back)",
+    "A2: heavy snow traps the person's car on a closed road → B"
    ],
-   "note": "Single type. STOP Rule: heavy rain or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services cannot be chosen by the person either. A (the person's train or bus line is suspended) → B (stranded away from home, at work or school, with no way back) → C (stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt). The final threat is C. Scope: a person away from home, or an organization whose staff are stranded at work or cannot travel; keep their shields apart. Flooding of the home itself is storm_flood. Shields for an individual: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. Shields for an organization are the systems it sets up for its staff. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
+   "note": "Multi type. STOP Rule: heavy rain, snow or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services and a road operator's closure cannot be chosen by the person either. A1 (the person's train or bus line is suspended) and A2 (heavy snow traps the person's car on a closed road) → B (stranded away from home, at work, at a station or in a car, with no way back) → C (stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt). B → C2 (the car is buried in snow and, with the engine running, exhaust gas enters and people are poisoned by carbon monoxide) for a petrol, diesel or hybrid car trapped in snow. The final threats are C and C2. Draw A1 for trains and buses, A2 and C2 for a car trapped in snow. When a car is trapped in snow, open the reply by saying: if snow covers the exhaust pipe, switch off the engine at once and get fresh air; keep the area round the exhaust clear before running the engine; a window opened a little is not enough (JAF tests, Yamagata, February 2021: in a buried petrol car with the air intake also covered, carbon monoxide reached the 50 ppm alarm level in 1 minute 24 seconds and oxygen fell below 18% in about 13 minutes). Carbon monoxide has no colour or smell and its first sign feels like sleepiness, so a nap with the engine running is the most dangerous moment. For an electric car, say that it makes no exhaust but its battery drains fast with the heater on, snow can block the doors, and many people in a closed car still raise carbon dioxide, so it also needs fresh air now and then. Clearing snow and switching off the engine are actions and not shields. Scope: a person away from home, or an organization whose staff are stranded at work or cannot travel; keep their shields apart. Flooding of the home itself is storm_flood. Shields for an individual: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. Shields for an organization are the systems it sets up for its staff. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
    "structure": {
-    "stop_rule": "Heavy rain or a storm occurs (cannot be controlled)",
-    "start_threat": "Heavy rain or a storm suspends the train or bus line the person relies on",
-    "threat_chain": "A → B → C"
+    "stop_rule": "Heavy rain, snow or a storm occurs (cannot be controlled)",
+    "start_threat": "The person is stranded away from home with no way back",
+    "threat_chain": "A1 / A2 → B (starting threat) → C / C2"
    },
    "key_shields": {
-    "Gate A: heavy rain or a storm suspends the train or bus line the person relies on": [
-     "[Deterrence][Individual] Choosing a home within walking distance of work and outside flood-prone areas (when moving or renting): Even with public transport stopped, the person can walk home by a safe route, which breaks the chain to being stranded (Gate B).",
+    "Gate A1: heavy rain, snow or a storm suspends the train or bus line the person relies on": [
+     "[Deterrence][Individual] Choosing a home within walking distance of work and outside flood-prone areas (when moving or renting): Even with public transport stopped, the person can walk home by a safe route, which breaks the chain to Gate B.",
      "[Detection][Individual] Disruption alerts for a saved route in the official rail or transit app (e.g. National Rail app journey alerts in Great Britain; your transit operator's app elsewhere): Once the route is saved, suspensions and planned cancellations are pushed to the phone automatically, giving time to travel before services stop, which breaks the chain to Gate B.",
      "[Detection][Individual] Official emergency alerts registered for both home and workplace (US: your county's alert system and the FEMA app; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for both places arrive automatically before transport shuts down, giving time to move, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Remote work systems that let staff work from home without a journey (cloud desktops, managed laptops and single sign-on): On days when lines are expected to stop, staff need not travel, which breaks the chain to Gate B.",
      "[Detection][Organization] Transit and weather alerts linked to an automatic message to staff on the affected lines (e.g. Everbridge, or Japan's safety-confirmation services such as Safetylink24): Staff on those lines are told automatically while services still run, which breaks the chain to Gate B."
     ],
-    "Gate B: the person is stranded away from home with no way back": [
+    "Gate A2: heavy snow traps the person's car on a closed road (for example a long gridlock on an expressway)": [
+     "[Detection][Individual] Road closure and heavy-snow alerts for the route pushed to the phone (Japan: NEXCO and JARTIC road information apps; US: state 511 apps): Closures and gridlock warnings arrive automatically before the person drives into them, which breaks the chain to Gate B."
+    ],
+    "Gate B: the person is stranded away from home, at work, at a station or in a car, with no way back": [
      "[Defense][Individual] Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket) (Gate C): Once in place, it lets the person wait safely without supplies running out or walking home through floodwater, which breaks the chain to Gate C.",
      "[Defense][Individual] Spare supply of essential regular medication kept at work and in the commuting bag (Gate C): A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C.",
-     "[Defense][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff can stay safely overnight and no one has to remember to rotate the stock, which breaks the chain to Gate C."
-    ]
+     "[Defense][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff can stay safely overnight and no one has to remember to rotate the stock, which breaks the chain to Gate C.",
+     "[Defense][Individual] Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank) (Gate C): The person can wait with the engine off and stay warm, so no one has to run the engine for hours, which breaks the chain to Gates C and C2.",
+     "[Detection][Individual] Battery-powered carbon monoxide alarm kept in the car: It sounds before carbon monoxide reaches a dangerous level, so people switch off the engine and get fresh air, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Choosing an electric car when replacing the car: An electric car makes no exhaust, so a car buried in snow does not fill with carbon monoxide, which breaks the chain to Gate C2; snow can still block the doors.",
+     "[Defense][Individual] Seat and steering-wheel heaters in the car (factory-fitted or added): They keep people warm on far less power or fuel than the cabin heater, so an electric car's battery lasts longer and an engine need not run for heat, which breaks the chain to Gates C and C2."
+    ],
+    "Gate C2: the car is buried in snow and, with the engine running, exhaust gas enters the car and people are poisoned by carbon monoxide": []
    },
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home.",
     "(via Gate C) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and lost wages are paid if staff are hurt on the way home."
    ],
-   "last_checked": "2026-12-12 12:50"
+   "last_checked": "2026-12-12 13:55"
   },
   "fake_online_shop": {
    "keywords": [

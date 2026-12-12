@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (cars trapped in snow and carbon monoxide)
+- stranded_away_from_home becomes multi type: A1 (trains and buses suspended) and new A2 (heavy snow traps the person's car on a closed road) → B → C, and new C2 (a car buried in snow fills with carbon monoxide). Shields: road closure alerts; a winter kit kept in the car so the engine can stay off; a battery-powered carbon monoxide alarm in the car; an electric car when replacing the car. The note asks the reply to open with switching off the engine when snow covers the exhaust and keeping the exhaust clear (actions, not shields). Source: JAF user tests (a buried petrol car reached the 50 ppm alarm level in 1 minute 24 seconds; an electric car showed no change; a window opened 5 cm was not enough). New case snow-car-co.
+- Same change, after the full JAF article: the note adds the oxygen drop (below 18% in about 13 minutes), that carbon monoxide has no colour or smell and feels like sleepiness, and the electric car's own risks (battery drain, doors blocked by snow, carbon dioxide with many people); new shield: seat and steering-wheel heaters, which need far less power than the cabin heater.
+
 ## 2026-12-12 (a STOP Rule for every category)
 - 15 categories had their STOP Rule only in the note, so #83 could not fill an empty stop_rule for them: phone_scam, ransomware, bec_fraud, romance_fraud, sns_investment_fraud, money_mule, sns_leakage, car_theft, child_safety, bullying, home_invasion, doorstep_scam, financial_elderly, animal_disease, bear_damage. Each now has structure.stop_rule in the note's words. Source: 8-3 (home invasion, individual) was refused three times for an empty stop_rule in the 165-case run. A test checks that every non-medical category has one.
 
