@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (test: snowflake also accepts ransomware)
+- data/kb_test_cases.json snowflake also accepts ransomware: the 2024 campaign stole data with stolen passwords and then demanded payment, which is ransomware's route A2 (stolen credentials) → data exfiltrated → ransom. Gemma drew ransomware in the 164-case run.
+
 ## 2026-12-12 (business jets belong to public_transport_accident)
 - public_transport_accident note: aircraft, trains and ships an organization operates, including business jets and charter flights, are this category; fleet_accident is only for road vehicles. The old line "for a company's own vehicles, use fleet_accident" led 2-4 (organization, business jets) to an unregistered map in the 164-case run. Keywords for business jets and charter flights.
 
