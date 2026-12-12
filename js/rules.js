@@ -643,6 +643,89 @@ export class PrescriptionRules {
   }
 
   /**
+   * Write gate IDs the way the check expects: "A1", "gate a1" or "Gate-A1" become "Gate A1", in
+   * gate IDs, links and the "(via ...)" of worst cases.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with gate IDs mended.
+   */
+  static fixGateIds(map) {
+    const copy = structuredClone(map);
+    const mend = (value) => {
+      const found = /^\s*(?:gate[\s\-_]*)?([a-z])\s*([0-9]*)\s*$/i.exec(String(value ?? ""));
+      return found ? `Gate ${found[1].toUpperCase()}${found[2]}` : value;
+    };
+    for (const gate of Array.isArray(copy?.threats) ? copy.threats : []) {
+      if (!gate) {
+        continue;
+      }
+      gate.id = mend(gate.id);
+      if (Array.isArray(gate.next_threats)) {
+        gate.next_threats = gate.next_threats.map(mend);
+      }
+    }
+    for (const worst of Array.isArray(copy?.worst_cases) ? copy.worst_cases : []) {
+      if (worst && typeof worst.description === "string") {
+        worst.description = worst.description.replace(/\(via\s+(?:gate[\s\-_]*)?([a-z])([0-9]*)\)/gi, (all, letter, number) => `(via Gate ${letter.toUpperCase()}${number})`);
+      }
+    }
+    return copy;
+  }
+
+  /**
+   * Add the entry gates a map left out. When no A gate is drawn, the knowledge base's A gates that
+   * lead to a drawn gate (by the threat chain or the entry routes) are added, with the knowledge
+   * base's own words for them; linkFromKb then links them.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with its entry gates.
+   */
+  static addEntryGates(map) {
+    const copy = structuredClone(map);
+    const data = KB.categories[copy?.category];
+    if (!data || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const ids = copy.threats.filter(Boolean).map((gate) => String(gate.id || "").trim());
+    if (ids.some((id) => PrescriptionRules.parseId(id)?.letter === "A")) {
+      return copy;
+    }
+    const words = new Map();
+    for (const key of Object.keys(data.key_shields || {})) {
+      const [id, ...rest] = key.split(":");
+      words.set(id.trim(), rest.join(":").trim());
+    }
+    const leadsTo = new Map();
+    for (const route of data.entry_routes || []) {
+      const [head, ...tail] = String(route).split(/→|->/);
+      const found = /^\s*([A-Z][0-9]*)\s*:\s*(.*)$/.exec(head);
+      if (!found) {
+        continue;
+      }
+      const id = `Gate ${found[1]}`;
+      if (!words.has(id)) {
+        words.set(id, found[2].trim());
+      }
+      leadsTo.set(id, [...tail.join(" ").replace(/\([^)]*\)/g, "").matchAll(/\b([A-Z][0-9]*)\b/g)].map((item) => `Gate ${item[1]}`));
+    }
+    const chain = PrescriptionRules.chainLinks(copy.category);
+    for (const [id, next] of chain || []) {
+      if (PrescriptionRules.parseId(id)?.letter === "A" && !leadsTo.has(id)) {
+        leadsTo.set(id, next);
+      }
+    }
+    // An entry route that names no next gate is linked by level.
+    let added = [...leadsTo].filter(([id, next]) => words.get(id) && (!next.length || next.some((target) => ids.includes(target))));
+    if (!leadsTo.size) {
+      // Without a chain or entry routes, every A gate the knowledge base names is added and linked
+      // by level.
+      added = [...words.keys()].filter((id) => PrescriptionRules.parseId(id)?.letter === "A").map((id) => [id, []]);
+    }
+    copy.threats = added.map(([id]) => ({ id, description: words.get(id), next_threats: [], shields: [] })).concat(copy.threats);
+    return copy;
+  }
+
+  /**
    * Read a category's threat chain, such as "A1 / A2 → B → C1 → D1 / C2 → D2; A3 → C2", into links.
    * A slash between gates of one level lists alternatives; a slash before a gate of another level
    * starts a new path, which comes from the last gate group one level before it.
