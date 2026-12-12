@@ -676,3 +676,10 @@ test("dropOrgOnlyGates leaves organization-only harms out of an individual's map
   assert.equal(out.worst_cases.length, 1);
   assert.equal(PrescriptionRules.dropOrgOnlyGates({ ...map, audience: "organization" }).threats.length, 5);
 });
+
+test("fixSubject fills an empty root cause from the knowledge base for a registered worry", () => {
+  const out = PrescriptionRules.fixSubject({ category: "home_accident", audience: "individual", subject: "You", stop_rule: "", start_threat: "Your father goes under the water" });
+  assert.match(out.stop_rule, /^Hazards built into an ordinary home/);
+  assert.equal(out.start_threat, "Your father goes under the water");
+  assert.equal(PrescriptionRules.fixSubject({ category: "unregistered", subject: "You", stop_rule: "" }).stop_rule, "");
+});
