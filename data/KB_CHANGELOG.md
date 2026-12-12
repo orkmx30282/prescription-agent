@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (first results of the targeted run)
+- 1-4 (individual, a house below a slope after typhoon landslides) drew landslide, which is now the right category; it is added to the expected list.
+- 5-5 (individual, a power bank and power station kept in the car) drew vehicle_fire. vehicle_fire A1 now names battery devices carried in the vehicle, with a shield: certified power banks and power stations with battery protection (US: UL 2056, UL 2743; Japan: PSE), registered for recalls. vehicle_fire is added to the expected list.
+
 ## 2026-12-12 (car_theft: yards, fingerprint start, threat chain)
 - car_theft: the GPS tracker shield now alerts the moment the car moves and states its limit (gangs break cars up in a walled yard within a day and may block or remove the tracker). New shield at A1 and A2: choosing a car that will not start without the owner's fingerprint (Toyota Land Cruiser 300 and Lexus LX sold in Japan; not on the US LX). structure gains start_threat and threat_chain, so the site can link the gates from the knowledge base. The note adds yards and export. New case landcruiser-yard. Sources: a December 2026 news report (a Land Cruiser stolen in Adachi, Tokyo, broken up in a yard in Chiba the next day); Best Car Web on the fingerprint start switch (Land Cruiser 300 from August 2021, up to three fingerprints; no reader on the US LX). Yard ordinances (Chiba 2015, Aichi) are laws and are not shields.
 - 212 cases.

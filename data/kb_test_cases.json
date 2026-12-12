@@ -61,6 +61,7 @@
    "audience": "individual",
    "input": "Our house stands below a steep slope. After a typhoon caused hundreds of landslides, I worry a landslide will hit my home.",
    "expect": [
+    "landslide",
     "storm_flood",
     "natural_disaster"
    ],
@@ -412,6 +413,7 @@
    "audience": "individual",
    "input": "I keep a power bank and a portable power station in my car. I worry they will catch fire.",
    "expect": [
+    "vehicle_fire",
     "home_fire",
     "product_recall",
     "unregistered"
