@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (targeted run 36/39: staff-made AI images, AI-voice bank calls, AI companions and young children)
+- Targeted Gemma run of 39 cases after the merge of #97 to #105: 36 passed.
+- us-teacher-ai drew online_extortion for an individual. school_safety A3 now names a staff member who makes sexual images of pupils, real or made with AI from their photos; keywords added, and online_extortion's note sends such a school's worry to school_safety (A3).
+- aiid-bank-voice drew an unregistered map. phone_scam keywords now cover an AI voice posing as the bank's fraud team and being told to move savings; the note says A1 includes AI-voice calls and keeps deepfake_scam for a cloned voice of someone the person knows.
+- aiid-companion-child drew an unregistered map. child_safety gains A3 (an AI chatbot or companion app sends the child sexual or violent messages → D), with shields: parental controls that block apps above the child's age rating and need approval for downloads (limit: ratings come from app makers; web chatbots need web filters), and parental controls on the chatbot account (limit: linked account only, ChatGPT 13 and over). STOP Rule and threat_chain updated; child_social_media's note points such worries to child_safety (A3).
+
 ## 2026-12-12 (AI Incident Database coverage; deepfake product ads)
 - data/AIID_COVERAGE.md: a hand-judged random sample of 120 of the 1,867 AIID incidents (export of 2026-12-07). 45% are in scope (a person or organization could set up a shield); the knowledge base covered 87% of those, and 96% after this change. Judgments: data/aiid_sample_2026-12-07.json.
 - The largest gap: ads using deepfake videos of celebrities or doctors to sell pills, supplements or cures. fake_online_shop (Gate A) and subscription_trap (Gate A) now name them; the reply says not to take such products without asking a doctor or pharmacist. New cases aiid-deepfake-doctor-ad and aiid-deepfake-trial (246 cases).
