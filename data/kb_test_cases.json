@@ -1172,7 +1172,8 @@
    "expect": [
     "account_takeover",
     "data_leak_org",
-    "it_vendor_risk"
+    "it_vendor_risk",
+    "ransomware"
    ],
    "case_ja": "Snowflake顧客環境からの情報流出(2024年)"
   },
