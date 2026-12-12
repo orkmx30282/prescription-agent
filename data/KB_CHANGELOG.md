@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (two new categories: account_suspension and gnss_space_disruption; repeated shields kept once)
+- data/knowledge_base_en.json account_suspension (new, individuals): a big account (Google, Apple, Microsoft) is suspended, locked or deleted by the provider's automated enforcement, a payment problem or inactivity (Google may delete personal accounts unused for two years). Shields: a backup payment method; scheduled exports outside the account (Google Takeout every two months for a year; Google Photos new-item exports; Apple data copies); automatic backup to a second service or a NAS; an own-domain email address for other services' sign-in and recovery; a password manager independent of the account. Worst case: out-of-court dispute settlement under Article 21 of the EU Digital Services Act. Gates A1 and A3 are empty on purpose.
+- gnss_space_disruption (new, organizations): jamming, spoofing, solar storms and satellite-system failures make satellite positioning or timing wrong. Shields: receivers with interference mitigation and anti-jam antennas; spoofing detection and signal authentication (Galileo OSNMA); space weather alerts (NOAA SWPC, NICT); multi-constellation receivers; GNSS/INS and odometry; holdover clocks and a second time feed by PTP. No individual map.
+- js/app.js names; 74 non-medical categories (tests updated). Organization cloud outages (Microsoft 365, AWS, Salesforce) stay in service_outage, whose Gate A2 already covers a provider failing.
+- js/rules.js, js/app.js: dedupeShields keeps only the first copy of a shield a map puts at several gates under one name; the knowledge base never repeats a name, so the repeat is the model's (8-2c, an unregistered map, was refused three times for this).
+- data/kb_test_cases.json: new cases account-ban (individual) and gps-jam (organization).
+
 ## 2026-12-12 (six test cases from well-known incidents)
 - data/kb_test_cases.json: new cases crowdstrike (2024 faulty update), snowflake (2024 cloud data accounts opened with stolen passwords), mgm (2023 help-desk voice phishing), clickfix (fake check page that has the person run a command), panama-drought (2023 canal drought) and battery-fire (2025 Moss Landing battery fire). Chosen from the user's list of real incidents that are not yet in the test sheet. 2026 cases that could not be checked here (KARTE, ChainDrop) were left out; the npm-supply case covers the same route. A company's own misconduct (a certification scandal) was left out, as its cause is not an outside factor.
 

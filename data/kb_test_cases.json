@@ -1214,6 +1214,24 @@
     "workplace_fire"
    ],
    "case_ja": "米Moss Landingの蓄電池火災(2025年1月)"
+  },
+  {
+   "id": "account-ban",
+   "audience": "individual",
+   "input": "My friend's Google account was suspended by mistake and she lost all her photos, mail and the logins that used it. I worry the same will happen to my Google account.",
+   "expect": [
+    "account_suspension"
+   ],
+   "case_ja": "Googleアカウント・Apple IDの停止(サービス依存リスク)"
+  },
+  {
+   "id": "gps-jam",
+   "audience": "organization",
+   "input": "We run delivery drones and a fleet of trucks. We worry GPS jamming or a strong solar storm will make our drones and vehicles lose their position.",
+   "expect": [
+    "gnss_space_disruption"
+   ],
+   "case_ja": "GNSSの妨害・宇宙天気(宇宙・衛星リスク)"
   }
  ]
 }

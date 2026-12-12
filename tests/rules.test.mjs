@@ -31,9 +31,9 @@ function gate(map, id) {
   return map.threats.find((item) => item.id === id);
 }
 
-test("the list has the 72 non-medical worries and no medical ones", () => {
+test("the list has the 74 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 72);
+  assert.equal(list.count, 74);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
@@ -121,7 +121,7 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 72);
+  assert.equal((await shared[0].execute({})).count, 74);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 
@@ -633,4 +633,11 @@ test("a link to a gate the map does not draw is dropped, and the gate is linked 
   const next = Object.fromEntries(PrescriptionRules.linkFromKb(map).threats.map((gate) => [gate.id, gate.next_threats]));
   assert.deepEqual(next["Gate B"], ["Gate C2"]);
   assert.deepEqual(next["Gate D"], []);
+});
+
+test("a shield repeated at a second gate is kept only at the first", () => {
+  const card = { name: "Card-issuer protection and chargeback", summary: "x" };
+  const map = { threats: [{ id: "Gate C1", shields: [card] }, { id: "Gate C2", shields: [card, { name: "Other", summary: "y" }] }] };
+  const tidy = PrescriptionRules.dedupeShields(map);
+  assert.deepEqual(tidy.threats.map((gate) => gate.shields.map((shield) => shield.name)), [["Card-issuer protection and chargeback"], ["Other"]]);
 });

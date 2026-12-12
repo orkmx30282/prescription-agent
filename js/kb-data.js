@@ -3788,6 +3788,104 @@ export const KB = {
     "(via Gate C2) [Recovery][Individual] Personal liability insurance that covers a relative with dementia (Japan: city schemes that pay the premium, such as Kobe's, up to 200 million yen): Damage the relative causes to others is paid within the policy."
    ],
    "last_checked": "2026-12-06 19:30"
+  },
+  "account_suspension": {
+   "keywords": [
+    "Google account suspended",
+    "Google account disabled",
+    "Apple ID disabled",
+    "Apple Account locked",
+    "Microsoft account blocked",
+    "account banned by mistake",
+    "locked out of Gmail",
+    "lost all my photos when my account was closed",
+    "inactive account deleted",
+    "Sign in with Google stopped working"
+   ],
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: the provider's automated systems flag the account and suspend it (a policy or safety detection, sometimes by mistake) → B (the account is suspended, locked or deleted: starting threat)",
+    "A2: a payment problem locks the account (a declined card, an unpaid subscription or a chargeback) → B (the account is suspended, locked or deleted: starting threat)",
+    "A3: the account is deleted for inactivity (for example, Google may delete a personal account that has not been used for two years) → B (the account is suspended, locked or deleted: starting threat)"
+   ],
+   "note": "Single type. [Subject] An individual whose mail, photos, files, purchases and sign-ins depend on one big account (Google, Apple, Microsoft). For an attacker taking over the account, use account_takeover; for an organization's cloud service going down, use service_outage. STOP Rule: the provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled). A1 (automated flagging), A2 (a payment problem) or A3 (deletion for inactivity) → B (the account is suspended, locked or deleted: starting threat) → C1 (mail, photos, documents and purchases in the account cannot be reached) → D1 (the data is lost for good) / C2 (sign-ins and password resets for other services that rely on this account or its address stop working) → D2 (the person is locked out of banking, work or other services). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Gates A1 and A3 are left empty on purpose: the provider's decision cannot be blocked, and signing in regularly or 'following the rules' depends on the person and is not a shield. Draw only the routes the worry describes: A1 for a ban or suspension, A2 for a payment problem, A3 for an unused account; A1 if it names none. After B, draw C1 and C2 unless the worry names only one.",
+   "structure": {
+    "stop_rule": "The provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled)",
+    "start_threat": "The account is suspended, locked or deleted",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: the provider's automated systems flag the account and suspend it (a policy or safety detection, sometimes by mistake)": [],
+    "Gate A2: a payment problem locks the account (a declined card, an unpaid subscription or a chargeback)": [
+     "[Deterrence][Individual] A backup payment method on the account (Apple Account and Google Play both accept more than one): When one card is declined the next is charged, so subscriptions and the account are not locked over a payment, which breaks the chain to Gate B."
+    ],
+    "Gate A3: the account is deleted for inactivity (for example, Google may delete a personal account that has not been used for two years)": [],
+    "Gate B: the account is suspended, locked or deleted (starting threat)": [
+     "[Recovery][Individual] Scheduled exports of the account's data to storage outside it (Google Takeout can export every two months for a year, and Google Photos can export only new items; Apple: a copy requested at privacy.apple.com): Mail, photos and documents already have a copy outside the account, which breaks the chain to Gate C1.",
+     "[Recovery][Individual] Photos and files backed up automatically to a second service or a home NAS (e.g. a second cloud photo service, or a NAS photo app): Pictures and files survive on another service, which breaks the chain to Gate C1.",
+     "[Deterrence][Individual] An email address on your own domain, hosted by a provider you can change, used as the sign-in and recovery address of banks and other services: Password resets still reach you when the big account is closed, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] A password manager that does not depend on that account (e.g. 1Password, Bitwarden), holding a separate password or passkey for each important service instead of 'Sign in with Google' or 'Sign in with Apple': Other services can still be opened, which breaks the chain to Gate C2."
+    ],
+    "Gate C1: mail, photos, documents and purchases in the account cannot be reached": [],
+    "Gate C2: sign-ins and password resets for other services that rely on this account or its address stop working": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Out-of-court dispute settlement for decisions by online platforms (EU: certified bodies under Article 21 of the Digital Services Act, such as Appeals Centre Europe): An independent body reviews the suspension, and many platform decisions are overturned, so the account and its data can come back."
+   ],
+   "last_checked": "2026-12-12 10:30"
+  },
+  "gnss_space_disruption": {
+   "keywords": [
+    "GPS jamming",
+    "GPS spoofing",
+    "GNSS outage",
+    "satellite navigation disruption",
+    "solar storm",
+    "solar flare",
+    "space weather",
+    "GPS time signal lost",
+    "drones lose GPS",
+    "ships lose GPS position",
+    "Galileo outage",
+    "QZSS"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: radio jamming drowns out satellite navigation signals (deliberate jammers, including near conflict areas, or faulty equipment) → B (satellite positioning or timing becomes wrong or unavailable: starting threat)",
+    "A2: spoofing sends fake satellite signals that shift the reported position or time → B (satellite positioning or timing becomes wrong or unavailable: starting threat)",
+    "A3: a solar storm (space weather) disturbs the signals' path through the ionosphere or harms satellites → B (satellite positioning or timing becomes wrong or unavailable: starting threat)",
+    "A4: a satellite navigation system or its ground control fails (for example, the 2019 Galileo outage) → B (satellite positioning or timing becomes wrong or unavailable: starting threat)"
+   ],
+   "note": "Multi type. [Subject] An organization that relies on satellite positioning or time: logistics and fleets, ships and aircraft operators, drones, construction and farm machines, telecom, power and finance. Individuals' phones already combine several satellite systems and have few shields of their own; build no individual map and say so. For a carrier's network going down, use comms_outage. STOP Rules: (1) people who jam or spoof satellite signals; (2) solar storms and failures of the satellite systems themselves (both cannot be controlled). A1 (jamming), A2 (spoofing), A3 (a solar storm) and A4 (a system failure) converge on B (satellite positioning or timing becomes wrong or unavailable: starting threat) → C1 (vehicles, vessels, aircraft, drones or machines lose their true position) → D1 (a collision, grounding or accident) / C2 (networks and systems that take their time from satellites drift) → D2 (operations stop and losses mount). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry describes; draw A1 and A3 if it names none. Draw C1 for positioning, C2 for timing, both if the worry names neither. Training crews to notice odd positions depends on people and is not a shield; receivers, antennas, backup clocks and inertial sensors are.",
+   "structure": {
+    "stop_rule": "(1) People who jam or spoof satellite signals; (2) solar storms and failures of the satellite systems themselves (both cannot be controlled)",
+    "start_threat": "Satellite positioning or timing becomes wrong or unavailable",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: radio jamming drowns out satellite navigation signals (deliberate jammers, including near conflict areas, or faulty equipment)": [
+     "[Defense][Organization] Receivers with built-in interference mitigation and anti-jam antennas (e.g. Septentrio receivers with AIM+, controlled reception pattern antennas): Jamming is filtered out and satellite signals are still tracked, which breaks the chain to Gate B."
+    ],
+    "Gate A2: spoofing sends fake satellite signals that shift the reported position or time": [
+     "[Detection][Organization] Receivers that check signal authenticity and flag spoofing (e.g. Galileo OSNMA navigation message authentication, anti-spoofing in Septentrio AIM+): Fake signals are detected and rejected instead of being used, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a solar storm (space weather) disturbs the signals' path through the ionosphere or harms satellites": [
+     "[Detection][Organization] Space weather alerts by email (US: NOAA Space Weather Prediction Center subscription service; Japan: NICT space weather email reports and SAFIR alerts): A coming disturbance is known in advance, so work that needs precise positioning or timing is moved to the backups, which breaks the chain to Gate B."
+    ],
+    "Gate A4: a satellite navigation system or its ground control fails (for example, the 2019 Galileo outage)": [
+     "[Defense][Organization] Multi-constellation, multi-frequency receivers that use several systems at once (GPS, Galileo, GLONASS, BeiDou, QZSS): When one system fails the others still give position and time, which breaks the chain to Gate B."
+    ],
+    "Gate B: satellite positioning or timing becomes wrong or unavailable (starting threat)": [
+     "[Defense][Organization] Positioning that keeps working without satellites (GNSS/INS receivers with inertial sensors, and odometry on vehicles and machines): Position is carried forward by the inertial sensors, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Timing that holds without satellites (holdover clocks with rubidium or cesium oscillators, and a second time feed over the network by PTP from another site): Clocks stay accurate for days or more without satellite time, which breaks the chain to Gate C2."
+    ],
+    "Gate C1: vehicles, vessels, aircraft, drones or machines lose their true position": [],
+    "Gate C2: networks and systems that take their time from satellites drift": []
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-12 10:30"
   }
  }
 };

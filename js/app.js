@@ -104,6 +104,8 @@ export class App {
     fake_job_scam: "Fake job or side-job scam",
     embezzlement: "Embezzlement or fraud by staff",
     comms_outage: "Mobile or internet outage",
+    account_suspension: "Account suspended by its provider",
+    gnss_space_disruption: "GPS jamming, spoofing or solar storms",
     home_accident: "Accident at home (bath, falls, children)",
     business_disaster: "Natural disaster hitting an organization",
     traffic_accident: "Traffic accident",
@@ -202,7 +204,7 @@ export class App {
     // shields meant for the other audience; tidy these from the knowledge base.
     map = PrescriptionRules.dropOtherAudience(PrescriptionRules.dropUnknownShields(PrescriptionRules.dropPlaceholders(PrescriptionRules.restoreKbNames(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map))))));
     map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(PrescriptionRules.addEntryGates(map))));
-    map = PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(map));
+    map = PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(PrescriptionRules.dedupeShields(map)));
     const check = PrescriptionRules.check(map);
     if (!check.ok) {
       this.refused += 1;
