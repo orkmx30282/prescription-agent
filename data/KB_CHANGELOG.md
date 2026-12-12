@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (AI Incident Database: AI-made false claims, leaked secrets, 12 cases)
+- online_defamation: false claims made by an AI search summary or chatbot (a conviction wrongly attributed, a company wrongly linked to fraud) count as A1; keywords added.
+- ai_loss_of_control Gate B: secret scanning with push protection on every repository that people or AI agents push to (GitHub push protection, on by default for pushes to public repositories; limits: known secret formats only, bypass with a reason). Keywords for leaked keys and AI agent traffic.
+- 12 cases drawn from the AI Incident Database list (2026 incidents: 1705, 1712, 1745, 1779, 1786, 1788, 1798, 1824, 1837, 1846, 1870, 1883 and related), written as US visitors' worries. Each case_ja says the incident is as reported. Sources: the AIID incident list the user shared; GitHub Docs and blog (push protection).
+- 238 cases.
+
 ## 2026-12-12 (service_breach: tax refunds and benefits claimed in a stolen name)
 - service_breach B4: a tax refund or government benefits (unemployment, Social Security) claimed in the person's name → C4 (the person's own refund or benefits are held up). Shields at A1: the IRS Identity Protection PIN (open to all who can verify their identity since 2021; federal returns only; new number each January); Social Security Block Electronic Access and the Direct Deposit Fraud Prevention block. Worst case: IdentityTheft.gov recovery plan and restoration services. State unemployment claims have no lock the person can set; the reply says to report them. structure gains threat_chain, so the site can link the gates from the knowledge base. Sources: IRS (IP PIN opt-in program), SSA (Block Electronic Access; Direct Deposit Fraud Prevention); AI Incident Database 1888 (AP report of AI-assisted attacks on state unemployment systems, December 2026).
 - New cases us-ui-fraud, us-ui-agency, us-teacher-ai (226 cases).
