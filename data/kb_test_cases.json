@@ -1557,6 +1557,25 @@
     "stranded_away_from_home"
    ],
    "case_ja": "JAFの雪中車両実験(埋もれたガソリン車は1分24秒でCO警報値)"
+  },
+  {
+   "id": "p2p-family",
+   "audience": "individual",
+   "input": "A letter from a court said my name and address were disclosed for sharing an adult video with BitTorrent, and a lawyer now demands 500,000 yen. I never used it, but my teenage son may have. I worry about what to do and how to stop this happening again.",
+   "expect": [
+    "file_sharing_claim"
+   ],
+   "case_ja": "ビットトレントによる発信者情報開示と示談金請求(家族の利用)"
+  },
+  {
+   "id": "p2p-fake",
+   "audience": "individual",
+   "input": "I got a letter claiming to be from a law firm saying I shared videos by file sharing and must pay a settlement within a week. I have never used file sharing. I worry it is a scam.",
+   "expect": [
+    "file_sharing_claim",
+    "phishing"
+   ],
+   "case_ja": "裁判所・弁護士をかたる偽の示談金請求"
   }
  ]
 }
