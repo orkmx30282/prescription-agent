@@ -805,6 +805,14 @@ export class PrescriptionRules {
     }
     // An unregistered worry has no threat chain, so its gates are linked by level.
     const chain = KB.categories[copy.category] ? PrescriptionRules.chainLinks(copy.category) : null;
+    // A link to a gate the map does not draw is dropped first (the model often keeps one after
+    // leaving that gate out); a gate left with no links is then filled in below.
+    const drawnIds = new Set(copy.threats.filter(Boolean).map((gate) => String(gate.id || "").trim()));
+    for (const gate of copy.threats) {
+      if (gate && Array.isArray(gate.next_threats)) {
+        gate.next_threats = gate.next_threats.filter((target) => drawnIds.has(String(target).trim()));
+      }
+    }
     // Without a chain, a category's entry routes ("A1: ... → C2 (...)") still say where each entry
     // gate leads.
     const entries = new Map();
