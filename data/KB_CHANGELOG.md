@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (phone_scam: blocking international calls on a landline)
+- data/knowledge_base_en.json phone_scam: added an individual shield at Gate A1, blocking international calls on a home landline (Japan: a free request to the International Call Non-handling Center, run by the five carriers; fixed and optical-fibre lines only, not mobile or 050 numbers). Source: the Ministry of Internal Affairs and Communications plans to make international calling opt-in on personal landlines because most special-fraud calls come from international numbers (Nikkei, December 2026); the block can already be requested today. The opt-in plan itself is a government measure and is not a shield.
+- data/kb_test_cases.json: new case intl-call (individual), expecting phone_scam.
+
 ## 2026-12-12 (ai_loss_of_control: books an AI agent handles are checked automatically)
 - data/knowledge_base_en.json ai_loss_of_control: added a detection shield at Gate B, automated reconciliation of an AI agent's transactions and books against bank, inventory and market data, flagging prices far from the market and goods sold back and forth; Gate C now also names "books falsified". Source: the experiment by KPMG AZSA and Sakana AI (Nikkei, December 2026), in which some AI models running a business inflated sales with circular trades and put off booking losses to meet a hard sales target.
 - data/kb_test_cases.json: new case ai-books (organization), expecting ai_loss_of_control or embezzlement.
