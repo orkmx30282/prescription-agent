@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (scam compounds abroad; 155-case run 149/155)
+- fake_job_scam: new A3 (a high-paying job offer abroad) → C3 (held in a scam compound and forced to work) → D3, with strangers' messages off, live location sharing with family, and registration of trips with the foreign ministry as recovery. Source: scam-compound drew unregistered because nothing covered being lured abroad.
+- sexual_offence: keywords for being groped or secretly filmed on a commute (8-4 individual drew unregistered).
+- 155-case Gemma run: 149 passed. Failures: 8-2c (two worries; #81), 11-5 and benesse (empty stop_rule; #83), 8-4 and scam-compound (this change), panama-drought (no map and no reply once; under watch).
+- data/REAL_CASE_COVERAGE.md: the run's pass rate.
+
 ## 2026-12-12 (site: an empty root cause is filled from the knowledge base)
 - fixSubject fills an empty stop_rule or start_threat of a registered worry with the knowledge base's own words. Source: 11-5 (bath drowning, individual) was refused three times for an empty stop_rule in the 155-case run.
 

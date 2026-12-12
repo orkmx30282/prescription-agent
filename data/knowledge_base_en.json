@@ -3051,20 +3051,25 @@
     "money-making manual scam",
     "recruiter asked for my ID",
     "job scam on LINE",
-    "job scam on WhatsApp"
+    "job scam on WhatsApp",
+    "high-paying job offer in Southeast Asia",
+    "held in a scam compound",
+    "job abroad turned out to be a scam",
+    "lured abroad for work"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
     "A1: fake job or side-job ads on social media, job sites or video ads ('easy work from home', 'earn with just your phone') → B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat)",
-    "A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews) → B"
+    "A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews) → B",
+    "A3: a high-paying job offer abroad (often in Southeast Asia) through social media or a recruiter, with travel paid → C3 (the person travels for the job and is held in a scam compound and forced to work)"
    ],
-   "note": "Multi type. [Subject] An individual. For jobs that move money through the person's account, use money_mule; for investment groups, use sns_investment_fraud. STOP Rule: scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents (cannot be controlled). Never use 'wanting easy money' as the STOP Rule. A1 and A2 converge on B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat). B → C1 (the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more) → D1 (the money is lost, sometimes with a loan taken out to pay); B → C2 (the person's ID and bank details are handed over) → D2 (accounts and loans are opened in the person's name, or the person is drawn into moving money). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Being wary of offers that sound too good and checking a company's name depend on people and are not shields. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An individual. For jobs that move money through the person's account, use money_mule; for investment groups, use sns_investment_fraud. STOP Rules: scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents; and trafficking groups that lure people abroad with fake jobs and hold them in scam compounds (cannot be controlled). Never use 'wanting easy money' as the STOP Rule. A1 and A2 converge on B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat). B → C1 (the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more) → D1 (the money is lost, sometimes with a loan taken out to pay); B → C2 (the person's ID and bank details are handed over) → D2 (accounts and loans are opened in the person's name, or the person is drawn into moving money). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Being wary of offers that sound too good and checking a company's name depend on people and are not shields. Reporting is not a shield. A3 (a high-paying job offer abroad) → C3 (the person travels for the job and is held in a scam compound and forced to work) → D3 (lasting harm, injury or death). Draw A3 only when a job abroad, travel or a scam compound is named; state '(via Gate D3)' for its worst case.",
    "structure": {
-    "stop_rule": "Scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents (cannot be controlled)",
+    "stop_rule": "Scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents, and trafficking groups that lure people abroad with fake jobs and hold them in scam compounds (cannot be controlled)",
     "start_threat": "The person signs up and is asked to pay or to hand over ID and bank details",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C3 → D3"
    },
    "key_shields": {
     "Gate A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews)": [
@@ -3077,13 +3082,20 @@
     "Gate C1: the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more": [
      "[Recovery][Individual] Cooling-off and cancellation rights (Japan: under the Act on Specified Commercial Transactions, contracts sold with the promise of work can be cancelled within 20 days of receiving the contract document, with a full refund; UK and EU: a 14-day right to cancel most online and distance contracts; US: the FTC Cooling-Off Rule for sales made at home or away from the seller's place of business): The contract is cancelled and the money comes back, which breaks the chain to Gate D1."
     ],
-    "Gate C2: the person's ID and bank details are handed over": []
+    "Gate C2: the person's ID and bank details are handed over": [],
+    "Gate A3: a high-paying job offer abroad (often in Southeast Asia) through social media or a recruiter, with travel paid": [
+     "[Deterrence][Individual] Messages from strangers turned off on social media and messaging apps, with teen account settings for anyone under 18 (Instagram, TikTok, LINE and Telegram privacy settings): Recruiters cannot start private chats, which breaks the chain to Gate C3."
+    ],
+    "Gate C3: the person travels for the job and is held in a scam compound and forced to work": [
+     "[Detection][Individual] Live location sharing with family set up before travel (Apple Find My, Google Maps location sharing or Google Family Link): Family can see where the person is taken and give the police and embassy a location early, which breaks the chain to Gate D3."
+    ]
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Card dispute rights and chargebacks (US: Fair Credit Billing Act; UK: Section 75 and chargeback; Japan: requests to the card issuer to stop payment under the Installment Sales Act): Card payments to the scammer can be disputed and refunded.",
-    "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan): The cost of closing fraudulent accounts and restoring your identity is paid."
+    "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan): The cost of closing fraudulent accounts and restoring your identity is paid.",
+    "(via Gate D3) [Recovery][Both] Registration of trips abroad with the foreign ministry (Japan: Tabireg or the overseas residency registration; US: the Smart Traveler Enrollment Program): Embassies know the person is in the country and can work to locate and rescue them, though help is not guaranteed."
    ],
-   "last_checked": "2026-12-06 14:00"
+   "last_checked": "2026-12-12 11:40"
   },
   "embezzlement": {
    "keywords": [
@@ -3465,7 +3477,10 @@
     "voyeurism",
     "sexual harassment at our workplace",
     "keeping our students safe from sexual abuse",
-    "safety walking home at night"
+    "safety walking home at night",
+    "groped or secretly filmed on my commute",
+    "secretly filmed on a train",
+    "my daughter could be groped on the train"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -3501,7 +3516,7 @@
     "(via Gate C) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): Public schemes pay for treatment and losses.",
     "(via Gate D) [Recovery][Organization] Employment practices liability and abuse liability insurance: Claims against the organization are paid within the policy."
    ],
-   "last_checked": "2026-12-06 15:00"
+   "last_checked": "2026-12-12 11:40"
   },
   "payment_outage": {
    "keywords": [
