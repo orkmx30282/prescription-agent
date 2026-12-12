@@ -622,3 +622,15 @@ test("a map with no A gate gets the knowledge base's entry gate, in its own word
   const withA = { category: "family_care", threats: [{ id: "Gate A2", shields: [] }, { id: "Gate B2", shields: [] }] };
   assert.equal(PrescriptionRules.addEntryGates(withA).threats.length, 2);
 });
+
+test("a link to a gate the map does not draw is dropped, and the gate is linked again from the knowledge base", () => {
+  const map = { category: "business_disaster", threats: [
+    { id: "Gate A1", next_threats: ["Gate B"], shields: [] },
+    { id: "Gate B", next_threats: ["Gate C1"], shields: [] },
+    { id: "Gate C2", next_threats: ["Gate D"], shields: [] },
+    { id: "Gate D", next_threats: ["Gate E"], shields: [] },
+  ] };
+  const next = Object.fromEntries(PrescriptionRules.linkFromKb(map).threats.map((gate) => [gate.id, gate.next_threats]));
+  assert.deepEqual(next["Gate B"], ["Gate C2"]);
+  assert.deepEqual(next["Gate D"], []);
+});

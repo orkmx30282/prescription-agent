@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (full run before PR #65: 114 of 119; links to undrawn gates dropped)
+- The full run on the version before PR #65 passed 114 of 119; all 5 failures are handled by PR #65 (2-4), #66 (5-5, 8-2c, 10-3) and #71 (13-3).
+- js/rules.js: linkFromKb now drops links to gates the map does not draw before filling in links, so a gate left without links is linked again from the knowledge base. "Gate C1 leads to Gate D1, which is not in the map" was the most common refusal left in passed cases (1-3, 2-2, 3-4, 10-6, child-sm-2); each refusal costs 20–30 seconds.
+
 ## 2026-12-12 (the site adds left-out entry gates and mends gate IDs)
 - js/rules.js, js/app.js: fixGateIds writes gate IDs the way the check expects ("A1", "gate b" become "Gate A1", "Gate B"; also in links and "(via ...)"); Gemma wrote bare IDs in several runs (4-4, 5-1, 9-4, child-sm-2). addEntryGates adds the knowledge base's A gates when a map has none (13-3, family_care: Gate A1 has no shields, so it is missing from the shield list), with the knowledge base's words from the shield list or the entry routes; linkFromKb then links them. With every A gate removed, all full maps whose category fits the audience still pass the check.
 
