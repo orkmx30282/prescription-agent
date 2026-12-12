@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (AI Agent Incident Register: connected-app tokens, sandboxes, notetakers)
+- it_vendor_risk A4: stolen tokens or keys held by a connected SaaS or AI tool (Salesloft Drift's OAuth tokens; a cloud key an AI vendor still kept). Shields: admin-approved connected apps with narrow scopes, short-lived tokens and automatic revocation; monitoring of what connected apps pull.
+- ai_loss_of_control Gate B: agents run in an isolated sandbox with no production credentials and an outbound allow-list (limit: sandbox flaws must be patched).
+- data_leak_org A5: AI notetakers that record meetings without everyone's consent. Shield: meeting-platform settings that keep unapproved bots out (Zoom: admin-approved apps, blocked domains, guest CAPTCHA; limit: bots joining through a participant's account or a phone app are not stopped).
+- Sources: the AI Agent Incident Register (CompanyScope) the user shared; Zoom community and university IT guides on blocking notetaker bots. New cases air-oauth-token, air-vendor-key, air-sandbox-escape, air-notetaker, air-offensive-agent, air-echoleak (244 cases).
+
 ## 2026-12-12 (AI Incident Database: AI-made false claims, leaked secrets, 12 cases)
 - online_defamation: false claims made by an AI search summary or chatbot (a conviction wrongly attributed, a company wrongly linked to fraud) count as A1; keywords added.
 - ai_loss_of_control Gate B: secret scanning with push protection on every repository that people or AI agents push to (GitHub push protection, on by default for pushes to public repositories; limits: known secret formats only, bypass with a reason). Keywords for leaked keys and AI agent traffic.

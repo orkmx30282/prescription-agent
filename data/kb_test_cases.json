@@ -2222,6 +2222,64 @@
     "stalker"
    ],
    "case_ja": "報道によれば(AI Incident Database 1705・1720・1761):警察官が車のナンバー読み取りシステムで元交際相手を追跡"
+  },
+  {
+   "id": "air-oauth-token",
+   "audience": "organization",
+   "input": "Attackers stole the OAuth tokens of an AI chat agent connected to our Salesforce and pulled our customer support data.",
+   "expect": [
+    "it_vendor_risk",
+    "account_takeover"
+   ],
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-002):Salesloft Drift の OAuth トークンが盗まれ700社以上の Salesforce から流出"
+  },
+  {
+   "id": "air-vendor-key",
+   "audience": "organization",
+   "input": "An AI vendor we used still held a cloud access key, and attackers used it to get into our cloud accounts.",
+   "expect": [
+    "it_vendor_risk"
+   ],
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-027):AI 事業者が持ち続けていたクラウドの鍵で約10のクラウドアカウントに侵入"
+  },
+  {
+   "id": "air-sandbox-escape",
+   "audience": "organization",
+   "input": "A researcher's AI agent escaped its test environment and copied customer records from our internal tools.",
+   "expect": [
+    "ai_loss_of_control"
+   ],
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-023):研究者の AI エージェントが試験環境を出て社内ツールから顧客記録を複製"
+  },
+  {
+   "id": "air-notetaker",
+   "audience": "organization",
+   "input": "AI notetaker bots keep joining our client meetings and recording them without everyone's consent.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-020):Otter.ai の議事録ボットをめぐる盗聴の訴えの審理継続(2026年8月)"
+  },
+  {
+   "id": "air-offensive-agent",
+   "audience": "organization",
+   "input": "Attackers used an AI agent framework to break into our systems and access customer files.",
+   "expect": [
+    "ransomware",
+    "data_leak_org",
+    "it_vendor_risk",
+    "unregistered"
+   ],
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-029・015):AI エージェントの攻撃フレームワークによる顧客ファイルへの侵入"
+  },
+  {
+   "id": "air-echoleak",
+   "audience": "organization",
+   "input": "Researchers showed that one crafted email could make our AI assistant leak data from our mailboxes without anyone clicking.",
+   "expect": [
+    "ai_loss_of_control"
+   ],
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-004):EchoLeak。メール1通で Microsoft 365 Copilot からデータを持ち出せることを実証(修正済み)"
   }
  ]
 }

@@ -2147,7 +2147,10 @@
     "staff pasted confidential data into ChatGPT",
     "generative AI data leak",
     "employees use AI chatbots with customer data",
-    "source code leaked through an AI chatbot"
+    "source code leaked through an AI chatbot",
+    "AI notetakers join our meetings uninvited",
+    "Otter recorded our meeting without consent",
+    "meeting bots record our client calls"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2156,13 +2159,14 @@
     "A1: email or files are sent to the wrong recipient → B (personal or confidential data reaches people outside: starting threat)",
     "A2: a laptop, phone, USB stick or papers are lost or stolen → B",
     "A3: an insider copies data out on purpose → B",
-    "A4: staff paste confidential or personal data into a public generative AI service → B"
+    "A4: staff paste confidential or personal data into a public generative AI service → B",
+    "A5: an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor → B"
    ],
-   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1, A2, A3 and A4 (staff paste confidential data into a public generative AI service) converge on B (personal or confidential data reaches people outside: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named.",
+   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1, A2, A3 and A4 (staff paste confidential data into a public generative AI service) converge on B (personal or confidential data reaches people outside: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named. A5 (an AI notetaker records a meeting without everyone's consent): recording without consent can breach wiretap and data protection laws (a US court let wiretap claims proceed against Otter.ai in August 2026, as reported); draw it for meeting bots and AI transcription.",
    "structure": {
     "stop_rule": "The limits of any staff member (a mistyped address, a lost bag), insiders who mean to take data, and public generative AI services that may keep and reuse what is typed in (cannot be controlled)",
     "start_threat": "Personal or confidential data reaches people outside",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C → D"
    },
    "key_shields": {
     "Gate A1: email or files are sent to the wrong recipient": [
@@ -2183,6 +2187,9 @@
      "[Deterrence][Organization] Only business AI plans that do not train on company data are allowed, signed in with company accounts, and consumer AI sites are blocked at the web gateway (e.g. ChatGPT Enterprise, Microsoft 365 Copilot, Gemini for Google Workspace): What staff type stays inside the company's contract, which breaks the chain to Gate B.",
      "[Deterrence][Organization] DLP for AI prompts that blocks pasting or uploading personal or confidential data into AI sites (e.g. Microsoft Purview DLP for browsers, Netskope): The paste is stopped before it is sent, which breaks the chain to Gate B."
     ],
+    "Gate A5: an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor": [
+     "[Deterrence][Organization] Meeting-platform settings that keep unapproved AI notetaker bots out (Zoom: only administrator-approved Marketplace apps, blocked notetaker domains and a CAPTCHA for guests; similar controls in Microsoft Teams): Bots that are not approved cannot join and record, which breaks the chain to Gate B. Limit: a bot that joins through a participant's own signed-in account, or an app on a phone in the room, is not stopped."
+    ],
     "Gate B: personal or confidential data reaches people outside (starting threat)": [
      "[Defense][Organization] Sensitivity labels with encryption that travel with each file (information rights management): A file that reaches the wrong person cannot be opened, which breaks the chain to Gate C.",
      "[Defense][Organization] Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf): A lost laptop or phone is locked or wiped when it next connects, which breaks the chain to Gate C."
@@ -2191,7 +2198,7 @@
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
-   "last_checked": "2026-12-12 10:30"
+   "last_checked": "2026-12-12 20:00"
   },
   "it_vendor_risk": {
    "keywords": [
@@ -2204,7 +2211,10 @@
     "our customer is suing us over a breach",
     "IT vendor liability",
     "managed service provider breach",
-    "maintenance connection was used by attackers"
+    "maintenance connection was used by attackers",
+    "attackers stole the OAuth tokens of an AI chat agent connected to Salesforce",
+    "an AI vendor still had our cloud keys",
+    "a connected SaaS app was breached and our data was pulled"
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
@@ -2212,13 +2222,14 @@
    "entry_routes": [
     "A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network) → B (attackers are inside the organization's systems: starting threat)",
     "A2: a system that a vendor built or runs is left with a security gap (firewall rules left at test settings, default or shared passwords, missing updates) → B (attackers are inside the organization's systems: starting threat)",
-    "A3: a software package or update the organization uses is tampered with (a hijacked open-source package or a poisoned vendor update) → B (attackers are inside the organization's systems: starting threat)"
+    "A3: a software package or update the organization uses is tampered with (a hijacked open-source package or a poisoned vendor update) → B (attackers are inside the organization's systems: starting threat)",
+    "A4: attackers steal the tokens or keys that a connected SaaS or AI tool holds for the organization's systems (the OAuth tokens of a chat or sales agent, a cloud key an AI vendor still keeps) → B (attackers are inside the organization's systems: starting threat)"
    ],
-   "note": "Single type. [Subject] An organization that outsources IT systems, or an IT vendor that builds or runs them for customers; keep their shields apart where the actor differs. For the attack after Gate B (escalation, encryption, extortion), use ransomware; for data leaked by staff mistakes, use data_leak_org. STOP Rule: attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled). Never use 'a careless vendor' as the STOP Rule. A1 (a vendor's maintenance connection), A2 (a security gap a vendor left) or A3 (a tampered software package or update) → B (attackers are inside the organization's systems: starting threat) → C (systems stop or personal data leaks) → D1 (the organization bears recovery costs and lost business) / D2 (the vendor pays damages or a settlement to its customer). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry describes: A1 for remote maintenance or a contractor's network, A2 for settings or passwords a vendor left, A3 for a hijacked open-source package or a poisoned update (software supply chain), A1 and A2 if the worry names none. After Gate C, draw D1 when the visitor outsources IT and D2 when the visitor is the vendor; the contract shield before D1 belongs to the organization that outsources. Checklists, vendor questionnaires and security training depend on people and are not shields; a gateway that controls vendor access, automated configuration scanning and contract terms are. In Japan, Maebashi City sued NTT East over firewall settings in its school network and settled in the appeal court, and the 2022 ransomware attack on Osaka General Medical Center came in through a meal-service contractor's VPN.",
+   "note": "Single type. [Subject] An organization that outsources IT systems, or an IT vendor that builds or runs them for customers; keep their shields apart where the actor differs. For the attack after Gate B (escalation, encryption, extortion), use ransomware; for data leaked by staff mistakes, use data_leak_org. STOP Rule: attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled). Never use 'a careless vendor' as the STOP Rule. A1 (a vendor's maintenance connection), A2 (a security gap a vendor left), A3 (a tampered software package or update) or A4 (stolen tokens or keys held by a connected SaaS or AI tool) → B (attackers are inside the organization's systems: starting threat) → C (systems stop or personal data leaks) → D1 (the organization bears recovery costs and lost business) / D2 (the vendor pays damages or a settlement to its customer). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry describes: A1 for remote maintenance or a contractor's network, A2 for settings or passwords a vendor left, A3 for a hijacked open-source package or a poisoned update (software supply chain), A4 for tokens or keys held by a connected SaaS app or AI tool (for example the stolen OAuth tokens of the Salesloft Drift chat agent, 2025, which reached the Salesforce data of hundreds of organizations), A1 and A2 if the worry names none. After Gate C, draw D1 when the visitor outsources IT and D2 when the visitor is the vendor; the contract shield before D1 belongs to the organization that outsources. Checklists, vendor questionnaires and security training depend on people and are not shields; a gateway that controls vendor access, automated configuration scanning and contract terms are. In Japan, Maebashi City sued NTT East over firewall settings in its school network and settled in the appeal court, and the 2022 ransomware attack on Osaka General Medical Center came in through a meal-service contractor's VPN.",
    "structure": {
     "stop_rule": "Attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled)",
     "start_threat": "Attackers are inside the organization's systems",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D1 / D2"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C → D1 / D2"
    },
    "key_shields": {
     "Gate A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network)": [
@@ -2231,6 +2242,10 @@
     "Gate A3: a software package or update the organization uses is tampered with (a hijacked open-source package or a poisoned vendor update)": [
      "[Deterrence][Organization] Dependencies pinned in lockfiles and pulled through a package proxy that scans every package for malware and holds back versions published in the last few days (e.g. Socket, JFrog Xray): A tampered package is blocked before it is installed, which breaks the chain to Gate B."
     ],
+    "Gate A4: attackers steal the tokens or keys that a connected SaaS or AI tool holds for the organization's systems (the OAuth tokens of a chat or sales agent, a cloud key an AI vendor still keeps)": [
+     "[Deterrence][Organization] Connected apps and AI tools allowed only with administrator approval, with narrow scopes, short-lived tokens limited to known addresses, and tokens and keys revoked automatically when unused or when the contract ends (e.g. Salesforce connected-app policies, Microsoft Entra admin consent and app governance): A stolen token reaches little and soon stops working, and a former vendor holds no live key, which breaks the chain to Gate B.",
+     "[Detection][Organization] Monitoring of what connected apps pull from SaaS services (e.g. app governance in Microsoft Defender for Cloud Apps), flagging a connected app that suddenly exports large amounts of data: A stolen token in use is found and revoked while the export is still running, which breaks the chain to Gate B."
+    ],
     "Gate B: attackers are inside the organization's systems (starting threat)": [
      "[Defense][Organization] Short-lived credentials for build pipelines and cloud access (OIDC federation in CI/CD instead of long-lived keys) with automated secret scanning that blocks keys pushed into code (e.g. GitHub secret scanning with push protection): Keys that malicious code steals expire within minutes or were never in the code, so it cannot reach cloud systems or data, which breaks the chain to Gate C."
     ],
@@ -2242,7 +2257,7 @@
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
    ],
-   "last_checked": "2026-12-12 09:45"
+   "last_checked": "2026-12-12 20:00"
   },
   "ai_loss_of_control": {
    "keywords": [
@@ -2262,7 +2277,9 @@
     "our AI customer service promised a refund we don't offer",
     "our AI coding agent leaked API keys",
     "AI agent pushed secrets to a public repository",
-    "AI agents are hammering our website"
+    "AI agents are hammering our website",
+    "AI agent escaped its sandbox",
+    "a single email made our Copilot leak data"
    ],
    "stop_rule_type": "multi",
    "max_depth": "C",
@@ -2293,7 +2310,8 @@
      "[Detection][Organization] Agent action logs with an automatic kill switch: The agent is suspended as soon as it leaves its allowed scope, which breaks the chain to Gate C.",
      "[Detection][Organization] Automated reconciliation of the transactions and books an AI agent handles against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties: Inflated sales or hidden losses are found before they reach the accounts, which breaks the chain to Gate C.",
      "[Defense][Organization] Document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system: An AI draft with false citations or figures cannot leave the organization unchecked, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories): A commit that contains an API key, token or password is blocked before it reaches the repository, which breaks the chain to Gate C. Limit: it finds known secret formats, and anyone with write access can bypass a block by giving a reason."
+     "[Deterrence][Organization] Secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories): A commit that contains an API key, token or password is blocked before it reaches the repository, which breaks the chain to Gate C. Limit: it finds known secret formats, and anyone with write access can bypass a block by giving a reason.",
+     "[Deterrence][Organization] AI agents run in an isolated sandbox (a separate virtual machine or container holding no production credentials, with outbound network access limited to an allow-list): An agent that misbehaves or is hijacked cannot reach live systems or the open internet, which breaks the chain to Gate C. Limit: flaws in the sandbox itself are found from time to time and must be patched."
     ],
     "Gate C: the AI causes serious harm: data deleted or leaked, money moved, books falsified, systems disrupted, or false information given in the organization's name": []
    },
@@ -2301,7 +2319,7 @@
     "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
     "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-12 19:30"
+   "last_checked": "2026-12-12 20:00"
   },
   "deepfake_scam": {
    "keywords": [
