@@ -1132,6 +1132,27 @@
     "phone_scam"
    ],
    "case_ja": "豪ウールワース、不正アクセスで1400万人分の情報流出か(日本経済新聞 2026-12)"
+  },
+  {
+   "id": "npm-supply",
+   "audience": "organization",
+   "input": "Attackers hijacked a developer's account and published malicious versions of popular npm packages that steal cloud keys. Our developers use many open-source packages and we worry about the same attack.",
+   "expect": [
+    "it_vendor_risk",
+    "malware_infection",
+    "ransomware"
+   ],
+   "case_ja": "npmサプライチェーン攻撃(2026年の動向)"
+  },
+  {
+   "id": "helpdesk-vish",
+   "audience": "organization",
+   "input": "Attackers phoned a company's staff posing as IT support and got into its Salesforce environment. We worry a caller will trick our help desk into resetting an employee's password.",
+   "expect": [
+    "account_takeover",
+    "phishing"
+   ],
+   "case_ja": "ボイスフィッシングによるSaaS侵入(2026年の動向)"
   }
  ]
 }

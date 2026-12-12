@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (2026 attack trends: software supply chain and help-desk voice phishing)
+- data/knowledge_base_en.json it_vendor_risk: new entry route A3, a software package or update the organization uses is tampered with (a hijacked open-source package or a poisoned vendor update), with an organization shield at A3 (pinned dependencies pulled through a scanning package proxy that holds back brand-new versions) and at Gate B (short-lived credentials in build pipelines and secret scanning with push protection). The note says when to draw A3.
+- account_takeover: new entry route A4 for organizations, a voice-phishing call to the help desk or staff gets a password or MFA reset or a malicious connected app authorized, with two organization shields (help-desk resets the identity system will not complete without a check outside the call; only administrator-approved apps can connect to SaaS services).
+- Source: the user's list of notable 2026 attacks (npm supply-chain compromise, voice phishing into a Salesforce environment), checked against the knowledge base, which had no shield for either. The individual incidents were not verified here; the shields are general measures for these kinds of attack.
+- data/kb_test_cases.json: new cases npm-supply and helpdesk-vish (organization).
+
 ## 2026-12-12 (full run before PR #65: 114 of 119; links to undrawn gates dropped)
 - The full run on the version before PR #65 passed 114 of 119; all 5 failures are handled by PR #65 (2-4), #66 (5-5, 8-2c, 10-3) and #71 (13-3).
 - js/rules.js: linkFromKb now drops links to gates the map does not draw before filling in links, so a gate left without links is linked again from the knowledge base. "Gate C1 leads to Gate D1, which is not in the map" was the most common refusal left in passed cases (1-3, 2-2, 3-4, 10-6, child-sm-2); each refusal costs 20–30 seconds.
