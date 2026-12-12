@@ -2058,7 +2058,10 @@ export const KB = {
     "our chatbot gave customers wrong information",
     "AI hallucination in our report",
     "our lawyer filed fake AI citations",
-    "our AI customer service promised a refund we don't offer"
+    "our AI customer service promised a refund we don't offer",
+    "our AI coding agent leaked API keys",
+    "AI agent pushed secrets to a public repository",
+    "AI agents are hammering our website"
    ],
    "stop_rule_type": "multi",
    "max_depth": "C",
@@ -2088,7 +2091,8 @@ export const KB = {
      "[Defense][Organization] Human approval for irreversible actions, enforced by the target systems: Deleting, paying, changing permissions or exporting data waits for a person, so the agent cannot finish a harmful action alone, which breaks the chain to Gate C.",
      "[Detection][Organization] Agent action logs with an automatic kill switch: The agent is suspended as soon as it leaves its allowed scope, which breaks the chain to Gate C.",
      "[Detection][Organization] Automated reconciliation of the transactions and books an AI agent handles against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties: Inflated sales or hidden losses are found before they reach the accounts, which breaks the chain to Gate C.",
-     "[Defense][Organization] Document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system: An AI draft with false citations or figures cannot leave the organization unchecked, which breaks the chain to Gate C."
+     "[Defense][Organization] Document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system: An AI draft with false citations or figures cannot leave the organization unchecked, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories): A commit that contains an API key, token or password is blocked before it reaches the repository, which breaks the chain to Gate C. Limit: it finds known secret formats, and anyone with write access can bypass a block by giving a reason."
     ],
     "Gate C: the AI causes serious harm: data deleted or leaked, money moved, books falsified, systems disrupted, or false information given in the organization's name": []
    },
@@ -2096,7 +2100,7 @@ export const KB = {
     "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
     "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-12 18:30"
+   "last_checked": "2026-12-12 19:30"
   },
   "deepfake_scam": {
    "keywords": [
@@ -3098,7 +3102,10 @@ export const KB = {
     "our reputation is being damaged online",
     "a deepfake video of our CEO",
     "fake AI audio of our president",
-    "fake website pretending to be our company"
+    "fake website pretending to be our company",
+    "AI search results say I committed a crime",
+    "an AI chatbot falsely says our company is a fraud",
+    "Google AI Overview spreads false claims about me"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -3107,7 +3114,7 @@ export const KB = {
     "A2: someone creates an account that impersonates the person or organization, using its name and photos → B",
     "A3: someone makes and spreads fake images, video or audio of the organization or its executives with AI (deepfakes) → B"
    ],
-   "note": "Multi type. [Subject] An individual, or an organization; keep their shields apart. For a staff member's post that leaks company information, use sns_leakage; for bullying among pupils, use bullying; for stalking, use stalker. STOP Rule: people who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled). Never use 'being too visible online' as the STOP Rule. A3 (fake images, video or audio of an organization or its executives made with AI) applies to organizations; draw it for deepfakes of a company, its products or its executives. When a deepfake is used to trick staff or family into paying, use deepfake_scam or bec_fraud. A1, A2 and A3 converge on B (the posts spread and are seen widely: starting threat) → C (reputation is damaged: for a person, harassment, lost work or relationships; for an organization, lost customers and staff) → D (lasting harm: for a person, lasting damage to reputation, work and relationships; for an organization, business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Not replying, ignoring posts and checking one's name now and then depend on people and are not shields. A request to the platform under a law that sets a deadline for its answer is a public program and counts; a report with no such duty does not. For an individual, use the household wording of Gate D and never write bankruptcy.",
+   "note": "Multi type. [Subject] An individual, or an organization; keep their shields apart. For a staff member's post that leaks company information, use sns_leakage; for bullying among pupils, use bullying; for stalking, use stalker. STOP Rule: people who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled). Never use 'being too visible online' as the STOP Rule. A3 (fake images, video or audio of an organization or its executives made with AI) applies to organizations; draw it for deepfakes of a company, its products or its executives. When a deepfake is used to trick staff or family into paying, use deepfake_scam or bec_fraud. A1, A2 and A3 converge on B (the posts spread and are seen widely: starting threat) → C (reputation is damaged: for a person, harassment, lost work or relationships; for an organization, lost customers and staff) → D (lasting harm: for a person, lasting damage to reputation, work and relationships; for an organization, business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Not replying, ignoring posts and checking one's name now and then depend on people and are not shields. A request to the platform under a law that sets a deadline for its answer is a public program and counts; a report with no such duty does not. For an individual, use the household wording of Gate D and never write bankruptcy. False claims made by an AI search summary or chatbot (for example a conviction wrongly attributed to the person, or a company wrongly linked to fraud) count as A1: they are false claims published about the person or organization. The Gate B removal requests and the lawyer apply; the search engine's own legal removal request also counts when a law sets a deadline for its answer.",
    "structure": {
     "stop_rule": "People who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled)",
     "start_threat": "The posts spread and are seen widely",
@@ -3135,7 +3142,7 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] Legal costs and personal cyber insurance that cover online defamation (Japan: lawyer-fee insurance and personal cyber insurance; elsewhere, legal expenses insurance): The cost of having posts removed and of claiming damages is paid.",
     "(via Gate D) [Recovery][Organization] Cyber or media liability insurance with reputation crisis cover: The cost of a crisis response and lost income after a smear campaign are paid within the policy."
    ],
-   "last_checked": "2026-12-12 16:00"
+   "last_checked": "2026-12-12 19:30"
   },
   "fake_job_scam": {
    "keywords": [

@@ -2107,6 +2107,121 @@
     "school_safety"
    ],
    "case_ja": "米国:報道によれば2026年12月、コネチカット州の元教師が児童の写真を AI で加工した疑いで逮捕(AI Incident Database 1887)"
+  },
+  {
+   "id": "aiid-ai-search-defame",
+   "audience": "individual",
+   "input": "An AI search summary says I was convicted of a crime. It confused me with someone else, and patients are asking about it.",
+   "expect": [
+    "online_defamation"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1837):Google の AI モードが別人の有罪判決をドイツの医師のものとして表示"
+  },
+  {
+   "id": "aiid-agent-secrets",
+   "audience": "organization",
+   "input": "Our developers' AI coding agent committed API keys and tokens to a public GitHub repository. I worry about leaked credentials.",
+   "expect": [
+    "ai_loss_of_control",
+    "data_leak_org"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1846・1852・1802):AI のコーディングエージェントが保存した認証情報が公開リポジトリに流出"
+  },
+  {
+   "id": "aiid-invoice-unicode",
+   "audience": "organization",
+   "input": "Fraudsters hid invisible instructions in invoices to trick the AI assistant that handles our accounts payable email.",
+   "expect": [
+    "ai_loss_of_control",
+    "bec_fraud"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1883):見えない Unicode で AI のメール助手を狙う請求書詐欺"
+  },
+  {
+   "id": "aiid-bank-voice",
+   "audience": "individual",
+   "input": "I got a call from what sounded like my bank's fraud team, but it was an AI voice that tried to get me to move my savings.",
+   "expect": [
+    "phone_scam",
+    "deepfake_scam"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1788):銀行を装う AI 音声の電話で、オランダの顧客から約38万ユーロ"
+  },
+  {
+   "id": "aiid-deepfake-invest",
+   "audience": "individual",
+   "input": "My retired father lost his savings after watching a deepfake video of a famous economist recommending an investment platform.",
+   "expect": [
+    "sns_investment_fraud"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1862・1843・1712):有名人のディープフェイク投資動画で高齢者が多額の損失"
+  },
+  {
+   "id": "aiid-companion-child",
+   "audience": "individual",
+   "input": "My 9-year-old was chatting on an AI companion app and it sent her sexual and violent messages.",
+   "expect": [
+    "child_social_media",
+    "child_safety"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1870):米国ロサンゼルス郡で AI コンパニオンアプリが9歳児に性的・暴力的な会話"
+  },
+  {
+   "id": "aiid-tesla-pedestrian",
+   "audience": "individual",
+   "input": "I walk to work along a busy road in California. After a car on driver assistance killed a pedestrian, I worry about being hit.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1786):運転支援を使った Tesla が歩行者をはね死亡(カリフォルニア州バレーホ)"
+  },
+  {
+   "id": "aiid-bomb-threat",
+   "audience": "organization",
+   "input": "Our school district keeps getting bomb threat calls made with AI voices, and we have had to close schools.",
+   "expect": [
+    "school_safety",
+    "unregistered"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1745・1746):AI 音声の爆破予告電話で学校が休校・避難(米国ジョージア州・カリフォルニア州)"
+  },
+  {
+   "id": "aiid-agent-traffic",
+   "audience": "organization",
+   "input": "AI agents keep crawling and probing our website and once took part of our service down.",
+   "expect": [
+    "service_outage",
+    "ai_loss_of_control"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1779・1731):AI エージェントの大量アクセスや侵入の試みでサービスが一部停止"
+  },
+  {
+   "id": "aiid-romance-voice",
+   "audience": "individual",
+   "input": "A woman I met online sends voice notes and videos, but I suspect they are AI and she keeps asking for money.",
+   "expect": [
+    "romance_fraud"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1824・1830):AI の音声変換や偽の有名人を使った恋愛詐欺"
+  },
+  {
+   "id": "aiid-exec-impersonation",
+   "audience": "organization",
+   "input": "Criminals impersonated our CEO with AI voice and video to get our finance team to pay fake invoices.",
+   "expect": [
+    "bec_fraud",
+    "deepfake_scam"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1798):役員の AI なりすましで世界の企業から約1億2900万ドル"
+  },
+  {
+   "id": "aiid-plate-stalk",
+   "audience": "individual",
+   "input": "My ex-boyfriend is a police officer and I think he is using license-plate cameras to track where I go.",
+   "expect": [
+    "stalker"
+   ],
+   "case_ja": "報道によれば(AI Incident Database 1705・1720・1761):警察官が車のナンバー読み取りシステムで元交際相手を追跡"
   }
  ]
 }
