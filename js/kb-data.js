@@ -2326,7 +2326,9 @@ export const KB = {
     "a port strike stops our imports",
     "a chip shortage stops our production",
     "the Suez Canal is blocked",
-    "shipping costs and delays from route closures"
+    "shipping costs and delays from route closures",
+    "a cyberattack on our supplier stopped our factories",
+    "a port was stopped by ransomware"
    ],
    "stop_rule_type": "multi",
    "max_depth": "E",
@@ -2335,11 +2337,11 @@ export const KB = {
     "A1: strong shaking from an earthquake hits the site → B (buildings, equipment, stock or IT are damaged: starting threat)",
     "A2: a flood, storm surge, landslide or typhoon-force wind hits the site → B",
     "A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged → C2 (operations stop)",
-    "A4: a shipping route closes, a port strikes or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)"
+    "A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier is stopped by a cyberattack, or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, port strikes and worldwide shortages of parts far from the site (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port strikes or a key part runs short) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), port strikes or parts shortages (for example semiconductors) with no disaster named. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, and worldwide shortages of parts far from the site (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier stopped by a cyberattack, or parts shortages (for example semiconductors) with no disaster named. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
-    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, port strikes and worldwide shortages of parts (cannot be controlled)",
+    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports and key suppliers stopped by strikes or cyberattacks, and worldwide shortages of parts (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
     "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 → C2"
    },
@@ -2358,9 +2360,9 @@ export const KB = {
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
      "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2."
     ],
-    "Gate A4: a shipping route closes, a port strikes or a key part runs short worldwide, with no disaster at the site or its suppliers": [
-     "[Deterrence][Organization] Contracts for a second shipping route and mode arranged in advance (a second forwarder using other ports, rail or air freight for urgent parts): When a sea route or port is closed, goods move another way, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Long-term supply agreements for scarce parts with a second approved part designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short, the other can be fitted without redesign, which breaks the chain to Gate C2."
+    "Gate A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier is stopped by a cyberattack, or a key part runs short worldwide, with no disaster at the site or its suppliers": [
+     "[Deterrence][Organization] Contracts for a second shipping route and mode arranged in advance (a second forwarder using other ports, rail or air freight for urgent parts): When a sea route or port is closed or a port's systems are down, goods move another way, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate B: buildings, equipment, stock or IT are damaged (starting threat)": [
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
@@ -2376,7 +2378,7 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies): Repairs and lost income are paid, so the organization can reopen.",
     "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed."
    ],
-   "last_checked": "2026-12-12 10:30"
+   "last_checked": "2026-12-12 11:00"
   },
   "fleet_accident": {
    "keywords": [

@@ -1429,6 +1429,93 @@
     "product_recall"
    ],
    "case_ja": "タカタ製エアバッグ問題"
+  },
+  {
+   "id": "docomo-account",
+   "audience": "individual",
+   "input": "Criminals linked my bank account to a mobile payment service without my knowledge and withdrew money, like the docomo account case. I worry about this.",
+   "expect": [
+    "account_takeover",
+    "payment_outage"
+   ],
+   "case_ja": "ドコモ口座不正利用(2020)"
+  },
+  {
+   "id": "osaka-hospital",
+   "audience": "organization",
+   "input": "Ransomware came into a hospital through its meal supplier's VPN and stopped its electronic records for weeks, like Osaka General Medical Center. Our hospital connects to many contractors.",
+   "expect": [
+    "it_vendor_risk",
+    "ransomware"
+   ],
+   "case_ja": "大阪急性期・総合医療センター(2022)"
+  },
+  {
+   "id": "pension-leak",
+   "audience": "organization",
+   "input": "Staff opened a targeted email attachment and 1.25 million pension records leaked, like the Japan Pension Service case. Our agency worries about the same.",
+   "expect": [
+    "phishing",
+    "data_leak_org"
+   ],
+   "case_ja": "日本年金機構情報漏えい(2015)"
+  },
+  {
+   "id": "kojima-toyota",
+   "audience": "organization",
+   "input": "A cyberattack on one parts supplier stopped all of Toyota's factories in Japan for a day. We depend on a few key suppliers and worry the same could stop our production.",
+   "expect": [
+    "business_disaster",
+    "it_vendor_risk"
+   ],
+   "case_ja": "小島プレス工業サイバー被害(2022)"
+  },
+  {
+   "id": "nagoya-port",
+   "audience": "organization",
+   "input": "Ransomware stopped the container terminal system at Nagoya Port for days. Our imports go through one port and we worry our supplies will stop.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "名古屋港サイバー攻撃(2023)"
+  },
+  {
+   "id": "yamato-outage",
+   "audience": "organization",
+   "input": "A system failure at a large delivery company stopped shipments for a day. Our online shop sends everything through one carrier and worries about this.",
+   "expect": [
+    "service_outage",
+    "it_vendor_risk"
+   ],
+   "case_ja": "ヤマト運輸システム障害(2023)"
+  },
+  {
+   "id": "kyushu-rain",
+   "audience": "individual",
+   "input": "Record rain in northern Kyushu flooded rivers and swept away houses in 2017. We live near a small river in a valley and worry about heavy rain.",
+   "expect": [
+    "storm_flood"
+   ],
+   "case_ja": "九州北部豪雨(2017)"
+  },
+  {
+   "id": "koganei-stalker",
+   "audience": "individual",
+   "input": "A fan keeps sending me threatening messages on social media and knows where I perform, like the Koganei stalker case. I worry he will attack me.",
+   "expect": [
+    "stalker"
+   ],
+   "case_ja": "小金井ストーカー事件(2016)"
+  },
+  {
+   "id": "dmm-bitcoin",
+   "audience": "individual",
+   "input": "A crypto exchange where I keep bitcoin was hacked and 48 billion yen was stolen, like DMM Bitcoin. I worry about losing my crypto.",
+   "expect": [
+    "service_breach",
+    "unregistered"
+   ],
+   "case_ja": "DMM Bitcoin流出(2024)"
   }
  ]
 }
