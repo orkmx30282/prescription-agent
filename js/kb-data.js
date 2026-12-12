@@ -1705,7 +1705,10 @@ export const KB = {
     "too good to be true deal",
     "fake shop ad",
     "online shopping scam",
-    "non-delivery scam"
+    "non-delivery scam",
+    "deepfake doctor advert selling a cure",
+    "celebrity deepfake ad for diet pills",
+    "AI video of a famous doctor promoting a supplement"
    ],
    "stop_rule_type": "single",
    "max_depth": "C",
@@ -1713,7 +1716,7 @@ export const KB = {
    "entry_routes": [
     "A: a fake online shop appears in ads or search results and the person opens it → B (orders and pays on the fake shop)"
    ],
-   "note": "Single type. STOP Rule: scam groups set up and run fake online shops that imitate real stores or genuine products and promote them through ads and search results (cannot be controlled). A (the person opens the fake shop) → B (orders and pays) → C1 (the goods never arrive and the money is lost) / C2 (the card details entered are misused elsewhere). The final threats are C1 and C2. Shields: card transaction alerts work after misuse starts, so they go at C2. 3-D Secure is risk-based: do not claim a card number alone can never be used. 'Check the company before buying' or 'avoid suspicious shops' depend on judgment and are not shields. Reporting to the police or a consumer body is not a shield. Phishing (email), smishing (text) and investment scams are separate categories.",
+   "note": "Single type. STOP Rule: scam groups set up and run fake online shops that imitate real stores or genuine products and promote them through ads and search results (cannot be controlled). A (the person opens the fake shop) → B (orders and pays) → C1 (the goods never arrive and the money is lost) / C2 (the card details entered are misused elsewhere). The final threats are C1 and C2. Shields: card transaction alerts work after misuse starts, so they go at C2. 3-D Secure is risk-based: do not claim a card number alone can never be used. 'Check the company before buying' or 'avoid suspicious shops' depend on judgment and are not shields. Reporting to the police or a consumer body is not a shield. Phishing (email), smishing (text) and investment scams are separate categories. Ads that use deepfake videos of celebrities, doctors or TV presenters to sell pills, supplements, creams or 'cures' count as Gate A: they lead to a fake or dishonest shop. When the ad offers a free or cheap trial, also consider subscription_trap. Whether the product is safe or works is a medical question the map does not answer; the reply says not to take it without asking a doctor or pharmacist.",
    "structure": {
     "stop_rule": "Scam groups set up and run fake online shops and promote them through ads and search results (cannot be controlled)",
     "start_threat": "The person opens a fake online shop",
@@ -1736,7 +1739,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Card protection when goods never arrive (UK: Section 75 of the Consumer Credit Act for a single item over £100 and up to £30,000 paid by credit card, chargeback below that; US: Fair Credit Billing Act dispute in writing within 60 days of the statement; Australia: chargeback through your card issuer): The card issuer can return money paid for goods that were never delivered, under each scheme's conditions.",
     "(via Gate C2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and card-network zero-liability policies; UK: Consumer Credit Act and Payment Services Regulations; Australia: card-scheme chargebacks): Unauthorized card charges are refunded when reported under the card issuer's terms."
    ],
-   "last_checked": "2026-11-26 21:55"
+   "last_checked": "2026-12-12 21:00"
   },
   "subscription_trap": {
    "keywords": [
@@ -1748,7 +1751,9 @@ export const KB = {
     "hard to cancel",
     "auto-renewal charge",
     "social media ad subscription",
-    "charged every month"
+    "charged every month",
+    "deepfake celebrity ad for a free trial",
+    "doctor deepfake ad with a trial offer"
    ],
    "stop_rule_type": "single",
    "max_depth": "C",
@@ -1756,7 +1761,7 @@ export const KB = {
    "entry_routes": [
     "A: an ad offering a free or heavily discounted trial is shown on social media or the web → B (the person signs up without realising it is a recurring subscription)"
    ],
-   "note": "Single type. STOP Rule: dishonest online sellers lure people with 'free trial' or 'just pay postage' offers into recurring payments and make cancelling difficult (cannot be controlled). A (the ad is shown) → B (signs up without realising it is a subscription) → C (cancellation is obstructed and charges keep coming). The final threat is C. Card alerts work after a charge, so they go at C. New laws are not yet in force and are not shields: the UK subscription contracts regime under the Digital Markets, Competition and Consumers Act 2024 is expected from January 2027; Australia's unfair trading practices law starts on 1 July 2027; the US FTC 'click-to-cancel' rule was vacated by a federal appeals court in July 2025. 'Read the terms first' depends on attention and is not a shield. Complaining to a consumer body is not a shield.",
+   "note": "Single type. STOP Rule: dishonest online sellers lure people with 'free trial' or 'just pay postage' offers into recurring payments and make cancelling difficult (cannot be controlled). A (the ad is shown) → B (signs up without realising it is a subscription) → C (cancellation is obstructed and charges keep coming). The final threat is C. Card alerts work after a charge, so they go at C. New laws are not yet in force and are not shields: the UK subscription contracts regime under the Digital Markets, Competition and Consumers Act 2024 is expected from January 2027; Australia's unfair trading practices law starts on 1 July 2027; the US FTC 'click-to-cancel' rule was vacated by a federal appeals court in July 2025. 'Read the terms first' depends on attention and is not a shield. Complaining to a consumer body is not a shield. Gate A includes ads that use deepfake videos of celebrities or doctors to make the trial offer look trustworthy.",
    "structure": {
     "stop_rule": "Dishonest online sellers lure people into recurring payments with 'free trial' offers and make cancelling difficult (cannot be controlled)",
     "start_threat": "An ad offering a free or heavily discounted trial is shown",
@@ -1779,7 +1784,7 @@ export const KB = {
     "(via Gate C) [Recovery][Individual] US: disputing charges you did not agree to with your credit card issuer (Fair Credit Billing Act): Billing errors, including charges not authorized as agreed, can be disputed in writing within 60 days of the statement.",
     "(via Gate C) [Recovery][Individual] Australia: cancelling a direct debit through your bank (ePayments Code subscribers) and chargebacks for card payments: Banks that subscribe to the ePayments Code must promptly process a request to cancel a direct debit, and the card issuer can be asked to dispute card charges."
    ],
-   "last_checked": "2026-11-26 21:55"
+   "last_checked": "2026-12-12 21:00"
   },
   "account_takeover": {
    "keywords": [
