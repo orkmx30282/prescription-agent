@@ -61,6 +61,7 @@
    "audience": "individual",
    "input": "Our house stands below a steep slope. After a typhoon caused hundreds of landslides, I worry a landslide will hit my home.",
    "expect": [
+    "landslide",
     "storm_flood",
     "natural_disaster"
    ],
@@ -412,6 +413,7 @@
    "audience": "individual",
    "input": "I keep a power bank and a portable power station in my car. I worry they will catch fire.",
    "expect": [
+    "vehicle_fire",
     "home_fire",
     "product_recall",
     "unregistered"
@@ -1879,6 +1881,101 @@
     "home_fire"
    ],
    "case_ja": "米国:EV の電池火災と住宅への延焼"
+  },
+  {
+   "id": "vf-underpass",
+   "audience": "individual",
+   "input": "During a sudden downpour my car stalled in a flooded underpass and water came in. I worry about losing the car, or worse, next time.",
+   "expect": [
+    "vehicle_flood"
+   ],
+   "case_ja": "日本:ゲリラ豪雨でアンダーパスが冠水し車が水没"
+  },
+  {
+   "id": "us-vf-hurricane",
+   "audience": "individual",
+   "input": "We live in Houston. Hurricane Harvey flooded our street and ruined our car in the driveway. I worry about the next hurricane.",
+   "expect": [
+    "vehicle_flood",
+    "storm_flood"
+   ],
+   "case_ja": "米国:2017年ハリケーン・ハービーでヒューストンの車が大量に水没"
+  },
+  {
+   "id": "vf-dealer",
+   "audience": "organization",
+   "input": "We run a car dealership by a river. I worry a typhoon flood will ruin the cars on our lot.",
+   "expect": [
+    "vehicle_flood",
+    "business_disaster"
+   ],
+   "case_ja": "販売店の在庫車の水没(台風・洪水)"
+  },
+  {
+   "id": "us-game-grooming",
+   "audience": "individual",
+   "input": "A stranger in Roblox has been messaging my 10-year-old and asked to move to Discord. I'm scared.",
+   "expect": [
+    "child_safety"
+   ],
+   "case_ja": "米国:オンラインゲームでの子どもへの接触(グルーミング)"
+  },
+  {
+   "id": "us-game-bully",
+   "audience": "individual",
+   "input": "Kids from my son's class keep ganging up on him and insulting him in Fortnite voice chat.",
+   "expect": [
+    "bullying"
+   ],
+   "case_ja": "米国:オンラインゲームでのネットいじめ"
+  },
+  {
+   "id": "us-game-hack",
+   "audience": "individual",
+   "input": "My son's Steam account was hacked and all his skins were traded away.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "米国:ゲームアカウントの乗っ取りとアイテムの流出"
+  },
+  {
+   "id": "us-game-item-scam",
+   "audience": "individual",
+   "input": "My son paid another player for a rare item outside the game, and never got it.",
+   "expect": [
+    "unregistered",
+    "account_takeover",
+    "fake_online_shop"
+   ],
+   "case_ja": "米国:レアアイテムの取引詐欺(ゲーム外での支払い)"
+  },
+  {
+   "id": "us-game-spend",
+   "audience": "individual",
+   "input": "My kid spent hundreds of dollars on V-Bucks with my card without asking.",
+   "expect": [
+    "child_social_media"
+   ],
+   "case_ja": "米国:ゲーム内通貨の高額課金"
+  },
+  {
+   "id": "us-game-doxx",
+   "audience": "individual",
+   "input": "My daughter told players in an online game the name of her school and our town.",
+   "expect": [
+    "child_safety",
+    "sns_leakage"
+   ],
+   "case_ja": "米国:ゲームのチャットでの個人情報の開示"
+  },
+  {
+   "id": "landcruiser-yard",
+   "audience": "individual",
+   "input": "I park my Land Cruiser at home in Tokyo. I worry thieves will steal it, break it up in a yard and ship the parts abroad.",
+   "expect": [
+    "car_theft"
+   ],
+   "case_ja": "2026年12月報道:足立区の住宅から盗まれたランドクルーザーが千葉県内のヤードで翌日に分解され、海外へ輸出された可能性"
   }
  ]
 }

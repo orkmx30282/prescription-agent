@@ -741,7 +741,9 @@
     "leaked on social media",
     "insider leak",
     "employee prank video",
-    "data posted online"
+    "data posted online",
+    "my child gave our address in a game chat",
+    "my child shared personal details with players online"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -788,7 +790,7 @@
     "[Recovery][Organization] Takedown requests and legal claims through a lawyer: Removal of posts and damages are pursued through legal procedures.",
     "[Recovery][Organization] Cyber insurance: Damages and response costs are covered within the policy."
    ],
-   "last_checked": "2026-11-28 10:30",
+   "last_checked": "2026-12-12 17:00",
    "structure": {
     "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)"
    }
@@ -804,11 +806,13 @@
     "vehicle theft",
     "catalytic converter theft",
     "car security",
-    "stolen car"
+    "stolen car",
+    "my Land Cruiser might be stolen",
+    "stolen cars broken up in yards and shipped abroad"
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car is broken up for parts, resold or shipped abroad: final threat). A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car.",
+   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car is broken up for parts, resold or shipped abroad: final threat). A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car. Theft gangs often take a stolen car to a walled yard, break it up within a day and ship the parts abroad (for example a Land Cruiser stolen in Tokyo and broken up in a yard in Chiba the next day), so shields upstream of Gate B matter most.",
    "entry_routes": [
     "A1: relay attack relaying the keyless fob's signal to unlock and start the car",
     "A2: CAN injection or OBD-port access to bypass the immobilizer",
@@ -817,12 +821,14 @@
    "key_shields": {
     "Gate A1: relay attack on the keyless fob": [
      "[Deterrence][Individual] Signal-blocking (Faraday) pouch or box for the key fob: The fob's signal cannot leave the pouch, so there is nothing for thieves to relay, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Fob sleep mode or turning off keyless entry (where the manufacturer offers it): The fob stops transmitting when not in use, so a relay attack has no signal to capture, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Fob sleep mode or turning off keyless entry (where the manufacturer offers it): The fob stops transmitting when not in use, so a relay attack has no signal to capture, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] When choosing a car, one that will not start without the owner's fingerprint (e.g. the fingerprint start switch on the Toyota Land Cruiser 300 and Lexus LX sold in Japan; not on the US Lexus LX): The engine does not start unless a registered fingerprint matches, even if the keyless signal is relayed, which breaks the chain to Gate B."
     ],
     "Gate A2: CAN injection or OBD-port access bypasses the immobilizer": [
      "[Deterrence][Individual] OBD port lock: A physical lock covers the diagnostic port, so it cannot be used without a special tool, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Aftermarket immobilizer needing a PIN or key tag (UK: Thatcham-approved, e.g. Autowatch Ghost): The engine will not start without a PIN code or tag even if the car's own system is bypassed, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Steering-wheel lock that spans the spokes (e.g. Disklok, The Club): Removing it takes time and noisy cutting, which raises the risk of being seen so thieves move on, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Steering-wheel lock that spans the spokes (e.g. Disklok, The Club): Removing it takes time and noisy cutting, which raises the risk of being seen so thieves move on, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] When choosing a car, one that will not start without the owner's fingerprint (fingerprint start that still holds when the immobilizer is bypassed): Even with the car's network or immobilizer bypassed, the engine does not start without a registered fingerprint, which breaks the chain to Gate B."
     ],
     "Gate A3: forced entry by breaking glass or forcing the lock": [
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
@@ -830,7 +836,7 @@
      "[Detection][Individual] Car alarm with tilt and motion sensors: Tampering triggers the alarm and a phone alert, which breaks the chain to Gate B."
     ],
     "Gate B: the car is driven or carried away": [
-     "[Detection][Individual] Hidden GPS tracker with its own battery (UK: Thatcham-approved trackers; US/Australia: a GPS tracker with its own battery and a monitoring subscription): The tracker reports the car's location so police can find it before it is broken up or shipped, which breaks the chain to Gate C.",
+     "[Detection][Individual] Hidden GPS tracker with its own battery that alerts the owner's phone the moment the car moves (UK: Thatcham-approved trackers; US/Australia: a GPS tracker with its own battery and a monitoring subscription): The owner and the police learn of the theft at once and can follow the car before it is broken up or shipped, which breaks the chain to Gate C. Limit: theft gangs often take the car into a walled yard and break it up within a day, and may block the signal or find and remove the tracker, so only an immediate alert gives time to act.",
      "[Deterrence][Individual] VIN etching on windows and parts marking: Marked parts are harder to sell, which reduces the value of breaking the car up and breaks the chain to Gate C."
     ],
     "Gate C: the car is broken up for parts, resold or shipped abroad": [
@@ -841,9 +847,11 @@
     "[Recovery][Individual] Comprehensive insurance claim (total loss): The insurer pays the car's value so a replacement can be bought.",
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy."
    ],
-   "last_checked": "2026-11-28",
+   "last_checked": "2026-12-12 17:30",
    "structure": {
-    "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)"
+    "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)",
+    "start_threat": "The car is driven or carried away",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C"
    }
   },
   "stalker": {
@@ -910,7 +918,10 @@
     "worried about my child",
     "child safety online",
     "child home alone",
-    "lost child"
+    "lost child",
+    "a stranger messaged my child in an online game",
+    "someone in Roblox asked my child for photos",
+    "grooming on Discord or game chat"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -940,7 +951,7 @@
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-11-28",
+   "last_checked": "2026-12-12 17:00",
    "structure": {
     "stop_rule": "People who seek to harm children, in public places and online (cannot be controlled)"
    }
@@ -955,7 +966,9 @@
     "doesn't want to go to school",
     "school refusal",
     "harassed online by classmates",
-    "school violence"
+    "school violence",
+    "my child is bullied in an online game",
+    "classmates gang up on my child in game voice chat"
    ],
    "stop_rule_type": "single",
    "max_depth": "E",
@@ -984,7 +997,7 @@
    "worst_case_shields": [
     "[Recovery][Individual] Crisis support for self-harm or suicidal thoughts (US: 988 Suicide & Crisis Lifeline; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) and urgent mental-health services: Parents or others can call on the child's behalf and help starts immediately."
    ],
-   "last_checked": "2026-11-28",
+   "last_checked": "2026-12-12 17:00",
    "structure": {
     "stop_rule": "The existence of the bullies and their continued attacks (cannot be controlled)"
    }
@@ -1966,7 +1979,11 @@
     "locked out of my account",
     "hacked social media account",
     "WhatsApp account hijacked",
-    "hacked email account"
+    "hacked email account",
+    "my game account was hacked",
+    "my Steam account was stolen",
+    "someone stole my child's Fortnite account",
+    "hacked gaming account and my items are gone"
    ],
    "stop_rule_type": "multi",
    "max_depth": "E",
@@ -1976,7 +1993,7 @@
     "A3: attackers steal a signed-in session (a session cookie taken by information-stealing malware or by an adversary-in-the-middle phishing page) and replay it → B",
     "A4: attackers phone the help desk or staff, posing as an employee or as IT support, to get a password or MFA reset or to have a malicious connected app authorized (voice phishing; organizations) → B"
    ],
-   "note": "[Structure (must follow)] Two STOP Rules: (1) criminals collect usernames and passwords leaked from other services, buy them on criminal markets or guess them, and try them on many sites; (2) criminals impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled). A1 (a leaked or guessed password is tried), A2 (a SIM swap or number transfer is requested), A3 (a stolen signed-in session is replayed) and, for an organization, A4 (a voice-phishing call to the help desk or staff gets a reset or a malicious connected app authorized) converge on B (the attacker signs in: starting threat). B → C1 (the attacker changes the password and recovery details, and the person is locked out) → D1 (the account and its data, such as mail, photos, contacts and pages, are lost for good). B → C2 (the attacker pays or transfers money through saved cards, linked bank accounts or stored value) → D2 (the person loses the money). B → C3 (the attacker messages the person's contacts while posing as them, asking for money or codes) → D3 (friends and family are defrauded and trust is damaged). For an organization: B → C4 (the attacker uses the staff account to get into the company's network, servers or cloud systems through VPN, remote desktop or admin consoles) → D4 (the attacker gains administrator rights and moves through the network) → E4 (ransomware: data is stolen and encrypted and a ransom is demanded; the rest of the chain is the ransomware category). Draw only the routes the worry describes: a SIM swap → A2; a reused or leaked password → A1; a stolen session, an infostealer or a sign-in that bypassed MFA → A3; a call to the help desk or staff posing as an employee or IT support, or a connected app authorized on a SaaS service → A4 (organizations only); if the worry names none of these, draw A1 and A2. After B, draw the routes the worry names (lockout C1, money C2, messages to contacts C3, the company network C4); if it names none, draw C1 to C3 for an individual and C1 and C4 for an organization. Leave out the shields of a route you do not draw. Each worst_case description must state '(via Gate XX)'. 'Use a strong password', 'do not reuse passwords' and 'change your password after an alert' depend on the person's ongoing behavior and are not shields; a password manager that generates and fills unique passwords is. Sign-in alerts are [Detection]. Data breaches at a company that holds the person's data are service_breach; fake login pages reached from an email are phishing.",
+   "note": "[Structure (must follow)] Two STOP Rules: (1) criminals collect usernames and passwords leaked from other services, buy them on criminal markets or guess them, and try them on many sites; (2) criminals impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled). A1 (a leaked or guessed password is tried), A2 (a SIM swap or number transfer is requested), A3 (a stolen signed-in session is replayed) and, for an organization, A4 (a voice-phishing call to the help desk or staff gets a reset or a malicious connected app authorized) converge on B (the attacker signs in: starting threat). B → C1 (the attacker changes the password and recovery details, and the person is locked out) → D1 (the account and its data, such as mail, photos, contacts and pages, are lost for good). B → C2 (the attacker pays or transfers money through saved cards, linked bank accounts or stored value) → D2 (the person loses the money). B → C3 (the attacker messages the person's contacts while posing as them, asking for money or codes) → D3 (friends and family are defrauded and trust is damaged). For an organization: B → C4 (the attacker uses the staff account to get into the company's network, servers or cloud systems through VPN, remote desktop or admin consoles) → D4 (the attacker gains administrator rights and moves through the network) → E4 (ransomware: data is stolen and encrypted and a ransom is demanded; the rest of the chain is the ransomware category). Draw only the routes the worry describes: a SIM swap → A2; a reused or leaked password → A1; a stolen session, an infostealer or a sign-in that bypassed MFA → A3; a call to the help desk or staff posing as an employee or IT support, or a connected app authorized on a SaaS service → A4 (organizations only); if the worry names none of these, draw A1 and A2. After B, draw the routes the worry names (lockout C1, money C2, messages to contacts C3, the company network C4); if it names none, draw C1 to C3 for an individual and C1 and C4 for an organization. Leave out the shields of a route you do not draw. Each worst_case description must state '(via Gate XX)'. 'Use a strong password', 'do not reuse passwords' and 'change your password after an alert' depend on the person's ongoing behavior and are not shields; a password manager that generates and fills unique passwords is. Sign-in alerts are [Detection]. Data breaches at a company that holds the person's data are service_breach; fake login pages reached from an email are phishing. Game accounts are covered: items and in-game currency count as stored value at C2. Being cheated by another player in a trade (an item not delivered after payment) is not an account takeover: the reply advises trading only through the game's own trade window, which hands both items over together.",
    "structure": {
     "stop_rule": "(1) Criminals who collect leaked or guessed usernames and passwords and try them on many sites; (2) criminals who impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled)",
     "start_threat": "The attacker signs in to the person's account",
@@ -2005,7 +2022,8 @@
     ],
     "Gate B: the attacker signs in to the person's account (starting threat)": [
      "[Detection][Both] New sign-in alerts (e.g. Google security alerts, Facebook alerts about unrecognized logins): A sign-in from a new device triggers an alert with its time and place, so the session can be ended before the attacker changes the password or recovery details, which breaks the chain to Gate C1.",
-     "[Deterrence][Organization] Access to internal systems only from managed, compliant devices (e.g. Microsoft Entra Conditional Access with Intune device compliance; ZTNA such as Zscaler Private Access or Cloudflare Access): A stolen staff account used from the attacker's own device cannot reach the VPN, servers or admin consoles, which breaks the chain to Gate C4."
+     "[Deterrence][Organization] Access to internal systems only from managed, compliant devices (e.g. Microsoft Entra Conditional Access with Intune device compliance; ZTNA such as Zscaler Private Access or Cloudflare Access): A stolen staff account used from the attacker's own device cannot reach the VPN, servers or admin consoles, which breaks the chain to Gate C4.",
+     "[Defense][Individual] Phone confirmation for every trade and market sale of game items (e.g. Steam Guard Mobile Authenticator with trade confirmations; without it, Steam holds items leaving the account for up to 15 days): Even after signing in, the attacker cannot move or sell the items without the person's phone, which breaks the chain to Gate C2."
     ],
     "Gate C1: the attacker changes the password and recovery details, and the person is locked out": [
      "[Recovery][Individual] Account recovery contact or recovery key set up in advance (e.g. Apple Account recovery contact or recovery key; recovery phone and email for a Google Account): A trusted person or a saved key can confirm the owner's identity, so the account can be regained after the password is changed, which breaks the chain to Gate D1.",
@@ -2031,7 +2049,7 @@
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-12 09:45"
+   "last_checked": "2026-12-12 17:00"
   },
   "malware_infection": {
    "keywords": [
@@ -2390,25 +2408,28 @@
     "our buses could catch fire",
     "fire spreading between cars in our car park",
     "an electric car fire in our parking garage",
-    "someone set my car on fire"
+    "someone set my car on fire",
+    "power bank caught fire in my car",
+    "portable power station in the car"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
-    "A1: a fault in the fuel or electrical system, or a defect covered by a recall, starts a fire in the vehicle → B (the vehicle is on fire: starting threat)",
+    "A1: a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle → B (the vehicle is on fire: starting threat)",
     "A2: the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding) → B",
     "A3: fire spreads from another vehicle in a car park or on a ship, or someone sets the vehicle alight → B"
    ],
-   "note": "Multi type. [Subject] An individual who owns or uses a vehicle, or an organization that runs vehicles or a car park (a bus or fleet operator, a car park or building owner, a ferry operator); keep their shields apart. For an e-bike or e-scooter battery, or a power bank, at home, use home_fire; for a collision, use traffic_accident or fleet_accident; for a maker's recall of its own product, use product_recall. STOP Rules: faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled). Never use 'poor maintenance' as the STOP Rule. A1 (a fault or a recalled defect starts a fire), A2 (a vehicle battery or its charger overheats) and A3 (fire spreads from another vehicle, or arson) converge on B (the vehicle is on fire: starting threat). B → C1 (people in or near the vehicle are burned or overcome by smoke) → D1 (death or lasting injury). B → C2 (the vehicle, the building it is parked in or its cargo is destroyed) → D2 (for a household, the loss is not paid for; for an organization, operations stop: business bankruptcy or closure). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for faults and recalls, A2 for electric vehicles and charging, A3 for car parks, ships and arson; draw all three when no cause is named. Gates C1 and C2 stay empty. Carrying an extinguisher, getting out at once and parking away from other cars depend on the person acting at the time and are not shields: the reply mentions getting everyone out and calling the fire service in words. A battery in thermal runaway is hard to put out, so detection and sprinklers hold the fire to one vehicle rather than save it.",
+   "note": "Multi type. [Subject] An individual who owns or uses a vehicle, or an organization that runs vehicles or a car park (a bus or fleet operator, a car park or building owner, a ferry operator); keep their shields apart. For a vehicle damaged by floodwater, use vehicle_flood (and A2 here when a flooded electric or hybrid vehicle may catch fire). For an e-bike or e-scooter battery, or a power bank, at home, use home_fire; a power bank or power station kept in a car is A1 here (leaving it in a hot car, out of the sun, is advice for the reply); for a collision, use traffic_accident or fleet_accident; for a maker's recall of its own product, use product_recall. STOP Rules: faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled). Never use 'poor maintenance' as the STOP Rule. A1 (a fault, a recalled defect or a power bank or power station carried in the vehicle starts a fire), A2 (a vehicle battery or its charger overheats) and A3 (fire spreads from another vehicle, or arson) converge on B (the vehicle is on fire: starting threat). B → C1 (people in or near the vehicle are burned or overcome by smoke) → D1 (death or lasting injury). B → C2 (the vehicle, the building it is parked in or its cargo is destroyed) → D2 (for a household, the loss is not paid for; for an organization, operations stop: business bankruptcy or closure). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for faults and recalls, A2 for electric vehicles and charging, A3 for car parks, ships and arson; draw all three when no cause is named. Gates C1 and C2 stay empty. Carrying an extinguisher, getting out at once and parking away from other cars depend on the person acting at the time and are not shields: the reply mentions getting everyone out and calling the fire service in words. A battery in thermal runaway is hard to put out, so detection and sprinklers hold the fire to one vehicle rather than save it.",
    "structure": {
     "stop_rule": "Faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled)",
     "start_threat": "The vehicle is on fire",
     "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
    },
    "key_shields": {
-    "Gate A1: a fault in the fuel or electrical system, or a defect covered by a recall, starts a fire in the vehicle": [
+    "Gate A1: a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle": [
      "[Detection][Both] Recall alerts registered for each vehicle, with automatic over-the-air updates turned on where the vehicle supports them (US: NHTSA recall alerts by email; UK: the DVSA vehicle recall check; Japan: makers notify the registered owner): Fire-risk defects are reported to the owner as soon as a recall is issued and software fixes install themselves, which breaks the chain to Gate B.",
-     "[Defense][Organization] Automatic fire detection and suppression in the engine compartment of buses and coaches (systems approved to UN Regulation No. 107): A fire that starts in the engine bay is found and put out within seconds, before it reaches the passenger area, which breaks the chain to Gate B."
+     "[Defense][Organization] Automatic fire detection and suppression in the engine compartment of buses and coaches (systems approved to UN Regulation No. 107): A fire that starts in the engine bay is found and put out within seconds, before it reaches the passenger area, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Power banks and portable power stations with recognised safety certification and built-in battery protection (US: UL 2056 for power banks, UL 2743 for portable power stations; Japan: the PSE mark), with the product registered for recall notices: The battery management cuts charging and discharging when cells overheat or are overcharged, so a device left in the car is far less likely to catch fire, which breaks the chain to Gate B."
     ],
     "Gate A2: the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding)": [
      "[Deterrence][Individual] Home charger installed by a qualified electrician on its own circuit with residual-current protection (UK: to the Wiring Regulations; US: to NEC Article 625; Japan: a dedicated EV outlet or charger fitted by an electrician): The charger and wiring are rated for hours of high current and cut off on a fault, so they do not overheat, which breaks the chain to Gate B.",
@@ -2431,6 +2452,54 @@
     "(via Gate D2) [Recovery][Organization] Fleet motor insurance with fire cover, and property and business interruption insurance for the car park, depot or building: Lost vehicles, damage to the building and lost income are paid within the policy."
    ],
    "last_checked": "2026-12-12 16:00"
+  },
+  "vehicle_flood": {
+   "keywords": [
+    "my car was flooded",
+    "car submerged in a flood",
+    "car written off by flooding",
+    "drove into floodwater",
+    "car stuck in a flooded underpass",
+    "flooded road stalled my car",
+    "hurricane flooded my car",
+    "our garage flooded and the car was ruined",
+    "our delivery vans were flooded",
+    "flood damaged the cars at our dealership",
+    "our rental fleet was flooded",
+    "typhoon flooded our car park"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot) → B (the vehicle is flooded: starting threat)",
+    "A2: the vehicle is driven into, or stops in, a flooded road or underpass → B"
+   ],
+   "note": "Multi type. [Subject] An individual who owns a car, or an organization with vehicles (company cars, delivery vans, a rental fleet, a dealer's stock); keep their shields apart. For flooding of the home itself, use storm_flood; for a flooded organization site, use business_disaster; for a flooded electric or hybrid vehicle that later catches fire, also draw vehicle_fire (A2). STOP Rule: heavy rain, river floods, storm surges and typhoons or hurricanes (cannot be controlled). Never use 'parking in a low place' or 'driving into water' as the STOP Rule. A1 (floodwater reaches where the vehicle is parked) and A2 (the vehicle is driven into or stops in a flooded road or underpass) converge on B (the vehicle is flooded: water enters the engine, the electrics or the cabin: starting threat). B → C1 (people inside are trapped as the water rises) → D1 (death or lasting injury). B → C2 (the vehicle is written off) → D2 (for a household, the cost of replacing the vehicle; for an organization, lost vehicles and stock and stopped operations: business bankruptcy or closure in the worst case). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for a parked vehicle and A2 for driving; draw both when the worry does not say. Gates B, C1 and C2 stay empty. Not driving into water ('turn around, don't drown'), moving the car to high ground before a storm and keeping a window breaker within reach depend on the person acting at the time and are not shields: the reply mentions them in words, with the advice to leave the car at once if water rises around it.",
+   "structure": {
+    "stop_rule": "Heavy rain, river floods, storm surges and typhoons or hurricanes (cannot be controlled)",
+    "start_threat": "The vehicle is flooded",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot)": [
+     "[Defense][Both] Passive automatic flood barrier at the garage or car park entrance (a barrier that floats up on rising water with no power or person, e.g. FloodBreak; Japan: self-raising flood barriers): Water is kept out of the garage or car park even when no one is there, which breaks the chain to Gate B. It fails if the water rises above the barrier.",
+     "[Deterrence][Both] Parking contracted above the expected flood depth (an upper floor of a multi-storey car park, or a space or depot outside the flood zone on the hazard map): The vehicle is kept where the floodwater does not reach, which breaks the chain to Gate B."
+    ],
+    "Gate A2: the vehicle is driven into, or stops in, a flooded road or underpass": [
+     "[Detection][Individual] Push alerts for flood danger where the person is (Japan: KiKiKuru notification services; US: Wireless Emergency Alerts for flash flood warnings; UK: Environment Agency flood warnings; Australia: your state's emergency app): The driver is warned that roads nearby are flooding before reaching them, which breaks the chain to Gate B.",
+     "[Detection][Organization] Fleet dispatch and telematics that receive flood warnings and road closures and hold or reroute trips: Vehicles are kept off flooded roads without each driver having to judge, which breaks the chain to Gate B."
+    ],
+    "Gate B: the vehicle is flooded (starting threat)": [],
+    "Gate C1: people inside are trapped as the water rises": [],
+    "Gate C2: the vehicle is written off": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Life insurance and personal accident insurance: The household is paid if someone dies or is badly hurt.",
+    "(via Gate D1) [Recovery][Organization] Employer's liability and workers' compensation insurance: Treatment and compensation for staff hurt or killed while driving for work in a flood are paid within the policy.",
+    "(via Gate D2) [Recovery][Individual] Motor insurance that covers flood (Japan: vehicle insurance, in both the general and the economy type, pays for flooding from typhoons, floods and storm surges, but not for earthquakes or tsunamis without a special rider; US and UK: comprehensive cover): The flooded vehicle is repaired or its value is paid within the policy.",
+    "(via Gate D2) [Recovery][Organization] Fleet motor insurance with own-damage cover, and stock insurance for vehicles held for sale or rent (US: dealer open lot cover): Flooded vehicles and stock are paid for within the policy, so operations can restart."
+   ],
+   "last_checked": "2026-12-12 17:00"
   },
   "traffic_accident": {
    "keywords": [
