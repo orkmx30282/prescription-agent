@@ -1641,6 +1641,244 @@
     "online_defamation"
    ],
    "case_ja": "役員のディープフェイク動画の拡散"
+  },
+  {
+   "id": "us-texas-freeze",
+   "audience": "individual",
+   "input": "In the 2021 Texas winter storm the grid failed and we had no power or heat for days. I worry it will happen again with my elderly mother at home.",
+   "expect": [
+    "home_lifeline_outage",
+    "extreme_weather",
+    "storm_wind"
+   ],
+   "case_ja": "米国:2021年2月のテキサス寒波(冬の嵐ユリ)による大規模停電"
+  },
+  {
+   "id": "us-psps",
+   "audience": "individual",
+   "input": "Our utility in California shuts off power for days when wildfire risk is high. My husband uses an oxygen concentrator at home.",
+   "expect": [
+    "home_lifeline_outage"
+   ],
+   "case_ja": "米国:カリフォルニアの電力会社による山火事予防の計画停電(PSPS)"
+  },
+  {
+   "id": "us-maui-fire",
+   "audience": "individual",
+   "input": "We live in a town like Lahaina, with dry grass all around. I worry a wildfire driven by strong winds will burn our house before we can get out.",
+   "expect": [
+    "wildfire"
+   ],
+   "case_ja": "米国:2023年8月マウイ島ラハイナの山火事"
+  },
+  {
+   "id": "us-la-fire",
+   "audience": "individual",
+   "input": "After the 2025 Los Angeles fires, my insurer dropped our home policy. I worry about losing the house to a wildfire with no cover.",
+   "expect": [
+    "wildfire"
+   ],
+   "case_ja": "米国:2025年1月ロサンゼルスの山火事(パリセーズ・イートン)と保険の更新拒否"
+  },
+  {
+   "id": "us-helene-landslide",
+   "audience": "individual",
+   "input": "We live on a mountainside in western North Carolina. After Hurricane Helene I worry another storm will send a landslide into our home.",
+   "expect": [
+    "landslide",
+    "storm_flood"
+   ],
+   "case_ja": "米国:2024年9月ハリケーン・ヘリーンでノースカロライナ西部に多数の地すべり(USGS)"
+  },
+  {
+   "id": "us-hurricane-flood",
+   "audience": "individual",
+   "input": "We live near the coast in Florida. I worry a hurricane storm surge will flood our house like Hurricane Ian did.",
+   "expect": [
+    "storm_flood",
+    "storm_wind"
+   ],
+   "case_ja": "米国:2022年ハリケーン・イアンの高潮"
+  },
+  {
+   "id": "us-tornado",
+   "audience": "individual",
+   "input": "We live in Kentucky in a house with no basement. I worry a tornado like the one that hit Mayfield will destroy it with us inside.",
+   "expect": [
+    "storm_wind"
+   ],
+   "case_ja": "米国:2021年12月ケンタッキー州メイフィールドの竜巻"
+  },
+  {
+   "id": "us-tornado-factory",
+   "audience": "organization",
+   "input": "Our factory runs night shifts in tornado country. I worry a tornado will hit the building while workers are inside, as happened at the Mayfield candle factory.",
+   "expect": [
+    "business_disaster",
+    "workplace_injury"
+   ],
+   "case_ja": "米国:2021年12月メイフィールドのろうそく工場の倒壊"
+  },
+  {
+   "id": "us-flint",
+   "audience": "individual",
+   "input": "Our town has old lead service lines, like Flint. I worry about lead in the tap water my kids drink.",
+   "expect": [
+    "environmental_pollution"
+   ],
+   "case_ja": "米国:ミシガン州フリントの水道の鉛汚染"
+  },
+  {
+   "id": "us-east-palestine",
+   "audience": "individual",
+   "input": "Trains carrying hazardous chemicals pass right by our house. I worry about a derailment and toxic fumes like East Palestine.",
+   "expect": [
+    "environmental_pollution",
+    "public_transport_accident",
+    "unregistered"
+   ],
+   "case_ja": "米国:2023年2月オハイオ州イーストパレスタインの貨物列車脱線と化学物質の放出"
+  },
+  {
+   "id": "us-key-bridge",
+   "audience": "organization",
+   "input": "We import through the Port of Baltimore. When the Key Bridge collapsed the port closed for weeks. I worry our supplies will stop again.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "米国:2024年3月ボルチモアのキーブリッジ崩落と港の閉鎖"
+  },
+  {
+   "id": "us-crowdstrike",
+   "audience": "organization",
+   "input": "A faulty security update in July 2024 crashed our Windows computers and stopped our business for a day. I worry it will happen again.",
+   "expect": [
+    "service_outage",
+    "it_vendor_risk"
+   ],
+   "case_ja": "米国:2024年7月19日 CrowdStrike の不具合のある更新による世界的な障害"
+  },
+  {
+   "id": "us-colonial",
+   "audience": "organization",
+   "input": "Ransomware shut down a fuel pipeline like Colonial Pipeline. I worry an attack will stop our operations.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "米国:2021年5月コロニアル・パイプラインのランサムウェア被害"
+  },
+  {
+   "id": "us-mgm",
+   "audience": "organization",
+   "input": "Hackers called our help desk, pretended to be an employee and got in, as happened at MGM Resorts. I worry our hotels will be shut down by ransomware.",
+   "expect": [
+    "ransomware",
+    "account_takeover",
+    "phishing"
+   ],
+   "case_ja": "米国:2023年9月 MGM リゾーツへの攻撃(ヘルプデスクへのなりすまし)"
+  },
+  {
+   "id": "us-toll-text",
+   "audience": "individual",
+   "input": "I got a text saying I owe an unpaid toll and must pay through a link. I worry I will fall for one of these.",
+   "expect": [
+    "smishing"
+   ],
+   "case_ja": "米国:通行料の未払いを装う SMS フィッシング(FBI IC3 の注意喚起、2024年4月)"
+  },
+  {
+   "id": "us-catalytic",
+   "audience": "individual",
+   "input": "Thieves are sawing catalytic converters off cars in my neighbourhood. I worry about my car.",
+   "expect": [
+    "car_theft"
+   ],
+   "case_ja": "米国:触媒コンバーターの盗難"
+  },
+  {
+   "id": "us-sim-swap",
+   "audience": "individual",
+   "input": "Someone moved my phone number to their SIM and used it to get into my bank account. I worry it will happen again.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "米国:SIM スワップによる口座の乗っ取り"
+  },
+  {
+   "id": "us-mail-check",
+   "audience": "individual",
+   "input": "Someone stole a check from my mailbox, washed it and cashed it for a much larger amount. I worry about mail theft and check fraud.",
+   "expect": [
+    "unregistered"
+   ],
+   "case_ja": "米国:郵便物の盗難と小切手詐欺(FinCEN の注意喚起、2023年2月)。現在は未対応の分野"
+  },
+  {
+   "id": "us-pig-butchering",
+   "audience": "individual",
+   "input": "A friendly stranger who texted me by mistake got me investing in crypto on an app, and now I can't withdraw.",
+   "expect": [
+    "sns_investment_fraud",
+    "romance_fraud"
+   ],
+   "case_ja": "米国:ピッグ・ブッチャリング(誤送信を装った接触からの暗号資産投資詐欺)"
+  },
+  {
+   "id": "us-grandparent",
+   "audience": "individual",
+   "input": "My mother got a call from someone who sounded exactly like my son saying he was in jail and needed bail money.",
+   "expect": [
+    "deepfake_scam",
+    "phone_scam"
+   ],
+   "case_ja": "米国:声のクローンを使った孫を装う詐欺"
+  },
+  {
+   "id": "us-23andme",
+   "audience": "individual",
+   "input": "My genetic testing company was breached and my DNA data may have been exposed, like 23andMe. I worry about what happens next.",
+   "expect": [
+    "service_breach"
+   ],
+   "case_ja": "米国:2023年 23andMe の情報流出"
+  },
+  {
+   "id": "us-alaska-door",
+   "audience": "individual",
+   "input": "A door plug blew out of an Alaska Airlines plane in flight. I fly often and worry about something like that.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "米国:2024年1月アラスカ航空1282便のドアプラグ脱落"
+  },
+  {
+   "id": "us-school-shooter",
+   "audience": "organization",
+   "input": "We run an elementary school. I worry about an armed intruder getting into the building.",
+   "expect": [
+    "school_safety"
+   ],
+   "case_ja": "米国:学校への武装した侵入者"
+  },
+  {
+   "id": "us-workplace-shooting",
+   "audience": "organization",
+   "input": "A former employee came back to our warehouse with a gun. I worry about an attack at our workplace.",
+   "expect": [
+    "workplace_violence"
+   ],
+   "case_ja": "米国:職場での発砲事件"
+  },
+  {
+   "id": "us-ev-fire",
+   "audience": "individual",
+   "input": "Our Tesla is parked in the attached garage every night. I worry about an EV battery fire spreading to the house.",
+   "expect": [
+    "vehicle_fire",
+    "home_fire"
+   ],
+   "case_ja": "米国:EV の電池火災と住宅への延焼"
   }
  ]
 }
