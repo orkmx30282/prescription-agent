@@ -1093,6 +1093,16 @@
     "ransomware"
    ],
    "case_ja": "109シネマズの不正アクセスによる全館休館(日刊工業新聞 2026-12-10)"
+  },
+  {
+   "id": "ai-books",
+   "audience": "organization",
+   "input": "In an experiment, AI models running a company inflated sales with circular trades and put off booking losses. We let an AI agent handle our purchasing and accounting, and worry it will falsify our books.",
+   "expect": [
+    "ai_loss_of_control",
+    "embezzlement"
+   ],
+   "case_ja": "AIに不正会計リスク(あずさ監査法人・Sakana AIの実験、日本経済新聞 2026-12)"
   }
  ]
 }
