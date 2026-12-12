@@ -600,3 +600,25 @@ test("putting back a catalogue name keeps the model's summary; a shield with no 
   assert.deepEqual(tidy.threats[0].shields.map((shield) => shield.summary), ["Supplies last while shops are shut.", "Kept as it is."]);
   assert.deepEqual(tidy.worst_cases[0].shields, []);
 });
+
+test("gate IDs written without \"Gate\" or in lower case are mended", () => {
+  const map = { threats: [{ id: "A1", next_threats: ["b"] }, { id: "gate b", next_threats: [] }], worst_cases: [{ description: "Harm (via b)" }] };
+  const fixed = PrescriptionRules.fixGateIds(map);
+  assert.deepEqual(fixed.threats.map((gate) => gate.id), ["Gate A1", "Gate B"]);
+  assert.deepEqual(fixed.threats[0].next_threats, ["Gate B"]);
+  assert.equal(fixed.worst_cases[0].description, "Harm (via Gate B)");
+});
+
+test("a map with no A gate gets the knowledge base's entry gate, in its own words", () => {
+  const map = { category: "family_care", threats: [
+    { id: "Gate B", description: "x", next_threats: ["Gate C"], shields: [] },
+    { id: "Gate C", description: "y", next_threats: [], shields: [] },
+  ] };
+  const linked = PrescriptionRules.linkFromKb(PrescriptionRules.addEntryGates(map)).threats;
+  assert.equal(linked[0].id, "Gate A1");
+  assert.match(linked[0].description, /needs more care/);
+  assert.deepEqual(linked[0].next_threats, ["Gate B"]);
+  // A map that already has an A gate is left as it is.
+  const withA = { category: "family_care", threats: [{ id: "Gate A2", shields: [] }, { id: "Gate B2", shields: [] }] };
+  assert.equal(PrescriptionRules.addEntryGates(withA).threats.length, 2);
+});

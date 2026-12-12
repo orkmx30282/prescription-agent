@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (the site adds left-out entry gates and mends gate IDs)
+- js/rules.js, js/app.js: fixGateIds writes gate IDs the way the check expects ("A1", "gate b" become "Gate A1", "Gate B"; also in links and "(via ...)"); Gemma wrote bare IDs in several runs (4-4, 5-1, 9-4, child-sm-2). addEntryGates adds the knowledge base's A gates when a map has none (13-3, family_care: Gate A1 has no shields, so it is missing from the shield list), with the knowledge base's words from the shield list or the entry routes; linkFromKb then links them. With every A gate removed, all full maps whose category fits the audience still pass the check.
+
 ## 2026-12-12 (ransomware: factory control networks kept apart)
 - data/knowledge_base_en.json ransomware: the network segmentation shield (Gate C2) now also names each factory's control network (OT), kept apart from office IT, so a foothold cannot stop every plant at once. The shield's name is unchanged. Source: LG Energy Solution stopped all 15 of its factories worldwide after a cyberattack (Nikkei, December 2026).
 - data/kb_test_cases.json: new cases factory-cyber (organization, ransomware) and store-leak (individual; the Woolworths case, 14 million members' data may have leaked; expecting service_breach, phishing or phone_scam). service_breach already covers fake apology messages sent to leaked contact details, so no shield was needed.
