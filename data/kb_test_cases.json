@@ -1083,6 +1083,16 @@
     "ransomware"
    ],
    "case_ja": ""
+  },
+  {
+   "id": "cinema-outage",
+   "audience": "organization",
+   "input": "A cinema chain closed all its theaters for two days after unauthorized access stopped its shared ticket booking system. We run several stores on one booking system and worry the same will happen to us.",
+   "expect": [
+    "service_outage",
+    "ransomware"
+   ],
+   "case_ja": "109シネマズの不正アクセスによる全館休館(日刊工業新聞 2026-12-10)"
   }
  ]
 }

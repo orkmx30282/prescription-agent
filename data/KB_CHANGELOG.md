@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (service_outage: keep selling while the system is down)
+- data/knowledge_base_en.json service_outage: added an organization shield at Gate B, sales and booking systems with an offline mode or a second sales route (offline ticket issuing, tills that store sales, a backup booking service), which breaks the chain to Gate C (sales stop). Source: the 109 Cinemas case (Nikkan Kogyo Shimbun, 2026-12-10), where unauthorized access to one shared booking system closed all 19 theaters, while cinemas with offline issuing or a cash fallback kept selling. Gate C had only service level agreements.
+- data/kb_test_cases.json: new case cinema-outage (organization), expecting service_outage or ransomware.
+
 ## 2026-12-12 (fix: catalogue names no longer wipe the summary)
 - js/rules.js: restoreKbNames (PR #62) wrote the catalogue's summary over the model's when it put back a shield-catalogue name on an unregistered map, but catalogue shields have no summary, so the shield was left with none and the check refused it ("has no name or summary"; 5-5). The model's summary is now kept for catalogue shields. dropPlaceholders also takes out a shield whose summary is empty.
 
