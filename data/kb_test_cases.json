@@ -1288,7 +1288,8 @@
    "input": "Our clinic sends all insurance claims through one processing company. When Change Healthcare was hit by ransomware, clinics could not get paid for weeks. I worry about that.",
    "expect": [
     "it_vendor_risk",
-    "ransomware"
+    "ransomware",
+    "business_disaster"
    ],
    "case_ja": "Change Healthcare(2024)"
   },
@@ -1488,7 +1489,8 @@
    "input": "A system failure at a large delivery company stopped shipments for a day. Our online shop sends everything through one carrier and worries about this.",
    "expect": [
     "service_outage",
-    "it_vendor_risk"
+    "it_vendor_risk",
+    "business_disaster"
    ],
    "case_ja": "ヤマト運輸システム障害(2023)"
   },
