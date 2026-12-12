@@ -748,7 +748,8 @@
    "expect": [
     "natural_disaster",
     "earthquake_shaking",
-    "storm_wind"
+    "storm_wind",
+    "home_lifeline_outage"
    ],
    "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)"
   },
@@ -786,7 +787,8 @@
    "expect": [
     "earthquake_shaking",
     "natural_disaster",
-    "unregistered"
+    "unregistered",
+    "home_lifeline_outage"
    ],
    "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水"
   },
@@ -1517,6 +1519,15 @@
     "unregistered"
    ],
    "case_ja": "DMM Bitcoin流出(2024)"
+  },
+  {
+   "id": "stranded-org",
+   "audience": "organization",
+   "input": "Heavy rain stopped the trains in the evening and hundreds of our office staff could not get home. We worry this will happen again.",
+   "expect": [
+    "stranded_away_from_home"
+   ],
+   "case_ja": "大雨・大雪による運休で従業員が帰宅困難(組織)"
   }
  ]
 }

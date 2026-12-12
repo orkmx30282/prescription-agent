@@ -1712,15 +1712,17 @@
     "storm stops trains",
     "rail disruption",
     "bus services suspended",
-    "stuck in the city"
+    "stuck in the city",
+    "our staff were stranded at work",
+    "employees cannot get home when trains stop",
+    "our company and train suspensions"
    ],
    "stop_rule_type": "single",
    "max_depth": "C",
-   "subject_type": "individual",
    "entry_routes": [
     "A: heavy rain or a storm suspends the train or bus line the person relies on → B (stranded away from home with no way back)"
    ],
-   "note": "Single type. STOP Rule: heavy rain or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services cannot be chosen by the person either. A (the person's train or bus line is suspended) → B (stranded away from home, at work or school, with no way back) → C (stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt). The final threat is C. Scope: a person away from home. Flooding of the home itself is storm_flood. Shields: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
+   "note": "Single type. STOP Rule: heavy rain or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services cannot be chosen by the person either. A (the person's train or bus line is suspended) → B (stranded away from home, at work or school, with no way back) → C (stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt). The final threat is C. Scope: a person away from home, or an organization whose staff are stranded at work or cannot travel; keep their shields apart. Flooding of the home itself is storm_flood. Shields for an individual: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. Shields for an organization are the systems it sets up for its staff. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
    "structure": {
     "stop_rule": "Heavy rain or a storm occurs (cannot be controlled)",
     "start_threat": "Heavy rain or a storm suspends the train or bus line the person relies on",
@@ -1730,17 +1732,21 @@
     "Gate A: heavy rain or a storm suspends the train or bus line the person relies on": [
      "[Deterrence][Individual] Choosing a home within walking distance of work and outside flood-prone areas (when moving or renting): Even with public transport stopped, the person can walk home by a safe route, which breaks the chain to being stranded (Gate B).",
      "[Detection][Individual] Disruption alerts for a saved route in the official rail or transit app (e.g. National Rail app journey alerts in Great Britain; your transit operator's app elsewhere): Once the route is saved, suspensions and planned cancellations are pushed to the phone automatically, giving time to travel before services stop, which breaks the chain to Gate B.",
-     "[Detection][Individual] Official emergency alerts registered for both home and workplace (US: your county's alert system and the FEMA app; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for both places arrive automatically before transport shuts down, giving time to move, which breaks the chain to Gate B."
+     "[Detection][Individual] Official emergency alerts registered for both home and workplace (US: your county's alert system and the FEMA app; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for both places arrive automatically before transport shuts down, giving time to move, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Remote work systems that let staff work from home without a journey (cloud desktops, managed laptops and single sign-on): On days when lines are expected to stop, staff need not travel, which breaks the chain to Gate B.",
+     "[Detection][Organization] Transit and weather alerts linked to an automatic message to staff on the affected lines (e.g. Everbridge, or Japan's safety-confirmation services such as Safetylink24): Staff on those lines are told automatically while services still run, which breaks the chain to Gate B."
     ],
     "Gate B: the person is stranded away from home with no way back": [
      "[Defense][Individual] Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket) (Gate C): Once in place, it lets the person wait safely without supplies running out or walking home through floodwater, which breaks the chain to Gate C.",
-     "[Defense][Individual] Spare supply of essential regular medication kept at work and in the commuting bag (Gate C): A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C."
+     "[Defense][Individual] Spare supply of essential regular medication kept at work and in the commuting bag (Gate C): A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C.",
+     "[Defense][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff can stay safely overnight and no one has to remember to rotate the stock, which breaks the chain to Gate C."
     ]
    },
    "worst_case_shields": [
-    "(via Gate C) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home."
+    "(via Gate C) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home.",
+    "(via Gate C) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and lost wages are paid if staff are hurt on the way home."
    ],
-   "last_checked": "2026-11-26 21:55"
+   "last_checked": "2026-12-12 12:50"
   },
   "fake_online_shop": {
    "keywords": [
@@ -4180,6 +4186,52 @@
     "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
    "last_checked": "2026-12-12 10:20"
+  },
+  "home_lifeline_outage": {
+   "keywords": [
+    "long power outage at home",
+    "blackout at home",
+    "power cut for days",
+    "water outage at home",
+    "no running water",
+    "water supply stopped",
+    "power cut stopped the water supply",
+    "my home medical device needs power",
+    "heat or cold during a blackout"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "C",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: the power supply to the home stops (a grid failure, a storm, an earthquake or an accident at a substation) → B1 (the home is without power for hours or days: starting threat)",
+    "A2: the water supply to the home stops (a broken main, a power cut at a pumping station or a disaster) → B2 (the home is without running water)"
+   ],
+   "note": "Multi type. [Subject] An individual household. For an organization, use business_disaster; for damage to the home itself in an earthquake or storm, use earthquake_shaking, storm_wind or storm_flood (this category covers the outage, whatever its cause). STOP Rule: failures of the power grid and the water supply, from disasters, accidents and equipment faults (cannot be controlled). A1 (the power supply stops) → B1 (the home is without power for hours or days: starting threat) → C1 (heating, cooling, medical devices or the fridge stop, and health is put at risk). A2 (the water supply stops) → B2 (the home is without running water) → C2 (no water for drinking, cooking or the toilet, and health and hygiene suffer). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Draw A1 for power, A2 for water, and both when a power cut stops the water. Stockpiles that someone must remember to rotate, and 'charge your phone' or 'fill the bath', depend on people and are not shields; equipment that switches over or refills itself is.",
+   "structure": {
+    "stop_rule": "Failures of the power grid and the water supply, from disasters, accidents and equipment faults (cannot be controlled)",
+    "start_threat": "The home is without power for hours or days",
+    "threat_chain": "A1 → B1 (starting threat) → C1 / A2 → B2 → C2"
+   },
+   "key_shields": {
+    "Gate A1: the power supply to the home stops (a grid failure, a storm, an earthquake or an accident at a substation)": [
+     "[Defense][Individual] Home battery with rooftop solar set to back up the home automatically (e.g. Tesla Powerwall, Enphase IQ Battery; Japan: home storage batteries with a self-sustaining mode): The home switches to the battery when the grid fails and recharges from the sun, which breaks the chain to Gate B1.",
+     "[Defense][Individual] Standby generator with an automatic transfer switch (e.g. Generac, Kohler home standby generators): The generator starts by itself within seconds of a power cut and runs the home's main circuits, which breaks the chain to Gate B1."
+    ],
+    "Gate B1: the home is without power for hours or days (starting threat)": [
+     "[Defense][Individual] Uninterruptible power supply or portable power station kept plugged in for medical devices and the internet router (e.g. APC Back-UPS; Jackery, EcoFlow, Anker SOLIX with pass-through charging): Devices switch to the battery without a break when the power fails, which breaks the chain to Gate C1."
+    ],
+    "Gate A2: the water supply to the home stops (a broken main, a power cut at a pumping station or a disaster)": [
+     "[Defense][Individual] Water storage tank fitted in line with the home's supply pipe (Japan: household in-line water storage tanks): Tap water flows through the tank all the time, so it stays fresh with no one replacing it, and the stored water can still be drawn when the supply stops, which breaks the chain to Gate B2."
+    ],
+    "Gate B2: the home is without running water": [
+     "[Defense][Individual] Rainwater tank connected for toilet flushing and washing: Rain refills the tank by itself, so toilets and washing still work during an outage, which breaks the chain to Gate C2."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
+    "(via Gate C2) [Recovery][Individual] Public emergency water supply (water trucks and supply points run by the water utility or the city): Drinking water is provided during a long outage; it depends on the city and may mean queuing."
+   ],
+   "last_checked": "2026-12-12 12:50"
   }
  }
 }
