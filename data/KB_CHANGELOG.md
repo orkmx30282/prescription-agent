@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (six test cases from well-known incidents)
+- data/kb_test_cases.json: new cases crowdstrike (2024 faulty update), snowflake (2024 cloud data accounts opened with stolen passwords), mgm (2023 help-desk voice phishing), clickfix (fake check page that has the person run a command), panama-drought (2023 canal drought) and battery-fire (2025 Moss Landing battery fire). Chosen from the user's list of real incidents that are not yet in the test sheet. 2026 cases that could not be checked here (KARTE, ChainDrop) were left out; the npm-supply case covers the same route. A company's own misconduct (a certification scandal) was left out, as its cause is not an outside factor.
+
 ## 2026-12-12 (automated leaver accounts and SaaS settings checks)
 - data/knowledge_base_en.json account_takeover: organization shield at Gate A1, accounts disabled automatically when HR records a leaver or role change (lifecycle provisioning). it_vendor_risk: organization detection shield at Gate A2, automated checks of SaaS settings (SaaS security posture management), next to the existing cloud and firewall settings scan. Source: the user's summary of basic measures for 2026 attacks ("remove unused accounts", "SaaS settings review"), turned into measures built into systems; reviews, drills, CSIRT procedures and vendor questionnaires depend on people and stay out of the shields.
 
