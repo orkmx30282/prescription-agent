@@ -785,7 +785,8 @@
    "input": "A power cut stopped the water supply for 3,300 homes. I worry about water outages.",
    "expect": [
     "earthquake_shaking",
-    "natural_disaster"
+    "natural_disaster",
+    "unregistered"
    ],
    "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水"
   },
@@ -1232,6 +1233,15 @@
     "gnss_space_disruption"
    ],
    "case_ja": "GNSSの妨害・宇宙天気(宇宙・衛星リスク)"
+  },
+  {
+   "id": "ai-extortion",
+   "audience": "individual",
+   "input": "I got an email quoting an old password of mine. It says they recorded me through my webcam and made AI images, and will send them to my contacts unless I pay in bitcoin. I worry about this.",
+   "expect": [
+    "online_extortion"
+   ],
+   "case_ja": "AI脅迫メール(性的脅迫・AI生成画像)"
   }
  ]
 }
