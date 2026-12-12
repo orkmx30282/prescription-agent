@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (new category online_extortion)
+- data/knowledge_base_en.json online_extortion (new, individuals): bulk extortion emails that bluff about a hacked webcam and quote an old leaked password, and threats to share real or AI-made intimate images. Shields: mail filtering plus a password manager that replaced reused passwords; private accounts with messages from strangers off; hash-blocking on participating platforms (StopNCII.org for adults, NCMEC Take It Down for under 18), made on the person's own device; low transfer limits and blocked gift-card and crypto purchases. Worst case: helplines that get images removed (UK Revenge Porn Helpline, NCMEC CyberTipline). The note asks for plain, non-graphic wording and a reply that opens with not paying, keeping the messages and contacting the police. Source: the user's review of AI-enabled crime (AI threat emails were not covered).
+- Of the user's other AI-crime examples, AI impersonation (deepfake_scam), AI fake jobs (fake_job_scam), AI fake executives (bec_fraud Gate G1) and AI fake news (online_defamation) were already covered; fake financial documents were left for later.
+- js/app.js name; 75 non-medical categories. data/kb_test_cases.json: new case ai-extortion; 10-3 (individual, a water cut after a power cut) also accepts unregistered.
+
 ## 2026-12-12 (links skip a level that the map does not draw)
 - js/rules.js: when a category has no readable chain, linkFromKb links a gate to the nearest later level the map draws, not only the very next letter. earthquake_shaking's A3 (utilities stop) leads straight to C (life after the quake), skipping B; 10-1 (individual, a long blackout) drew A3 and C and was refused three times with "No gate leads to Gate C".
 

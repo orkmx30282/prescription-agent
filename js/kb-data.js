@@ -3886,6 +3886,50 @@ export const KB = {
    },
    "worst_case_shields": [],
    "last_checked": "2026-12-12 10:30"
+  },
+  "online_extortion": {
+   "keywords": [
+    "sextortion email",
+    "extortion email",
+    "blackmail email bitcoin",
+    "they say they hacked my webcam",
+    "email with my old password demanding bitcoin",
+    "threat to share AI fake nude images",
+    "AI-generated fake images used to blackmail",
+    "someone threatens to post my photos unless I pay",
+    "脅迫メール",
+    "性的脅迫"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password → B (the person is threatened with exposure and told to pay: starting threat)",
+    "A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos → B (the person is threatened with exposure and told to pay: starting threat)"
+   ],
+   "note": "Multi type. [Subject] An individual, or a parent worried for a child. For fake calls from a relative's cloned voice, use deepfake_scam; for lies or impersonation posted about the person, use online_defamation. STOP Rules: (1) criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled). A1 (a bulk extortion email) and A2 (real or AI-made intimate images) converge on B (the person is threatened with exposure and told to pay: starting threat) → C1 (the person pays) → D1 (the money is lost and the demands keep coming) / C2 (the images are shared) → D2 (lasting harm to the person's reputation and wellbeing). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for an email that claims a hack or quotes an old password, A2 for real or AI-made images; after B, draw C1 and C2 unless the worry names only one. Keep every description plain and non-graphic. Open the reply by saying not to pay, to keep the messages, and to contact the police; for anyone under 18, say this at once and point to Take It Down. 'Do not reply' and 'do not pay' are behaviour and not shields.",
+   "structure": {
+    "stop_rule": "(1) Criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled)",
+    "start_threat": "The person is threatened with exposure and told to pay",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password": [
+     "[Deterrence][Individual] Spam and scam filtering in the mail service left on, with a password manager that replaced old reused passwords (e.g. Gmail or Outlook filtering; 1Password, Bitwarden): Mass extortion emails go to spam, and an old leaked password no longer works anywhere, so the bluff loses its hold, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos": [
+     "[Deterrence][Individual] Private social-media accounts with messages from strangers turned off (Instagram and TikTok privacy settings; teen accounts that apply this by default): Strangers cannot collect photos or start private chats, which breaks the chain to Gate B."
+    ],
+    "Gate B: the person is threatened with exposure and told to pay (starting threat)": [
+     "[Defense][Individual] Hash-blocking of intimate images on participating platforms (adults: StopNCII.org; under 18: NCMEC's Take It Down): A digital fingerprint is made on the person's own device and shared, so matching images are blocked or removed on participating platforms without the images leaving the device, which breaks the chain to Gate C2.",
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it, and gift-card and crypto purchases blocked on the card where the bank offers it: A rushed payment under pressure cannot go out at once, which breaks the chain to Gate C1."
+    ],
+    "Gate C1: the person pays": [],
+    "Gate C2: the images are shared": []
+   },
+   "worst_case_shields": [
+    "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
+   ],
+   "last_checked": "2026-12-12 10:20"
   }
  }
 };
