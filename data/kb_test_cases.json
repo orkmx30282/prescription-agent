@@ -1103,6 +1103,15 @@
     "embezzlement"
    ],
    "case_ja": "AIに不正会計リスク(あずさ監査法人・Sakana AIの実験、日本経済新聞 2026-12)"
+  },
+  {
+   "id": "intl-call",
+   "audience": "individual",
+   "input": "My elderly mother keeps getting calls on her home phone from numbers starting with +1 and +44, and one caller claimed to be the police. I worry she will be scammed.",
+   "expect": [
+    "phone_scam"
+   ],
+   "case_ja": "国際電話番号による特殊詐欺(総務省が個人向け固定電話の国際電話を選択制にする方針、日本経済新聞 2026-12)"
   }
  ]
 }

@@ -6,7 +6,6 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 |---|---|---|---|---|---|
 | smishing | 2026-11-21 | 21 | 90 | no | 12 / 16 |
 | impersonation_combined | 2026-11-21 | 21 | 90 | no | 8 / 14 |
-| phone_scam | 2026-11-21 | 21 | 90 | no | 10 / 15 |
 | service_breach | 2026-11-21 | 21 | 90 | no | 9 / 21 |
 | stranded_away_from_home | 2026-11-26 | 16 | 90 | no | 2 / 6 |
 | fake_online_shop | 2026-11-26 | 16 | 90 | no | 6 / 7 |
@@ -74,6 +73,7 @@ Cycles: shields that name a law, programme, product or service every 90 days; ot
 | extreme_weather | 2026-12-09 | 3 | 365 | no | 0 / 8 |
 | wildfire | 2026-12-09 | 3 | 90 | no | 4 / 7 |
 | nuclear_accident | 2026-12-09 | 3 | 90 | no | 2 / 5 |
+| phone_scam | 2026-12-12 | 0 | 90 | no | 10 / 16 |
 | ai_loss_of_control | 2026-12-12 | 0 | 90 | no | 1 / 6 |
 | service_outage | 2026-12-12 | 0 | 90 | no | 1 / 9 |
 

@@ -346,7 +346,8 @@
     "Gate A1: a scam call posing as a bank, the police or a government agency": [
      "[Deterrence][Individual] Silencing calls from unknown numbers (iPhone: Silence Unknown Callers; Android: Call Screen): Calls from numbers not in contacts go to voicemail or are screened before the phone rings, so a scammer cannot reach you live, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Carrier scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK: e.g. BT Call Protect; Australia: your carrier's scam-call filter): Known scam numbers are blocked or labeled 'Scam Likely' before the phone rings, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Call-blocker device or a landline service that screens unknown callers (e.g. trueCall in the UK): Unknown callers must state their name before the phone rings and nuisance numbers are blocked, so scam calls do not get through to an older person, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Call-blocker device or a landline service that screens unknown callers (e.g. trueCall in the UK): Unknown callers must state their name before the phone rings and nuisance numbers are blocked, so scam calls do not get through to an older person, which breaks the chain to Gate B.",
+     "[Defense][Individual] Blocking international calls on a landline you only use at home (Japan: a free request to the International Call Non-handling Center blocks incoming and outgoing international calls on fixed and optical-fibre lines; mobile and 050 numbers are not covered): Scam calls from numbers starting with + (such as +1 or +44) no longer ring, which breaks the chain to Gate B."
     ],
     "Gate A2: a scam call posing as a relative or friend in trouble": [
      "[Deterrence][Individual] Screening calls from unknown 'new numbers' (iPhone: Silence Unknown Callers; Android: Call Screen): A call from an unknown 'new number' is screened or sent to voicemail, so the scammer's emotional pitch does not reach you live, which breaks the chain to Gate B."
@@ -375,7 +376,7 @@
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-11-21 13:50"
+   "last_checked": "2026-12-12 09:10"
   },
   "service_breach": {
    "keywords": [
