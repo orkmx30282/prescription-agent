@@ -1153,6 +1153,67 @@
     "phishing"
    ],
    "case_ja": "ボイスフィッシングによるSaaS侵入(2026年の動向)"
+  },
+  {
+   "id": "crowdstrike",
+   "audience": "organization",
+   "input": "In 2024 a faulty security software update crashed millions of Windows computers worldwide and stopped airlines and hospitals. We worry a bad update from one of our vendors will stop all our PCs at once.",
+   "expect": [
+    "service_outage",
+    "it_vendor_risk"
+   ],
+   "case_ja": "CrowdStrikeの更新による世界規模の障害(2024年7月)"
+  },
+  {
+   "id": "snowflake",
+   "audience": "organization",
+   "input": "In 2024 attackers used stolen passwords without multi-factor authentication to download customer data from many companies' cloud data warehouse accounts. We keep our customer data in a cloud service and worry about the same.",
+   "expect": [
+    "account_takeover",
+    "data_leak_org",
+    "it_vendor_risk"
+   ],
+   "case_ja": "Snowflake顧客環境からの情報流出(2024年)"
+  },
+  {
+   "id": "mgm",
+   "audience": "organization",
+   "input": "A casino company lost its systems for days in 2023 after attackers phoned its IT help desk posing as an employee and got the account reset. We run hotels and worry about the same attack.",
+   "expect": [
+    "account_takeover",
+    "ransomware",
+    "phishing"
+   ],
+   "case_ja": "MGM Resorts、ヘルプデスクへのなりすまし電話による侵害(2023年)"
+  },
+  {
+   "id": "clickfix",
+   "audience": "individual",
+   "input": "A website showed me a fake 'verify you are human' page that asked me to press Windows+R and paste a command. I worry this installs malware that steals my passwords.",
+   "expect": [
+    "malware_infection",
+    "phishing"
+   ],
+   "case_ja": "ClickFix(偽の認証画面からコマンドを実行させる手口)"
+  },
+  {
+   "id": "panama-drought",
+   "audience": "organization",
+   "input": "A drought cut the number of ships that could pass the Panama Canal and delayed our imported parts for weeks. We worry our supplies will be cut off again.",
+   "expect": [
+    "business_disaster",
+    "extreme_weather"
+   ],
+   "case_ja": "パナマ運河の渇水による物流の遅れ(2023年)"
+  },
+  {
+   "id": "battery-fire",
+   "audience": "organization",
+   "input": "A huge battery storage plant in California burned for days in 2025. We plan to install a large battery system at our factory and worry it will catch fire.",
+   "expect": [
+    "workplace_fire"
+   ],
+   "case_ja": "米Moss Landingの蓄電池火災(2025年1月)"
   }
  ]
 }
