@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-12 (suppliers and ports stopped by cyberattacks; 9 Japanese cases)
+- business_disaster A4 also covers a port stopped by a cyberattack (Nagoya Port, 2023) and a key supplier stopped by a cyberattack (Kojima Press and Toyota, 2022). The shields for a second route and a second approved part and supplier now say so. An attack on the organization's own systems stays ransomware.
+- data/kb_test_cases.json: 9 cases (docomo-account, osaka-hospital, pension-leak, kojima-toyota, nagoya-port, yamato-outage, kyushu-rain, koganei-stalker, dmm-bitcoin). 164 cases in all.
+- Not added, as before: medical and drug harm; quality and certification fraud and governance scandals; KARTE (not confirmed); the Sasago tunnel and Wakayama water bridge (public infrastructure with no shield for the visitor).
+
 ## 2026-12-12 (prompt: two registered worries in one message)
 - prescription_map.hocon / .network.json: when a worry names two registered worries, draw the first one and offer the other in the reply; never merge them into an unregistered map. Source: 8-2c (a fake online shop or a subscription trap) drew unregistered in the 155-case run.
 
