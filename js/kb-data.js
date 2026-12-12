@@ -4138,6 +4138,44 @@ export const KB = {
     "(via Gate C) [Recovery][Individual] Investor protection funds for securities brokers (Japan: the Japan Investor Protection Fund, up to 10 million yen per person when a failed broker cannot return segregated assets; US: SIPC): Securities a failed broker cannot return are paid for up to the limit; crypto assets have no such fund."
    ],
    "last_checked": "2026-12-12 13:10"
+  },
+  "file_sharing_claim": {
+   "keywords": [
+    "BitTorrent settlement demand",
+    "letter demanding money for file sharing",
+    "my son used BitTorrent on our internet",
+    "disclosure order for file sharing",
+    "copyright settlement letter",
+    "fake lawyer letter demanding settlement",
+    "発信者情報開示 示談金",
+    "ビットトレント 請求"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "C",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: someone else in the household uses file-sharing software (such as BitTorrent) on the home connection to share films or music without permission → B (the contract holder's details are disclosed by court order and a settlement demand arrives: starting threat)",
+    "A2: a fake letter or email posing as a court or a lawyer demands settlement money for file sharing → B"
+   ],
+   "note": "Multi type. [Subject] The contract holder of a home internet connection. STOP Rules: other people in the household who use file-sharing software, and scammers who pose as courts or lawyers (cannot be controlled). A1 (someone else in the household shares files without permission) and A2 (a fake court or lawyer letter) → B (a settlement demand arrives: starting threat) → C (the household pays a large settlement or is sued). The worst case is C; state '(via Gate C)'. Rights holders who claim for real infringement act lawfully: never offer shields that hide file sharing or avoid detection (no VPNs or anonymisers). If the visitor shared files themselves, say plainly that the claim may be valid, that BitTorrent uploads while it downloads, and that court papers must not be ignored; advise a lawyer and do not draw a map. For a household member or a fake letter, open the reply by saying: do not ignore papers from a court; check that the lawyer is real through the bar association; do not pay in a hurry; consult a lawyer (in Japan, Houterasu). This is general information, not legal advice.",
+   "structure": {
+    "stop_rule": "Other people in the household who use file-sharing software, and scammers who pose as courts or lawyers (cannot be controlled)",
+    "start_threat": "A settlement demand arrives",
+    "threat_chain": "A1 / A2 → B (starting threat) → C"
+   },
+   "key_shields": {
+    "Gate A1: someone else in the household uses file-sharing software (such as BitTorrent) on the home connection to share films or music without permission": [
+     "[Deterrence][Individual] Router with application control set to block peer-to-peer file-sharing traffic on the home network: File-sharing software cannot connect through the home line, so nothing is shared under the contract holder's name, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Parental controls that require a parent's approval before software is installed on a child's device (Microsoft Family Safety, Apple Screen Time, Google Family Link): A child cannot install file-sharing software without the parent seeing it, which breaks the chain to Gate B."
+    ],
+    "Gate B: the contract holder's details are disclosed by court order and a settlement demand arrives (starting threat)": [
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it: A large payment demanded in a hurry, real or fake, cannot go out at once, which gives time to check the claim with a lawyer and breaks the chain to Gate C."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate C) [Recovery][Individual] Legal expense insurance (Japan: personal legal expense cover, often an add-on to car or home insurance): A lawyer's fees for checking and negotiating the claim are paid within the policy; many policies exclude the holder's own intentional acts."
+   ],
+   "last_checked": "2026-12-12 13:55"
   }
  }
 };

@@ -109,6 +109,7 @@ export class App {
     online_extortion: "Extortion with real or AI-made images",
     home_lifeline_outage: "Power or water cut at home",
     crypto_asset_loss: "Crypto or brokerage assets lost to hacks, failures or quantum code-breaking",
+    file_sharing_claim: "Settlement demands for file sharing on the home line",
     home_accident: "Accident at home (bath, falls, children)",
     business_disaster: "Natural disaster hitting an organization",
     traffic_accident: "Traffic accident",
