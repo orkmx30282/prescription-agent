@@ -101,6 +101,14 @@ for (const [id, data] of Object.entries(categories)) {
   for (const [name, count] of counts) {
     if (count > 1) structure.push(`- [ ] ${id}: the shield name "${name.split("\u0000")[0].slice(0, 60)}" is used ${count} times at one place; give each copy its own name.`);
   }
+  // show_prescription refuses a shield name over 400 characters or a summary over 1000, so a
+  // model that copies such a shield word for word can never draw the map.
+  for (const line of Object.values(data.key_shields).flat().concat(data.worst_case_shields || [])) {
+    const name = nameOf(line);
+    const summary = String(line).slice(String(line).indexOf(name) + name.length).replace(/^:\s*/, "");
+    if (name.length > 400) structure.push(`- [ ] ${id}: the shield name "${name.slice(0, 60)}..." has ${name.length} characters; the map takes at most 400, so move detail into the summary.`);
+    if (summary.length > 1000) structure.push(`- [ ] ${id}: the summary of "${name.slice(0, 60)}" has ${summary.length} characters; the map takes at most 1000.`);
+  }
   const text = [data.note, JSON.stringify(data.structure || {}), JSON.stringify(data.entry_routes || [])].join(" ");
   for (const [gate, list] of Object.entries(data.key_shields)) {
     const gateId = gate.split(":")[0].replace(/^Gate\s+/, "").trim();
