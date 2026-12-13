@@ -2462,6 +2462,33 @@
     "traffic_accident"
    ],
    "case_ja": "米国NOAA Storm Events:倒木・電線が車に落ちる(2025年の標本2 #70, #79, #81, #84)"
+  },
+  {
+   "id": "leak-washer-below",
+   "audience": "individual",
+   "input": "The washing machine hose in my flat came off while I was out, and water leaked into the flat below. I worry it will happen again.",
+   "expect": [
+    "home_water_leak"
+   ],
+   "case_ja": "マンションの洗濯機ホース外れによる階下漏水(住宅の水漏れ・新カテゴリ)"
+  },
+  {
+   "id": "leak-frozen-pipe",
+   "audience": "individual",
+   "input": "During a cold snap a pipe in my garage froze and burst, and water soaked the floor. How can I stop this next winter?",
+   "expect": [
+    "home_water_leak"
+   ],
+   "case_ja": "寒波で凍結した配管の破裂(住宅の水漏れ・新カテゴリ)"
+  },
+  {
+   "id": "leak-server-room",
+   "audience": "organization",
+   "input": "A pipe above our server room leaked overnight and water reached the racks. I worry about leaks damaging our equipment.",
+   "expect": [
+    "home_water_leak"
+   ],
+   "case_ja": "サーバールーム上の配管からの漏水(建物の水漏れ・新カテゴリ)"
   }
  ]
 }
