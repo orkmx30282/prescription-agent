@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-13 (detection shields that notify a person)
+- Review of all 151 detection shields: 43 act on their own or through a contracted responder (EDR isolation, monitored alarms, automatic crash calls, bank holds), 9 are alarms that sound for people to get out (smoke, gas, carbon monoxide), and 99 notify a person or staff who then decide and act (transaction alerts, official warnings, sign-in alerts, location sharing).
+- Rule kept: a shield may leave the final decision to a person, as long as the system finds the danger and delivers it without relying on anyone's attention or habit. Watching forecasts or checking for oneself stays out.
+- The 99 notification shields now end with 'The final decision and action rest with whoever receives the alert.'
+
 ## 2026-12-13 (wind and vehicles: trucks blown over, trees and power lines on cars)
 - Fresh samples after #109 (120 records each, not the samples used to find the gaps): OSHA 112 in scope, 112 covered (100%); BBB 119 in scope, 117 covered (98%); NOAA 44 in scope, 37 covered (84%). Across both NOAA samples, 8 records were wind damage to vehicles on the road; added here.
 - fleet_accident A4: high winds tip over or push off the road a high-sided truck, trailer, van or bus. B now reads 'a company vehicle is in a collision or overturns'. Shield: electronic stability control with roll stability (US FMVSS No. 136; EU heavy vehicles; limit: cannot hold a vehicle against a very strong side gust). Weather-aware routing built into the dispatch procedure: the software scores each trip's tipping risk from vehicle height, weight and wind direction and offers only routes and start times within the safe range, and the dispatcher chooses among them (WeatherOptics RightRoute, Trimble PC*Miler Weather, Platform Science; limit: the final choice stays with the dispatcher, so a choice outside the range should need a manager's approval). A dispatcher deciding from weather reports alone was left out, since it depends on a person each time.
