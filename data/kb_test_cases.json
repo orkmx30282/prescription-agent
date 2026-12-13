@@ -2489,6 +2489,33 @@
     "home_water_leak"
    ],
    "case_ja": "サーバールーム上の配管からの漏水(建物の水漏れ・新カテゴリ)"
+  },
+  {
+   "id": "ind-chem-near-home",
+   "audience": "individual",
+   "input": "I live near a chemical plant. After an explosion at a plant in another city, I worry about a toxic gas leak or explosion here.",
+   "expect": [
+    "industrial_major_accident"
+   ],
+   "case_ja": "近所の化学工場の爆発・有毒ガス漏れへの不安(工場などの大事故・新カテゴリ)"
+  },
+  {
+   "id": "ind-bess-near",
+   "audience": "individual",
+   "input": "A large battery storage facility is being built next to our neighbourhood. I worry it could catch fire and release toxic smoke.",
+   "expect": [
+    "industrial_major_accident"
+   ],
+   "case_ja": "近所に建設中の大型蓄電池施設の火災への不安(工場などの大事故・新カテゴリ)"
+  },
+  {
+   "id": "ind-runaway",
+   "audience": "organization",
+   "input": "Our chemical plant runs batch reactions that give off heat. I worry a reaction could run away and the reactor could explode.",
+   "expect": [
+    "industrial_major_accident"
+   ],
+   "case_ja": "化学工場のバッチ反応の暴走・反応器の爆発(工場などの大事故・新カテゴリ)"
   }
  ]
 }

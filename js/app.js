@@ -95,6 +95,7 @@ export class App {
     deepfake_scam: "Deepfake scam (cloned voice or face)",
     home_fire: "Home fire",
     workplace_fire: "Fire at a factory, warehouse, shop or office",
+    industrial_major_accident: "Major industrial accidents (chemical plant explosions, toxic gas releases, battery storage fires)",
     workplace_injury: "Injury or illness at work",
     care_safety: "Patient safety in a hospital or care home",
     outbreak_business: "Infection outbreak or food poisoning at an organization",
