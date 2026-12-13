@@ -2988,6 +2988,7 @@
      "[Deterrence][Organization] On-board load weighing and fixed load-restraint fittings (anchor rails, straps or nets fitted to the vehicle): An overloaded or unsecured load is shown before departure and cannot shift in transit, which breaks the chain to Gate B."
     ],
     "Gate A4: high winds tip over or push off the road a high-sided truck, trailer, van or bus": [
+     "[Deterrence][Organization] Weather-aware routing built into dispatch (route-planning software that takes forecast and live wind data and scores each trip's tipping risk from the vehicle's height, weight and the wind's direction, then plans a hold, a later start or another route; e.g. WeatherOptics RightRoute, Trimble PC*Miler Weather, Platform Science weather apps): The system, not each dispatcher's judgment, keeps empty or lightly loaded high-sided vehicles off exposed roads when gusts can tip them over, which breaks the chain to Gate B. Limit: a dispatcher can still override the plan, so the override should need a manager's approval.",
      "[Deterrence][Organization] Electronic stability control with roll stability on trucks and tractors (US: required on most new heavy truck tractors under FMVSS No. 136; EU: required on new heavy vehicles): The system brakes and cuts power when the vehicle starts to slide or tip, which breaks the chain to Gate B. Limit: it cannot hold a high-sided vehicle against a very strong side gust."
     ],
     "Gate B: a company vehicle is in a collision or overturns (starting threat)": [
