@@ -833,11 +833,12 @@ export const KB = {
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car is broken up for parts, resold or shipped abroad: final threat). A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car. Theft gangs often take a stolen car to a walled yard, break it up within a day and ship the parts abroad (for example a Land Cruiser stolen in Tokyo and broken up in a yard in Chiba the next day), so shields upstream of Gate B matter most.",
+   "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car or its parts are broken up, resold or shipped abroad: final threat). A4 (the catalytic converter or other parts are cut off the parked car) goes straight to C; the car alarm and locked parking at A3 also deter it. A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car. Theft gangs often take a stolen car to a walled yard, break it up within a day and ship the parts abroad (for example a Land Cruiser stolen in Tokyo and broken up in a yard in Chiba the next day), so shields upstream of Gate B matter most.",
    "entry_routes": [
     "A1: relay attack relaying the keyless fob's signal to unlock and start the car",
     "A2: CAN injection or OBD-port access to bypass the immobilizer",
-    "A3: forced entry by breaking glass or forcing the lock"
+    "A3: forced entry by breaking glass or forcing the lock",
+    "A4: thieves cut the catalytic converter or other valuable parts off the parked car → C"
    ],
    "key_shields": {
     "Gate A1: relay attack on the keyless fob": [
@@ -856,13 +857,15 @@ export const KB = {
      "[Detection][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B.",
      "[Detection][Individual] Car alarm with tilt and motion sensors: Tampering triggers the alarm and a phone alert, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
+    "Gate A4: thieves cut the catalytic converter or other valuable parts off the parked car": [
+     "[Deterrence][Individual] Catalytic converter shield or cage fixed with security fasteners (e.g. MillerCAT Cat Shield in 304 stainless steel, or steel cable cages): cutting the converter off takes much longer and makes noise, so thieves pass the car over for an easier one, which breaks the chain to Gate C. Limit: a thief with the right tools and time can still remove it."
+    ],
     "Gate B: the car is driven or carried away": [
      "[Detection][Individual] Hidden GPS tracker with its own battery that alerts the owner's phone the moment the car moves (UK: Thatcham-approved trackers; US/Australia: a GPS tracker with its own battery and a monitoring subscription): The owner and the police learn of the theft at once and can follow the car before it is broken up or shipped, which breaks the chain to Gate C. Limit: theft gangs often take the car into a walled yard and break it up within a day, and may block the signal or find and remove the tracker, so only an immediate alert gives time to act. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] VIN etching on windows and parts marking: Marked parts are harder to sell, which reduces the value of breaking the car up and breaks the chain to Gate C."
     ],
-    "Gate C: the car is broken up for parts, resold or shipped abroad": [
-     "[Recovery][Individual] Comprehensive car insurance (theft cover) (Gate D): The insurer pays the car's value after a theft, which breaks the chain to a permanent financial loss (Gate D).",
-     "[Deterrence][Individual] VIN etched on the windows and marked on the catalytic converter and other major parts: marked parts are hard to sell and the car is easier to trace, which breaks the chain to a permanent financial loss (Gate D). Limit: thieves can still strip unmarked parts."
+    "Gate C: the car or its parts are broken up, resold or shipped abroad": [
+     "[Recovery][Individual] Comprehensive car insurance (theft cover) (Gate D): The insurer pays the car's value after a theft, which breaks the chain to a permanent financial loss (Gate D)."
     ]
    },
    "worst_case_shields": [
@@ -873,7 +876,7 @@ export const KB = {
    "structure": {
     "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)",
     "start_threat": "The car is driven or carried away",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C; A4 → C"
    }
   },
   "stalker": {
