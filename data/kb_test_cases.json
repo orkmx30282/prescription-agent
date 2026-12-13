@@ -2444,6 +2444,24 @@
     "storm_wind"
    ],
    "case_ja": "米国NOAA Storm Events:ひょう(2025年の標本 #40)"
+  },
+  {
+   "id": "noaa-truck-wind",
+   "audience": "organization",
+   "input": "High winds blew one of our empty box trucks over on the highway and the driver was hurt. We worry about this happening again.",
+   "expect": [
+    "fleet_accident"
+   ],
+   "case_ja": "米国NOAA Storm Events:強風で道路上の大型トラックが横転(2025年の標本2 #31, #111)"
+  },
+  {
+   "id": "noaa-tree-car",
+   "audience": "individual",
+   "input": "During a thunderstorm a tree fell onto a car on my street, and power lines came down on another. I worry about driving in storms.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "米国NOAA Storm Events:倒木・電線が車に落ちる(2025年の標本2 #70, #79, #81, #84)"
   }
  ]
 }
