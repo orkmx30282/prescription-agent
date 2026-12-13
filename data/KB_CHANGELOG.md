@@ -2,6 +2,27 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-13 (tool search, part 1: devices, settings and services that take over a person's attention)
+- Search of every gate with a single shield, plus empty and notification-only gates, for products, standards and schemes that do the noticing or the stopping themselves. Results are in the coverage workbook's tool-search sheet (93 single-shield gates searched one by one: 31 had a tool worth adding, 33%, 95% CI 25 to 43%). This part adds the high-rated ones; medium-rated ones follow.
+- storm_wind C2: portable generator with automatic CO shut-off (ANSI/UL 2201, ANSI/PGMA G300).
+- earthquake_collapse A: earthquake shelter or shelter bed in one room (Tokyo list, municipal grants).
+- impersonation_combined B2 (was empty) and phone_scam B: bank app call status (UK banks); notification wording.
+- In-call scam detection (Google Scam Detection, Pixel in 12 countries incl. Japan, Galaxy S26 in the US): impersonation_combined A2, phone_scam A2 and A3, advance_fee_scam A1, fake_demand_notice A1. phone_scam A3 also gains the Edge scareware blocker.
+- phone_scam C and impersonation_combined C: ATM limits lowered automatically for older customers (Osaka Prefecture ordinance from 1 October 2025; banks elsewhere).
+- advance_fee_scam C1 and fake_demand_notice C1: UK bank holds of up to four business days (Payment Services (Amendment) Regulations 2024, in force 30 October 2024).
+- sexual_offence A2: automatic arrival check (iPhone Check In, Pixel Safety Check).
+- it_vendor_risk A2: preventive cloud guardrails (AWS SCPs, Azure Policy Deny, Google Cloud organization policies).
+- smishing D2: Samsung Auto Blocker and Play Protect enhanced fraud protection; E2: Android restricted settings.
+- bec_fraud A: executive data-broker removal; G1: deepfake detection in meetings (Pindrop Pulse).
+- comms_outage A: satellite backup line with automatic failover.
+- online_defamation A2: automated impersonation detection and takedown (ZeroFox, Netcraft).
+- workplace_fire A1: arc-fault detection devices (IEC 62606).
+- ai_loss_of_control A1: CaMeL and Spotlighting; A3: grounding and automated reasoning checks (Bedrock Guardrails).
+- traffic_accident B: electronic airbag vest for riders.
+- business_disaster C2: parametric insurance (Swiss Re Japan earthquake business continuity expense insurance, Munich Re One Quake).
+- online_extortion A3: hash-blocking before posting (StopNCII.org, Take It Down).
+- Checked and not added: home_accident B2 already names fall sensors fitted in rooms; file_sharing_claim B's transfer limit fits (it gives time to check a fake settlement demand).
+
 ## 2026-12-13 (detection shields that notify a person)
 - Review of all 151 detection shields: 43 act on their own or through a contracted responder (EDR isolation, monitored alarms, automatic crash calls, bank holds), 9 are alarms that sound for people to get out (smoke, gas, carbon monoxide), and 99 notify a person or staff who then decide and act (transaction alerts, official warnings, sign-in alerts, location sharing).
 - Rule kept: a shield may leave the final decision to a person, as long as the system finds the danger and delivers it without relying on anyone's attention or habit. Watching forecasts or checking for oneself stays out.
