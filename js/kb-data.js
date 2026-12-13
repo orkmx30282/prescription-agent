@@ -4814,6 +4814,61 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Commercial crime insurance with cover for fraudulent invoices or social engineering: The organization's loss from a fake bill or filing fee is paid within the policy."
    ],
    "last_checked": "2026-12-13 15:30"
+  },
+  "home_water_leak": {
+   "keywords": [
+    "water leak at home",
+    "burst pipe",
+    "washing machine hose burst",
+    "water leaked to the flat below",
+    "leak from the apartment upstairs",
+    "frozen pipes burst",
+    "water heater leaking",
+    "pipe leak flooded my kitchen",
+    "water damage in my house",
+    "leak in the server room",
+    "burst pipe in our office",
+    "my ceiling is leaking from upstairs"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "both",
+   "entry_routes": [
+    "A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes) → B (water escapes inside the home or building and keeps flowing: starting threat)",
+    "A2: pipes in an unheated or exposed place freeze and burst in cold weather → B",
+    "A3: water leaks in from the flat or unit above, or from the building's shared pipes → C1"
+   ],
+   "note": "Multi type. [Subject] An individual (a house, flat or rented home) or an organization (offices, shops, server and plant rooms); keep their shields apart. Leaks from plumbing and appliances inside the building. For floods and heavy rain from outside, use storm_flood; for the water supply stopping, use home_lifeline_outage. STOP Rules: pipes, hoses, fittings and water heaters wear out and fail, and cold weather freezes pipes (cannot be controlled). A1 (a hose, pipe or fitting bursts or leaks) and A2 (pipes freeze and burst) converge on B (water escapes and keeps flowing: starting threat). B → C1 (floors, walls, belongings or equipment are soaked, and mould grows) → D1 (repair costs and losing the use of the home or premises); B → C2 (the water reaches the flat below or a neighbour, and the person or organization is held liable) → D2 (compensation claims). A3 (water from the unit above or shared pipes) goes straight to C1; Gate A3 stays empty, since the person cannot fix someone else's pipes, and its harm is met by insurance. Gates C1 and C2 stay empty, and their chains are broken at Gate B. The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Turning off the washing machine taps after each wash, letting taps drip in a frost and checking under sinks depend on people each time and are not shields; automatic shut-off valves, heating cable with a thermostat, leak detection that closes the main valve and drain trays are. The reply may add that in a Japanese condominium the cause decides whose insurance pays (pipes inside the unit or the building's shared pipes), so the management company should be told at once.",
+   "structure": {
+    "stop_rule": "Pipes, hoses, fittings and water heaters wear out and fail, and cold weather freezes pipes (cannot be controlled)",
+    "start_threat": "Water escapes inside the home or building and keeps flowing",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C1"
+   },
+   "key_shields": {
+    "Gate A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes)": [
+     "[Deterrence][Individual] Automatic shut-off valve for the washing machine (e.g. Watts IntelliFlow, which lets water into the hoses only while the machine is running and closes the supply when its floor sensor gets wet; FloodStop): a burst hose cannot keep pouring water, which breaks the chain to Gate B. Limit: it protects only the appliance it is fitted to.",
+     "[Deterrence][Individual] Leak detector with automatic shut-off for the water heater (e.g. LeakSmart or FloodStop water heater kits): the heater's water supply is closed within seconds of a leak, which breaks the chain to Gate B. Limit: it covers the heater only."
+    ],
+    "Gate A2: pipes in an unheated or exposed place freeze and burst in cold weather": [
+     "[Deterrence][Both] Self-regulating pipe heating cable with a thermostat on exposed or unheated pipes (UL-listed or CSA-listed cable, e.g. nVent Raychem Frostex): the cable heats the pipe by itself as the temperature falls, so water in it does not freeze, which breaks the chain to Gate B. Limit: it needs power, so a power cut during a hard frost can still let pipes freeze.",
+     "[Detection][Individual] Smart thermostat or temperature sensors with low-temperature alerts in cold rooms where pipes run (e.g. ecobee or Nest with room sensors): a room falling toward freezing is reported to the phone before pipes burst, which breaks the chain to Gate B. Limit: needs power and internet. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate A3: water leaks in from the flat or unit above, or from the building's shared pipes": [],
+    "Gate B: water escapes inside the home or building and keeps flowing (starting threat)": [
+     "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Plus): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gates C1 and C2. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized.",
+     "[Defense][Individual] Drain tray under the washing machine and water heater, piped to a drain (Japan: the waterproof pan that most flats have under the washing machine): water from a leak is caught and drained instead of spreading across the floor, which breaks the chain to Gate C2. Limit: it holds only small or slow leaks; a burst hose can overflow it.",
+     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates C1 and C2. Limit: covers only where the cables are laid."
+    ],
+    "Gate C1: floors, walls, ceilings, belongings or equipment are soaked, and mould grows": [],
+    "Gate C2: the water reaches the flat below or a neighbour, and the person or organization is held liable": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Home or contents insurance that covers sudden leaks (Japan: fire insurance with water damage cover, 水濡れ; US and UK: homeowners or buildings and contents policies cover sudden escape of water, not long, slow leaks or floods from outside): repair and replacement costs are paid within the policy.",
+    "(via Gate D2) [Recovery][Individual] Personal liability insurance (Japan: 個人賠償責任保険, often added to fire or car insurance, and the condominium association's policy with a personal liability rider; US: the liability part of a homeowners or renters policy): damage to the flat below or a neighbour is paid by the insurer.",
+    "(via Gate D1) [Recovery][Organization] Commercial property insurance with escape-of-water cover and business interruption cover: repairs and income lost while the premises cannot be used are paid within the policy.",
+    "(via Gate D2) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance): damage to neighbouring units or tenants is paid by the insurer."
+   ],
+   "last_checked": "2026-12-13 16:30"
   }
  }
 };
