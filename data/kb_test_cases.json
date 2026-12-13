@@ -316,7 +316,8 @@
    "audience": "organization",
    "input": "Our chemical plant had a sulfuric acid leak from a pipe. We worry about a chemical leak that harms workers and neighbors.",
    "expect": [
-    "workplace_injury"
+    "workplace_injury",
+    "industrial_major_accident"
    ],
    "case_ja": "令和7年度の毒物劇物の流出・漏洩事故(例:硫酸工場の配管から硫酸約400Lが漏洩)"
   },
@@ -1217,7 +1218,8 @@
    "audience": "organization",
    "input": "A huge battery storage plant in California burned for days in 2025. We plan to install a large battery system at our factory and worry it will catch fire.",
    "expect": [
-    "workplace_fire"
+    "workplace_fire",
+    "industrial_major_accident"
    ],
    "case_ja": "米Moss Landingの蓄電池火災(2025年1月)"
   },

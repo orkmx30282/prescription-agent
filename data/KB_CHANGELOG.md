@@ -8,6 +8,7 @@ Each entry says what changed, in which category, and why. The date of each check
 - Shields: safety instrumented system to IEC 61511; relief valves and rupture discs sized for the runaway, venting to a catch tank, scrubber or flare; gas detection with automatic emergency isolation; excess-flow valves and double-walled pipes; battery systems tested to UL 9540A and installed to NFPA 855 or the IFC; explosion control for battery enclosures (NFPA 68 and 69); official alerts and sirens around the site; fixed deluge, foam, water curtains and blast-resistant control rooms. Insurance at C1 and D.
 - A resident cannot shield the operator's gates A1 to A3, so for an individual the map has one shield (official alerts) and insurance; this is stated in the note.
 - Operator rounds, checklists, training and watching the news depend on people and are not shields.
+- Cases 4-1 (a chemical leak that may harm workers and neighbours) and battery-fire (a large battery system at a factory) now also accept industrial_major_accident, since both fit it as well as their earlier category.
 - New cases ind-chem-near-home, ind-bess-near, ind-runaway (270 cases). 87 non-medical categories.
 
 ## 2026-12-13 (tool search, part 2: medium-rated tools and two outside reviews)
