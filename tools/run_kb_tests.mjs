@@ -171,7 +171,15 @@ function usage(trace) {
       waited += event.t - started.get(event.id);
     }
   }
-  return { calls, modelSeconds: Math.round(waited / 1000), refusedTotal, refusals: [...refusals] };
+  // The tools the model called, in order, so a failed case shows where the model went round in circles.
+  const tools = trace.events
+    .filter((event) => event.kind === "tool" && event.phase === "end")
+    .map((event) => {
+      const args = JSON.stringify(event.args ?? {}).replace(/\s+/g, " ").slice(0, 160);
+      const result = String(event.resultPreview || event.error || "").replace(/^\{"action":"[^"]*","requestId":"[^"]*",/, "{").replace(/\s+/g, " ").slice(0, 200);
+      return `${event.tool} ${args} -> ${result}`;
+    });
+  return { calls, modelSeconds: Math.round(waited / 1000), refusedTotal, refusals: [...refusals], tools };
 }
 
 async function runOne(text) {
@@ -288,6 +296,7 @@ for (const [index, item] of chosen.entries()) {
   const lines = [``, `=== [${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${seconds}s [${cost}]`, `Input: ${item.input}`, `Result: ${reason}`];
   (run.refusals || []).forEach((why, n) => lines.push(`Refusal ${n + 1}: ${why}`));
   if (run.reply) lines.push(`Reply: ${run.reply.replace(/\s+/g, " ").slice(0, 400)}`);
+  if (verdict !== "pass") (run.tools || []).forEach((step, n) => lines.push(`Tool ${n + 1}: ${step}`));
   await appendFile(details, lines.join("\n") + "\n");
   console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s [${cost}]`);
 }
