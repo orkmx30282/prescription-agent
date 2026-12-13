@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-13 (shield names over 400 characters)
+- fleet_accident A4: the weather-aware routing shield had a 414-character name. show_prescription takes names of at most 400 characters, so every map that used Gate A4 was refused ("threats[3].shields[0].name"), and the model kept retrying until it gave up. This is why delivery-moto (organization) failed twice and 2-1 (organization) failed once or needed twice the usual calls in the full run. The detail moved from the name into the summary; the shield itself is unchanged.
+- tools/check_kb.mjs now lists any shield name over 400 characters or summary over 1000, the limits of show_prescription. Only this shield was over; the next longest name has 329 characters.
+
 ## 2026-12-13 (new category industrial_major_accident: chemical plant explosions, toxic gas releases, battery storage fires)
 - Raised by an outside review of the KB. workplace_fire, workplace_injury, environmental_pollution and nuclear_accident did not cover a runaway reaction, a large release of toxic or flammable gas, or a fire in a large battery storage site, which can harm people outside the site.
 - industrial_major_accident (individual and organization): A1 a reaction runs away; A2 a gas or liquid escapes from a tank, pipe, valve or hose; A3 a large battery storage system goes into thermal runaway → B a fire, explosion or toxic cloud breaks out of the site → C1 people killed or injured / C2 damage and liability → D. Gates C1 and C2 stay empty.
