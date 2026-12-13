@@ -251,10 +251,12 @@
      "[Detection][Individual] Instant card transaction alerts (Gate F1): Every card use sends an alert so the card can be frozen in the app at once, which breaks the chain to further loss (Gate F1). The final decision and action rest with whoever receives the alert."
     ],
     "Gate D2: installs a malicious app as told by the fake site": [
-     "[Deterrence][Both] Google Play Protect and mobile security apps: Installed apps are scanned and malicious ones are disabled or removed, so data theft and sending scam texts do not start, which breaks the chain to Gate E2."
+     "[Deterrence][Both] Google Play Protect and mobile security apps: Installed apps are scanned and malicious ones are disabled or removed, so data theft and sending scam texts do not start, which breaks the chain to Gate E2.",
+     "[Deterrence][Individual] Blocking app installs from outside the official store (Samsung Auto Blocker, on by default on new models with One UI 6.1.1 or later; Google Play Protect's enhanced fraud protection, which blocks sideloaded apps that ask for SMS, notification or accessibility access in many countries): the app the fake site tells the person to install cannot be installed, which breaks the chain to Gate E2. Limit: the person can turn these off, and it depends on the phone model and country."
     ],
     "Gate E2: the app steals data and sends scam texts from the phone": [
-     "[Deterrence][Individual] Blocking carrier billing and premium-rate charges on your mobile account: The account cannot be charged for third-party purchases, so a hijacked phone cannot run up carrier-billing charges, which breaks the chain to Gate F2."
+     "[Deterrence][Individual] Blocking carrier billing and premium-rate charges on your mobile account: The account cannot be charged for third-party purchases, so a hijacked phone cannot run up carrier-billing charges, which breaks the chain to Gate F2.",
+     "[Deterrence][Individual] Android restricted settings (Android 13 and later, tighter in Android 15): an app installed from outside the store cannot be given SMS, notification-listener or accessibility access without extra steps, so it cannot read one-time codes or send texts, which breaks the chain to Gate F2. Limit: a determined person can still grant the access by following the scammer's instructions."
     ]
    },
    "worst_case_shields": [
@@ -262,7 +264,7 @@
     "(via Gate F1, B→C→D1→E1→F1) [Recovery][Individual] Bank reimbursement for unauthorized or scam payments (US Regulation E; UK APP fraud reimbursement up to £85,000; Australia's ePayments Code and Scams Prevention Framework): Money taken from a bank account can be recovered within each scheme's conditions.",
     "(via Gate F2, B→C→D2→E2→F2) [Recovery][Individual] Factory reset and restore from a clean backup: Resetting the phone removes the malicious app, which stops the data theft and the scam texts."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "impersonation_combined": {
    "keywords": [
@@ -295,16 +297,20 @@
     ],
     "Gate A2: an impersonation call comes in": [
      "[Deterrence][Individual] Silencing calls from unknown numbers (iPhone: Silence Unknown Callers; Android: Call Screen or spam call filtering): Calls from numbers not in your contacts go straight to voicemail or are screened first, so a scammer cannot reach you live, which breaks the chain to Gate B2.",
-     "[Deterrence][Individual] Your carrier's free scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK and Australia: your provider's call-blocking service): Known scam numbers are blocked or labeled before the phone rings, which breaks the chain to Gate B2."
+     "[Deterrence][Individual] Your carrier's free scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK and Australia: your provider's call-blocking service): Known scam numbers are blocked or labeled before the phone rings, which breaks the chain to Gate B2.",
+     "[Detection][Individual] In-call scam detection on the phone (Google Scam Detection: on-device AI listens for scam patterns during a call and warns with sound, vibration and a screen message; Pixel phones in 12 countries including Japan, Galaxy S26 in the US): a scam call that got past call filtering is flagged while it is still going on, which breaks the chain to Gate B2. Limit: only on these phones, call detection is off until turned on once, and it can miss a scam that does not follow known patterns. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B1: calls the number written in the email or text, or opens the link": [
      "[Deterrence][Both] Browser and carrier phishing protection (Google Safe Browsing, etc.): Links to known fake sites are blocked when opened, which breaks the chain to Gate C.",
      "[Deterrence][Individual] Call-screening app with a scam-number database (e.g. Hiya, Truecaller): Numbers flagged as scams are warned about or blocked when dialed or answered, which breaks the chain to Gate C."
     ],
-    "Gate B2: believes the caller is the genuine bank or official": [],
+    "Gate B2: believes the caller is the genuine bank or official": [
+     "[Detection][Individual] Bank app call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
+    ],
     "Gate C: follows the attacker's instructions (gives credentials or codes, or makes a transfer)": [
      "[Deterrence][Both] FIDO2 / passkeys (no one-time codes to read out): Sign-in uses passkeys bound to the genuine site, so anything the caller learns cannot be used to log in, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Confirmation of Payee (UK and Australia) and new-payee holds: The bank checks the payee's name against the account and warns or delays first-time payments, which breaks the chain to Gate D."
+     "[Deterrence][Individual] Confirmation of Payee (UK and Australia) and new-payee holds: The bank checks the payee's name against the account and warns or delays first-time payments, which breaks the chain to Gate D.",
+     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the limit can be lifted at a branch with ID."
     ],
     "Gate D: fraudulent transfer or withdrawal": [
      "[Deterrence][Individual] Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer): Most money sits where online transfers are disabled, so even an instructed transfer cannot move it, which breaks the chain to Gate E.",
@@ -317,7 +323,7 @@
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and the Australian Financial Complaints Authority (AFCA): Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "phone_scam": {
    "keywords": [
@@ -357,17 +363,22 @@
      "[Defense][Individual] Blocking international calls on a landline you only use at home (Japan: a free request to the International Call Non-handling Center blocks incoming and outgoing international calls on fixed and optical-fibre lines; mobile and 050 numbers are not covered): Scam calls from numbers starting with + (such as +1 or +44) no longer ring, which breaks the chain to Gate B."
     ],
     "Gate A2: a scam call posing as a relative or friend in trouble": [
-     "[Deterrence][Individual] Screening calls from unknown 'new numbers' (iPhone: Silence Unknown Callers; Android: Call Screen): A call from an unknown 'new number' is screened or sent to voicemail, so the scammer's emotional pitch does not reach you live, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Screening calls from unknown 'new numbers' (iPhone: Silence Unknown Callers; Android: Call Screen): A call from an unknown 'new number' is screened or sent to voicemail, so the scammer's emotional pitch does not reach you live, which breaks the chain to Gate B.",
+     "[Detection][Individual] In-call scam detection on the phone (Google Scam Detection: on-device AI listens for scam patterns during a call and warns with sound, vibration and a screen message; Pixel phones in 12 countries including Japan, Galaxy S26 in the US): a scam call that got past call filtering is flagged while it is still going on, which breaks the chain to Gate B. Limit: only on these phones, call detection is off until turned on once, and it can miss a scam that does not follow known patterns. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: a scam call posing as tech support or a utility": [
-     "[Deterrence][Individual] Carrier and phone spam-call filtering (Gate B): Calls from numbers reported for tech-support scams are blocked or labeled, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Carrier and phone spam-call filtering (Gate B): Calls from numbers reported for tech-support scams are blocked or labeled, which breaks the chain to Gate B.",
+     "[Detection][Individual] In-call scam detection for fake support and utility calls (Google Scam Detection: on-device AI listens for scam patterns during a call and warns with sound, vibration and a screen message; Pixel phones in 12 countries including Japan, Galaxy S26 in the US): a scam call that got past call filtering is flagged while it is still going on, which breaks the chain to Gate B. Limit: only on these phones, call detection is off until turned on once, and it can miss a scam that does not follow known patterns. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Browser scareware blocker (Microsoft Edge: when a full-screen fake 'your computer is infected' page is detected, the browser leaves full screen, stops the sound and warns; on by default on many devices): the fake support screen that leads to the scam call is stopped, which breaks the chain to Gate B. Limit: Edge only, and it does not stop a scam call that comes in without a fake screen."
     ],
     "Gate B: trusts the caller": [
-     "[Deterrence][Individual] Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off): Without remote-access software or permissions, a fake technician cannot take control of the computer, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off): Without remote-access software or permissions, a fake technician cannot take control of the computer, which breaks the chain to Gate C.",
+     "[Detection][Individual] Bank app call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: panics because of urgency and secrecy": [
      "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D1.",
-     "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D1."
+     "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D1.",
+     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D1. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the limit can be lifted at a branch with ID."
     ],
     "Gate D1: sends money by transfer, wire, gift cards or crypto": [
      "[Deterrence][Individual] Confirmation of Payee (UK and Australia) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate E.",
@@ -383,7 +394,7 @@
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-13 11:30",
+   "last_checked": "2026-12-13 15:30",
    "structure": {
     "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)"
    }
@@ -582,7 +593,8 @@
    "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The chain is in time order, one level per step: A (executives' details collected from public sources) → B (email accounts taken over) → C (an impersonation email is delivered) → D (one person can approve a large payment) → E (the finance staff member is manipulated by urgency and secrecy) → F (the conversation moves to a chat app outside email security) → G1 (deepfake video or voice) / G2 (pressure leads to a payment by one person) → H (money is moved through mule accounts and abroad: final threat). Always draw the whole chain from Gate A: only A can start a map. The worst case is H; state '(via Gate H)'. Required placement: B FIDO2 first, MFA second; C DMARC p=reject first, AI email security second; D dual approval enforced in the ERP or payment system and bank payee verification; G1 call-back to a pre-registered number with a passphrase; G2 bank transfer limits and alerts.",
    "key_shields": {
     "Gate A: executives' details are collected from public sources (website, social media, earnings videos)": [
-     "[Deterrence][Organization] Removing metadata and limiting executive voice and video in published content (metadata removal tools; publishing policy enforced in the CMS): Published files carry no metadata and executive voice samples are limited, so less material is available for impersonation and voice cloning, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Removing metadata and limiting executive voice and video in published content (metadata removal tools; publishing policy enforced in the CMS): Published files carry no metadata and executive voice samples are limited, so less material is available for impersonation and voice cloning, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Ongoing removal of executives' personal details from data-broker and people-search sites (e.g. DeleteMe, Verizon Executive Identity Protection): home addresses, personal phone numbers and family details are taken down and re-checked, so attackers have less to build a convincing story with, which breaks the chain to Gate B. Limit: it cannot remove what executives post themselves or what the company publishes."
     ],
     "Gate B: email accounts are taken over by phishing or unauthorized access": [
      "[Deterrence][Both] FIDO2 / passkeys: Sign-in without passwords means stolen credentials cannot be used to take over mailboxes, which breaks the chain to Gate C.",
@@ -604,7 +616,8 @@
      "[Deterrence][Organization] Approved-communication-tools policy enforced by MDM: MDM blocks unapproved messaging apps on work devices, so the attacker cannot move the conversation outside monitored channels, which breaks the chain to Gates G1 and G2."
     ],
     "Gate G1: deepfake video or voice impersonates an executive": [
-     "[Deterrence][Organization] Call-back to a pre-registered number and a passphrase check for payment instructions: Payment instructions given in calls or video meetings are executed only after a call-back to the number on file and a passphrase match, so an impersonated instruction cannot be completed, which breaks the chain to Gate H."
+     "[Deterrence][Organization] Call-back to a pre-registered number and a passphrase check for payment instructions: Payment instructions given in calls or video meetings are executed only after a call-back to the number on file and a passphrase match, so an impersonated instruction cannot be completed, which breaks the chain to Gate H.",
+     "[Detection][Organization] Deepfake detection in meetings and calls (e.g. Pindrop Pulse for Meetings on Zoom, Teams and Webex): the voice and video of each participant are analysed throughout and a synthetic voice or face is flagged, which breaks the chain to Gate H. Limit: detection is not certain and must be bought and set up for each platform. The final decision and action rest with whoever receives the alert."
     ],
     "Gate G2: pressure leads to a payment by one person": [
      "[Defense][Organization] Bank transfer limits (Gate H): The bank enforces daily payment limits, which caps the loss and breaks the chain to Gate H.",
@@ -616,7 +629,7 @@
     "(via Gate H) [Recovery][Organization] Cyber or crime insurance with social-engineering fraud cover: Part of the loss after funds leave the country is covered within the policy.",
     "(via Gate H) [Recovery][Organization] Legal action through a lawyer: Civil claims and asset tracing are pursued to recover what can be recovered."
    ],
-   "last_checked": "2026-12-13 11:30",
+   "last_checked": "2026-12-13 15:30",
    "structure": {
     "stop_rule": "The existence and organization of BEC criminal groups (cannot be controlled)"
    }
@@ -1378,7 +1391,8 @@
      "[Deterrence][Individual] Backup power (battery storage or a generator with a transfer switch): Lights, communication and medical devices keep working through an outage, which breaks the chain to Gate D2.",
      "[Defense][Individual] Cold-weather kit at home (warm bedding, layers, battery lights and radio, food that needs no cooking): Once in place, it keeps people warm, informed and fed through a long outage, which breaks the chain to Gate D2.",
      "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the outage set off the alarm before they harm anyone, which breaks the chain to Gate D2.",
-     "[Defense][Individual] A heat source that needs no mains power, installed and vented for indoor use (for example a vented gas or wood stove fitted by a professional): The home keeps one safe warm room without electricity, which breaks the chain to Gate D2."
+     "[Defense][Individual] A heat source that needs no mains power, installed and vented for indoor use (for example a vented gas or wood stove fitted by a professional): The home keeps one safe warm room without electricity, which breaks the chain to Gate D2.",
+     "[Deterrence][Individual] Portable generator with automatic carbon monoxide shut-off (certified to ANSI/UL 2201 or ANSI/PGMA G300): the generator turns itself off when carbon monoxide builds up around it, even if no one notices, which breaks the chain to Gate D2. Limit: it must still be run outdoors and away from doors and windows, and older generators lack it."
     ],
     "Gate D1: debris or collapse injures people": [],
     "Gate D2: the home becomes dangerously cold, or people are poisoned by a generator or heater used indoors": []
@@ -1389,7 +1403,7 @@
     "(via Gate D1) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured by debris or collapse in the storm.",
     "(via Gate D2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "storm_flood": {
    "keywords": [
@@ -1550,7 +1564,8 @@
    "key_shields": {
     "Gate A: a building with weak seismic resistance collapses": [
      "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; soft-story or unreinforced-masonry retrofit; California Earthquake Brace + Bolt grants): The building is far less likely to collapse, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Choosing a home built to modern seismic codes when buying or renting: Newer code-compliant buildings rarely collapse, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Choosing a home built to modern seismic codes when buying or renting: Newer code-compliant buildings rarely collapse, which breaks the chain to Gate B.",
+     "[Defense][Individual] Earthquake shelter or shelter bed fitted inside one room (Japan: devices on Tokyo's list of low-cost, reliable seismic retrofit methods, with installation grants in many municipalities): if the house collapses, the steel frame keeps a space around the bed or room, which breaks the chain to Gate B. Limit: it protects only the people inside it at the time; the rest of the house can still collapse."
     ],
     "Gate B: people are trapped in the collapsed building": [
      "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, so fire does not start in the rubble, which breaks the chain to Gate C1.",
@@ -1568,7 +1583,7 @@
     "[Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies): Rebuilding and living costs are paid for within the policy.",
     "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "earthquake_fire": {
    "keywords": [
@@ -2258,7 +2273,8 @@
     ],
     "Gate A2: a system that a vendor built or runs is left with a security gap (firewall rules left at test settings, default or shared passwords, missing updates)": [
      "[Detection][Organization] Automated scanning of firewall, server and cloud settings (firewall policy analysis, cloud security posture management) that flags open rules, test settings and default passwords: A gap left behind is found and closed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Organization] Automated checks of the settings of the SaaS services the organization uses (SaaS security posture management, e.g. AppOmni, Microsoft Defender for Cloud Apps), flagging public sharing, weak sign-in rules and over-privileged connected apps: A risky SaaS setting is found and closed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] Automated checks of the settings of the SaaS services the organization uses (SaaS security posture management, e.g. AppOmni, Microsoft Defender for Cloud Apps), flagging public sharing, weak sign-in rules and over-privileged connected apps: A risky SaaS setting is found and closed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Organization] Preventive guardrails in the cloud accounts (AWS service control policies, Azure Policy with Deny, Google Cloud organization policies): settings such as public storage or rules open to the whole internet are refused when anyone, vendor staff included, tries to create them, which breaks the chain to Gate B. Limit: only settings that the guardrails name are refused, and systems outside the cloud accounts are not covered."
     ],
     "Gate A3: a software package or update the organization uses is tampered with (a hijacked open-source package or a poisoned vendor update)": [
      "[Deterrence][Organization] Dependencies pinned in lockfiles and pulled through a package proxy that scans every package for malware and holds back versions published in the last few days (e.g. Socket, JFrog Xray): A tampered package is blocked before it is installed, which breaks the chain to Gate B."
@@ -2278,7 +2294,7 @@
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "ai_loss_of_control": {
    "keywords": [
@@ -2319,11 +2335,13 @@
    },
    "key_shields": {
     "Gate A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection)": [
-     "[Deterrence][Organization] Screening of untrusted content for hidden instructions before the agent reads it (prompt-injection filters such as Microsoft Prompt Shields): Planted instructions are removed or blocked, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Screening of untrusted content for hidden instructions before the agent reads it (prompt-injection filters such as Microsoft Prompt Shields): Planted instructions are removed or blocked, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Agent designs that keep untrusted content from changing what the AI plans to do (Google DeepMind CaMeL, which separates the planning model from the model that reads outside content; Microsoft Spotlighting, which marks outside content so the model treats it as data): planted instructions are read as data and cannot redirect the agent, which breaks the chain to Gate B. Limit: newer research designs, which do not stop every attack and must be built into the agent."
     ],
     "Gate A2: the AI model misreads its goal or acts on its own beyond its task": [],
     "Gate A3: an AI chatbot or writing tool produces false information (a hallucination) that goes out in the organization's name, to customers, clients, courts or the public": [
-     "[Deterrence][Organization] Customer chatbot that answers only from the organization's approved documents, shows the source of each answer and hands over to a person when no source is found (retrieval limited to an approved knowledge base): Answers stay tied to real policies instead of being made up, which breaks the chain to Gate B. Limit: false answers become rarer but do not disappear."
+     "[Deterrence][Organization] Customer chatbot that answers only from the organization's approved documents, shows the source of each answer and hands over to a person when no source is found (retrieval limited to an approved knowledge base): Answers stay tied to real policies instead of being made up, which breaks the chain to Gate B. Limit: false answers become rarer but do not disappear.",
+     "[Detection][Organization] Automatic checks that compare each answer with its sources before it is shown (e.g. Amazon Bedrock Guardrails contextual grounding check and Automated Reasoning checks): an answer not supported by the source documents is blocked or flagged, which breaks the chain to Gate B. Limit: it can only check against the sources it is given."
     ],
     "Gate B: the agent acts outside its intended purpose (starting threat)": [
      "[Deterrence][Organization] Least privilege for AI agents: Each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026), which breaks the chain to Gate C.",
@@ -2340,7 +2358,7 @@
     "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
     "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "deepfake_scam": {
    "keywords": [
@@ -2641,7 +2659,8 @@
     ],
     "Gate B: a collision happens (starting threat)": [
      "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate C1.",
-     "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, phased in from 2013 to 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate C1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good."
+     "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, phased in from 2013 to 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate C1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good.",
+     "[Defense][Individual] For motorcycle and scooter riders: an electronic airbag vest (e.g. Alpinestars Tech-Air, Dainese Smart Jacket, In&Motion): sensors detect a crash and inflate the airbag before the rider hits the ground or another vehicle, protecting the chest, back and neck, which breaks the chain to Gate C1. Limit: it protects the upper body only and must be worn and charged."
     ],
     "Gate C1: the person is seriously injured": [
      "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response): A serious crash automatically calls the emergency services with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate D1."
@@ -2654,7 +2673,7 @@
     "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
     "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
    ],
-   "last_checked": "2026-12-13 11:00"
+   "last_checked": "2026-12-13 15:30"
   },
   "bicycle_theft": {
    "keywords": [
@@ -2927,7 +2946,8 @@
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2."
     ],
     "Gate C2: operations stop": [
-     "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D."
+     "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D.",
+     "[Recovery][Organization] Parametric insurance that pays a fixed sum as soon as a measured index is passed, with no loss adjustment (Japan: Swiss Re's earthquake business continuity expense insurance, paid by seismic intensity; Munich Re One Quake): cash arrives within days to pay wages, rent and suppliers while operations are stopped, which breaks the chain to Gate D. Limit: the payout is set in advance and may be more or less than the actual loss."
     ],
     "Gate D: customers and contracts are lost to competitors": []
    },
@@ -2936,7 +2956,7 @@
     "(via Gate E) [Recovery][Organization] Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies): Repairs and lost income are paid, so the organization can reopen.",
     "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "fleet_accident": {
    "keywords": [
@@ -3038,7 +3058,8 @@
    "key_shields": {
     "Gate A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery": [
      "[Detection][Organization] Infrared thermography of switchboards and machines under a yearly maintenance contract, or permanent temperature sensors on switchgear: Hot connections and overheating parts are found and fixed before they ignite, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Fire-rated battery storage and charging cabinets with automatic power cut-off and built-in suppression, for forklift, tool and stock batteries: A battery that overheats is cut off and contained, so the fire does not spread to the building, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Fire-rated battery storage and charging cabinets with automatic power cut-off and built-in suppression, for forklift, tool and stock batteries: A battery that overheats is cut off and contained, so the fire does not spread to the building, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Arc-fault detection devices on final circuits (AFDD to IEC 62606): a dangerous arc in damaged cables, loose connections or worn plugs is detected and the circuit is cut before it starts a fire, which breaks the chain to Gate B. Limit: it does not cover battery faults or overheating machines on circuits without it."
     ],
     "Gate A2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust": [
      "[Detection][Organization] Spark detection and extinguishing systems in ducts and dust collectors (e.g. Firefly, GreCon): A spark carried into the duct is detected and quenched with a water mist in milliseconds, before it reaches the collected dust, which breaks the chain to Gate B.",
@@ -3063,7 +3084,7 @@
     "(via Gate C1) [Recovery][Organization] Workers' compensation, employer's liability and public liability insurance (Japan: workers' accident compensation insurance and facility liability insurance; US: workers' compensation and general liability; UK: employers' and public liability insurance): Treatment and compensation for staff and visitors hurt in the fire are paid.",
     "(via Gate D) [Recovery][Organization] Property and business interruption insurance (Japan: corporate fire insurance with business interruption cover; US and UK: commercial property and business interruption insurance): Rebuilding and lost income are paid, so the organization can reopen."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "workplace_injury": {
    "keywords": [
@@ -3422,7 +3443,8 @@
      "[Detection][Organization] Brand and name monitoring service with alerts (social listening tools, or a reputation-management firm under contract): A damaging post is found within hours, while it is still small, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: someone creates an account that impersonates the person or organization, using its name and photos": [
-     "[Deterrence][Both] Verified official accounts on the main platforms, and the platforms' brand and impersonation protection programs (e.g. Meta Brand Rights Protection): People can tell the real account from a fake, and copies are found and removed, which breaks the chain to Gate B."
+     "[Deterrence][Both] Verified official accounts on the main platforms, and the platforms' brand and impersonation protection programs (e.g. Meta Brand Rights Protection): People can tell the real account from a fake, and copies are found and removed, which breaks the chain to Gate B.",
+     "[Detection][Both] Automated detection and takedown of impersonating accounts (e.g. ZeroFox, Netcraft): new accounts and pages that copy the name or logo are found on the main platforms and takedown requests are filed for them, which breaks the chain to Gate B. Limit: a paid service, and each platform decides whether to remove the account."
     ],
     "Gate A3: someone makes and spreads fake images, video or audio of the organization or its executives with AI (deepfakes)": [
      "[Defense][Organization] Content Credentials (C2PA) attached to official images, video and audio (cameras and editing tools that sign content, e.g. Adobe Content Credentials): Real material carries a record of who made it that anyone can check, so the organization can show quickly which version is genuine, which breaks the chain to Gate B. Limit: many platforms strip the record and a missing record does not prove a fake, so it helps to rebut fakes rather than stop them being made.",
@@ -3438,7 +3460,7 @@
     "(via Gate D) [Recovery][Individual] Legal costs and personal cyber insurance that cover online defamation (Japan: lawyer-fee insurance and personal cyber insurance; elsewhere, legal expenses insurance): The cost of having posts removed and of claiming damages is paid.",
     "(via Gate D) [Recovery][Organization] Cyber or media liability insurance with reputation crisis cover: The cost of a crisis response and lost income after a smear campaign are paid within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "fake_job_scam": {
    "keywords": [
@@ -3573,7 +3595,8 @@
    },
    "key_shields": {
     "Gate A: a carrier's network fails, or cables and base stations are cut by a disaster or accident": [
-     "[Defense][Organization] Two internet lines from different carriers on different routes, with a router that fails over to mobile data (4G or 5G) automatically, and a corporate backup line from a second mobile carrier: When one carrier fails, the office and staff phones switch to the other by themselves, which breaks the chain to Gate B."
+     "[Defense][Organization] Two internet lines from different carriers on different routes, with a router that fails over to mobile data (4G or 5G) automatically, and a corporate backup line from a second mobile carrier: When one carrier fails, the office and staff phones switch to the other by themselves, which breaks the chain to Gate B.",
+     "[Defense][Organization] Satellite internet as a backup line, with a router or SD-WAN that switches to it automatically (e.g. Starlink business plans): when ground cables and base stations are down, the office stays online over a link that uses no ground network nearby, which breaks the chain to Gate B. Limit: it needs power and a clear view of the sky, and speed drops in heavy rain or snow."
     ],
     "Gate B: mobile phones or the internet stop working (starting threat)": [
      "[Recovery][Individual] Emergency roaming between carriers (Japan: JAPAN Roaming since April 2026, free and with no sign-up, giving calls, SMS and slow data on another carrier's network, or emergency calls only; elsewhere, emergency calls on any available network): You can still call for help on another network, which breaks the chain to Gate C1.",
@@ -3585,7 +3608,7 @@
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Business interruption cover that includes loss of telecommunications (an extension to property or cyber insurance where available): Lost income during a long outage is paid within the policy."
    ],
-   "last_checked": "2026-12-06 14:00"
+   "last_checked": "2026-12-13 15:30"
   },
   "volcanic_eruption": {
    "keywords": [
@@ -3908,7 +3931,8 @@
      "[Detection][Organization] Hidden-camera detection sweeps and tamper-evident fittings in toilets and changing rooms, under a contract with a security firm: Hidden cameras are found and removed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: offenders who target people walking alone or who spike drinks": [
-     "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Automatic arrival check (iPhone: Check In; Pixel: Safety Check): if the person does not arrive on time and does not respond, the phone sends their location to chosen family or friends by itself, which breaks the chain to Gate C. Limit: it must be started before setting off, and help comes only as fast as those contacts can act. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: offenders inside an organization (a workplace, school, club or care setting) who use their position or private spaces": [
      "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system, from 25 December 2026; UK: DBS checks; US: state background checks): People with sexual offence records cannot be placed in these roles, which breaks the chain to Gate B.",
@@ -3923,7 +3947,7 @@
     "(via Gate C) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): Public schemes pay for treatment and losses.",
     "(via Gate D) [Recovery][Organization] Employment practices liability and abuse liability insurance: Claims against the organization are paid within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "payment_outage": {
    "keywords": [
@@ -4592,7 +4616,8 @@
      "[Deterrence][Individual] Private social-media accounts with messages from strangers turned off (Instagram and TikTok privacy settings; teen accounts that apply this by default): Strangers cannot collect photos or start private chats, which breaks the chain to Gate B."
     ],
     "Gate A3: someone makes sexual fake images of the person with AI (for example a classmate using a 'nudify' app) and shares them, with no demand for money": [
-     "[Recovery][Individual] Removal requests under the US TAKE IT DOWN Act (covered platforms must remove reported intimate images, real or AI-made, and known identical copies within 48 hours of a valid request; complaints about platforms that fail go to the FTC at TakeItDown.ftc.gov), with hash-blocking through NCMEC's Take It Down for anyone under 18: The fake images are taken down within two days and copies are blocked on participating platforms, which breaks the chain to Gate C2."
+     "[Recovery][Individual] Removal requests under the US TAKE IT DOWN Act (covered platforms must remove reported intimate images, real or AI-made, and known identical copies within 48 hours of a valid request; complaints about platforms that fail go to the FTC at TakeItDown.ftc.gov), with hash-blocking through NCMEC's Take It Down for anyone under 18: The fake images are taken down within two days and copies are blocked on participating platforms, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Hash-blocking of intimate images, real or AI-made, before they are posted (adults: StopNCII.org; under 18: NCMEC's Take It Down): a digital fingerprint of the image is made on the person's own device and shared with participating platforms (Facebook, Instagram, TikTok, Reddit, Bing and others), which block matching uploads, which breaks the chain to Gate C2. Limit: only participating platforms, and an edited copy may not match."
     ],
     "Gate B: the person is threatened with exposure and told to pay (starting threat)": [
      "[Defense][Individual] Hash-blocking of intimate images on participating platforms (adults: StopNCII.org; under 18: NCMEC's Take It Down): A digital fingerprint is made on the person's own device and shared, so matching images are blocked or removed on participating platforms without the images leaving the device, which breaks the chain to Gate C2.",
@@ -4604,7 +4629,7 @@
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
-   "last_checked": "2026-12-12 18:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "home_lifeline_outage": {
    "keywords": [
@@ -4875,7 +4900,8 @@
    },
    "key_shields": {
     "Gate A1: an offer of a loan, debt relief or credit repair that asks for a fee, insurance or a 'first payment' before anything is paid out": [
-     "[Deterrence][Individual] Carrier and phone call filtering that sends robocalls and unknown callers to voicemail or blocks them (US: T-Mobile Scam Shield, Verizon Call Filter, AT&T ActiveArmor; iPhone: Silence Unknown Callers or Call Screening; Android: Call Screen): The scripted calls and voicemails do not reach the person live, which breaks the chain to Gate B. Limit: letters, emails and texts still arrive."
+     "[Deterrence][Individual] Carrier and phone call filtering that sends robocalls and unknown callers to voicemail or blocks them (US: T-Mobile Scam Shield, Verizon Call Filter, AT&T ActiveArmor; iPhone: Silence Unknown Callers or Call Screening; Android: Call Screen): The scripted calls and voicemails do not reach the person live, which breaks the chain to Gate B. Limit: letters, emails and texts still arrive.",
+     "[Detection][Individual] In-call scam detection on the phone (Google Scam Detection: on-device AI listens for scam patterns during a call and warns with sound, vibration and a screen message; Pixel phones in 12 countries including Japan, Galaxy S26 in the US): a scam call that got past call filtering is flagged while it is still going on, which breaks the chain to Gate B. Limit: only on these phones, call detection is off until turned on once, and it can miss a scam that does not follow known patterns. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: news of a prize, lottery win, inheritance, relief check or unclaimed money that can be released only after taxes or fees are paid": [],
     "Gate A3: an offer to sell or rent out a timeshare, 'free' travel vouchers, or an expiring car or home warranty that must be renewed now": [],
@@ -4884,7 +4910,8 @@
      "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas): Loans and credit cannot be opened in the person's name with the details handed over, which breaks the chain to Gate D2."
     ],
     "Gate C1: the person pays and is asked for more": [
-     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate D1. Limit: UK sterling payments only, and the bank decides which payments to hold."
     ],
     "Gate C2: bank and ID details are handed over": []
    },
@@ -4892,7 +4919,7 @@
     "(via Gate D1) [Recovery][Individual] Card dispute rights and reimbursement schemes (US: chargebacks under the Fair Credit Billing Act for card payments; UK: mandatory reimbursement of authorised push payment fraud by the paying bank, up to £85,000, since 7 October 2024; Japan: damage recovery payments from frozen criminal accounts under the Act on Damage Recovery Benefits for Bank Transfer Fraud): Some or all of the money paid can be returned. Gift cards, crypto and cash are rarely recovered.",
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   },
   "fake_demand_notice": {
    "keywords": [
@@ -4930,7 +4957,8 @@
    },
    "key_shields": {
     "Gate A1: a call, voicemail or letter from a 'debt collector', 'process server' or 'law office' says the person owes money and will be sued or arrested unless they pay now": [
-     "[Deterrence][Individual] Carrier and phone call filtering that sends robocalls and unknown callers to voicemail or blocks them (US: T-Mobile Scam Shield, Verizon Call Filter, AT&T ActiveArmor; iPhone: Silence Unknown Callers or Call Screening; Android: Call Screen): The scripted calls and voicemails do not reach the person live, which breaks the chain to Gate B. Limit: letters, emails and texts still arrive."
+     "[Deterrence][Individual] Carrier and phone call filtering that sends robocalls and unknown callers to voicemail or blocks them (US: T-Mobile Scam Shield, Verizon Call Filter, AT&T ActiveArmor; iPhone: Silence Unknown Callers or Call Screening; Android: Call Screen): The scripted calls and voicemails do not reach the person live, which breaks the chain to Gate B. Limit: letters, emails and texts still arrive.",
+     "[Detection][Individual] In-call scam detection on the phone (Google Scam Detection: on-device AI listens for scam patterns during a call and warns with sound, vibration and a screen message; Pixel phones in 12 countries including Japan, Galaxy S26 in the US): a scam call that got past call filtering is flagged while it is still going on, which breaks the chain to Gate B. Limit: only on these phones, call detection is off until turned on once, and it can miss a scam that does not follow known patterns. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: an official-looking letter or email demands a fee or tax (a business registration or annual report fee, property tax, a trademark renewal, a beneficial ownership filing)": [],
     "Gate A3: a website made to look official charges a fee for a government form or application that is free or cheaper on the official site (passports, travel authorisations, vehicle records)": [
@@ -4942,7 +4970,8 @@
      "[Deterrence][Organization] Accounts-payable controls that pay only approved vendors and agencies, matched to a purchase order or a known filing (a vendor master list and three-way matching in the accounting system): A demand from an unknown 'agency' or registry is not paid, which breaks the chain to Gate C1."
     ],
     "Gate C1: the money is paid": [
-     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate D1. Limit: UK sterling payments only, and the bank decides which payments to hold."
     ],
     "Gate C2: an SSN, ID or bank details are confirmed to the caller": []
    },
@@ -4951,7 +4980,7 @@
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered.",
     "(via Gate D1) [Recovery][Organization] Commercial crime insurance with cover for fraudulent invoices or social engineering: The organization's loss from a fake bill or filing fee is paid within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-13 15:30"
   }
  }
 }
