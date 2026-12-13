@@ -2597,7 +2597,12 @@
     "motorcycle accident",
     "my motorbike skidded",
     "scooter crash",
-    "the bike's wheel locked when I braked"
+    "the bike's wheel locked when I braked",
+    "a tree fell on my car",
+    "a tree fell on my car while I was driving",
+    "power lines fell on my car",
+    "driving in high winds",
+    "my car was blown off the road"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2606,13 +2611,14 @@
     "A1: another vehicle enters the person's path (a driver who is distracted, drunk or speeding, or runs a red light) → B (a collision happens: starting threat)",
     "A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed (fatigue, a lapse, a slippery road, or a fault in the vehicle or its driver-assistance software) → B",
     "A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them (at night, at a crossing or junction) → B",
-    "A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend (a sudden stop, a slippery road) → B"
+    "A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend (a sudden stop, a slippery road) → B",
+    "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → B"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) and A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) and A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5 (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2"
    },
    "key_shields": {
     "Gate A1: another vehicle enters the person's path": [
@@ -2630,6 +2636,9 @@
     "Gate A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend": [
      "[Deterrence][Individual] Motorcycle or scooter with ABS or a combined braking system, and cornering ABS or traction control where offered (Japan: required on new models over 50 cc, ABS above 125 cc and ABS or CBS from 51 to 125 cc, for all new bikes since October 2021; EU: ABS on new motorcycles over 125 cc and ABS or CBS on smaller ones since 2016; mopeds of 50 cc or less are not covered): The brakes keep the wheels from locking and share braking between the wheels, so a hard stop does not throw the rider down, which breaks the chain to Gate B."
     ],
+    "Gate A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road": [
+     "[Detection][Individual] Official weather warnings sent to the phone for where the person is (US: Wireless Emergency Alerts and the National Weather Service's high-wind warnings; UK: Met Office warnings in its app; Japan: JMA storm warnings by app or email): The person learns before setting out that dangerous winds are due, which breaks the chain to Gate B."
+    ],
     "Gate B: a collision happens (starting threat)": [
      "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate C1."
     ],
@@ -2644,7 +2653,7 @@
     "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
     "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
    ],
-   "last_checked": "2026-12-12 16:00"
+   "last_checked": "2026-12-13 11:00"
   },
   "bicycle_theft": {
    "keywords": [
@@ -2943,21 +2952,26 @@
     "work vehicle collision",
     "our bus company",
     "our delivery riders' motorcycles",
-    "delivery scooter accident"
+    "delivery scooter accident",
+    "our truck was blown over by the wind",
+    "high winds overturned our lorry",
+    "trailer tipped over in a gust",
+    "high-sided vehicles in strong winds"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: other road users, road works or weather put a company vehicle in danger → B (a company vehicle is in a collision: starting threat)",
+    "A1: other road users, road works or weather put a company vehicle in danger → B (a company vehicle is in a collision or overturns: starting threat)",
     "A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking → B",
-    "A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load → B"
+    "A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load → B",
+    "A4: high winds tip over or push off the road a high-sided truck, trailer, van or bus → B"
    ],
-   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars, vans or delivery motorcycles and scooters, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2 and A3 converge on B (a company vehicle is in a collision: starting threat). B → C1 (people are killed or seriously injured, staff or others: final threat); B → C2 (the organization is held liable: damages, and for licensed operators a suspension order) → D (contracts and licences are lost: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield.",
+   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars, vans or delivery motorcycles and scooters, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2, A3 and A4 (high winds tip over or push off the road a high-sided vehicle) converge on B (a company vehicle is in a collision or overturns: starting threat). B → C1 (people are killed or seriously injured, staff or others: final threat); B → C2 (the organization is held liable: damages, and for licensed operators a suspension order) → D (contracts and licences are lost: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield.",
    "structure": {
     "stop_rule": "Hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction)",
-    "start_threat": "A company vehicle is in a collision",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+    "start_threat": "A company vehicle is in a collision or overturns",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D"
    },
    "key_shields": {
     "Gate A1: other road users, road works or weather put a company vehicle in danger": [
@@ -2974,7 +2988,11 @@
      "[Deterrence][Organization] Maintenance contract or lease with scheduled inspections, and tyre pressure monitoring on every vehicle: Brakes, tyres and lights are serviced on a fixed schedule and a soft tyre is shown at once, which breaks the chain to Gate B.",
      "[Deterrence][Organization] On-board load weighing and fixed load-restraint fittings (anchor rails, straps or nets fitted to the vehicle): An overloaded or unsecured load is shown before departure and cannot shift in transit, which breaks the chain to Gate B."
     ],
-    "Gate B: a company vehicle is in a collision (starting threat)": [
+    "Gate A4: high winds tip over or push off the road a high-sided truck, trailer, van or bus": [
+     "[Deterrence][Organization] Dispatch and route planning that hold or reroute high-sided vehicles when the forecast or measured gusts on the route pass a set limit (fleet management or route-planning systems with weather alerts and wind thresholds per vehicle type and load): Empty or lightly loaded high-sided vehicles do not set out on exposed roads and bridges in winds that can tip them over, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Electronic stability control with roll stability on trucks and tractors (US: required on most new heavy truck tractors under FMVSS No. 136; EU: required on new heavy vehicles): The system brakes and cuts power when the vehicle starts to slide or tip, which breaks the chain to Gate B. Limit: it cannot hold a high-sided vehicle against a very strong side gust."
+    ],
+    "Gate B: a company vehicle is in a collision or overturns (starting threat)": [
      "[Detection][Organization] Telematics with automatic crash notification (eCall in the EU and UK; fleet telematics that call the office and emergency services): Help is sent at once to the place of the crash, even if the driver cannot call, which breaks the chain to Gate C1.",
      "[Defense][Organization] Fleet vehicles chosen for top crash-test ratings (Euro NCAP, IIHS, ANCAP or JNCAP five stars): The vehicle's structure and airbags protect the people inside, which breaks the chain to Gate C1.",
      "[Detection][Organization] Forward- and driver-facing dashcams that upload each event automatically: An exact record of what happened shows who was at fault, so the organization is not held liable for a crash it did not cause, which breaks the chain to Gate C2."
@@ -2985,7 +3003,7 @@
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
     "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
    ],
-   "last_checked": "2026-12-12 16:00"
+   "last_checked": "2026-12-13 11:00"
   },
   "workplace_fire": {
    "keywords": [

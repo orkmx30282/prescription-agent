@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-13 (wind and vehicles: trucks blown over, trees and power lines on cars)
+- Fresh samples after #109 (120 records each, not the samples used to find the gaps): OSHA 112 in scope, 112 covered (100%); BBB 119 in scope, 117 covered (98%); NOAA 44 in scope, 37 covered (84%). Across both NOAA samples, 8 records were wind damage to vehicles on the road; added here.
+- fleet_accident A4: high winds tip over or push off the road a high-sided truck, trailer, van or bus. B now reads 'a company vehicle is in a collision or overturns'. Shields: dispatch and route planning that hold or reroute high-sided vehicles above a set gust limit; electronic stability control with roll stability (US FMVSS No. 136; EU heavy vehicles; limit: cannot hold a vehicle against a very strong side gust).
+- traffic_accident A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road. Shield: official weather warnings sent to the phone (Wireless Emergency Alerts and NWS high-wind warnings, Met Office, JMA). The reply may mention comprehensive car insurance and staying inside a car touched by a fallen power line.
+- Not added: rip currents (one record in each NOAA sample), unordered parcels (brushing) and a fake tow company found by search (one BBB record each).
+- New cases noaa-truck-wind, noaa-tree-car (264 cases).
+
 ## 2026-12-13 (NOAA, OSHA and BBB samples: advance-fee scams, fake demands, slips and lifting at work, lightning, hail)
 - Three new random samples of 120 records each, judged by one AI rater (Claude): NOAA Storm Events 2025 (39 in scope, 29 covered, 74%); OSHA Severe Injury Reports 2025 (113 in scope, 87 covered, 77%); BBB Scam Tracker reports of 2025 (116 in scope, 88 covered, 76%). Gaps filled here.
 - New category advance_fee_scam (individual): A1 loans, debt relief and credit repair that ask for a fee first; A2 prizes, lotteries, inheritances, relief checks and unclaimed money; A3 timeshare, travel-voucher and warranty offers → B (asked to pay up front or hand over bank and ID details) → C1 → D1 / C2 → D2. Shields: carrier and phone call filtering (limit: letters, emails and texts still arrive); low transfer limits and blocking gift-card and crypto purchases; credit freeze; real-time alerts with a trusted contact (FINRA Rule 4512). Worst case: chargebacks, UK APP fraud reimbursement (up to £85,000 since 7 October 2024), Japan's damage recovery payments from frozen accounts; identity theft restoration.
