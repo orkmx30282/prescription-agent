@@ -2354,6 +2354,96 @@
     "home_accident"
    ],
    "case_ja": "消費者白書:脚立・はしごからの転落(重大製品事故)"
+  },
+  {
+   "id": "bbb-advance-loan",
+   "audience": "individual",
+   "input": "A caller says my personal loan is approved but I must first pay a $200 insurance fee by gift card. I worry it is a scam.",
+   "expect": [
+    "advance_fee_scam"
+   ],
+   "case_ja": "米国BBB Scam Tracker:ローンの前払い金詐欺(2025年の標本 #89)"
+  },
+  {
+   "id": "bbb-prize",
+   "audience": "individual",
+   "input": "I got a call saying I won an iPhone and $60,000, and I only have to pay the taxes and fees first.",
+   "expect": [
+    "advance_fee_scam"
+   ],
+   "case_ja": "米国BBB Scam Tracker:当選詐欺(2025年の標本 #106)"
+  },
+  {
+   "id": "bbb-inheritance",
+   "audience": "individual",
+   "input": "My father received a letter saying a distant relative died and left him money, and he has to pay a fee to release it.",
+   "expect": [
+    "advance_fee_scam"
+   ],
+   "case_ja": "米国BBB Scam Tracker:遺産をうたう手紙(2025年の標本 #102)"
+  },
+  {
+   "id": "bbb-fake-debt",
+   "audience": "individual",
+   "input": "A voicemail says I owe a debt and a process server will deliver court papers tomorrow unless I call and pay today. I don't owe anything.",
+   "expect": [
+    "fake_demand_notice"
+   ],
+   "case_ja": "米国BBB Scam Tracker:偽の債権回収・訴訟予告(2025年の標本 #49, #112)"
+  },
+  {
+   "id": "bbb-registration-fee",
+   "audience": "organization",
+   "input": "We received an official-looking letter demanding our annual business registration fee from an agency we have never heard of.",
+   "expect": [
+    "fake_demand_notice"
+   ],
+   "case_ja": "米国BBB Scam Tracker:事業登録料を装う偽の請求書(2025年の標本 #81)"
+  },
+  {
+   "id": "bbb-passport-site",
+   "audience": "individual",
+   "input": "A website I thought was the government passport site charged me $136 for a form that is free.",
+   "expect": [
+    "fake_demand_notice"
+   ],
+   "case_ja": "米国BBB Scam Tracker:公的手続きを装う有料代行サイト(2025年の標本 #8, #66)"
+  },
+  {
+   "id": "osha-slip",
+   "audience": "organization",
+   "input": "Our kitchen staff keep slipping on wet, greasy floors, and one broke a wrist. We also worry about back injuries from lifting heavy boxes.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "米国OSHA重大災害報告:同じ高さでの転倒・人力運搬(2025年の標本)"
+  },
+  {
+   "id": "osha-fryer",
+   "audience": "organization",
+   "input": "A worker in our restaurant was badly burned while emptying hot fryer oil.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "米国OSHA重大災害報告:熱い油によるやけど(2025年の標本)"
+  },
+  {
+   "id": "noaa-lightning",
+   "audience": "individual",
+   "input": "Lightning struck a neighbour's house and it burned down. I worry about lightning setting my house on fire.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "米国NOAA Storm Events:落雷による住宅火災(2025年の標本 #11 など)"
+  },
+  {
+   "id": "noaa-hail",
+   "audience": "individual",
+   "input": "A hailstorm broke the roof of my house last year. I worry about hail and storm damage.",
+   "expect": [
+    "storm_wind"
+   ],
+   "case_ja": "米国NOAA Storm Events:ひょう(2025年の標本 #40)"
   }
  ]
 }

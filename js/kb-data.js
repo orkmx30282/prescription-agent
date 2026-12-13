@@ -1341,13 +1341,16 @@ export const KB = {
     "long power cut in a storm",
     "winter storm",
     "ice storm",
-    "no heating in a power cut"
+    "no heating in a power cut",
+    "hail damage",
+    "hailstorm broke my roof",
+    "hail damaged my house"
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
    "note": "Single type. A hurricane, cyclone or severe wind storm is the only starting point. A (the storm approaches and warnings are issued) → B (people are not yet safe when the wind arrives) → C1 (the wind damages the building) → D1 (debris or collapse injures people); B → C2 (the power is cut for a long time) → D2 (the home becomes dangerously cold, or a generator or heater used indoors poisons people with carbon monoxide). Shields are what residents can install, sign up for or buy. Worst cases: losing the home or being unable to live in it (via C1: home insurance, public disaster assistance); injury or serious harm to health (via D1 and D2: personal accident insurance).",
    "structure": {
-    "stop_rule": "A hurricane, cyclone, tornado or severe storm forms and makes landfall (cannot be controlled)",
+    "stop_rule": "A hurricane, cyclone, tornado or severe storm (including hail) forms and makes landfall (cannot be controlled)",
     "start_threat": "A major storm approaches and wind warnings are issued",
     "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach the residents) → Gate B (residents are not safe when the wind arrives) → Gate C1 (buildings are damaged) → Gate D1 (people are injured by debris or collapse); Gate B → Gate C2 (the power is cut for a long time) → Gate D2 (the home gets dangerously cold or people are poisoned by carbon monoxide)"
    },
@@ -1360,7 +1363,8 @@ export const KB = {
      "[Deterrence][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1."
     ],
     "Gate C1: the wind damages the building": [
-     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gate D1."
+     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gate D1.",
+     "[Deterrence][Individual] Impact-resistant roofing tested to UL 2218 Class 4 (some US states require insurers to give a discount for it): Hail and wind-blown debris do not break the roof covering, so the house stays closed to wind and rain, which breaks the chain to Gate D1."
     ],
     "Gate C2: the power is cut for a long time": [
      "[Deterrence][Individual] Backup power (battery storage or a generator with a transfer switch): Lights, communication and medical devices keep working through an outage, which breaks the chain to Gate D2.",
@@ -1377,7 +1381,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured by debris or collapse in the storm.",
     "(via Gate D2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
    ],
-   "last_checked": "2026-11-28 21:10"
+   "last_checked": "2026-12-13 10:30"
   },
   "storm_flood": {
    "keywords": [
@@ -2205,7 +2209,11 @@ export const KB = {
     "smell of gas in the house",
     "gas explosion",
     "propane leak",
-    "LP gas leak"
+    "LP gas leak",
+    "lightning struck my house",
+    "house fire from lightning",
+    "lightning strike fire",
+    "power surge from lightning"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2214,13 +2222,14 @@ export const KB = {
     "A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
     "A2: a pan of oil on the stove or a heater overheats next to something that burns → B",
     "A3: a fire in a neighbouring home or building spreads toward the home → B",
-    "A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside → B"
+    "A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside → B",
+    "A5: lightning strikes the home or a nearby power or phone line → B"
    ],
-   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) and A4 (gas leaks indoors) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery or electrical worry → A1; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all three. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery or electrical worry → A1; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all three. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
    "structure": {
-    "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, and gas that leaks from pipes, hoses, appliances or a broken gas main",
+    "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, gas that leaks from pipes, hoses, appliances or a broken gas main, and lightning",
     "start_threat": "A fire starts and spreads in the home",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2"
    },
    "key_shields": {
     "Gate A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating)": [
@@ -2241,6 +2250,10 @@ export const KB = {
      "[Detection][Individual] Gas leak alarm fitted at the right height for the gas (Japan: gas leak alarms, near the ceiling for town gas and near the floor for LP gas; US: natural gas or propane detectors listed to UL 1484): The alarm sounds while the gas is still far below an explosive level, so people get out and the supplier is called before anything ignites, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Gas supply that shuts itself off (Japan: microcomputer gas meters and fuse gas taps that stop the flow on an unusual flow, a long flow or strong shaking; US: an excess flow valve on the service line, which utilities must fit on request): Gas stops flowing when a hose comes off or a pipe breaks, which breaks the chain to Gate B."
     ],
+    "Gate A5: lightning strikes the home or a nearby power or phone line": [
+     "[Defense][Individual] Lightning protection system installed to a standard (US: NFPA 780 with UL 96A certification; international: IEC 62305; Japan: JIS A 4201), with air terminals, down conductors and grounding: A direct strike is carried to the ground outside the structure, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Whole-house surge protective device at the main electrical panel (US: UL 1449 Type 1 or Type 2), plus surge protection on phone and cable lines: A surge from a nearby strike is diverted to ground before it can overheat wiring and appliances, which breaks the chain to Gate B."
+    ],
     "Gate B: a fire starts and spreads in the home (starting threat)": [
      "[Detection][Individual] Interconnected smoke alarms in every bedroom and on every level (wireless or hard-wired, with sealed 10-year batteries): When one alarm detects smoke, every alarm sounds, so people anywhere in the home are woken early enough to get out, which breaks the chain to Gate C1.",
      "[Detection][Individual] Professionally monitored smoke and heat detection (e.g. ADT, Ring Alarm Smoke & CO Pro Monitoring, SimpliSafe; Japan: home security from ALSOK or SECOM): When a detector senses smoke or heat, a monitoring center is alerted at once and requests the fire department or sends a responder even if no one is home or awake, which breaks the chain to Gates C1 and C2.",
@@ -2254,7 +2267,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
-   "last_checked": "2026-12-12 10:30"
+   "last_checked": "2026-12-13 10:30"
   },
   "vehicle_fire": {
    "keywords": [
@@ -2857,7 +2870,13 @@ export const KB = {
     "a customer fell on the stairs in our restaurant",
     "a customer slipped on a wet floor in our shop",
     "a chair broke and a customer was hurt at our gym",
-    "visitor injured on our premises"
+    "visitor injured on our premises",
+    "worker slipped on a wet floor",
+    "worker tripped and fell at work",
+    "back injury from lifting at work",
+    "manual handling injuries",
+    "staff burned by hot fryer oil",
+    "hot oil burn in our kitchen"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2869,13 +2888,14 @@ export const KB = {
     "A4: live electrical equipment and wiring → B",
     "A5: harmful chemicals, dust, fumes or gases → B",
     "A6: heat and long working hours → B",
-    "A7: customers or visitors slip, trip or fall on the premises, or are hurt when furniture or fittings break (stairs, wet floors, chairs) → B"
+    "A7: customers or visitors slip, trip or fall on the premises, or are hurt when furniture or fittings break (stairs, wet floors, chairs) → B",
+    "A8: workers slip or trip on the same level, strain their backs lifting, pushing or carrying, or are burned by hot liquids or oil (kitchens, wet floors, heavy loads) → B"
    ],
-   "note": "Multi type. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A7 converge on B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield. A7 covers customers and visitors hurt on the premises of a shop, restaurant, hotel or gym; for C1 with a customer, read 'the customer is killed or permanently disabled', and the worst-case cover is public liability insurance.",
+   "note": "Multi type. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A8 converge on B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield. A7 covers customers and visitors hurt on the premises of a shop, restaurant, hotel or gym; for C1 with a customer, read 'the customer is killed or permanently disabled', and the worst-case cover is public liability insurance.",
    "structure": {
     "stop_rule": "The hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely",
     "start_threat": "A worker, customer or visitor falls, is caught, struck, shocked or exposed",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 → B (starting threat) → C1 / C2 → D"
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
@@ -2905,6 +2925,11 @@ export const KB = {
      "[Defense][Organization] Slip-resistant flooring at entrances, in wet areas and on stairs, with contrasting stair nosings, handrails on both sides and lighting on every step: Customers do not slip, miss a step or fall without something to hold, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Commercial-grade furniture and equipment rated for public use (e.g. contract seating tested to EN 16139 or ANSI/BIFMA X5.1, in place of household furniture): Chairs and fittings do not break under heavy, constant use, which breaks the chain to Gate B."
     ],
+    "Gate A8: workers slip or trip on the same level, strain their backs lifting, pushing or carrying, or are burned by hot liquids or oil (kitchens, wet floors, heavy loads)": [
+     "[Defense][Organization] Slip-resistant flooring in kitchens, wet and greasy areas and loading bays, with drainage and grease traps that keep floors dry, and cable covers and level surfaces in walkways: Workers do not slip or trip on the same level, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Mechanical lifting aids (lift tables, vacuum lifters, hoists, powered pallet trucks and conveyors, and ceiling or mobile patient hoists in care work): Heavy or awkward loads and people are moved by machine, not by a worker's back, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Commercial fryers with built-in oil filtration and draining and automatic basket lifts: Hot oil is filtered and drained inside the fryer instead of being carried or poured by hand, which breaks the chain to Gate B."
+    ],
     "Gate B: a worker, customer or visitor falls, is caught, struck, shocked or exposed (starting threat)": [
      "[Detection][Organization] Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically): A worker who is hurt and cannot call is found at once, which breaks the chain to Gate C1."
     ],
@@ -2915,7 +2940,7 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Damages awarded for a serious workplace accident are paid within the policy, so the organization is not ruined by one claim.",
     "(via Gate C1) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance, shisetsu baisho sekinin hoken): Claims from customers and visitors hurt on the premises are paid within the policy."
    ],
-   "last_checked": "2026-12-12 21:10"
+   "last_checked": "2026-12-13 10:30"
   },
   "care_safety": {
    "keywords": [
@@ -4592,6 +4617,121 @@ export const KB = {
     "(via Gate C) [Recovery][Individual] Legal expense insurance (Japan: personal legal expense cover, often an add-on to car or home insurance): A lawyer's fees for checking and negotiating the claim are paid within the policy; many policies exclude the holder's own intentional acts."
    ],
    "last_checked": "2026-12-12 13:55"
+  },
+  "advance_fee_scam": {
+   "keywords": [
+    "advance fee loan",
+    "loan approved but I have to pay a fee first",
+    "pay insurance before the loan is released",
+    "loan offer I did not apply for",
+    "debt relief scam",
+    "credit repair scam",
+    "you won a prize but must pay fees",
+    "lottery scam",
+    "sweepstakes scam",
+    "unclaimed reward postcard",
+    "inheritance from a distant relative",
+    "unclaimed money letter",
+    "relief check call",
+    "you have money waiting",
+    "timeshare resale scam",
+    "free travel vouchers",
+    "your car warranty is expiring",
+    "home warranty scam"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: an offer of a loan, debt relief or credit repair that asks for a fee, insurance or a 'first payment' before anything is paid out → B (the person is asked to pay up front, by gift card, wire, crypto or a payment app, or to hand over bank and ID details: starting threat)",
+    "A2: news of a prize, lottery win, inheritance, relief check or unclaimed money that can be released only after taxes or fees are paid → B",
+    "A3: an offer to sell or rent out a timeshare, 'free' travel vouchers, or an expiring car or home warranty that must be renewed now → B"
+   ],
+   "note": "Multi type. [Subject] An individual. Advance-fee scams: the person is promised money or a service and must pay first. For fake jobs and paid 'tasks', use fake_job_scam; for investment platforms, use sns_investment_fraud; for callers posing as the bank, police or tax office, use phone_scam; for fake bills and debt-collection threats, use fake_demand_notice. STOP Rule: scammers who promise loans, prizes, inheritances or services in return for fees paid up front (cannot be controlled). Never use 'greed' or 'gullibility' as the STOP Rule. A1, A2 and A3 converge on B (the person is asked to pay up front or to hand over bank and ID details: starting threat). B → C1 (the person pays and is asked for more) → D1 (the money is lost); B → C2 (bank and ID details are handed over) → D2 (accounts and loans are opened in the person's name). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Knowing that real lenders and prize-givers do not charge fees up front, and checking a company's name, depend on people and are not shields. A2 and A3 often arrive by letter or email; Gates A2 and A3 stay empty, and their chains are broken at Gate B. Reporting is not a shield; the reply may add that the FTC (US), Action Fraud (UK) or the consumer hotline 188 (Japan) takes reports.",
+   "structure": {
+    "stop_rule": "Scammers who promise loans, prizes, inheritances or services in return for fees paid up front (cannot be controlled)",
+    "start_threat": "The person is asked to pay up front or to hand over bank and ID details",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: an offer of a loan, debt relief or credit repair that asks for a fee, insurance or a 'first payment' before anything is paid out": [
+     "[Deterrence][Individual] Carrier and phone call filtering that sends robocalls and unknown callers to voicemail or blocks them (US: T-Mobile Scam Shield, Verizon Call Filter, AT&T ActiveArmor; iPhone: Silence Unknown Callers or Call Screening; Android: Call Screen): The scripted calls and voicemails do not reach the person live, which breaks the chain to Gate B. Limit: letters, emails and texts still arrive."
+    ],
+    "Gate A2: news of a prize, lottery win, inheritance, relief check or unclaimed money that can be released only after taxes or fees are paid": [],
+    "Gate A3: an offer to sell or rent out a timeshare, 'free' travel vouchers, or an expiring car or home warranty that must be renewed now": [],
+    "Gate B: the person is asked to pay up front, by gift card, wire, crypto or a payment app, or to hand over bank and ID details (starting threat)": [
+     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: A large 'fee' cannot be paid in a hurry, which breaks the chain to Gate C1.",
+     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas): Loans and credit cannot be opened in the person's name with the details handed over, which breaks the chain to Gate D2."
+    ],
+    "Gate C1: the person pays and is asked for more": [
+     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1."
+    ],
+    "Gate C2: bank and ID details are handed over": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Card dispute rights and reimbursement schemes (US: chargebacks under the Fair Credit Billing Act for card payments; UK: mandatory reimbursement of authorised push payment fraud by the paying bank, up to £85,000, since 7 October 2024; Japan: damage recovery payments from frozen criminal accounts under the Act on Damage Recovery Benefits for Bank Transfer Fraud): Some or all of the money paid can be returned. Gift cards, crypto and cash are rarely recovered.",
+    "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered."
+   ],
+   "last_checked": "2026-12-13 10:30"
+  },
+  "fake_demand_notice": {
+   "keywords": [
+    "fake debt collector",
+    "debt collection scam",
+    "threatened with a lawsuit over a debt I don't owe",
+    "process server scam",
+    "call saying I will be served court papers",
+    "arrest warrant for an unpaid debt",
+    "fake invoice letter",
+    "fake bill in the mail",
+    "business registration fee letter",
+    "annual report fee notice scam",
+    "unpaid property tax letter scam",
+    "fake trademark renewal notice",
+    "beneficial ownership reporting scam",
+    "government lookalike website",
+    "passport application site charged me a fee",
+    "official-looking letter demanding payment",
+    "kakuu seikyu",
+    "fake demand for payment"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: a call, voicemail or letter from a 'debt collector', 'process server' or 'law office' says the person owes money and will be sued or arrested unless they pay now → B (the person or organization believes it owes money and is pressed to pay or to confirm personal details: starting threat)",
+    "A2: an official-looking letter or email demands a fee or tax (a business registration or annual report fee, property tax, a trademark renewal, a beneficial ownership filing) → B",
+    "A3: a website made to look official charges a fee for a government form or application that is free or cheaper on the official site (passports, travel authorisations, vehicle records) → B"
+   ],
+   "note": "Multi type. [Subject] An individual, or an organization that receives fake bills and filing notices; keep their shields apart. Fake demands for payment (in Japan, kakuu seikyu): the person is told they owe something they do not. For texts about unpaid tolls or parcels, use smishing; for callers posing as the bank, police or tax office to move savings, use phone_scam; for emails that change a real supplier's bank details, use bec_fraud; for prizes and loans that need a fee, use advance_fee_scam. STOP Rule: scammers who send fake bills, fake debt-collection threats and official-looking notices, and look-alike sites that charge for free government forms (cannot be controlled). A1, A2 and A3 converge on B (the person or organization believes it owes money and is pressed to pay or to confirm personal details: starting threat). B → C1 (the money is paid) → D1 (the money is lost); B → C2 (an SSN, ID or bank details are confirmed to the caller) → D2 (accounts and loans are opened in the person's name). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Checking a demand with the real agency or court depends on people and is not a shield. Gate A2 stays empty, and its chain is broken at Gate B (for an organization, by accounts-payable controls). In the US, a real debt collector must send a written validation notice and must pause collection while a timely written dispute is checked (FDCPA and Regulation F); the reply may say so.",
+   "structure": {
+    "stop_rule": "Scammers who send fake bills, fake debt-collection threats and official-looking notices, and look-alike sites that charge for free government forms (cannot be controlled)",
+    "start_threat": "The person or organization believes it owes money and is pressed to pay or to confirm personal details",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A1: a call, voicemail or letter from a 'debt collector', 'process server' or 'law office' says the person owes money and will be sued or arrested unless they pay now": [
+     "[Deterrence][Individual] Carrier and phone call filtering that sends robocalls and unknown callers to voicemail or blocks them (US: T-Mobile Scam Shield, Verizon Call Filter, AT&T ActiveArmor; iPhone: Silence Unknown Callers or Call Screening; Android: Call Screen): The scripted calls and voicemails do not reach the person live, which breaks the chain to Gate B. Limit: letters, emails and texts still arrive."
+    ],
+    "Gate A2: an official-looking letter or email demands a fee or tax (a business registration or annual report fee, property tax, a trademark renewal, a beneficial ownership filing)": [],
+    "Gate A3: a website made to look official charges a fee for a government form or application that is free or cheaper on the official site (passports, travel authorisations, vehicle records)": [
+     "[Deterrence][Individual] Ad blocking in the browser (for example uBlock Origin, or the browser's built-in ad blocker) so that paid search ads do not appear above the official government site: The look-alike service sites that buy those ads are not the first link shown, which breaks the chain to Gate B. Limit: look-alike sites can still appear in normal results."
+    ],
+    "Gate B: the person or organization believes it owes money and is pressed to pay or to confirm personal details (starting threat)": [
+     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: A large 'fee' cannot be paid in a hurry, which breaks the chain to Gate C1.",
+     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas): Loans and credit cannot be opened in the person's name with the details handed over, which breaks the chain to Gate D2.",
+     "[Deterrence][Organization] Accounts-payable controls that pay only approved vendors and agencies, matched to a purchase order or a known filing (a vendor master list and three-way matching in the accounting system): A demand from an unknown 'agency' or registry is not paid, which breaks the chain to Gate C1."
+    ],
+    "Gate C1: the money is paid": [
+     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1."
+    ],
+    "Gate C2: an SSN, ID or bank details are confirmed to the caller": []
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Card dispute rights and reimbursement schemes (US: chargebacks under the Fair Credit Billing Act for card payments; UK: mandatory reimbursement of authorised push payment fraud by the paying bank, up to £85,000, since 7 October 2024; Japan: damage recovery payments from frozen criminal accounts under the Act on Damage Recovery Benefits for Bank Transfer Fraud): Some or all of the money paid can be returned. Gift cards, crypto and cash are rarely recovered.",
+    "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered.",
+    "(via Gate D1) [Recovery][Organization] Commercial crime insurance with cover for fraudulent invoices or social engineering: The organization's loss from a fake bill or filing fee is paid within the policy."
+   ],
+   "last_checked": "2026-12-13 10:30"
   }
  }
 };
