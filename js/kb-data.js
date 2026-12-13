@@ -2911,6 +2911,63 @@ export const KB = {
    ],
    "last_checked": "2026-12-13 15:30"
   },
+  "industrial_major_accident": {
+   "keywords": [
+    "chemical plant explosion",
+    "explosion at a factory near my home",
+    "toxic gas leak from a plant",
+    "chemical release from a factory",
+    "runaway reaction",
+    "reactor explosion",
+    "refinery fire",
+    "petrochemical complex accident",
+    "battery storage fire",
+    "grid battery storage facility near my home",
+    "BESS fire",
+    "major industrial accident"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "both",
+   "entry_routes": [
+    "A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination) → B (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat)",
+    "A2: a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose → B",
+    "A3: a large battery energy storage system (BESS) goes into thermal runaway → B"
+   ],
+   "note": "Multi type. [Subject] An organization that runs a chemical plant, refinery, tank farm or large battery storage site, or an individual, household or organization near one; keep their shields apart. For an ordinary fire in a factory, warehouse or office, use workplace_fire; for workers exposed to chemicals in everyday work, use workplace_injury; for slow pollution of water, air or soil, use environmental_pollution; for nuclear plants, use nuclear_accident; for a home battery, use home_fire. Health effects and treatment are medical and are not covered. STOP Rule: hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely). Never use 'careless operators' or 'poor safety culture' as the STOP Rule. A1 (a reaction runs away), A2 (a gas or liquid escapes) and A3 (a battery storage system goes into thermal runaway) converge on B (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat). B → C1 (workers and people nearby are killed or injured: final threat); B → C2 (the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop) → D (lasting losses: for the operator, business bankruptcy or closure; for a household, the cost of repairing or leaving the home). Gates C1 and C2 stay empty, and their chains are broken at Gate B. The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Gates A1, A2 and A3 are the operator's; a resident cannot shield them, so for an individual the shields start at Gate B. Operator rounds, checklists, training and watching the news depend on people and are not shields; automatic trips, relief devices, gas detection with automatic isolation, tested battery systems, explosion control, fixed suppression and official alerts are. For an individual, use the household wording of Gate D and never write bankruptcy.",
+   "structure": {
+    "stop_rule": "Hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely)",
+    "start_threat": "A fire, explosion or toxic cloud breaks out of the plant or storage site",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination)": [
+     "[Defense][Organization] Safety instrumented system designed to IEC 61511 that trips the reaction by itself (high temperature or pressure stops the feed and heating, starts emergency cooling or dumps the batch): the runaway is stopped before the vessel fails, which breaks the chain to Gate B. Limit: it works only if it is designed for the right scenario, tested on schedule and never left bypassed.",
+     "[Defense][Organization] Pressure relief valves and rupture discs sized for the runaway case, venting to a catch tank, scrubber or flare: the vessel does not burst, and its contents are caught instead of released, which breaks the chain to Gate B. Limit: sizing for a runaway is hard, and a relief that vents straight to air can still release a toxic or flammable cloud."
+    ],
+    "Gate A2: a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose": [
+     "[Defense][Organization] Fixed gas detectors linked to remotely operated shut-off valves that close by themselves (emergency isolation, ESD): a leak is cut off within seconds, so only a small amount escapes, which breaks the chain to Gate B. Limit: a break on the wrong side of the valve, such as at a tank car's own valve, is not isolated.",
+     "[Deterrence][Organization] Excess-flow valves and double-walled or jacketed pipes for toxic and flammable gases (e.g. on chlorine and ammonia lines): a ruptured line shuts itself or is held by the outer wall, which breaks the chain to Gate B. Limit: an excess-flow valve does not close on a small leak."
+    ],
+    "Gate A3: a large battery energy storage system (BESS) goes into thermal runaway": [
+     "[Deterrence][Organization] Battery storage system tested to UL 9540A and installed to NFPA 855 or the International Fire Code, with the spacing between units set from the test: a cell's thermal runaway stays within its module or unit and does not spread to the rest, which breaks the chain to Gate B. Limit: the result holds only for the design tested, and older sites built before these codes may not meet them.",
+     "[Defense][Organization] Explosion control for battery enclosures: gas detection that cuts power and starts exhaust ventilation, and deflagration vent panels (NFPA 68 and NFPA 69): flammable gas from failing cells is removed or vented safely, so the enclosure does not explode, which breaks the chain to Gate B. Limit: it does not stop the cells burning; it keeps a fire from becoming an explosion."
+    ],
+    "Gate B: a fire, explosion or toxic cloud breaks out of the plant or storage site (starting threat)": [
+     "[Detection][Both] Official emergency alerts and sirens around the site (Japan: municipal disaster radio and emergency area mail; US: Wireless Emergency Alerts and plant sirens; UK: Emergency Alerts): orders to shelter indoors or leave reach nearby people at once, which breaks the chain to Gate C1. Limit: the alert can come only after the release has been detected. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Fixed water deluge, foam and water curtains on tanks and process units, and blast-resistant control rooms placed away from the hazard: a fire is kept from spreading, a toxic cloud is knocked down, and people inside are shielded from the blast, which breaks the chain to Gates C1 and C2. Limit: a very large vapour cloud explosion can exceed what they were designed for."
+    ],
+    "Gate C1: workers and people nearby are killed or injured": [],
+    "Gate C2: the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance: compensation for workers killed or injured is paid within the scheme and the policy.",
+    "(via Gate D) [Recovery][Organization] Property and business interruption insurance, and third-party and environmental liability insurance (US: pollution legal liability): rebuilding, lost income and claims from neighbours are paid within the policies.",
+    "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: a death or injury is paid out to the family.",
+    "(via Gate D) [Recovery][Individual] Home insurance that covers explosion and fire (Japan: fire insurance, which usually covers rupture and explosion, 破裂・爆発; US: homeowners policies), and compensation claimed from the operator: repairs to the home are paid within the policy, and the operator is liable for the rest."
+   ],
+   "last_checked": "2026-12-13 16:00"
+  },
   "workplace_injury": {
    "keywords": [
     "workplace accident",
