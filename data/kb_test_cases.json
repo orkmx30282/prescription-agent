@@ -2627,6 +2627,16 @@
     "domestic_abuse"
    ],
    "case_ja": "銃を持つ元交際相手からの脅し(米国、DV・新カテゴリ、Rahimi判決)"
+  },
+  {
+   "id": "dv-city-leak",
+   "audience": "individual",
+   "input": "I fled domestic violence and my city office restricts access to my residence record. But I read that city offices mistakenly gave victims' addresses to their abusers. I'm scared my ex-husband will find me.",
+   "expect": [
+    "domestic_abuse",
+    "stalker"
+   ],
+   "case_ja": "DV等支援措置の対象者の住所を自治体が誤って交付・漏洩(さいたま市2026-08、札幌市中央区2026-11)"
   }
  ]
 }
