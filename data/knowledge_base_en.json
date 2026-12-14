@@ -2453,29 +2453,36 @@
     "lightning struck my house",
     "house fire from lightning",
     "lightning strike fire",
-    "power surge from lightning"
+    "power surge from lightning",
+    "home battery fire",
+    "home battery storage catching fire",
+    "solar panel fire",
+    "rooftop solar fire",
+    "battery in the garage catching fire"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
+    "A1: wiring, an appliance or a charging battery, a home battery or a rooftop solar system develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
     "A2: a pan of oil on the stove or a heater overheats next to something that burns → B",
     "A3: a fire in a neighbouring home or building spreads toward the home → B",
     "A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside → B",
     "A5: lightning strikes the home or a nearby power or phone line → B"
    ],
-   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery or electrical worry → A1; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all three. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery, electrical, home battery or solar panel worry → A1; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all three. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
    "structure": {
     "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, gas that leaks from pipes, hoses, appliances or a broken gas main, and lightning",
     "start_threat": "A fire starts and spreads in the home",
     "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2"
    },
    "key_shields": {
-    "Gate A1: wiring, an appliance or a charging battery develops a fault (arcing or overheating)": [
+    "Gate A1: wiring, an appliance or a charging battery, a home battery or a rooftop solar system develops a fault (arcing or overheating)": [
      "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power before it can ignite anything, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Tracking-resistant plugs and outlets (insulated plug pins or outlet covers; plugs and power strips with a built-in thermal cut-off): Dust and moisture around a plug cannot form a conducting path, and the power cuts off if the plug overheats, so a plug left in behind furniture does not start a fire, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B."
+     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Home battery storage certified to a safety standard and installed away from the living space (US: listed to UL 9540, tested to UL 9540A, installed to NFPA 855 and the International Residential Code; international: cells to IEC 62619; Japan: systems to JIS C 4412, cells to JIS C 8715-2): if a cell overheats, the system is built to stop it spreading to the other cells, and the installation rules keep the battery out of bedrooms and living rooms and limit its size in a garage, so a fire cannot reach where people sleep, which breaks the chain to Gate B. Limit: an older or uncertified battery, or one fitted indoors against the rules, does not have this protection.",
+     "[Deterrence][Individual] DC arc-fault protection on a rooftop solar system (US: required by the National Electrical Code, section 690.11, with devices listed to UL 1699B; inverters and module-level electronics with built-in arc detection): an arc in the panel wiring or connectors is detected and the circuit is shut down before it can set the roof alight, which breaks the chain to Gate B."
     ],
     "Gate A2: a pan of oil on the stove or a heater overheats next to something that burns": [
      "[Deterrence][Individual] Cooktop that limits pan temperature (US: electric coil ranges certified to UL 858 since 2019; temperature-sensing burners; Japan: gas hobs with Si sensors on every burner): The burner turns itself down or off when the pan nears the temperature at which oil ignites, so a forgotten pan does not catch fire, which breaks the chain to Gate B.",
@@ -2509,7 +2516,7 @@
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-14 21:30"
   },
   "vehicle_fire": {
    "keywords": [
@@ -2929,7 +2936,13 @@
     "the Suez Canal is blocked",
     "shipping costs and delays from route closures",
     "a cyberattack on our supplier stopped our factories",
-    "a port was stopped by ransomware"
+    "a port was stopped by ransomware",
+    "a war cuts off our supplier country",
+    "sanctions stop our imports",
+    "export controls stop a key part we import",
+    "our overseas plant is in a conflict zone",
+    "geopolitical risk to our supply chain",
+    "a trade embargo stops our exports"
    ],
    "stop_rule_type": "multi",
    "max_depth": "E",
@@ -2938,13 +2951,14 @@
     "A1: strong shaking from an earthquake hits the site → B (buildings, equipment, stock or IT are damaged: starting threat)",
     "A2: a flood, storm surge, landslide or typhoon-force wind hits the site → B",
     "A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged → C2 (operations stop)",
-    "A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier is stopped by a cyberattack, or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)"
+    "A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier is stopped by a cyberattack, or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)",
+    "A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict, with no disaster at the site or its suppliers → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, and worldwide shortages of parts far from the site (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier stopped by a cyberattack, or parts shortages (for example semiconductors) with no disaster named. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier stopped by a cyberattack, or parts shortages (for example semiconductors) with no disaster named. A5 for wars, sanctions, export controls, embargoes or an overseas site in a conflict zone. For prices that rise because of tariffs or currency moves, use business_cost_rise. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
-    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports and key suppliers stopped by strikes or cyberattacks, and worldwide shortages of parts (cannot be controlled)",
+    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports and key suppliers stopped by strikes or cyberattacks, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 → C2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 → C2"
    },
    "key_shields": {
     "Gate A1: strong shaking from an earthquake hits the site": [
@@ -2967,6 +2981,10 @@
      "[Deterrence][Organization] Contracts for a second shipping route and mode arranged in advance (a second forwarder using other ports, rail or air freight for urgent parts): When a sea route or port is closed or a port's systems are down, goods move another way, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
+    "Gate A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict": [
+     "[Deterrence][Organization] Key parts and materials qualified from suppliers in more than one country or trading bloc, with the second source approved and under contract: when a war, sanctions or export controls cut off one country, deliveries continue from the other, which breaks the chain to Gate C2. Limit: a second source in another country usually costs more and must be kept qualified.",
+     "[Detection][Organization] Supply-chain risk monitoring that maps suppliers below the first tier and alerts on conflicts, new sanctions and export-control listings (e.g. Resilinc, Everstream Analytics, Interos): the organization learns which parts depend on the affected country while there is still stock, so it can switch to another source, which breaks the chain to Gate C2. Limit: it covers only the suppliers mapped into the service. The final decision and action rest with whoever receives the alert."
+    ],
     "Gate B: buildings, equipment, stock or IT are damaged (starting threat)": [
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2."
@@ -2980,9 +2998,10 @@
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Employer's liability and workers' compensation insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt at work are paid.",
     "(via Gate E) [Recovery][Organization] Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies): Repairs and lost income are paid, so the organization can reopen.",
-    "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed."
+    "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed.",
+    "(via Gate E) [Recovery][Organization] Political risk and trade insurance (Japan: NEXI overseas investment insurance and trade insurance; US: DFC political risk insurance; World Bank Group: MIGA guarantees): losses are paid when an overseas site is destroyed by war or confiscated, or when an export cannot be delivered or paid for because of war or an import ban, so the organization can keep going. Limit: cover depends on the country, the contract and the policy, and a war already under way may be excluded."
    ],
-   "last_checked": "2026-12-13 15:30"
+   "last_checked": "2026-12-14 21:30"
   },
   "fleet_accident": {
    "keywords": [
@@ -4587,7 +4606,7 @@
     "A2: a payment problem locks the account (a declined card, an unpaid subscription or a chargeback) → B (the account is suspended, locked or deleted: starting threat)",
     "A3: the account is deleted for inactivity (for example, Google may delete a personal account that has not been used for two years) → B (the account is suspended, locked or deleted: starting threat)"
    ],
-   "note": "Single type. [Subject] An individual whose mail, photos, files, purchases and sign-ins depend on one big account (Google, Apple, Microsoft). For an attacker taking over the account, use account_takeover; for an organization's cloud service going down, use service_outage. STOP Rule: the provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled). A1 (automated flagging), A2 (a payment problem) or A3 (deletion for inactivity) → B (the account is suspended, locked or deleted: starting threat) → C1 (mail, photos, documents and purchases in the account cannot be reached) → D1 (the data is lost for good) / C2 (sign-ins and password resets for other services that rely on this account or its address stop working) → D2 (the person is locked out of banking, work or other services). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Gates A1 and A3 are left empty on purpose: the provider's decision cannot be blocked, and signing in regularly or 'following the rules' depends on the person and is not a shield. Draw only the routes the worry describes: A1 for a ban or suspension, A2 for a payment problem, A3 for an unused account; A1 if it names none. After B, draw C1 and C2 unless the worry names only one.",
+   "note": "Single type. [Subject] An individual whose mail, photos, files, purchases and sign-ins depend on one big account (Google, Apple, Microsoft). For an attacker taking over the account, use account_takeover; for what happens to accounts when their holder dies, use digital_legacy; for an organization's cloud service going down, use service_outage. STOP Rule: the provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled). A1 (automated flagging), A2 (a payment problem) or A3 (deletion for inactivity) → B (the account is suspended, locked or deleted: starting threat) → C1 (mail, photos, documents and purchases in the account cannot be reached) → D1 (the data is lost for good) / C2 (sign-ins and password resets for other services that rely on this account or its address stop working) → D2 (the person is locked out of banking, work or other services). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Gates A1 and A3 are left empty on purpose: the provider's decision cannot be blocked, and signing in regularly or 'following the rules' depends on the person and is not a shield. Draw only the routes the worry describes: A1 for a ban or suspension, A2 for a payment problem, A3 for an unused account; A1 if it names none. After B, draw C1 and C2 unless the worry names only one.",
    "structure": {
     "stop_rule": "The provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled)",
     "start_threat": "The account is suspended, locked or deleted",
@@ -5127,6 +5146,53 @@
     "(via Gate D2) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance): damage to neighbouring units or tenants is paid by the insurer."
    ],
    "last_checked": "2026-12-13 16:30"
+  },
+  "digital_legacy": {
+   "keywords": [
+    "what happens to my accounts when I die",
+    "my family can't get into my phone if I die",
+    "digital legacy",
+    "digital inheritance",
+    "my father died and we can't access his email",
+    "can't find my late mother's online bank accounts",
+    "photos lost after a death in the family",
+    "passwords after death",
+    "legacy contact",
+    "online accounts of someone who died"
+   ],
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: the account holder dies or suddenly becomes unable to manage their own affairs → B (nobody else can get into the holder's phone, accounts or password manager: starting threat)"
+   ],
+   "note": "Single type. [Subject] An individual who worries what will happen to their phone, online accounts, photos and online money when they die, or a family member dealing with a death. For an account suspended or deleted while its holder is alive, use account_suspension; for an attacker taking over an account, use account_takeover; for crypto lost through a hack or a lost key, use crypto_asset_loss. STOP Rule: the account holder's death or sudden incapacity, and providers' rules that open an account only to its holder (cannot be controlled). A → B (nobody else can get into the holder's phone, accounts or password manager: starting threat) → C1 (photos, mail and files cannot be reached and are deleted when the account goes inactive) → D1 (the data is lost for good) / C2 (online-only bank, brokerage and payment accounts are not found or cannot be claimed) → D2 (the family loses money that was the holder's). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Gate A stays empty on purpose: a death cannot be prevented. Gates D1 and D2 stay empty. The shields at Gates B, C1 and C2 are set up once by the holder while alive; if the holder has died without setting them up, say so plainly and mention the providers' request processes for families (Google, Apple, Microsoft, Meta) in the reply, outside the map, since they are not shields. Writing passwords on paper, telling the family and 'keeping a list up to date' depend on people and are not shields. After B, draw C1 and C2 unless the worry names only one. This gives no legal or tax advice on inheritance.",
+   "structure": {
+    "stop_rule": "The account holder's death or sudden incapacity, and providers' rules that open an account only to its holder (cannot be controlled)",
+    "start_threat": "Nobody else can get into the holder's phone, accounts or password manager",
+    "threat_chain": "A → B (starting threat) → C1 → D1 / C2 → D2"
+   },
+   "key_shields": {
+    "Gate A: the account holder dies or suddenly becomes unable to manage their own affairs": [],
+    "Gate B: nobody else can get into the holder's phone, accounts or password manager (starting threat)": [
+     "[Recovery][Individual] Google Inactive Account Manager (trusted contacts receive chosen data after a set period of inactivity): after the period the holder chooses (3 to 18 months without use), Google tells up to 10 trusted contacts and lets them download the data the holder picked, which breaks the chain to Gate C1. Limit: the contacts wait until the period ends.",
+     "[Recovery][Individual] Apple Legacy Contact (iOS 15.2 or later; up to five people get an access key): with the key and a death certificate, a legacy contact can get the photos, messages, notes and files stored in the holder's iCloud, which breaks the chain to Gate C1. Limit: passwords in iCloud Keychain and purchased films, music and books are not included.",
+     "[Recovery][Individual] Emergency access in a password manager (e.g. Bitwarden Emergency Access, Keeper Emergency Access): a trusted person asks for access, and if the holder does not refuse within the waiting time the holder set, the person can open the vault with every saved login, which breaks the chain to Gates C1 and C2. Limit: it covers only the logins kept in the password manager."
+    ],
+    "Gate C1: photos, mail and files cannot be reached and are deleted when the account goes inactive": [
+     "[Defense][Individual] A shared family photo library that new photos go into automatically (iCloud Shared Photo Library; Google Photos partner sharing): photos are already in a library the family can open on their own devices, so they are kept when the holder's account is closed, which breaks the chain to Gate D1. Limit: covers photos and videos only."
+    ],
+    "Gate C2: online-only bank, brokerage and payment accounts are not found or cannot be claimed": [
+     "[Recovery][Individual] Payable-on-death and transfer-on-death beneficiaries named on bank and brokerage accounts (US: POD designations on bank accounts and TOD registration on brokerage accounts): the named person claims the account with a death certificate, without waiting for probate, which breaks the chain to Gate D2. Limit: mainly in the US; Japanese bank accounts have no such designation.",
+     "[Recovery][Individual] A will kept by a public office, listing the online accounts (Japan: the Legal Affairs Bureau's safekeeping of handwritten wills, which can notify a person the holder names after the death, and notarial wills; US: a will or revocable trust that names a fiduciary for digital assets, which most states recognise under the Revised Uniform Fiduciary Access to Digital Assets Act): the family learns which accounts exist and who may claim them, which breaks the chain to Gate D2. Limit: accounts opened after the will was made are not listed."
+    ],
+    "Gate D1: the data is lost for good": [],
+    "Gate D2: the family loses money that was the holder's": []
+   },
+   "worst_case_shields": [
+    "(via Gate D2) [Recovery][Individual] Public unclaimed-property schemes (US: state unclaimed property programmes, searchable at MissingMoney.com; Japan: dormant deposits moved to the Deposit Insurance Corporation can still be withdrawn by the heirs at the bank): money from forgotten accounts is held, not lost, and heirs can claim it later."
+   ],
+   "last_checked": "2026-12-14 21:30"
   }
  }
 }
