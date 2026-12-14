@@ -74,11 +74,13 @@ export class PrescriptionRules {
     return {
       count: PrescriptionRules.categoryIds().length,
       notCovered: "A person's own medical and health worries (illness, symptoms, treatment of an illness or injury, medication) are not covered. Preventing accidents at home or on the road is covered, and so is a hospital's or care home's safety management as an organization (medication errors, device failures, falls).",
+      // Only what is needed to pick a category: get_category returns each starting point in full
+      // with the gate it leads to. The runtime refuses any action result over 65,536 characters,
+      // so the list keeps each starting point up to its arrow and leaves out the check date.
       categories: Object.entries(KB.categories).map(([id, data]) => ({
         id: id,
         keywords: data.keywords || [],
-        startingPoints: data.entry_routes || [],
-        lastChecked: data.last_checked || "",
+        startingPoints: (data.entry_routes || []).map((route) => String(route).split(" → ")[0]),
       })),
     };
   }
