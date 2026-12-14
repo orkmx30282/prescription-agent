@@ -5,7 +5,7 @@ Peace of Mind" method of Omiya and Mizota (Risk Management Today, 2026). A visit
 describes an everyday worry; the assistant traces the chain from the root cause (STOP
 Rule) to the worst case and draws a prescription with shields at each gate. Every shield is
 a system, a public program or a setting, never "be careful". It runs in the visitor's
-browser on the visitor's own LLM key. The knowledge base covers 89 categories of worries from
+browser on the visitor's own LLM key. The knowledge base covers 90 categories of worries from
 individuals and organizations. A person's own medical and health worries are not covered;
 an organization's safety management, hospitals' included, is.
 
@@ -51,7 +51,7 @@ agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page
 - `data/knowledge_base_en.json`: the knowledge base. After changing it, run `node tools/build_kb.mjs`
 - `data/shield_catalogue.json`: the shield catalogue (72 general shields)
 - `tools/check_kb.mjs`: lists what in the knowledge base is due for review and structure problems such as shield names over the 400-character limit of the map (writes `data/kb_review.md`)
-- `data/kb_test_cases.json`: 279 test worries, each with the category it should reach; `tools/run_kb_tests.mjs` runs them through the agent network on a real model (your OpenRouter key in the environment variable `OPENROUTER_API_KEY`) and writes `tools/out/kb_test_results.md`, with every tool call of a failed case in `kb_test_details.txt`
+- `data/kb_test_cases.json`: 282 test worries, each with the category it should reach; `tools/run_kb_tests.mjs` runs them through the agent network on a real model (your OpenRouter key in the environment variable `OPENROUTER_API_KEY`) and writes `tools/out/kb_test_results.md`, with every tool call of a failed case in `kb_test_details.txt`
 - `prescription_map.hocon`: source of the network. Build: `node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json`
 - Generated, do not edit: `prescription_map.network.json`, `agent-mcp.json`, `.well-known/` (copied to `well-known/`, which `_redirects` serves at `/.well-known/` because Netlify leaves dot folders out of a manual deploy; a test checks the copies match), `bridge/action-bridge.html`, `bridge/agent-manifest.json`
 - `runtime/`: the agentify-website skill's browser runtime, unchanged
@@ -71,7 +71,7 @@ official sources, with the source and check date recorded for each.
     node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json --check
     node --test "tests/*.test.mjs"
 
-End-to-end, on a real model (about 4 US dollars for all 279 cases on Gemma 4 31B):
+End-to-end, on a real model (about 4 US dollars for all 282 cases on Gemma 4 31B):
 
     node tools/run_kb_tests.mjs                  # all cases
     node tools/run_kb_tests.mjs --only 9-2,ai-1  # chosen cases

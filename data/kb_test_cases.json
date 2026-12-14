@@ -2599,6 +2599,34 @@
     "overseas_crisis"
    ],
    "case_ja": "留学中の子どもが現地の大地震・テロに巻き込まれる不安(海外渡航中の危険・新カテゴリ)"
+  },
+  {
+   "id": "dv-control",
+   "audience": "individual",
+   "input": "My husband hits me when he drinks, controls all our money and checks my phone. I'm afraid it will get worse.",
+   "expect": [
+    "domestic_abuse"
+   ],
+   "case_ja": "夫の暴力・経済的支配・スマホの監視(DV・新カテゴリ)"
+  },
+  {
+   "id": "dv-new-address",
+   "audience": "individual",
+   "input": "I left my abusive partner and moved to a new flat. I'm terrified he will find my new address and come after me.",
+   "expect": [
+    "domestic_abuse",
+    "stalker"
+   ],
+   "case_ja": "別居後に元パートナーに新住所を知られる不安(DV・新カテゴリ、ストーカーも可)"
+  },
+  {
+   "id": "dv-guns-us",
+   "audience": "individual",
+   "input": "My ex-boyfriend in Texas has threatened me and he owns several guns. I'm scared he will hurt me.",
+   "expect": [
+    "domestic_abuse"
+   ],
+   "case_ja": "銃を持つ元交際相手からの脅し(米国、DV・新カテゴリ、Rahimi判決)"
   }
  ]
 }
