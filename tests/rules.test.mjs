@@ -42,6 +42,23 @@ test("the list has the 89 non-medical worries and no medical ones", () => {
   assert.ok(ids.includes("phone_scam") && ids.includes("service_breach"));
 });
 
+test("every knowledge-base read stays well under the runtime's 65,536-character limit for an action result", () => {
+  // The runtime (runtime/actions.js) refuses larger results, and a refused list_categories leaves
+  // the model unable to see any category, so every worry is drawn as unregistered. Keep a margin
+  // of about 5,000 characters so that adding a category is caught here, not on the live site.
+  const limit = 60000;
+  const size = (value) => JSON.stringify(value).length;
+  assert.ok(size(PrescriptionRules.listCategories()) < limit, `list_categories has ${size(PrescriptionRules.listCategories())} characters.`);
+  assert.ok(size(PrescriptionRules.getAxioms()) < limit);
+  assert.ok(size(PrescriptionRules.getCatalogue()) < limit);
+  for (const entry of PrescriptionRules.listCategories().categories) {
+    assert.ok(size(PrescriptionRules.getCategory(entry.id)) < limit, `${entry.id} is too large.`);
+  }
+  const entry = PrescriptionRules.listCategories().categories.find((item) => item.id === "belongings_theft");
+  assert.ok(entry.startingPoints.every((point) => !point.includes("→")), "the list keeps starting points up to their arrow.");
+  assert.ok(PrescriptionRules.getCategory("belongings_theft").entry_routes.some((route) => route.includes("→")), "get_category keeps the full routes.");
+});
+
 test("get_category returns the knowledge base entry and refuses an unknown id", () => {
   const entry = PrescriptionRules.getCategory("phone_scam");
   assert.equal(entry.ok, true);
