@@ -907,7 +907,7 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. The perpetrator's stalking is the STOP Rule. Place physical and technical detection upstream. A (location is tracked) → B1 (home or workplace identified) / B2 (contact and threats) → C (routines learned) → D (physical or psychological harm). Trackers are also hidden in gifts: a stuffed toy or a present sent as a fake prize or through family (Mito, 2025: a tag in a toy sent to the victim's parents' home in a theme park's name led the offender to her flat). Phone alerts find Bluetooth tags only, not GPS trackers that use the mobile network. In the reply, say that unexpected gifts and prizes, including ones sent to family, can hide trackers, and name the ways to check: a manual scan for Bluetooth tags (the phone's tracker scan or a scanning app); an RF detector, which only catches a GPS tracker while it is transmitting, so one that reports every few minutes or hours can be missed; feeling the seams, or having the item X-rayed or opened, which is the surest way because a GPS tracker needs a board, a SIM card, an antenna and a battery; and talking to the police, who can check the item. These are actions, not shields.",
+   "note": "Single type. Following, tracking and unwanted contact stay here, including by an ex-partner. For violence or control within a relationship or a household (hitting, threats at home, control of money or the phone), or violence by an ex-partner after separating, use domestic_abuse. The perpetrator's stalking is the STOP Rule. Place physical and technical detection upstream. A (location is tracked) → B1 (home or workplace identified) / B2 (contact and threats) → C (routines learned) → D (physical or psychological harm). Trackers are also hidden in gifts: a stuffed toy or a present sent as a fake prize or through family (Mito, 2025: a tag in a toy sent to the victim's parents' home in a theme park's name led the offender to her flat). Phone alerts find Bluetooth tags only, not GPS trackers that use the mobile network. In the reply, say that unexpected gifts and prizes, including ones sent to family, can hide trackers, and name the ways to check: a manual scan for Bluetooth tags (the phone's tracker scan or a scanning app); an RF detector, which only catches a GPS tracker while it is transmitting, so one that reports every few minutes or hours can be missed; feeling the seams, or having the item X-rayed or opened, which is the surest way because a GPS tracker needs a board, a SIM card, an antenna and a battery; and talking to the police, who can check the item. These are actions, not shields.",
    "structure": {
     "stop_rule": "The perpetrator starts stalking (cannot be controlled)",
     "start_threat": "Being followed repeatedly"
@@ -5247,6 +5247,58 @@
     "(via Gate D) [Recovery][Organization] Business travel accident and kidnap and ransom insurance (with crisis response consultants): compensation for staff hurt or killed on business, and specialist help and costs if staff are detained or kidnapped, are covered within the policy."
    ],
    "last_checked": "2026-12-14 22:30"
+  },
+  "domestic_abuse": {
+   "keywords": [
+    "domestic violence",
+    "domestic abuse",
+    "my husband hits me",
+    "my partner hits me",
+    "my wife is violent",
+    "abusive relationship",
+    "coercive control",
+    "my partner controls all the money",
+    "my partner checks my phone and tracks me",
+    "protection order",
+    "restraining order",
+    "my abusive partner has guns",
+    "DV",
+    "my abusive ex might find my new address"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a partner, ex-partner or family member uses violence, threats or coercive control → B (the abuse is repeated and grows worse: starting threat)",
+    "A2: the abuser controls the person's money, phone, accounts or location → B"
+   ],
+   "note": "Multi type. [Subject] An individual abused, or afraid of being abused, by a partner, an ex-partner or a family member, of any sex. For being followed, tracked or contacted again and again, including by an ex-partner, with no violence or control at home named, use stalker; for abuse of a child, use child_safety; for a sexual offence by a stranger, use sexual_offence. STOP Rule: a partner, ex-partner or family member who chooses to use violence, threats or control (cannot be controlled). Never use the victim's behaviour, words, drinking or decision to stay as the STOP Rule, and never list 'leave the relationship', 'avoid arguments' or 'keep the peace' as shields: the abuse is the abuser's choice, and leaving can be the most dangerous time. A1 (violence, threats or coercive control) and A2 (control of money, the phone, accounts or location) converge on B (the abuse is repeated and grows worse: starting threat). B → C1 (the person cannot get away safely) → D (the person is seriously hurt or killed: final threat); B → C2 (after separating, the abuser finds the person's new address or keeps coming after them) → D. The worst case is D; state '(via Gate D)'. Gate A1 stays empty on purpose. Safety plans made with an advocate, shelters and helplines are actions and services, not shields: name them in the reply, outside the map (US: National Domestic Violence Hotline 1-800-799-7233; England: National Domestic Abuse Helpline 0808 2000 247; Australia: 1800RESPECT, 1800 737 732; Japan: DV Soudan Plus 0120-279-889), and say to call the emergency number (911, 999, 000, 110) in danger. Draw A2 when the worry names money, the phone, accounts or tracking; draw C2 when the worry is about being found after leaving.",
+   "structure": {
+    "stop_rule": "A partner, ex-partner or family member who chooses to use violence, threats or control (cannot be controlled)",
+    "start_threat": "The abuse is repeated and grows worse",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D / C2 → D"
+   },
+   "key_shields": {
+    "Gate A1: a partner, ex-partner or family member uses violence, threats or coercive control": [],
+    "Gate A2: the abuser controls the person's money, phone, accounts or location": [
+     "[Deterrence][Individual] Emergency reset of location and account sharing on the phone (iPhone: Safety Check and Emergency Reset; Android: safety checkup and Find Hub sharing settings): in one step all location sharing, shared accounts and access from other devices are stopped and the passcode is changed, so the abuser can no longer watch the phone or follow its location, which breaks the chain to Gate B. Limit: a separate tracker or a family plan in the abuser's name can still give the location away."
+    ],
+    "Gate B: the abuse is repeated and grows worse (starting threat)": [
+     "[Defense][Individual] Court protection order that bans contact and can make the abuser leave the home (Japan: protection orders under the Act on the Prevention of Spousal Violence; US: civil protective or restraining orders; England and Wales: Domestic Abuse Protection Orders and non-molestation orders; Australia: apprehended violence orders or intervention orders): the abuser is ordered to stay away and to stop contact, and a breach is a crime the police act on, which breaks the chain to Gates C1 and C2. In Japan the approach ban was lengthened to one year and penalties for breaches raised in April 2024; in England and Wales, Domestic Abuse Protection Orders became available nationwide on 25 November 2026. Limit: an order is only as strong as its enforcement, and the period after it is served can be dangerous.",
+     "[Defense][Individual] Firearm ban that comes with a protection order (US: federal law bars anyone under a qualifying domestic violence restraining order from having guns, upheld by the Supreme Court in United States v. Rahimi in 2024, and many states require the guns to be surrendered): the abuser must give up guns and cannot buy one through a background check, which breaks the chain to Gate D. Limit: it depends on the order being entered in the background check system and on surrender being enforced."
+    ],
+    "Gate C1: the person cannot get away safely": [
+     "[Detection][Individual] Phone emergency SOS set up in advance, with emergency contacts (pressing the side button several times calls the emergency number and sends the location to chosen contacts; iPhone and Android): help is called and the location shared in seconds, even when the person cannot speak, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C2: after separating, the abuser finds the person's new address or keeps coming after them": [
+     "[Deterrence][Individual] Address protection for victims (Japan: the DV support measures that stop the abuser from getting the victim's residence record and family register attachments; US: state address confidentiality programs that give a substitute address; UK: anonymous registration on the electoral register): official records no longer reveal the new address, which breaks the chain to Gate D. Limit: the address can still be found through friends, social media or a tracker, and clerical errors at city offices have handed protected addresses to abusers (in Japan, Saitama City in August 2026 and Sapporo's Chuo Ward in November 2026).",
+     "[Detection][Individual] Court-ordered GPS monitoring of the abuser with a victim alert (e.g. SCRAM Ally, state victim notification programs in the US): the victim's phone is warned when the abuser comes within a set distance, and the monitoring center calls the police, which breaks the chain to Gate D. Limit: only where a court orders it."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): public schemes pay for treatment, lost income and, after a death, the family's costs."
+   ],
+   "last_checked": "2026-12-14 23:30"
   }
  }
 }
