@@ -2518,6 +2518,51 @@
     "industrial_major_accident"
    ],
    "case_ja": "化学工場のバッチ反応の暴走・反応器の爆発(工場などの大事故・新カテゴリ)"
+  },
+  {
+   "id": "geo-sanctions",
+   "audience": "organization",
+   "input": "Most of the key components for our products come from one country. I worry a war or new sanctions will cut off our supply and stop our production.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "戦争・制裁で調達国からの部品供給が止まる不安(地政学リスク・business_disasterのGate A5)"
+  },
+  {
+   "id": "geo-export-control",
+   "audience": "organization",
+   "input": "We import advanced chips for our equipment. I worry new export controls will stop those chips from reaching us.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "輸出規制で半導体の輸入が止まる不安(地政学リスク・business_disasterのGate A5)"
+  },
+  {
+   "id": "legacy-own",
+   "audience": "individual",
+   "input": "If I die suddenly, my family won't be able to get into my phone, my Google account or my photos. How can I make sure they can?",
+   "expect": [
+    "digital_legacy"
+   ],
+   "case_ja": "自分が急に亡くなったら家族がスマホ・アカウント・写真に入れない不安(デジタル遺産・新カテゴリ)"
+  },
+  {
+   "id": "legacy-parent",
+   "audience": "individual",
+   "input": "My elderly father keeps his savings in online-only bank and brokerage accounts. I worry that when he dies we won't even know which accounts he has.",
+   "expect": [
+    "digital_legacy"
+   ],
+   "case_ja": "親のネット銀行・ネット証券の口座が死後に見つからない不安(デジタル遺産・新カテゴリ)"
+  },
+  {
+   "id": "home-battery",
+   "audience": "individual",
+   "input": "We are putting a home battery in our garage along with solar panels on the roof. I worry the battery or the panels could catch fire.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "家庭用蓄電池・屋根の太陽光の火災への不安(住宅火災のGate A1)"
   }
  ]
 }
