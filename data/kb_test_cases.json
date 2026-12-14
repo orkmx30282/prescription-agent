@@ -2637,6 +2637,33 @@
     "stalker"
    ],
    "case_ja": "DV等支援措置の対象者の住所を自治体が誤って交付・漏洩(さいたま市2026-08、札幌市中央区2026-11)"
+  },
+  {
+   "id": "8-5",
+   "audience": "organization",
+   "input": "We just learned that one of our customers may be a front company for an organized crime group. We worry about what happens if we keep trading with them.",
+   "expect": [
+    "antisocial_dealings"
+   ],
+   "case_ja": "取引先が反社会的勢力の企業舎弟かもしれない(暴力団排除条例、組織犯罪・組織側)"
+  },
+  {
+   "id": "sanctions-buyer",
+   "audience": "organization",
+   "input": "We export machine parts. I worry that one of our overseas buyers is on a sanctions list and we will break the law without knowing it.",
+   "expect": [
+    "antisocial_dealings"
+   ],
+   "case_ja": "海外の買い手が制裁リストに載っている恐れ(OFAC・OFSI、組織犯罪・組織側)"
+  },
+  {
+   "id": "protection-money",
+   "audience": "organization",
+   "input": "Men claiming to be from a gang came to our bar and demanded monthly protection money.",
+   "expect": [
+    "antisocial_dealings"
+   ],
+   "case_ja": "店にみかじめ料を要求された(暴力団排除条例で支払いも禁止、組織犯罪・組織側)"
   }
  ]
 }

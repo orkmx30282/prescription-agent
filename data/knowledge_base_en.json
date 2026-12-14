@@ -2964,7 +2964,7 @@
     "A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier is stopped by a cyberattack, or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)",
     "A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict, with no disaster at the site or its suppliers → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier stopped by a cyberattack, or parts shortages (for example semiconductors) with no disaster named. A5 for wars, sanctions, export controls, embargoes or an overseas site in a conflict zone. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier stopped by a cyberattack, or parts shortages (for example semiconductors) with no disaster named. A5 for wars, sanctions, export controls, embargoes or an overseas site in a conflict zone. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
     "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports and key suppliers stopped by strikes or cyberattacks, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
@@ -5299,6 +5299,47 @@
     "(via Gate D) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): public schemes pay for treatment, lost income and, after a death, the family's costs."
    ],
    "last_checked": "2026-12-14 23:30"
+  },
+  "antisocial_dealings": {
+   "keywords": [
+    "front company of organized crime",
+    "doing business with the yakuza",
+    "antisocial forces check",
+    "our customer may be linked to organized crime",
+    "sanctions screening",
+    "a buyer on a sanctions list",
+    "OFAC sanctions violation",
+    "protection money demanded from our shop",
+    "organized crime extorting our business",
+    "money laundering through our company"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: a front company of organized crime or a sanctioned party becomes a customer, supplier, partner or investor → B (the organization is dealing with or paying a criminal or sanctioned party: starting threat)",
+    "A2: an organized crime group demands protection money or tries to extort the organization → B"
+   ],
+   "note": "Multi type. [Subject] An organization (a company, a shop, a non-profit) that worries about dealing with organized crime or sanctioned parties, or about being extorted by them. For an individual recruited to move money, use money_mule; for supplies cut off by sanctions or war, use business_disaster; for violence against staff, use workplace_violence. STOP Rule: organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled). A1 (a front company or sanctioned party becomes a customer, supplier, partner or investor) and A2 (a demand for protection money or extortion) converge on B (the organization is dealing with or paying a criminal or sanctioned party: starting threat) → C (money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out) → D (bank accounts are closed, penalties are imposed, and customers and contracts are lost: final threat). The worst case is D; state '(via Gate D)'. Gate A2 stays empty on purpose: a demand cannot be stopped by a system; refusing, consulting the police and, in Japan, the prefectural Center for the Elimination of Boryokudan are actions to name in the reply, outside the map. Reporting is not a shield. Gate D stays empty: penalties and lost trust have no insurance. Draw A1 for customers, suppliers, partners, investors and sanctions, A2 for protection money and extortion; both if the worry names neither.",
+   "structure": {
+    "stop_rule": "Organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled)",
+    "start_threat": "The organization is dealing with or paying a criminal or sanctioned party",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: a front company of organized crime or a sanctioned party becomes a customer, supplier, partner or investor": [
+     "[Deterrence][Organization] Anti-organized-crime clauses in every contract (Japan: clauses under the prefectural ordinances for eliminating boryokudan, in force in all 47 prefectures since 2011): each counterparty declares it has no ties to organized crime, and the contract can be ended at once if that proves false, so a front company is refused at the start or removed without a dispute, which breaks the chain to Gate B. Limit: a well-hidden front company signs the declaration anyway.",
+     "[Detection][Organization] Automatic screening of new customers, suppliers, investors and payees against sanctions lists and adverse-media databases before the first deal or payment (US: the OFAC sanctions lists; UK: the OFSI consolidated list; EU: the consolidated sanctions list; Japan: antisocial-forces check databases; e.g. LSEG World-Check, Dow Jones Risk & Compliance): a match holds the onboarding or the payment until someone clears it, which breaks the chain to Gate B. Limit: parties not yet named on a list or in the media are not caught. The final decision rests with whoever reviews the match."
+    ],
+    "Gate A2: an organized crime group demands protection money or tries to extort the organization": [],
+    "Gate B: the organization is dealing with or paying a criminal or sanctioned party (starting threat)": [
+     "[Detection][Organization] Continuous re-screening of all existing customers, suppliers and payees whenever the sanctions lists or databases change (built into the screening service or the payment system): a counterparty that is listed after the first check is flagged, and payments to it are held, which breaks the chain to Gate C. The final decision rests with whoever reviews the match."
+    ],
+    "Gate C: money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out": [],
+    "Gate D: bank accounts are closed, penalties are imposed, and customers and contracts are lost": []
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-15 07:00"
   }
  }
 }

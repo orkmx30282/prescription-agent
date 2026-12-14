@@ -109,6 +109,7 @@ export class App {
     digital_legacy: "Phones, accounts and online money after a death (digital legacy)",
     overseas_crisis: "Caught abroad in a war, unrest, terrorism or a disaster",
     domestic_abuse: "Domestic violence or abuse by a partner or family member",
+    antisocial_dealings: "Dealing with organized crime or sanctioned parties",
     gnss_space_disruption: "GPS jamming, spoofing or solar storms",
     online_extortion: "Extortion with real or AI-made images",
     home_lifeline_outage: "Power or water cut at home",
