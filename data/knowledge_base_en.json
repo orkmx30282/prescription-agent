@@ -2869,7 +2869,13 @@
     "left my bag and it was taken",
     "lost my wallet",
     "theft on the train",
-    "snatched from my bicycle basket"
+    "snatched from my bicycle basket",
+    "drink spiking",
+    "my drink was spiked and my cards were used",
+    "drugged in a bar and robbed",
+    "spiked drink and huge card charges",
+    "drugged drink while travelling",
+    "woke up and my wallet was gone after a bar"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2877,13 +2883,14 @@
    "entry_routes": [
     "A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket → B (the phone, wallet or bag is in someone else's hands: starting threat)",
     "A2: a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat → B",
-    "A3: a phone or wallet is dropped or left behind and someone keeps it → B"
+    "A3: a phone or wallet is dropped or left behind and someone keeps it → B",
+    "A4: someone at a bar, club or party secretly drugs a drink, and while the person is confused or unconscious their phone, wallet or cards are taken, or they are made to pay or withdraw cash → B"
    ],
-   "note": "Multi type. [Subject] An individual. STOP Rule: thieves who snatch bags and phones, pick pockets or take unattended belongings (cannot be controlled); a phone or wallet can also be dropped or left behind. A1, A2 and A3 converge on B (the phone, wallet or bag is in someone else's hands: starting threat). B → C1 (the phone is unlocked or its SIM is used to get into accounts and payment apps) → D1 (money is taken and accounts are lost; the full route is account_takeover); B → C2 (cards in the wallet are used) → D2 (the money is spent); B → C3 (the phone is wiped and resold, and photos and data kept only on it are gone: final threat). The worst cases are D1, D2 and C3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate C3)'. Holding the bag on the side away from the road, wearing it across the body, not walking while looking at the phone and not leaving bags on seats depend on the person's attention and are not shields. Reporting to the police is not a shield.",
+   "note": "Multi type. [Subject] An individual. STOP Rule: thieves who snatch bags and phones, pick pockets, take unattended belongings or drug drinks to rob people (cannot be controlled); a phone or wallet can also be dropped or left behind. A1, A2, A3 and A4 (a drink is secretly drugged and the person is robbed or made to pay while confused) converge on B (the phone, wallet or bag is in someone else's hands: starting threat). B → C1 (the phone is unlocked or its SIM is used to get into accounts and payment apps) → D1 (money is taken and accounts are lost; the full route is account_takeover); B → C2 (cards in the wallet are used) → D2 (the money is spent); B → C3 (the phone is wiped and resold, and photos and data kept only on it are gone: final threat). The worst cases are D1, D2 and C3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate C3)'. Holding the bag on the side away from the road, wearing it across the body, not walking while looking at the phone and not leaving bags on seats depend on the person's attention and are not shields. Reporting to the police is not a shield. Gate A4 stays empty on purpose: a drugged drink cannot be stopped by a system the person sets up. Never use the victim's drinking, the bar or the area as the STOP Rule, and do not list avoiding them as shields; drink covers and test strips must be used each time and are not shields. For a sexual offence after a drink is spiked, use sexual_offence. Draw A4 when the worry names a spiked or drugged drink; draw C2 for it, and C1 when the phone is taken.",
    "structure": {
-    "stop_rule": "Thieves who snatch bags and phones, pick pockets or take unattended belongings (cannot be controlled); a phone or wallet can also be dropped or left behind",
+    "stop_rule": "Thieves who snatch bags and phones, pick pockets, take unattended belongings or drug drinks to rob people (cannot be controlled); a phone or wallet can also be dropped or left behind",
     "start_threat": "The phone, wallet or bag is in someone else's hands",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2 / C3"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2 / C3"
    },
    "key_shields": {
     "Gate A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket": [
@@ -2896,6 +2903,7 @@
     "Gate A3: a phone or wallet is dropped or left behind and someone keeps it": [
      "[Detection][Individual] Left-behind alerts (e.g. Apple Find My's Notify When Left Behind with an AirTag in the wallet, Samsung SmartTag, Tile): Your phone or watch alerts you as soon as you walk away from the item, so you go back for it at once, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
+    "Gate A4: someone at a bar, club or party secretly drugs a drink, and while the person is confused or unconscious their phone, wallet or cards are taken, or they are made to pay or withdraw cash": [],
     "Gate B: the phone, wallet or bag is in someone else's hands (starting threat)": [
      "[Defense][Individual] Phone theft protection turned on (Android: Theft Detection Lock and Offline Device Lock; iPhone: Stolen Device Protection) with a six-digit or longer passcode and biometrics: A phone snatched while unlocked locks itself, and changing the passcode or account settings away from familiar places needs your face or fingerprint, which breaks the chain to Gate C1.",
      "[Defense][Individual] SIM PIN on the phone's SIM or eSIM: The SIM cannot be put in another phone to receive your text-message codes, which breaks the chain to Gate C1.",
@@ -2904,14 +2912,16 @@
      "[Recovery][Individual] Automatic cloud backup of photos and data (e.g. iCloud Backup, Google One backup): Photos, contacts and messages are kept in your account, so nothing is lost with the phone, which breaks the chain to Gate C3."
     ],
     "Gate C1: the phone is unlocked or its SIM is used to get into accounts and payment apps": [],
-    "Gate C2: cards in the wallet are used": []
+    "Gate C2: cards in the wallet are used": [
+     "[Defense][Individual] Lower daily limits on card payments, ATM withdrawals and transfers, set in advance in the bank or card app (Japan: banks let customers lower daily ATM and debit card limits; US, UK and Australia: card controls and spending limits in the bank app): a payment or withdrawal over the limit is refused, so the most that can be taken in one night is capped, which breaks the chain to Gate D2. Limit: spending within the limit still goes through, and a payment made with the card and PIN while the person was drugged may be treated as authorised and be hard to get back."
+    ]
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Refunds of unauthorized payments (US: Regulation E and card zero-liability policies; UK: refunds of unauthorized payments under the Payment Services Regulations; Japan: depositor protection and card issuers' fraud cover): Payments you did not make are refunded when reported promptly.",
     "(via Gate D2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and zero-liability policies; UK and Australia: card issuers' fraud refunds; Japan: card issuers' fraud cover): Charges made with a stolen card are refunded.",
     "(via Gate C3) [Recovery][Individual] Phone insurance with theft and loss cover (e.g. AppleCare+ with Theft and Loss, carriers' device insurance, or personal-possessions cover on home contents insurance): A replacement phone is paid for within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-14 22:30"
   },
   "business_disaster": {
    "keywords": [
@@ -2954,7 +2964,7 @@
     "A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier is stopped by a cyberattack, or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)",
     "A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict, with no disaster at the site or its suppliers → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier stopped by a cyberattack, or parts shortages (for example semiconductors) with no disaster named. A5 for wars, sanctions, export controls, embargoes or an overseas site in a conflict zone. For prices that rise because of tariffs or currency moves, use business_cost_rise. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier stopped by a cyberattack, or parts shortages (for example semiconductors) with no disaster named. A5 for wars, sanctions, export controls, embargoes or an overseas site in a conflict zone. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
     "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports and key suppliers stopped by strikes or cyberattacks, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
@@ -5193,6 +5203,50 @@
     "(via Gate D2) [Recovery][Individual] Public unclaimed-property schemes (US: state unclaimed property programmes, searchable at MissingMoney.com; Japan: dormant deposits moved to the Deposit Insurance Corporation can still be withdrawn by the heirs at the bank): money from forgotten accounts is held, not lost, and heirs can claim it later."
    ],
    "last_checked": "2026-12-14 21:30"
+  },
+  "overseas_crisis": {
+   "keywords": [
+    "war breaks out where I'm travelling",
+    "coup or civil unrest while I'm abroad",
+    "terror attack on holiday abroad",
+    "stuck abroad when the airport closes",
+    "evacuation from a foreign country",
+    "our staff on a business trip in a country at war",
+    "bringing employees home from a crisis abroad",
+    "travel advisory raised while I'm abroad",
+    "studying abroad in a country with unrest",
+    "natural disaster while travelling overseas"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "both",
+   "entry_routes": [
+    "A1: an armed conflict, a coup or civil unrest breaks out or spreads in the country the person is visiting or working in → B (the person is in a dangerous area without reliable information or a way to reach help: starting threat)",
+    "A2: a terrorist attack, a major natural disaster or a serious outbreak hits the area the person is visiting → B"
+   ],
+   "note": "Multi type. [Subject] An individual travelling, studying or working abroad, or an organization that sends staff or students abroad; keep their shields apart. For a disaster at home, use natural_disaster or the hazard's own category; for supplies cut off by a war, use business_disaster; for the person's own illness abroad, which is medical, the knowledge base gives no prescription. STOP Rule: armed conflict, coups, civil unrest, terrorism, major disasters and outbreaks in the country the person is in (cannot be controlled). A1 (conflict, a coup or unrest) and A2 (a terrorist attack, a disaster or an outbreak) converge on B (the person is in a dangerous area without reliable information or a way to reach help: starting threat) → C (flights stop, borders or airports close, and the person cannot leave) → D (the person is hurt, detained or killed: final threat). The worst case is D; state '(via Gate D)'. Gates A1 and A2 stay empty on purpose: such events cannot be prevented by the person or the organization. Choosing not to travel, checking the news, keeping a low profile and avoiding crowds depend on people's decisions each time and are not shields; mention the government's travel advice levels in the reply, outside the map. Government registration and alert services are shields only where the government sends the alerts and can contact the person itself. Draw A1 for war, coups and unrest, A2 for terrorism, disasters and outbreaks; both if the worry names none.",
+   "structure": {
+    "stop_rule": "Armed conflict, coups, civil unrest, terrorism, major disasters and outbreaks in the country the person is in (cannot be controlled)",
+    "start_threat": "The person is in a dangerous area without reliable information or a way to reach help",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: an armed conflict, a coup or civil unrest breaks out or spreads in the country the person is visiting or working in": [],
+    "Gate A2: a terrorist attack, a major natural disaster or a serious outbreak hits the area the person is visiting": [],
+    "Gate B: the person is in a dangerous area without reliable information or a way to reach help (starting threat)": [
+     "[Detection][Individual] Trip registration with the government's consular service (US: Smart Traveler Enrollment Program; Japan: Tabireg and the overseas safety app; Australia and UK: see the summary): alerts and instructions from the embassy reach the person's phone and email, and in an emergency the embassy can contact the person or the family to check they are safe and arrange help, which breaks the chain to Gate C. Japan's Tabireg can also send the messages to family and the workplace, and travel agents and insurers can register trips automatically. Limit: Australia ended pre-trip registration in 2019 and the UK ended its LOCATE register in 2013; both now offer email alerts by destination and open a crisis registration when a crisis starts, so the government cannot contact a traveller it does not know about. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Travel risk management with traveller tracking linked to the booking system (e.g. International SOS, Crisis24, Global Rescue): every trip booked through the organization is registered automatically, so when a crisis starts the organization knows at once who is in the area, alerts them and asks each to check in, which breaks the chain to Gate C. Limit: trips booked outside the system are not seen. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C: flights stop, borders or airports close, and the person cannot leave": [
+     "[Recovery][Organization] Security evacuation contract for staff abroad (e.g. International SOS, Crisis24, Global Rescue): a provider with its own transport and local teams moves staff to safety or out of the country when commercial flights stop, which breaks the chain to Gate D. Limit: in an active war zone even contracted evacuation can be impossible for a time.",
+     "[Recovery][Individual] Personal travel security membership that includes evacuation (e.g. Global Rescue security services): the provider organizes the person's evacuation from a security crisis or a disaster when they cannot leave on their own, which breaks the chain to Gate D. Limit: each provider excludes some countries and situations."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Travel insurance with emergency medical evacuation and repatriation: treatment abroad, medical evacuation and bringing the person home are paid within the policy. Limit: war and terrorism are often excluded, and travelling against the government's advice (for example the UK FCDO's advice against travel) can invalidate the policy.",
+    "(via Gate D) [Recovery][Organization] Business travel accident and kidnap and ransom insurance (with crisis response consultants): compensation for staff hurt or killed on business, and specialist help and costs if staff are detained or kidnapped, are covered within the policy."
+   ],
+   "last_checked": "2026-12-14 22:30"
   }
  }
 }

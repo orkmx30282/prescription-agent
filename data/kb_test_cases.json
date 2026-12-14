@@ -2563,6 +2563,42 @@
     "home_fire"
    ],
    "case_ja": "家庭用蓄電池・屋根の太陽光の火災への不安(住宅火災のGate A1)"
+  },
+  {
+   "id": "spiking-tokyo",
+   "audience": "individual",
+   "input": "I'm a British man visiting Tokyo next month. The embassy warns that bars in Kabukicho spike drinks and then use victims' credit cards. How can I protect myself?",
+   "expect": [
+    "belongings_theft"
+   ],
+   "case_ja": "在日英国大使館が警告した東京の飲み物への薬物混入(2026-12、英国人男性が標的、カードの不正利用)"
+  },
+  {
+   "id": "crisis-tourist",
+   "audience": "individual",
+   "input": "I'm an American travelling next month to a country where protests are turning violent. I worry a coup or fighting will break out and I won't be able to get out.",
+   "expect": [
+    "overseas_crisis"
+   ],
+   "case_ja": "渡航先でクーデター・戦闘が起き出国できなくなる不安(海外渡航中の危険・新カテゴリ)"
+  },
+  {
+   "id": "crisis-staff",
+   "audience": "organization",
+   "input": "We send engineers on business trips to the Middle East. I worry a war will break out while they are there and we won't be able to bring them home.",
+   "expect": [
+    "overseas_crisis"
+   ],
+   "case_ja": "中東出張中の社員が戦争に巻き込まれる不安(2026年の中東情勢、海外渡航中の危険・新カテゴリ)"
+  },
+  {
+   "id": "crisis-student",
+   "audience": "individual",
+   "input": "My daughter is studying abroad for a year. I worry that if a big earthquake or a terror attack happens there, we won't be able to reach her or get her home.",
+   "expect": [
+    "overseas_crisis"
+   ],
+   "case_ja": "留学中の子どもが現地の大地震・テロに巻き込まれる不安(海外渡航中の危険・新カテゴリ)"
   }
  ]
 }

@@ -31,15 +31,32 @@ function gate(map, id) {
   return map.threats.find((item) => item.id === id);
 }
 
-test("the list has the 88 non-medical worries and no medical ones", () => {
+test("the list has the 89 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 88);
+  assert.equal(list.count, 89);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
     assert.equal(PrescriptionRules.getCategory(id).ok, false);
   }
   assert.ok(ids.includes("phone_scam") && ids.includes("service_breach"));
+});
+
+test("every knowledge-base read stays well under the runtime's 65,536-character limit for an action result", () => {
+  // The runtime (runtime/actions.js) refuses larger results, and a refused list_categories leaves
+  // the model unable to see any category, so every worry is drawn as unregistered. Keep a margin
+  // of about 5,000 characters so that adding a category is caught here, not on the live site.
+  const limit = 60000;
+  const size = (value) => JSON.stringify(value).length;
+  assert.ok(size(PrescriptionRules.listCategories()) < limit, `list_categories has ${size(PrescriptionRules.listCategories())} characters.`);
+  assert.ok(size(PrescriptionRules.getAxioms()) < limit);
+  assert.ok(size(PrescriptionRules.getCatalogue()) < limit);
+  for (const entry of PrescriptionRules.listCategories().categories) {
+    assert.ok(size(PrescriptionRules.getCategory(entry.id)) < limit, `${entry.id} is too large.`);
+  }
+  const entry = PrescriptionRules.listCategories().categories.find((item) => item.id === "belongings_theft");
+  assert.ok(entry.startingPoints.every((point) => !point.includes("→")), "the list keeps starting points up to their arrow.");
+  assert.ok(PrescriptionRules.getCategory("belongings_theft").entry_routes.some((route) => route.includes("→")), "get_category keeps the full routes.");
 });
 
 test("get_category returns the knowledge base entry and refuses an unknown id", () => {
@@ -121,7 +138,7 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 88);
+  assert.equal((await shared[0].execute({})).count, 89);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 
