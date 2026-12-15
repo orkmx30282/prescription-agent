@@ -56,6 +56,7 @@ test("every knowledge-base read stays well under the runtime's 65,536-character 
   }
   const entry = PrescriptionRules.listCategories().categories.find((item) => item.id === "belongings_theft");
   assert.ok(entry.startingPoints.every((point) => !point.includes("→")), "the list keeps starting points up to their arrow.");
+  assert.deepEqual(PrescriptionRules.shortKeywords(["car crash", "Account hacked", "my account hacked again"]), ["car crash", "my account hacked again"], "the list leaves out keywords repeated inside longer ones.");
   assert.ok(PrescriptionRules.getCategory("belongings_theft").entry_routes.some((route) => route.includes("→")), "get_category keeps the full routes.");
 });
 
