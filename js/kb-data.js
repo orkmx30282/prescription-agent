@@ -2005,23 +2005,37 @@ export const KB = {
     "source code leaked through an AI chatbot",
     "AI notetakers join our meetings uninvited",
     "Otter recorded our meeting without consent",
-    "meeting bots record our client calls"
+    "meeting bots record our client calls",
+    "our cloud storage was left public",
+    "an S3 bucket was exposed",
+    "database left open to the internet",
+    "personal data published on our website by mistake",
+    "letters were sent to the wrong people",
+    "patient records mailed to the wrong address",
+    "staff snooping on patient records",
+    "employee looked at a coworker's records",
+    "documents thrown in a dumpster",
+    "old computers sold without wiping"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: email or files are sent to the wrong recipient → B (personal or confidential data reaches people outside: starting threat)",
+    "A1: email or files are sent to the wrong recipient → B (personal or confidential data reaches people who should not have it: starting threat)",
     "A2: a laptop, phone, USB stick or papers are lost or stolen → B",
     "A3: an insider copies data out on purpose → B",
     "A4: staff paste confidential or personal data into a public generative AI service → B",
-    "A5: an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor → B"
+    "A5: an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor → B",
+    "A6: storage, a database or a web page is left open to the internet by a setting or publishing mistake → B",
+    "A7: letters, records or parcels go to the wrong address or person by post or courier → B",
+    "A8: staff look up records of people they do not serve (coworkers, neighbours, celebrities) → B",
+    "A9: papers, computers, drives or copiers are thrown away or sold without the data being destroyed → B"
    ],
-   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag) and insiders who mean to take data; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1, A2, A3 and A4 (staff paste confidential data into a public generative AI service) converge on B (personal or confidential data reaches people outside: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named. A5 (an AI notetaker records a meeting without everyone's consent): recording without consent can breach wiretap and data protection laws (a US court let wiretap claims proceed against Otter.ai in August 2026, as reported); draw it for meeting bots and AI transcription.",
+   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag, a wrong setting) and insiders who mean to take or look at data; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1 to A9 converge on B (personal or confidential data reaches people who should not have it: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named. A5 (an AI notetaker records a meeting without everyone's consent): recording without consent can breach wiretap and data protection laws (a US court let wiretap claims proceed against Otter.ai in August 2026, as reported); draw it for meeting bots and AI transcription. A6 (left open by a setting or publishing mistake): cloud storage, databases or web pages that anyone on the internet can read; for attackers who break in, use ransomware or phishing; for a defaced website, use website_compromise. A7 (misdelivered post or parcels): for email, use A1. A8 (staff look up records without a work reason): the person looks but does not copy; for copying data out, use A3. A9 (disposal): papers in a skip, unwiped computers and copiers sold or recycled. Shredding by hand and asking staff to check envelopes depend on people and are not shields; locked consoles with a contracted shredder, certified data sanitisation and machine matching of letters and envelopes are.",
    "structure": {
-    "stop_rule": "The limits of any staff member (a mistyped address, a lost bag), insiders who mean to take data, and public generative AI services that may keep and reuse what is typed in (cannot be controlled)",
-    "start_threat": "Personal or confidential data reaches people outside",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C → D"
+    "stop_rule": "The limits of any staff member (a mistyped address, a lost bag, a wrong setting), insiders who mean to take or look at data, and public generative AI services that may keep and reuse what is typed in (cannot be controlled)",
+    "start_threat": "Personal or confidential data reaches people who should not have it",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 / A9 → B (starting threat) → C → D"
    },
    "key_shields": {
     "Gate A1: email or files are sent to the wrong recipient": [
@@ -2045,15 +2059,32 @@ export const KB = {
     "Gate A5: an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor": [
      "[Deterrence][Organization] Meeting-platform settings that keep unapproved AI notetaker bots out (Zoom: only administrator-approved Marketplace apps, blocked notetaker domains and a CAPTCHA for guests; similar controls in Microsoft Teams): Bots that are not approved cannot join and record, which breaks the chain to Gate B. Limit: a bot that joins through a participant's own signed-in account, or an app on a phone in the room, is not stopped."
     ],
-    "Gate B: personal or confidential data reaches people outside (starting threat)": [
+    "Gate A6: storage, a database or a web page is left open to the internet by a setting or publishing mistake": [
+     "[Deterrence][Organization] Account-wide blocking of public access to cloud storage (Amazon S3 Block Public Access, on by default for new buckets since April 2023; Google Cloud public access prevention; Azure Storage with anonymous blob access turned off): a bucket or container cannot be made public by a wrong setting, which breaks the chain to Gate B. Limit: databases and servers run outside these storage services are not covered.",
+     "[Detection][Organization] Cloud security posture management that scans all the time for storage, databases and servers open to the internet and closes them automatically (e.g. AWS Config rules with automatic remediation, Microsoft Defender for Cloud, Wiz): an exposure is found and closed before outsiders find it, which breaks the chain to Gate B. Limit: it closes the exposure only where automatic remediation is turned on; otherwise the final decision rests with whoever receives the alert.",
+     "[Deterrence][Organization] DLP that scans files and pages for personal data (ID numbers, lists of names and addresses) and blocks them from public websites and public sharing links (e.g. Microsoft Purview DLP for SharePoint and OneDrive): a document with personal data cannot be published by mistake, which breaks the chain to Gate B. Limit: data the scanner does not recognise, such as free-text notes, can still be published."
+    ],
+    "Gate A7: letters, records or parcels go to the wrong address or person by post or courier": [
+     "[Deterrence][Organization] Mail inserting machines that match a barcode on every page with its envelope and stop on any mismatch (insert integrity in Pitney Bowes or Quadient systems): one person's letter cannot go into another person's envelope, which breaks the chain to Gate B. Limit: it covers letters printed and enveloped by machine, not post packed by hand, and an address that is wrong in the records still goes out.",
+     "[Deterrence][Organization] Sending records through a secure portal or app that the recipient signs in to, instead of by post (e.g. a patient portal, a secure messaging service): the record reaches only the signed-in person, which breaks the chain to Gate B. Limit: it covers people who use the portal; others still get paper."
+    ],
+    "Gate A8: staff look up records of people they do not serve (coworkers, neighbours, celebrities)": [
+     "[Deterrence][Organization] Access that shows staff only the records of the people they serve (role-based access with a care-team or caseload check), with 'break-the-glass' access for emergencies that asks for a reason and is logged: a record outside the staff member's work cannot be opened quietly, which breaks the chain to Gate B. Limit: staff can still open records within their own role."
+    ],
+    "Gate A9: papers, computers, drives or copiers are thrown away or sold without the data being destroyed": [
+     "[Deterrence][Organization] Locked shredding consoles in every office, emptied by a contracted shredding company certified for secure destruction (NAID AAA certification, i-SIGMA) that issues a certificate of destruction: papers go into a locked box and are shredded, never into an open skip, which breaks the chain to Gate B. Limit: papers put in ordinary bins are not caught.",
+     "[Deterrence][Organization] Data sanitisation of every retired computer, drive, phone and copier to NIST SP 800-88 by IT asset disposal software or a certified contractor, with a certificate for each device, before it leaves the organization: the data cannot be recovered from a sold or recycled device, which breaks the chain to Gate B. Limit: devices that leave without going through the disposal process are not covered; full-disk encryption (Gate A2) also protects them."
+    ],
+    "Gate B: personal or confidential data reaches people who should not have it (starting threat)": [
      "[Defense][Organization] Sensitivity labels with encryption that travel with each file (information rights management): A file that reaches the wrong person cannot be opened, which breaks the chain to Gate C.",
-     "[Defense][Organization] Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf): A lost laptop or phone is locked or wiped when it next connects, which breaks the chain to Gate C."
+     "[Defense][Organization] Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf): A lost laptop or phone is locked or wiped when it next connects, which breaks the chain to Gate C.",
+     "[Detection][Organization] Automated monitoring of access logs that flags staff looking at records of coworkers, family, neighbours or famous people (e.g. Protenus, Imprivata FairWarning for health records): an improper look is flagged within hours so access can be cut before the data is passed on or used, which breaks the chain to Gate C. The final decision rests with whoever receives the alert. Limit: it finds looks after they happen; it does not stop the first look."
     ]
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
-   "last_checked": "2026-12-12 20:00"
+   "last_checked": "2026-12-15 20:00"
   },
   "it_vendor_risk": {
    "keywords": [
@@ -5150,6 +5181,101 @@ export const KB = {
    },
    "worst_case_shields": [],
    "last_checked": "2026-12-15 07:00"
+  },
+  "website_compromise": {
+   "keywords": [
+    "our website was hacked",
+    "website defaced",
+    "hackers changed our homepage",
+    "hacktivists defaced our site",
+    "malicious script on our website",
+    "our website redirects visitors to scams",
+    "malware on our website infects visitors",
+    "card details stolen on our checkout page",
+    "web skimming",
+    "Magecart",
+    "our WordPress site was hacked",
+    "malicious ads on our site"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: attackers exploit a flaw in the website's software (the content management system, plug-ins or web server) or log in with a stolen administrator password → B (the website shows or runs what the attackers put there: starting threat)",
+    "A2: attackers compromise a script, plug-in or ad network that the website loads from another company → B"
+   ],
+   "note": "Multi type. [Subject] An organization that runs a public website or online shop. For a website knocked offline by traffic, use service_outage; for data stolen from the organization's servers, use ransomware or phishing; for storage or pages left open by mistake, use data_leak_org. STOP Rule: hacktivists and criminals who attack public websites, and flaws in website software and in the scripts and ads that sites load (cannot be controlled). A1 (a flaw or a stolen administrator password) and A2 (a compromised third-party script, plug-in or ad network) converge on B (the website shows or runs what the attackers put there: starting threat) → C (visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page) → D (customers and trust are lost, and the organization faces card-scheme penalties, regulators and claims). The worst case is D; state '(via Gate D)'. Checking the site by eye and asking web staff to be careful depend on people and are not shields; automatic updates, a web application firewall, phishing-resistant sign-in, script controls and change monitoring are. Reporting is not a shield. Gate C stays empty; its chain is broken at Gate B.",
+   "structure": {
+    "stop_rule": "Hacktivists and criminals who attack public websites, and flaws in website software and in the scripts and ads that sites load (cannot be controlled)",
+    "start_threat": "The website shows or runs what the attackers put there",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: attackers exploit a flaw in the website's software (the content management system, plug-ins or web server) or log in with a stolen administrator password": [
+     "[Deterrence][Organization] Automatic security updates for the content management system and its plug-ins (WordPress automatic background updates, or managed hosting that patches the site): known flaws are closed without anyone having to remember, which breaks the chain to Gate B. Limit: flaws that are not yet known or fixed (zero-days) stay open.",
+     "[Deterrence][Organization] Web application firewall with managed rules in front of the site (e.g. Cloudflare WAF, AWS WAF managed rules, Akamai App and API Protector): attacks on known flaws are blocked before they reach the site, which breaks the chain to Gate B. Limit: new kinds of attack can pass until the rules are updated.",
+     "[Deterrence][Organization] Phishing-resistant sign-in (passkeys or security keys) required for every administrator account of the website and its hosting: a stolen password alone cannot get in, which breaks the chain to Gate B."
+    ],
+    "Gate A2: attackers compromise a script, plug-in or ad network that the website loads from another company": [
+     "[Deterrence][Organization] Content Security Policy and Subresource Integrity on every page, so visitors' browsers run only scripts from approved sources and only unchanged copies of them: an added or altered script is refused by the browser, which breaks the chain to Gate B. Limit: a script from an approved source that is not pinned with Subresource Integrity still runs if that source is compromised."
+    ],
+    "Gate B: the website shows or runs what the attackers put there (starting threat)": [
+     "[Detection][Organization] Monitoring of page content and scripts that raises an alert within minutes of a change and restores the last good version automatically (file integrity monitoring; payment-page script monitoring, which PCI DSS v4.0 requirement 11.6.1 asks of many card merchants from 31 March 2025): the altered page is replaced before many visitors are harmed, which breaks the chain to Gate C. Limit: where the restore is not automatic, the final decision rests with whoever receives the alert."
+    ],
+    "Gate C: visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered."
+   ],
+   "last_checked": "2026-12-15 20:00"
+  },
+  "card_skimming": {
+   "keywords": [
+    "card skimming",
+    "skimmer on an ATM",
+    "my card was skimmed",
+    "card cloned at a cash machine",
+    "hidden camera at an ATM",
+    "skimmer at a petrol pump",
+    "gas pump skimmer",
+    "card details copied at a shop terminal",
+    "fake keypad on an ATM",
+    "skimming devices on our ATMs",
+    "our card terminal was tampered with"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "both",
+   "entry_routes": [
+    "A1: a skimmer with a hidden camera or a fake keypad is fitted to a cash machine or fuel pump → B (the card's details and PIN are copied: starting threat)",
+    "A2: a card terminal at a shop or restaurant is tampered with or swapped → B"
+   ],
+   "note": "Multi type. [Subject] An individual whose card may be copied, or an organization (a bank, fuel retailer or shop) that runs cash machines, pumps or card terminals; keep their shields apart. For card details typed into a fake website, use phishing or fake_online_shop; for a skimming script on a website's checkout page, use website_compromise. STOP Rule: criminals who fit skimmers, hidden cameras and fake keypads to cash machines, pumps and terminals (cannot be controlled). A1 (a cash machine or fuel pump) and A2 (a shop or restaurant terminal) converge on B (the card's details and PIN are copied: starting threat) → C (a cloned card is used to take cash or buy goods) → D (the money is lost: the person's savings, or the bank's or shop's funds). The worst case is D; state '(via Gate D)'. Covering the keypad, wiggling the card slot and looking for loose parts depend on people each time and are not shields; paying without inserting the card, anti-skimming readers, chip-only authorisation and card controls are. Reporting is not a shield.",
+   "structure": {
+    "stop_rule": "Criminals who fit skimmers, hidden cameras and fake keypads to cash machines, pumps and terminals (cannot be controlled)",
+    "start_threat": "The card's details and PIN are copied",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+   },
+   "key_shields": {
+    "Gate A1: a skimmer with a hidden camera or a fake keypad is fitted to a cash machine or fuel pump": [
+     "[Deterrence][Individual] Taking cash and paying by contactless card or a phone wallet (Apple Pay, Google Pay; cardless withdrawal through the bank's app where the machine offers it) instead of inserting the card: the magnetic stripe is never read, so a skimmer has nothing to copy, which breaks the chain to Gate B. Limit: machines that take only inserted cards still need the card.",
+     "[Deterrence][Organization] Anti-skimming card readers on cash machines and fuel pumps, with sensors that detect anything attached and take the machine out of service (e.g. NCR or Diebold Nixdorf anti-skimming kits, contactless readers on pumps): a skimmer cannot read the card or the machine stops, which breaks the chain to Gate B. Limit: skimmers pushed deep into the card slot can be missed."
+    ],
+    "Gate A2: a card terminal at a shop or restaurant is tampered with or swapped": [
+     "[Deterrence][Organization] Card terminals approved under PCI PIN Transaction Security that erase their keys when opened, with point-to-point encryption (P2PE) of card data: a tampered terminal stops working and a swapped one cannot read encrypted data, which breaks the chain to Gate B. Limit: a whole fake terminal can still fool the customer until it fails to connect."
+    ],
+    "Gate B: the card's details and PIN are copied (starting threat)": [
+     "[Defense][Organization] Issuers refusing magnetic-stripe transactions on chip cards (chip-only authorisation, as in Europe and Japan): a cloned stripe card is declined, which breaks the chain to Gate C. Limit: it works only where the issuer turns off stripe fallback; some countries still accept stripes.",
+     "[Defense][Individual] Card controls in the bank's app that turn off cash withdrawals and magnetic-stripe use abroad and set low daily limits: a cloned card is refused or can take little, which breaks the chain to Gate C."
+    ],
+    "Gate C: a cloned card is used to take cash or buy goods": [
+     "[Detection][Both] Real-time transaction alerts by push notification, with the bank's fraud scoring that blocks unusual withdrawals: unusual use is stopped or seen at once so the card can be frozen, which breaks the chain to Gate D. The final decision rests with whoever receives the alert. Limit: what is taken before the block is not prevented."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Protection against unauthorised use under the card's terms and the law (card networks' zero-liability policies; in Japan, the card company's compensation for unauthorised use; in the US, the Truth in Lending Act and Regulation E limits): money taken with a cloned card is refunded. Limit: for debit and cash cards the refund can depend on how soon the loss is reported."
+   ],
+   "last_checked": "2026-12-15 20:00"
   }
  }
 };
