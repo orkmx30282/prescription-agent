@@ -260,9 +260,9 @@ test("an individual's map refuses organization-only harms and other scripts", ()
 
 test("a shield that names a later gate needs that gate in the map", () => {
   const map = MapFixtures.phoneScam();
-  const named = map.threats.find((gate) => (gate.shields || []).some((shield) => /\(Gate [A-Z][0-9]*\)/.test(shield.name)));
-  assert.ok(named, "the fixture has a shield that names its gate");
-  const target = named.shields.find((shield) => /\(Gate [A-Z][0-9]*\)/.test(shield.name)).name.match(/\((Gate [A-Z][0-9]*)\)/)[1];
+  const shield = map.threats.flatMap((gate) => gate.shields || []).find((item) => item.name.startsWith("Instant transaction alerts"));
+  assert.ok(shield, "the fixture has a shield whose summary names a later gate");
+  const target = shield.summary.match(/Gate [A-Z][0-9]*/)[0];
   map.threats = map.threats.filter((gate) => gate.id !== target);
   for (const gate of map.threats) {
     gate.next_threats = (gate.next_threats || []).filter((id) => id !== target);
@@ -596,8 +596,30 @@ test("an unregistered map's empty links are filled by level, and catalogue names
 });
 
 test("a name that drops the knowledge base's last bracket is put back", () => {
-  const map = { category: "sns_investment_fraud", threats: [{ id: "Gate D", shields: [{ name: "Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer)", summary: "x" }] }] };
-  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].name, "Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer) (Gate E)");
+  const map = { category: "sns_investment_fraud", threats: [{ id: "Gate D", shields: [{ name: "Separate accounts", summary: "x" }] }] };
+  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].name, "Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer)");
+});
+
+test("no shield name carries a gate number, and an old name with one is put back without it", () => {
+  for (const entry of PrescriptionRules.listCategories().categories) {
+    for (const name of PrescriptionRules.knownShields(entry.id).keys()) {
+      assert.doesNotMatch(name, /\(Gates? [A-Z][0-9]*/, `${entry.id}: ${name}`);
+    }
+  }
+  const map = { category: "romance_fraud", threats: [{ id: "Gate D", shields: [{ name: "Transaction alerts shared with a trusted family member (Gate E)", summary: "x" }] }] };
+  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].name, "Transaction alerts shared with a trusted family member");
+});
+
+test("the starting situation loses a repeated gate label", () => {
+  const map = { category: "home_invasion", audience: "individual", subject: "You", stop_rule: "x", start_threat: "Gate A: your home is chosen as a target" };
+  assert.equal(PrescriptionRules.fixSubject(map).start_threat, "your home is chosen as a target");
+});
+
+test("a break-in leads to violence and to theft, each with its own final gate", () => {
+  const links = PrescriptionRules.chainLinks("home_invasion");
+  assert.deepEqual(links.get("Gate C"), ["Gate D1", "Gate D2"]);
+  assert.deepEqual(links.get("Gate D1"), ["Gate E1"]);
+  assert.deepEqual(links.get("Gate D2"), ["Gate E2"]);
 });
 
 test("empty shields and shields a registered worry cannot have are taken out", () => {
