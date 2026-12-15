@@ -110,6 +110,8 @@ export class App {
     overseas_crisis: "Caught abroad in a war, unrest, terrorism or a disaster",
     domestic_abuse: "Domestic violence or abuse by a partner or family member",
     antisocial_dealings: "Dealing with organized crime or sanctioned parties",
+    website_compromise: "Our website hacked, defaced or skimming cards",
+    card_skimming: "Card skimmers at cash machines, pumps and shops",
     gnss_space_disruption: "GPS jamming, spoofing or solar storms",
     online_extortion: "Extortion with real or AI-made images",
     home_lifeline_outage: "Power or water cut at home",

@@ -2682,6 +2682,87 @@
     "traffic_accident"
    ],
    "case_ja": "駐車中の焦りによるペダルの踏み間違い(2026-12、20代前半の事故率は65歳以上を上回る)"
+  },
+  {
+   "id": "vcdb-misconfig",
+   "audience": "organization",
+   "input": "A setting on our cloud storage was wrong and a folder with students' personal records could be read by anyone on the internet for months.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "クラウドストレージの設定ミスで学生の個人情報が誰でも読める状態に(VCDB 標本1の未対応「設定ミス・誤公開」、2026-12-15)"
+  },
+  {
+   "id": "vcdb-publishing",
+   "audience": "organization",
+   "input": "Our staff uploaded a spreadsheet to the city website that had citizens' ID numbers hidden in another tab.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "Webサイトへの誤掲載(非表示のシートに番号)(VCDB 標本1「設定ミス・誤公開」)"
+  },
+  {
+   "id": "vcdb-misdelivery",
+   "audience": "organization",
+   "input": "Thousands of our patient letters were posted to the wrong people because the mailing run mixed up the envelopes.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "郵送の誤配(VCDB 標本1「郵送・宅配の誤配」)"
+  },
+  {
+   "id": "vcdb-snooping",
+   "audience": "organization",
+   "input": "Some of our hospital staff were looking up the medical records of coworkers and a celebrity patient without any work reason.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "内部者の興味本位の閲覧(VCDB 標本1「内部者の興味本位の閲覧」)"
+  },
+  {
+   "id": "vcdb-disposal",
+   "audience": "organization",
+   "input": "Boxes of customer files from our branch were found thrown in a dumpster behind the building.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "書類の廃棄(VCDB 標本1「書類・機器の廃棄」)"
+  },
+  {
+   "id": "vcdb-defacement",
+   "audience": "organization",
+   "input": "Hacktivists broke into our company website and replaced the homepage with their own message.",
+   "expect": [
+    "website_compromise"
+   ],
+   "case_ja": "Webサイトの改ざん(VCDB 標本1「Webサイトの改ざん」)"
+  },
+  {
+   "id": "vcdb-magecart",
+   "audience": "organization",
+   "input": "A malicious script was added to our online shop's checkout page and copied customers' card details for weeks.",
+   "expect": [
+    "website_compromise"
+   ],
+   "case_ja": "決済ページへの不正スクリプト(ウェブスキミング)"
+  },
+  {
+   "id": "vcdb-atm-skimmer",
+   "audience": "organization",
+   "input": "Police found a skimming device and a hidden camera on one of our bank's cash machines.",
+   "expect": [
+    "card_skimming"
+   ],
+   "case_ja": "ATMのスキマー(銀行側)(VCDB 標本1「ATMのスキマー」)"
+  },
+  {
+   "id": "atm-skimmer-person",
+   "audience": "individual",
+   "input": "I used a cash machine at a petrol station and a week later money was taken from my account. The bank says my card was skimmed.",
+   "expect": [
+    "card_skimming"
+   ],
+   "case_ja": "ATM・給油機でのスキミング(個人)"
   }
  ]
 }
