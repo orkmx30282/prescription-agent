@@ -2664,6 +2664,24 @@
     "antisocial_dealings"
    ],
    "case_ja": "店にみかじめ料を要求された(暴力団排除条例で支払いも禁止、組織犯罪・組織側)"
+  },
+  {
+   "id": "parking-reverse",
+   "audience": "individual",
+   "input": "I'm starting to drive again after ten years. I'm nervous about reversing into a space in a busy supermarket car park and hitting a small child I can't see.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "ペーパードライバーが駐車場でバック時に死角の子どもをはねる不安(2026-12、駐車場事故は自動車事故の約4割とする保険会社の調査)"
+  },
+  {
+   "id": "parking-pedal",
+   "audience": "individual",
+   "input": "When I park and another car is waiting behind me, I panic. I worry I'll press the accelerator instead of the brake and crash into the shop.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "駐車中の焦りによるペダルの踏み間違い(2026-12、20代前半の事故率は65歳以上を上回る)"
   }
  ]
 }

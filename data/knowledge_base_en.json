@@ -2651,7 +2651,13 @@
     "a tree fell on my car while I was driving",
     "power lines fell on my car",
     "driving in high winds",
-    "my car was blown off the road"
+    "my car was blown off the road",
+    "car park accident",
+    "parking lot accident",
+    "hit someone while reversing",
+    "backing into a child I could not see",
+    "nervous about parking after years of not driving",
+    "blind spot when reversing"
    ],
    "stop_rule_type": "multi",
    "max_depth": "D",
@@ -2661,13 +2667,14 @@
     "A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed (fatigue, a lapse, a slippery road, or a fault in the vehicle or its driver-assistance software) → B",
     "A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them (at night, at a crossing or junction) → B",
     "A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend (a sudden stop, a slippery road) → B",
-    "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → B"
+    "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → B",
+    "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → B"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) and A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate B by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate B by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 → B (starting threat) → C1 → D1 / C2 → D2"
    },
    "key_shields": {
     "Gate A1: another vehicle enters the person's path": [
@@ -2688,6 +2695,10 @@
     "Gate A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road": [
      "[Detection][Individual] Official high-wind and severe thunderstorm warnings sent to the phone for where the person is (US: Wireless Emergency Alerts and National Weather Service warnings; UK: Met Office warnings in its app; Japan: JMA storm warnings by app or email): The person learns before setting out that dangerous winds are due, which breaks the chain to Gate B. Limit: it works only before the trip, not once a tree falls on the road ahead; warnings for thunderstorm gusts often come only tens of minutes ahead; and some phones receive only the most severe warnings unless a weather app's notifications are turned on. The final decision and action rest with whoever receives the alert."
     ],
+    "Gate A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see": [
+     "[Deterrence][Individual] Car with rear automatic emergency braking, rear parking sensors and a rearview camera (check the IIHS rear crash prevention rating: superior, advanced or basic): the car warns and brakes by itself when something is behind it while reversing; IIHS found the three together cut police-reported backing crashes by about 78%, and rear cross-traffic alert alone by about 20%, which breaks the chain to Gate B. Limit: a small child right at the bumper or someone moving quickly may not be detected, and the braking works only at low speed.",
+     "[Detection][Individual] Rear visibility required by law on new cars (Japan: a rear camera or detection system covering 0.3 to 3.5 m behind the car and an object 0.8 m high, such as a child, on new models from May 2022 and all new cars from November 2024; US: rearview cameras on new vehicles since May 2018; EU: reversing detection under the General Safety Regulation): the driver sees a child or an object directly behind the car on the screen or hears a warning before reversing into it, which breaks the chain to Gate B. Limit: older cars need a rear camera or sensors fitted afterwards. The final decision rests with the driver."
+    ],
     "Gate B: a collision happens (starting threat)": [
      "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate C1.",
      "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, phased in from 2013 to 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate C1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good.",
@@ -2704,7 +2715,7 @@
     "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
     "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
    ],
-   "last_checked": "2026-12-13 15:30"
+   "last_checked": "2026-12-15 17:45"
   },
   "bicycle_theft": {
    "keywords": [
