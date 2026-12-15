@@ -303,7 +303,7 @@ export const KB = {
     ],
     "Gate C: follows the attacker's instructions (gives credentials or codes, or makes a transfer)": [
      "[Deterrence][Both] FIDO2 / passkeys (no one-time codes to read out): Sign-in uses passkeys bound to the genuine site, so anything the caller learns cannot be used to log in, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks the payee's name against the account and warns or delays first-time payments, which breaks the chain to Gate D.",
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks the payee's name against the account and warns or delays first-time payments, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
      "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the limit can be lifted at a branch with ID."
     ],
     "Gate D: fraudulent transfer or withdrawal": [
@@ -317,7 +317,7 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and the Australian Financial Complaints Authority (AFCA): Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-15 18:30"
   },
   "phone_scam": {
    "keywords": [
@@ -375,7 +375,7 @@ export const KB = {
      "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D1. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the limit can be lifted at a branch with ID."
     ],
     "Gate D1: sends money by transfer, wire, gift cards or crypto": [
-     "[Deterrence][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate E.",
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate E. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
      "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member (Gate E): Alerts let a family member spot the payment and call the bank at once, which breaks the chain to the money being moved on (Gate E). The final decision and action rest with whoever receives the alert."
     ],
     "Gate D2: hands over cash, cards or valuables, or gives remote access": [
@@ -388,7 +388,7 @@ export const KB = {
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-13 16:00",
+   "last_checked": "2026-12-15 18:30",
    "structure": {
     "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)"
    }
@@ -651,7 +651,7 @@ export const KB = {
     "Gate B: an emotional relationship is built": [],
     "Gate C: a request for money or an 'investment'": [
      "[Deterrence][Individual] Low daily transfer limit set in advance in online banking: Large payments are impossible until the limit is raised, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee warnings: First-time payees are checked by name and scam warnings are shown before paying, which breaks the chain to Gate D.",
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee warnings: First-time payees are checked by name and scam warnings are shown before paying, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
      "[Deterrence][Individual] Blocking payments to cryptocurrency platforms where the bank offers it: Card and bank payments to crypto exchanges are refused, so the usual route to an 'investment platform' is closed, which breaks the chain to Gate D."
     ],
     "Gate D: more payments and escalation": [
@@ -664,7 +664,7 @@ export const KB = {
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Civil claims against identifiable recipients are pursued where possible."
    ],
-   "last_checked": "2026-12-13 16:00",
+   "last_checked": "2026-12-15 18:30",
    "structure": {
     "stop_rule": "The existence and organization of scam groups who use fake profiles (cannot be controlled)"
    }
@@ -695,7 +695,7 @@ export const KB = {
     ],
     "Gate C: small 'profits' build trust, then large payments are requested": [
      "[Deterrence][Individual] Low daily transfer limit and blocking payments to crypto platforms where the bank offers it: Large payments and payments to crypto exchanges are refused unless you change the settings, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and scam warnings for new payees: The payee's name is checked and warnings are shown for first-time payments, which breaks the chain to Gate D.",
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and scam warnings for new payees: The payee's name is checked and warnings are shown for first-time payments, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
      "[Deterrence][Individual] A trusted contact on brokerage accounts (US: FINRA Rule 4512 trusted contact person): The firm can contact a person you named if it suspects exploitation, which breaks the chain to Gate D."
     ],
     "Gate D: withdrawals are refused and 'fees' are demanded": [
@@ -708,7 +708,7 @@ export const KB = {
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
    ],
-   "last_checked": "2026-12-13 16:00",
+   "last_checked": "2026-12-15 18:30",
    "structure": {
     "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)"
    }
@@ -2219,7 +2219,7 @@ export const KB = {
      "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D."
     ],
     "Gate D: the person sends money by transfer, wire, gift cards or crypto": [
-     "[Deterrence][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate E.",
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate E. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
      "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member: Alerts let a family member spot the payment and call the bank at once, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
     ]
    },
@@ -2228,7 +2228,7 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-15 18:30"
   },
   "home_fire": {
    "keywords": [
@@ -4306,7 +4306,7 @@ export const KB = {
    "key_shields": {
     "Gate B: the person is asked to pay or send goods outside a protected payment (starting threat)": [
      "[Defense][Individual] Paying and selling only through the platform's own escrow payment (e.g. Mercari's escrow, eBay's managed payments, a letting agent's client money account protected by a scheme such as the UK's client money protection): The money is held until the item or keys arrive, so a scammer cannot take it, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Low transfer limits and Confirmation of Payee (UK), Verification of Payee (EU, since 9 October 2025) or payee name checks in the banking app: A large payment to a stranger is slowed and a name mismatch is shown, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Low transfer limits and Confirmation of Payee (UK), Verification of Payee (EU, since 9 October 2025) or payee name checks in the banking app: A large payment to a stranger is slowed and a name mismatch is shown, which breaks the chain to Gate C. Limit: the name check only brings a warning, and scammers often tell the person to ignore it; the transfer limit still works by itself. The final decision on a warning rests with whoever receives it."
     ],
     "Gate C: the money or goods are sent": [
      "[Recovery][Individual] Card and platform buyer protection (US: Fair Credit Billing Act; UK: Section 75 and chargeback, and APP fraud reimbursement for bank transfers; platform money-back guarantees): Payments made by card or within the platform are refunded, which breaks the chain to Gate D."
@@ -4315,7 +4315,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): Banks refund most victims of payment scams."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-15 18:30"
   },
   "building_equipment": {
    "keywords": [
