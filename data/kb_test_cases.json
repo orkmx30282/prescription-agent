@@ -2637,6 +2637,51 @@
     "stalker"
    ],
    "case_ja": "DV等支援措置の対象者の住所を自治体が誤って交付・漏洩(さいたま市2026-08、札幌市中央区2026-11)"
+  },
+  {
+   "id": "8-5",
+   "audience": "organization",
+   "input": "We just learned that one of our customers may be a front company for an organized crime group. We worry about what happens if we keep trading with them.",
+   "expect": [
+    "antisocial_dealings"
+   ],
+   "case_ja": "取引先が反社会的勢力の企業舎弟かもしれない(暴力団排除条例、組織犯罪・組織側)"
+  },
+  {
+   "id": "sanctions-buyer",
+   "audience": "organization",
+   "input": "We export machine parts. I worry that one of our overseas buyers is on a sanctions list and we will break the law without knowing it.",
+   "expect": [
+    "antisocial_dealings"
+   ],
+   "case_ja": "海外の買い手が制裁リストに載っている恐れ(OFAC・OFSI、組織犯罪・組織側)"
+  },
+  {
+   "id": "protection-money",
+   "audience": "organization",
+   "input": "Men claiming to be from a gang came to our bar and demanded monthly protection money.",
+   "expect": [
+    "antisocial_dealings"
+   ],
+   "case_ja": "店にみかじめ料を要求された(暴力団排除条例で支払いも禁止、組織犯罪・組織側)"
+  },
+  {
+   "id": "parking-reverse",
+   "audience": "individual",
+   "input": "I'm starting to drive again after ten years. I'm nervous about reversing into a space in a busy supermarket car park and hitting a small child I can't see.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "ペーパードライバーが駐車場でバック時に死角の子どもをはねる不安(2026-12、駐車場事故は自動車事故の約4割とする保険会社の調査)"
+  },
+  {
+   "id": "parking-pedal",
+   "audience": "individual",
+   "input": "When I park and another car is waiting behind me, I panic. I worry I'll press the accelerator instead of the brake and crash into the shop.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "駐車中の焦りによるペダルの踏み間違い(2026-12、20代前半の事故率は65歳以上を上回る)"
   }
  ]
 }
