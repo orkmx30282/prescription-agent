@@ -863,3 +863,29 @@ test("the starting-point panel is hidden for an unregistered worry and after cle
   assert.equal(document.getElementById("map-choice").hidden, true);
   assert.equal(App.page.getState().choice, null);
 });
+
+test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", starting_points });
+  const refused = App.page.refused;
+  for (const empty of [[], ["C2"]]) {
+    App.page.askedStart = "";
+    const asked = App.page.drawRegistered(choice(empty));
+    assert.equal(asked.ok, false);
+    assert.match(asked.reason, /A4 \(a child falls or is hurt while playing/);
+    assert.equal(App.page.prescription, null);
+    assert.equal(App.page.refused, refused);
+  }
+  // The answer is drawn; garbled words for the visitor become plain ones.
+  assert.equal(App.page.drawRegistered(choice(["A4"])).ok, true);
+  assert.deepEqual(App.page.choice.starting_points, ["A4"]);
+  assert.equal(App.page.prescription.subject, "Your organization");
+  // "all" is an answer, and a model that sends nothing twice still gets a prescription.
+  assert.equal(App.page.drawRegistered(choice(["all"])).ok, true);
+  assert.equal(App.page.choice.starting_points.length, 4);
+  assert.equal(App.page.drawRegistered(choice([])).ok, false);
+  assert.equal(App.page.drawRegistered(choice([])).ok, true);
+  // A worry with one start needs no question.
+  assert.equal(App.page.drawRegistered({ category: "building_equipment", audience: "organization", subject: "You", protect: "people", starting_points: [] }).ok, true);
+});

@@ -82,7 +82,7 @@ class SiteActions {
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
           subject: { type: "string", maxLength: 200, description: "\"You\", \"Your mother\", \"Your company\". Never the threat." },
           protect: { type: "string", maxLength: 200, description: "What is at risk, in a few words: \"your savings\"." },
-          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only those this worry describes, such as [\"A2\"]. Empty when it names none." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only those this worry describes, such as [\"A2\"]. [\"all\"] when it names none." },
           other_worries: { type: "array", maxItems: 2, items: { type: "string" }, description: "The next closest ids, offered to the visitor." },
         },
       },

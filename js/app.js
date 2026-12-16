@@ -35,6 +35,8 @@ export class App {
     this.choiceOtherList = document.getElementById("map-choice-other-list");
     this.choiceStatus = document.getElementById("map-choice-status");
     this.choice = null;
+    this.askStart = true;
+    this.askedStart = "";
     this.choiceShown = "";
     this.choiceBoxes = new Map();
     this.browsing = "";
@@ -232,6 +234,15 @@ export class App {
    * :return: {ok: true, version, ...what the agent needs for its reply} or {ok: false, reason}.
    */
   drawRegistered(choice) {
+    // Smaller models sometimes send an empty or garbled choice for a worry that names its start.
+    // Ask once, with the starting points to pick from; it is not counted as a refused draft.
+    const points = PrescriptionRules.startingPoints(choice?.category, choice?.audience);
+    const sent = (choice?.starting_points || []).map((item) => String(item).trim());
+    const named = sent.some((item) => /^all$/i.test(item) || points.some((point) => point.id === /\bA[0-9]*\b/.exec(item)?.[0]));
+    if (this.askStart && points.length > 1 && !named && this.askedStart !== choice.category) {
+      this.askedStart = choice.category;
+      return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}. Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
+    }
     const built = PrescriptionRules.assemble(choice);
     if (!built.ok) {
       return this.refuse(built);
@@ -317,6 +328,7 @@ export class App {
    */
   draw(map) {
     this.refused = 0;
+    this.askedStart = "";
     this.prescription = map;
     this.version += 1;
     this.renderMap();
