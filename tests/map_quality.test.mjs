@@ -76,3 +76,27 @@ test("a final gate leads nowhere, and a gate drawn without the one before it get
   const draft = { category: "outbreak_business", audience: "organization", threats: ["Gate A1", "Gate B", "Gate C1", "Gate D"].map((id) => ({ id, description: id, next_threats: [], shields: [] })), worst_cases: [] };
   assert.ok(R.completeChain(draft).threats.some((gate) => gate.id === "Gate C2"));
 });
+
+test("gates speak to the right audience", () => {
+  const home = drawn("ransomware", "individual", "G", true);
+  assert.ok(home.threats.every((gate) => !/employee|internal systems/.test(R.gateWords("ransomware", gate.id, "individual"))));
+  const draft = { category: "ransomware", audience: "individual", threats: [{ id: "Gate B1", description: "an employee's credentials are stolen on a phishing site", next_threats: [], shields: [] }], worst_cases: [] };
+  assert.equal(R.dropOrgOnlyGates(draft).threats[0].description, "a password is stolen on a phishing site");
+  const recall = { category: "product_recall", audience: "individual", threats: [{ id: "Gate C2", description: "recall costs", next_threats: [], shields: [] }], worst_cases: [{ description: "recall costs (via Gate C2)", shields: [] }] };
+  assert.deepEqual([R.dropOrgOnlyGates(recall).threats, R.dropOrgOnlyGates(recall).worst_cases], [[], []]);
+  assert.equal(R.gateWords("impersonation_combined", "Gate E", "organization"), "the organization loses the money");
+});
+
+test("a disaster map keeps losing the home beside loss of life", () => {
+  const draft = { category: "storm_flood", audience: "individual", threats: ["A", "B", "C", "D", "E"].map((level) => ({ id: `Gate ${level}`, description: level, next_threats: [], shields: [] })), worst_cases: [{ description: "people drown or are injured (via Gate E)", shields: [] }] };
+  const map = R.fillMissingShields(R.linkFromKb(R.completeChain(draft)));
+  const home = map.worst_cases.find((worst) => worst.description.includes("(via Gate D2)"));
+  assert.ok(home.shields.some((shield) => /insurance/i.test(shield.name)));
+  assert.ok(!map.worst_cases.find((worst) => worst.description.includes("(via Gate E)")).shields.some((shield) => /insurance/i.test(shield.name)));
+});
+
+test("a category without shields for the audience is refused", () => {
+  const draft = drawn("car_theft", "individual", "C", true);
+  draft.audience = "organization";
+  assert.match(R.check(draft).reason, /car_theft has no shields for an organization/);
+});

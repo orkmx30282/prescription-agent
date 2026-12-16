@@ -2,6 +2,15 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (all 93 categories read through)
+- Every prescription was drawn from the knowledge base without a model and read to the end, after ten judged cases passed although three had faults.
+- Words for the right audience: structure.words_by_audience gives a gate its own words for an individual or an organization, or drops it for one of them (ransomware, account_takeover, impersonation_combined, sns_investment_fraud, industrial_major_accident, public_transport_accident, environmental_pollution, product_recall, payment_outage, fake_demand_notice). The page uses these words whatever the model wrote, and refuses a category that has no shields for the audience.
+- Life and home apart, as in earthquake_fire: natural_disaster, storm_flood, storm_wind, earthquake_collapse, earthquake_shaking and mega_earthquake have a final gate for losing the home, and insurance and public assistance belong there. structure.always_draw keeps that gate on the map.
+- storm_flood: barriers, pumps and elevating the home keep the flood out of the home (Gate B), not people from being trapped; the priority register moves to Gate C.
+- environmental_pollution: official emergency alerts for a household near a chemical release (Gate A3), which had no shield.
+- outbreak_business: the CO2 monitors move to the airborne route (Gate A1). animal_disease: netting and drainage keep wild birds from the flock (Gate C), not vehicles from the farm.
+- phishing: the two bankruptcies and the two losses of trust say what caused them.
+
 ## 2026-12-16 (shield review, copy button)
 - The 15 shields that did not say which gate they protect, and the 56 Detection shields without a word on who decides, were reviewed one by one; the author approved the list.
 - Moved one gate earlier, where they break the chain: the personal alarm and the offender's GPS monitoring (stalker, Gate C), registering medical devices (earthquake_shaking, Gate A3; mega_earthquake, Gate A1), backup power and water (mega_earthquake, Gate A1). Moved to the worst cases as recovery: the lawyer, treatment and other schooling in bullying, and the biosecurity audit for indemnity in animal_disease. Card limits and card alerts in fake_online_shop and subscription_trap now say what they do not stop.

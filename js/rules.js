@@ -431,11 +431,26 @@ export class PrescriptionRules {
    */
   static dropOrgOnlyGates(map) {
     const copy = structuredClone(map);
-    if (copy?.audience !== "individual" || !Array.isArray(copy.threats)) {
+    if (!Array.isArray(copy?.threats)) {
       return copy;
     }
     const gates = copy.threats.filter((gate) => gate && typeof gate === "object");
-    const gone = new Set(gates.filter((gate) => PrescriptionRules.ORG_ONLY_HARM.test(String(gate.description || ""))).map((gate) => gate.id));
+    // Where the knowledge base words a gate for each audience, use this audience's words; a gate
+    // that does not happen to this audience goes.
+    const own = KB.categories[copy.category]?.structure?.words_by_audience || {};
+    const gone = new Set();
+    for (const gate of gates) {
+      const words = own[String(gate.id).replace(/^Gate /, "")];
+      if (words && copy.audience in words) {
+        if (words[copy.audience]) {
+          gate.description = words[copy.audience];
+        } else {
+          gone.add(gate.id);
+        }
+      } else if (copy.audience === "individual" && PrescriptionRules.ORG_ONLY_HARM.test(String(gate.description || ""))) {
+        gone.add(gate.id);
+      }
+    }
     if (!gone.size) {
       return copy;
     }
@@ -464,7 +479,7 @@ export class PrescriptionRules {
       copy.worst_cases = copy.worst_cases.filter((worst) => {
         const text = String(worst?.description || "");
         const via = /\(via (Gate [A-Z][0-9]*)\)/.exec(text);
-        return !PrescriptionRules.ORG_ONLY_HARM.test(text) && !(via && gone.has(via[1]));
+        return !(copy.audience === "individual" && PrescriptionRules.ORG_ONLY_HARM.test(text)) && !(via && gone.has(via[1]));
       });
     }
     return copy;
@@ -840,7 +855,13 @@ export class PrescriptionRules {
       // by level.
       added = [...words.keys()].filter((id) => PrescriptionRules.parseId(id)?.letter === "A").map((id) => [id, []]);
     }
-    copy.threats = added.map(([id]) => ({ id, description: words.get(id), next_threats: [], shields: [] })).concat(copy.threats);
+    const own = data.structure?.words_by_audience || {};
+    const forAudience = (id) => {
+      const listed = own[id.replace(/^Gate /, "")];
+      return listed && copy.audience in listed ? listed[copy.audience] : words.get(id);
+    };
+    added = added.filter(([id]) => forAudience(id));
+    copy.threats = added.map(([id]) => ({ id, description: forAudience(id), next_threats: [], shields: [] })).concat(copy.threats);
     return copy;
   }
 
@@ -855,7 +876,12 @@ export class PrescriptionRules {
   static gateWords(id, gate, audience) {
     const data = KB.categories[id];
     const key = Object.keys(data?.key_shields || {}).find((item) => item.split(":")[0].trim() === gate);
-    const listed = data?.structure?.gates_without_shields?.[gate.replace(/^Gate /, "")];
+    const short = gate.replace(/^Gate /, "");
+    const own = data?.structure?.words_by_audience?.[short];
+    if (own && audience in own) {
+      return own[audience] || "";
+    }
+    const listed = data?.structure?.gates_without_shields?.[short];
     const words = key ? key.slice(key.indexOf(":") + 1).trim() : typeof listed === "object" ? listed?.[audience] : listed;
     return !words || (audience === "individual" && PrescriptionRules.ORG_ONLY_HARM.test(words)) ? "" : words;
   }
@@ -983,6 +1009,21 @@ export class PrescriptionRules {
             copy.threats.push({ id: from, description: PrescriptionRules.gateWords(copy.category, from, copy.audience), next_threats: [id], shields: [], is_final: false });
             again = true;
           }
+        }
+      }
+      // Losing the home is a second end beside loss of life. A model that draws one end only would
+      // lose the insurance with the other.
+      for (const short of KB.categories[copy.category].structure.always_draw || []) {
+        const id = `Gate ${short}`;
+        const before = copy.threats.filter((gate) => gate && (chain.get(String(gate.id).trim()) || []).includes(id));
+        const text = PrescriptionRules.gateWords(copy.category, id, copy.audience);
+        if (!ids().includes(id) && before.length && text) {
+          for (const gate of before) {
+            gate.next_threats = [...(Array.isArray(gate.next_threats) ? gate.next_threats : []), id];
+            gate.is_final = false;
+          }
+          copy.threats.push({ id, description: text, next_threats: [], shields: [], is_final: true });
+          added.add(id);
         }
       }
       copy.threats.sort((first, second) => String(first?.id).localeCompare(String(second?.id), "en", { numeric: true }));
@@ -1368,6 +1409,12 @@ export class PrescriptionRules {
     }
     if (!gates.some((gate) => PrescriptionRules.parseId(gate.id)?.letter === "A")) {
       problems.push("The map has no A gate to start from.");
+    }
+    const ownShields = KB.categories[map?.category] && fits
+      ? Object.values(KB.categories[map.category].key_shields || {}).flat().filter((line) => fits.includes(PrescriptionRules.parseShield(line).actor || map.audience))
+      : null;
+    if (ownShields && !ownShields.length) {
+      problems.unshift(`${map.category} has no shields for an ${map.audience}. Check the audience; if it is right, use another category that fits, or "${PrescriptionRules.UNREGISTERED}".`);
     }
     for (const gap of PrescriptionRules.unfinished(map)) {
       // First in the list: the reason shows only the first problems, and this one matters most.
