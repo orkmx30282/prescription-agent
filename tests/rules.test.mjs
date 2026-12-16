@@ -732,3 +732,68 @@ test("every non-medical category has a STOP Rule the site can fill in when a mod
   assert.deepEqual(missing, []);
   assert.match(PrescriptionRules.fixSubject({ category: "home_invasion", audience: "individual", subject: "You", stop_rule: "" }).stop_rule, /^Burglars/);
 });
+
+/**
+ * Tidy a map the way App.showPrescription does, then check it.
+ *
+ * :param map: The prescription map.
+ * :return: {map, check}.
+ */
+function tidyLikeThePage(map) {
+  const R = PrescriptionRules;
+  let tidy = R.dropOrgOnlyGates(R.dropOtherAudience(R.dropUnknownShields(R.dropPlaceholders(R.restoreKbNames(R.fixGateIds(R.fixSubject(map)))))));
+  tidy = R.dropOffRoute(R.placeShieldsFromKb(R.linkFromKb(R.completeChain(R.addEntryGates(tidy)))));
+  tidy = R.mergeWorstCases(R.fillMissingShields(R.dedupeShields(tidy)));
+  return { map: R.fillFromKb(tidy), check: R.check(tidy) };
+}
+
+/**
+ * Draw a registered worry without shields, down to a level.
+ *
+ * :param id: The category ID.
+ * :param audience: "individual" or "organization".
+ * :param levels: How many levels to draw.
+ * :return: A map that stops after that level.
+ */
+function stoppedMap(id, audience, levels) {
+  const R = PrescriptionRules;
+  const gates = [...R.chainLinks(id).keys()].filter((gate) => R.gateWords(id, gate, audience)).sort();
+  const letters = [...new Set(gates.map((gate) => gate[5]))].slice(0, levels);
+  const threats = gates.filter((gate) => letters.includes(gate[5])).map((gate) => ({ id: gate, description: R.gateWords(id, gate, audience), next_threats: [], shields: [] }));
+  return { category: id, audience, subject: audience === "organization" ? "Your organization" : "You", stop_rule: "x", threats, worst_cases: [{ description: "the worst outcome", shields: [] }] };
+}
+
+test("a ransomware map that stops at the ransom demand is carried on to both worst cases", () => {
+  const stopped = stoppedMap("ransomware", "organization", 6);
+  assert.equal(stopped.threats.at(-1).id, "Gate F");
+  assert.match(PrescriptionRules.check(stopped).reason, /stops at Gate F, but the knowledge base leads on to Gate G1 .* and Gate G2/);
+  stopped.worst_cases = [{ description: "The stolen data is published on a leak site and trust in the organization is lost", shields: [] }, { description: "Operations stay down for a long period and the business cannot continue", shields: [] }];
+  const { map, check } = tidyLikeThePage(stopped);
+  assert.deepEqual(check, { ok: true });
+  assert.deepEqual(map.threats.find((gate) => gate.id === "Gate F").next_threats, ["Gate G1", "Gate G2"]);
+  assert.equal(map.worst_cases.length, 2);
+  assert.ok(map.worst_cases.every((worst) => worst.shields.length));
+  assert.ok(map.threats.find((gate) => gate.id === "Gate F").shields.some((shield) => shield.name.startsWith("Incident response retainer")));
+  assert.ok(map.protect && map.start_threat);
+});
+
+test("every registered worry reaches its final gates and keeps its worst-case shields, wherever a map stops", () => {
+  const R = PrescriptionRules;
+  for (const { id } of R.listCategories().categories) {
+    assert.ok(R.chainLinks(id), `${id} has no readable threat chain`);
+    const data = R.getCategory(id);
+    for (const audience of ["individual", "organization"]) {
+      const fits = R.AUDIENCES[audience];
+      const own = data.subject_type === "individual" || data.subject_type === "organization" ? data.subject_type : audience;
+      const shields = [...R.knownShields(id).values()].flat();
+      if (own !== audience || !shields.some((shield) => fits.includes(shield.actor))) continue;
+      for (let levels = 2; levels <= 8; levels += 1) {
+        const { map, check } = tidyLikeThePage(stoppedMap(id, audience, levels));
+        assert.deepEqual(check, { ok: true }, `${id}, ${audience}, ${levels} levels`);
+        const names = new Set(map.worst_cases.flatMap((worst) => worst.shields.map((shield) => shield.name)));
+        const missing = data.worst_case_shields.filter((shield) => (!shield.actor || fits.includes(shield.actor)) && !names.has(shield.name));
+        assert.deepEqual(missing.map((shield) => shield.name), [], `${id}, ${audience}, ${levels} levels: worst-case shields`);
+      }
+    }
+  }
+});
