@@ -501,6 +501,10 @@ export class PrescriptionRules {
         copy[field] = copy[field].replace(/<\/?[a-z][^>]*>/gi, "").replace(/^[^\p{L}\p{N}("'“‘]+/u, "");
       }
     }
+    // "Gate A: your home is chosen" in the starting situation repeats the gate's label: keep the words.
+    if (typeof copy.start_threat === "string") {
+      copy.start_threat = copy.start_threat.replace(/^Gate\s+[A-Z][0-9]*\s*[:：]\s*/i, "");
+    }
     // An empty root cause or starting situation of a registered worry is the knowledge base's own.
     const structure = KB.categories[copy.category]?.structure;
     for (const field of ["stop_rule", "start_threat"]) {
