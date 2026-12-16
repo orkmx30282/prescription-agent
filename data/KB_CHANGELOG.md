@@ -2,6 +2,11 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (after the first field test)
+- A tool call that broke off in the middle showed "You」}]," on the page and drew every starting point. The page now asks again (twice at most) and cuts the brackets.
+- business_disaster: a tsunami has its own situation, insurance for guests and visitors, and what to do first (only for disasters at the site). vehicle_fire: what to do first.
+- 27 categories carried tomorrow's date as their check date; corrected.
+
 ## 2026-12-16 (worries that name no cause; safety wording)
 - structure.default_starts (23 worries): when the visitor names no cause, the page draws the common ones instead of all. A worry about the wrong pedal no longer shows motorcycles and falling trees.
 - volcanic_eruption: entry restrictions now say that Mount Ontake erupted in 2014 at alert level 1; eruption alerts on the phone added.

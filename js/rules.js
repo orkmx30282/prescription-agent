@@ -258,6 +258,7 @@ export class PrescriptionRules {
     return copy;
   }
 
+  static BRACKETS = /[{}[\]「」『』`|\\]/;
   static PLACEHOLDER = /^(?:[\s[\]{}()"'.,:;\-–—]*|none|n\/a|no shields?|empty|null|no (?:effective |known |real )?shields? (?:is |are )?(?:available|exists?|possible|needed)\.?)$/i;
 
   /**
@@ -460,10 +461,17 @@ export class PrescriptionRules {
    *
    * :param id: The category ID.
    * :param audience: "individual" or "organization".
+   * :param entries: The starting points drawn, such as ["A6"]. A closed port needs no evacuation
+   *     (structure.if_happening_now_for).
    * :return: The text, or "" when the category has none.
    */
-  static ifHappeningNow(id, audience) {
-    const text = KB.categories[id]?.structure?.if_happening_now || "";
+  static ifHappeningNow(id, audience, entries = []) {
+    const structure = KB.categories[id]?.structure;
+    const only = structure?.if_happening_now_for;
+    if (only && !entries.some((entry) => only.includes(entry))) {
+      return "";
+    }
+    const text = structure?.if_happening_now || "";
     return typeof text === "string" ? text : text[audience] || "";
   }
 
@@ -709,6 +717,16 @@ export class PrescriptionRules {
   }
 
   /**
+   * Whether a short text holds the brackets of a broken tool call, which no visitor's words need.
+   *
+   * :param text: The text.
+   * :return: True if it does.
+   */
+  static isBroken(text) {
+    return typeof text === "string" && PrescriptionRules.BRACKETS.test(text);
+  }
+
+  /**
    * Mend a subject a smaller model left empty or garbled (":", say), or wrote from the visitor's
    * side ("My company", "Our school"). An empty one becomes "You" or "Your organization" by the
    * audience; "My"/"Our" becomes "Your". Any other subject is left for the check.
@@ -726,6 +744,12 @@ export class PrescriptionRules {
     for (const field of ["subject", "protect", "stop_rule", "start_threat"]) {
       if (typeof copy[field] === "string") {
         copy[field] = copy[field].replace(/<\/?[a-z][^>]*>/gi, "").replace(/^[^\p{L}\p{N}("'“‘]+/u, "");
+      }
+    }
+    // Or it runs on into the next part of its own call ("You」}],"): keep what comes before the bracket.
+    for (const field of ["subject", "protect"]) {
+      if (PrescriptionRules.isBroken(copy[field])) {
+        copy[field] = copy[field].split(PrescriptionRules.BRACKETS)[0].replace(/["'“”,:;\s]+$/u, "");
       }
     }
     // "Gate A: your home is chosen" in the starting situation repeats the gate's label: keep the words.

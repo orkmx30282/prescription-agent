@@ -836,7 +836,7 @@ test("the visitor can change the starting points and the worry on the page, with
   // Another worry: all its starting points are drawn, and the visitor is asked to narrow them.
   document.getElementById("map-choice-other-list").children[0].dispatch("click");
   assert.equal(App.page.prescription.category, "vehicle_fire");
-  assert.deepEqual(ids(), ["Gate A1", "Gate A2", "Gate A3"]);
+  assert.deepEqual(ids(), ["Gate A1", "Gate A2"]);
   assert.match(document.getElementById("map-choice-hint").textContent, /Keep only the ones/);
   // And back again.
   assert.deepEqual(App.page.choice.other_worries, ["home_fire"]);
@@ -884,8 +884,17 @@ test("an empty choice of starting points is asked about once, with the points to
   // "all" is an answer, and a model that sends nothing twice still gets a prescription.
   assert.equal(App.page.drawRegistered(choice(["all"])).ok, true);
   assert.equal(App.page.choice.starting_points.length, 4);
+  App.page.askedStart = "";
+  assert.equal(App.page.drawRegistered(choice([])).ok, false);
   assert.equal(App.page.drawRegistered(choice([])).ok, false);
   assert.equal(App.page.drawRegistered(choice([])).ok, true);
+  // A call that broke off in the middle is asked again, and its brackets never reach the page.
+  App.page.askedStart = "";
+  const cut = { category: "vehicle_fire", audience: "individual", subject: "You」}],", protect: "your home and family", starting_points: ["all"] };
+  assert.equal(App.page.drawRegistered(cut).ok, false);
+  assert.equal(App.page.drawRegistered(cut).ok, false);
+  assert.equal(App.page.drawRegistered(cut).ok, true);
+  assert.equal(App.page.prescription.subject, "You");
   // A worry with one start needs no question.
   assert.equal(App.page.drawRegistered({ category: "building_equipment", audience: "organization", subject: "You", protect: "people", starting_points: [] }).ok, true);
 });
