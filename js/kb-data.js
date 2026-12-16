@@ -122,7 +122,8 @@ export const KB = {
      "G231": {
       "organization": "trust in the organization is lost because confidential data was published"
      }
-    }
+    },
+    "if_happening_now": "Change the password on the real site and sign out of all sessions. If card or bank details were entered: call your bank or card issuer at once on the number on your card (UK: dial 159). At work, tell the IT team at once."
    },
    "key_shields": {
     "Gate A: a scam email is sent": [
@@ -210,7 +211,7 @@ export const KB = {
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Legal protection for unauthorized transfers (US Regulation E, UK Payment Services Regulations, Australia's ePayments Code): Banks must refund unauthorized electronic transfers when they are reported promptly, within each country's conditions.",
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Debt relief through a lawyer or a free debt-advice service (e.g. bankruptcy or an IVA in the UK, Chapter 7/13 in the US, a debt agreement in Australia): Formal procedures give a fresh start after fraud leaves debts that cannot be paid."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:55"
   },
   "smishing": {
    "keywords": [
@@ -245,7 +246,8 @@ export const KB = {
     "final_gates": [
      "F1",
      "F2"
-    ]
+    ],
+    "if_happening_now": "Change the password on the real site. If an app was installed, switch on airplane mode and remove it. If card or bank details were entered: call your bank or card issuer at once on the number on your card (UK: dial 159)."
    },
    "key_shields": {
     "Gate A: a scam text is sent": [
@@ -283,7 +285,7 @@ export const KB = {
     "(via Gate F1, B→C→D1→E1→F1) [Recovery][Individual] Bank reimbursement for unauthorized or scam payments (US Regulation E; UK APP fraud reimbursement up to £85,000; Australia's ePayments Code and Scams Prevention Framework): Money taken from a bank account can be recovered within each scheme's conditions.",
     "(via Gate F2, B→C→D2→E2→F2) [Recovery][Individual] Factory reset and restore from a clean backup: Resetting the phone removes the malicious app, which stops the data theft and the scam texts."
    ],
-   "last_checked": "2026-12-13 15:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "impersonation_combined": {
    "keywords": [
@@ -323,7 +325,8 @@ export const KB = {
     "start_by_entry": {
      "A1": "An impersonation email or text arrives",
      "A2": "An impersonation call comes in"
-    }
+    },
+    "if_happening_now": "Do not reply, and call the real bank or agency on a number you already have. If money or codes have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110)."
    },
    "key_shields": {
     "Gate A1: an impersonation email or text arrives": [
@@ -358,7 +361,7 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and the Australian Financial Complaints Authority (AFCA): Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "phone_scam": {
    "keywords": [
@@ -408,7 +411,7 @@ export const KB = {
     ],
     "Gate B: trusts the caller": [
      "[Deterrence][Individual] Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off): Without remote-access software or permissions, a fake technician cannot take control of the computer, which breaks the chain to Gate C.",
-     "[Detection][Individual] Bank app call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] For calls posing as your bank, the bank app's call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: panics because of urgency and secrecy": [
      "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D1.",
@@ -429,7 +432,7 @@ export const KB = {
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-16 23:50",
+   "last_checked": "2026-12-16 23:55",
    "structure": {
     "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)",
     "threat_chain": "A1 / A2 / A3 → B → C → D1 / D2 → E",
@@ -441,7 +444,7 @@ export const KB = {
      "Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off)": [
       "A3"
      ],
-     "Bank app call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays)": [
+     "For calls posing as your bank, the bank app's call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays)": [
       "A1"
      ],
      "ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own)": [
@@ -452,7 +455,8 @@ export const KB = {
       "A1",
       "A2"
      ]
-    }
+    },
+    "if_happening_now": "Hang up, and call the bank, agency or relative back on a number you already have. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110)."
    }
   },
   "service_breach": {
@@ -643,7 +647,7 @@ export const KB = {
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-16 23:00",
+   "last_checked": "2026-12-16 23:55",
    "structure": {
     "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)",
     "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F → G1 / G2; B2 → C2 → D2 → E1 / E2 → F",
@@ -689,7 +693,8 @@ export const KB = {
      "E2": {
       "individual": "files are encrypted"
      }
-    }
+    },
+    "if_happening_now": "Cut the affected machines off the network (cable and Wi-Fi) without wiping them, keep the backups disconnected, and call your incident-response firm or insurer and the police."
    }
   },
   "bec_fraud": {
@@ -794,14 +799,15 @@ export const KB = {
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Civil claims against identifiable recipients are pursued where possible."
    ],
-   "last_checked": "2026-12-15 18:30",
+   "last_checked": "2026-12-16 23:55",
    "structure": {
     "stop_rule": "The existence and organization of scam groups who use fake profiles (cannot be controlled)",
     "threat_chain": "A → B → C → D → E",
     "start_threat": "Someone with a fake profile makes contact",
     "gates_without_shields": {
      "E": "the savings are lost"
-    }
+    },
+    "if_happening_now": "Send no more money. Call your bank or card issuer at once on the number on your card (UK: dial 159), keep the messages, and report it (US: ic3.gov; Australia: Scamwatch; Japan: #9110). Anyone who offers to get the money back for a fee is another scammer."
    }
   },
   "sns_investment_fraud": {
@@ -815,14 +821,18 @@ export const KB = {
     "withdrawal fee",
     "WhatsApp investment group",
     "Telegram investment group",
-    "forex scam"
+    "forex scam",
+    "wrong number text"
    ],
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: the existence and organization of scam groups. Entry through social-media ads or celebrity impersonation is the core. A (scam groups run fake investment ads or pose as celebrities on social media) → B (the person is drawn in and moved to a messaging group or a fake trading app: starting threat) → C (small 'profits' build trust, then large payments are requested) → D (withdrawals refused and 'fees' demanded) → E (the person keeps paying and loses their savings). The final threat is E. Checking regulators' warning lists is an action by the person, not a shield.",
    "key_shields": {
-    "Gate A: scam groups run fake investment ads or pose as celebrities on social media": [
+    "Gate A1: scam groups run fake investment ads or pose as celebrities on social media": [
      "[Deterrence][Individual] Ad blocking or limiting personalized ads in social-media settings: Fewer investment ads are shown, so the scam ad is less likely to reach you, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a stranger starts a friendly chat (a 'wrong number' text, a dating app, a messaging app) and brings up investing": [
+     "[Deterrence][Individual] Texts and messages from unknown senders filtered or blocked (iPhone: Filter Unknown Senders; Google Messages spam protection; WhatsApp: block unknown account messages and group adds limited to contacts): A 'wrong number' text goes to a separate list or never arrives, which breaks the chain to Gate B."
     ],
     "Gate B: the person is drawn in and moved to a messaging group or a fake trading app": [
      "[Deterrence][Both] Browser and device phishing protection (Google Safe Browsing, Microsoft Defender SmartScreen): Known scam trading sites are blocked when opened, which breaks the chain to Gate C.",
@@ -845,11 +855,11 @@ export const KB = {
     "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
    ],
-   "last_checked": "2026-12-16 23:30",
+   "last_checked": "2026-12-16 23:55",
    "structure": {
     "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)",
     "start_threat": "The person is drawn in and moved to a messaging group or a fake trading app",
-    "threat_chain": "A → B (starting threat) → C → D → E",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E",
     "gates_without_shields": {
      "E": "the person keeps paying and loses their savings"
     },
@@ -864,8 +874,13 @@ export const KB = {
       "organization": "a member of staff is drawn in and moved to a messaging group or a fake trading app"
      }
     },
-    "start_threat_organization": "A member of staff is drawn in and moved to a messaging group or a fake trading app"
-   }
+    "start_threat_organization": "A member of staff is drawn in and moved to a messaging group or a fake trading app",
+    "if_happening_now": "Send no more money, not even a 'fee' or 'tax' to withdraw. Call your bank or card issuer at once on the number on your card (UK: dial 159), keep the messages, and report it (US: ic3.gov; Australia: Scamwatch; Japan: #9110). Anyone who offers to get the money back for a fee is another scammer."
+   },
+   "entry_routes": [
+    "A1: scam groups run fake investment ads or pose as celebrities on social media → B",
+    "A2: a stranger starts a friendly chat (a 'wrong number' text, a dating app, a messaging app) and brings up investing → B"
+   ]
   },
   "money_mule": {
    "keywords": [
@@ -1142,7 +1157,8 @@ export const KB = {
    "structure": {
     "stop_rule": "The perpetrator starts stalking (cannot be controlled)",
     "start_threat": "Being followed repeatedly",
-    "threat_chain": "A → B1 / B2 → C → D"
+    "threat_chain": "A → B1 / B2 → C → D",
+    "if_happening_now": "If you are in danger now, go where there are other people and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Keep the messages and tell the police (Japan: #9110)."
    },
    "key_shields": {
     "Gate A: the person's location is tracked": [
@@ -1171,7 +1187,7 @@ export const KB = {
     "[Recovery][Individual] Victim support and compensation schemes (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime financial assistance): Financial help is provided after violent crime.",
     "[Recovery][Individual] A lawyer or legal aid for further court orders: Legal steps strengthen and enforce protection."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "child_safety": {
    "keywords": [
@@ -1409,7 +1425,7 @@ export const KB = {
     "(via Gate E2) [Recovery][Individual] Home and contents insurance: Stolen property and damage are paid for within the policy, which limits the financial loss.",
     "(via Gate E2) [Recovery][Individual] Trauma-focused treatment (covered by health insurance, the NHS or Medicare) and victim support services: Psychological injury is treated and support is arranged."
    ],
-   "last_checked": "2026-12-16 20:30",
+   "last_checked": "2026-12-16 23:55",
    "structure": {
     "stop_rule": "Burglars and organized gangs who plan and carry out break-ins and robberies at homes (cannot be controlled)",
     "start_threat": "The intruders get in",
@@ -1417,7 +1433,8 @@ export const KB = {
     "final_gates": [
      "E1",
      "E2"
-    ]
+    ],
+    "if_happening_now": "If someone is breaking in now, get out or lock yourself in, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Do not confront them."
    }
   },
   "doorstep_scam": {
@@ -1609,9 +1626,10 @@ export const KB = {
     "Gate C: a bear injures someone": []
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Health insurance and accident cover: Medical costs from injuries are paid within the policy."
+    "[Recovery][Individual] Health insurance and accident cover: Medical costs from injuries are paid within the policy.",
+    "[Recovery][Organization] Premises liability insurance and accident insurance for pupils, guests or staff: Treatment and compensation are paid if someone is hurt on the site."
    ],
-   "last_checked": "2026-12-13 11:30",
+   "last_checked": "2026-12-16 23:55",
    "structure": {
     "stop_rule": "The existence and activity of bears near homes and sites (cannot be controlled)",
     "threat_chain": "A → B → C",
@@ -1645,11 +1663,12 @@ export const KB = {
     ],
     "always_draw": [
      "C2"
-    ]
+    ],
+    "if_happening_now": "After strong or long shaking near the coast, or a tsunami warning, go to high ground at once and stay there until the all-clear. Do not wait for a warning."
    },
    "key_shields": {
     "Gate A1: waves overtop seawalls": [
-     "[Detection][Individual] Signing up for official emergency alerts (US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which gives time to evacuate before the water arrives and breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which gives time to evacuate before the water arrives and breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: water surges up rivers and drainage channels": [
      "[Detection][Individual] NOAA Weather Radio with SAME alerts (US) or a battery radio tuned to emergency broadcasts: Warnings are received even if the power or mobile network fails, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
@@ -1663,7 +1682,7 @@ export const KB = {
     "(via Gate C2) [Recovery][Individual] Flood insurance that covers tsunami flooding (US: NFIP flood insurance; check private policies in other countries): Damage to the home and contents is paid for so the household can rebuild. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early.",
     "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; UK: local authority hardship support; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:55"
   },
   "storm_wind": {
    "keywords": [
@@ -1708,7 +1727,7 @@ export const KB = {
    },
    "key_shields": {
     "Gate A: the storm approaches and warnings do not reach residents": [
-     "[Detection][Individual] Signing up for official emergency alerts (US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: residents are not yet safe when the wind arrives": [
      "[Deterrence][Individual] Storm shutters or impact-rated windows and doors (Australia: cyclone-rated shutters in cyclone regions): Openings are protected before the wind arrives without last-minute boarding up, which breaks the chain to Gate C1.",
@@ -1734,7 +1753,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured by debris or collapse in the storm.",
     "(via Gate D2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:55"
   },
   "storm_flood": {
    "keywords": [
@@ -1770,7 +1789,7 @@ export const KB = {
    },
    "key_shields": {
     "Gate A: flood and landslide warnings do not reach residents": [
-     "[Detection][Individual] Signing up for official emergency alerts (US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Water-level sensor or flood alarm at home: Rising water in the basement or yard triggers an alarm on your phone, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: residents cannot start evacuating": [
@@ -1790,7 +1809,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
     "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:55"
   },
   "landslide": {
    "keywords": [
@@ -2059,7 +2078,7 @@ export const KB = {
      "[Deterrence][Individual] Registering medical devices with your utility (US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate B. Limit: priority support is not a guarantee that power stays on."
     ],
     "Gate A2: a tsunami reaches the coast and harms residents": [
-     "[Detection][Individual] Signing up for official emergency alerts (US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground: The water does not reach the home, which breaks the chain to Gates B and B2."
     ],
     "Gate A3: fires spread through the area": [
@@ -2072,7 +2091,7 @@ export const KB = {
     "(via Gate B2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
     "(via Gate B2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:55"
   },
   "stranded_away_from_home": {
    "keywords": [
@@ -2212,7 +2231,8 @@ export const KB = {
     "final_gates": [
      "C1",
      "C2"
-    ]
+    ],
+    "if_happening_now": "Call your bank or card issuer at once on the number on your card (UK: dial 159) and ask to dispute the payment and block the card; keep the order page and messages."
    },
    "key_shields": {
     "Gate A: a fake online shop appears in ads or search results and the person opens it": [
@@ -2231,7 +2251,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Card protection when goods never arrive (UK: Section 75 of the Consumer Credit Act for a single item over £100 and up to £30,000 paid by credit card, chargeback below that; US: Fair Credit Billing Act dispute in writing within 60 days of the statement; Australia: chargeback through your card issuer): The card issuer can return money paid for goods that were never delivered, under each scheme's conditions.",
     "(via Gate C2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and card-network zero-liability policies; UK: Consumer Credit Act and Payment Services Regulations; Australia: card-scheme chargebacks): Unauthorized card charges are refunded when reported under the card issuer's terms."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "subscription_trap": {
    "keywords": [
@@ -2307,13 +2327,14 @@ export const KB = {
     "A1: attackers try a password leaked from another service or guessed (credential stuffing) on the person's account → B (the attacker signs in: starting threat)",
     "A2: attackers ask the person's mobile carrier to move the phone number to their own SIM (SIM swap or number transfer) to receive sign-in codes → B",
     "A3: attackers steal a signed-in session (a session cookie taken by information-stealing malware or by an adversary-in-the-middle phishing page) and replay it → B",
-    "A4: attackers phone the help desk or staff, posing as an employee or as IT support, to get a password or MFA reset or to have a malicious connected app authorized (voice phishing; organizations) → B"
+    "A4: attackers phone the help desk or staff, posing as an employee or as IT support, to get a password or MFA reset or to have a malicious connected app authorized (voice phishing; organizations) → B",
+    "A5: attackers go after a game account for its items (a leaked password, a fake trade, gift or login page) → B"
    ],
-   "note": "[Structure (must follow)] Two STOP Rules: (1) criminals collect usernames and passwords leaked from other services, buy them on criminal markets or guess them, and try them on many sites; (2) criminals impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled). A1 (a leaked or guessed password is tried), A2 (a SIM swap or number transfer is requested), A3 (a stolen signed-in session is replayed) and, for an organization, A4 (a voice-phishing call to the help desk or staff gets a reset or a malicious connected app authorized) converge on B (the attacker signs in: starting threat). B → C1 (the attacker changes the password and recovery details, and the person is locked out) → D1 (the account and its data, such as mail, photos, contacts and pages, are lost for good). B → C2 (the attacker pays or transfers money through saved cards, linked bank accounts or stored value) → D2 (the person loses the money). B → C3 (the attacker messages the person's contacts while posing as them, asking for money or codes) → D3 (friends and family are defrauded and trust is damaged). For an organization: B → C4 (the attacker uses the staff account to get into the company's network, servers or cloud systems through VPN, remote desktop or admin consoles) → D4 (the attacker gains administrator rights and moves through the network) → E4 (ransomware: data is stolen and encrypted and a ransom is demanded; the rest of the chain is the ransomware category). Draw only the routes the worry describes: a SIM swap → A2; a reused or leaked password → A1; a stolen session, an infostealer or a sign-in that bypassed MFA → A3; a call to the help desk or staff posing as an employee or IT support, or a connected app authorized on a SaaS service → A4 (organizations only); if the worry names none of these, draw A1 and A2. After B, draw the routes the worry names (lockout C1, money C2, messages to contacts C3, the company network C4); if it names none, draw C1 to C3 for an individual and C1 and C4 for an organization. Leave out the shields of a route you do not draw. Each worst_case description must state '(via Gate XX)'. 'Use a strong password', 'do not reuse passwords' and 'change your password after an alert' depend on the person's ongoing behavior and are not shields; a password manager that generates and fills unique passwords is. Sign-in alerts are [Detection]. Data breaches at a company that holds the person's data are service_breach; fake login pages reached from an email are phishing. Game accounts are covered: items and in-game currency count as stored value at C2. Being cheated by another player in a trade (an item not delivered after payment) is not an account takeover: the reply advises trading only through the game's own trade window, which hands both items over together.",
+   "note": "[Structure (must follow)] Two STOP Rules: (1) criminals collect usernames and passwords leaked from other services, buy them on criminal markets or guess them, and try them on many sites; (2) criminals impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled). A1 (a leaked or guessed password is tried), A2 (a SIM swap or number transfer is requested), A3 (a stolen signed-in session is replayed) and, for an organization, A4 (a voice-phishing call to the help desk or staff gets a reset or a malicious connected app authorized) converge on B (the attacker signs in: starting threat). B → C1 (the attacker changes the password and recovery details, and the person is locked out) → D1 (the account and its data, such as mail, photos, contacts and pages, are lost for good). B → C2 (the attacker pays or transfers money through saved cards, linked bank accounts or stored value) → D2 (the person loses the money). B → C3 (the attacker messages the person's contacts while posing as them, asking for money or codes) → D3 (friends and family are defrauded and trust is damaged). For an organization: B → C4 (the attacker uses the staff account to get into the company's network, servers or cloud systems through VPN, remote desktop or admin consoles) → D4 (the attacker gains administrator rights and moves through the network) → E4 (ransomware: data is stolen and encrypted and a ransom is demanded; the rest of the chain is the ransomware category). Draw only the routes the worry describes: a SIM swap → A2; a reused or leaked password → A1; a stolen session, an infostealer or a sign-in that bypassed MFA → A3; a call to the help desk or staff posing as an employee or IT support, or a connected app authorized on a SaaS service → A4 (organizations only); if the worry names none of these, draw A1 and A2. After B, draw the routes the worry names (lockout C1, money C2, messages to contacts C3, the company network C4); if it names none, draw C1 to C3 for an individual and C1 and C4 for an organization. Leave out the shields of a route you do not draw. Each worst_case description must state '(via Gate XX)'. 'Use a strong password', 'do not reuse passwords' and 'change your password after an alert' depend on the person's ongoing behavior and are not shields; a password manager that generates and fills unique passwords is. Sign-in alerts are [Detection]. Data breaches at a company that holds the person's data are service_breach; fake login pages reached from an email are phishing. Game accounts are covered: items and in-game currency count as stored value at C2. Being cheated by another player in a trade (an item not delivered after payment) is not an account takeover: the reply advises trading only through the game's own trade window, which hands both items over together. A5 for a game account whose items were taken.",
    "structure": {
-    "stop_rule": "(1) Criminals who collect leaked or guessed usernames and passwords and try them on many sites; (2) criminals who impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled)",
+    "stop_rule": "Criminals who try leaked or guessed passwords, take over phone numbers at the mobile carrier, steal signed-in sessions with malware or fake sign-in pages, or pose as someone else by phone (cannot be controlled)",
     "start_threat": "The attacker signs in to the person's account",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2 / C3 → D3 / C4 → D4 → E4 (organizations)",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2 / C3 → D3 / C4 → D4 → E4 (organizations)",
     "gates_without_shields": {
      "D1": "the account and its data, such as mail, photos, contacts and pages, are lost for good",
      "D2": "the person loses the money",
@@ -2346,15 +2367,25 @@ export const KB = {
      },
      "D4": {
       "individual": null
+     },
+     "A5": {
+      "organization": null
      }
     },
     "stop_rule_by_entry": {
      "A1": "Criminals who collect leaked or guessed usernames and passwords and try them on many sites",
-     "A2": "Criminals who impersonate the person to the mobile carrier to take over the phone number",
+     "A2": "Criminals who impersonate the account holder to the mobile carrier to take over the phone number",
      "A3": "Criminals who steal signed-in sessions with malware or fake sign-in pages",
-     "A4": "Criminals who impersonate staff or IT support by phone"
+     "A4": "Criminals who impersonate staff or IT support by phone",
+     "A5": "Criminals who steal game accounts to sell their items"
     },
-    "start_threat_organization": "The attacker signs in to an employee's account"
+    "start_threat_organization": "The attacker signs in to an employee's account",
+    "only_for": {
+     "For game accounts, phone confirmation for every trade and market sale of items (e.g. Steam Guard Mobile Authenticator with trade confirmations; without it, Steam holds items leaving the account for up to 15 days)": [
+      "A5"
+     ]
+    },
+    "if_happening_now": "Use the service's official recovery page now, sign out of all sessions and change the password. If a bank, card or brokerage account is linked, call that firm at once and ask for a block."
    },
    "key_shields": {
     "Gate A1: attackers try a password leaked from another service or guessed (credential stuffing)": [
@@ -2377,6 +2408,9 @@ export const KB = {
     "Gate A4: attackers phone the help desk or staff, posing as an employee or as IT support, to get a password or MFA reset or to have a malicious connected app authorized (voice phishing)": [
      "[Deterrence][Organization] Help-desk resets that the identity system will not complete without a check outside the call (a call-back to the number on file, a manager's approval in the system, or re-enrolment with a security key in person): A caller who only knows the employee's details cannot get a password or MFA reset, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Only administrator-approved apps can connect to SaaS services (e.g. Microsoft Entra admin consent, Salesforce connected-app restrictions, Google Workspace app access control): Staff talked into authorizing a malicious app cannot do so, which breaks the chain to Gate B."
+    ],
+    "Gate A5: attackers go after a game account for its items (a leaked password, a fake trade, gift or login page)": [
+     "[Deterrence][Both] Two-step verification on the game account (e.g. Steam Guard, or an authenticator app for Epic Games, PlayStation and Xbox): Every sign-in needs a second factor that a list of stolen passwords does not contain, so a leaked password alone cannot be used, which breaks the chain to Gate B."
     ],
     "Gate B: the attacker signs in to the person's account (starting threat)": [
      "[Detection][Both] New sign-in alerts (e.g. Google security alerts, Facebook alerts about unrecognized logins): A sign-in from a new device triggers an alert with its time and place, so the session can be ended before the attacker changes the password or recovery details, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
@@ -2407,7 +2441,7 @@ export const KB = {
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-16 23:55"
   },
   "malware_infection": {
    "keywords": [
@@ -2666,19 +2700,20 @@ export const KB = {
     "A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network) → B (attackers are inside the organization's systems: starting threat)",
     "A2: a system that a vendor built or runs is left with a security gap (firewall rules left at test settings, default or shared passwords, missing updates) → B (attackers are inside the organization's systems: starting threat)",
     "A3: a software package or update the organization uses is tampered with (a hijacked open-source package or a poisoned vendor update) → B (attackers are inside the organization's systems: starting threat)",
-    "A4: attackers steal the tokens or keys that a connected SaaS or AI tool holds for the organization's systems (the OAuth tokens of a chat or sales agent, a cloud key an AI vendor still keeps) → B (attackers are inside the organization's systems: starting threat)"
+    "A4: attackers steal the tokens or keys that a connected SaaS or AI tool holds for the organization's systems (the OAuth tokens of a chat or sales agent, a cloud key an AI vendor still keeps) → B (attackers are inside the organization's systems: starting threat)",
+    "A5: a flaw in a product the organization bought (file transfer, VPN, business software) is exploited before it is fixed → B (attackers are inside the organization's systems: starting threat)"
    ],
-   "note": "Single type. [Subject] An organization that outsources IT systems, or an IT vendor that builds or runs them for customers; keep their shields apart where the actor differs. For the attack after Gate B (escalation, encryption, extortion), use ransomware; for data leaked by staff mistakes, use data_leak_org. STOP Rule: attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled). Never use 'a careless vendor' as the STOP Rule. A1 (a vendor's maintenance connection), A2 (a security gap a vendor left), A3 (a tampered software package or update) or A4 (stolen tokens or keys held by a connected SaaS or AI tool) → B (attackers are inside the organization's systems: starting threat) → C (systems stop or personal data leaks) → D1 (the organization bears recovery costs and lost business) / D2 (the vendor pays damages or a settlement to its customer). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry describes: A1 for remote maintenance or a contractor's network, A2 for settings or passwords a vendor left, A3 for a hijacked open-source package or a poisoned update (software supply chain), A4 for tokens or keys held by a connected SaaS app or AI tool (for example the stolen OAuth tokens of the Salesloft Drift chat agent, 2025, which reached the Salesforce data of hundreds of organizations), A1 and A2 if the worry names none. After Gate C, draw D1 when the visitor outsources IT and D2 when the visitor is the vendor; the contract shield before D1 belongs to the organization that outsources. Checklists, vendor questionnaires and security training depend on people and are not shields; a gateway that controls vendor access, automated configuration scanning and contract terms are. In Japan, Maebashi City sued NTT East over firewall settings in its school network and settled in the appeal court, and the 2022 ransomware attack on Osaka General Medical Center came in through a meal-service contractor's VPN.",
+   "note": "Single type. [Subject] An organization that outsources IT systems, or an IT vendor that builds or runs them for customers; keep their shields apart where the actor differs. For the attack after Gate B (escalation, encryption, extortion), use ransomware; for data leaked by staff mistakes, use data_leak_org. STOP Rule: attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled). Never use 'a careless vendor' as the STOP Rule. A1 (a vendor's maintenance connection), A2 (a security gap a vendor left), A3 (a tampered software package or update) or A4 (stolen tokens or keys held by a connected SaaS or AI tool) → B (attackers are inside the organization's systems: starting threat) → C (systems stop or personal data leaks) → D1 (the organization bears recovery costs and lost business) / D2 (an organization that is itself the vendor pays damages or a settlement to its customer). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry describes: A1 for remote maintenance or a contractor's network, A2 for settings or passwords a vendor left, A3 for a hijacked open-source package or a poisoned update (software supply chain), A5 for a flaw in a bought product (MOVEit, a VPN appliance), A4 for tokens or keys held by a connected SaaS app or AI tool (for example the stolen OAuth tokens of the Salesloft Drift chat agent, 2025, which reached the Salesforce data of hundreds of organizations), A1 and A2 if the worry names none. After Gate C, draw D1 when the visitor outsources IT and D2 when the visitor is the vendor; the contract shield before D1 belongs to the organization that outsources. Checklists, vendor questionnaires and security training depend on people and are not shields; a gateway that controls vendor access, automated configuration scanning and contract terms are. In Japan, Maebashi City sued NTT East over firewall settings in its school network and settled in the appeal court, and the 2022 ransomware attack on Osaka General Medical Center came in through a meal-service contractor's VPN.",
    "structure": {
     "stop_rule": "Attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled)",
     "start_threat": "Attackers are inside the organization's systems",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C → D1 / D2",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C → D1 / D2",
     "gates_without_shields": {
      "D1": {
       "organization": "the organization bears recovery costs and lost business"
      },
      "D2": {
-      "organization": "the vendor pays damages or a settlement to its customer"
+      "organization": "an organization that is itself the vendor pays damages or a settlement to its customer"
      }
     },
     "final_gates": [
@@ -2689,6 +2724,9 @@ export const KB = {
      "Short-lived credentials for build pipelines and cloud access (OIDC federation in CI/CD instead of long-lived keys) with automated secret scanning that blocks keys pushed into code (e.g. GitHub secret scanning with push protection)": [
       "A3",
       "A4"
+     ],
+     "Automatic deletion of files from the transfer or sharing system after a few days, with the data encrypted before it is uploaded": [
+      "A5"
      ]
     }
    },
@@ -2708,8 +2746,13 @@ export const KB = {
      "[Deterrence][Organization] Connected apps and AI tools allowed only with administrator approval, with narrow scopes, short-lived tokens limited to known addresses, and tokens and keys revoked automatically when unused or when the contract ends (e.g. Salesforce connected-app policies, Microsoft Entra admin consent and app governance): A stolen token reaches little and soon stops working, and a former vendor holds no live key, which breaks the chain to Gate B.",
      "[Detection][Organization] Monitoring of what connected apps pull from SaaS services (e.g. app governance in Microsoft Defender for Cloud Apps), flagging a connected app that suddenly exports large amounts of data: A stolen token in use is found and revoked while the export is still running, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
+    "Gate A5: a flaw in a product the organization bought (file transfer, VPN, business software) is exploited before it is fixed": [
+     "[Deterrence][Organization] Product placed behind a zero-trust gateway or an allow-list of partner addresses instead of open to the internet (e.g. Zscaler Private Access, Cloudflare Access): Attackers who scan the internet for the flaw cannot reach it, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Web application firewall with managed rules in front of the product, and the maker's security updates installed automatically (e.g. Cloudflare WAF, Akamai App & API Protector): Attempts to use a flaw are blocked while a fix is on its way, and the fix goes in as soon as it is out, which breaks the chain to Gate B. Limit: a flaw nobody knows yet can still get past both."
+    ],
     "Gate B: attackers are inside the organization's systems (starting threat)": [
-     "[Defense][Organization] Short-lived credentials for build pipelines and cloud access (OIDC federation in CI/CD instead of long-lived keys) with automated secret scanning that blocks keys pushed into code (e.g. GitHub secret scanning with push protection): Keys that malicious code steals expire within minutes or were never in the code, so it cannot reach cloud systems or data, which breaks the chain to Gate C."
+     "[Defense][Organization] Short-lived credentials for build pipelines and cloud access (OIDC federation in CI/CD instead of long-lived keys) with automated secret scanning that blocks keys pushed into code (e.g. GitHub secret scanning with push protection): Keys that malicious code steals expire within minutes or were never in the code, so it cannot reach cloud systems or data, which breaks the chain to Gate C.",
+     "[Defense][Organization] Automatic deletion of files from the transfer or sharing system after a few days, with the data encrypted before it is uploaded: Little is there to steal and what is there cannot be read, which breaks the chain to Gate C."
     ],
     "Gate C: systems stop or personal data leaks": [
      "[Recovery][Organization] Contracts that set out each side's security duties and the vendor's liability for its part: The organization can recover part of its costs from the vendor, which breaks the chain to Gate D1."
@@ -2719,7 +2762,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-16 23:55"
   },
   "ai_loss_of_control": {
    "keywords": [
@@ -2778,7 +2821,7 @@ export const KB = {
       "A1",
       "A2"
      ],
-     "Automated reconciliation of the transactions and books an AI agent handles against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties": [
+     "For AI agents that handle money or trades, automated reconciliation of their transactions and books against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties": [
       "A1",
       "A2"
      ],
@@ -2790,10 +2833,10 @@ export const KB = {
       "A1",
       "A2"
      ],
-     "Secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories)": [
+     "For AI agents that write code, secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories)": [
       "A2"
      ],
-     "Document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system": [
+     "For AI-drafted documents, document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system": [
       "A2",
       "A3"
      ]
@@ -2816,9 +2859,9 @@ export const KB = {
      "[Deterrence][Organization] Least privilege for AI agents: Each agent has its own identity with only the tools and access its current task needs (OWASP Top 10 for Agentic Applications 2026), which breaks the chain to Gate C.",
      "[Defense][Organization] Human approval for irreversible actions, enforced by the target systems: Deleting, paying, changing permissions or exporting data waits for a person, so the agent cannot finish a harmful action alone, which breaks the chain to Gate C.",
      "[Detection][Organization] Agent action logs with an automatic kill switch: The agent is suspended as soon as it leaves its allowed scope, which breaks the chain to Gate C.",
-     "[Detection][Organization] Automated reconciliation of the transactions and books an AI agent handles against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties: Inflated sales or hidden losses are found before they reach the accounts, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system: An AI draft with false citations or figures cannot leave the organization unchecked, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories): A commit that contains an API key, token or password is blocked before it reaches the repository, which breaks the chain to Gate C. Limit: it finds known secret formats, and anyone with write access can bypass a block by giving a reason.",
+     "[Detection][Organization] For AI agents that handle money or trades, automated reconciliation of their transactions and books against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties: Inflated sales or hidden losses are found before they reach the accounts, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] For AI-drafted documents, document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system: An AI draft with false citations or figures cannot leave the organization unchecked, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] For AI agents that write code, secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories): A commit that contains an API key, token or password is blocked before it reaches the repository, which breaks the chain to Gate C. Limit: it finds known secret formats, and anyone with write access can bypass a block by giving a reason.",
      "[Deterrence][Organization] AI agents run in an isolated sandbox (a separate virtual machine or container holding no production credentials, with outbound network access limited to an allow-list): An agent that misbehaves or is hijacked cannot reach live systems or the open internet, which breaks the chain to Gate C. Limit: flaws in the sandbox itself are found from time to time and must be patched."
     ],
     "Gate C: the AI causes serious harm: data deleted or leaked, money moved, books falsified, systems disrupted, or false information given in the organization's name": []
@@ -2827,7 +2870,7 @@ export const KB = {
     "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
     "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "deepfake_scam": {
    "keywords": [
@@ -2858,7 +2901,8 @@ export const KB = {
     },
     "final_gates": [
      "E"
-    ]
+    ],
+    "if_happening_now": "Hang up, and call the person back on the number you already have. If money has gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110)."
    },
    "key_shields": {
     "Gate A: attackers collect voice and video clips of a relative or friend from public posts": [
@@ -2884,7 +2928,7 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-15 18:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "home_fire": {
    "keywords": [
@@ -2919,36 +2963,43 @@ export const KB = {
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: wiring, an appliance or a charging battery, a home battery or a rooftop solar system develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
+    "A1: wiring, a plug or an appliance develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
     "A2: a pan of oil on the stove or a heater overheats next to something that burns → B",
     "A3: a fire in a neighbouring home or building spreads toward the home → B",
     "A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside → B",
-    "A5: lightning strikes the home or a nearby power or phone line → B"
+    "A5: lightning strikes the home or a nearby power or phone line → B",
+    "A6: a power bank, phone, e-bike or other small battery overheats, often while charging → B",
+    "A7: a home battery or a rooftop solar system develops a fault → B"
    ],
-   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: a battery, electrical, home battery or solar panel worry → A1; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all. An electric or hybrid car that catches fire or is charging at home is vehicle_fire (A2), not this category. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: wiring or an appliance → A1; a power bank, e-bike or small battery → A6; a home battery or solar panels → A7; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all. An electric or hybrid car that catches fire or is charging at home is vehicle_fire (A2), not this category. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
    "structure": {
     "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, gas that leaks from pipes, hoses, appliances or a broken gas main, and lightning",
     "start_threat": "A fire starts and spreads in the home",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 → B (starting threat) → C1 → D1 / C2 → D2",
     "gates_without_shields": {
      "D1": "death or serious injury",
      "D2": "the household loses its home and cannot afford to rebuild"
     },
     "stop_rule_by_entry": {
-     "A1": "Faults in wiring, appliances and rechargeable batteries",
+     "A1": "Faults in wiring, plugs and appliances",
      "A2": "Cooking and heating equipment that overheats",
      "A3": "Fires in neighbouring buildings",
      "A4": "Gas that leaks from pipes, hoses, appliances or a broken gas main",
-     "A5": "Lightning"
-    }
+     "A5": "Lightning",
+     "A6": "Faults inside small rechargeable batteries",
+     "A7": "Faults in home batteries and solar equipment"
+    },
+    "only_for": {
+     "Heat alarm next to a home battery in a garage or utility room, interconnected with the smoke alarms in the house": [
+      "A7"
+     ]
+    },
+    "if_happening_now": "If there is a fire or a smell of gas now, get everyone out, touch no switches if it is gas, and call from outside (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Do not go back in."
    },
    "key_shields": {
-    "Gate A1: wiring, an appliance or a charging battery, a home battery or a rooftop solar system develops a fault (arcing or overheating)": [
+    "Gate A1: wiring, a plug or an appliance develops a fault (arcing or overheating)": [
      "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power before it can ignite anything, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Tracking-resistant plugs and outlets (insulated plug pins or outlet covers; plugs and power strips with a built-in thermal cut-off): Dust and moisture around a plug cannot form a conducting path, and the power cuts off if the plug overheats, so a plug left in behind furniture does not start a fire, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Home battery storage certified to a safety standard and installed away from the living space (US: listed to UL 9540, tested to UL 9540A, installed to NFPA 855 and the International Residential Code; international: cells to IEC 62619; Japan: systems to JIS C 4412, cells to JIS C 8715-2): if a cell overheats, the system is built to stop it spreading to the other cells, and the installation rules keep the battery out of bedrooms and living rooms and limit its size in a garage, so a fire cannot reach where people sleep, which breaks the chain to Gate B. Limit: an older or uncertified battery, or one fitted indoors against the rules, does not have this protection.",
-     "[Deterrence][Individual] DC arc-fault protection on a rooftop solar system (US: required by the National Electrical Code, section 690.11, with devices listed to UL 1699B; inverters and module-level electronics with built-in arc detection): an arc in the panel wiring or connectors is detected and the circuit is shut down before it can set the roof alight, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Tracking-resistant plugs and outlets (insulated plug pins or outlet covers; plugs and power strips with a built-in thermal cut-off): Dust and moisture around a plug cannot form a conducting path, and the power cuts off if the plug overheats, so a plug left in behind furniture does not start a fire, which breaks the chain to Gate B."
     ],
     "Gate A2: a pan of oil on the stove or a heater overheats next to something that burns": [
      "[Deterrence][Individual] Cooktop that limits pan temperature (US: electric coil ranges certified to UL 858 since 2019; temperature-sensing burners; Japan: gas hobs with Si sensors on every burner): The burner turns itself down or off when the pan nears the temperature at which oil ignites, so a forgotten pan does not catch fire, which breaks the chain to Gate B.",
@@ -2969,10 +3020,19 @@ export const KB = {
      "[Defense][Individual] Lightning protection system installed to a standard (US: NFPA 780 with UL 96A certification; international: IEC 62305; Japan: JIS A 4201), with air terminals, down conductors and grounding: A direct strike is carried to the ground outside the structure, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Whole-house surge protective device at the main electrical panel (US: UL 1449 Type 1 or Type 2), plus surge protection on phone and cable lines: A surge from a nearby strike is diverted to ground before it can overheat wiring and appliances, which breaks the chain to Gate B."
     ],
+    "Gate A6: a power bank, phone, e-bike or other small battery overheats, often while charging": [
+     "[Deterrence][Individual] Power banks and portable power stations with recognised safety certification and built-in battery protection (US: UL 2056 for power banks, UL 2743 for portable power stations; Japan: the PSE mark), with the product registered for recall notices: The battery management cuts charging and discharging when cells overheat or are overcharged, so a device left in the car is far less likely to catch fire, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B."
+    ],
+    "Gate A7: a home battery or a rooftop solar system develops a fault": [
+     "[Deterrence][Individual] Home battery storage certified to a safety standard and installed away from the living space (US: listed to UL 9540, tested to UL 9540A, installed to NFPA 855 and the International Residential Code; international: cells to IEC 62619; Japan: systems to JIS C 4412, cells to JIS C 8715-2): if a cell overheats, the system is built to stop it spreading to the other cells, and the installation rules keep the battery out of bedrooms and living rooms and limit its size in a garage, so a fire cannot reach where people sleep, which breaks the chain to Gate B. Limit: an older or uncertified battery, or one fitted indoors against the rules, does not have this protection.",
+     "[Deterrence][Individual] DC arc-fault protection on a rooftop solar system (US: required by the National Electrical Code, section 690.11, with devices listed to UL 1699B; inverters and module-level electronics with built-in arc detection): an arc in the panel wiring or connectors is detected and the circuit is shut down before it can set the roof alight, which breaks the chain to Gate B."
+    ],
     "Gate B: a fire starts and spreads in the home (starting threat)": [
      "[Detection][Individual] Interconnected smoke alarms in every bedroom and on every level (wireless or hard-wired, with sealed 10-year batteries): When one alarm detects smoke, every alarm sounds, so people anywhere in the home are woken early enough to get out, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once.",
      "[Detection][Individual] Professionally monitored smoke and heat detection (e.g. ADT, Ring Alarm Smoke & CO Pro Monitoring, SimpliSafe; Japan: home security from ALSOK or SECOM): When a detector senses smoke or heat, a monitoring center is alerted at once and requests the fire department or sends a responder even if no one is home or awake, which breaks the chain to Gates C1 and C2. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Individual] Home fire sprinkler system: Heat opens the sprinkler over the fire, which holds the fire back so people have time to escape and it does not spread through the home, which breaks the chain to Gates C1 and C2."
+     "[Defense][Individual] Home fire sprinkler system: Heat opens the sprinkler over the fire, which holds the fire back so people have time to escape and it does not spread through the home, which breaks the chain to Gates C1 and C2.",
+     "[Detection][Individual] Heat alarm next to a home battery in a garage or utility room, interconnected with the smoke alarms in the house: A battery that overheats away from the living space sounds every alarm in the house, so people are woken in time, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once."
     ],
     "Gate C1: people are trapped by smoke and flames": [
      "[Defense][Individual] Escape ladder kept in upper-floor bedrooms: The ladder gives a second way out through the window when the stairs are blocked, which breaks the chain to Gate D1."
@@ -2982,7 +3042,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-16 23:55"
   },
   "vehicle_fire": {
    "keywords": [
@@ -3177,16 +3237,17 @@ export const KB = {
    "entry_routes": [
     "A1: another vehicle enters the person's path (a driver who is distracted, drunk or speeding, or runs a red light) → B (a collision happens: starting threat)",
     "A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed (fatigue, a lapse, a slippery road, or a fault in the vehicle or its driver-assistance software) → B",
-    "A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them (at night, at a crossing or junction) → B",
+    "A3: a driver or an automated car does not see the person walking (at night, at a crossing or turning) (at night, at a crossing or junction) → B",
     "A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend (a sudden stop, a slippery road) → B",
     "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → B",
-    "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → B"
+    "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → B",
+    "A7: a vehicle approaches the person's bicycle where the driver cannot easily see it (at night, at a junction) → B"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking or cycling → A3; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate B by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate B by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority.",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 → B (starting threat) → C1 → D1 / C2 → D2",
     "gates_without_shields": {
      "D1": "death or lasting disability",
      "D2": "the household is ruined by compensation claims"
@@ -3194,10 +3255,11 @@ export const KB = {
     "stop_rule_by_entry": {
      "A1": "Other road users' dangerous or careless driving",
      "A2": "The human limits of any driver, such as a moment's distraction, drowsiness or a wrong pedal, and faults in driver-assistance software",
-     "A3": "Drivers and automated vehicles that fail to see people walking or cycling",
+     "A3": "Drivers and automated vehicles that fail to see people walking",
      "A4": "Road and weather conditions, such as a wet or uneven surface",
      "A5": "Storms that bring down trees and power lines or push vehicles off the road",
-     "A6": "Blind spots around any vehicle, and people who move into them"
+     "A6": "Blind spots around any vehicle, and people who move into them",
+     "A7": "Drivers and automated vehicles that fail to see people cycling"
     },
     "only_for": {
      "Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars)": [
@@ -3220,6 +3282,24 @@ export const KB = {
       "A1",
       "A2",
       "A6"
+     ],
+     "Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection)": [
+      "A3",
+      "A7"
+     ],
+     "Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car)": [
+      "A3",
+      "A7"
+     ]
+    },
+    "gates_only_for": {
+     "C2": [
+      "A1",
+      "A2",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
      ]
     }
    },
@@ -3230,12 +3310,10 @@ export const KB = {
     "Gate A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed": [
      "[Deterrence][Individual] Car with forward automatic emergency braking and lane keeping assist: The car brakes for a vehicle ahead and steers back when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Acceleration suppression for pedal misapplication (e.g. the pedal-misapplication function of Japan's Safety Support Car vehicles, or a retrofit device for some older models): When the accelerator is pressed hard with an obstacle ahead or from a standstill, the car limits engine power, so pressing the wrong pedal does not cause a surge into people or walls, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Automatic over-the-air software updates turned on (for cars that support them): Fixes for faults in driver-assistance and other vehicle software are installed without a visit to the dealer, which breaks the chain to Gate B."
-    ],
-    "Gate A3: a vehicle approaches the person walking or cycling where the driver cannot easily see them": [
-     "[Deterrence][Individual] Bicycle lights that switch on by themselves (hub-dynamo lights or lights with a light sensor): The bicycle is lit at night and in poor light without the rider having to remember, so drivers see it in time, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Automatic over-the-air software updates turned on (for cars that support them): Fixes for faults in driver-assistance and other vehicle software are installed without a visit to the dealer, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Automatic emergency braking for pedestrians and cyclists, for a car the person drives: The car brakes by itself for people walking or cycling in its path, which breaks the chain to Gate B."
     ],
+    "Gate A3: a driver or an automated car does not see the person walking (at night, at a crossing or turning)": [],
     "Gate A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend": [
      "[Deterrence][Individual] Motorcycle or scooter with ABS or a combined braking system, and cornering ABS or traction control where offered (Japan: required on new models over 50 cc, ABS above 125 cc and ABS or CBS from 51 to 125 cc, for all new bikes since October 2021; EU: ABS on new motorcycles over 125 cc and ABS or CBS on smaller ones since 2016; mopeds of 50 cc or less are not covered): The brakes keep the wheels from locking and share braking between the wheels, so a hard stop does not throw the rider down, which breaks the chain to Gate B."
     ],
@@ -3246,13 +3324,17 @@ export const KB = {
      "[Deterrence][Individual] Car with rear automatic emergency braking, rear parking sensors and a rearview camera (check the IIHS rear crash prevention rating: superior, advanced or basic): the car warns and brakes by itself when something is behind it while reversing; IIHS found the three together cut police-reported backing crashes by about 78%, and rear cross-traffic alert alone by about 20%, which breaks the chain to Gate B. Limit: a small child right at the bumper or someone moving quickly may not be detected, and the braking works only at low speed.",
      "[Detection][Individual] Rear visibility required by law on new cars (Japan: a rear camera or detection system covering 0.3 to 3.5 m behind the car and an object 0.8 m high, such as a child, on new models from May 2022 and all new cars from November 2024; US: rearview cameras on new vehicles since May 2018; EU: reversing detection under the General Safety Regulation): the driver sees a child or an object directly behind the car on the screen or hears a warning before reversing into it, which breaks the chain to Gate B. Limit: older cars need a rear camera or sensors fitted afterwards. The final decision rests with the driver."
     ],
+    "Gate A7: a vehicle approaches the person's bicycle where the driver cannot easily see it": [
+     "[Deterrence][Individual] Bicycle lights that switch on by themselves (hub-dynamo lights or lights with a light sensor): The bicycle is lit at night and in poor light without the rider having to remember, so drivers see it in time, which breaks the chain to Gate B."
+    ],
     "Gate B: a collision happens (starting threat)": [
      "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate C1.",
      "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, phased in from 2013 to 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate C1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good.",
      "[Defense][Individual] Electronic airbag vest for motorcycle and scooter riders (e.g. Alpinestars Tech-Air, Dainese Smart Jacket, In&Motion): Sensors detect a crash and inflate the airbag before the rider hits the ground or another vehicle, protecting the chest, back and neck, which breaks the chain to Gate C1. Limit: it protects the upper body only and must be worn and charged."
     ],
     "Gate C1: the person is seriously injured": [
-     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response): A serious crash automatically calls the emergency services with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response): A serious crash automatically calls the emergency services with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection): After a hard fall with no response, the emergency number is called with the location, so treatment starts sooner, which breaks the chain to Gate D1. Limit: not every impact is recognised, and the watch must be worn. The final decision and action rest with whoever receives the call."
     ],
     "Gate C2: the person is held liable for injury or damage to others": [
      "[Defense][Individual] Dashcam that records continuously: The video shows what really happened, so the person is not wrongly held liable for a crash they did not cause, which breaks the chain to Gate D2."
@@ -3260,9 +3342,10 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
-    "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
+    "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim.",
+    "(via Gate D1) [Recovery][Individual] Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car): Treatment and lost income are paid even when the driver flees or has no insurance. Limit: policies and states differ, so ask the insurer whether walking and cycling are covered."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-16 23:55"
   },
   "bicycle_theft": {
    "keywords": [
@@ -3573,16 +3656,19 @@ export const KB = {
    "subject_type": "organization",
    "entry_routes": [
     "A1: strong shaking from an earthquake hits the site → B (buildings, equipment, stock or IT are damaged: starting threat)",
-    "A2: a flood, storm surge, landslide or typhoon-force wind hits the site → B",
-    "A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged → C2 (operations stop)",
-    "A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier or delivery company is stopped by a cyberattack or a system failure, or a key part runs short worldwide, with no disaster at the site or its suppliers → C2 (operations stop)",
-    "A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict, with no disaster at the site or its suppliers → C2 (operations stop)"
+    "A2: a flood, storm surge, typhoon, hurricane or tornado hits the site → B",
+    "A3: a disaster elsewhere stops suppliers, power or water, even though the site itself is undamaged → C2 (operations stop)",
+    "A4: a shipping route or port closes (a storm, a drought, a strike, an accident or a cyberattack), or a delivery company stops → C2 (operations stop)",
+    "A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict, with no disaster at the site or its suppliers → C2 (operations stop)",
+    "A6: a tsunami hits the site → B",
+    "A7: a slope above or below the site gives way → B",
+    "A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier or delivery company stopped by a cyberattack or a system failure, or parts shortages (for example semiconductors) with no disaster named. A5 for wars, sanctions, export controls, embargoes or an overseas site in a conflict zone. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). A6 (a tsunami) and A7 (a landslide) → B; A8 (a key supplier or part) → C2. Choose only what the worry names: A1 earthquakes; A2 floods, storm surges, typhoons, hurricanes and tornadoes; A3 a disaster elsewhere that stops suppliers, power or water; A4 shipping routes, ports and delivery companies, whatever closed them; A5 wars, sanctions, export controls and embargoes; A6 tsunamis; A7 landslides; A8 a key supplier stopped by a cyberattack or system failure, or a part short worldwide. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
     "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports, key suppliers and delivery companies stopped by strikes, cyberattacks or system failures, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 → C2",
+    "threat_chain": "A1 / A2 / A6 / A7 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 / A8 → C2",
     "gates_without_shields": {
      "C1": "staff or visitors are hurt",
      "E": {
@@ -3596,31 +3682,50 @@ export const KB = {
     "only_for": {
      "Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies)": [
       "A1",
-      "A2"
+      "A2",
+      "A6",
+      "A7"
      ],
      "Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas)": [
       "A1",
       "A2",
-      "A3"
+      "A3",
+      "A6",
+      "A7"
      ],
      "Political risk and trade insurance (Japan: NEXI overseas investment insurance and trade insurance; US: DFC political risk insurance; World Bank Group: MIGA guarantees)": [
       "A5"
      ],
      "Parametric insurance that pays a fixed sum as soon as a measured index is passed, with no loss adjustment (Japan: Swiss Re's earthquake business continuity expense insurance, paid by seismic intensity; Munich Re One Quake)": [
       "A1",
-      "A2"
+      "A2",
+      "A6"
      ],
      "Contingent (dependent) business interruption insurance that names key suppliers and carriers": [
       "A3",
-      "A4"
+      "A4",
+      "A8"
+     ],
+     "Mass notification system that relays official warnings to every phone, siren and loudspeaker on the site by itself (e.g. Everbridge, AlertMedia)": [
+      "A2",
+      "A6"
+     ],
+     "Tsunami refuge on or next to the site above the expected water depth (US: a vertical evacuation structure designed to FEMA P-646; Japan: a tsunami evacuation building or tower)": [
+      "A6"
+     ],
+     "Storm shelter or safe room for everyone on shift, built to FEMA P-361 / ICC 500 (tornado and hurricane areas)": [
+      "A2"
      ]
     },
     "stop_rule_by_entry": {
      "A1": "Earthquakes that strike the site",
-     "A2": "Floods, storm surges, landslides and typhoons that strike the site",
+     "A2": "Floods, storm surges, typhoons, hurricanes and tornadoes that strike the site",
      "A3": "Disasters that strike the suppliers and lifelines the organization depends on",
-     "A4": "Closures of shipping routes and ports; key suppliers and delivery companies stopped by cyberattacks or system failures; and worldwide shortages of parts",
-     "A5": "Wars, sanctions and export controls between countries"
+     "A4": "Closures of shipping routes and ports, and stoppages at delivery companies",
+     "A5": "Wars, sanctions and export controls between countries",
+     "A6": "Tsunamis that strike the coast",
+     "A7": "Heavy rain and earthquakes that bring down slopes",
+     "A8": "Cyberattacks and system failures at key suppliers, and worldwide shortages of parts"
     }
    },
    "key_shields": {
@@ -3629,18 +3734,16 @@ export const KB = {
      "[Deterrence][Organization] Anchoring and bracing of machinery, racks, shelving and server racks (anchor bolts, seismic bracing, rack restraints): Equipment and stock do not topple or slide, so they are not damaged and do not fall on people, which breaks the chain to Gate B.",
      "[Defense][Organization] Earthquake early warning linked to equipment (Japan: automatic control linked to the Japan Meteorological Agency's earthquake early warnings; US: ShakeAlert-linked automatic actions): Seconds before strong shaking arrives, machines stop, gas valves close and lifts go to the nearest floor automatically, which breaks the chain to Gate B."
     ],
-    "Gate A2: a flood, storm surge, landslide or typhoon-force wind hits the site": [
+    "Gate A2: a flood, storm surge, typhoon, hurricane or tornado hits the site": [
      "[Deterrence][Organization] Critical equipment raised above the expected flood depth (electrical rooms, generators, servers and key machines placed above the depth on the local hazard map): Water that enters the site does not reach what keeps the business running, which breaks the chain to Gate B.",
      "[Defense][Organization] Flood barriers fitted at entrances and openings (flood boards that drop into fixed frames, automatic flood gates) and backflow valves on drains: Water is kept out of the building, which breaks the chain to Gate B.",
-     "[Defense][Organization] Wind-resistant roofing, cladding and shutters on openings: Roofs and windows hold in typhoon-force wind, so rain does not pour in, which breaks the chain to Gate B.",
-     "[Detection][Organization] Slope monitoring with extensometers, tilt meters or ground-movement sensors that alert the site and the operations office: Movement of a slope above or below the site is found hours or days before it fails, so people and key equipment can be moved, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Slope stabilisation works on slopes the organization owns (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not give way onto the site, which breaks the chain to Gate B."
+     "[Defense][Organization] Wind-resistant roofing, cladding and shutters on openings: Roofs and windows hold in typhoon-force wind, so rain does not pour in, which breaks the chain to Gate B."
     ],
-    "Gate A3: a disaster elsewhere stops suppliers, power, water or transport, even though the site itself is undamaged": [
+    "Gate A3: a disaster elsewhere stops suppliers, power or water, even though the site itself is undamaged": [
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
      "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2."
     ],
-    "Gate A4: a shipping route closes, a port stops (a strike or a cyberattack), a key supplier or delivery company is stopped by a cyberattack or a system failure, or a key part runs short worldwide, with no disaster at the site or its suppliers": [
+    "Gate A4: a shipping route or port closes (a storm, a drought, a strike, an accident or a cyberattack), or a delivery company stops": [
      "[Deterrence][Organization] Contracts for a second shipping route and mode arranged in advance (a second forwarder using other ports, rail or air freight for urgent parts): When a sea route or port is closed or a port's systems are down, goods move another way, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
@@ -3648,9 +3751,22 @@ export const KB = {
      "[Deterrence][Organization] Key parts and materials qualified from suppliers in more than one country or trading bloc, with the second source approved and under contract: when a war, sanctions or export controls cut off one country, deliveries continue from the other, which breaks the chain to Gate C2. Limit: a second source in another country usually costs more and must be kept qualified.",
      "[Detection][Organization] Supply-chain risk monitoring that maps suppliers below the first tier and alerts on conflicts, new sanctions and export-control listings (e.g. Resilinc, Everstream Analytics, Interos): the organization learns which parts depend on the affected country while there is still stock, so it can switch to another source, which breaks the chain to Gate C2. Limit: it covers only the suppliers mapped into the service. The final decision and action rest with whoever receives the alert."
     ],
+    "Gate A6: a tsunami hits the site": [
+     "[Deterrence][Organization] Critical equipment raised above the expected tsunami depth (electrical rooms, generators, servers and key machines placed above the depth on the local hazard map): Water that enters the site does not reach what keeps the business running, which breaks the chain to Gate B."
+    ],
+    "Gate A7: a slope above or below the site gives way": [
+     "[Detection][Organization] Slope monitoring with extensometers, tilt meters or ground-movement sensors that alert the site and the operations office: Movement of a slope above or below the site is found hours or days before it fails, so people and key equipment can be moved, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Organization] Slope stabilisation works on slopes the organization owns (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not give way onto the site, which breaks the chain to Gate B."
+    ],
+    "Gate A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide": [
+     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
+    ],
     "Gate B: buildings, equipment, stock or IT are damaged (starting threat)": [
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
-     "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2."
+     "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
+     "[Detection][Organization] Mass notification system that relays official warnings to every phone, siren and loudspeaker on the site by itself (e.g. Everbridge, AlertMedia): A tsunami, flood or tornado warning reaches everyone on the site at once, without anyone having to pass it on, which breaks the chain to Gate C1. Limit: a tsunami from a nearby earthquake can arrive before the warning, so strong shaking alone means going to high ground. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Tsunami refuge on or next to the site above the expected water depth (US: a vertical evacuation structure designed to FEMA P-646; Japan: a tsunami evacuation building or tower): Staff reach safety in minutes when there is no time to leave the flood zone, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Storm shelter or safe room for everyone on shift, built to FEMA P-361 / ICC 500 (tornado and hurricane areas): People inside are protected even if the building fails, which breaks the chain to Gate C1."
     ],
     "Gate C2: operations stop": [
      "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D.",
@@ -3665,7 +3781,7 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Political risk and trade insurance (Japan: NEXI overseas investment insurance and trade insurance; US: DFC political risk insurance; World Bank Group: MIGA guarantees): losses are paid when an overseas site is destroyed by war or confiscated, or when an export cannot be delivered or paid for because of war or an import ban, so the organization can keep going. Limit: cover depends on the country, the contract and the policy, and a war already under way may be excluded.",
     "(via Gate E) [Recovery][Organization] Contingent (dependent) business interruption insurance that names key suppliers and carriers: Lost income is paid when a supplier or carrier the organization depends on stops. Limit: many policies pay only after physical damage at the supplier, or only for a security failure, so check that a system failure is covered too."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "fleet_accident": {
    "keywords": [
@@ -4797,17 +4913,18 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "if_happening_now": "If a fire is near or you are told to leave, leave now; do not stay to protect the house. If you are trapped, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance)."
    },
    "key_shields": {
     "Gate A: a wildfire driven by heat, wind and dry vegetation (started by lightning, power lines or people) approaches": [
-     "[Detection][Individual] Emergency alerts and wildfire alert apps pushed to phones (US: Wireless Emergency Alerts and apps such as Watch Duty; Australia: Emergency Alert and state fire apps; Japan: emergency area mail): Evacuation warnings arrive early enough to leave safely, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Both] Emergency alerts and wildfire alert apps pushed to phones (US: Wireless Emergency Alerts and apps such as Watch Duty; Australia: Emergency Alert and state fire apps; Japan: emergency area mail): Evacuation warnings arrive early enough to leave safely, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: embers and flames reach the home or site (starting threat)": [
      "[Defense][Both] Ember-resistant construction: a Class A roof, ember-resistant vents, non-combustible siding and double-pane tempered windows (US: California Chapter 7A; Australia: AS 3959 bushfire construction): Embers cannot get in or set the building alight, which breaks the chain to Gate C2.",
      "[Defense][Both] A non-combustible zone around the building (gravel, paving and no plants or wood within about 1.5 m, US: Zone 0): Embers landing next to the walls find nothing to burn, which breaks the chain to Gate C2.",
      "[Defense][Both] Exterior sprinklers on the roof and walls with their own water supply and pump: Roof and walls are kept wet as the fire passes, even without mains water or power, which breaks the chain to Gate C2.",
-     "[Defense][Organization] A bushfire refuge or fire-rated shelter room on remote sites (Australia: private bushfire shelters to AS 5414 or equivalent): Staff who cannot leave in time have a protected place to wait, which breaks the chain to Gate C1."
+     "[Defense][Organization] A bushfire refuge or fire-rated shelter room on remote sites (Australia: private bushfire shelters to AS 5414 or equivalent): Staff and guests who cannot leave in time have a protected place to wait, which breaks the chain to Gate C1."
     ],
     "Gate C2: buildings and contents burn": []
    },
@@ -4815,7 +4932,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Both] Home or commercial property insurance with wildfire cover, and the insurer of last resort where private cover is refused (US: state FAIR Plans such as the California FAIR Plan; Australia: home and contents insurance): Rebuilding and, for organizations, lost income are paid."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "public_transport_accident": {
    "keywords": [
@@ -5962,7 +6079,8 @@ export const KB = {
      "Hash-blocking of intimate images on participating platforms (adults: StopNCII.org; under 18: NCMEC's Take It Down)": [
       "A2"
      ]
-    }
+    },
+    "if_happening_now": "Do not pay and do not send more images. Keep the messages, block the sender, and tell the police (US: ic3.gov; Japan: #9110). If you are under 18, tell an adult you trust; Take It Down (takeitdown.ncmec.org) helps to get images removed."
    },
    "key_shields": {
     "Gate A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password": [
@@ -5986,7 +6104,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-16 23:55"
   },
   "home_lifeline_outage": {
    "keywords": [
@@ -6358,7 +6476,8 @@ export const KB = {
      "A1": "Scammers who promise loans or debt relief in return for fees paid up front",
      "A2": "Scammers who promise prizes, inheritances or relief money in return for fees paid up front",
      "A3": "Scammers who promise timeshare sales, travel or warranties in return for fees paid up front"
-    }
+    },
+    "if_happening_now": "Pay nothing more. Call your bank or card issuer at once on the number on your card (UK: dial 159), and keep the messages for a report (US: reportfraud.ftc.gov; Japan: #9110)."
    },
    "key_shields": {
     "Gate A1: an offer of a loan, debt relief or credit repair that asks for a fee, insurance or a 'first payment' before anything is paid out": [
@@ -6381,7 +6500,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Card dispute rights and reimbursement schemes (US: chargebacks under the Fair Credit Billing Act for card payments; UK: mandatory reimbursement of authorised push payment fraud by the paying bank, up to £85,000, since 7 October 2024; Japan: damage recovery payments from frozen criminal accounts under the Act on Damage Recovery Benefits for Bank Transfer Fraud): Some or all of the money paid can be returned. Gift cards, crypto and cash are rarely recovered.",
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-16 23:55"
   },
   "fake_demand_notice": {
    "keywords": [
@@ -6698,7 +6817,8 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "if_happening_now": "If you are in danger now, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Free, confidential help: US 1-800-799-7233; UK 0808 2000 247; Australia 1800 737 732; Japan #8008. If the abuser may see this device, use another one."
    },
    "key_shields": {
     "Gate A1: a partner, ex-partner or family member uses violence, threats or coercive control": [],
@@ -6720,7 +6840,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): public schemes pay for treatment, lost income and, after a death, the family's costs."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:55"
   },
   "antisocial_dealings": {
    "keywords": [
@@ -6892,7 +7012,8 @@ export const KB = {
     "stop_rule_by_entry": {
      "A1": "Criminals who fit skimmers, hidden cameras and fake keypads to cash machines and pumps",
      "A2": "Criminals who tamper with or swap card terminals in shops"
-    }
+    },
+    "if_happening_now": "At a tampered machine: take it out of service, leave the device in place for the police, and tell the card issuers. For your own card: call the issuer at once and ask for a new card."
    },
    "key_shields": {
     "Gate A1: a skimmer with a hidden camera or a fake keypad is fitted to a cash machine or fuel pump": [
@@ -6913,7 +7034,64 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Protection against unauthorised use under the card's terms and the law (card networks' zero-liability policies; in Japan, the card company's compensation for unauthorised use; in the US, the Truth in Lending Act and Regulation E limits): money taken with a cloned card is refunded. Limit: for debit and cash cards the refund can depend on how soon the loss is reported."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-16 23:55"
+  },
+  "fraudulent_claims": {
+   "keywords": [
+    "fraudulent claims flooding our benefit system",
+    "fake applications with stolen identities",
+    "insurance claim fraud",
+    "AI-made receipts and damage photos",
+    "bots filing applications",
+    "fake refund claims at our shop",
+    "synthetic identity fraud",
+    "fake accounts opened at our bank"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: criminals file claims or applications in bulk with stolen or made-up identities, often with bots or AI → B (false claims enter the system and swamp staff: starting threat)",
+    "A2: an applicant sends forged or AI-made documents (a receipt, a payslip, a damage photo) → B"
+   ],
+   "note": "Multi type. [Subject] An organization that pays claims, benefits, loans or refunds or opens accounts: a public agency, an insurer, a bank, a shop. For a person whose name was used for a false claim, use service_breach (A3); for staff who steal, use embezzlement; for a site flooded with traffic and no false claims, use service_outage (put it in other_worries when a portal is also down). STOP Rule: criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled). A1 (claims in bulk) and A2 (forged documents) → B (false claims enter the system and swamp staff: starting threat) → C (money is paid or an account is opened for a criminal) → D (the losses are not recovered and trust is lost: final threat). The worst case is D; state '(via Gate D)'. Staff checking by eye is not a shield. Identity checks shut out some honest people, so the reply says to keep a way to apply in person.",
+   "structure": {
+    "stop_rule": "Criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled)",
+    "start_threat": "False claims enter the system and swamp staff",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "final_gates": [
+     "D"
+    ],
+    "gates_without_shields": {
+     "D": {
+      "organization": "the losses are not recovered, and honest people lose trust in the organization"
+     }
+    },
+    "stop_rule_by_entry": {
+     "A1": "Criminals who file false claims with stolen or made-up identities",
+     "A2": "People who forge documents, now with AI tools"
+    }
+   },
+   "key_shields": {
+    "Gate A1: criminals file claims or applications in bulk with stolen or made-up identities, often with bots or AI": [
+     "[Deterrence][Organization] Identity proofing at the moment of applying: a check of an identity document against a live face or an official record, with detection of photos, masks and deepfakes (US: Login.gov or ID.me for public benefits; to NIST SP 800-63A): A stolen name and number alone cannot file a claim, which breaks the chain to Gate B. Limit: some honest applicants cannot pass online, so a way to apply in person stays open.",
+     "[Deterrence][Organization] Bot management and rate limits on the application form (e.g. Cloudflare Bot Management, Akamai Bot Manager): Automated filing in bulk is slowed or blocked before it reaches the system, so the portal stays open for real applicants, which breaks the chain to Gate B."
+    ],
+    "Gate A2: an applicant sends forged or AI-made documents (a receipt, a payslip, a damage photo)": [
+     "[Detection][Organization] Automatic document checks that look for editing, AI-made images and reuse across claims (e.g. Resistant AI, Inscribe): A forged or recycled document is flagged before anyone acts on it, which breaks the chain to Gate B. Limit: good forgeries can pass. The final decision rests with the person who reviews the flag."
+    ],
+    "Gate B: false claims enter the system and swamp staff (starting threat)": [
+     "[Detection][Organization] Cross-matching of every claim with shared data on identities, bank accounts, devices and earlier claims before payment (US unemployment insurance: NASWA's Integrity Data Hub): One bank account or identity used for many claims is flagged and held, which breaks the chain to Gate C. The final decision rests with the person who reviews the flag.",
+     "[Deterrence][Organization] Bank account verification before the first payment and after every change of account: Money goes only to an account in the applicant's own name, which breaks the chain to Gate C."
+    ],
+    "Gate C: money is paid or an account is opened for a criminal": [
+     "[Defense][Organization] First payments above a set amount held for a few days by the system while checks finish: A false claim found late has not yet been paid out, which breaks the chain to Gate D. Limit: the hold also delays honest applicants, so keep it short and small payments free of it."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Crime or cyber insurance that covers fraudulent claims and computer fraud: Part of the loss is paid within the policy. Limit: public bodies often cannot buy it, and many policies leave out payments that staff approved."
+   ],
+   "last_checked": "2026-12-16 23:55"
   }
  }
 };

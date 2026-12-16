@@ -709,7 +709,7 @@ class PageTest {
     App.page.showPrescription(MapFixtures.phoneScam());
     // The copy button's text holds the whole prescription.
     const text = App.asText(App.page.prescription);
-    assert.match(text, /^Your prescription\n\nFor: /);
+    assert.match(text, /^Your prescription\n\nIf it is happening now: Hang up.+\nFor: /);
     for (const gate of App.page.prescription.threats) {
       assert.ok(text.includes(`${gate.id}${gate.is_final ? " (final threat)" : ""}: ${gate.description}`), gate.id);
       for (const shield of gate.shields) {
@@ -816,7 +816,7 @@ test("the visitor can change the starting points and the worry on the page, with
   assert.deepEqual(App.page.choice.other_worries, ["vehicle_fire"]);
   assert.equal(document.getElementById("map-choice").hidden, false);
   const boxes = document.getElementById("map-choice-list").children.map((label) => label.children[0]);
-  assert.deepEqual(boxes.map((box) => box.checked), [false, true, false, false, false]);
+  assert.deepEqual(boxes.map((box) => box.checked), [false, true, false, false, false, false, false]);
   const version = App.page.version;
   boxes[0].checked = true;
   boxes[0].dispatch("change");

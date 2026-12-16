@@ -455,6 +455,17 @@ export class PrescriptionRules {
   }
 
   /**
+   * What to do first when the worry has already come true, such as paying no more money. It is an
+   * action for the visitor, not a shield, so it stands apart from the gates.
+   *
+   * :param id: The category ID.
+   * :return: The text, or "" when the category has none.
+   */
+  static ifHappeningNow(id) {
+    return KB.categories[id]?.structure?.if_happening_now || "";
+  }
+
+  /**
    * The situation the visitor faces, in the words of the gates the map draws. The knowledge base's
    * own sentence describes one gate; a route that does not pass it gets its first gate's words.
    *

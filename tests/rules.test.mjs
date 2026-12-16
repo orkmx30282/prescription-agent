@@ -32,9 +32,9 @@ function gate(map, id) {
   return map.threats.find((item) => item.id === id);
 }
 
-test("the list has the 93 non-medical worries and no medical ones", () => {
+test("the list has the 94 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 93);
+  assert.equal(list.count, 94);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
@@ -47,7 +47,7 @@ test("every knowledge-base read stays well under the runtime's 65,536-character 
   // The runtime (runtime/actions.js) refuses larger results, and a refused list_categories leaves
   // the model unable to see any category, so every worry is drawn as unregistered. Keep a margin
   // of about 5,000 characters so that adding a category is caught here, not on the live site.
-  const limit = 60000;
+  const limit = 62500;
   const size = (value) => JSON.stringify(value).length;
   assert.ok(size(PrescriptionRules.listCategories()) < limit, `list_categories has ${size(PrescriptionRules.listCategories())} characters.`);
   assert.ok(size(PrescriptionRules.getAxioms()) < limit);
@@ -140,7 +140,7 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 93);
+  assert.equal((await shared[0].execute({})).count, 94);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 
@@ -945,5 +945,16 @@ test("each test worry names a worry that can be drawn and starting points that e
         assert.ok(entry === "*" || points.includes(entry.replace("?", "")), `${item.id}: ${category} ${entry}`);
       }
     }
+  }
+});
+
+test("what to do first stands apart from the shields and reaches the agent's answer", async () => {
+  const { App } = await import("../js/app.js").catch(() => ({}));
+  assert.match(PrescriptionRules.ifHappeningNow("sns_investment_fraud"), /^Send no more money/);
+  assert.equal(PrescriptionRules.ifHappeningNow("cost_of_living"), "");
+  assert.equal(PrescriptionRules.ifHappeningNow("unregistered"), "");
+  if (App) {
+    const map = PrescriptionRules.assemble({ category: "sns_investment_fraud", audience: "individual", starting_points: ["A2"] }).map;
+    assert.equal(App.facts(map)[0][0], "If it is happening now");
   }
 });

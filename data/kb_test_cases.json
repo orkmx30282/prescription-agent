@@ -101,7 +101,7 @@
    "case_ja": "令和8年台風第25号の土砂災害(913件、死者12、千葉・神奈川のがけ崩れ)",
    "entries": {
     "business_disaster": [
-     "A2"
+     "A7"
     ]
    }
   },
@@ -193,7 +193,7 @@
    "case_ja": "2026年4月20日の岩手県三陸沖の地震と津波、北海道・三陸沖後発地震注意情報",
    "entries": {
     "business_disaster": [
-     "A2"
+     "A6"
     ]
    }
   },
@@ -256,7 +256,7 @@
    "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)",
    "entries": {
     "traffic_accident": [
-     "A3"
+     "A7"
     ]
    }
   },
@@ -768,7 +768,12 @@
    "expect": [
     "sns_investment_fraud"
    ],
-   "case_ja": "2026年上半期のSNS型投資詐欺797.9億円・SNS型ロマンス詐欺246.6億円(1件あたり1千万円超)"
+   "case_ja": "2026年上半期のSNS型投資詐欺797.9億円・SNS型ロマンス詐欺246.6億円(1件あたり1千万円超)",
+   "entries": {
+    "sns_investment_fraud": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "8-2c",
@@ -1141,8 +1146,7 @@
    "case_ja": "2026年7月の台風9号で寧波舟山港・上海港が一時閉鎖、日本向けの海上物流にも遅れ",
    "entries": {
     "business_disaster": [
-     "A3",
-     "A4?"
+     "A4"
     ]
    }
   },
@@ -1189,7 +1193,7 @@
    "case_ja": "2025年度にNITEへ通知された製品事故1,864件、モバイルバッテリーの事故が大幅に増加",
    "entries": {
     "home_fire": [
-     "A1"
+     "A6"
     ],
     "product_recall": [
      "A1"
@@ -1768,8 +1772,7 @@
    "case_ja": "パナマ運河の渇水による物流の遅れ(2023年)",
    "entries": {
     "business_disaster": [
-     "A3?",
-     "A4?"
+     "A4"
     ]
    }
   },
@@ -1905,7 +1908,7 @@
      "*"
     ],
     "business_disaster": [
-     "A4"
+     "A8"
     ]
    }
   },
@@ -1934,8 +1937,7 @@
    "case_ja": "MOVEit Transfer",
    "entries": {
     "it_vendor_risk": [
-     "A2",
-     "A3?"
+     "A5"
     ]
    }
   },
@@ -2179,7 +2181,7 @@
    "case_ja": "小島プレス工業サイバー被害(2022)",
    "entries": {
     "business_disaster": [
-     "A4"
+     "A8"
     ]
    }
   },
@@ -2705,7 +2707,12 @@
     "sns_investment_fraud",
     "romance_fraud"
    ],
-   "case_ja": "米国:ピッグ・ブッチャリング(誤送信を装った接触からの暗号資産投資詐欺)"
+   "case_ja": "米国:ピッグ・ブッチャリング(誤送信を装った接触からの暗号資産投資詐欺)",
+   "entries": {
+    "sns_investment_fraud": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-grandparent",
@@ -2789,7 +2796,7 @@
    "case_ja": "米国:EV の電池火災と住宅への延焼",
    "entries": {
     "home_fire": [
-     "A1"
+     "A6"
     ],
     "vehicle_fire": [
      "A2"
@@ -2875,7 +2882,7 @@
    "case_ja": "米国:ゲームアカウントの乗っ取りとアイテムの流出",
    "entries": {
     "account_takeover": [
-     "*"
+     "A5"
     ]
    }
   },
@@ -3113,12 +3120,11 @@
    "audience": "organization",
    "input": "We run a state unemployment insurance system. AI-driven attacks are flooding us with fraudulent claims and we had to take our portal offline.",
    "expect": [
-    "service_outage",
-    "unregistered"
+    "fraudulent_claims"
    ],
    "case_ja": "米国:報道によれば2026年12月、7州が失業保険のポータルを停止(AI Incident Database 1888)",
    "entries": {
-    "service_outage": [
+    "fraudulent_claims": [
      "A1"
     ]
    }
@@ -3206,7 +3212,12 @@
    "expect": [
     "sns_investment_fraud"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1862・1843・1712):有名人のディープフェイク投資動画で高齢者が多額の損失"
+   "case_ja": "報道によれば(AI Incident Database 1862・1843・1712):有名人のディープフェイク投資動画で高齢者が多額の損失",
+   "entries": {
+    "sns_investment_fraud": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "aiid-companion-child",
@@ -3761,7 +3772,7 @@
    "case_ja": "家庭用蓄電池・屋根の太陽光の火災への不安(住宅火災のGate A1)",
    "entries": {
     "home_fire": [
-     "A1"
+     "A7"
     ]
    }
   },

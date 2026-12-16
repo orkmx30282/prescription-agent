@@ -126,6 +126,7 @@ export class App {
     antisocial_dealings: "Dealing with organized crime or sanctioned parties",
     website_compromise: "Our website hacked, defaced or skimming cards",
     card_skimming: "Card skimmers at cash machines, pumps and shops",
+    fraudulent_claims: "False claims and applications sent to an organization",
     gnss_space_disruption: "GPS jamming, spoofing or solar storms",
     online_extortion: "Extortion with real or AI-made images",
     home_lifeline_outage: "Power or water cut at home",
@@ -252,9 +253,11 @@ export class App {
     this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, starting_points: built.starting_points, other_worries: others };
     this.draw(built.map);
     const names = (list) => (list || []).map((shield) => shield.name);
+    const now = PrescriptionRules.ifHappeningNow(choice.category);
     return {
       ok: true,
       version: this.version,
+      ...(now ? { say_first_if_it_has_already_happened: now } : {}),
       root_cause: built.map.stop_rule,
       gates: built.map.threats.map((gate) => ({ id: gate.id, threat: gate.description, shields: names(gate.shields) })),
       worst_cases: built.map.worst_cases.map((item) => ({ threat: item.description, shields: names(item.shields) })),
@@ -560,7 +563,8 @@ export class App {
     const registered = map.category !== PrescriptionRules.UNREGISTERED;
     const audience = { individual: "An individual or family (shields you can set up yourself)", organization: "An organization (shields the organization sets up)" }[map.audience];
     const checked = registered ? String(PrescriptionRules.getCategory(map.category).last_checked || "").slice(0, 10) || "date not recorded" : "";
-    return [["For", audience], ["Who", map.subject], ["What to protect", map.protect],
+    const now = registered ? PrescriptionRules.ifHappeningNow(map.category) : "";
+    return [["If it is happening now", now], ["For", audience], ["Who", map.subject], ["What to protect", map.protect],
       ["Root cause (STOP Rule)", map.stop_rule], ["The situation you face", map.start_threat],
       ["Worry type", registered ? App.label(map.category) : "Not in the knowledge base"],
       ["Knowledge base checked", checked]].filter(([, value]) => value);

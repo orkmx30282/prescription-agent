@@ -2,6 +2,14 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (one starting point, one kind of cause)
+- Found by reading 34 judged cases: 33 passed, yet several held shields for someone else or missed the main one. The cause was starting points that lumped different people or causes together.
+- traffic_accident: walking (A3) and cycling (A7) apart. business_disaster: tsunamis (A6), landslides (A7) and key suppliers (A8) apart from floods and shipping; staff on the site now have warnings, a tsunami refuge and a storm shelter. home_fire: wiring (A1), small batteries (A6), home batteries and solar (A7) apart. sns_investment_fraud: adverts (A1) and a stranger's message (A2) apart. account_takeover A5: game accounts. it_vendor_risk A5: a flaw in a bought product.
+- New worry: fraudulent_claims (false claims and applications sent to an organization). 94 categories.
+- structure.if_happening_now: what to do first when the worry has already come true (19 worries). It is an action, not a shield; the page shows it first and the agent's tool result carries it.
+- account_takeover: the root cause names all the ways in. Official alerts name Japan's too. wildfire alerts are for organizations as well.
+- The category list may hold 62,500 characters (was 60,000); the runtime's limit is 65,536.
+
 ## 2026-12-16 (every shield read against its starting points)
 - All 1,166 shields were read against the starting points they appear under. 82 shields are now shown only where they fit (structure.only_for; 23 before).
 - New starting points: sns_leakage A4 (staff film pranks; document watermarks no longer appear there), home_accident A7 (an older person with dementia, apart from small children), service_breach A3 (leaked identity data, apart from passwords and cards), crypto_asset_loss A4 (cash at a prediction market or trading platform), school_safety A5 (bomb threats and hoax calls, with its own path B2 to C2).

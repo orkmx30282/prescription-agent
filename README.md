@@ -5,7 +5,7 @@ Peace of Mind" method of Omiya and Mizota (Risk Management Today, 2026). A visit
 describes an everyday worry; the assistant traces the chain from the root cause (STOP
 Rule) to the worst case and draws a prescription with shields at each gate. Every shield is
 a system, a public program or a setting, never "be careful". It runs in the visitor's
-browser on the visitor's own LLM key. The knowledge base covers 93 categories of worries from
+browser on the visitor's own LLM key. The knowledge base covers 94 categories of worries from
 individuals and organizations. A person's own medical and health worries are not covered;
 an organization's safety management, hospitals' included, is.
 
