@@ -73,6 +73,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "list_categories",
+      "compare_worries",
+      "draw_prescription",
       "get_category",
       "get_axioms",
       "get_map",

@@ -873,11 +873,75 @@ test("every shield named in only_for exists, and so do its starting points", () 
   }
 });
 
-test("the page asks which starting points fit only when all of three or more are drawn, or none", () => {
-  const map = (id, entries) => ({ category: id, audience: "individual", threats: [...entries, "B"].map((gate) => ({ id: `Gate ${gate}` })) });
-  assert.match(PrescriptionRules.entryQuestion(map("home_fire", ["A1", "A2", "A3", "A4", "A5"])), /every starting point of home_fire.*Gate A2/);
-  assert.match(PrescriptionRules.entryQuestion(map("home_fire", [])), /no starting point/);
-  assert.equal(PrescriptionRules.entryQuestion(map("home_fire", ["A1"])), "");
-  assert.equal(PrescriptionRules.entryQuestion(map("romance_fraud", ["A"])), "");
-  assert.equal(PrescriptionRules.entryQuestion({ category: "unregistered", threats: [] }), "");
+test("every worry, audience and set of starting points gives a sound prescription", async () => {
+  const { MapQuality } = await import("../tools/map_quality.mjs");
+  let count = 0;
+  for (const category of PrescriptionRules.categoryIds()) {
+    let audiences = 0;
+    for (const audience of ["individual", "organization"]) {
+      if (!PrescriptionRules.assemble({ category, audience }).ok) {
+        continue;
+      }
+      audiences += 1;
+      const points = PrescriptionRules.startingPoints(category, audience).map((point) => point.id);
+      for (let bits = 1; bits < 2 ** points.length; bits += 1) {
+        const starting_points = points.filter((_, index) => (bits >> index) & 1);
+        const built = PrescriptionRules.assemble({ category, audience, subject: "You", protect: "Your savings", starting_points });
+        assert.ok(built.ok, `${category} ${audience} ${starting_points}: ${built.reason}`);
+        assert.deepEqual(MapQuality.problems(built.map), [], `${category} ${audience} ${starting_points}`);
+        count += 1;
+      }
+    }
+    assert.ok(audiences, `${category} fits no audience`);
+  }
+  assert.ok(count > 3000, `${count} prescriptions`);
+});
+
+test("the root cause and the situation keep to the chosen starting points", () => {
+  const draw = (category, audience, starting_points) => PrescriptionRules.assemble({ category, audience, starting_points }).map;
+  const carrier = draw("business_disaster", "organization", ["A4"]);
+  assert.doesNotMatch(carrier.stop_rule, /earthquake|war/i);
+  assert.equal(carrier.start_threat, "Operations stop");
+  assert.match(draw("business_disaster", "organization", ["A1", "A5"]).stop_rule, /Earthquakes.*; Wars/);
+  assert.equal(draw("home_accident", "individual", ["A4"]).start_threat, "A child falls from a window or balcony");
+  assert.match(draw("ai_loss_of_control", "organization", ["A3"]).start_threat, /false information/);
+  // All of them, or none named: the category's own sentence.
+  assert.equal(draw("home_fire", "individual", []).stop_rule, KB.categories.home_fire.structure.stop_rule);
+});
+
+test("a route reaches every end the knowledge base gives it, for life and for the home", () => {
+  const ends = (category, starting_points) => PrescriptionRules.assemble({ category, audience: "individual", starting_points }).map.threats.filter((item) => item.is_final).map((item) => item.id);
+  assert.deepEqual(ends("earthquake_collapse", ["A"]), ["Gate B2", "Gate D"]);
+  assert.deepEqual(ends("earthquake_shaking", ["A1"]), ["Gate C", "Gate C2"]);
+  assert.deepEqual(ends("mega_earthquake", ["A2"]), ["Gate B", "Gate B2"]);
+  // Carbon monoxide in a buried car belongs to the car, not to a stopped train.
+  assert.deepEqual(ends("stranded_away_from_home", ["A1"]), ["Gate C"]);
+  assert.deepEqual(ends("stranded_away_from_home", ["A2"]), ["Gate C", "Gate C2"]);
+});
+
+test("a choice the knowledge base does not have is refused with the right ones", () => {
+  assert.match(PrescriptionRules.assemble({ category: "no_such", audience: "individual" }).reason, /not a registered worry/);
+  assert.match(PrescriptionRules.assemble({ category: "home_fire", audience: "organization" }).reason, /no shields for an organization/);
+  assert.match(PrescriptionRules.assemble({ category: "home_fire", audience: "everyone" }).reason, /audience must be/);
+  const wrong = PrescriptionRules.assemble({ category: "home_fire", audience: "individual", starting_points: ["A9"] });
+  assert.match(wrong.reason, /no starting point A9.*A1 \(/);
+  // The threat is never the subject, and a relative may be.
+  assert.equal(PrescriptionRules.assemble({ category: "phone_scam", audience: "individual", subject: "Scammers" }).map.subject, "You");
+  assert.equal(PrescriptionRules.assemble({ category: "phone_scam", audience: "individual", subject: "My mother" }).map.subject, "Your mother");
+});
+
+test("each test worry names a worry that can be drawn and starting points that exist", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { cases } = JSON.parse(await readFile(new URL("../data/kb_test_cases.json", import.meta.url), "utf8"));
+  for (const item of cases) {
+    for (const category of Array.isArray(item.expect) ? item.expect.filter((id) => id !== "unregistered") : []) {
+      assert.ok(PrescriptionRules.assemble({ category, audience: item.audience }).ok, `${item.id}: ${category} for ${item.audience}`);
+      const points = PrescriptionRules.startingPoints(category, item.audience).map((point) => point.id);
+      const entries = item.entries?.[category];
+      assert.ok(entries || points.length < 2, `${item.id}: no starting points given for ${category}`);
+      for (const entry of entries || []) {
+        assert.ok(entry === "*" || points.includes(entry.replace("?", "")), `${item.id}: ${category} ${entry}`);
+      }
+    }
+  }
 });

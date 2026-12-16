@@ -315,6 +315,14 @@ export const KB = {
      "E": {
       "organization": "the organization loses the money"
      }
+    },
+    "stop_rule_by_entry": {
+     "A1": "Attackers who send impersonation email or texts",
+     "A2": "Attackers who make impersonation calls"
+    },
+    "start_by_entry": {
+     "A1": "An impersonation email or text arrives",
+     "A2": "An impersonation call comes in"
     }
    },
    "key_shields": {
@@ -350,7 +358,7 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and the Australian Financial Complaints Authority (AFCA): Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:30"
   },
   "phone_scam": {
    "keywords": [
@@ -554,7 +562,8 @@ export const KB = {
     "Gate A2: attackers brute-force or use stolen credentials against RDP and other remote access": [
      "[Deterrence][Organization] Not exposing RDP to the internet (block TCP 3389 at the firewall): Remote Desktop is not reachable from the internet, so there is nothing to brute-force, which breaks the chain to Gate C1.",
      "[Deterrence][Organization] Multi-factor authentication enforced on remote logins (e.g. Duo for Windows Logon, Microsoft Entra MFA): Remote logins always require a second factor, so a password alone cannot log in, which breaks the chain to Gate C1.",
-     "[Deterrence][Organization] Account lockout policy (Windows security policy): Accounts lock after repeated failed sign-ins (with a lockout duration of 0 an administrator must unlock them), which defeats mass password guessing and breaks the chain to Gate C1."
+     "[Deterrence][Organization] Account lockout policy (Windows security policy): Accounts lock after repeated failed sign-ins (with a lockout duration of 0 an administrator must unlock them), which defeats mass password guessing and breaks the chain to Gate C1.",
+     "[Deterrence][Individual] Remote Desktop left switched off (it is off by default, and Windows Home editions cannot accept it), and any remote-access app set to ask for approval on your phone (e.g. TeamViewer's two-factor authentication for connections): A stolen or guessed password alone cannot open the PC from outside, which breaks the chain to Gate C1."
     ],
     "Gate A3: attackers send malicious email (phishing URL or malicious attachment)": [
      "[Deterrence][Organization] Secure email gateway with content disarm and reconstruction (e.g. Proofpoint, Mimecast): SPF/DKIM/DMARC are enforced and attachments are rebuilt without active content before delivery, which breaks the chain to Gates B1 and B2.",
@@ -615,7 +624,7 @@ export const KB = {
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-16 21:00",
+   "last_checked": "2026-12-16 23:00",
    "structure": {
     "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)",
     "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F → G1 / G2; B2 → C2 → D2 → E1 / E2 → F",
@@ -718,13 +727,16 @@ export const KB = {
     "(via Gate H) [Recovery][Organization] Cyber or crime insurance with social-engineering fraud cover: Part of the loss after funds leave the country is covered within the policy.",
     "(via Gate H) [Recovery][Organization] Legal action through a lawyer: Civil claims and asset tracing are pursued to recover what can be recovered."
    ],
-   "last_checked": "2026-12-13 16:00",
+   "last_checked": "2026-12-16 23:30",
    "structure": {
     "stop_rule": "The existence and organization of BEC criminal groups (cannot be controlled)",
     "threat_chain": "A → B → C → D → E → F → G1 / G2 → H",
     "start_threat": "Attackers collect the executives' details",
     "final_gates": [
      "H"
+    ],
+    "audiences": [
+     "organization"
     ]
    }
   },
@@ -814,7 +826,7 @@ export const KB = {
     "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
    ],
-   "last_checked": "2026-12-16 21:00",
+   "last_checked": "2026-12-16 23:30",
    "structure": {
     "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)",
     "start_threat": "The person is drawn in and moved to a messaging group or a fake trading app",
@@ -828,8 +840,12 @@ export const KB = {
     "words_by_audience": {
      "E": {
       "organization": "the organization keeps paying and loses its money"
+     },
+     "B": {
+      "organization": "a member of staff is drawn in and moved to a messaging group or a fake trading app"
      }
-    }
+    },
+    "start_threat_organization": "A member of staff is drawn in and moved to a messaging group or a fake trading app"
    }
   },
   "money_mule": {
@@ -932,7 +948,7 @@ export const KB = {
     "[Recovery][Organization] Takedown requests and legal claims through a lawyer: Removal of posts and damages are pursued through legal procedures.",
     "[Recovery][Organization] Cyber insurance: Damages and response costs are covered within the policy."
    ],
-   "last_checked": "2026-12-16 20:30",
+   "last_checked": "2026-12-16 23:00",
    "structure": {
     "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)",
     "threat_chain": "A1 / A2 / A3 → B → C1 → D1 / C2 → D2",
@@ -942,6 +958,11 @@ export const KB = {
       "organization": "the organization faces regulatory action and damages"
      },
      "D2": "stalking, impersonation or extortion follows"
+    },
+    "stop_rule_by_entry": {
+     "A1": "Attackers who take over accounts",
+     "A2": "People who collect and spread what others post on social media",
+     "A3": "Insiders who intend to leak or post"
     }
    }
   },
@@ -999,14 +1020,17 @@ export const KB = {
     "[Recovery][Individual] Comprehensive insurance claim (total loss): The insurer pays the car's value so a replacement can be bought.",
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy."
    ],
-   "last_checked": "2026-12-16 20:30",
+   "last_checked": "2026-12-16 23:30",
    "structure": {
     "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)",
     "start_threat": "The car is driven or carried away",
     "threat_chain": "A1 / A2 / A3 → B (starting threat) → C; A4 → C",
     "final_gates": [
      "C"
-    ]
+    ],
+    "start_by_entry": {
+     "A4": "Parts are cut off the parked car"
+    }
    }
   },
   "stalker": {
@@ -1117,11 +1141,19 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-12-13 16:00",
+   "last_checked": "2026-12-16 23:30",
    "structure": {
     "stop_rule": "People who seek to harm children, in public places and online, and AI chatbots and companion apps that produce sexual or violent content for children (cannot be controlled)",
-    "threat_chain": "A1 / A2 → B → C → D; A3 → D",
-    "start_threat": "the child is lured or persuaded"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D; A3 → D",
+    "start_threat": "The child is lured or persuaded",
+    "stop_rule_by_entry": {
+     "A1": "People who seek to harm children in public places",
+     "A2": "People who seek to harm children online",
+     "A3": "AI chatbots and companion apps that produce sexual or violent content for children"
+    },
+    "start_by_entry": {
+     "A3": "An AI chatbot or companion app sends the child sexual or violent messages"
+    }
    }
   },
   "bullying": {
@@ -1377,7 +1409,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and legal aid (US: nonprofit credit counseling and legal aid; UK: StepChange, Citizens Advice; Australia: National Debt Helpline): Debts are restructured or formally discharged."
    ],
-   "last_checked": "2026-11-28",
+   "last_checked": "2026-12-16 23:30",
    "structure": {
     "stop_rule": "Inflation and illness (cannot be controlled)",
     "threat_chain": "A1 → B1 → C → D; A2 → C",
@@ -1387,7 +1419,15 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Inflation",
+     "A2": "Illness"
+    },
+    "start_by_entry": {
+     "A1": "Living costs rise",
+     "A2": "Illness strikes"
+    }
    }
   },
   "animal_disease": {
@@ -1687,7 +1727,11 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Slopes loosened by heavy rain or snowmelt, and earth or fill that others have piled up on the slope above",
+     "A2": "Slopes loosened by earthquakes"
+    }
    },
    "key_shields": {
     "Gate A1: heavy rain or snowmelt soaks the slope above the home (including earth or fill that others piled up on it)": [
@@ -1711,7 +1755,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Home insurance that covers landslides (Japan: fire insurance with water-damage cover pays for landslides caused by heavy rain, while those caused by earthquakes need earthquake insurance; UK: buildings insurance usually covers landslip; US: standard homeowners policies exclude earth movement, and NFIP flood insurance pays for mudflow but not for landslides): The cost of rebuilding or repairing the home is paid within the policy, as long as the policy covers the cause.",
     "(via Gate D2) [Recovery][Individual] Public support for rebuilding after a declared disaster (Japan: the support system for rebuilding the lives of disaster victims; US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help the household rebuild or move; they are paid only when the disaster is declared and they rarely cover the full cost."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "earthquake_shaking": {
    "keywords": [
@@ -1969,7 +2013,44 @@ export const KB = {
     "final_gates": [
      "C",
      "C2"
-    ]
+    ],
+    "only_for": {
+     "Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank)": [
+      "A2"
+     ],
+     "Battery-powered carbon monoxide alarm kept in the car": [
+      "A2"
+     ],
+     "Choosing an electric car when replacing the car": [
+      "A2"
+     ],
+     "Seat and steering-wheel heaters in the car (factory-fitted or added)": [
+      "A2"
+     ],
+     "Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket)": [
+      "A1"
+     ],
+     "Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets)": [
+      "A1"
+     ]
+    },
+    "gates_only_for": {
+     "C2": [
+      "A2"
+     ]
+    },
+    "words_by_audience": {
+     "A1": {
+      "organization": "heavy rain, snow or a storm suspends the train or bus lines staff rely on"
+     },
+     "A2": {
+      "organization": "heavy snow traps staff in a car on a closed road (for example a long gridlock on an expressway)"
+     },
+     "B": {
+      "organization": "staff are stranded at work, at a station or in a car, with no way home"
+     }
+    },
+    "start_threat_organization": "Staff are stranded with no way home"
    },
    "key_shields": {
     "Gate A1: heavy rain, snow or a storm suspends the train or bus line the person relies on": [
@@ -1987,8 +2068,8 @@ export const KB = {
      "[Defense][Individual] Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket): Once in place, it lets the person wait safely without supplies running out or walking home through floodwater, which breaks the chain to Gate C.",
      "[Defense][Individual] Spare supply of essential regular medication kept at work and in the commuting bag: A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C.",
      "[Defense][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff can stay safely overnight and no one has to remember to rotate the stock, which breaks the chain to Gate C.",
-     "[Defense][Individual] Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank): The person can wait with the engine off and stay warm, so no one has to run the engine for hours, which breaks the chain to Gates C and C2.",
-     "[Detection][Individual] Battery-powered carbon monoxide alarm kept in the car: It sounds before carbon monoxide reaches a dangerous level, so people switch off the engine and get fresh air, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Both] Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank): The person can wait with the engine off and stay warm, so no one has to run the engine for hours, which breaks the chain to Gates C and C2.",
+     "[Detection][Both] Battery-powered carbon monoxide alarm kept in the car: It sounds before carbon monoxide reaches a dangerous level, so people switch off the engine and get fresh air, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Choosing an electric car when replacing the car: An electric car makes no exhaust, so a car buried in snow does not fill with carbon monoxide, which breaks the chain to Gate C2; snow can still block the doors.",
      "[Defense][Individual] Seat and steering-wheel heaters in the car (factory-fitted or added): They keep people warm on far less power or fuel than the cabin heater, so an electric car's battery lasts longer and an engine need not run for heat, which breaks the chain to Gates C and C2."
     ],
@@ -1998,7 +2079,7 @@ export const KB = {
     "(via Gate C) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home.",
     "(via Gate C) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and lost wages are paid if staff are hurt on the way home."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "fake_online_shop": {
    "keywords": [
@@ -2167,7 +2248,14 @@ export const KB = {
      "D4": {
       "individual": null
      }
-    }
+    },
+    "stop_rule_by_entry": {
+     "A1": "Criminals who collect leaked or guessed usernames and passwords and try them on many sites",
+     "A2": "Criminals who impersonate the person to the mobile carrier to take over the phone number",
+     "A3": "Criminals who steal signed-in sessions with malware or fake sign-in pages",
+     "A4": "Criminals who impersonate staff or IT support by phone"
+    },
+    "start_threat_organization": "The attacker signs in to an employee's account"
    },
    "key_shields": {
     "Gate A1: attackers try a password leaked from another service or guessed (credential stuffing)": [
@@ -2220,7 +2308,7 @@ export const KB = {
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:30"
   },
   "malware_infection": {
    "keywords": [
@@ -2360,7 +2448,20 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "The limits of any staff member, such as a mistyped address",
+     "A2": "The limits of any staff member, such as a lost bag",
+     "A6": "The limits of any staff member, such as a wrong setting",
+     "A7": "The limits of any staff member, such as letters mixed up in a mailing",
+     "A9": "The limits of any staff member, such as throwing papers away without shredding them",
+     "A10": "The limits of any staff member, such as opening the wrong record",
+     "A3": "Insiders who mean to take data",
+     "A8": "Insiders who look at data without a reason",
+     "A4": "Public generative AI services that may keep and reuse what is typed in",
+     "A5": "AI notetaking services that record meetings and keep the content",
+     "A11": "Defects hidden in software"
+    }
    },
    "key_shields": {
     "Gate A1: an email, a file or a fax is sent to the wrong recipient": [
@@ -2421,7 +2522,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
-   "last_checked": "2026-12-16 07:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "it_vendor_risk": {
    "keywords": [
@@ -2533,7 +2634,48 @@ export const KB = {
     "threat_chain": "A1 / A2 / A3 → B (starting threat) → C",
     "final_gates": [
      "C"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Attackers who feed AI agents hidden instructions",
+     "A2": "AI models whose fast-growing abilities and goals are not fully understood, even by their makers",
+     "A3": "AI models that make up convincing but false statements"
+    },
+    "only_for": {
+     "Least privilege for AI agents": [
+      "A1",
+      "A2"
+     ],
+     "Human approval for irreversible actions, enforced by the target systems": [
+      "A1",
+      "A2"
+     ],
+     "Agent action logs with an automatic kill switch": [
+      "A1",
+      "A2"
+     ],
+     "Automated reconciliation of the transactions and books an AI agent handles against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties": [
+      "A1",
+      "A2"
+     ],
+     "AI agents run in an isolated sandbox (a separate virtual machine or container holding no production credentials, with outbound network access limited to an allow-list)": [
+      "A1",
+      "A2"
+     ],
+     "Isolated backups and a manual way to run critical work": [
+      "A1",
+      "A2"
+     ],
+     "Secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories)": [
+      "A2"
+     ],
+     "Document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system": [
+      "A2",
+      "A3"
+     ]
+    },
+    "start_by_entry": {
+     "A3": "The AI gives false information in the organization's name"
+    }
    },
    "key_shields": {
     "Gate A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection)": [
@@ -2560,7 +2702,7 @@ export const KB = {
     "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
     "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-13 15:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "deepfake_scam": {
    "keywords": [
@@ -2666,6 +2808,13 @@ export const KB = {
     "gates_without_shields": {
      "D1": "death or serious injury",
      "D2": "the household loses its home and cannot afford to rebuild"
+    },
+    "stop_rule_by_entry": {
+     "A1": "Faults in wiring, appliances and rechargeable batteries",
+     "A2": "Cooking and heating equipment that overheats",
+     "A3": "Fires in neighbouring buildings",
+     "A4": "Gas that leaks from pipes, hoses, appliances or a broken gas main",
+     "A5": "Lightning"
     }
    },
    "key_shields": {
@@ -2708,7 +2857,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
-   "last_checked": "2026-12-16 21:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "vehicle_fire": {
    "keywords": [
@@ -2753,7 +2902,12 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Faults in fuel and electrical systems, defects that a maker recalls, and faults inside batteries",
+     "A2": "Thermal runaway in the batteries of electric and hybrid vehicles",
+     "A3": "Fire that spreads from other vehicles, and arson"
+    }
    },
    "key_shields": {
     "Gate A1: a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle": [
@@ -2771,7 +2925,9 @@ export const KB = {
     ],
     "Gate B: the vehicle is on fire (starting threat)": [
      "[Defense][Organization] Fire-separated charging bays with smoke ventilation (charging placed on open decks or in bays with fire-resistant walls and smoke extraction): Fire and smoke from one vehicle are kept away from people and the rest of the building, which breaks the chain to Gates C1 and C2.",
-     "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up is found early and charging stops, which breaks the chain to Gates C1 and C2. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up is found early and charging stops, which breaks the chain to Gates C1 and C2. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Heat alarm in the garage or carport at home, interconnected with the smoke alarms in the house: A fire in a parked or charging car sounds every alarm in the house, so people asleep are woken in time, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once.",
+     "[Defense][Individual] Fire-resistant wall, ceiling and self-closing door between an attached garage and the house: A burning car is kept apart from the living space for long enough to get out, which breaks the chain to Gate C1. Limit: it slows the fire and does not put it out."
     ],
     "Gate C1: people in or near the vehicle are burned or overcome by smoke": [],
     "Gate C2: the vehicle, the building it is parked in or its cargo is destroyed": []
@@ -2782,7 +2938,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Motor insurance that covers fire (Japan: vehicle insurance; UK: comprehensive, or third party, fire and theft; US: comprehensive coverage): The burned vehicle is repaired or its value is paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Fleet motor insurance with fire cover, and property and business interruption insurance for the car park, depot or building: Lost vehicles, damage to the building and lost income are paid within the policy."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "vehicle_flood": {
    "keywords": [
@@ -2892,6 +3048,14 @@ export const KB = {
     "gates_without_shields": {
      "D1": "death or lasting disability",
      "D2": "the household is ruined by compensation claims"
+    },
+    "stop_rule_by_entry": {
+     "A1": "Other road users' dangerous or careless driving",
+     "A2": "The human limits of any driver, such as a moment's distraction, drowsiness or a wrong pedal, and faults in driver-assistance software",
+     "A3": "Drivers and automated vehicles that fail to see people walking or cycling",
+     "A4": "Road and weather conditions, such as a wet or uneven surface",
+     "A5": "Storms that bring down trees and power lines or push vehicles off the road",
+     "A6": "Blind spots around any vehicle, and people who move into them"
     }
    },
    "key_shields": {
@@ -2933,7 +3097,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
     "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "bicycle_theft": {
    "keywords": [
@@ -3056,7 +3220,15 @@ export const KB = {
      "B4",
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Deep, hot bath water in a cold bathroom",
+     "A2": "Bath water within a small child's reach, and a child's urge to explore",
+     "A3": "Stairs, steps, wet floors and work on ladders, where anyone can lose their balance",
+     "A4": "Windows a small child can reach, and a child's urge to explore",
+     "A5": "Balconies a small child can reach, and a child's urge to explore",
+     "A6": "Small dangerous objects found in any home, and a child's or a person with dementia's urge to put them in the mouth"
+    }
    },
    "key_shields": {
     "Gate A1: the changing room and bathroom are cold and the bath is deep and hot": [
@@ -3101,7 +3273,7 @@ export const KB = {
     "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy.",
     "(via Gate B4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "belongings_theft": {
    "keywords": [
@@ -3149,7 +3321,13 @@ export const KB = {
      "C3",
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Thieves who snatch bags and phones in the street",
+     "A2": "Pickpockets and thieves who take unattended belongings",
+     "A3": "People who keep a lost phone or wallet they find",
+     "A4": "Thieves who drug drinks to rob people"
+    }
    },
    "key_shields": {
     "Gate A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket": [
@@ -3180,7 +3358,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and zero-liability policies; UK and Australia: card issuers' fraud refunds; Japan: card issuers' fraud cover): Charges made with a stolen card are refunded.",
     "(via Gate C3) [Recovery][Individual] Phone insurance with theft and loss cover (e.g. AppleCare+ with Theft and Loss, carriers' device insurance, or personal-possessions cover on home contents insurance): A replacement phone is paid for within the policy."
    ],
-   "last_checked": "2026-12-14 22:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "business_disaster": {
    "keywords": [
@@ -3225,7 +3403,7 @@ export const KB = {
    ],
    "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). Draw only the routes for the hazards the worry names: A1 for earthquakes; A2 for floods, storm surges, landslides and typhoons; A3 only when a disaster stops suppliers, power, water, transport or ports; A4 for shipping routes (the Red Sea, the Suez or Panama Canal), ports stopped by strikes or cyberattacks, a key supplier or delivery company stopped by a cyberattack or a system failure, or parts shortages (for example semiconductors) with no disaster named. A5 for wars, sanctions, export controls, embargoes or an overseas site in a conflict zone. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 only when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
-    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports and key suppliers stopped by strikes or cyberattacks, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
+    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports, key suppliers and delivery companies stopped by strikes, cyberattacks or system failures, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
     "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 → C2",
     "gates_without_shields": {
@@ -3259,6 +3437,13 @@ export const KB = {
       "A3",
       "A4"
      ]
+    },
+    "stop_rule_by_entry": {
+     "A1": "Earthquakes that strike the site",
+     "A2": "Floods, storm surges, landslides and typhoons that strike the site",
+     "A3": "Disasters that strike the suppliers and lifelines the organization depends on",
+     "A4": "Closures of shipping routes and ports; key suppliers and delivery companies stopped by cyberattacks or system failures; and worldwide shortages of parts",
+     "A5": "Wars, sanctions and export controls between countries"
     }
    },
    "key_shields": {
@@ -3303,7 +3488,7 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Political risk and trade insurance (Japan: NEXI overseas investment insurance and trade insurance; US: DFC political risk insurance; World Bank Group: MIGA guarantees): losses are paid when an overseas site is destroyed by war or confiscated, or when an export cannot be delivered or paid for because of war or an import ban, so the organization can keep going. Limit: cover depends on the country, the contract and the policy, and a war already under way may be excluded.",
     "(via Gate E) [Recovery][Organization] Contingent (dependent) business interruption insurance that names key suppliers and carriers: Lost income is paid when a supplier or carrier the organization depends on stops. Limit: many policies pay only after physical damage at the supplier, or only for a security failure, so check that a system failure is covered too."
    ],
-   "last_checked": "2026-12-16 21:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "fleet_accident": {
    "keywords": [
@@ -3349,7 +3534,13 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Other road users, and road and weather conditions",
+     "A2": "The human limits of any driver, such as drowsiness, fatigue or a moment's distraction",
+     "A3": "Wear and faults in any vehicle, and loads that shift",
+     "A4": "Strong winds"
+    }
    },
    "key_shields": {
     "Gate A1: other road users, road works or weather put a company vehicle in danger": [
@@ -3381,7 +3572,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
     "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "workplace_fire": {
    "keywords": [
@@ -3420,7 +3611,12 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Electrical faults, machines that overheat and lithium-ion batteries",
+     "A2": "Heat and sparks from machines and work, close to flammable materials and dust",
+     "A3": "Fires set or started by others"
+    }
    },
    "key_shields": {
     "Gate A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery": [
@@ -3451,7 +3647,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Workers' compensation, employer's liability and public liability insurance (Japan: workers' accident compensation insurance and facility liability insurance; US: workers' compensation and general liability; UK: employers' and public liability insurance): Treatment and compensation for staff and visitors hurt in the fire are paid.",
     "(via Gate D) [Recovery][Organization] Property and business interruption insurance (Japan: corporate fire insurance with business interruption cover; US and UK: commercial property and business interruption insurance): Rebuilding and lost income are paid, so the organization can reopen."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "industrial_major_accident": {
    "keywords": [
@@ -3495,6 +3691,11 @@ export const KB = {
      "C2": {
       "individual": "nearby homes and shops are damaged"
      }
+    },
+    "stop_rule_by_entry": {
+     "A1": "Reactive chemicals that can escape control at any site",
+     "A2": "Flammable and toxic gases and liquids that can escape at any site",
+     "A3": "Energy stored in large battery banks, which can escape control at any site"
     }
    },
    "key_shields": {
@@ -3523,7 +3724,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: a death or injury is paid out to the family.",
     "(via Gate D) [Recovery][Individual] Home insurance that covers explosion and fire (Japan: fire insurance, which usually covers rupture and explosion, 破裂・爆発; US: homeowners policies), and compensation claimed from the operator: repairs to the home are paid within the policy, and the operator is liable for the rest."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "workplace_injury": {
    "keywords": [
@@ -3571,13 +3772,13 @@ export const KB = {
     "A7: customers or visitors slip, trip or fall on the premises, or are hurt when furniture or fittings break (stairs, wet floors, chairs) → B",
     "A8: workers slip or trip on the same level, strain their backs lifting, pushing or carrying, or are burned by hot liquids or oil (kitchens, wet floors, heavy loads) → B"
    ],
-   "note": "Multi type. Not for the organization's own plant breaking up and hitting people or property outside (a wind turbine blade, a crane, a boiler): that is unregistered. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A8 converge on B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield. A7 covers customers and visitors hurt on the premises of a shop, restaurant, hotel or gym; for C1 with a customer, read 'the customer is killed or permanently disabled', and the worst-case cover is public liability insurance.",
+   "note": "Multi type. Not for the organization's own plant breaking up and hitting people or property outside (a wind turbine blade, a crane, a boiler): that is unregistered. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A8 converge on B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker, customer or visitor is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield. A7 covers customers and visitors hurt on the premises of a shop, restaurant, hotel or gym; for C1 with a customer, read 'the customer is killed or permanently disabled', and the worst-case cover is public liability insurance.",
    "structure": {
     "stop_rule": "The hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely",
     "start_threat": "A worker, customer or visitor falls, is caught, struck, shocked or exposed",
     "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 → B (starting threat) → C1 / C2 → D",
     "gates_without_shields": {
-     "C1": "the worker is killed or permanently disabled",
+     "C1": "the worker, customer or visitor is killed or permanently disabled",
      "D": {
       "organization": "contracts are lost and the organization cannot recover: business bankruptcy or closure"
      }
@@ -3585,7 +3786,50 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "The hazard of height, and the human limits of any worker, such as a slip, a moment's distraction or fatigue",
+     "A2": "The hazard of moving machinery, and the human limits of any worker, such as a slip, a moment's distraction or fatigue",
+     "A3": "The hazard of falling loads and moving vehicles, and the human limits of any worker, such as a slip, a moment's distraction or fatigue",
+     "A4": "The hazard of electricity, and the human limits of any worker, such as a slip, a moment's distraction or fatigue",
+     "A5": "The hazard of harmful substances in the work itself",
+     "A6": "The hazard of heat and long hours, and the limits of the human body",
+     "A7": "The human limits of any visitor, such as a slip or a moment's distraction, and the wear of floors, stairs and fittings",
+     "A8": "The hazards of wet floors, heavy loads and hot liquids, and the human limits of any worker, such as a slip, a moment's distraction or fatigue"
+    },
+    "only_for": {
+     "Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically)": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A8"
+     ],
+     "Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary top-up cover; US: workers' compensation; UK: employers' liability insurance; Australia: workers' compensation)": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A8"
+     ],
+     "Employer's liability insurance with high limits": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A8"
+     ],
+     "Public liability insurance (Japan: facility liability insurance, shisetsu baisho sekinin hoken)": [
+      "A3",
+      "A7"
+     ]
+    }
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
@@ -3630,7 +3874,7 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Employer's liability insurance with high limits: Damages awarded for a serious workplace accident are paid within the policy, so the organization is not ruined by one claim.",
     "(via Gate C1) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance, shisetsu baisho sekinin hoken): Claims from customers and visitors hurt on the premises are paid within the policy."
    ],
-   "last_checked": "2026-12-16 21:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "care_safety": {
    "keywords": [
@@ -3675,7 +3919,14 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Look-alike drugs and many hand-offs, and the human limits of busy staff, such as fatigue, interruptions or a moment's slip",
+     "A2": "Complex medical devices that can fail or be set wrongly, and the human limits of busy staff, such as fatigue, interruptions or a moment's slip",
+     "A3": "The frailty or dementia of patients and residents",
+     "A4": "Many hand-offs in surgery and tests, and the human limits of busy staff, such as fatigue, interruptions or a moment's slip",
+     "A5": "The difficulty that frail patients and residents have in swallowing"
+    }
    },
    "key_shields": {
     "Gate A1: the wrong drug, dose or patient at the moment medication is prescribed or given": [
@@ -3707,7 +3958,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid.",
     "(via Gate D) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
    ],
-   "last_checked": "2026-12-16 07:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "outbreak_business": {
    "keywords": [
@@ -3743,7 +3994,11 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Germs carried in by people",
+     "A2": "Germs and toxins carried in by food and water"
+    }
    },
    "key_shields": {
     "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors": [
@@ -3765,7 +4020,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Product liability and facility liability insurance covering food poisoning (Japan: product liability insurance and food business liability cover; US and UK: general and product liability insurance): Compensation for customers who fell ill is paid.",
     "(via Gate D) [Recovery][Organization] Business interruption insurance that covers a closure ordered for food poisoning or an infectious disease (Japan: shop business-interruption cover for food poisoning suspension orders; elsewhere, check that disease and contamination are not excluded): Lost income during the suspension is paid, so the organization can reopen."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "business_theft": {
    "keywords": [
@@ -3862,7 +4117,12 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Attackers who launch denial-of-service attacks",
+     "A2": "Failures at cloud, network and software providers",
+     "A3": "Failures of servers, network equipment and power supply"
+    }
    },
    "key_shields": {
     "Gate A1: attackers flood the website, app or network with traffic (DDoS)": [
@@ -3887,7 +4147,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance with business interruption cover for attacks and system failures, including outages at providers where the policy offers it (dependent business interruption): Lost income and recovery costs during the outage are paid, so the organization survives."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "online_defamation": {
    "keywords": [
@@ -3934,7 +4194,12 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "People who post false or abusive claims and spread rumours online",
+     "A2": "People who impersonate others online",
+     "A3": "People who make fake images, video and audio with AI"
+    }
    },
    "key_shields": {
     "Gate A1: someone posts false or abusive claims about the person or organization on social media, review sites or forums": [
@@ -3959,7 +4224,7 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] Legal costs and personal cyber insurance that cover online defamation (Japan: lawyer-fee insurance and personal cyber insurance; elsewhere, legal expenses insurance): The cost of having posts removed and of claiming damages is paid.",
     "(via Gate D) [Recovery][Organization] Cyber or media liability insurance with reputation crisis cover: The cost of a crisis response and lost income after a smear campaign are paid within the policy."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "fake_job_scam": {
    "keywords": [
@@ -4001,7 +4266,12 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents",
+     "A2": "Scammers who message people with paid 'tasks' to take fees and deposits",
+     "A3": "Trafficking groups that lure people abroad with fake jobs and hold them in scam compounds"
+    }
    },
    "key_shields": {
     "Gate A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews)": [
@@ -4028,7 +4298,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan): The cost of closing fraudulent accounts and restoring your identity is paid.",
     "(via Gate D3) [Recovery][Both] Registration of trips abroad with the foreign ministry (Japan: Tabireg or the overseas residency registration; US: the Smart Traveler Enrollment Program): Embassies know the person is in the country and can work to locate and rescue them, though help is not guaranteed."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "embezzlement": {
    "keywords": [
@@ -4157,13 +4427,13 @@ export const KB = {
     "A1: an eruption spreads ash over a wide area → B (ash covers roofs, roads, power lines and machines: starting threat)",
     "A2: people are near the crater when it erupts (ballistic rocks, pyroclastic flows, volcanic gas) → C1 (people are killed or injured)"
    ],
-   "note": "Multi type. [Subject] An individual or household, or an organization near or downwind of a volcano; keep their shields apart. STOP Rule: volcanic eruptions (cannot be controlled). A1 → B (ash covers roofs, roads, power lines and machines: starting threat) → C2 (homes and sites are damaged and power, water and transport stop) → D (lasting losses: for a household, the home cannot be repaired or rebuilt for a long time; for an organization, business bankruptcy or closure); B → C1 (people are hurt by collapsing roofs or ash); A2 → C1 (people are killed or injured: final threat). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Checking alerts and choosing not to climb depend on people and are not shields; access closures that the authorities enforce by alert level are a public program and count. For an individual, use the household wording of Gate D and never write bankruptcy.",
+   "note": "Multi type. [Subject] An individual or household, or an organization near or downwind of a volcano; keep their shields apart. STOP Rule: volcanic eruptions (cannot be controlled). A1 → B (ash covers roofs, roads, power lines and machines: starting threat) → C2 (homes and sites are damaged and power, water and transport stop) → D (lasting losses: for a household, the home cannot be repaired or rebuilt for a long time; for an organization, business bankruptcy or closure); B → C1 (people are hurt by collapsing roofs or ash, or by rocks, hot flows or gas near the crater); A2 → C1 (people are killed or injured: final threat). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Checking alerts and choosing not to climb depend on people and are not shields; access closures that the authorities enforce by alert level are a public program and count. For an individual, use the household wording of Gate D and never write bankruptcy.",
    "structure": {
     "stop_rule": "Volcanic eruptions (cannot be controlled)",
     "start_threat": "Ash covers roofs, roads, power lines and machines",
     "threat_chain": "A1 → B (starting threat) → C1 / C2 → D; A2 → C1",
     "gates_without_shields": {
-     "C1": "people are hurt by collapsing roofs or ash",
+     "C1": "people are hurt by collapsing roofs or ash, or by rocks, hot flows or gas near the crater",
      "D": {
       "individual": "the home cannot be repaired or rebuilt for a long time",
       "organization": "lasting losses: business bankruptcy or closure"
@@ -4172,7 +4442,10 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "start_by_entry": {
+     "A2": "An eruption starts while people are near the crater"
+    }
    },
    "key_shields": {
     "Gate A2: people are near the crater when it erupts (ballistic rocks, pyroclastic flows, volcanic gas)": [
@@ -4193,7 +4466,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Both] Insurance that covers volcanic eruption (Japan: earthquake insurance, which covers eruption, attached to fire insurance; US and elsewhere: check that the home or commercial policy covers volcanic eruption and ash): Repairs and, for organizations, lost income are paid within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "extreme_weather": {
    "keywords": [
@@ -4215,14 +4488,14 @@ export const KB = {
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
-    "A1: a heat wave → B (the home or site cannot be kept at a safe temperature or keeps running: starting threat)",
+    "A1: a heat wave → B (the home or site cannot be kept at a safe temperature, or cannot keep running: starting threat)",
     "A2: a cold snap or heavy snow (freezing pipes, snow loads on roofs, roads closed) → B",
     "A3: a drought and water restrictions → B"
    ],
-   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. Heat illness itself is a health matter: describe the risk, but build only on the home, the site and the systems; never give medical advice. For workers' heat stress, use workplace_injury. STOP Rule: extreme heat, cold, snow and drought (cannot be controlled). A1, A2 and A3 converge on B (the home or site cannot be kept at a safe temperature or keeps running: starting threat). B → C1 (people are harmed: an older person alone in a hot room, or someone hurt clearing snow from a roof: final threat); B → C2 (property is damaged or work stops: burst pipes, a roof that gives way, crops or production lost) → D (lasting losses: for a household, the home cannot be repaired or rebuilt for a long time; for an organization, business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Drinking water, checking on neighbours and remembering to switch on the air conditioner depend on people and are not shields; automatic controls and alerts are. For an individual, use the household wording of Gate D and never write bankruptcy.",
+   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. Heat illness itself is a health matter: describe the risk, but build only on the home, the site and the systems; never give medical advice. For workers' heat stress, use workplace_injury. STOP Rule: extreme heat, cold, snow and drought (cannot be controlled). A1, A2 and A3 converge on B (the home or site cannot be kept at a safe temperature, or cannot keep running: starting threat). B → C1 (people are harmed: an older person alone in a hot room, or someone hurt clearing snow from a roof: final threat); B → C2 (property is damaged or work stops: burst pipes, a roof that gives way, crops or production lost) → D (lasting losses: for a household, the home cannot be repaired or rebuilt for a long time; for an organization, business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Drinking water, checking on neighbours and remembering to switch on the air conditioner depend on people and are not shields; automatic controls and alerts are. For an individual, use the household wording of Gate D and never write bankruptcy.",
    "structure": {
     "stop_rule": "Extreme heat, cold, snow and drought (cannot be controlled)",
-    "start_threat": "The home or site cannot be kept at a safe temperature or keeps running",
+    "start_threat": "The home or site cannot be kept at a safe temperature, or cannot keep running",
     "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
     "gates_without_shields": {
      "C1": "people are harmed: an older person alone in a hot room, or someone hurt clearing snow from a roof",
@@ -4234,7 +4507,12 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Extreme heat",
+     "A2": "Extreme cold and heavy snow",
+     "A3": "Drought"
+    }
    },
    "key_shields": {
     "Gate A1: a heat wave": [
@@ -4248,7 +4526,7 @@ export const KB = {
      "[Defense][Both] Rainwater tanks and, for organizations, water recycling and a contract for delivered water: Water for the home, crops or production lasts through restrictions, which breaks the chain to Gate B.",
      "[Defense][Individual] Greywater recycling for toilet flushing (e.g. Hydraloop, Greyter) and a leak-detecting water shut-off valve (e.g. Moen Flo, Phyn): household water lasts longer under restrictions and no water is lost to hidden leaks, which breaks the chain to Gate B. Limit: drinking water still depends on supply or stored water."
     ],
-    "Gate B: the home or site cannot be kept at a safe temperature or keeps running (starting threat)": [
+    "Gate B: the home or site cannot be kept at a safe temperature, or cannot keep running (starting threat)": [
      "[Detection][Individual] Room temperature sensors that alert family members' phones when an older relative's room gets too hot or cold (smart home sensors or a monitoring service): Someone is told at once and can act, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
      "[Defense][Both] Backup power for cooling and heating (a generator or a home or site battery): Cooling and heating keep running through a power cut in a heat wave or cold snap, which breaks the chain to Gates C1 and C2."
     ],
@@ -4258,7 +4536,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Both] Home, commercial property and crop insurance that cover burst pipes, snow-load damage and weather losses (and business interruption for organizations): Repairs and lost income are paid within the policy."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 23:30"
   },
   "wildfire": {
    "keywords": [
@@ -4362,6 +4640,11 @@ export const KB = {
      "C2": {
       "individual": null
      }
+    },
+    "stop_rule_by_entry": {
+     "A1": "The hazards of trains moving many people at speed, such as obstacles, weather and technical faults, and the human limits of any crew",
+     "A2": "The hazards of flight, such as weather, terrain and technical faults, and the human limits of any crew",
+     "A3": "The hazards of the sea, such as weather, obstacles and technical faults, and the human limits of any crew"
     }
    },
    "key_shields": {
@@ -4385,7 +4668,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:30"
   },
   "nuclear_accident": {
    "keywords": [
@@ -4478,6 +4761,11 @@ export const KB = {
       "individual": null,
       "organization": "the organization that caused the leak faces clean-up orders and claims"
      }
+    },
+    "stop_rule_by_entry": {
+     "A1": "Pollutants in water from old pipes and other people's emissions",
+     "A2": "Pollutants in the air from other people's emissions, smoke and natural radon",
+     "A3": "Leaks of chemicals, oil or waste, which can happen at any site"
     }
    },
    "key_shields": {
@@ -4500,7 +4788,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Public compensation schemes for pollution-related health damage where they exist (Japan: the Pollution-Related Health Damage Compensation Act): Recognized victims receive compensation.",
     "(via Gate D) [Recovery][Organization] Environmental impairment liability insurance: Clean-up costs and third-party claims from pollution are paid within the policy."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:30"
   },
   "sexual_offence": {
    "keywords": [
@@ -4546,7 +4834,8 @@ export const KB = {
     ],
     "Gate A2: offenders who target people walking alone or who spike drinks": [
      "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Individual] Automatic arrival check (iPhone: Check In; Pixel: Safety Check): if the person does not arrive on time and does not respond, the phone sends their location to chosen family or friends by itself, which breaks the chain to Gate C. Limit: it must be started before setting off, and help comes only as fast as those contacts can act. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Automatic arrival check (iPhone: Check In; Pixel: Safety Check): if the person does not arrive on time and does not respond, the phone sends their location to chosen family or friends by itself, which breaks the chain to Gate C. Limit: it must be started before setting off, and help comes only as fast as those contacts can act. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Organization] Lighting and recorded cameras on the paths, car parks and entrances the organization controls: Someone who looks for a person alone in the dark is lit up and recorded, so fewer try, which breaks the chain to Gate B."
     ],
     "Gate A3: offenders inside an organization (a workplace, school, club or care setting) who use their position or private spaces": [
      "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system, from 25 December 2026; UK: DBS checks; US: state background checks): People with sexual offence records cannot be placed in these roles, which breaks the chain to Gate B.",
@@ -4561,7 +4850,7 @@ export const KB = {
     "(via Gate C) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): Public schemes pay for treatment and losses.",
     "(via Gate D) [Recovery][Organization] Employment practices liability and abuse liability insurance: Claims against the organization are paid within the policy."
    ],
-   "last_checked": "2026-12-13 15:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "payment_outage": {
    "keywords": [
@@ -4664,6 +4953,10 @@ export const KB = {
       "individual": null,
       "organization": "the maker or seller faces recall costs and claims"
      }
+    },
+    "stop_rule_by_entry": {
+     "A1": "Defects in design, manufacturing and materials that slip past checks",
+     "A2": "Defects in software that slip past checks"
     }
    },
    "key_shields": {
@@ -4686,7 +4979,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Product liability law (Japan: the Product Liability Act; US: state product liability law; UK: the Consumer Protection Act 1987; EU: the Product Liability Directive): The maker must compensate injury or damage caused by a defect without proof of fault.",
     "(via Gate D) [Recovery][Organization] Product liability insurance and product recall insurance: Claims and the costs of a recall are paid within the policy."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "workplace_violence": {
    "keywords": [
@@ -4728,7 +5021,12 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Customers, visitors and intruders who abuse or attack staff",
+     "A2": "Passengers who abuse or attack crew",
+     "A3": "Customers who abuse or attack ground staff"
+    }
    },
    "key_shields": {
     "Gate A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff": [
@@ -4751,7 +5049,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Workers' compensation insurance with counselling for staff: Treatment and lost wages are paid.",
     "(via Gate D) [Recovery][Organization] Employer's liability insurance: Claims from staff are paid within the policy."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "workplace_harassment": {
    "keywords": [
@@ -4851,7 +5149,13 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Intruders and offenders",
+     "A2": "The limits of any staff team in watching many children at once",
+     "A3": "People who abuse children from a position of trust",
+     "A4": "Children's active play, and the limits of any staff team in watching many children at once"
+    }
    },
    "key_shields": {
     "Gate A1: an intruder tries to enter the school, nursery or club": [
@@ -4876,7 +5180,7 @@ export const KB = {
     "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries): Treatment and compensation for injured children are paid.",
     "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "job_loss": {
    "keywords": [
@@ -4912,7 +5216,12 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Layoffs and closures",
+     "A2": "Illness and injury",
+     "A3": "The loss of clients"
+    }
    },
    "key_shields": {
     "Gate B: the person's income stops or falls sharply (starting threat)": [
@@ -4927,7 +5236,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
    ],
-   "last_checked": "2026-12-08"
+   "last_checked": "2026-12-16 23:00"
   },
   "cost_of_living": {
    "keywords": [
@@ -4959,7 +5268,11 @@ export const KB = {
     },
     "final_gates": [
      "E"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Rising prices and energy costs",
+     "A2": "Rising interest rates"
+    }
    },
    "key_shields": {
     "Gate A1: prices of food, energy and rent rise faster than income": [
@@ -4985,7 +5298,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate E) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services such as StepChange and Citizens Advice, and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
    ],
-   "last_checked": "2026-12-06"
+   "last_checked": "2026-12-16 23:00"
   },
   "business_cost_rise": {
    "keywords": [
@@ -5020,7 +5333,12 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Rising prices of materials and energy, and currency moves",
+     "A2": "Rising wages",
+     "A3": "Rising interest rates"
+    }
    },
    "key_shields": {
     "Gate A1: prices of raw materials, parts and energy rise, or the currency weakens": [
@@ -5043,7 +5361,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Business rescue procedures that keep the business running while debts are restructured (Japan: the SME Revitalization Support Council and civil rehabilitation; US: Chapter 11, including Subchapter V for small businesses; UK: administration, restructuring plans and company voluntary arrangements): Debts are reorganized while trading continues, with liquidation only as a last resort."
    ],
-   "last_checked": "2026-12-06"
+   "last_checked": "2026-12-16 23:00"
   },
   "rental_marketplace_scam": {
    "keywords": [
@@ -5081,7 +5399,11 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Scammers who pose as landlords",
+     "A2": "Scammers who pose as buyers or sellers"
+    }
    },
    "key_shields": {
     "Gate B: the person is asked to pay or send goods outside a protected payment (starting threat)": [
@@ -5095,7 +5417,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): Banks refund most victims of payment scams."
    ],
-   "last_checked": "2026-12-15 18:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "building_equipment": {
    "keywords": [
@@ -5183,7 +5505,11 @@ export const KB = {
     "final_gates": [
      "C2",
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Ageing, illness and dementia in a family member",
+     "A2": "Dementia in a family member"
+    }
    },
    "key_shields": {
     "Gate A2: a relative with dementia leaves home alone and wanders": [
@@ -5202,7 +5528,7 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] Private long-term care insurance and carer benefits (UK: Carer's Allowance; Australia: Carer Payment; Japan: private nursing care insurance): Income lost to caring and the cost of care are partly paid.",
     "(via Gate C2) [Recovery][Individual] Personal liability insurance that covers a relative with dementia (Japan: city schemes that pay the premium, such as Kobe's, up to 200 million yen): Damage the relative causes to others is paid within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "account_suspension": {
    "keywords": [
@@ -5293,7 +5619,13 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "People who jam satellite signals",
+     "A2": "People who spoof satellite signals",
+     "A3": "Solar storms",
+     "A4": "Failures of the satellite systems themselves"
+    }
    },
    "key_shields": {
     "Gate A1: radio jamming drowns out satellite navigation signals (deliberate jammers, including near conflict areas, or faulty equipment)": [
@@ -5316,7 +5648,7 @@ export const KB = {
     "Gate C2: networks and systems that take their time from satellites drift": []
    },
    "worst_case_shields": [],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "online_extortion": {
    "keywords": [
@@ -5354,7 +5686,12 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Criminals who send mass extortion emails that bluff about hacking",
+     "A2": "People who obtain or fake intimate images and threaten to share them",
+     "A3": "People who make and share fake intimate images"
+    }
    },
    "key_shields": {
     "Gate A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password": [
@@ -5378,7 +5715,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "home_lifeline_outage": {
    "keywords": [
@@ -5411,7 +5748,11 @@ export const KB = {
     "final_gates": [
      "C1",
      "C2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Failures of the power grid, from disasters, accidents and equipment faults",
+     "A2": "Failures of the water supply, from disasters, accidents and equipment faults"
+    }
    },
    "key_shields": {
     "Gate A1: the power supply to the home stops (a grid failure, a storm, an earthquake or an accident at a substation)": [
@@ -5432,7 +5773,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
     "(via Gate C2) [Recovery][Individual] Public emergency water supply (water trucks and supply points run by the water utility or the city): Drinking water is provided during a long outage; it depends on the city and may mean queuing."
    ],
-   "last_checked": "2026-12-12 12:50"
+   "last_checked": "2026-12-16 23:00"
   },
   "crypto_asset_loss": {
    "keywords": [
@@ -5468,7 +5809,12 @@ export const KB = {
     },
     "final_gates": [
      "C"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Attackers who break into exchanges and brokers",
+     "A2": "Providers that fail or misuse customers' assets",
+     "A3": "Quantum computers that may in future break the signatures protecting crypto wallets"
+    }
    },
    "key_shields": {
     "Gate A1: a crypto exchange or broker that holds the person's assets is hacked": [
@@ -5489,7 +5835,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Investor protection funds for securities brokers (Japan: the Japan Investor Protection Fund, up to 10 million yen per person when a failed broker cannot return segregated assets; US: SIPC): Securities a failed broker cannot return are paid for up to the limit; crypto assets have no such fund."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "mail_check_fraud": {
    "keywords": [
@@ -5519,7 +5865,11 @@ export const KB = {
     "threat_chain": "A1 / A2 → B (starting threat) → C → D",
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Thieves who steal outgoing mail, and criminals who wash, alter or copy stolen checks",
+     "A2": "Thieves who steal mail from home mailboxes, and criminals who use or alter what they find"
+    }
    },
    "key_shields": {
     "Gate A1: checks the person or organization sends by mail are stolen (from a collection box, a home mailbox left with the flag up, or a carrier who is robbed)": [
@@ -5544,7 +5894,7 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] The bank's claim process for forged or altered checks, together with the recovery plan at IdentityTheft.gov (US) when other accounts are opened in the person's name: A check reported in time is usually refunded, and other misuse is closed down step by step.",
     "(via Gate D) [Recovery][Organization] Commercial crime insurance with forgery or alteration cover: The organization's loss from forged or altered checks is paid within the policy."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "speculative_loss": {
    "keywords": [
@@ -5578,7 +5928,11 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Sharp, unpredictable price swings in crypto and other markets",
+     "A2": "The uncertain outcomes of events on prediction markets and betting apps, which are open around the clock"
+    }
    },
    "key_shields": {
     "Gate A1: a sharp price move hits a leveraged or margin position (crypto futures, margin trading, options)": [
@@ -5598,7 +5952,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (US: non-profit credit counselling through NFCC members; UK: free debt advice and the Breathing Space scheme, which pauses most creditor action for 60 days; Australia: the National Debt Helpline): Debts are reorganised and creditors are held off while a plan is made, so the household is not ruined."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "file_sharing_claim": {
    "keywords": [
@@ -5628,7 +5982,11 @@ export const KB = {
     },
     "final_gates": [
      "C"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Other people in the household who use file-sharing software",
+     "A2": "Scammers who pose as courts or lawyers"
+    }
    },
    "key_shields": {
     "Gate A1: someone else in the household uses file-sharing software (such as BitTorrent) on the home connection to share films or music without permission": [
@@ -5642,7 +6000,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Legal expense insurance (Japan: personal legal expense cover, often an add-on to car or home insurance): A lawyer's fees for checking and negotiating the claim are paid within the policy; many policies exclude the holder's own intentional acts."
    ],
-   "last_checked": "2026-12-12 13:55"
+   "last_checked": "2026-12-16 23:00"
   },
   "advance_fee_scam": {
    "keywords": [
@@ -5685,7 +6043,12 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Scammers who promise loans or debt relief in return for fees paid up front",
+     "A2": "Scammers who promise prizes, inheritances or relief money in return for fees paid up front",
+     "A3": "Scammers who promise timeshare sales, travel or warranties in return for fees paid up front"
+    }
    },
    "key_shields": {
     "Gate A1: an offer of a loan, debt relief or credit repair that asks for a fee, insurance or a 'first payment' before anything is paid out": [
@@ -5708,7 +6071,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Card dispute rights and reimbursement schemes (US: chargebacks under the Fair Credit Billing Act for card payments; UK: mandatory reimbursement of authorised push payment fraud by the paying bank, up to £85,000, since 7 October 2024; Japan: damage recovery payments from frozen criminal accounts under the Act on Damage Recovery Benefits for Bank Transfer Fraud): Some or all of the money paid can be returned. Gift cards, crypto and cash are rarely recovered.",
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered."
    ],
-   "last_checked": "2026-12-13 15:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "fake_demand_notice": {
    "keywords": [
@@ -5758,6 +6121,11 @@ export const KB = {
      "D2": {
       "organization": "accounts and loans are opened in the organization's name"
      }
+    },
+    "stop_rule_by_entry": {
+     "A1": "Scammers who send fake bills and fake debt-collection threats",
+     "A2": "Scammers who send official-looking notices",
+     "A3": "Look-alike sites that charge for free government forms"
     }
    },
    "key_shields": {
@@ -5785,7 +6153,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered.",
     "(via Gate D1) [Recovery][Organization] Commercial crime insurance with cover for fraudulent invoices or social engineering: The organization's loss from a fake bill or filing fee is paid within the policy."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "home_water_leak": {
    "keywords": [
@@ -5822,7 +6190,12 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Pipes, hoses, fittings and water heaters that wear out and fail",
+     "A2": "Cold weather that freezes pipes",
+     "A3": "Pipes and fittings of neighbours and the building that wear out and fail"
+    }
    },
    "key_shields": {
     "Gate A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes)": [
@@ -5833,7 +6206,10 @@ export const KB = {
      "[Deterrence][Both] Self-regulating pipe heating cable with a thermostat on exposed or unheated pipes (UL-listed or CSA-listed cable, e.g. nVent Raychem Frostex): the cable heats the pipe by itself as the temperature falls, so water in it does not freeze, which breaks the chain to Gate B. Limit: it needs power, so a power cut during a hard frost can still let pipes freeze.",
      "[Detection][Individual] Smart thermostat or temperature sensors with low-temperature alerts in cold rooms where pipes run (e.g. ecobee or Nest with room sensors): a room falling toward freezing is reported to the phone before pipes burst, which breaks the chain to Gate B. Limit: needs power and internet. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate A3: water leaks in from the flat or unit above, or from the building's shared pipes": [],
+    "Gate A3: water leaks in from the flat or unit above, or from the building's shared pipes": [
+     "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the supply can be closed before the rooms are soaked, which breaks the chain to Gate C1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Leak detection cables above ceilings and along shared pipes, linked to the building management system and to valves that close that line: Water coming from above is found and cut off before it reaches floors and equipment, which breaks the chain to Gate C1. Limit: covers only where the cables are laid."
+    ],
     "Gate B: water escapes inside the home or building and keeps flowing (starting threat)": [
      "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Plus): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gates C1 and C2. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized.",
      "[Defense][Individual] Drain tray under the washing machine and water heater, piped to a drain (Japan: the waterproof pan that most flats have under the washing machine): water from a leak is caught and drained instead of spreading across the floor, which breaks the chain to Gate C2. Limit: it holds only small or slow leaks; a burst hose can overflow it.",
@@ -5848,7 +6224,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Commercial property insurance with escape-of-water cover and business interruption cover: repairs and income lost while the premises cannot be used are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance): damage to neighbouring units or tenants is paid by the insurer."
    ],
-   "last_checked": "2026-12-13 16:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "digital_legacy": {
    "keywords": [
@@ -5931,7 +6307,29 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Armed conflict, coups and civil unrest in the country the person is in",
+     "A2": "Terrorism, major disasters and outbreaks in the country the person is in"
+    },
+    "words_by_audience": {
+     "A1": {
+      "organization": "an armed conflict, a coup or civil unrest breaks out or spreads in the country where staff are travelling or working"
+     },
+     "A2": {
+      "organization": "a terrorist attack, a major natural disaster or a serious outbreak hits the area where staff are"
+     },
+     "B": {
+      "organization": "staff are in a dangerous area without reliable information or a way to reach help"
+     },
+     "C": {
+      "organization": "flights stop, borders or airports close, and staff cannot leave"
+     },
+     "D": {
+      "organization": "staff are hurt, detained or killed"
+     }
+    },
+    "start_threat_organization": "Staff are in a dangerous area without reliable information or a way to reach help"
    },
    "key_shields": {
     "Gate A1: an armed conflict, a coup or civil unrest breaks out or spreads in the country the person is visiting or working in": [],
@@ -5949,7 +6347,7 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] Travel insurance with emergency medical evacuation and repatriation: treatment abroad, medical evacuation and bringing the person home are paid within the policy. Limit: war and terrorism are often excluded, and travelling against the government's advice (for example the UK FCDO's advice against travel) can invalidate the policy.",
     "(via Gate D) [Recovery][Organization] Business travel accident and kidnap and ransom insurance (with crisis response consultants): compensation for staff hurt or killed on business, and specialist help and costs if staff are detained or kidnapped, are covered within the policy."
    ],
-   "last_checked": "2026-12-14 22:30"
+   "last_checked": "2026-12-16 23:30"
   },
   "domestic_abuse": {
    "keywords": [
@@ -6036,7 +6434,11 @@ export const KB = {
     "threat_chain": "A1 / A2 → B (starting threat) → C → D",
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Organized crime groups, their front companies and sanctioned parties that seek to trade with businesses",
+     "A2": "Organized crime groups that extort businesses"
+    }
    },
    "key_shields": {
     "Gate A1: a front company of organized crime or a sanctioned party becomes a customer, supplier, partner or investor": [
@@ -6051,7 +6453,7 @@ export const KB = {
     "Gate D: bank accounts are closed, penalties are imposed, and customers and contracts are lost": []
    },
    "worst_case_shields": [],
-   "last_checked": "2026-12-15 07:00"
+   "last_checked": "2026-12-16 23:00"
   },
   "website_compromise": {
    "keywords": [
@@ -6090,7 +6492,12 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Hacktivists and criminals who attack public websites, and flaws in website software",
+     "A2": "Criminals who attack the scripts and ads that websites load from other companies",
+     "A3": "Criminals who attack domain names"
+    }
    },
    "key_shields": {
     "Gate A1: attackers exploit a flaw in the website's software (the content management system, plug-ins or web server) or log in with a stolen administrator password": [
@@ -6114,7 +6521,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered."
    ],
-   "last_checked": "2026-12-16 07:30"
+   "last_checked": "2026-12-16 23:00"
   },
   "card_skimming": {
    "keywords": [
@@ -6150,7 +6557,11 @@ export const KB = {
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Criminals who fit skimmers, hidden cameras and fake keypads to cash machines and pumps",
+     "A2": "Criminals who tamper with or swap card terminals in shops"
+    }
    },
    "key_shields": {
     "Gate A1: a skimmer with a hidden camera or a fake keypad is fitted to a cash machine or fuel pump": [
@@ -6171,7 +6582,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Protection against unauthorised use under the card's terms and the law (card networks' zero-liability policies; in Japan, the card company's compensation for unauthorised use; in the US, the Truth in Lending Act and Regulation E limits): money taken with a cloned card is refunded. Limit: for debit and cash cards the refund can depend on how soon the loss is reported."
    ],
-   "last_checked": "2026-12-15 20:00"
+   "last_checked": "2026-12-16 23:00"
   }
  }
 };

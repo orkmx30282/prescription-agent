@@ -399,29 +399,164 @@ export class PrescriptionRules {
   }
 
   /**
-   * Ask once which starting points the worry describes, when the model drew every one of three or
-   * more, or none. Smaller models copy them all, and a question about a charging car then came
-   * back with frying pans and lightning.
+   * The starting points of a registered worry that can happen to one audience.
    *
-   * :param map: The prescription map.
-   * :return: The question for the model, or "" when there is nothing to ask.
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :return: A list of {id, words}, such as {id: "A1", words: "a caller poses as a bank"}.
    */
-  static entryQuestion(map) {
-    const chain = KB.categories[map?.category] ? PrescriptionRules.chainLinks(map.category) : null;
-    if (!chain || !Array.isArray(map.threats)) {
-      return "";
-    }
-    const routes = new Map((KB.categories[map.category].entry_routes || []).map((route) => {
+  static startingPoints(id, audience) {
+    const data = KB.categories[id];
+    const chain = data ? PrescriptionRules.chainLinks(id) : null;
+    const routes = new Map((data?.entry_routes || []).map((route) => {
       const found = /^\s*([A-Z][0-9]*)\s*:\s*(.*?)(?:→|->|$)/.exec(String(route));
-      return found ? [`Gate ${found[1]}`, found[2].trim()] : ["", ""];
+      return found ? [found[1], found[2].trim()] : ["", ""];
     }));
-    const entries = [...chain.keys()].filter((id) => id[5] === "A").map((id) => [id, PrescriptionRules.gateWords(map.category, id, map.audience) || routes.get(id)]).filter(([, words]) => words);
-    const drawn = new Set(map.threats.filter(Boolean).map((gate) => String(gate.id || "").trim()));
-    const count = entries.filter(([id]) => drawn.has(id)).length;
-    if (entries.length < 3 || (count && count < entries.length)) {
-      return "";
+    return [...(chain?.keys() || [])].filter((gate) => gate[5] === "A").sort((first, second) => first.localeCompare(second, "en", { numeric: true })).map((gate) => {
+      const short = gate.slice(5);
+      const own = data.structure?.words_by_audience?.[short];
+      // A gate the knowledge base drops for this audience is no starting point for it.
+      const words = own && audience in own ? own[audience] : PrescriptionRules.gateWords(id, gate, audience) || routes.get(short);
+      return { id: short, words: words || "" };
+    }).filter((point) => point.words);
+  }
+
+  /**
+   * What an agent needs to choose between a few worries: the note that says when another worry fits
+   * better, and the starting points for each audience.
+   *
+   * :param ids: Up to three category IDs.
+   * :return: {ok: true, worries} or {ok: false, reason}.
+   */
+  static compareWorries(ids) {
+    const wrong = ids.filter((id) => !KB.categories[id]);
+    if (wrong.length) {
+      return { ok: false, reason: `Not registered: ${wrong.join(", ")}. Use the ids from website_list_categories.` };
     }
-    return `${count ? "The map draws every starting point" : "The map draws no starting point"} of ${map.category}: ${entries.map(([id, words]) => `${id} (${words.slice(0, 110)})`).join("; ")}. Keep only the ones this worry describes, with their shields, and send the map again. If the worry names none of them, send it with all of them.`;
+    return { ok: true, worries: ids.map((id) => ({
+      id,
+      note: KB.categories[id].note || "",
+      starting_points: Object.fromEntries(Object.keys(PrescriptionRules.AUDIENCES).map((audience) => [audience, PrescriptionRules.startingPoints(id, audience)])),
+    })) };
+  }
+
+  /**
+   * The root cause in the knowledge base's words, kept to the chosen starting points: a charging car
+   * is not caused by arson (structure.stop_rule_by_entry).
+   *
+   * :param id: The category ID.
+   * :param entries: The chosen starting points, or an empty list for all.
+   * :return: The text.
+   */
+  static rootCause(id, entries) {
+    const { stop_rule: whole, stop_rule_by_entry: parts } = KB.categories[id].structure;
+    const texts = [...new Set(entries.map((entry) => parts?.[entry]))];
+    return !texts.length || texts.some((text) => !text) ? whole : `${texts.join("; ")} (cannot be controlled)`;
+  }
+
+  /**
+   * The situation the visitor faces, in the words of the gates the map draws. The knowledge base's
+   * own sentence describes one gate; a route that does not pass it gets its first gate's words.
+   *
+   * :param map: A linked map.
+   * :return: The text.
+   */
+  static startingSituation(map) {
+    const structure = KB.categories[map.category].structure;
+    const usual = (map.audience === "organization" && structure.start_threat_organization) || structure.start_threat;
+    const entries = map.threats.filter((gate) => gate.id[5] === "A");
+    const special = entries.map((gate) => structure.start_by_entry?.[gate.id.slice(5)]);
+    if (special.length && special.every(Boolean)) {
+      return special.join("; or ");
+    }
+    const marked = [...String(structure.threat_chain).matchAll(/([A-Z][0-9]*)\s*\(starting threat\)/g)].map((found) => `Gate ${found[1]}`);
+    const drawn = marked.filter((gate) => map.threats.some((item) => item.id === gate));
+    if (!marked.length || special.some(Boolean) || (drawn.length === marked.length && entries.every((gate) => gate.next_threats.some((id) => drawn.includes(id))))) {
+      return usual;
+    }
+    const first = [...new Set(entries.flatMap((gate) => gate.next_threats))];
+    const words = first.map((id) => map.threats.find((gate) => gate.id === id)?.description).filter(Boolean).map((text) => text.replace(/\s*\((?:starting|final) threat\)\s*$/i, ""));
+    const text = words.join("; or ");
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : usual;
+  }
+
+  /**
+   * Walk the knowledge base's chain from the chosen starting points to the end, leaving out the
+   * gates that do not happen to the audience or belong to another starting point
+   * (structure.gates_only_for).
+   *
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :param entries: The starting gates, such as ["Gate A1"].
+   * :return: [{id, words, next}], in order. A gate with an empty next is a final threat.
+   */
+  static route(id, audience, entries) {
+    const chain = PrescriptionRules.chainLinks(id);
+    const limits = KB.categories[id].structure.gates_only_for || {};
+    const points = new Map(PrescriptionRules.startingPoints(id, audience).map((point) => [`Gate ${point.id}`, point.words]));
+    const words = (gate) => points.get(gate) || PrescriptionRules.gateWords(id, gate, audience);
+    const open = (gate) => words(gate) && (!limits[gate.slice(5)] || limits[gate.slice(5)].some((entry) => entries.includes(`Gate ${entry}`)));
+    const found = new Map();
+    const waiting = [...entries];
+    while (waiting.length) {
+      const gate = waiting.shift();
+      if (!found.has(gate)) {
+        const next = (chain.get(gate) || []).filter(open);
+        found.set(gate, { id: gate, words: words(gate).replace(/\s*\((?:starting|final) threat\)\s*$/i, ""), next });
+        waiting.push(...next);
+      }
+    }
+    return [...found.values()].sort((first, second) => first.id.localeCompare(second.id, "en", { numeric: true }));
+  }
+
+  /**
+   * Build a registered worry's prescription from the knowledge base alone. The agent only chooses;
+   * every gate, link, shield and worst case comes from here, so the same choice always gives the
+   * same prescription and all of them can be checked without a model.
+   *
+   * :param choice: {category, audience, subject, protect, starting_points}. No starting points
+   *     means the worry names none: all are drawn.
+   * :return: {ok: true, map, starting_points} or {ok: false, reason}.
+   */
+  static assemble(choice) {
+    const id = String(choice?.category || "").trim();
+    const data = KB.categories[id];
+    if (!data) {
+      return { ok: false, reason: `"${id}" is not a registered worry. Use an id from website_list_categories, or website_show_prescription for a worry that is not registered.` };
+    }
+    const audience = choice.audience;
+    if (!PrescriptionRules.AUDIENCES[audience]) {
+      return { ok: false, reason: 'audience must be "individual" or "organization".' };
+    }
+    if (data.structure.audiences && !data.structure.audiences.includes(audience)) {
+      return { ok: false, reason: `${id} is for ${data.structure.audiences.join(" and ")} only. Check the audience; if it is right, use another category that fits, or "unregistered".` };
+    }
+    const points = PrescriptionRules.startingPoints(id, audience);
+    const asked = [...new Set((choice.starting_points || []).map((item) => /\bA[0-9]*\b/.exec(String(item))?.[0]).filter(Boolean))];
+    const wrong = asked.filter((item) => !points.some((point) => point.id === item));
+    if (wrong.length) {
+      return { ok: false, reason: `${id} has no starting point ${wrong.join(", ")} for an ${audience}. Choose from: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}.` };
+    }
+    const chosen = asked.length ? points.filter((point) => asked.includes(point.id)) : points;
+    const route = PrescriptionRules.route(id, audience, chosen.map((point) => `Gate ${point.id}`));
+    let map = PrescriptionRules.fixSubject({
+      category: id,
+      audience,
+      subject: String(choice.subject || ""),
+      protect: String(choice.protect || ""),
+      stop_rule: PrescriptionRules.rootCause(id, chosen.length === points.length ? [] : chosen.map((point) => point.id)),
+      start_threat: data.structure.start_threat,
+      threats: route.map((gate) => ({ id: gate.id, description: gate.words, is_final: !gate.next.length, next_threats: gate.next, shields: [] })),
+      worst_cases: route.filter((gate) => !gate.next.length).map((gate) => ({ description: `${gate.words} (via ${gate.id})`, shields: [] })),
+    });
+    // The visitor is always the subject, whatever the model wrote.
+    if (!/^(?:You|Your)\b/.test(map.subject)) {
+      map.subject = audience === "organization" ? "Your organization" : "You";
+    }
+    map = PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(map));
+    map.start_threat = PrescriptionRules.startingSituation(map);
+    const check = PrescriptionRules.check(map);
+    return check.ok ? { ok: true, map: PrescriptionRules.fillFromKb(map), starting_points: chosen.map((point) => point.id) } : check;
   }
 
   /**

@@ -16,6 +16,8 @@ class SiteActions {
    */
   static registerActions(actions) {
     actions.register(SiteActions.listCategoriesAction());
+    actions.register(SiteActions.compareWorriesAction());
+    actions.register(SiteActions.drawPrescriptionAction());
     actions.register(SiteActions.getCategoryAction());
     actions.register(SiteActions.getAxiomsAction());
     actions.register(SiteActions.getMapAction());
@@ -31,10 +33,60 @@ class SiteActions {
   static listCategoriesAction() {
     return {
       name: "list_categories",
-      description: "List the worries in the knowledge base: each category id with its keywords and starting points. Call it first for every new worry, to pick the category that fits, or to see that none fits.",
+      description: "List the worries in the knowledge base: each category id with its keywords and starting points. Call it first for every new worry, to pick the two or three that could fit, or to see that none does.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => PrescriptionRules.listCategories(),
+    };
+  }
+
+  /**
+   * The read that puts a few worries side by side, so the agent can choose between them.
+   *
+   * :return: The action definition.
+   */
+  static compareWorriesAction() {
+    return {
+      name: "compare_worries",
+      description: "Compare up to three registered worries: when another one fits better (note) and how each can begin (starting_points). Call it before website_draw_prescription.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["ids"],
+        properties: {
+          ids: { type: "array", minItems: 1, maxItems: 3, items: { type: "string" }, description: "Category ids from website_list_categories." },
+        },
+      },
+      execute: (args) => PrescriptionRules.compareWorries(args.ids),
+    };
+  }
+
+  /**
+   * The write that draws a registered worry's prescription. The agent only chooses; the page builds
+   * the gates, shields and worst cases from the knowledge base.
+   *
+   * :return: The action definition.
+   */
+  static drawPrescriptionAction() {
+    return {
+      name: "draw_prescription",
+      description: "Call it only when the visitor asks for a prescription or a change to it, for a registered worry. You only choose; the page builds it from the knowledge base. The result holds what your reply needs.",
+      effect: "write",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["category", "audience", "subject", "protect", "starting_points"],
+        properties: {
+          category: { type: "string", description: "The category id that fits best." },
+          audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
+          subject: { type: "string", maxLength: 200, description: "\"You\", \"Your mother\", \"Your company\". Never the threat." },
+          protect: { type: "string", maxLength: 200, description: "What is at risk, in a few words: \"your savings\"." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only those this worry describes, such as [\"A2\"]. [\"all\"] when it names none." },
+          other_worries: { type: "array", maxItems: 2, items: { type: "string" }, description: "The next closest ids, offered to the visitor." },
+        },
+      },
+      execute: (args) => App.page.drawRegistered(args),
     };
   }
 
@@ -46,7 +98,7 @@ class SiteActions {
   static getCategoryAction() {
     return {
       name: "get_category",
-      description: "Read one registered worry in full: STOP Rule, note (structure rules), starting points, the shields at each gate (key_shields) and the last lines of defence (worst_case_shields). Call it before building a map for a registered worry.",
+      description: "Read one registered worry in full, with its gates and shields. Use it as a model when you draft a map for a worry that is not registered.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -68,7 +120,7 @@ class SiteActions {
   static getAxiomsAction() {
     return {
       name: "get_axioms",
-      description: "Read the common axioms: what a STOP Rule may be, the gate structure, the shield rules and the integrity rules. Call it before building or reviewing a map, in the same reply as website_get_category.",
+      description: "Read the axioms: STOP Rule, gates, shields, integrity. Call it before drafting or reviewing a map for a worry that is not registered.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => PrescriptionRules.getAxioms(),
@@ -112,7 +164,7 @@ class SiteActions {
   }
 
   /**
-   * The write that draws a prescription map on the page.
+   * The write that draws a map the agent wrote itself, for a worry the knowledge base does not have.
    *
    * :return: The action definition.
    */
@@ -126,21 +178,20 @@ class SiteActions {
         actor: { type: "string", enum: PrescriptionRules.ACTORS },
         name: { type: "string", minLength: 1, maxLength: 400 },
         summary: { type: "string", minLength: 1, maxLength: 1000, description: "One sentence ending '..., which breaks the chain to Gate X.'" },
-        new: { type: "boolean", description: "Unregistered maps only: true for a shield that is not in the shield catalogue." },
-        catalogue: { type: "boolean", description: "Registered maps only: true for an extra shield from the shield catalogue that fits the worry but is not in the category. Name and type word for word; write your own summary." },
+        new: { type: "boolean", description: "true for a shield that is not in the shield catalogue." },
       },
     };
     const shields = { type: "array", maxItems: 8, items: shield };
     return {
       name: "show_prescription",
-      description: "Call it only when the visitor asks for a prescription or a change to it. Draw the map on the page, replacing any map there. The site checks the structure and the axioms it can check; if it refuses, fix every problem in result.reason and call it once more.",
+      description: "Call it only when the visitor asks for a prescription for a worry that is not registered: it draws the map you drafted. The site checks the structure and the axioms it can check; if it refuses, fix every problem in result.reason and call it once more.",
       effect: "write",
       inputSchema: {
         type: "object",
         additionalProperties: false,
         required: ["category", "audience", "subject", "protect", "stop_rule", "start_threat", "threats", "worst_cases"],
         properties: {
-          category: { type: "string", description: "Category id from website_list_categories, or unregistered when none fits." },
+          category: { type: "string", description: "unregistered" },
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group. Keep only shields whose actor fits." },
           subject: { type: "string", maxLength: 200, description: "The visitor: \"You\" or \"Your ...\" (Your company, Your agency). Never the threat or someone in the news." },
           protect: { type: "string", maxLength: 200 },
@@ -173,7 +224,8 @@ class SiteActions {
               required: ["description", "shields"],
               properties: {
                 description: { type: "string", maxLength: 300 },
-                shields: shields,
+                // The same shape as at a gate; spelled out once, as every model call carries the schema.
+                shields: { type: "array", maxItems: 8, items: { type: "object", required: ["name", "summary"], properties: { type: { type: "string" }, actor: { type: "string" }, name: { type: "string" }, summary: { type: "string" }, new: { type: "boolean" } } } },
               },
             },
           },

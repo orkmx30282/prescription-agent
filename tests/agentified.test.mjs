@@ -14,11 +14,14 @@ import { StubElement } from "./stub_element.mjs";
 import { StubOption } from "./stub_option.mjs";
 import { ScriptedModel } from "./scripted_model.mjs";
 import { MapFixtures } from "./map_fixtures.mjs";
+import { PrescriptionRules } from "../js/rules.js";
 
 const NETWORK_NAME = "prescription_map";
 // The read that returns the page state.
 const READ_ACTION = "get_map";
-const WRITE_ACTION = "show_prescription";
+// Draws a registered worry from the agent's choices; show_prescription draws a map the agent wrote.
+const WRITE_ACTION = "draw_prescription";
+const CHOICE = { category: "phone_scam", audience: "individual", subject: "You", protect: "Your savings", starting_points: ["A1", "A2"], other_worries: ["deepfake_scam"] };
 // The site has no irreversible action. This name stands for a partner site's action.
 const IRREVERSIBLE_ACTION = "submit_order";
 // The page's address in these tests. The DOM stand-in below uses it too: site.js gives
@@ -432,7 +435,7 @@ class AgentifiedSiteTest {
     const entry = await AgentifiedSiteTest.tool(loaded, ctx, WRITE_ACTION);
     const before = await AgentifiedSiteTest.readState(registry);
     AgentifiedSiteTest.clearFocus();
-    const receipt = await dispatchToolCall(ctx, entry, MapFixtures.phoneScam(), null, []);
+    const receipt = await dispatchToolCall(ctx, entry, structuredClone(CHOICE), null, []);
     assert.equal(receipt.status, "succeeded");
     assert.notEqual(receipt.result.ok, false, receipt.result.reason);
     // The visitor may be typing in the chat, so only the page's own handlers move focus.
@@ -440,7 +443,10 @@ class AgentifiedSiteTest {
     const after = await AgentifiedSiteTest.readState(registry);
     assert.notDeepEqual(after, before);
     assert.equal(after.version, before.version + 1);
-    assert.deepEqual(after.prescription, MapFixtures.phoneScam());
+    // The page builds the whole prescription from the knowledge base: the agent sent no gate and no shield.
+    assert.deepEqual(after.prescription, PrescriptionRules.assemble(CHOICE).map);
+    assert.deepEqual(after.choice, CHOICE);
+    assert.equal(receipt.result.gates.length, after.prescription.threats.length);
     assert.equal(document.getElementById("map-empty").hidden, true);
     assert.equal(document.getElementById("map-banner").hidden, true);
     assert.equal(document.getElementById("clear-map").hidden, false);
@@ -461,8 +467,8 @@ class AgentifiedSiteTest {
     assert.equal(document.getElementById("map-worst-heading").hidden, false);
     assert.equal(document.getElementById("map-worst").children.length, 1);
     // The schema lists no category ids (they would grow every call's size); the site check refuses an unknown one.
-    const refused = await dispatchToolCall(ctx, entry, {...MapFixtures.phoneScam(), category: "no-such-id"}, null, []);
-    assert.match(JSON.stringify(refused), /neither a registered worry/);
+    const refused = await dispatchToolCall(ctx, entry, {...CHOICE, category: "no-such-id"}, null, []);
+    assert.match(JSON.stringify(refused), /is not a registered worry/);
     assert.deepEqual(await AgentifiedSiteTest.readState(registry), after);
   }
 
@@ -659,10 +665,10 @@ class PageTest {
     const loaded = await AgentifiedSiteTest.load();
     const registry = await AgentifiedSiteTest.registry();
     const ctx = AgentifiedSiteTest.context(loaded, registry, new ScriptedModel([]), AgentifiedSiteTest.approve);
-    const entry = await AgentifiedSiteTest.tool(loaded, ctx, WRITE_ACTION);
+    const entry = await AgentifiedSiteTest.tool(loaded, ctx, "show_prescription");
     const before = await AgentifiedSiteTest.readState(registry);
     const page = document.snapshot();
-    const map = MapFixtures.phoneScam();
+    const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
     map.threats.find((gate) => gate.id === "Gate D1").next_threats = ["Gate D2"];
     const receipt = await dispatchToolCall(ctx, entry, map, null, []);
     assert.equal(receipt.status, "succeeded");
@@ -728,13 +734,42 @@ test("an unregistered map shows the warning", PageTest.testUnregisteredMapShowsW
 test("the page's own controls browse the knowledge base and clear the map", PageTest.testPageControls);
 
 /**
- * One whole turn as the paper's flow runs it here: the front agent reads the worry list,
- * the category and the axioms, asks axiom_reviewer, then draws the map.
+ * One whole turn for a registered worry: the front agent reads the worry list, compares the closest
+ * worries and chooses; the page builds the prescription.
+ */
+async function testWholeTurnRegistered() {
+  const loaded = await AgentifiedSiteTest.load();
+  const registry = await AgentifiedSiteTest.registry();
+  const model = new ScriptedModel([
+    { tool: "website_list_categories", arguments: {} },
+    { tool: "website_compare_worries", arguments: { ids: ["phone_scam", "deepfake_scam"] } },
+    { tool: "website_draw_prescription", arguments: CHOICE },
+    { text: "The prescription is drawn above. Root cause: scam networks." },
+  ]);
+  const ctx = AgentifiedSiteTest.context(loaded, registry, model, AgentifiedSiteTest.approve);
+  const result = await runAgent(ctx, ctx.frontMan, "A caller says he is from my bank.", null, []);
+  assert.equal(model.calls.length, 4);
+  const compared = model.toolResults(2).at(-1).result;
+  assert.deepEqual(compared.worries.map((worry) => worry.id), ["phone_scam", "deepfake_scam"]);
+  assert.ok(compared.worries[0].starting_points.individual.some((point) => point.id === "A1" && /bank/.test(point.words)));
+  const drawn = model.toolResults(3).at(-1).result;
+  assert.equal(drawn.ok, true);
+  // The result holds what the reply needs: root cause, shields by gate and worst cases.
+  assert.ok(drawn.root_cause && drawn.gates.some((gate) => gate.shields.length) && drawn.worst_cases.length);
+  assert.deepEqual((await AgentifiedSiteTest.readState(registry)).prescription, PrescriptionRules.assemble(CHOICE).map);
+  assert.match(result.text, /drawn above/);
+}
+
+test("a whole turn for a registered worry: list, compare, choose, draw", testWholeTurnRegistered);
+
+/**
+ * One whole turn for a worry that is not registered: the front agent drafts a map, asks
+ * axiom_reviewer, then draws it.
  */
 async function testWholeTurnWithReviewer() {
   const loaded = await AgentifiedSiteTest.load();
   const registry = await AgentifiedSiteTest.registry();
-  const map = MapFixtures.phoneScam();
+  const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
   const model = new ScriptedModel([
     { tool: "website_list_categories", arguments: {} },
     { tool: "website_get_category", arguments: { id: "phone_scam" } },
@@ -748,23 +783,21 @@ async function testWholeTurnWithReviewer() {
     { text: "The map is drawn above. Root cause: scam networks." },
   ]);
   const ctx = AgentifiedSiteTest.context(loaded, registry, model, AgentifiedSiteTest.approve);
-  const result = await runAgent(ctx, ctx.frontMan, "A caller says he is from my bank.", null, []);
+  const result = await runAgent(ctx, ctx.frontMan, "A worry the list does not have.", null, []);
   assert.equal(model.calls.length, 8);
   assert.ok(model.toolNames(0).includes("axiom_reviewer"), "The front agent is not offered axiom_reviewer.");
   // The reviewer gets the draft as its request, not the chat.
   assert.ok(JSON.stringify(model.calls[4].messages).includes("Gate D1"));
   assert.equal(model.toolResults(7).at(-1).result.ok, true);
-  assert.deepEqual(registry && (await AgentifiedSiteTest.readState(registry)).prescription, map);
+  assert.deepEqual((await AgentifiedSiteTest.readState(registry)).prescription, map);
   assert.match(result.text, /drawn above/);
 }
 
-test("a whole turn: read, review with axiom_reviewer, then draw", testWholeTurnWithReviewer);
+test("a whole turn for an unregistered worry: read, review with axiom_reviewer, then draw", testWholeTurnWithReviewer);
 
 test("after three refused drafts the site tells the agent to stop", async () => {
   const { App } = await import("../js/app.js");
-  const bad = MapFixtures.phoneScam();
-  // An empty stop_rule is filled from the knowledge base now, so a subject that is not the
-  // visitor makes the refused draft.
+  const bad = MapFixtures.asUnregistered(MapFixtures.phoneScam());
   bad.subject = "The scammers";
   App.page.refused = 0;
   assert.doesNotMatch(App.page.showPrescription(bad).reason, /Stop trying/);
@@ -774,15 +807,85 @@ test("after three refused drafts the site tells the agent to stop", async () => 
   assert.equal(App.page.refused, 0);
 });
 
-test("the question about starting points comes once and is not a refused draft", async () => {
+test("the visitor can change the starting points and the worry on the page, without a model", async () => {
   const { App } = await import("../js/app.js");
-  const entries = ["A1", "A2", "A3", "A4", "A5"].map((id) => ({ id: `Gate ${id}`, description: "x", next_threats: ["Gate B"], shields: [] }));
-  const draft = { category: "home_fire", audience: "individual", subject: "You", stop_rule: "x", start_threat: "y", threats: entries, worst_cases: [] };
+  App.page.drawRegistered({ category: "home_fire", audience: "individual", subject: "You", protect: "Your home", starting_points: ["A2"], other_worries: ["vehicle_fire", "no_such_worry", "workplace_fire"] });
+  const ids = () => App.page.prescription.threats.map((item) => item.id).filter((id) => id[5] === "A");
+  assert.deepEqual(ids(), ["Gate A2"]);
+  // A worry that does not exist or has no shields for this audience is not offered.
+  assert.deepEqual(App.page.choice.other_worries, ["vehicle_fire"]);
+  assert.equal(document.getElementById("map-choice").hidden, false);
+  const boxes = document.getElementById("map-choice-list").children.map((label) => label.children[0]);
+  assert.deepEqual(boxes.map((box) => box.checked), [false, true, false, false, false]);
+  const version = App.page.version;
+  boxes[0].checked = true;
+  boxes[0].dispatch("change");
+  assert.deepEqual(ids(), ["Gate A1", "Gate A2"]);
+  assert.equal(App.page.version, version + 1);
+  boxes[1].checked = false;
+  boxes[1].dispatch("change");
+  assert.deepEqual(ids(), ["Gate A1"]);
+  // The boxes are the same elements, so the keyboard focus stays where it was.
+  assert.equal(document.getElementById("map-choice-list").children[0].children[0], boxes[0]);
+  // The last one cannot be turned off.
+  boxes[0].checked = false;
+  boxes[0].dispatch("change");
+  assert.equal(boxes[0].checked, true);
+  assert.deepEqual(ids(), ["Gate A1"]);
+  assert.match(document.getElementById("map-choice-status").textContent, /At least one/);
+  // Another worry: all its starting points are drawn, and the visitor is asked to narrow them.
+  document.getElementById("map-choice-other-list").children[0].dispatch("click");
+  assert.equal(App.page.prescription.category, "vehicle_fire");
+  assert.deepEqual(ids(), ["Gate A1", "Gate A2", "Gate A3"]);
+  assert.match(document.getElementById("map-choice-hint").textContent, /Keep only the ones/);
+  // And back again.
+  assert.deepEqual(App.page.choice.other_worries, ["home_fire"]);
+});
+
+test("a registered worry sent as a whole map is built from the knowledge base all the same", async () => {
+  const { App } = await import("../js/app.js");
+  const map = MapFixtures.phoneScam();
+  map.threats[2].description = "The model's own words";
+  map.threats.length = 3;
+  map.worst_cases = [];
+  assert.equal(App.page.showPrescription(map).ok, true);
+  assert.deepEqual(App.page.prescription, PrescriptionRules.assemble({ ...CHOICE, subject: map.subject, protect: map.protect }).map);
+});
+
+test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.drawRegistered(structuredClone(CHOICE));
+  assert.equal(document.getElementById("map-choice").hidden, false);
+  App.page.showPrescription(MapFixtures.asUnregistered(MapFixtures.phoneScam()));
+  assert.equal(document.getElementById("map-choice").hidden, true);
+  App.page.drawRegistered(structuredClone(CHOICE));
+  App.page.clearPrescription();
+  assert.equal(document.getElementById("map-choice").hidden, true);
+  assert.equal(App.page.getState().choice, null);
+});
+
+test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", starting_points });
   const refused = App.page.refused;
-  const first = App.page.showPrescription(structuredClone(draft));
-  assert.equal(first.ok, false);
-  assert.match(first.reason, /Keep only the ones this worry describes/);
-  assert.equal(App.page.refused, refused);
-  // The same draft again means the worry names none of them: it is drawn.
-  assert.equal(App.page.showPrescription(structuredClone(draft)).ok, true);
+  for (const empty of [[], ["C2"]]) {
+    App.page.askedStart = "";
+    const asked = App.page.drawRegistered(choice(empty));
+    assert.equal(asked.ok, false);
+    assert.match(asked.reason, /A4 \(a child falls or is hurt while playing/);
+    assert.equal(App.page.prescription, null);
+    assert.equal(App.page.refused, refused);
+  }
+  // The answer is drawn; garbled words for the visitor become plain ones.
+  assert.equal(App.page.drawRegistered(choice(["A4"])).ok, true);
+  assert.deepEqual(App.page.choice.starting_points, ["A4"]);
+  assert.equal(App.page.prescription.subject, "Your organization");
+  // "all" is an answer, and a model that sends nothing twice still gets a prescription.
+  assert.equal(App.page.drawRegistered(choice(["all"])).ok, true);
+  assert.equal(App.page.choice.starting_points.length, 4);
+  assert.equal(App.page.drawRegistered(choice([])).ok, false);
+  assert.equal(App.page.drawRegistered(choice([])).ok, true);
+  // A worry with one start needs no question.
+  assert.equal(App.page.drawRegistered({ category: "building_equipment", audience: "organization", subject: "You", protect: "people", starting_points: [] }).ok, true);
 });
