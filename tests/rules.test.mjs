@@ -2,6 +2,7 @@
 // Run: node --test "tests/*.test.mjs"
 import assert from "node:assert/strict";
 import test from "node:test";
+import { KB } from "../js/kb-data.js";
 import { PrescriptionRules } from "../js/rules.js";
 import { registerActions as registerBridge } from "../bridge/bridge-actions.js";
 import { MapFixtures } from "./map_fixtures.mjs";
@@ -824,4 +825,59 @@ test("a worst case the model wrote twice in different words is shown once", () =
   assert.deepEqual(check, { ok: true });
   assert.deepEqual(tidy.worst_cases.map((worst) => worst.description.match(/Gate G[12]/)[0]), ["Gate G1", "Gate G2"]);
   assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 2]);
+});
+
+/**
+ * Draw a registered worry from the knowledge base with chosen starting points.
+ *
+ * :param id: The category ID.
+ * :param audience: "individual" or "organization".
+ * :param entries: The starting points, such as ["Gate A4"].
+ * :return: The tidied map.
+ */
+function withEntries(id, audience, entries) {
+  const draft = { category: id, audience, subject: "Your company", stop_rule: "x", start_threat: "y",
+    threats: entries.map((entry) => ({ id: entry, description: PrescriptionRules.gateWords(id, entry, audience) || entry, next_threats: [], shields: [] })),
+    worst_cases: [] };
+  const map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(PrescriptionRules.completeChain(PrescriptionRules.addEntryGates(draft)))));
+  return PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(PrescriptionRules.dedupeShields(map)));
+}
+
+test("insurance for a war or an earthquake stays out when a delivery company's systems fail", () => {
+  const names = (map) => [...map.threats, ...map.worst_cases].flatMap((item) => item.shields || []).map((shield) => shield.name).join("\n");
+  const outage = names(withEntries("business_disaster", "organization", ["Gate A4"]));
+  assert.match(outage, /Contingent \(dependent\) business interruption/);
+  assert.doesNotMatch(outage, /Political risk|natural-hazard cover|Parametric|disaster recovery loans/);
+  const quake = names(withEntries("business_disaster", "organization", ["Gate A1"]));
+  assert.match(quake, /natural-hazard cover/);
+  assert.match(quake, /Parametric/);
+  assert.doesNotMatch(quake, /Political risk|Contingent/);
+  assert.match(names(withEntries("business_disaster", "organization", ["Gate A5"])), /Political risk/);
+});
+
+test("a shield that belongs to another starting point is taken out when the model copies it", () => {
+  const map = withEntries("business_disaster", "organization", ["Gate A4"]);
+  const name = Object.keys(KB.categories.business_disaster.structure.only_for).find((item) => item.startsWith("Political risk"));
+  map.worst_cases[0].shields.push({ name, summary: "x" });
+  assert.ok(!JSON.stringify(PrescriptionRules.dropOffRoute(map)).includes("Political risk"));
+});
+
+test("every shield named in only_for exists, and so do its starting points", () => {
+  for (const [id, data] of Object.entries(KB.categories)) {
+    for (const [name, entries] of Object.entries(data.structure?.only_for || {})) {
+      assert.ok(PrescriptionRules.knownShields(id).has(name), `${id}: ${name}`);
+      for (const entry of entries) {
+        assert.ok(PrescriptionRules.chainLinks(id).has(`Gate ${entry}`), `${id}: ${entry}`);
+      }
+    }
+  }
+});
+
+test("the page asks which starting points fit only when all of three or more are drawn, or none", () => {
+  const map = (id, entries) => ({ category: id, audience: "individual", threats: [...entries, "B"].map((gate) => ({ id: `Gate ${gate}` })) });
+  assert.match(PrescriptionRules.entryQuestion(map("home_fire", ["A1", "A2", "A3", "A4", "A5"])), /every starting point of home_fire.*Gate A2/);
+  assert.match(PrescriptionRules.entryQuestion(map("home_fire", [])), /no starting point/);
+  assert.equal(PrescriptionRules.entryQuestion(map("home_fire", ["A1"])), "");
+  assert.equal(PrescriptionRules.entryQuestion(map("romance_fraud", ["A"])), "");
+  assert.equal(PrescriptionRules.entryQuestion({ category: "unregistered", threats: [] }), "");
 });

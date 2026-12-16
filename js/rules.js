@@ -385,6 +385,46 @@ export class PrescriptionRules {
   }
 
   /**
+   * Whether a shield belongs only to starting points the map does not draw, such as war insurance
+   * when the worry is a delivery company's outage (structure.only_for).
+   *
+   * :param map: The prescription map.
+   * :param name: The shield's name.
+   * :return: True when the shield has no place on this map.
+   */
+  static otherEntry(map, name) {
+    const entries = KB.categories[map?.category]?.structure?.only_for?.[String(name ?? "").trim()];
+    const drawn = new Set((Array.isArray(map?.threats) ? map.threats : []).filter(Boolean).map((gate) => String(gate.id || "").trim()));
+    return Boolean(entries) && !entries.some((id) => drawn.has(`Gate ${id}`));
+  }
+
+  /**
+   * Ask once which starting points the worry describes, when the model drew every one of three or
+   * more, or none. Smaller models copy them all, and a question about a charging car then came
+   * back with frying pans and lightning.
+   *
+   * :param map: The prescription map.
+   * :return: The question for the model, or "" when there is nothing to ask.
+   */
+  static entryQuestion(map) {
+    const chain = KB.categories[map?.category] ? PrescriptionRules.chainLinks(map.category) : null;
+    if (!chain || !Array.isArray(map.threats)) {
+      return "";
+    }
+    const routes = new Map((KB.categories[map.category].entry_routes || []).map((route) => {
+      const found = /^\s*([A-Z][0-9]*)\s*:\s*(.*?)(?:→|->|$)/.exec(String(route));
+      return found ? [`Gate ${found[1]}`, found[2].trim()] : ["", ""];
+    }));
+    const entries = [...chain.keys()].filter((id) => id[5] === "A").map((id) => [id, PrescriptionRules.gateWords(map.category, id, map.audience) || routes.get(id)]).filter(([, words]) => words);
+    const drawn = new Set(map.threats.filter(Boolean).map((gate) => String(gate.id || "").trim()));
+    const count = entries.filter(([id]) => drawn.has(id)).length;
+    if (entries.length < 3 || (count && count < entries.length)) {
+      return "";
+    }
+    return `${count ? "The map draws every starting point" : "The map draws no starting point"} of ${map.category}: ${entries.map(([id, words]) => `${id} (${words.slice(0, 110)})`).join("; ")}. Keep only the ones this worry describes, with their shields, and send the map again. If the worry names none of them, send it with all of them.`;
+  }
+
+  /**
    * Take out knowledge-base shields that protect only gates the map does not draw. The check
    * asks for exactly this ("leave this shield out if the worry does not take that route"), and
    * smaller models often keep such a shield after leaving its gate out.
@@ -404,6 +444,9 @@ export class PrescriptionRules {
       const match = all.find((item) => PrescriptionRules.shieldTargets(item).some((id) => drawn.has(id))) || all[0];
       if (!match) {
         return true;
+      }
+      if (PrescriptionRules.otherEntry(copy, match.name)) {
+        return false;
       }
       const named = PrescriptionRules.shieldTargets(match).filter((id) => id !== where);
       return !(named.length && !named.some((id) => drawn.has(id)));
@@ -694,7 +737,7 @@ export class PrescriptionRules {
       if (matches[0].actor && !fits.includes(matches[0].actor)) {
         continue;
       }
-      if (matches.every((item) => offRoute(item))) {
+      if (matches.every((item) => offRoute(item)) || PrescriptionRules.otherEntry(map, name)) {
         continue;
       }
       // The same shield may sit at two entry gates: add it at the first one the map draws, once.
@@ -1533,7 +1576,7 @@ export class PrescriptionRules {
           continue;
         }
         const home = matches[0].at;
-        if (matches.every((item) => offRoute(item))) {
+        if (matches.every((item) => offRoute(item)) || PrescriptionRules.otherEntry(map, name)) {
           continue;
         }
         const there = home === "worst" ? inWorst : used.get(home);

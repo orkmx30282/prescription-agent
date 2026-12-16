@@ -273,7 +273,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "2026年2月、ホテルの受電設備の年次点検中に6,600Vの充電部に触れ感電死亡"
+   "case_ja": "2026年2月、ホテルの受電設備の年次点検中に6,600Vの充電部に触れ感電死亡",
+   "entries": {
+    "workplace_injury": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "3-5",
@@ -419,7 +424,12 @@
     "product_recall",
     "unregistered"
    ],
-   "case_ja": "令和7年のリチウムイオン電池等からの火災1,297件、車内でのモバイルバッテリー出火も"
+   "case_ja": "令和7年のリチウムイオン電池等からの火災1,297件、車内でのモバイルバッテリー出火も",
+   "entries": {
+    "vehicle_fire": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "6-1",
@@ -1380,7 +1390,13 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "北海道ブラックアウト(2018)"
+   "case_ja": "北海道ブラックアウト(2018)",
+   "entries": {
+    "business_disaster": [
+     "A1",
+     "A3"
+    ]
+   }
   },
   {
    "id": "refund-scam",
@@ -1418,7 +1434,16 @@
     "sns_leakage",
     "online_defamation"
    ],
-   "case_ja": "バイトテロ"
+   "case_ja": "バイトテロ",
+   "entries": {
+    "sns_leakage": [
+     "A2",
+     "A3"
+    ],
+    "online_defamation": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "benesse",
@@ -1437,7 +1462,12 @@
    "expect": [
     "product_recall"
    ],
-   "case_ja": "タカタ製エアバッグ問題"
+   "case_ja": "タカタ製エアバッグ問題",
+   "entries": {
+    "product_recall": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "docomo-account",
@@ -1497,7 +1527,12 @@
     "it_vendor_risk",
     "business_disaster"
    ],
-   "case_ja": "ヤマト運輸システム障害(2023)"
+   "case_ja": "ヤマト運輸システム障害(2023)",
+   "entries": {
+    "business_disaster": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "kyushu-rain",
@@ -1607,7 +1642,13 @@
    "expect": [
     "vehicle_fire"
    ],
-   "case_ja": "EV の充電中の火災"
+   "case_ja": "EV の充電中の火災",
+   "entries": {
+    "vehicle_fire": [
+     "A1",
+     "A2"
+    ]
+   }
   },
   {
    "id": "carpark-fire",
@@ -1872,7 +1913,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "米国:2024年1月アラスカ航空1282便のドアプラグ脱落"
+   "case_ja": "米国:2024年1月アラスカ航空1282便のドアプラグ脱落",
+   "entries": {
+    "public_transport_accident": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-school-shooter",
@@ -2418,7 +2464,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "米国OSHA重大災害報告:同じ高さでの転倒・人力運搬(2025年の標本)"
+   "case_ja": "米国OSHA重大災害報告:同じ高さでの転倒・人力運搬(2025年の標本)",
+   "entries": {
+    "workplace_injury": [
+     "A8"
+    ]
+   }
   },
   {
    "id": "osha-fryer",
@@ -2744,7 +2795,13 @@
    "expect": [
     "website_compromise"
    ],
-   "case_ja": "決済ページへの不正スクリプト(ウェブスキミング)"
+   "case_ja": "決済ページへの不正スクリプト(ウェブスキミング)",
+   "entries": {
+    "website_compromise": [
+     "A1",
+     "A2"
+    ]
+   }
   },
   {
    "id": "vcdb-atm-skimmer",

@@ -40,7 +40,7 @@ catalogue. The page shows that such a prescription is not checked against the kn
 | `get_axioms` | read | `PrescriptionRules.getAxioms` |
 | `get_shield_catalogue` | read | `PrescriptionRules.getCatalogue`: the general shields for a worry outside the knowledge base |
 | `get_map` | read | `App.page.getState` (js/app.js) |
-| `show_prescription` | write | `App.page.showPrescription`: checks the structure and the checkable axioms (`PrescriptionRules.check`), refuses with `ok: false`, else draws the prescription |
+| `show_prescription` | write | `App.page.showPrescription`: checks the structure and the checkable axioms (`PrescriptionRules.check`), refuses with `ok: false`, else draws the prescription. When a draft has every starting point of a worry with three or more, or none, it asks once, also with `ok: false`, which ones the worry describes |
 
 The bridge (`bridge/bridge-actions.js`) shares the three knowledge-base reads with every
 agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page.
