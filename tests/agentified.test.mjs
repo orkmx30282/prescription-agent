@@ -773,3 +773,16 @@ test("after three refused drafts the site tells the agent to stop", async () => 
   assert.equal(App.page.showPrescription(MapFixtures.phoneScam()).ok, true);
   assert.equal(App.page.refused, 0);
 });
+
+test("the question about starting points comes once and is not a refused draft", async () => {
+  const { App } = await import("../js/app.js");
+  const entries = ["A1", "A2", "A3", "A4", "A5"].map((id) => ({ id: `Gate ${id}`, description: "x", next_threats: ["Gate B"], shields: [] }));
+  const draft = { category: "home_fire", audience: "individual", subject: "You", stop_rule: "x", start_threat: "y", threats: entries, worst_cases: [] };
+  const refused = App.page.refused;
+  const first = App.page.showPrescription(structuredClone(draft));
+  assert.equal(first.ok, false);
+  assert.match(first.reason, /Keep only the ones this worry describes/);
+  assert.equal(App.page.refused, refused);
+  // The same draft again means the worry names none of them: it is drawn.
+  assert.equal(App.page.showPrescription(structuredClone(draft)).ok, true);
+});

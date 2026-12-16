@@ -197,6 +197,7 @@ function usage(trace) {
 async function runOne(text) {
   App.page.clearPrescription();
   App.page.refused = 0;
+  App.page.askedEntries = "";
   lastRefusal = "";
   refusedTotal = 0;
   refusals = [];
@@ -233,6 +234,7 @@ async function runOne(text) {
 function replayOne(saved) {
   App.page.clearPrescription();
   App.page.refused = 0;
+  App.page.askedEntries = "";
   lastRefusal = "";
   refusedTotal = 0;
   refusals = [];
@@ -259,7 +261,14 @@ function judge(item, run) {
   if (!drawn) return ["fail", `no map drawn${run.refused ? ` (${run.refused} drafts refused)` : ""}${run.why ? `; last refusal: ${run.why.slice(0, 300)}` : ""}`];
   const faults = MapQuality.problems(run.map);
   const sound = (text) => (faults.length ? ["fail", `${text}, but ${faults.join("; ")}`] : ["pass", text]);
+  if (item.expect === "unregistered" && drawn !== "unregistered") return ["fail", `drew ${drawn}, expected unregistered`];
   if (item.expect === "unregistered") return sound(`drew ${drawn}`);
+  // Starting points that have nothing to do with the worry make a prescription hard to read.
+  const wanted = item.entries?.[drawn];
+  if (wanted) {
+    const off = run.map.threats.map((gate) => gate.id.slice(5)).filter((id) => id[0] === "A" && !wanted.includes(id));
+    if (off.length) faults.push(`starting points the worry does not describe: ${off.join(", ")}`);
+  }
   if (run.map.audience && run.map.audience !== item.audience) return ["fail", `drew for ${run.map.audience}, expected ${item.audience}`];
   return item.expect.includes(drawn) ? sound(`drew ${drawn}`) : ["fail", `drew ${drawn}, expected ${item.expect.join(" or ")}`];
 }
@@ -322,6 +331,8 @@ if (!resume) {
 }
 let savedDrafts = [];
 if (replay) {
+  // Nobody is there to answer which starting points the worry describes.
+  App.page.askEntries = false;
   const named = process.argv[process.argv.indexOf("--replay") + 1];
   const file = named && !named.startsWith("--") ? named : draftsFile;
   try {

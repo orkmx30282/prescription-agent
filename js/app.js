@@ -27,6 +27,8 @@ export class App {
     this.prescription = null;
     this.version = 0;
     this.refused = 0;
+    this.askEntries = true;
+    this.askedEntries = "";
     this.browsing = "";
     for (const entry of PrescriptionRules.listCategories().categories) {
       this.select.append(new Option(App.label(entry.id), entry.id));
@@ -223,6 +225,12 @@ export class App {
     // Smaller models often write a placeholder shield such as "[]", leave out the links between
     // gates, put a worst-case shield at a gate, keep shields for gates they left out and copy
     // shields meant for the other audience; tidy these from the knowledge base.
+    const question = this.askEntries ? PrescriptionRules.entryQuestion(PrescriptionRules.fixGateIds(map)) : "";
+    if (question && this.askedEntries !== map.category) {
+      // Asked once for each worry, and not counted as a refused draft.
+      this.askedEntries = map.category;
+      return { ok: false, reason: question };
+    }
     map = PrescriptionRules.dropOrgOnlyGates(PrescriptionRules.dropOtherAudience(PrescriptionRules.dropUnknownShields(PrescriptionRules.dropPlaceholders(PrescriptionRules.restoreKbNames(PrescriptionRules.knownGateIds(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map))))))));
     map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(PrescriptionRules.completeChain(PrescriptionRules.addEntryGates(map)))));
     map = PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(PrescriptionRules.dedupeShields(map)));
@@ -235,6 +243,7 @@ export class App {
       return check;
     }
     this.refused = 0;
+    this.askedEntries = "";
     this.prescription = PrescriptionRules.fillFromKb(map);
     this.version += 1;
     this.renderMap();

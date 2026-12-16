@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (what does not belong to the worry)
+- Found by reading the second ten judged cases: nothing was broken in the nine that passed, but four prescriptions held things the worry did not ask about.
+- structure.only_for names shields that fit only certain starting points. business_disaster: natural-hazard insurance, disaster loans and parametric insurance stay with disasters, political risk insurance with wars. The page leaves them out elsewhere.
+- business_disaster: Gate A4 also covers a delivery company and a system failure. New worst-case shield: contingent (dependent) business interruption insurance, with its limit (many policies need physical damage or a security failure at the supplier).
+- home_fire: an electric car charging at home is vehicle_fire; the note and one keyword say so. workplace_injury: an organization's own plant breaking up and hitting people outside is unregistered.
+
 ## 2026-12-16 (all 93 categories read through)
 - Every prescription was drawn from the knowledge base without a model and read to the end, after ten judged cases passed although three had faults.
 - Words for the right audience: structure.words_by_audience gives a gate its own words for an individual or an organization, or drops it for one of them (ransomware, account_takeover, impersonation_combined, sns_investment_fraud, industrial_major_accident, public_transport_accident, environmental_pollution, product_recall, payment_outage, fake_demand_notice). The page uses these words whatever the model wrote, and refuses a category that has no shields for the audience.

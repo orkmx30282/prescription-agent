@@ -73,7 +73,7 @@ export class MapQuality {
         const targets = R.shieldTargets(copy);
         return (!copy.actor || fits.includes(copy.actor)) && (copy.at === "worst" || drawn.has(copy.at)) && (!targets.length || targets.some((id) => drawn.has(id)));
       });
-      if (wanted && !placed.has(name)) {
+      if (wanted && !placed.has(name) && !R.otherEntry(map, name)) {
         lost.push(name.slice(0, 50));
       }
     }
