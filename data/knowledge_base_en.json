@@ -113,7 +113,24 @@
     "stop_rule": "The existence and activity of attackers and criminal groups who send scam emails (an external factor that cannot be controlled)",
     "vulnerability_chain": "STOP Rule → Gate A (a scam email is sent) → Gate B (the scam email arrives = starting threat)",
     "start_threat": "A scam email arrives",
-    "threat_chain": "Starting threat (Gate B) → Gate C1 (clicks the fake-site URL) or Gate C2 (opens the attachment) → D/E/F/G series"
+    "threat_chain": "A → B (starting threat) → C1 → D1 → E1 → F1 → G1 / C2 → D21 → E21 → F21 / D22 → E22 → F22 → G22 / D23 → E23 → F231 → G231 / F232",
+    "gates_without_shields": {
+     "F21": {
+      "organization": "loss of trust in the organization"
+     },
+     "F232": "the PC stays unusable",
+     "G1": {
+      "individual": "personal bankruptcy",
+      "organization": "business bankruptcy"
+     },
+     "G22": {
+      "individual": "personal bankruptcy",
+      "organization": "business bankruptcy"
+     },
+     "G231": {
+      "organization": "loss of trust in the organization"
+     }
+    }
    },
    "key_shields": {
     "Gate A: a scam email is sent": [
@@ -228,7 +245,15 @@
     "stop_rule": "The existence and activity of attackers and criminal groups who send scam texts (an external factor that cannot be controlled)",
     "vulnerability_chain": "STOP Rule → Gate A (a scam text is sent) → Gate B (the scam text arrives = starting threat)",
     "start_threat": "A scam text arrives",
-    "threat_chain": "B → C (taps the link) → D1 (enters details) / D2 (installs an app) → E → F"
+    "threat_chain": "A → B (starting threat) → C → D1 → E1 → F1 / D2 → E2 → F2",
+    "gates_without_shields": {
+     "F1": "the money is lost",
+     "F2": "carrier billing is misused and scam texts go out to contacts"
+    },
+    "final_gates": [
+     "F1",
+     "F2"
+    ]
    },
    "key_shields": {
     "Gate A: a scam text is sent": [
@@ -290,7 +315,10 @@
     "stop_rule": "(1) Attackers send impersonation email or texts (2) attackers make impersonation calls (neither can be controlled)",
     "vulnerability_chain": "STOP Rule 1 → Gate A1 (impersonation email/text arrives) / STOP Rule 2 → Gate A2 (impersonation call comes in)",
     "start_threat": "Receiving an impersonation email or text, or an impersonation call",
-    "threat_chain": "A1→B1, A2→B2 → Gate C (converge) → D → E"
+    "threat_chain": "A1 → B1; A2 → B2; B1 / B2 → C → D → E",
+    "gates_without_shields": {
+     "E": "the person loses their savings"
+    }
    },
    "key_shields": {
     "Gate A1: an impersonation email or text arrives": [
@@ -398,7 +426,12 @@
    ],
    "last_checked": "2026-12-15 18:30",
    "structure": {
-    "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)"
+    "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)",
+    "threat_chain": "A1 / A2 / A3 → B → C → D1 / D2 → E",
+    "start_threat": "A scam call comes in",
+    "gates_without_shields": {
+     "E": "the money is moved on and cannot be recovered"
+    }
    }
   },
   "service_breach": {
@@ -423,7 +456,19 @@
     "stop_rule": "Attackers break into the servers of a service the person uses and steal the IDs, passwords, card details or identity-document data stored there",
     "start_threat": "Attackers try to use the stolen information to misuse the person's accounts, cards or identity",
     "vulnerability_chain": "STOP Rule → Gate A1 / Gate A2 → Gates B1/B2/B3/B4 → C1 → D1, C2, C3 → D3, C4",
-    "threat_chain": "A1 → B1 / B2 / B3 / B4; A2 → B1 / B2; B1 → C1 → D1; B2 → C2; B3 → C3 → D3; B4 → C4"
+    "threat_chain": "A1 → B1 / B2 / B3 / B4; A2 → B1 / B2; B1 → C1 → D1; B2 → C2; B3 → C3 → D3; B4 → C4",
+    "gates_without_shields": {
+     "C2": "unauthorized charges are billed to the person",
+     "C4": "the person's own refund or benefits are held up, or they must prove the claim was not theirs",
+     "D1": "money in linked bank accounts or stored balances is drained",
+     "D3": "the person's credit record is damaged and they cannot borrow"
+    },
+    "final_gates": [
+     "C2",
+     "C4",
+     "D1",
+     "D3"
+    ]
    },
    "note": "[Subject] An individual (a user of the service). Shields are only those the individual can set up, sign up for or register; the company's own measures are not shields. [STOP Rule] 'Attackers break into the servers of a service the person uses and steal the IDs, passwords, card details or identity-document data stored there'. An individual cannot control the company's systems, so the intrusion and theft are the STOP Rule (common axiom: harm starting under someone else's control). [Structure] Two parallel starting points under the one STOP Rule. A1 (attackers try to use the stolen information directly) → B1 (unauthorized login) / B2 (card misuse) / B3 (new credit or contracts opened in the person's name) / B4 (a tax refund or government benefits, such as unemployment or Social Security, claimed in the person's name). A2 (attackers send fake apology or compensation emails or texts to the leaked contact details, luring the person to a fake site) → B1 (login with the ID/password entered there) / B2 (misuse of card details entered there). A1 and A2 are parallel and must never list each other in next_threats; B1, B2, B3 and B4 are parallel too and must never link to each other. Even if no card or identity data leaked, consider A2 when contact details leaked. Do not include gates that assume data not in the leak. B1 → C1 (purchases, transfers or points misused) → D1 (money in linked bank accounts or stored balances is drained). B2 → C2 (unauthorized charges are billed to the person). B3 → C3 (lenders demand repayment of debts taken out in the person's name) → D3 (the person's credit record is damaged and they cannot borrow). B4 → C4 (the person's own refund or benefits are held up, or they must prove the claim was not theirs). Gate B4 stays empty. The final threats are D1, C2, D3 and C4. A credit freeze does not stop benefit claims: state unemployment claims in a stolen name have no lock the person can set; the reply says to report them to the state agency and IdentityTheft.gov (an action, not a shield). [Reports] Contacting the police, consumer agencies or the company is not a shield.",
    "entry_routes": [
@@ -497,7 +542,7 @@
    ],
    "stop_rule_type": "multi",
    "max_depth": "G",
-   "note": "[STOP Rule (most important)] The STOP Rule is 'the existence and activity of ransomware attackers and criminal groups'. Never use 'insufficient defenses' as the STOP Rule. It is multi-type because attackers use several independent intrusion methods; each A gate's STOP Rule is a variation of 'attackers who ...'. Researchers who discover and publish a vulnerability may be included in the STOP Rule wording (e.g. 'researchers who disclosed X and attackers who exploit it'). [Placement] Shields go at the gate where they start working and break the chain to the next gate. FIDO2/passkeys and MFA go at B1 (credentials stolen) or A2 (login attempted), not at C1 (after a successful login). At C1 place ITDR. SOAR (detect and isolate automatically) goes at D2 (lateral movement). [Structure] A1 (exploiting public servers or network devices) → C2 (remote-control foothold), A2 (brute force or stolen credentials on RDP and other remote access) → C1 (unauthorized login), A3 (malicious email) → B1 (credentials stolen on a phishing site) or B2 (attachment runs). B1 → C1, B2 → C2, C1 → D1 (privilege escalation), C2 → D2 (lateral movement), D1 → E1 (confidential data exfiltrated), D2 → E1 or E2 (data encrypted). E1 and E2 → F (ransom demand). F is extortion using stolen data, encryption or both. F → G1 (the stolen data is published on a leak site and trust in the organization is lost) / G2 (operations stay down for a long period and the business cannot continue). The final threats are G1 and G2. [One threat per gate] Do not combine escalation, lateral movement, exfiltration, encryption and extortion. [E2 backups] Software-only WORM can be disabled by a stolen admin account; use hardware WORM or cloud Object Lock in a separate account, plus a logically air-gapped vault that works without anyone disconnecting media. [Reports] Reporting to regulators or the police (e.g. state breach laws, the UK ICO, the OAIC) is not a shield. [Placement rule applied to this category] A shield that prevents a gate's own threat sits at the gate before it: application and script control at A3 (they stop B2), egress filtering at B2 (stops C2), PAM and Credential Guard at C1 (stop D1), segmentation and LAPS at C2 (stop D2), DLP, data minimization and egress allow-listing at D1 (stop E1), encryption stopping at D2 (stops E2). If the worry names data stolen through a targeted email with no encryption or ransom demand, use phishing (or data_leak_org for staff mistakes); ransomware is for encryption or extortion.",
+   "note": "[STOP Rule (most important)] The STOP Rule is 'the existence and activity of ransomware attackers and criminal groups'. Never use 'insufficient defenses' as the STOP Rule. It is multi-type because attackers use several independent intrusion methods; each A gate's STOP Rule is a variation of 'attackers who ...'. Researchers who discover and publish a vulnerability may be included in the STOP Rule wording (e.g. 'researchers who disclosed X and attackers who exploit it'). [Placement] Shields go at the gate where they start working and break the chain to the next gate. FIDO2/passkeys and MFA go at B1 (credentials stolen) or A2 (login attempted), not at C1 (after a successful login). At C1 place ITDR. SOAR (detect and isolate automatically) goes at D2 (lateral movement). [Structure] A1 (exploiting public servers or network devices) → C2 (remote-control foothold), A2 (brute force or stolen credentials on RDP and other remote access) → C1 (unauthorized login), A3 (malicious email) → B1 (credentials stolen on a phishing site) or B2 (attachment runs). B1 → C1, B2 → C2, C1 → D1 (privilege escalation), C2 → D2 (lateral movement), D1 → E1 (confidential data exfiltrated), D2 → E1 or E2 (data encrypted). E1 and E2 → F (ransom demand). F is extortion using stolen data, encryption or both. F → G1 (the stolen data is published on a leak site and trust in the organization is lost) / G2 (operations stay down for a long period and the business cannot continue). The final threats are G1 and G2. [One threat per gate] Do not combine escalation, lateral movement, exfiltration, encryption and extortion. [E2 backups] Backups do not stop the ransom demand (F) or a leak (G1); they keep the stoppage from lasting (G2). Software-only WORM can be disabled by a stolen admin account; use hardware WORM or cloud Object Lock in a separate account, plus a logically air-gapped vault that works without anyone disconnecting media. [Reports] Reporting to regulators or the police (e.g. state breach laws, the UK ICO, the OAIC) is not a shield. [Placement rule applied to this category] A shield that prevents a gate's own threat sits at the gate before it: application and script control at A3 (they stop B2), egress filtering at B2 (stops C2), PAM and Credential Guard at C1 (stop D1), segmentation and LAPS at C2 (stop D2), DLP, data minimization and egress allow-listing at D1 (stop E1), encryption stopping at D2 (stops E2). If the worry names data stolen through a targeted email with no encryption or ransom demand, use phishing (or data_leak_org for staff mistakes); ransomware is for encryption or extortion.",
    "entry_routes": [
     "A1: exploiting software vulnerabilities in public servers or network devices (web servers, VPN appliances, etc.) → C2 (remote-control foothold)",
     "A2: brute force or stolen credentials against RDP and other remote access → C1 (unauthorized login)",
@@ -560,8 +605,8 @@
      "[Defense][Organization] Encryption of stored data: Confidential data is stored encrypted, so stolen copies cannot be read or used as leverage, which breaks the chain to extortion (Gate F)."
     ],
     "Gate E2: data is encrypted": [
-     "[Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so backups survive even a fully compromised admin account, which breaks the chain to Gate F.",
-     "[Recovery][Organization] Logically air-gapped backup vault (e.g. AWS Backup logically air-gapped vault, Cohesity FortKnox, Rubrik Cloud Vault): Backups are copied automatically to an isolated vault that production credentials cannot reach or delete, which breaks the chain to Gate F.",
+     "[Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so backups survive even a fully compromised admin account, which breaks the chain to Gate G2. Limit: it does not stop the ransom demand or the publication of data that was already stolen.",
+     "[Recovery][Organization] Logically air-gapped backup vault (e.g. AWS Backup logically air-gapped vault, Cohesity FortKnox, Rubrik Cloud Vault): Backups are copied automatically to an isolated vault that production credentials cannot reach or delete, which breaks the chain to Gate G2. Limit: it does not stop the ransom demand or the publication of data that was already stolen.",
      "[Recovery][Individual] OneDrive file restore: OneDrive keeps earlier versions of files, and Microsoft 365 Personal and Family subscribers can roll the whole OneDrive back to any point in the last 30 days, so encrypted files are restored without paying, which breaks the chain to Gate G2."
     ],
     "Gate F: a ransom is demanded, using stolen data, encryption or both": [
@@ -573,9 +618,24 @@
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-13 11:30",
+   "last_checked": "2026-12-16 20:00",
    "structure": {
-    "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)"
+    "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)",
+    "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F → G1 / G2; B2 → C2 → D2 → E1 / E2 → F",
+    "start_threat": "Attackers try to break into the network or device",
+    "gates_without_shields": {
+     "G1": {
+      "organization": "the stolen data is published on a leak site and trust in the organization is lost"
+     },
+     "G2": {
+      "organization": "operations stay down for a long period and the business cannot continue",
+      "individual": "the files cannot be recovered and the device stays unusable"
+     }
+    },
+    "final_gates": [
+     "G1",
+     "G2"
+    ]
    }
   },
   "bec_fraud": {
@@ -634,7 +694,12 @@
    ],
    "last_checked": "2026-12-13 16:00",
    "structure": {
-    "stop_rule": "The existence and organization of BEC criminal groups (cannot be controlled)"
+    "stop_rule": "The existence and organization of BEC criminal groups (cannot be controlled)",
+    "threat_chain": "A → B → C → D → E → F → G1 / G2 → H",
+    "start_threat": "Attackers collect the executives' details",
+    "final_gates": [
+     "H"
+    ]
    }
   },
   "romance_fraud": {
@@ -674,7 +739,12 @@
    ],
    "last_checked": "2026-12-15 18:30",
    "structure": {
-    "stop_rule": "The existence and organization of scam groups who use fake profiles (cannot be controlled)"
+    "stop_rule": "The existence and organization of scam groups who use fake profiles (cannot be controlled)",
+    "threat_chain": "A → B → C → D → E",
+    "start_threat": "Someone with a fake profile makes contact",
+    "gates_without_shields": {
+     "E": "the savings are lost"
+    }
    }
   },
   "sns_investment_fraud": {
@@ -722,7 +792,13 @@
    "structure": {
     "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)",
     "start_threat": "The person is drawn in and moved to a messaging group or a fake trading app",
-    "threat_chain": "A → B (starting threat) → C → D → E"
+    "threat_chain": "A → B (starting threat) → C → D → E",
+    "gates_without_shields": {
+     "E": "the person keeps paying and loses their savings"
+    },
+    "final_gates": [
+     "E"
+    ]
    }
   },
   "money_mule": {
@@ -761,7 +837,9 @@
    ],
    "last_checked": "2026-12-13 11:30",
    "structure": {
-    "stop_rule": "Criminal groups that recruit money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled)"
+    "stop_rule": "Criminal groups that recruit money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled)",
+    "threat_chain": "A → B → C → D → E",
+    "start_threat": "A fake 'easy money' job ad is seen"
    }
   },
   "sns_leakage": {
@@ -825,7 +903,15 @@
    ],
    "last_checked": "2026-12-13 11:30",
    "structure": {
-    "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)"
+    "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)",
+    "threat_chain": "A1 / A2 / A3 → B → C1 → D1 / C2 → D2",
+    "start_threat": "Work or personal information appears on social media",
+    "gates_without_shields": {
+     "D1": {
+      "organization": "the organization faces regulatory action and damages"
+     },
+     "D2": "stalking, impersonation or extortion follows"
+    }
    }
   },
   "car_theft": {
@@ -876,19 +962,20 @@
      "[Detection][Individual] Hidden GPS tracker with its own battery that alerts the owner's phone the moment the car moves (UK: Thatcham-approved trackers; US/Australia: a GPS tracker with its own battery and a monitoring subscription): The owner and the police learn of the theft at once and can follow the car before it is broken up or shipped, which breaks the chain to Gate C. Limit: theft gangs often take the car into a walled yard and break it up within a day, and may block the signal or find and remove the tracker, so only an immediate alert gives time to act. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] VIN etching on windows and parts marking: Marked parts are harder to sell, which reduces the value of breaking the car up and breaks the chain to Gate C."
     ],
-    "Gate C: the car or its parts are broken up, resold or shipped abroad": [
-     "[Recovery][Individual] Comprehensive car insurance (theft cover): The insurer pays the car's value after a theft, which breaks the chain to a permanent financial loss (Gate D)."
-    ]
+    "Gate C: the car or its parts are broken up, resold or shipped abroad": []
    },
    "worst_case_shields": [
     "[Recovery][Individual] Comprehensive insurance claim (total loss): The insurer pays the car's value so a replacement can be bought.",
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy."
    ],
-   "last_checked": "2026-12-13 16:00",
+   "last_checked": "2026-12-16 20:00",
    "structure": {
     "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)",
     "start_threat": "The car is driven or carried away",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C; A4 → C"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C; A4 → C",
+    "final_gates": [
+     "C"
+    ]
    }
   },
   "stalker": {
@@ -914,7 +1001,8 @@
    "note": "Single type. Following, tracking and unwanted contact stay here, including by an ex-partner. For violence or control within a relationship or a household (hitting, threats at home, control of money or the phone), or violence by an ex-partner after separating, use domestic_abuse. The perpetrator's stalking is the STOP Rule. Place physical and technical detection upstream. A (location is tracked) → B1 (home or workplace identified) / B2 (contact and threats) → C (routines learned) → D (physical or psychological harm). Trackers are also hidden in gifts: a stuffed toy or a present sent as a fake prize or through family (Mito, 2025: a tag in a toy sent to the victim's parents' home in a theme park's name led the offender to her flat). Phone alerts find Bluetooth tags only, not GPS trackers that use the mobile network. In the reply, say that unexpected gifts and prizes, including ones sent to family, can hide trackers, and name the ways to check: a manual scan for Bluetooth tags (the phone's tracker scan or a scanning app); an RF detector, which only catches a GPS tracker while it is transmitting, so one that reports every few minutes or hours can be missed; feeling the seams, or having the item X-rayed or opened, which is the surest way because a GPS tracker needs a board, a SIM card, an antenna and a battery; and talking to the police, who can check the item. These are actions, not shields.",
    "structure": {
     "stop_rule": "The perpetrator starts stalking (cannot be controlled)",
-    "start_threat": "Being followed repeatedly"
+    "start_threat": "Being followed repeatedly",
+    "threat_chain": "A → B1 / B2 → C → D"
    },
    "key_shields": {
     "Gate A: the person's location is tracked": [
@@ -1002,7 +1090,8 @@
    "last_checked": "2026-12-13 16:00",
    "structure": {
     "stop_rule": "People who seek to harm children, in public places and online, and AI chatbots and companion apps that produce sexual or violent content for children (cannot be controlled)",
-    "threat_chain": "A1 / A2 → B → C → D; A3 → D"
+    "threat_chain": "A1 / A2 → B → C → D; A3 → D",
+    "start_threat": "the child is lured or persuaded"
    }
   },
   "bullying": {
@@ -1049,7 +1138,9 @@
    ],
    "last_checked": "2026-12-13 16:00",
    "structure": {
-    "stop_rule": "The existence of the bullies and their continued attacks (cannot be controlled)"
+    "stop_rule": "The existence of the bullies and their continued attacks (cannot be controlled)",
+    "threat_chain": "A → B → C → D → E",
+    "start_threat": "Bullies pick and isolate the child"
    }
   },
   "child_social_media": {
@@ -1080,7 +1171,15 @@
    "structure": {
     "stop_rule": "Apps built to keep people scrolling, together with children's still-developing self-control (cannot be controlled)",
     "start_threat": "The child uses social media for hours and late at night",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2",
+    "gates_without_shields": {
+     "C1": "sleep, schoolwork and daily life break down",
+     "C2": "the child spends money in apps and games"
+    },
+    "final_gates": [
+     "C1",
+     "C2"
+    ]
    },
    "key_shields": {
     "Gate A1: the child gets social media apps or accounts with no limits set": [
@@ -1155,7 +1254,11 @@
    "structure": {
     "stop_rule": "Burglars and organized gangs who plan and carry out break-ins and robberies at homes (cannot be controlled)",
     "start_threat": "The intruders get in",
-    "threat_chain": "A → B → C (starting threat) → D1 → E1 / D2 → E2"
+    "threat_chain": "A → B → C (starting threat) → D1 → E1 / D2 → E2",
+    "final_gates": [
+     "E1",
+     "E2"
+    ]
    }
   },
   "doorstep_scam": {
@@ -1201,7 +1304,12 @@
    ],
    "last_checked": "2026-12-13 16:00",
    "structure": {
-    "stop_rule": "Rogue traders who use fake inspections or urgent repairs to push expensive contracts (cannot be controlled)"
+    "stop_rule": "Rogue traders who use fake inspections or urgent repairs to push expensive contracts (cannot be controlled)",
+    "threat_chain": "A → B → C → D1 / D2 → E",
+    "start_threat": "A rogue trader knocks on the door or calls",
+    "gates_without_shields": {
+     "E": "the money cannot be recovered"
+    }
    }
   },
   "financial_elderly": {
@@ -1243,7 +1351,15 @@
    ],
    "last_checked": "2026-11-28",
    "structure": {
-    "stop_rule": "Inflation and illness (cannot be controlled)"
+    "stop_rule": "Inflation and illness (cannot be controlled)",
+    "threat_chain": "A1 → B1 → C → D; A2 → C",
+    "start_threat": "Living costs rise or illness strikes",
+    "gates_without_shields": {
+     "D": "the person cannot pay for living or care costs and falls into debt"
+    },
+    "final_gates": [
+     "D"
+    ]
    }
   },
   "animal_disease": {
@@ -1291,7 +1407,9 @@
    ],
    "last_checked": "2026-12-13 16:00",
    "structure": {
-    "stop_rule": "The existence of animal disease viruses in wild birds, wild animals and the environment (cannot be controlled)"
+    "stop_rule": "The existence of animal disease viruses in wild birds, wild animals and the environment (cannot be controlled)",
+    "threat_chain": "A → B1 / B2 / B3 → C → D",
+    "start_threat": "Wild birds bring the virus to the area"
    }
   },
   "bear_damage": {
@@ -1329,7 +1447,9 @@
    ],
    "last_checked": "2026-12-13 11:30",
    "structure": {
-    "stop_rule": "The existence and activity of bears near homes and sites (cannot be controlled)"
+    "stop_rule": "The existence and activity of bears near homes and sites (cannot be controlled)",
+    "threat_chain": "A → B → C",
+    "start_threat": "Bears are drawn into the neighborhood"
    }
   },
   "natural_disaster": {
@@ -1347,7 +1467,8 @@
    "structure": {
     "stop_rule": "A tsunami occurs (earthquake, volcanic eruption, undersea landslide; cannot be controlled)",
     "start_threat": "A tsunami is generated and a tsunami warning is issued for the coast",
-    "vulnerability_chain": "STOP Rule → Gate A1 (waves overtop seawalls) / Gate A2 (water surges up rivers) → Gate B (water reaches homes) → Gate C (residents killed or injured)"
+    "vulnerability_chain": "STOP Rule → Gate A1 (waves overtop seawalls) / Gate A2 (water surges up rivers) → Gate B (water reaches homes) → Gate C (residents killed or injured)",
+    "threat_chain": "A1 / A2 → B → C"
    },
    "key_shields": {
     "Gate A1: waves overtop seawalls": [
@@ -1395,7 +1516,8 @@
    "structure": {
     "stop_rule": "A hurricane, cyclone, tornado or severe storm (including hail) forms and makes landfall (cannot be controlled)",
     "start_threat": "A major storm approaches and wind warnings are issued",
-    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach the residents) → Gate B (residents are not safe when the wind arrives) → Gate C1 (buildings are damaged) → Gate D1 (people are injured by debris or collapse); Gate B → Gate C2 (the power is cut for a long time) → Gate D2 (the home gets dangerously cold or people are poisoned by carbon monoxide)"
+    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach the residents) → Gate B (residents are not safe when the wind arrives) → Gate C1 (buildings are damaged) → Gate D1 (people are injured by debris or collapse); Gate B → Gate C2 (the power is cut for a long time) → Gate D2 (the home gets dangerously cold or people are poisoned by carbon monoxide)",
+    "threat_chain": "A → B → C1 → D1 / C2 → D2"
    },
    "key_shields": {
     "Gate A: the storm approaches and warnings do not reach residents": [
@@ -1445,7 +1567,14 @@
    "structure": {
     "stop_rule": "Heavy rain, a storm surge or a river flood occurs (cannot be controlled)",
     "start_threat": "Rain intensifies and the risk of flooding and landslides rises sharply",
-    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach residents) → Gate B (residents cannot start evacuating) → Gate C (flood or landslide reaches people) → Gate D (people are trapped in flooded buildings) → Gate E (people drown or are injured)"
+    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach residents) → Gate B (residents cannot start evacuating) → Gate C (flood or landslide reaches people) → Gate D (people are trapped in flooded buildings) → Gate E (people drown or are injured)",
+    "threat_chain": "A → B → C → D → E",
+    "gates_without_shields": {
+     "E": "people drown or are injured"
+    },
+    "final_gates": [
+     "E"
+    ]
    },
    "key_shields": {
     "Gate A: flood and landslide warnings do not reach residents": [
@@ -1497,7 +1626,15 @@
    "structure": {
     "stop_rule": "Slopes loosened by heavy rain, snowmelt or earthquakes, and earth or fill that others have piled up on the slope above (cannot be controlled)",
     "start_threat": "The slope above the home gives way",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "death or lasting injury",
+     "D2": "the household loses its home and cannot afford to rebuild"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: heavy rain or snowmelt soaks the slope above the home (including earth or fill that others piled up on it)": [
@@ -1540,7 +1677,8 @@
    "structure": {
     "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "A strong earthquake causes widespread damage, falling objects and utility outages",
-    "vulnerability_chain": "STOP Rule → Gate A1 (building damage) / Gate A2 (falling furniture and objects) → Gate B; Gate A3 (utilities stop) → Gate C"
+    "vulnerability_chain": "STOP Rule → Gate A1 (building damage) / Gate A2 (falling furniture and objects) → Gate B; Gate A3 (utilities stop) → Gate C",
+    "threat_chain": "A1 / A2 → B → C; A3 → C"
    },
    "key_shields": {
     "Gate A1: shaking damages the building": [
@@ -1583,7 +1721,11 @@
    "structure": {
     "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "A strong earthquake collapses buildings with weak seismic resistance",
-    "vulnerability_chain": "STOP Rule → Gate A (collapse) → Gate B (trapped) → Gate C1 (fire) / Gate C2 (rescue delayed) → Gate D"
+    "vulnerability_chain": "STOP Rule → Gate A (collapse) → Gate B (trapped) → Gate C1 (fire) / Gate C2 (rescue delayed) → Gate D",
+    "threat_chain": "A → B → C1 / C2 → D",
+    "gates_without_shields": {
+     "D": "the trapped people die or are left with lasting injury"
+    }
    },
    "key_shields": {
     "Gate A: a building with weak seismic resistance collapses": [
@@ -1624,7 +1766,8 @@
    "structure": {
     "stop_rule": "Fires break out because of an earthquake (cannot be controlled)",
     "start_threat": "After an earthquake, fires break out from gas leaks, damaged wiring and heaters",
-    "vulnerability_chain": "STOP Rule → Gate A1 / A2 / A3 → Gate B (fire spreads)"
+    "vulnerability_chain": "STOP Rule → Gate A1 / A2 / A3 → Gate B (fire spreads)",
+    "threat_chain": "A1 / A2 / A3 → B"
    },
    "key_shields": {
     "Gate A1: leaking gas ignites": [
@@ -1669,7 +1812,8 @@
    "structure": {
     "stop_rule": "A very large earthquake occurs (cannot be controlled)",
     "start_threat": "A very large earthquake causes strong shaking, a tsunami and fires at the same time",
-    "vulnerability_chain": "STOP Rule → Gate A1 (shaking) / Gate A2 (tsunami) / Gate A3 (fire) → Gate B (life after the quake is threatened)"
+    "vulnerability_chain": "STOP Rule → Gate A1 (shaking) / Gate A2 (tsunami) / Gate A3 (fire) → Gate B (life after the quake is threatened)",
+    "threat_chain": "A1 / A2 / A3 → B"
    },
    "key_shields": {
     "Gate A1: strong shaking damages buildings, utilities and people": [
@@ -1921,7 +2065,14 @@
    "structure": {
     "stop_rule": "Heavy rain, snow or a storm occurs (cannot be controlled)",
     "start_threat": "The person is stranded away from home with no way back",
-    "threat_chain": "A1 / A2 → B (starting threat) → C / C2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C / C2",
+    "gates_without_shields": {
+     "C": "stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt"
+    },
+    "final_gates": [
+     "C",
+     "C2"
+    ]
    },
    "key_shields": {
     "Gate A1: heavy rain, snow or a storm suspends the train or bus line the person relies on": [
@@ -1977,7 +2128,14 @@
    "structure": {
     "stop_rule": "Scam groups set up and run fake online shops and promote them through ads and search results (cannot be controlled)",
     "start_threat": "The person opens a fake online shop",
-    "threat_chain": "A → B → C1 / C2"
+    "threat_chain": "A → B → C1 / C2",
+    "gates_without_shields": {
+     "C1": "the goods never arrive and the money is lost"
+    },
+    "final_gates": [
+     "C1",
+     "C2"
+    ]
    },
    "key_shields": {
     "Gate A: a fake online shop appears in ads or search results and the person opens it": [
@@ -2022,7 +2180,10 @@
    "structure": {
     "stop_rule": "Dishonest online sellers lure people into recurring payments with 'free trial' offers and make cancelling difficult (cannot be controlled)",
     "start_threat": "The person signs up without realising it is a recurring subscription",
-    "threat_chain": "A → B (starting threat) → C"
+    "threat_chain": "A → B (starting threat) → C",
+    "final_gates": [
+     "C"
+    ]
    },
    "key_shields": {
     "Gate A: dishonest sellers run ads for free or heavily discounted trials on social media or the web": [
@@ -2075,7 +2236,15 @@
    "structure": {
     "stop_rule": "(1) Criminals who collect leaked or guessed usernames and passwords and try them on many sites; (2) criminals who impersonate the person to the mobile carrier to take over the phone number (both cannot be controlled)",
     "start_threat": "The attacker signs in to the person's account",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2 / C3 → D3 / C4 → D4 → E4 (organizations)"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2 / C3 → D3 / C4 → D4 → E4 (organizations)",
+    "gates_without_shields": {
+     "D1": "the account and its data, such as mail, photos, contacts and pages, are lost for good",
+     "D2": "the person loses the money",
+     "D3": "friends and family are defrauded and trust is damaged",
+     "E4": {
+      "organization": "attackers steal and encrypt data and demand a ransom"
+     }
+    }
    },
    "key_shields": {
     "Gate A1: attackers try a password leaked from another service or guessed (credential stuffing)": [
@@ -2158,7 +2327,18 @@
    "structure": {
     "stop_rule": "Criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled)",
     "start_threat": "The malware runs on the device",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": {
+      "individual": "accounts are taken over and money is stolen",
+      "organization": "attackers enter the organization's systems"
+     },
+     "D2": "private information is exposed, or the device is used in attacks on others"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: attackers hide malware in fake downloads, cracked software, malicious ads and fake update prompts on computers": [
@@ -2248,7 +2428,16 @@
    "structure": {
     "stop_rule": "The limits of any staff member (a mistyped address, a lost bag, a wrong setting), insiders who mean to take or look at data, defects hidden in software, and public generative AI services that may keep and reuse what is typed in (cannot be controlled)",
     "start_threat": "Personal or confidential data reaches people who should not have it",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 / A9 / A10 / A11 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 / A9 / A10 / A11 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "C": "the data is read, used or published",
+     "D": {
+      "organization": "the people in the data are harmed, and the organization faces regulators, damages and lost trust"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: an email, a file or a fax is sent to the wrong recipient": [
@@ -2340,7 +2529,19 @@
    "structure": {
     "stop_rule": "Attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled)",
     "start_threat": "Attackers are inside the organization's systems",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C → D1 / D2"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C → D1 / D2",
+    "gates_without_shields": {
+     "D1": {
+      "organization": "the organization bears recovery costs and lost business"
+     },
+     "D2": {
+      "organization": "the vendor pays damages or a settlement to its customer"
+     }
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network)": [
@@ -2406,7 +2607,10 @@
     "stop_rule": "(1) Attackers who feed AI agents hidden instructions; (2) AI models whose fast-growing abilities and goals are not fully understood, even by their makers (neither can be controlled)",
     "vulnerability_chain": "STOP Rule 1 → Gate A1 (hidden instructions reach the agent) / STOP Rule 2 → Gate A2 (the model acts on its own beyond its task)",
     "start_threat": "The AI acts outside its intended purpose",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C",
+    "final_gates": [
+     "C"
+    ]
    },
    "key_shields": {
     "Gate A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection)": [
@@ -2458,7 +2662,13 @@
    "structure": {
     "stop_rule": "Criminals who clone a person's voice or face with AI from clips posted online and use it to impersonate them (cannot be controlled)",
     "start_threat": "A call, video call or voice message in a relative's cloned voice or face arrives, claiming an emergency",
-    "threat_chain": "A → B (starting threat) → C → D → E"
+    "threat_chain": "A → B (starting threat) → C → D → E",
+    "gates_without_shields": {
+     "E": "the money is moved on and cannot be recovered"
+    },
+    "final_gates": [
+     "E"
+    ]
    },
    "key_shields": {
     "Gate A: attackers collect voice and video clips of a relative or friend from public posts": [
@@ -2529,7 +2739,11 @@
    "structure": {
     "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, gas that leaks from pipes, hoses, appliances or a broken gas main, and lightning",
     "start_threat": "A fire starts and spreads in the home",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "death or serious injury",
+     "D2": "the household loses its home and cannot afford to rebuild"
+    }
    },
    "key_shields": {
     "Gate A1: wiring, an appliance or a charging battery, a home battery or a rooftop solar system develops a fault (arcing or overheating)": [
@@ -2605,7 +2819,18 @@
    "structure": {
     "stop_rule": "Faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled)",
     "start_threat": "The vehicle is on fire",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "death or lasting injury",
+     "D2": {
+      "individual": "the loss of the vehicle is not paid for",
+      "organization": "operations stop: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle": [
@@ -2661,7 +2886,18 @@
    "structure": {
     "stop_rule": "Heavy rain, river floods, storm surges and typhoons or hurricanes (cannot be controlled)",
     "start_threat": "The vehicle is flooded",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "death or lasting injury",
+     "D2": {
+      "individual": "the household must bear the cost of replacing the vehicle",
+      "organization": "vehicles and stock are lost and operations stop: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot)": [
@@ -2729,7 +2965,11 @@
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "death or lasting disability",
+     "D2": "the household is ruined by compensation claims"
+    }
    },
    "key_shields": {
     "Gate A1: another vehicle enters the person's path": [
@@ -2799,7 +3039,15 @@
    "structure": {
     "stop_rule": "Bicycle thieves, from opportunists to groups that resell or export stolen bikes and batteries (cannot be controlled)",
     "start_threat": "The lock is cut or the bike is lifted away",
-    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2"
+    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2",
+    "gates_without_shields": {
+     "C2": "the bike cannot be used until the stolen parts are replaced",
+     "D1": "the bike is never recovered"
+    },
+    "final_gates": [
+     "C2",
+     "D1"
+    ]
    },
    "key_shields": {
     "Gate A1: thieves pick out a bike parked at a station, shop, school or workplace": [
@@ -2873,7 +3121,19 @@
    "structure": {
     "stop_rule": "Hazards built into an ordinary home: deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be removed entirely)",
     "start_threat": "A person goes under the water in the bath",
-    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 / A5 → B3 / A6 → B4"
+    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 / A5 → B3 / A6 → B4",
+    "gates_without_shields": {
+     "B3": "a child falls from a window or balcony",
+     "B4": "a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent",
+     "D1": "drowning: death or lasting injury",
+     "D2": "serious injury or lasting disability"
+    },
+    "final_gates": [
+     "B3",
+     "B4",
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: the changing room and bathroom are cold and the bath is deep and hot": [
@@ -2956,7 +3216,17 @@
    "structure": {
     "stop_rule": "Thieves who snatch bags and phones, pick pockets, take unattended belongings or drug drinks to rob people (cannot be controlled); a phone or wallet can also be dropped or left behind",
     "start_threat": "The phone, wallet or bag is in someone else's hands",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2 / C3"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2 / C3",
+    "gates_without_shields": {
+     "C3": "the phone is wiped and resold, and photos and data kept only on it are gone",
+     "D1": "money is taken and accounts are lost",
+     "D2": "the money is spent"
+    },
+    "final_gates": [
+     "C3",
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket": [
@@ -3034,7 +3304,17 @@
    "structure": {
     "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports and key suppliers stopped by strikes or cyberattacks, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 → C2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 → C2",
+    "gates_without_shields": {
+     "C1": "staff or visitors are hurt",
+     "E": {
+      "organization": "the organization cannot recover: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "E"
+    ]
    },
    "key_shields": {
     "Gate A1: strong shaking from an earthquake hits the site": [
@@ -3113,7 +3393,17 @@
    "structure": {
     "stop_rule": "Hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction)",
     "start_threat": "A company vehicle is in a collision or overturns",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "people are killed or seriously injured, staff or others",
+     "D": {
+      "organization": "contracts and licences are lost: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: other road users, road works or weather put a company vehicle in danger": [
@@ -3174,7 +3464,17 @@
    "structure": {
     "stop_rule": "Fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled)",
     "start_threat": "A fire starts and grows in the building",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "staff, customers, patients or pupils are trapped by smoke and flames",
+     "D": {
+      "organization": "operations stop and the organization cannot recover: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery": [
@@ -3234,7 +3534,17 @@
    "structure": {
     "stop_rule": "Hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely)",
     "start_threat": "A fire, explosion or toxic cloud breaks out of the plant or storage site",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "D": {
+      "individual": "the household bears the cost of repairing or leaving the home",
+      "organization": "lasting losses: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination)": [
@@ -3314,7 +3624,17 @@
    "structure": {
     "stop_rule": "The hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely",
     "start_threat": "A worker, customer or visitor falls, is caught, struck, shocked or exposed",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "the worker is killed or permanently disabled",
+     "D": {
+      "organization": "contracts are lost and the organization cannot recover: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
@@ -3394,7 +3714,17 @@
    "structure": {
     "stop_rule": "The hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely",
     "start_threat": "A patient is harmed in care",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "the patient dies or is left with lasting harm",
+     "D": {
+      "organization": "the organization cannot recover: closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: the wrong drug, dose or patient at the moment medication is prescribed or given": [
@@ -3452,7 +3782,17 @@
    "structure": {
     "stop_rule": "Germs and toxins carried in by people, food and water (cannot be controlled)",
     "start_threat": "An outbreak among staff, residents or customers",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "people fall seriously ill, and vulnerable residents or patients may die",
+     "D": {
+      "organization": "customers and trust are lost and the organization cannot recover: closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors": [
@@ -3501,7 +3841,17 @@
    "structure": {
     "stop_rule": "Thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled)",
     "start_threat": "Goods, cash or equipment are stolen",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "staff are hurt confronting thieves",
+     "D": {
+      "organization": "the business can no longer cover its losses: closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: shoplifters, including organized gangs, take goods while the shop is open": [
@@ -3553,7 +3903,15 @@
    "structure": {
     "stop_rule": "Attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled)",
     "start_threat": "The website, app or systems are unavailable",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "customers leave and penalties mount: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: attackers flood the website, app or network with traffic (DDoS)": [
@@ -3616,7 +3974,16 @@
    "structure": {
     "stop_rule": "People who post false or abusive claims, spread rumours or impersonate others online (cannot be controlled)",
     "start_threat": "The posts spread and are seen widely",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "individual": "lasting damage to reputation, work and relationships",
+      "organization": "lasting harm to the business: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: someone posts false or abusive claims about the person or organization on social media, review sites or forums": [
@@ -3674,7 +4041,16 @@
    "structure": {
     "stop_rule": "Scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents, and trafficking groups that lure people abroad with fake jobs and hold them in scam compounds (cannot be controlled)",
     "start_threat": "The person signs up and is asked to pay or to hand over ID and bank details",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C3 → D3"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C3 → D3",
+    "gates_without_shields": {
+     "D1": "the money is lost, sometimes with a loan taken out to pay",
+     "D2": "accounts and loans are opened in the person's name, or the person is drawn into moving money",
+     "D3": "lasting harm, injury or death"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews)": [
@@ -3728,7 +4104,15 @@
    "structure": {
     "stop_rule": "Insiders who abuse the trust and access their job gives them (cannot be controlled)",
     "start_threat": "Money is diverted from the organization",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the organization cannot cover the losses and loses the trust of funders and customers: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a trusted employee or manager who controls payments sets up fake suppliers, changes payee bank details or adds ghost staff to payroll": [
@@ -3773,7 +4157,18 @@
    "structure": {
     "stop_rule": "Failures in carriers' networks, and damage to cables and base stations from disasters and accidents (cannot be controlled)",
     "start_threat": "Mobile phones or the internet stop working",
-    "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "a person cannot call for help in an emergency",
+     "D": {
+      "individual": "losses mount",
+      "organization": "losses mount and customers are lost"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A: a carrier's network fails, or cables and base stations are cut by a disaster or accident": [
@@ -3815,7 +4210,18 @@
    "structure": {
     "stop_rule": "Volcanic eruptions (cannot be controlled)",
     "start_threat": "Ash covers roofs, roads, power lines and machines",
-    "threat_chain": "A1 → B (starting threat) → C1 / C2 → D; A2 → C1"
+    "threat_chain": "A1 → B (starting threat) → C1 / C2 → D; A2 → C1",
+    "gates_without_shields": {
+     "C1": "people are hurt by collapsing roofs or ash",
+     "D": {
+      "individual": "the home cannot be repaired or rebuilt for a long time",
+      "organization": "lasting losses: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A2: people are near the crater when it erupts (ballistic rocks, pyroclastic flows, volcanic gas)": [
@@ -3866,7 +4272,18 @@
    "structure": {
     "stop_rule": "Extreme heat, cold, snow and drought (cannot be controlled)",
     "start_threat": "The home or site cannot be kept at a safe temperature or keeps running",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "people are harmed: an older person alone in a hot room, or someone hurt clearing snow from a roof",
+     "D": {
+      "individual": "the home cannot be repaired or rebuilt for a long time",
+      "organization": "lasting losses: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a heat wave": [
@@ -3914,7 +4331,18 @@
    "structure": {
     "stop_rule": "Wildfires driven by heat, wind and dry vegetation (cannot be controlled)",
     "start_threat": "Embers and flames reach the home or site",
-    "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "people are trapped",
+     "D": {
+      "individual": "the home cannot be rebuilt for a long time",
+      "organization": "lasting losses: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A: a wildfire driven by heat, wind and dry vegetation (started by lightning, power lines or people) approaches": [
@@ -3968,7 +4396,17 @@
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "passengers or others are killed or injured",
+     "D": {
+      "organization": "the operator cannot recover: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: trains: a person or vehicle on the track or at a level crossing, a fall from the platform, or a signal passed at danger": [
@@ -4013,7 +4451,18 @@
    "structure": {
     "stop_rule": "Accidents at nuclear power plants and facilities (cannot be controlled by residents or nearby organizations)",
     "start_threat": "Radioactive material spreads over the area",
-    "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "people are exposed",
+     "D": {
+      "individual": "the family cannot return home or rebuild its life for a long time",
+      "organization": "lasting losses: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate B: radioactive material spreads over the area (starting threat)": [
@@ -4056,7 +4505,18 @@
    "structure": {
     "stop_rule": "Pollutants in water, air and soil that people cannot control (old pipes, other people's emissions, natural radon) and leaks that can happen at any site",
     "start_threat": "People are exposed to the pollutant",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "B": "people are exposed to the pollutant",
+     "C1": "people's health is harmed over time",
+     "D": {
+      "organization": "the organization cannot cover the costs: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: drinking water is contaminated (lead pipes, PFAS, bacteria, chemicals)": [
@@ -4106,7 +4566,15 @@
    "structure": {
     "stop_rule": "People who commit sexual offences (cannot be controlled)",
     "start_threat": "A sexual offence happens",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the organization is held liable and loses trust"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: offenders in crowded trains and public places (groping, hidden cameras, upskirting)": [
@@ -4154,7 +4622,19 @@
    "structure": {
     "stop_rule": "Outages at banks, card networks, payment apps and exchanges (cannot be controlled)",
     "start_threat": "Payments, withdrawals or trades cannot be made",
-    "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": {
+      "individual": "the person cannot pay for essentials"
+     },
+     "D": {
+      "individual": "losses and penalties mount",
+      "organization": "customers are lost and contracts are breached"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate B: payments, withdrawals or trades cannot be made (starting threat)": [
@@ -4200,7 +4680,17 @@
    "structure": {
     "stop_rule": "Defects in design, manufacturing, materials and software that slip past checks (cannot be removed entirely)",
     "start_threat": "A defective product is in use",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "someone is injured, or a fire starts",
+     "D": {
+      "organization": "the organization cannot cover the costs: business bankruptcy or closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a defect in design, manufacturing or materials gets past checks into products on the market": [
@@ -4255,7 +4745,16 @@
    "structure": {
     "stop_rule": "People who abuse or attack staff (cannot be controlled)",
     "start_threat": "Staff are threatened or attacked",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "B": "staff are threatened or attacked",
+     "C1": "staff are injured or traumatized",
+     "D": "services cannot be kept up: a site closes or a route stops"
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff": [
@@ -4303,7 +4802,21 @@
    "structure": {
     "stop_rule": "People at work who abuse their position or relationships to harass others (cannot be controlled)",
     "start_threat": "The harassment goes on unseen and unchecked",
-    "threat_chain": "A → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "B": "the harassment goes on unseen and unchecked",
+     "C2": {
+      "organization": "staff leave and the organization is held liable"
+     },
+     "D1": "the person loses income",
+     "D2": {
+      "organization": "the organization pays claims and loses trust"
+     }
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A: a boss or colleague harasses someone (abusive words, isolation, impossible demands, or pressure over pregnancy, childcare or care leave)": [
@@ -4355,7 +4868,16 @@
    "structure": {
     "stop_rule": "Intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled)",
     "start_threat": "A child is harmed or goes missing in the organization's care",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D",
+    "gates_without_shields": {
+     "C": "the child is seriously harmed",
+     "D": {
+      "organization": "the organization is held liable and loses parents' trust: closure"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: an intruder tries to enter the school, nursery or club": [
@@ -4410,7 +4932,13 @@
    "structure": {
     "stop_rule": "Layoffs, closures, illness and the loss of clients (cannot be controlled)",
     "start_threat": "The person's income stops or falls sharply",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the home is lost or debts become unmanageable: personal bankruptcy"
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate B: the person's income stops or falls sharply (starting threat)": [
@@ -4451,7 +4979,13 @@
    "structure": {
     "stop_rule": "Rising prices, energy costs and interest rates (cannot be controlled)",
     "start_threat": "The household spends more each month than it earns",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E",
+    "gates_without_shields": {
+     "E": "arrears, disconnection, loss of the home: personal bankruptcy"
+    },
+    "final_gates": [
+     "E"
+    ]
    },
    "key_shields": {
     "Gate A1: prices of food, energy and rent rise faster than income": [
@@ -4504,7 +5038,15 @@
    "structure": {
     "stop_rule": "Rising prices of materials, energy, labour and money, and currency moves (cannot be controlled)",
     "start_threat": "Costs rise faster than the prices the organization charges, and margins disappear",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the organization defaults: insolvency or closure"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: prices of raw materials, parts and energy rise, or the currency weakens": [
@@ -4559,7 +5101,13 @@
    "structure": {
     "stop_rule": "Scammers who pose as landlords, buyers or sellers (cannot be controlled)",
     "start_threat": "The person is asked to pay or send goods outside a protected payment",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the money or goods are not recovered"
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate B: the person is asked to pay or send goods outside a protected payment (starting threat)": [
@@ -4596,7 +5144,17 @@
    "structure": {
     "stop_rule": "Wear, faults and failed parts in building machinery (cannot be removed entirely)",
     "start_threat": "The equipment moves when it should not, stops suddenly or traps someone",
-    "threat_chain": "A → B (starting threat) → C1 / C2 → D"
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "C1": "someone is crushed, falls or is injured",
+     "D": {
+      "organization": "lasting losses: closure"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A: wear, a fault or a failed part in an elevator, escalator, automatic door or mechanical car park": [
@@ -4643,7 +5201,15 @@
    "structure": {
     "stop_rule": "Ageing, illness and dementia in a family member (cannot be controlled)",
     "start_threat": "The family carer cannot keep up the care alone, or a relative with dementia goes missing",
-    "threat_chain": "A1 → B (starting threat) → C → D / A2 → B2 (starting threat) → C2"
+    "threat_chain": "A1 → B (starting threat) → C → D / A2 → B2 (starting threat) → C2",
+    "gates_without_shields": {
+     "C2": "the relative is hurt or dies, or causes an accident that harms others or their property, and the family is asked to pay",
+     "D": "the carer must leave work or the family's finances collapse"
+    },
+    "final_gates": [
+     "C2",
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A2: a relative with dementia leaves home alone and wanders": [
@@ -4688,7 +5254,15 @@
    "structure": {
     "stop_rule": "The provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled)",
     "start_threat": "The account is suspended, locked or deleted",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "the data is lost for good",
+     "D2": "the person is locked out of banking, work or other services"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: the provider's automated systems flag the account and suspend it (a policy or safety detection, sometimes by mistake)": [],
@@ -4737,7 +5311,15 @@
    "structure": {
     "stop_rule": "(1) People who jam or spoof satellite signals; (2) solar storms and failures of the satellite systems themselves (both cannot be controlled)",
     "start_threat": "Satellite positioning or timing becomes wrong or unavailable",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "a collision, grounding or accident",
+     "D2": "operations stop and losses mount"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: radio jamming drowns out satellite navigation signals (deliberate jammers, including near conflict areas, or faulty equipment)": [
@@ -4790,7 +5372,15 @@
    "structure": {
     "stop_rule": "(1) Criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled)",
     "start_threat": "The person is threatened with exposure and told to pay",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C2"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C2",
+    "gates_without_shields": {
+     "D1": "the money is lost and the demands keep coming",
+     "D2": "lasting harm to the person's reputation and wellbeing"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password": [
@@ -4839,7 +5429,15 @@
    "structure": {
     "stop_rule": "Failures of the power grid and the water supply, from disasters, accidents and equipment faults (cannot be controlled)",
     "start_threat": "The home is without power for hours or days",
-    "threat_chain": "A1 → B1 (starting threat) → C1 / A2 → B2 → C2"
+    "threat_chain": "A1 → B1 (starting threat) → C1 / A2 → B2 → C2",
+    "gates_without_shields": {
+     "C1": "heating, cooling, medical devices or the fridge stop, and health is put at risk",
+     "C2": "no water for drinking, cooking or the toilet, and health and hygiene suffer"
+    },
+    "final_gates": [
+     "C1",
+     "C2"
+    ]
    },
    "key_shields": {
     "Gate A1: the power supply to the home stops (a grid failure, a storm, an earthquake or an accident at a substation)": [
@@ -4890,7 +5488,13 @@
    "structure": {
     "stop_rule": "Attackers who break into exchanges and brokers, providers that fail or misuse customers' assets, and quantum computers that may in future break the signatures protecting crypto wallets (cannot be controlled)",
     "start_threat": "Assets held by the provider are stolen or frozen",
-    "threat_chain": "A1 / A2 → B1 (starting threat) → C / A3 → B2 → C"
+    "threat_chain": "A1 / A2 → B1 (starting threat) → C / A3 → B2 → C",
+    "gates_without_shields": {
+     "C": "the person's savings are lost"
+    },
+    "final_gates": [
+     "C"
+    ]
    },
    "key_shields": {
     "Gate A1: a crypto exchange or broker that holds the person's assets is hacked": [
@@ -4938,7 +5542,10 @@
    "structure": {
     "stop_rule": "Thieves who steal mail from home mailboxes, collection boxes and carriers, and criminals who wash, alter or copy stolen checks (cannot be controlled)",
     "start_threat": "A stolen check, card or checkbook is altered, copied or used",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: checks the person or organization sends by mail are stolen (from a collection box, a home mailbox left with the flag up, or a carrier who is robbed)": [
@@ -4991,7 +5598,13 @@
    "structure": {
     "stop_rule": "Sharp, unpredictable price swings in crypto and other markets, and the uncertain outcomes of events on prediction markets and betting apps, which are open around the clock (cannot be controlled)",
     "start_threat": "Losses grow beyond what the person can afford",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "debt and the household's finances collapse"
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a sharp price move hits a leveraged or margin position (crypto futures, margin trading, options)": [
@@ -5035,7 +5648,13 @@
    "structure": {
     "stop_rule": "Other people in the household who use file-sharing software, and scammers who pose as courts or lawyers (cannot be controlled)",
     "start_threat": "A settlement demand arrives",
-    "threat_chain": "A1 / A2 → B (starting threat) → C"
+    "threat_chain": "A1 / A2 → B (starting threat) → C",
+    "gates_without_shields": {
+     "C": "the household pays a large settlement or is sued"
+    },
+    "final_gates": [
+     "C"
+    ]
    },
    "key_shields": {
     "Gate A1: someone else in the household uses file-sharing software (such as BitTorrent) on the home connection to share films or music without permission": [
@@ -5084,7 +5703,15 @@
    "structure": {
     "stop_rule": "Scammers who promise loans, prizes, inheritances or services in return for fees paid up front (cannot be controlled)",
     "start_threat": "The person is asked to pay up front or to hand over bank and ID details",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "the money is lost",
+     "D2": "accounts and loans are opened in the person's name"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: an offer of a loan, debt relief or credit repair that asks for a fee, insurance or a 'first payment' before anything is paid out": [
@@ -5141,7 +5768,15 @@
    "structure": {
     "stop_rule": "Scammers who send fake bills, fake debt-collection threats and official-looking notices, and look-alike sites that charge for free government forms (cannot be controlled)",
     "start_threat": "The person or organization believes it owes money and is pressed to pay or to confirm personal details",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "the money is lost",
+     "D2": "accounts and loans are opened in the person's name"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: a call, voicemail or letter from a 'debt collector', 'process server' or 'law office' says the person owes money and will be sued or arrested unless they pay now": [
@@ -5197,7 +5832,15 @@
    "structure": {
     "stop_rule": "Pipes, hoses, fittings and water heaters wear out and fail, and cold weather freezes pipes (cannot be controlled)",
     "start_threat": "Water escapes inside the home or building and keeps flowing",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C1"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C1",
+    "gates_without_shields": {
+     "D1": "repair costs and losing the use of the home or premises",
+     "D2": "compensation claims"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes)": [
@@ -5248,7 +5891,11 @@
    "structure": {
     "stop_rule": "The account holder's death or sudden incapacity, and providers' rules that open an account only to its holder (cannot be controlled)",
     "start_threat": "Nobody else can get into the holder's phone, accounts or password manager",
-    "threat_chain": "A → B (starting threat) → C1 → D1 / C2 → D2"
+    "threat_chain": "A → B (starting threat) → C1 → D1 / C2 → D2",
+    "final_gates": [
+     "D1",
+     "D2"
+    ]
    },
    "key_shields": {
     "Gate A: the account holder dies or suddenly becomes unable to manage their own affairs": [],
@@ -5296,7 +5943,13 @@
    "structure": {
     "stop_rule": "Armed conflict, coups, civil unrest, terrorism, major disasters and outbreaks in the country the person is in (cannot be controlled)",
     "start_threat": "The person is in a dangerous area without reliable information or a way to reach help",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the person is hurt, detained or killed"
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: an armed conflict, a coup or civil unrest breaks out or spreads in the country the person is visiting or working in": [],
@@ -5344,7 +5997,13 @@
    "structure": {
     "stop_rule": "A partner, ex-partner or family member who chooses to use violence, threats or control (cannot be controlled)",
     "start_threat": "The abuse is repeated and grows worse",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D / C2 → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D / C2 → D",
+    "gates_without_shields": {
+     "D": "the person is seriously hurt or killed"
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a partner, ex-partner or family member uses violence, threats or coercive control": [],
@@ -5392,7 +6051,10 @@
    "structure": {
     "stop_rule": "Organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled)",
     "start_threat": "The organization is dealing with or paying a criminal or sanctioned party",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a front company of organized crime or a sanctioned party becomes a customer, supplier, partner or investor": [
@@ -5438,7 +6100,15 @@
    "structure": {
     "stop_rule": "Hacktivists and criminals who attack public websites and their domain names, and flaws in website software and in the scripts and ads that sites load (cannot be controlled)",
     "start_threat": "The website shows or runs what the attackers put there",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "customers and trust are lost, and the organization faces card-scheme penalties, regulators and claims"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: attackers exploit a flaw in the website's software (the content management system, plug-ins or web server) or log in with a stolen administrator password": [
@@ -5489,7 +6159,16 @@
    "structure": {
     "stop_rule": "Criminals who fit skimmers, hidden cameras and fake keypads to cash machines, pumps and terminals (cannot be controlled)",
     "start_threat": "The card's details and PIN are copied",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D"
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "individual": "the person's savings are lost",
+      "organization": "the bank's or shop's funds are lost"
+     }
+    },
+    "final_gates": [
+     "D"
+    ]
    },
    "key_shields": {
     "Gate A1: a skimmer with a hidden camera or a fake keypad is fitted to a cash machine or fuel pump": [
