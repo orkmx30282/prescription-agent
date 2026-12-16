@@ -2,6 +2,14 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (shield review, copy button)
+- The 15 shields that did not say which gate they protect, and the 56 Detection shields without a word on who decides, were reviewed one by one; the author approved the list.
+- Moved one gate earlier, where they break the chain: the personal alarm and the offender's GPS monitoring (stalker, Gate C), registering medical devices (earthquake_shaking, Gate A3; mega_earthquake, Gate A1), backup power and water (mega_earthquake, Gate A1). Moved to the worst cases as recovery: the lawyer, treatment and other schooling in bullying, and the biosecurity audit for indemnity in animal_disease. Card limits and card alerts in fake_online_shop and subscription_trap now say what they do not stop.
+- earthquake_fire no longer ends when the fire spreads (B): C1 (people who cannot escape in time are killed or seriously injured) and C2 (the household loses its home and cannot afford to rebuild) follow, as in home_fire. Insurance and public assistance belong to C2.
+- Detection: 22 shields act by themselves and stay as they are. 28 tell a person, and now say that the final decision and action rest with whoever receives the alert; home smoke, gas and carbon monoxide alarms and building fire alarms add "get out at once". 6 only record: cameras that put offenders off are [Deterrence] (car_theft, stalker, phone_scam), and records that protect the person afterwards are [Defense] (dashcams in traffic_accident and fleet_accident, the recording app in workplace_harassment).
+- car_theft: the fingerprint start at Gates A1 and A2 has one summary that covers both attacks, and the page lists it once.
+- The page has a "Copy as text" button for the whole prescription. It copies what the panel shows, nothing from the chat or the model settings.
+
 ## 2026-12-16 (worst cases shown twice)
 - Found by the author in the first live run after the update: the ransomware prescription reached both final gates, but each worst case appeared twice. The model had written them twice in different words, and the site gave both the same title. The site now shows each final gate once, with the shields of both. No knowledge-base change.
 

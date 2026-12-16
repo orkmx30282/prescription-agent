@@ -680,10 +680,11 @@ export class PrescriptionRules {
       if (matches.every((item) => offRoute(item))) {
         continue;
       }
-      const home = matches[0].at;
+      // The same shield may sit at two entry gates: add it at the first one the map draws, once.
+      const home = (matches.find((item) => item.at === "worst" || drawn.has(item.at)) || matches[0]).at;
       if (home !== "worst") {
         const gate = drawn.get(home);
-        if (gate && !named(gate.shields, name)) {
+        if (gate && !matches.some((item) => named(drawn.get(item.at)?.shields, name))) {
           gate.shields = [...(Array.isArray(gate.shields) ? gate.shields : []), asShield(matches[0])];
         }
         continue;

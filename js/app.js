@@ -22,6 +22,8 @@ export class App {
     this.mapWorst = document.getElementById("map-worst");
     this.mapWorstHeading = document.getElementById("map-worst-heading");
     this.clearButton = document.getElementById("clear-map");
+    this.copyButton = document.getElementById("copy-map");
+    this.copyStatus = document.getElementById("copy-status");
     this.prescription = null;
     this.version = 0;
     this.refused = 0;
@@ -389,12 +391,127 @@ export class App {
   }
 
   /**
+   * The facts above the gates, as [label, value] pairs. Empty ones are left out.
+   *
+   * :param map: The prescription map.
+   * :return: The pairs.
+   */
+  static facts(map) {
+    const registered = map.category !== PrescriptionRules.UNREGISTERED;
+    const audience = { individual: "An individual or family (shields you can set up yourself)", organization: "An organization (shields the organization sets up)" }[map.audience];
+    const checked = registered ? String(PrescriptionRules.getCategory(map.category).last_checked || "").slice(0, 10) || "date not recorded" : "";
+    return [["For", audience], ["Who", map.subject], ["What to protect", map.protect],
+      ["Root cause (STOP Rule)", map.stop_rule], ["The situation you face", map.start_threat],
+      ["Worry type", registered ? App.label(map.category) : "Not in the knowledge base"],
+      ["Knowledge base checked", checked]].filter(([, value]) => value);
+  }
+
+  /**
+   * Group the shields by the gate they keep from happening. One product placed at two entry gates
+   * under names that differ only in the brackets, with the same summary, is listed once.
+   *
+   * :param map: The prescription map.
+   * :return: A Map from gate ID to its shields.
+   */
+  static shieldsByGate(map) {
+    const ids = new Set(map.threats.map((gate) => gate.id));
+    const stoppedBy = new Map();
+    for (const gate of map.threats) {
+      for (const shield of gate.shields || []) {
+        for (const id of App.targets(shield, gate, ids)) {
+          const list = stoppedBy.get(id) || [];
+          const product = (item) => String(item.name || "").replace(/\s*\(.*$/s, "");
+          if (!list.some((item) => item.name === shield.name || (product(item) === product(shield) && item.summary === shield.summary))) {
+            list.push(shield);
+          }
+          stoppedBy.set(id, list);
+        }
+      }
+    }
+    return stoppedBy;
+  }
+
+  /**
+   * The line above a gate's shields, or in their place.
+   *
+   * :param shields: The shields that keep the gate from happening.
+   * :param hasParent: Whether another gate leads to it.
+   * :return: The text.
+   */
+  static gateNote(shields, hasParent) {
+    if (shields.length) {
+      return "Shields that keep this from happening:";
+    }
+    return hasParent ? "No shield keeps this from happening." : "This comes straight from the root cause and is outside your control.";
+  }
+
+  /**
+   * Write a prescription as plain text, for pasting into a message or a document. It holds what
+   * the panel shows and nothing from the chat or the model settings.
+   *
+   * :param map: The prescription map.
+   * :return: The text.
+   */
+  static asText(map) {
+    const line = (shield, index) => `- ${shield.type ? `[${App.label(shield.type)}]` : `[Shield ${index + 1}]`} ${shield.name}: ${shield.summary}`
+      + (shield.catalogue === true ? " (from the shield catalogue, added for this worry)" : "")
+      + (shield.new === true ? " (not in the shield catalogue: check it before you rely on it)" : "");
+    const stoppedBy = App.shieldsByGate(map);
+    const parents = new Set(map.threats.flatMap((gate) => gate.next_threats || []));
+    const parts = ["Your prescription", App.facts(map).map(([label, value]) => `${label}: ${value}`).join("\n")];
+    if (map.category === PrescriptionRules.UNREGISTERED) {
+      parts.push("This worry is not in the knowledge base. Check the shields before you rely on them.");
+    }
+    for (const gate of App.rows(map.threats).flat()) {
+      const shields = stoppedBy.get(gate.id) || [];
+      const lines = [`${gate.id}${gate.is_final ? " (final threat)" : ""}: ${gate.description}`, App.gateNote(shields, parents.has(gate.id)), ...shields.map(line)];
+      if ((gate.next_threats || []).length) {
+        lines.push(`If this happens, the chain moves on to ${App.idList(gate.next_threats)}`);
+      }
+      parts.push(lines.join("\n"));
+    }
+    parts.push("Worst cases");
+    for (const item of map.worst_cases) {
+      parts.push([item.description, ...(item.shields || []).map(line)].join("\n"));
+    }
+    parts.push("Made with Prescriptions for Peace of Mind: https://prescriptions-peace-of-mind.netlify.app");
+    return parts.join("\n\n");
+  }
+
+  /**
+   * Copy the prescription on the page as plain text and say whether it worked.
+   *
+   * :return: Whether the text reached the clipboard.
+   */
+  async copyPrescription() {
+    if (!this.prescription) {
+      return false;
+    }
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(App.asText(this.prescription));
+    } catch {
+      copied = false;
+    }
+    if (this.copyStatus) {
+      this.copyStatus.textContent = copied ? "Copied. You can paste it anywhere." : "The browser did not allow copying. Select the prescription and press Ctrl+C.";
+    }
+    return copied;
+  }
+
+  /**
    * Draw the map panel from this.prescription.
    */
   renderMap() {
     const map = this.prescription;
     this.mapEmpty.hidden = Boolean(map);
     this.clearButton.hidden = !map;
+    if (this.copyButton) {
+      this.copyButton.hidden = !map;
+    }
+    if (this.copyStatus) {
+      this.copyStatus.textContent = "";
+    }
     this.mapBanner.hidden = !(map && map.category === PrescriptionRules.UNREGISTERED);
     this.mapWorstHeading.hidden = !map;
     if (!map) {
@@ -404,36 +521,18 @@ export class App {
       return;
     }
     const meta = [];
-    const audience = { individual: "An individual or family (shields you can set up yourself)", organization: "An organization (shields the organization sets up)" }[map.audience];
-    for (const [label, value] of [["For", audience], ["Who", map.subject], ["What to protect", map.protect],
-      ["Root cause (STOP Rule)", map.stop_rule], ["The situation you face", map.start_threat],
-      ["Worry type", map.category === PrescriptionRules.UNREGISTERED ? "Not in the knowledge base" : App.label(map.category)],
-      ["Knowledge base checked", map.category === PrescriptionRules.UNREGISTERED ? "" : (String(PrescriptionRules.getCategory(map.category).last_checked || "").slice(0, 10) || "date not recorded")]]) {
-      if (value) {
-        const line = document.createElement("p");
-        const term = document.createElement("strong");
-        term.textContent = `${label}: `;
-        const text = document.createElement("span");
-        text.textContent = value;
-        line.append(term, text);
-        meta.push(line);
-      }
+    for (const [label, value] of App.facts(map)) {
+      const line = document.createElement("p");
+      const term = document.createElement("strong");
+      term.textContent = `${label}: `;
+      const text = document.createElement("span");
+      text.textContent = value;
+      line.append(term, text);
+      meta.push(line);
     }
     this.mapMeta.replaceChildren(...meta);
-    const ids = new Set(map.threats.map((gate) => gate.id));
-    const stoppedBy = new Map();
+    const stoppedBy = App.shieldsByGate(map);
     const parents = new Set(map.threats.flatMap((gate) => gate.next_threats || []));
-    for (const gate of map.threats) {
-      for (const shield of gate.shields || []) {
-        for (const id of App.targets(shield, gate, ids)) {
-          const list = stoppedBy.get(id) || [];
-          if (!list.some((item) => item.name === shield.name)) {
-            list.push(shield);
-          }
-          stoppedBy.set(id, list);
-        }
-      }
-    }
     const rows = [];
     for (const row of App.rows(map.threats)) {
       if (rows.length) {
@@ -450,17 +549,12 @@ export class App {
         const text = document.createElement("p");
         text.textContent = gate.description;
         const shields = stoppedBy.get(gate.id) || [];
+        const note = App.gateNote(shields, parents.has(gate.id));
         const label = document.createElement("p");
         label.className = "stops";
         const list = document.createElement("ul");
-        if (shields.length) {
-          label.textContent = "Shields that keep this from happening:";
-          shields.forEach((shield, index) => list.append(App.shieldItem(shield, index + 1)));
-        } else if (!parents.has(gate.id)) {
-          label.textContent = "This comes straight from the root cause and is outside your control.";
-        } else {
-          label.textContent = "No shield keeps this from happening.";
-        }
+        label.textContent = note;
+        shields.forEach((shield, index) => list.append(App.shieldItem(shield, index + 1)));
         card.append(title, text, label);
         if (shields.length) {
           card.append(list);
@@ -496,6 +590,7 @@ export class App {
   bind() {
     this.select.addEventListener("change", () => this.browseCategory(this.select.value));
     this.clearButton.addEventListener("click", () => this.clearPrescription());
+    this.copyButton?.addEventListener("click", () => this.copyPrescription());
   }
 }
 

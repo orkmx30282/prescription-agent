@@ -701,6 +701,18 @@ class PageTest {
     assert.equal(firstShield.children[0].textContent, "[Deterrence]");
     assert.equal(App.page.getState().browsing, "car_theft");
     App.page.showPrescription(MapFixtures.phoneScam());
+    // The copy button's text holds the whole prescription.
+    const text = App.asText(App.page.prescription);
+    assert.match(text, /^Your prescription\n\nFor: /);
+    for (const gate of App.page.prescription.threats) {
+      assert.ok(text.includes(`${gate.id}${gate.is_final ? " (final threat)" : ""}: ${gate.description}`), gate.id);
+      for (const shield of gate.shields) {
+        assert.ok(text.includes(`${shield.name}: ${shield.summary}`), shield.name);
+      }
+    }
+    for (const worst of App.page.prescription.worst_cases) {
+      assert.ok(text.includes(worst.description));
+    }
     const version = App.page.getState().version;
     document.getElementById("clear-map").dispatch("click");
     assert.equal(App.page.getState().prescription, null);
