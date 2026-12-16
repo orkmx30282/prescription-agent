@@ -116,19 +116,19 @@
     "threat_chain": "A → B (starting threat) → C1 → D1 → E1 → F1 → G1 / C2 → D21 → E21 → F21 / D22 → E22 → F22 → G22 / D23 → E23 → F231 → G231 / F232",
     "gates_without_shields": {
      "F21": {
-      "organization": "loss of trust in the organization"
+      "organization": "trust in the organization is lost because its device was used to attack others"
      },
      "F232": "the PC stays unusable",
      "G1": {
-      "individual": "personal bankruptcy",
-      "organization": "business bankruptcy"
+      "individual": "personal bankruptcy after the transfer from the bank account",
+      "organization": "business bankruptcy after the transfer from the bank account"
      },
      "G22": {
-      "individual": "personal bankruptcy",
-      "organization": "business bankruptcy"
+      "individual": "personal bankruptcy after stolen data is used to log in and move money",
+      "organization": "business bankruptcy after stolen data is used to log in and move money"
      },
      "G231": {
-      "organization": "loss of trust in the organization"
+      "organization": "trust in the organization is lost because confidential data was published"
      }
     }
    },
@@ -218,7 +218,7 @@
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Legal protection for unauthorized transfers (US Regulation E, UK Payment Services Regulations, Australia's ePayments Code): Banks must refund unauthorized electronic transfers when they are reported promptly, within each country's conditions.",
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Debt relief through a lawyer or a free debt-advice service (e.g. bankruptcy or an IVA in the UK, Chapter 7/13 in the US, a debt agreement in Australia): Formal procedures give a fresh start after fraud leaves debts that cannot be paid."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 21:00"
   },
   "smishing": {
    "keywords": [
@@ -318,6 +318,11 @@
     "threat_chain": "A1 → B1; A2 → B2; B1 / B2 → C → D → E",
     "gates_without_shields": {
      "E": "the person loses their savings"
+    },
+    "words_by_audience": {
+     "E": {
+      "organization": "the organization loses the money"
+     }
     }
    },
    "key_shields": {
@@ -353,7 +358,7 @@
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and the Australian Financial Complaints Authority (AFCA): Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time."
    ],
-   "last_checked": "2026-12-15 18:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "phone_scam": {
    "keywords": [
@@ -618,7 +623,7 @@
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-16 20:00",
+   "last_checked": "2026-12-16 21:00",
    "structure": {
     "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)",
     "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F → G1 / G2; B2 → C2 → D2 → E1 / E2 → F",
@@ -635,7 +640,36 @@
     "final_gates": [
      "G1",
      "G2"
-    ]
+    ],
+    "words_by_audience": {
+     "A1": {
+      "individual": "attackers target unpatched flaws in a home router, PC or network drive"
+     },
+     "A2": {
+      "individual": "attackers try stolen or guessed passwords on remote access that was left open"
+     },
+     "B1": {
+      "individual": "a password is stolen on a phishing site"
+     },
+     "C1": {
+      "individual": "attackers log in to the PC or an account"
+     },
+     "C2": {
+      "individual": "malware keeps running on the PC and can be controlled from outside"
+     },
+     "D1": {
+      "individual": "the malware gains administrator rights on the PC"
+     },
+     "D2": {
+      "individual": "the malware spreads to other devices and drives at home"
+     },
+     "E1": {
+      "individual": "personal files are copied out"
+     },
+     "E2": {
+      "individual": "files are encrypted"
+     }
+    }
    }
   },
   "bec_fraud": {
@@ -788,7 +822,7 @@
     "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
    ],
-   "last_checked": "2026-12-16 08:30",
+   "last_checked": "2026-12-16 21:00",
    "structure": {
     "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)",
     "start_threat": "The person is drawn in and moved to a messaging group or a fake trading app",
@@ -798,7 +832,12 @@
     },
     "final_gates": [
      "E"
-    ]
+    ],
+    "words_by_audience": {
+     "E": {
+      "organization": "the organization keeps paying and loses its money"
+     }
+    }
    }
   },
   "money_mule": {
@@ -1376,8 +1415,8 @@
    "note": "Single type. When one bird is confirmed infected, government rules generally require the whole flock on the premises to be culled. [Structure] A (wild birds bring the virus) → B1 (vehicles) / B2 (people) / B3 (wild animals and rodents) → C (birds are exposed and infected, converge) → D (culling and loss of the business). Place several early-detection shields at C.",
    "key_shields": {
     "Gate A: wild and migratory birds bring the virus to the area": [
-     "[Deterrence][Organization] Closed poultry houses with bird-proof netting (mesh 1 cm or smaller) on every opening: Wild birds and their droppings cannot get into the houses, which breaks the chain to Gates B1, B2 and B3.",
-     "[Deterrence][Organization] Removing standing water and feed spills around houses and fencing ponds: Wild birds are not drawn to the farm, which breaks the chain to Gates B1, B2 and B3."
+     "[Deterrence][Organization] Closed poultry houses with bird-proof netting (mesh 1 cm or smaller) on every opening: Wild birds and their droppings cannot get into the houses, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Removing standing water and feed spills around houses and fencing ponds: Wild birds are not drawn to the farm, which breaks the chain to Gate C."
     ],
     "Gate B1: vehicles bring the virus onto the farm": [
      "[Deterrence][Organization] Vehicle wash and disinfection station that every vehicle must pass: Tires and wheel arches are disinfected at the farm entrance, which breaks the chain to Gate C."
@@ -1401,7 +1440,7 @@
     "[Recovery][Organization] Business interruption or livestock disease insurance where available: Lost income during restocking is covered within the policy.",
     "(via Gate D) [Recovery][Organization] Passing a USDA APHIS biosecurity audit to keep eligibility for indemnity (US): Farms that pass the audit can receive indemnity for culled birds, which limits the financial loss."
    ],
-   "last_checked": "2026-12-16 20:30",
+   "last_checked": "2026-12-16 21:00",
    "structure": {
     "stop_rule": "The existence of animal disease viruses in wild birds, wild animals and the environment (cannot be controlled)",
     "threat_chain": "A → B1 / B2 / B3 → C → D",
@@ -1459,12 +1498,23 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "C",
-   "note": "Single type. A tsunami (from an earthquake, volcano or undersea landslide) is the only starting point. Parallel gates A1 (waves overtop seawalls) / A2 (water surges up rivers and channels) converge on B (water reaches homes) → C (residents are killed or injured). A1 and A2 are parallel and must not list each other in next_threats. Shields for residents are things they can sign up for, install or buy; public works are not shields.",
+   "note": "Single type. A tsunami (from an earthquake, volcano or undersea landslide) is the only starting point. Parallel gates A1 (waves overtop seawalls) / A2 (water surges up rivers and channels) converge on B (water reaches homes) → C1 (residents are killed or injured: final threat) / C2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate C1)' or '(via Gate C2)'; insurance and public assistance belong to C2. A1 and A2 are parallel and must not list each other in next_threats. Shields for residents are things they can sign up for, install or buy; public works are not shields.",
    "structure": {
     "stop_rule": "A tsunami occurs (earthquake, volcanic eruption, undersea landslide; cannot be controlled)",
     "start_threat": "A tsunami is generated and a tsunami warning is issued for the coast",
-    "vulnerability_chain": "STOP Rule → Gate A1 (waves overtop seawalls) / Gate A2 (water surges up rivers) → Gate B (water reaches homes) → Gate C (residents killed or injured)",
-    "threat_chain": "A1 / A2 → B → C"
+    "vulnerability_chain": "STOP Rule → Gate A1 (waves overtop seawalls) / Gate A2 (water surges up rivers) → Gate B (water reaches homes) → Gate C1 (residents killed or injured) / Gate C2 (the home is lost)",
+    "threat_chain": "A1 / A2 → B → C1 / C2",
+    "gates_without_shields": {
+     "C1": "residents are killed or injured",
+     "C2": "the household loses its home and cannot afford to rebuild"
+    },
+    "final_gates": [
+     "C1",
+     "C2"
+    ],
+    "always_draw": [
+     "C2"
+    ]
    },
    "key_shields": {
     "Gate A1: waves overtop seawalls": [
@@ -1474,16 +1524,15 @@
      "[Detection][Individual] NOAA Weather Radio with SAME alerts (US) or a battery radio tuned to emergency broadcasts: Warnings are received even if the power or mobile network fails, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: the water reaches homes": [
-     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground (check state tsunami evacuation maps when moving): If the home is outside the inundation zone, the water does not reach it, which breaks the chain to Gate C.",
-     "[Defense][Individual] A floating tsunami shelter capsule anchored on the property, for people who cannot evacuate in time (e.g. Survival Capsule, studied for Kuroshio Town, Japan): people inside float with the water and are protected from debris, which breaks the chain to Gate C. Limit: a specialist product with little field use so far; evacuating to high ground comes first."
-    ],
-    "Gate C: residents are killed or injured": []
+     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground (check state tsunami evacuation maps when moving): If the home is outside the inundation zone, the water does not reach it, which breaks the chain to Gates C1 and C2.",
+     "[Defense][Individual] A floating tsunami shelter capsule anchored on the property, for people who cannot evacuate in time (e.g. Survival Capsule, studied for Kuroshio Town, Japan): people inside float with the water and are protected from debris, which breaks the chain to Gate C1. Limit: a specialist product with little field use so far; evacuating to high ground comes first."
+    ]
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Flood insurance that covers tsunami flooding (US: NFIP flood insurance; check private policies in other countries): Damage to the home and contents is paid for so the household can rebuild. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early.",
-    "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; UK: local authority hardship support; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Flood insurance that covers tsunami flooding (US: NFIP flood insurance; check private policies in other countries): Damage to the home and contents is paid for so the household can rebuild. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early.",
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; UK: local authority hardship support; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 21:00"
   },
   "storm_wind": {
    "keywords": [
@@ -1508,12 +1557,23 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. A hurricane, cyclone or severe wind storm is the only starting point. A (the storm approaches and warnings are issued) → B (people are not yet safe when the wind arrives) → C1 (the wind damages the building) → D1 (debris or collapse injures people); B → C2 (the power is cut for a long time) → D2 (the home becomes dangerously cold, or a generator or heater used indoors poisons people with carbon monoxide). Shields are what residents can install, sign up for or buy. Worst cases: losing the home or being unable to live in it (via C1: home insurance, public disaster assistance); injury or serious harm to health (via D1 and D2: personal accident insurance).",
+   "note": "Single type. A hurricane, cyclone or severe wind storm is the only starting point. A (the storm approaches and warnings are issued) → B (people are not yet safe when the wind arrives) → C1 (the wind damages the building) → D1 (debris or collapse injures people); B → C2 (the power is cut for a long time) → D2 (the home becomes dangerously cold, or a generator or heater used indoors poisons people with carbon monoxide). Shields are what residents can install, sign up for or buy. C1 → D3 (the household cannot live in the damaged home or afford to repair it). Worst cases: D3 (home insurance, public disaster assistance); injury or serious harm to health (via D1 and D2: personal accident insurance).",
    "structure": {
     "stop_rule": "A hurricane, cyclone, tornado or severe storm (including hail) forms and makes landfall (cannot be controlled)",
     "start_threat": "A major storm approaches and wind warnings are issued",
-    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach the residents) → Gate B (residents are not safe when the wind arrives) → Gate C1 (buildings are damaged) → Gate D1 (people are injured by debris or collapse); Gate B → Gate C2 (the power is cut for a long time) → Gate D2 (the home gets dangerously cold or people are poisoned by carbon monoxide)",
-    "threat_chain": "A → B → C1 → D1 / C2 → D2"
+    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach the residents) → Gate B (residents are not safe when the wind arrives) → Gate C1 (buildings are damaged) → Gate D1 (people are injured by debris or collapse); Gate B → Gate C2 (the power is cut for a long time) → Gate D2 (the home gets dangerously cold or people are poisoned by carbon monoxide); Gate C1 → Gate D3 (the home cannot be lived in)",
+    "threat_chain": "A → B → C1 → D1 / C2 → D2; C1 → D3",
+    "gates_without_shields": {
+     "D3": "the household cannot live in the damaged home or afford to repair it"
+    },
+    "final_gates": [
+     "D1",
+     "D2",
+     "D3"
+    ],
+    "always_draw": [
+     "D3"
+    ]
    },
    "key_shields": {
     "Gate A: the storm approaches and warnings do not reach residents": [
@@ -1524,8 +1584,8 @@
      "[Deterrence][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1."
     ],
     "Gate C1: the wind damages the building": [
-     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gate D1.",
-     "[Deterrence][Individual] Impact-resistant roofing tested to UL 2218 Class 4 (some US states require insurers to give a discount for it): Hail and wind-blown debris do not break the roof covering, so the house stays closed to wind and rain, which breaks the chain to Gate D1."
+     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gates D1 and D3.",
+     "[Deterrence][Individual] Impact-resistant roofing tested to UL 2218 Class 4 (some US states require insurers to give a discount for it): Hail and wind-blown debris do not break the roof covering, so the house stays closed to wind and rain, which breaks the chain to Gates D1 and D3."
     ],
     "Gate C2: the power is cut for a long time": [
      "[Deterrence][Individual] Backup power (battery storage or a generator with a transfer switch): Lights, communication and medical devices keep working through an outage, which breaks the chain to Gate D2.",
@@ -1538,12 +1598,12 @@
     "Gate D2: the home becomes dangerously cold, or people are poisoned by a generator or heater used indoors": []
    },
    "worst_case_shields": [
-    "(via Gate C1) [Recovery][Individual] Home insurance that covers wind and storm damage (check wind or named-storm deductibles in the US): Repairs and temporary housing are paid for within the policy.",
-    "(via Gate C1) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment and state grants): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate D3) [Recovery][Individual] Home insurance that covers wind and storm damage (check wind or named-storm deductibles in the US): Repairs and temporary housing are paid for within the policy.",
+    "(via Gate D3) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment and state grants): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
     "(via Gate D1) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured by debris or collapse in the storm.",
     "(via Gate D2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "storm_flood": {
    "keywords": [
@@ -1559,17 +1619,22 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (warnings do not reach residents) → B (residents cannot start evacuating) → C (flood or landslide reaches people on the way) → D (people are trapped in flooded buildings) → E (people drown or are injured). The final threat is E. Situation: residents at home. Being stranded away from home is out of scope. For a slope above the home that may give way (a debris flow, a slope collapse or a landslide), use landslide.",
+   "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (warnings do not reach residents) → B (residents cannot start evacuating) → C (the flood or landslide reaches the home) → D (people are trapped in flooded buildings) → E (people drown or are injured: final threat); C → D2 (the home is ruined and the household cannot afford to repair it: final threat). State '(via Gate E)' or '(via Gate D2)'; insurance and public assistance belong to D2. Situation: residents at home. Being stranded away from home is out of scope. For a slope above the home that may give way (a debris flow, a slope collapse or a landslide), use landslide.",
    "structure": {
     "stop_rule": "Heavy rain, a storm surge or a river flood occurs (cannot be controlled)",
     "start_threat": "Rain intensifies and the risk of flooding and landslides rises sharply",
-    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach residents) → Gate B (residents cannot start evacuating) → Gate C (flood or landslide reaches people) → Gate D (people are trapped in flooded buildings) → Gate E (people drown or are injured)",
-    "threat_chain": "A → B → C → D → E",
+    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach residents) → Gate B (residents cannot start evacuating) → Gate C (flood or landslide reaches people) → Gate D (people are trapped in flooded buildings) → Gate E (people drown or are injured); Gate C → Gate D2 (the home is ruined)",
+    "threat_chain": "A → B → C → D → E / D2",
     "gates_without_shields": {
+     "D2": "the home is ruined and the household cannot afford to repair it",
      "E": "people drown or are injured"
     },
     "final_gates": [
+     "D2",
      "E"
+    ],
+    "always_draw": [
+     "D2"
     ]
    },
    "key_shields": {
@@ -1578,23 +1643,23 @@
      "[Detection][Individual] Water-level sensor or flood alarm at home: Rising water in the basement or yard triggers an alarm on your phone, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: residents cannot start evacuating": [
-     "[Deterrence][Individual] Registering with your utility's or council's priority or vulnerable-persons register (e.g. UK Priority Services Register): People who need help are known to the services that check on them in emergencies, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Property flood resilience (flood doors and barriers, air-brick covers, non-return valves; UK: Flood Re 'Build Back Better' funding after a claim): Water is kept out of the house or drains away quickly, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Sump pump with battery backup and a backflow valve: Water is pumped out and sewage cannot back up into the house during an outage, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Elevating the home or taking a voluntary buyout (US: FEMA mitigation grants through your community; elsewhere: state or council resilience grants when a program is open): The home is raised above flood level or the household moves out of the flood zone, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Self-closing flood barrier at doors, garages or driveways that rises on its own as water arrives (e.g. FloodBreak passive barriers): no power and no one is needed to put it up, so water is kept out even when the household is away, which breaks the chain to Gate C. Limit: it covers only the openings where it is fitted, and water can still come up through floors and drains."
     ],
     "Gate C: the flood or landslide reaches the home": [
-     "[Deterrence][Individual] Property flood resilience (flood doors and barriers, air-brick covers, non-return valves; UK: Flood Re 'Build Back Better' funding after a claim): Water is kept out of the house or drains away quickly, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Sump pump with battery backup and a backflow valve: Water is pumped out and sewage cannot back up into the house during an outage, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Elevating the home or taking a voluntary buyout (US: FEMA mitigation grants through your community; elsewhere: state or council resilience grants when a program is open): The home is raised above flood level or the household moves out of the flood zone, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Self-closing flood barrier at doors, garages or driveways that rises on its own as water arrives (e.g. FloodBreak passive barriers): no power and no one is needed to put it up, so water is kept out even when the household is away, which breaks the chain to Gate D. Limit: it covers only the openings where it is fitted, and water can still come up through floors and drains."
+     "[Deterrence][Individual] Registering with your utility's or council's priority or vulnerable-persons register (e.g. UK Priority Services Register): People who need help are known to the services that check on them in emergencies, so help comes before they are trapped, which breaks the chain to Gate D."
     ],
     "Gate D: people are trapped in a flooded building": [
      "[Detection][Individual] Phone with Emergency SOS and location sharing (including iPhone Emergency SOS via satellite when there is no mobile signal): Your location reaches emergency services and family so rescuers can find you, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
-    "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate D2) [Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
+    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 21:00"
   },
   "landslide": {
    "keywords": [
@@ -1669,16 +1734,26 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "C",
-   "note": "Single type. Ground shaking is the only starting point. A1 (buildings are damaged) / A2 (furniture and objects fall) / A3 (utilities stop). A1, A2 → B (people inside are hurt) → C. A3 → C (life after the quake is threatened).",
+   "note": "Single type. Ground shaking is the only starting point. A1 (buildings are damaged) / A2 (furniture and objects fall) / A3 (utilities stop). A1, A2 → B (people inside are hurt) → C. A3 → C (life after the quake is threatened: final threat). A1 → C2 (the damaged home cannot be lived in and the household cannot afford to repair it: final threat). State '(via Gate C)' or '(via Gate C2)'; insurance and public assistance belong to C2.",
    "structure": {
     "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "A strong earthquake causes widespread damage, falling objects and utility outages",
-    "vulnerability_chain": "STOP Rule → Gate A1 (building damage) / Gate A2 (falling furniture and objects) → Gate B; Gate A3 (utilities stop) → Gate C",
-    "threat_chain": "A1 / A2 → B → C; A3 → C"
+    "vulnerability_chain": "STOP Rule → Gate A1 (building damage) / Gate A2 (falling furniture and objects) → Gate B; Gate A3 (utilities stop) → Gate C; Gate A1 → Gate C2 (the home cannot be lived in)",
+    "threat_chain": "A1 / A2 → B → C; A3 → C; A1 → C2",
+    "gates_without_shields": {
+     "C2": "the damaged home cannot be lived in and the household cannot afford to repair it"
+    },
+    "final_gates": [
+     "C",
+     "C2"
+    ],
+    "always_draw": [
+     "C2"
+    ]
    },
    "key_shields": {
     "Gate A1: shaking damages the building": [
-     "[Deterrence][Individual] Seismic retrofit (US: cripple-wall bracing and foundation bolting, with California's Earthquake Brace + Bolt grants; retrofit of soft-story buildings): The house stays on its foundation and is far less likely to collapse, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Seismic retrofit (US: cripple-wall bracing and foundation bolting, with California's Earthquake Brace + Bolt grants; retrofit of soft-story buildings): The house stays on its foundation and is far less likely to collapse, which breaks the chain to Gates B and C2.",
      "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Defense][Individual] Earthquake shelter or shelter bed fitted inside one room (Japan: devices on Tokyo's list of low-cost, reliable seismic retrofit methods, with installation grants in many municipalities): if the house partly collapses, the steel frame keeps a space around the bed or room, which breaks the chain to Gate B. Limit: it protects only the people inside it at the time."
     ],
@@ -1695,10 +1770,10 @@
     "Gate C: life after the quake is threatened (shelters, outages, disaster-related deaths)": []
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Repairs and living costs are paid for within the policy.",
-    "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Repairs and living costs are paid for within the policy.",
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "earthquake_collapse": {
    "keywords": [
@@ -1712,20 +1787,28 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. Ground shaking is the only starting point. A (a building with weak seismic resistance collapses) → B (people are trapped) → C1 (fire spreads to them) / C2 (rescue is too late) → D.",
+   "note": "Single type. Ground shaking is the only starting point. A (a building with weak seismic resistance collapses) → B (people are trapped) → C1 (fire spreads to them) / C2 (rescue is too late) → D (the trapped people die or are left with lasting injury: final threat); A → B2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate D)' or '(via Gate B2)'; insurance and public assistance belong to B2.",
    "structure": {
     "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "A strong earthquake collapses buildings with weak seismic resistance",
-    "vulnerability_chain": "STOP Rule → Gate A (collapse) → Gate B (trapped) → Gate C1 (fire) / Gate C2 (rescue delayed) → Gate D",
-    "threat_chain": "A → B → C1 / C2 → D",
+    "vulnerability_chain": "STOP Rule → Gate A (collapse) → Gate B (trapped) → Gate C1 (fire) / Gate C2 (rescue delayed) → Gate D; Gate A → Gate B2 (the home is lost)",
+    "threat_chain": "A → B → C1 / C2 → D; A → B2",
     "gates_without_shields": {
-     "D": "the trapped people die or are left with lasting injury"
-    }
+     "D": "the trapped people die or are left with lasting injury",
+     "B2": "the household loses its home and cannot afford to rebuild"
+    },
+    "final_gates": [
+     "B2",
+     "D"
+    ],
+    "always_draw": [
+     "B2"
+    ]
    },
    "key_shields": {
     "Gate A: a building with weak seismic resistance collapses": [
-     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; soft-story or unreinforced-masonry retrofit; California Earthquake Brace + Bolt grants): The building is far less likely to collapse, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Choosing a home built to modern seismic codes when buying or renting: Newer code-compliant buildings rarely collapse, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; soft-story or unreinforced-masonry retrofit; California Earthquake Brace + Bolt grants): The building is far less likely to collapse, which breaks the chain to Gates B and B2.",
+     "[Deterrence][Individual] Choosing a home built to modern seismic codes when buying or renting: Newer code-compliant buildings rarely collapse, which breaks the chain to Gates B and B2.",
      "[Defense][Individual] Earthquake shelter or shelter bed fitted inside one room (Japan: devices on Tokyo's list of low-cost, reliable seismic retrofit methods, with installation grants in many municipalities): if the house collapses, the steel frame keeps a space around the bed or room, which breaks the chain to Gate B. Limit: it protects only the people inside it at the time; the rest of the house can still collapse."
     ],
     "Gate B: people are trapped in the collapsed building": [
@@ -1741,10 +1824,10 @@
     ]
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies): Rebuilding and living costs are paid for within the policy.",
-    "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate B2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate B2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "earthquake_fire": {
    "keywords": [
@@ -1769,6 +1852,9 @@
     },
     "final_gates": [
      "C1",
+     "C2"
+    ],
+    "always_draw": [
      "C2"
     ]
    },
@@ -1811,16 +1897,26 @@
    ],
    "stop_rule_type": "single",
    "max_depth": "B",
-   "note": "Single type. A very large earthquake is the only starting point. Shaking (A1), tsunami (A2) and fire (A3) are parallel gates converging on B (disaster-related deaths and the collapse of daily life). Covers Cascadia, the San Andreas and other major quakes. Combines the main shields of earthquake_shaking, natural_disaster and earthquake_fire.",
+   "note": "Single type. A very large earthquake is the only starting point. Shaking (A1), tsunami (A2) and fire (A3) are parallel gates converging on B (disaster-related deaths and the collapse of daily life: final threat) and B2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate B)' or '(via Gate B2)'; insurance and public assistance belong to B2. Covers Cascadia, the San Andreas and other major quakes. Combines the main shields of earthquake_shaking, natural_disaster and earthquake_fire.",
    "structure": {
     "stop_rule": "A very large earthquake occurs (cannot be controlled)",
     "start_threat": "A very large earthquake causes strong shaking, a tsunami and fires at the same time",
-    "vulnerability_chain": "STOP Rule → Gate A1 (shaking) / Gate A2 (tsunami) / Gate A3 (fire) → Gate B (life after the quake is threatened)",
-    "threat_chain": "A1 / A2 / A3 → B"
+    "vulnerability_chain": "STOP Rule → Gate A1 (shaking) / Gate A2 (tsunami) / Gate A3 (fire) → Gate B (life after the quake is threatened) / Gate B2 (the home is lost)",
+    "threat_chain": "A1 / A2 / A3 → B / B2",
+    "gates_without_shields": {
+     "B2": "the household loses its home and cannot afford to rebuild"
+    },
+    "final_gates": [
+     "B",
+     "B2"
+    ],
+    "always_draw": [
+     "B2"
+    ]
    },
    "key_shields": {
     "Gate A1: strong shaking damages buildings, utilities and people": [
-     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; California Earthquake Brace + Bolt grants): The house stays on its foundation, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; California Earthquake Brace + Bolt grants): The house stays on its foundation, which breaks the chain to Gates B and B2.",
      "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Anchoring furniture, TVs and water heaters: Heavy items cannot fall on people, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, which breaks the chain to Gate B.",
@@ -1829,19 +1925,19 @@
     ],
     "Gate A2: a tsunami reaches the coast and harms residents": [
      "[Detection][Individual] Signing up for official emergency alerts (US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground: The water does not reach the home, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground: The water does not reach the home, which breaks the chain to Gates B and B2."
     ],
     "Gate A3: fires spread through the area": [
-     "[Deterrence][Individual] Home fire sprinkler system and interconnected smoke alarms: Fires are held back and everyone is warned at once, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Home fire sprinkler system and interconnected smoke alarms: Fires are held back and everyone is warned at once, which breaks the chain to Gates B and B2.",
      "[Deterrence][Individual] Space heaters with automatic tip-over shutoff: Heaters switch off if they fall, which breaks the chain to Gate B."
     ],
     "Gate B: survivors' lives and health are threatened (disaster-related deaths)": []
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
-    "[Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate B2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate B2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "prostate_cancer": {
    "keywords": [
@@ -2246,6 +2342,32 @@
      "E4": {
       "organization": "attackers steal and encrypt data and demand a ransom"
      }
+    },
+    "words_by_audience": {
+     "A4": {
+      "individual": null
+     },
+     "B": {
+      "organization": "the attacker signs in to the organization's or a staff member's account (starting threat)"
+     },
+     "C1": {
+      "organization": "the attacker changes the password and recovery details, and the organization is locked out"
+     },
+     "C3": {
+      "organization": "the attacker messages customers, partners and staff while posing as the organization"
+     },
+     "C4": {
+      "individual": null
+     },
+     "D2": {
+      "organization": "the organization loses the money"
+     },
+     "D3": {
+      "organization": "customers and partners are defrauded and trust is damaged"
+     },
+     "D4": {
+      "individual": null
+     }
     }
    },
    "key_shields": {
@@ -2299,7 +2421,7 @@
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 21:00"
   },
   "malware_infection": {
    "keywords": [
@@ -3546,7 +3668,12 @@
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "words_by_audience": {
+     "C2": {
+      "individual": "nearby homes and shops are damaged"
+     }
+    }
    },
    "key_shields": {
     "Gate A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination)": [
@@ -3574,7 +3701,7 @@
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: a death or injury is paid out to the family.",
     "(via Gate D) [Recovery][Individual] Home insurance that covers explosion and fire (Japan: fire insurance, which usually covers rupture and explosion, 破裂・爆発; US: homeowners policies), and compensation claimed from the operator: repairs to the home are paid within the policy, and the operator is liable for the rest."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 21:00"
   },
   "workplace_injury": {
    "keywords": [
@@ -3799,7 +3926,8 @@
    "key_shields": {
     "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors": [
      "[Deterrence][Organization] Mechanical ventilation sized for the room, with CO2 monitors and HEPA air cleaners in shared rooms: Airborne germs are diluted and removed, so one infected person does not infect many, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Touch-free fittings (automatic doors, sensor taps and soap dispensers, foot-operated bins) in toilets, kitchens and entrances: Hands do not pick up germs from shared surfaces, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Touch-free fittings (automatic doors, sensor taps and soap dispensers, foot-operated bins) in toilets, kitchens and entrances: Hands do not pick up germs from shared surfaces, which breaks the chain to Gate B.",
+     "[Defense][Organization] CO2 monitors that show when ventilation is too low, with HEPA air cleaners in shared rooms (US CDC and German DGUV workplace guidance): stale air is noticed and filtered, so fewer people are infected, which breaks the chain to Gate B. Limit: helps with airborne infections only."
     ],
     "Gate A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms)": [
      "[Detection][Organization] Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones (part of a HACCP-based system): Food that drifts out of the safe temperature is flagged at once, before bacteria multiply, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
@@ -3807,8 +3935,7 @@
      "[Deterrence][Organization] Water treatment and backflow prevention on the site's water supply: Contaminated water cannot enter taps, ice machines or cooking water, which breaks the chain to Gate B."
     ],
     "Gate B: an outbreak among staff, residents or customers (starting threat)": [
-     "[Defense][Organization] Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency: Work goes on while sick staff stay home, which breaks the chain to Gate C2.",
-     "[Defense][Organization] CO2 monitors that show when ventilation is too low, with HEPA air cleaners in shared rooms (US CDC and German DGUV workplace guidance): stale air is noticed and filtered, so fewer people are infected, which breaks the chain to Gate C2. Limit: helps with airborne infections only."
+     "[Defense][Organization] Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency: Work goes on while sick staff stay home, which breaks the chain to Gate C2."
     ],
     "Gate C2: operations stop: staff are absent, or a food business is ordered to suspend": []
    },
@@ -3816,7 +3943,7 @@
     "(via Gate C1) [Recovery][Organization] Product liability and facility liability insurance covering food poisoning (Japan: product liability insurance and food business liability cover; US and UK: general and product liability insurance): Compensation for customers who fell ill is paid.",
     "(via Gate D) [Recovery][Organization] Business interruption insurance that covers a closure ordered for food poisoning or an infectious disease (Japan: shop business-interruption cover for food poisoning suspension orders; elsewhere, check that disease and contamination are not excluded): Lost income during the suspension is paid, so the organization can reopen."
    ],
-   "last_checked": "2026-12-13 16:00"
+   "last_checked": "2026-12-16 21:00"
   },
   "business_theft": {
    "keywords": [
@@ -4408,7 +4535,12 @@
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "words_by_audience": {
+     "C2": {
+      "individual": null
+     }
+    }
    },
    "key_shields": {
     "Gate A1: trains: a person or vehicle on the track or at a level crossing, a fall from the platform, or a signal passed at danger": [
@@ -4431,7 +4563,7 @@
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "nuclear_accident": {
    "keywords": [
@@ -4518,7 +4650,13 @@
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "words_by_audience": {
+     "C2": {
+      "individual": null,
+      "organization": "the organization that caused the leak faces clean-up orders and claims"
+     }
+    }
    },
    "key_shields": {
     "Gate A1: drinking water is contaminated (lead pipes, PFAS, bacteria, chemicals)": [
@@ -4531,7 +4669,8 @@
     ],
     "Gate A3: chemicals, oil or waste leak from a site into soil, water or air": [
      "[Defense][Organization] Secondary containment (bunds and double-walled tanks) with leak detection sensors on tanks and pipes: A leak is caught in the bund and flagged at once, before it reaches soil or water, which breaks the chain to Gate B.",
-     "[Detection][Organization] Continuous emissions and wastewater monitoring with automatic alarms and shut-off: Releases over the permit limit stop the process before they spread, which breaks the chain to Gate B."
+     "[Detection][Organization] Continuous emissions and wastewater monitoring with automatic alarms and shut-off: Releases over the permit limit stop the process before they spread, which breaks the chain to Gate B.",
+     "[Detection][Both] Official emergency alerts for the home's or site's address (Japan: municipal disaster radio and emergency area mail; US: Wireless Emergency Alerts and the county's alert sign-up; UK: Emergency Alerts): an order to shelter indoors or leave arrives at once after a chemical release, such as a derailment, which breaks the chain to Gate B. Limit: the alert can come only after the release has been detected. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: for a source organization: clean-up orders and claims": []
    },
@@ -4539,7 +4678,7 @@
     "(via Gate C1) [Recovery][Individual] Public compensation schemes for pollution-related health damage where they exist (Japan: the Pollution-Related Health Damage Compensation Act): Recognized victims receive compensation.",
     "(via Gate D) [Recovery][Organization] Environmental impairment liability insurance: Clean-up costs and third-party claims from pollution are paid within the policy."
    ],
-   "last_checked": "2026-12-12 20:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "sexual_offence": {
    "keywords": [
@@ -4636,7 +4775,12 @@
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "words_by_audience": {
+     "C2": {
+      "individual": null
+     }
+    }
    },
    "key_shields": {
     "Gate B: payments, withdrawals or trades cannot be made (starting threat)": [
@@ -4649,7 +4793,7 @@
    "worst_case_shields": [
     "(via Gate D) [Recovery][Both] Compensation from the bank or provider under its terms and regulators' rules (UK: banks have paid compensation for outages under FCA rules; elsewhere, check the account terms), and for organizations business interruption cover for supplier outages: Part of the loss is paid back."
    ],
-   "last_checked": "2026-12-06 15:00"
+   "last_checked": "2026-12-16 21:00"
   },
   "product_recall": {
    "keywords": [
@@ -4692,7 +4836,13 @@
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "words_by_audience": {
+     "C2": {
+      "individual": null,
+      "organization": "the maker or seller faces recall costs and claims"
+     }
+    }
    },
    "key_shields": {
     "Gate A1: a defect in design, manufacturing or materials gets past checks into products on the market": [
@@ -4714,7 +4864,7 @@
     "(via Gate C1) [Recovery][Individual] Product liability law (Japan: the Product Liability Act; US: state product liability law; UK: the Consumer Protection Act 1987; EU: the Product Liability Directive): The maker must compensate injury or damage caused by a defect without proof of fault.",
     "(via Gate D) [Recovery][Organization] Product liability insurance and product recall insurance: Claims and the costs of a recall are paid within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "workplace_violence": {
    "keywords": [
@@ -5778,7 +5928,15 @@
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "words_by_audience": {
+     "B": {
+      "organization": "the organization believes it owes money and is pressed to pay or to confirm its details (starting threat)"
+     },
+     "D2": {
+      "organization": "accounts and loans are opened in the organization's name"
+     }
+    }
    },
    "key_shields": {
     "Gate A1: a call, voicemail or letter from a 'debt collector', 'process server' or 'law office' says the person owes money and will be sued or arrested unless they pay now": [
@@ -5805,7 +5963,7 @@
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan), with the recovery plan at IdentityTheft.gov (US): The cost and work of closing accounts opened in the person's name are covered.",
     "(via Gate D1) [Recovery][Organization] Commercial crime insurance with cover for fraudulent invoices or social engineering: The organization's loss from a fake bill or filing fee is paid within the policy."
    ],
-   "last_checked": "2026-12-13 15:30"
+   "last_checked": "2026-12-16 21:00"
   },
   "home_water_leak": {
    "keywords": [

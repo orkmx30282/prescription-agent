@@ -567,8 +567,9 @@ test("knowledge-base shields a model left out are added to their gate and to the
     category: "earthquake_collapse",
     audience: "individual",
     threats: [
-      { id: "Gate A", description: "a", next_threats: ["Gate B"], shields: [] },
+      { id: "Gate A", description: "a", next_threats: ["Gate B", "Gate B2"], shields: [] },
       { id: "Gate B", description: "b", next_threats: ["Gate D"], shields: [] },
+      { id: "Gate B2", description: "The home is lost", next_threats: [], is_final: true, shields: [] },
       { id: "Gate D", description: "Loss of life", next_threats: [], is_final: true, shields: [] },
     ],
   };
