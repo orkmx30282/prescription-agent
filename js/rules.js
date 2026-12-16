@@ -239,6 +239,22 @@ export class PrescriptionRules {
         item.description = `${words.charAt(0).toUpperCase()}${words.slice(1)} (via ${ids[0]})`;
       }
     }
+    // Two worst cases the model worded differently can turn out to be the same final gate: show the
+    // gate once, with the shields of both.
+    const titled = new Map();
+    for (const item of copy.worst_cases || []) {
+      const key = String(item.description || "").trim().toLowerCase();
+      const first = titled.get(key);
+      if (!first) {
+        titled.set(key, item);
+        continue;
+      }
+      const names = new Set((first.shields || []).map((shield) => String(shield.name || "").trim()));
+      first.shields = [...(first.shields || []), ...(item.shields || []).filter((shield) => !names.has(String(shield.name || "").trim()))];
+    }
+    if (Array.isArray(copy.worst_cases)) {
+      copy.worst_cases = [...titled.values()];
+    }
     return copy;
   }
 

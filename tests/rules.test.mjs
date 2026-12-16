@@ -808,3 +808,19 @@ test("a map with only its entry gates is carried on to the end", () => {
   assert.ok(volcano.map.threats.some((gate) => gate.id === "Gate D"), "the branch to Gate D is drawn too");
   assert.ok(volcano.map.worst_cases.some((worst) => worst.shields.length));
 });
+
+test("a worst case the model wrote twice in different words is shown once", () => {
+  const map = stoppedMap("ransomware", "organization", 7);
+  const insurance = PrescriptionRules.getCategory("ransomware").worst_case_shields.map(({ name, summary, type, actor, via }) => ({ name, summary, type, actor, via }));
+  const at = (gate) => insurance.filter((shield) => shield.via.includes(gate)).map(({ via, ...shield }) => shield);
+  map.worst_cases = [
+    { description: "Data is leaked (via Gate G1)", shields: at("Gate G1") },
+    { description: "The company stops (via Gate G2)", shields: at("Gate G2").slice(0, 1) },
+    { description: "Trust is lost", shields: at("Gate G1") },
+    { description: "The business ends", shields: at("Gate G2") },
+  ];
+  const { map: tidy, check } = tidyLikeThePage(map);
+  assert.deepEqual(check, { ok: true });
+  assert.deepEqual(tidy.worst_cases.map((worst) => worst.description.match(/Gate G[12]/)[0]), ["Gate G1", "Gate G2"]);
+  assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 2]);
+});
