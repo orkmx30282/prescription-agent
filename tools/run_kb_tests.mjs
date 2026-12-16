@@ -16,6 +16,13 @@
 // Results are written after every case: tools/out/kb_test_results.md and .csv, and
 // tools/out/kb_test_details.txt with every refused draft (passed cases too).
 //   --mock                          check the harness without a model or a key
+//   --replay [file]                 draw the saved drafts again with this version of the site and
+//                                   judge them; no model, no key, no cost
+// A case passes only when it reaches the expected category for the right audience AND the
+// prescription itself is sound (tools/map_quality.mjs). The model's own drafts are saved in
+// tools/out/kb_test_drafts.json, so a later change to the site or the knowledge base can be
+// checked with --replay. Every prescription is written out as the page shows it, in
+// tools/out/kb_test_prescriptions.txt, to be read or compared with the live site. A replay cannot show a change in how the model picks a category.
 // Results: tools/out/kb_test_results.md and .csv (not committed: tools/out is ignored).
 
 import { readFile, writeFile, appendFile, mkdir } from "node:fs/promises";
@@ -39,7 +46,8 @@ function option(name, fallback) {
 }
 
 const mock = process.argv.includes("--mock");
-const key = mock ? "mock" : process.env.OPENROUTER_API_KEY || "";
+const replay = process.argv.includes("--replay");
+const key = mock || replay ? "mock" : process.env.OPENROUTER_API_KEY || "";
 if (!key) {
   console.error("Set OPENROUTER_API_KEY first, for example in PowerShell:  $env:OPENROUTER_API_KEY = \"sk-or-...\"");
   process.exit(1);
@@ -123,6 +131,8 @@ const { TraceBus } = await import("../runtime/trace.js");
 const { LlmClient } = await import("../runtime/llm.js");
 const { registerActions } = await import("../site-actions.js");
 const { App } = await import("../js/app.js");
+const { MapQuality } = await import("./map_quality.mjs");
+const { KB } = await import("../js/kb-data.js");
 
 const config = JSON.parse(await readFile(join(root, `${NETWORK_NAME}.network.json`), "utf8"));
 const manifest = JSON.parse(await readFile(join(root, "agent-manifest.json"), "utf8"));
@@ -142,7 +152,9 @@ let lastRefusal = "";
 let refusedTotal = 0;
 let refusals = [];
 const showPrescription = App.page.showPrescription.bind(App.page);
+let drafts = [];
 App.page.showPrescription = (map) => {
+  drafts.push(structuredClone(map));
   const check = showPrescription(map);
   if (check && check.ok === false) {
     lastRefusal = String(check.reason || "");
@@ -188,6 +200,7 @@ async function runOne(text) {
   lastRefusal = "";
   refusedTotal = 0;
   refusals = [];
+  drafts = [];
   const trace = new TraceBus();
   const ctx = {
     network,
@@ -212,6 +225,25 @@ async function runOne(text) {
 }
 
 /**
+ * Draw saved drafts again, in the order the model sent them, without calling a model.
+ *
+ * :param saved: The drafts of one case.
+ * :return: What runOne returns.
+ */
+function replayOne(saved) {
+  App.page.clearPrescription();
+  App.page.refused = 0;
+  lastRefusal = "";
+  refusedTotal = 0;
+  refusals = [];
+  drafts = [];
+  for (const draft of saved.drafts) {
+    App.page.showPrescription(structuredClone(draft));
+  }
+  return { map: App.page.prescription, reply: saved.reply || "", refused: App.page.refused, why: lastRefusal, error: "", calls: 0, modelSeconds: 0, refusedTotal, refusals: [...refusals], tools: [] };
+}
+
+/**
  * Judge one result against what the case expects.
  *
  * :param item: The test case.
@@ -225,13 +257,25 @@ function judge(item, run) {
     return drawn ? ["fail", `drew ${drawn}, expected no map`] : ["pass", "no map, as expected"];
   }
   if (!drawn) return ["fail", `no map drawn${run.refused ? ` (${run.refused} drafts refused)` : ""}${run.why ? `; last refusal: ${run.why.slice(0, 300)}` : ""}`];
-  if (item.expect === "unregistered") return ["pass", `drew ${drawn}`];
+  const faults = MapQuality.problems(run.map);
+  const sound = (text) => (faults.length ? ["fail", `${text}, but ${faults.join("; ")}`] : ["pass", text]);
+  if (item.expect === "unregistered") return sound(`drew ${drawn}`);
   if (run.map.audience && run.map.audience !== item.audience) return ["fail", `drew for ${run.map.audience}, expected ${item.audience}`];
-  return item.expect.includes(drawn) ? ["pass", `drew ${drawn}`] : ["fail", `drew ${drawn}, expected ${item.expect.join(" or ")}`];
+  return item.expect.includes(drawn) ? sound(`drew ${drawn}`) : ["fail", `drew ${drawn}, expected ${item.expect.join(" or ")}`];
 }
 
 const all = JSON.parse(await readFile(join(root, "data", "kb_test_cases.json"), "utf8")).cases;
 const only = option("only", "");
+// An id this version does not have means an old folder or a typing mistake: stop before any cost.
+const unknown = only ? only.split(",").filter((id) => !all.some((item) => item.id === id)) : [];
+if (unknown.length) {
+  console.error(`Stopped before calling the model. This folder has no test case: ${unknown.join(", ")}.\nIs it an older version? Unpack the newest zip here first: ${root}`);
+  finished = true;
+  process.exit(1);
+}
+const checkedDates = Object.values(KB.categories).map((data) => String(data.last_checked || "")).sort();
+const version = `${Object.keys(KB.categories).length} categories, ${all.length} cases, knowledge base checked ${checkedDates.at(-1)}`;
+console.log(`Folder: ${root}\nVersion: ${version}`);
 const from = Number(option("from", "0"));
 const limit = Number(option("limit", String(all.length)));
 const chosen = (only ? all.filter((item) => only.split(",").includes(item.id)) : all).slice(from, from + limit);
@@ -245,7 +289,7 @@ const resume = process.argv.includes("--resume");
 async function writeResults() {
   const passed = rows.filter((row) => row.verdict === "pass").length;
   await mkdir(join(root, "tools", "out"), { recursive: true });
-  const md = [`# KB test results — ${new Date().toISOString().slice(0, 16)} — ${model}`, "", `Passed ${passed} of ${rows.length}.`, "",
+  const md = [`# KB test results — ${new Date().toISOString().slice(0, 16)} — ${model}`, "", `Version: ${version}${replay ? " (replay of saved drafts, no model called)" : ""}`, "", `Passed ${passed} of ${rows.length}.`, "",
     "| id | audience | result | reason | seconds | calls, refused, model time |", "|---|---|---|---|---|---|",
     ...rows.map((row) => `| ${row.id} | ${row.audience} | ${row.verdict} | ${row.reason.replace(/\|/g, "/")} | ${row.seconds} | ${row.cost} |`)];
   await writeFile(join(root, "tools", "out", "kb_test_results.md"), md.join("\n") + "\n");
@@ -271,13 +315,44 @@ if (resume) {
 } else {
   await writeFile(details, `KB test details — ${new Date().toISOString().slice(0, 16)} — ${model}\nEvery refused draft is listed, for passed cases too.\n`);
 }
+const draftsFile = join(out, "kb_test_drafts.json");
+const prescriptions = join(out, "kb_test_prescriptions.txt");
+if (!resume) {
+  await writeFile(prescriptions, `Prescriptions as the page shows them — ${new Date().toISOString().slice(0, 16)} — ${model}\n${version}\n\n`);
+}
+let savedDrafts = [];
+if (replay) {
+  const named = process.argv[process.argv.indexOf("--replay") + 1];
+  const file = named && !named.startsWith("--") ? named : draftsFile;
+  try {
+    savedDrafts = JSON.parse(await readFile(file, "utf8")).cases;
+  } catch (err) {
+    console.error(`No saved drafts to replay (${file}): ${String(err?.message || err).slice(0, 200)}`);
+    finished = true;
+    process.exit(1);
+  }
+  console.log(`Replaying ${savedDrafts.length} saved cases. No model is called.`);
+} else if (resume) {
+  try {
+    savedDrafts = JSON.parse(await readFile(draftsFile, "utf8")).cases;
+  } catch {
+    // No drafts were saved before this run.
+  }
+}
+const sameCase = (item) => (saved) => saved.id === item.id && saved.audience === item.audience && saved.input === item.input;
+let skipped = 0;
 const doneAt = new Set(rows.map((row) => row.n));
 for (const [index, item] of chosen.entries()) {
   if (doneAt.has(index)) {
     continue;
   }
   const started = Date.now();
-  let run = await runOne(item.input);
+  const saved = replay ? savedDrafts.find(sameCase(item)) : null;
+  if (replay && !saved) {
+    skipped += 1;
+    continue;
+  }
+  let run = replay ? replayOne(saved) : await runOne(item.input);
   // Stop at once when the key cannot be used any more; every later case would fail the same way.
   if (/HTTP (?:401|402|403)/.test(run.error)) {
     console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: stopped — ${run.error.slice(0, 200)}`);
@@ -288,7 +363,14 @@ for (const [index, item] of chosen.entries()) {
     await new Promise((resolve) => setTimeout(resolve, 20000));
     run = await runOne(item.input);
   }
-  const [verdict, reason] = judge(item, run);
+  if (!replay && !run.error) {
+    savedDrafts = savedDrafts.filter((one) => !sameCase(item)(one));
+    savedDrafts.push({ id: item.id, audience: item.audience, input: item.input, drafts: structuredClone(drafts), reply: run.reply });
+    await writeFile(draftsFile, JSON.stringify({ model, version, cases: savedDrafts }));
+  }
+  const mended = MapQuality.mended(drafts.at(-1));
+  const [verdict, judged] = judge(item, run);
+  const reason = mended.length ? `${judged} [mended by the page: ${mended.join("; ")}]` : judged;
   const seconds = Math.round((Date.now() - started) / 1000);
   const cost = `${run.calls || 0} calls, ${run.refusedTotal || 0} refused, model ${run.modelSeconds || 0}s`;
   rows.push({ n: index, id: item.id, audience: item.audience, verdict, reason, seconds, cost, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });
@@ -298,10 +380,14 @@ for (const [index, item] of chosen.entries()) {
   if (run.reply) lines.push(`Reply: ${run.reply.replace(/\s+/g, " ").slice(0, 400)}`);
   if (verdict !== "pass") (run.tools || []).forEach((step, n) => lines.push(`Tool ${n + 1}: ${step}`));
   await appendFile(details, lines.join("\n") + "\n");
+  await appendFile(prescriptions, `${"=".repeat(70)}\n[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${reason}\nInput: ${item.input}\n\n${run.map ? App.asText(run.map) : "(no prescription was drawn)"}\n\n`);
   console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s [${cost}]`);
 }
 
 const passed = await writeResults();
 finished = true;
 clearInterval(keepAlive);
+if (skipped) {
+  console.log(`${skipped} cases have no saved drafts and were not judged.`);
+}
 console.log(`\nPassed ${passed} of ${rows.length}. Results: tools/out/kb_test_results.md and .csv`);

@@ -75,6 +75,12 @@ End-to-end, on a real model (about 4.6 US dollars for all 306 cases on Gemma 4 3
 
     node tools/run_kb_tests.mjs                  # all cases
     node tools/run_kb_tests.mjs --only 9-2,ai-1  # chosen cases
+    node tools/run_kb_tests.mjs --replay         # judge the saved drafts again, no model and no cost
+
+A case passes only when it reaches the expected category for the right audience and the
+prescription itself is sound: it runs to its final gates, keeps the knowledge base's shields and
+repeats nothing (`tools/map_quality.mjs`). Whether the gates and shields make sense to a reader
+is not judged; read `tools/out/kb_test_prescriptions.txt` for that.
 
 ## Licence
 
