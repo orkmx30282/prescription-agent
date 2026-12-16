@@ -2,6 +2,9 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (worst cases shown twice)
+- Found by the author in the first live run after the update: the ransomware prescription reached both final gates, but each worst case appeared twice. The model had written them twice in different words, and the site gave both the same title. The site now shows each final gate once, with the shields of both. No knowledge-base change.
+
 ## 2026-12-16 (prescriptions that stopped before the end)
 - Raised by the author on the site: a ransomware prescription for an organization stopped at the ransom demand (Gate F). The last gates (G1, a leak and lost trust; G2, a lasting stoppage) were missing, so four shields were dropped and the worst cases were empty. The page's check let it through. Tried on all 93 categories with the final gates left out, the old check passed every one, and 50 lost all their worst-case shields.
 - The site now carries a registered worry on to the end of the chain with the knowledge base's own words (completeChain), and the check names the gates a map leaves out. It also adds an entry gate when a drawn gate would have no starting point. An empty "What to protect" gets a general line by audience.
