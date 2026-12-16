@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (worries that name no cause; safety wording)
+- structure.default_starts (23 worries): when the visitor names no cause, the page draws the common ones instead of all. A worry about the wrong pedal no longer shows motorcycles and falling trees.
+- volcanic_eruption: entry restrictions now say that Mount Ontake erupted in 2014 at alert level 1; eruption alerts on the phone added.
+- home_lifeline_outage: a carbon monoxide alarm, and where a generator must stand.
+- malware_infection A3: a web page that asks the visitor to paste a command.
+- if_happening_now: six more worries, and separate words for individuals and organizations in account_takeover and card_skimming.
+
 ## 2026-12-16 (one starting point, one kind of cause)
 - Found by reading 34 judged cases: 33 passed, yet several held shields for someone else or missed the main one. The cause was starting points that lumped different people or causes together.
 - traffic_accident: walking (A3) and cycling (A7) apart. business_disaster: tsunamis (A6), landslides (A7) and key suppliers (A8) apart from floods and shipping; staff on the site now have warnings, a tsunami refuge and a storm shelter. home_fire: wiring (A1), small batteries (A6), home batteries and solar (A7) apart. sns_investment_fraud: adverts (A1) and a stranger's message (A2) apart. account_takeover A5: game accounts. it_vendor_risk A5: a flaw in a bought product.

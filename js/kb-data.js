@@ -987,7 +987,7 @@ export const KB = {
     "[Recovery][Organization] Takedown requests and legal claims through a lawyer: Removal of posts and damages are pursued through legal procedures.",
     "[Recovery][Organization] Cyber insurance: Damages and response costs are covered within the policy."
    ],
-   "last_checked": "2026-12-16 23:50",
+   "last_checked": "2026-12-17 00:30",
    "structure": {
     "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)",
     "threat_chain": "A1 / A2 / A3 / A4 → B → C1 → D1 / C2 → D2",
@@ -1047,7 +1047,12 @@ export const KB = {
      "A4": {
       "individual": null
      }
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3"
+    ]
    }
   },
   "car_theft": {
@@ -1105,7 +1110,7 @@ export const KB = {
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy.",
     "[Recovery][Individual] Comprehensive insurance that covers stolen parts: A new catalytic converter and the damage done in taking the old one are paid for, less the deductible."
    ],
-   "last_checked": "2026-12-16 23:50",
+   "last_checked": "2026-12-17 00:30",
    "structure": {
     "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)",
     "start_threat": "The car is driven or carried away",
@@ -1130,7 +1135,12 @@ export const KB = {
       "A2",
       "A3"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3"
+    ]
    }
   },
   "stalker": {
@@ -1242,7 +1252,7 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-12-16 23:50",
+   "last_checked": "2026-12-17 00:30",
    "structure": {
     "stop_rule": "People who seek to harm children, in public places and online, and AI chatbots and companion apps that produce sexual or violent content for children (cannot be controlled)",
     "threat_chain": "A1 / A2 → B (starting threat) → C → D; A3 → D",
@@ -1262,7 +1272,11 @@ export const KB = {
      "A child's phone or watch that can contact only parent-approved people (e.g. Gabb, TickTalk; Apple Communication Limits, where parents approve new contacts)": [
       "A2"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
    }
   },
   "bullying": {
@@ -1354,7 +1368,11 @@ export const KB = {
       "A1",
       "A2"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
    },
    "key_shields": {
     "Gate A1: the child gets social media apps or accounts with no limits set": [
@@ -1380,7 +1398,7 @@ export const KB = {
     "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered.",
     "(via Gate C1) [Recovery][Organization] School social workers and the local education office's support services (Japan: school social workers; UK: education welfare officers): The school gets outside help for students whose daily life has broken down."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "home_invasion": {
    "keywords": [
@@ -2385,7 +2403,16 @@ export const KB = {
       "A5"
      ]
     },
-    "if_happening_now": "Use the service's official recovery page now, sign out of all sessions and change the password. If a bank, card or brokerage account is linked, call that firm at once and ask for a block."
+    "if_happening_now": {
+     "individual": "Use the service's official recovery page now, sign out of all sessions and change the password. If a bank, card or brokerage account is linked, call that firm at once and ask for a block.",
+     "organization": "Block the account and end all its sessions in the admin console, then reset its password and sign-in factors from a trusted device. Check for new mail rules, connected apps and administrators, and call your incident-response firm or insurer."
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ]
    },
    "key_shields": {
     "Gate A1: attackers try a password leaked from another service or guessed (credential stuffing)": [
@@ -2441,7 +2468,7 @@ export const KB = {
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "malware_infection": {
    "keywords": [
@@ -2465,13 +2492,14 @@ export const KB = {
    "max_depth": "D",
    "entry_routes": [
     "A1: attackers hide malware in fake downloads, cracked software, malicious ads and fake update prompts on computers → B (the malware runs on the device: starting threat)",
-    "A2: attackers spread fake or malicious phone apps, or send spyware to a phone → B"
+    "A2: attackers spread fake or malicious phone apps, or send spyware to a phone → B",
+    "A3: a web page tricks the person into pasting and running a command (a fake 'verify you are human' check or error message) → B"
    ],
-   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For malware that encrypts data for a ransom, use ransomware; for malware that arrives as an email attachment, use phishing; for a malicious app installed from a scam text, use smishing. STOP Rule: criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled). Never use 'downloading carelessly' as the STOP Rule. A1 and A2 converge on B (the malware runs on the device: starting threat). Draw A1 for a computer and A2 for a phone; draw both only when the worry names both or no device. B → C1 (saved passwords, signed-in sessions and card details are stolen) → D1 (accounts are taken over and money is stolen, or attackers enter the organization's systems). B → C2 (the device is controlled remotely: it is spied on, or used in a botnet to attack others) → D2 (private information is exposed, or the device is used in attacks on others). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry names; if it names none, draw both. 'Do not download from unknown sites' and 'be careful with apps' depend on people and are not shields; settings that block unknown programs and apps are. For people who may be targeted by spyware (journalists, activists, people in public roles), mention Lockdown Mode on an iPhone, iPad or Mac in the reply only. Fake apps that ask for accessibility (assistive) access to control the phone remotely are A2; Android restricted settings is the shield at Gate B.",
+   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For malware that encrypts data for a ransom, use ransomware; for malware that arrives as an email attachment, use phishing; for a malicious app installed from a scam text, use smishing. STOP Rule: criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled). Never use 'downloading carelessly' as the STOP Rule. A1 and A2 converge on B (the malware runs on the device: starting threat). Draw A1 for a computer and A2 for a phone; draw both only when the worry names both or no device. B → C1 (saved passwords, signed-in sessions and card details are stolen) → D1 (accounts are taken over and money is stolen, or attackers enter the organization's systems). B → C2 (the device is controlled remotely: it is spied on, or used in a botnet to attack others) → D2 (private information is exposed, or the device is used in attacks on others). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry names; if it names none, draw both. 'Do not download from unknown sites' and 'be careful with apps' depend on people and are not shields; settings that block unknown programs and apps are. For people who may be targeted by spyware (journalists, activists, people in public roles), mention Lockdown Mode on an iPhone, iPad or Mac in the reply only. Fake apps that ask for accessibility (assistive) access to control the phone remotely are A2; Android restricted settings is the shield at Gate B. A3 for a page that asks the visitor to press keys and paste a command (ClickFix, a fake CAPTCHA).",
    "structure": {
     "stop_rule": "Criminals who spread malware that steals passwords and money, spies on people or turns devices into a botnet (cannot be controlled)",
     "start_threat": "The malware runs on the device",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
     "gates_without_shields": {
      "D1": {
       "individual": "accounts are taken over and money is stolen",
@@ -2485,12 +2513,18 @@ export const KB = {
     ],
     "only_for": {
      "A standard (non-administrator) account for daily use on the computer": [
-      "A1"
+      "A1",
+      "A3"
      ],
      "Android restricted settings left on (Android 13 and later)": [
       "A2"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Take the device off the internet. From another device, change the passwords of your mail and bank, sign out of all sessions and call the bank if you used it there. Do not sign in on the infected device until it has been reset. At work, tell the IT team at once."
    },
    "key_shields": {
     "Gate A1: attackers hide malware in fake downloads, cracked software, malicious ads and fake update prompts on computers": [
@@ -2501,6 +2535,10 @@ export const KB = {
     "Gate A2: attackers spread fake or malicious phone apps, or send spyware to a phone": [
      "[Deterrence][Both] Keeping Android's 'Install unknown apps' permission off (the default), with Google Play Protect on: Apps from outside the store cannot be installed and installed apps are scanned, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Mobile device management that allows only approved apps on work phones (e.g. Microsoft Intune, Jamf): Unapproved apps cannot be installed, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a web page tricks the person into pasting and running a command (a fake 'verify you are human' check or error message)": [
+     "[Deterrence][Both] Windows Run box turned off (the policy 'Remove Run menu from Start Menu', or an IT service that sets it); on a Mac, macOS 26.4 or later, which warns about commands pasted into Terminal: The steps the fake page asks for do not work, which breaks the chain to Gate B. Limit: newer fake pages ask for Windows Terminal instead.",
+     "[Deterrence][Both] Browser protection that blocks known trick pages (Google Enhanced Safe Browsing, Microsoft Defender SmartScreen): The page that asks for the command is blocked before it is shown, which breaks the chain to Gate B. Limit: brand-new pages can pass."
     ],
     "Gate B: the malware runs on the device (starting threat)": [
      "[Deterrence][Both] Antivirus that stays on and updates itself (e.g. Microsoft Defender Antivirus, built into Windows): Known malware is stopped when it starts, before it can steal passwords, which breaks the chain to Gate C1.",
@@ -2523,7 +2561,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Cyber insurance with incident response services: Investigation, recovery and losses are covered.",
     "(via Gate D2) [Recovery][Individual] Factory reset and restore from a backup made before the infection (iPhone or Android backup, Windows reset): The malware is removed and the device can be used safely again."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "data_leak_org": {
    "keywords": [
@@ -2614,7 +2652,14 @@ export const KB = {
       "A3",
       "A8"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A6"
+    ]
    },
    "key_shields": {
     "Gate A1: an email, a file or a fax is sent to the wrong recipient": [
@@ -2675,7 +2720,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "it_vendor_risk": {
    "keywords": [
@@ -2728,7 +2773,12 @@ export const KB = {
      "Automatic deletion of files from the transfer or sharing system after a few days, with the data encrypted before it is uploaded": [
       "A5"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A5"
+    ]
    },
    "key_shields": {
     "Gate A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network)": [
@@ -2762,7 +2812,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "ai_loss_of_control": {
    "keywords": [
@@ -2843,7 +2893,11 @@ export const KB = {
     },
     "start_by_entry": {
      "A3": "The AI gives false information in the organization's name"
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
    },
    "key_shields": {
     "Gate A1: an attacker plants hidden instructions in content the AI agent reads (prompt injection)": [
@@ -2870,7 +2924,7 @@ export const KB = {
     "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
     "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "deepfake_scam": {
    "keywords": [
@@ -2971,7 +3025,7 @@ export const KB = {
     "A6: a power bank, phone, e-bike or other small battery overheats, often while charging → B",
     "A7: a home battery or a rooftop solar system develops a fault → B"
    ],
-   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: wiring or an appliance → A1; a power bank, e-bike or small battery → A6; a home battery or solar panels → A7; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, draw all. An electric or hybrid car that catches fire or is charging at home is vehicle_fire (A2), not this category. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: wiring or an appliance → A1; a power bank, e-bike or small battery → A6; a home battery or solar panels → A7; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, the page draws the common ones. An electric or hybrid car that catches fire or is charging at home is vehicle_fire (A2), not this category. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
    "structure": {
     "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, gas that leaks from pipes, hoses, appliances or a broken gas main, and lightning",
     "start_threat": "A fire starts and spreads in the home",
@@ -2994,7 +3048,13 @@ export const KB = {
       "A7"
      ]
     },
-    "if_happening_now": "If there is a fire or a smell of gas now, get everyone out, touch no switches if it is gas, and call from outside (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Do not go back in."
+    "if_happening_now": "If there is a fire or a smell of gas now, get everyone out, touch no switches if it is gas, and call from outside (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Do not go back in.",
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3",
+     "A6"
+    ]
    },
    "key_shields": {
     "Gate A1: wiring, a plug or an appliance develops a fault (arcing or overheating)": [
@@ -3042,7 +3102,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "vehicle_fire": {
    "keywords": [
@@ -3243,7 +3303,7 @@ export const KB = {
     "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → B",
     "A7: a vehicle approaches the person's bicycle where the driver cannot easily see it (at night, at a junction) → B"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate B by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1, A2 and A3. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority.",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate B by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1 and A2. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority.",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
@@ -3301,7 +3361,11 @@ export const KB = {
       "A6",
       "A7"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
    },
    "key_shields": {
     "Gate A1: another vehicle enters the person's path": [
@@ -3345,7 +3409,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim.",
     "(via Gate D1) [Recovery][Individual] Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car): Treatment and lost income are paid even when the driver flees or has no insurance. Limit: policies and states differ, so ask the insurer whether walking and cycling are covered."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "bicycle_theft": {
    "keywords": [
@@ -3382,6 +3446,10 @@ export const KB = {
     "final_gates": [
      "C2",
      "D1"
+    ],
+    "default_starts": [
+     "A1",
+     "A2"
     ]
    },
    "key_shields": {
@@ -3409,7 +3477,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Bicycle theft insurance or theft compensation (Japan: theft compensation sold with a new bicycle by the maker or shop; UK: specialist cycle insurance, which often requires a Sold Secure Gold or Diamond lock; US: homeowners or renters insurance, or a recovery warranty such as 529 Garage's): The cost of a replacement bike is paid within the policy.",
     "(via Gate C2) [Recovery][Individual] E-bike battery theft compensation from the maker (Japan: Panasonic's Sakizonae pays 70% of a new battery; Yamaha's e-Anshin Plus One replaces the battery for 30% of its price): A stolen battery is replaced for a fraction of its price."
    ],
-   "last_checked": "2026-12-16 20:30"
+   "last_checked": "2026-12-17 00:30"
   },
   "home_accident": {
    "keywords": [
@@ -3486,7 +3554,12 @@ export const KB = {
      "Personal accident insurance that accepts an older person with dementia and covers accidental swallowing": [
       "A7"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A3"
+    ],
+    "if_happening_now": "If someone has swallowed a battery, magnet, detergent or medicine, do not make them vomit; call now: US Poison Help 1-800-222-1222, Australia 13 11 26, UK 111, Japan 119. For a bad fall or someone found in the bath, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance)."
    },
    "key_shields": {
     "Gate A1: the changing room and bathroom are cold and the bath is deep and hot": [
@@ -3536,7 +3609,7 @@ export const KB = {
     "(via Gate B4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy.",
     "(via Gate B4) [Recovery][Individual] Personal accident insurance that accepts an older person with dementia and covers accidental swallowing: Part of the treatment costs is paid within the policy. Limit: many policies set an age limit or exclude dementia, so check the terms."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "belongings_theft": {
    "keywords": [
@@ -3590,7 +3663,12 @@ export const KB = {
      "A2": "Pickpockets and thieves who take unattended belongings",
      "A3": "People who keep a lost phone or wallet they find",
      "A4": "Thieves who drug drinks to rob people"
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3"
+    ]
    },
    "key_shields": {
     "Gate A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket": [
@@ -3621,7 +3699,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and zero-liability policies; UK and Australia: card issuers' fraud refunds; Japan: card issuers' fraud cover): Charges made with a stolen card are refunded.",
     "(via Gate C3) [Recovery][Individual] Phone insurance with theft and loss cover (e.g. AppleCare+ with Theft and Loss, carriers' device insurance, or personal-possessions cover on home contents insurance): A replacement phone is paid for within the policy."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-17 00:30"
   },
   "business_disaster": {
    "keywords": [
@@ -3726,7 +3804,12 @@ export const KB = {
      "A6": "Tsunamis that strike the coast",
      "A7": "Heavy rain and earthquakes that bring down slopes",
      "A8": "Cyberattacks and system failures at key suppliers, and worldwide shortages of parts"
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3"
+    ]
    },
    "key_shields": {
     "Gate A1: strong shaking from an earthquake hits the site": [
@@ -3781,7 +3864,7 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Political risk and trade insurance (Japan: NEXI overseas investment insurance and trade insurance; US: DFC political risk insurance; World Bank Group: MIGA guarantees): losses are paid when an overseas site is destroyed by war or confiscated, or when an export cannot be delivered or paid for because of war or an import ban, so the organization can keep going. Limit: cover depends on the country, the contract and the policy, and a war already under way may be excluded.",
     "(via Gate E) [Recovery][Organization] Contingent (dependent) business interruption insurance that names key suppliers and carriers: Lost income is paid when a supplier or carrier the organization depends on stops. Limit: many policies pay only after physical damage at the supplier, or only for a security failure, so check that a system failure is covered too."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "fleet_accident": {
    "keywords": [
@@ -3833,7 +3916,12 @@ export const KB = {
      "A2": "The human limits of any driver, such as drowsiness, fatigue or a moment's distraction",
      "A3": "Wear and faults in any vehicle, and loads that shift",
      "A4": "Strong winds"
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3"
+    ]
    },
    "key_shields": {
     "Gate A1: other road users, road works or weather put a company vehicle in danger": [
@@ -3865,7 +3953,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
     "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-17 00:30"
   },
   "workplace_fire": {
    "keywords": [
@@ -4603,7 +4691,11 @@ export const KB = {
      "A1": "Scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents",
      "A2": "Scammers who message people with paid 'tasks' to take fees and deposits",
      "A3": "Trafficking groups that lure people abroad with fake jobs and hold them in scam compounds"
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
    },
    "key_shields": {
     "Gate A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews)": [
@@ -4630,7 +4722,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan): The cost of closing fraudulent accounts and restoring your identity is paid.",
     "(via Gate D3) [Recovery][Both] Registration of trips abroad with the foreign ministry (Japan: Tabireg or the overseas residency registration; US: the Smart Traveler Enrollment Program): Embassies know the person is in the country and can work to locate and rescue them, though help is not guaranteed."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-17 00:30"
   },
   "embezzlement": {
    "keywords": [
@@ -4777,12 +4869,14 @@ export const KB = {
     ],
     "start_by_entry": {
      "A2": "An eruption starts while people are near the crater"
-    }
+    },
+    "if_happening_now": "If it erupts while you are near the crater, get into a shelter or behind a large rock at once, protect your head with a helmet or backpack and cover your mouth, then move away from the crater when the rocks stop falling."
    },
    "key_shields": {
     "Gate A2: people are near the crater when it erupts (ballistic rocks, pyroclastic flows, volcanic gas)": [
-     "[Deterrence][Both] Entry restrictions tied to official volcanic alert levels (Japan: the Japan Meteorological Agency's volcanic alert levels; US: USGS volcano alert levels; New Zealand: GeoNet volcanic alert levels): Areas near the crater are closed when activity rises, so people are not there when it erupts, which breaks the chain to Gate C1.",
-     "[Defense][Organization] Shelters built near craters and on trails by the land manager or operator (reinforced huts that withstand falling rocks): People caught near the crater have somewhere to shelter at once, which breaks the chain to Gate C1."
+     "[Deterrence][Both] Entry restrictions tied to official volcanic alert levels (Japan: the Japan Meteorological Agency's volcanic alert levels; US: USGS volcano alert levels; New Zealand: GeoNet volcanic alert levels): Areas near the crater are closed when activity rises, so people are not there when it erupts, which breaks the chain to Gate C1. Limit: a steam-driven eruption can come with almost no warning; Mount Ontake erupted in September 2014 while its alert was at level 1, the lowest, so a low level does not mean that the crater is safe.",
+     "[Defense][Organization] Shelters built near craters and on trails by the land manager or operator (reinforced huts that withstand falling rocks): People caught near the crater have somewhere to shelter at once, which breaks the chain to Gate C1.",
+     "[Detection][Individual] Eruption alerts on the phone through a disaster app (Japan: apps that push the Japan Meteorological Agency's eruption flash report, funka sokuho; New Zealand: the GeoNet app): People on the mountain learn within minutes that an eruption has started and can take cover, which breaks the chain to Gate C1. Limit: near the crater, rocks can fall before any alert, and there is often no signal. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A1: an eruption spreads ash over a wide area": [
      "[Detection][Individual] Emergency alerts pushed to phones (Japan: J-Alert and emergency area mail; US: Wireless Emergency Alerts; UK: Emergency Alerts): Ash-fall and evacuation warnings reach you without searching for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
@@ -4798,7 +4892,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Both] Insurance that covers volcanic eruption (Japan: earthquake insurance, which covers eruption, attached to fire insurance; US and elsewhere: check that the home or commercial policy covers volcanic eruption and ash): Repairs and, for organizations, lost income are paid within the policy."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-17 00:30"
   },
   "extreme_weather": {
    "keywords": [
@@ -5516,7 +5610,14 @@ export const KB = {
     },
     "start_by_entry": {
      "A5": "A bomb threat or hoax call reaches the school"
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "if_happening_now": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real."
    },
    "key_shields": {
     "Gate A1: an intruder tries to enter the school, nursery or club": [
@@ -5552,7 +5653,7 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy.",
     "(via Gate C2) [Recovery][Organization] Property and business interruption insurance with a denial-of-access or threat extension: Extra costs and lost income are paid when the authorities close the site after a threat. Limit: the extension is optional, and the threat must usually lead to an official order."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "job_loss": {
    "keywords": [
@@ -5598,7 +5699,11 @@ export const KB = {
      "Income protection or disability income insurance (and, for the self-employed, mutual aid schemes such as Japan's small enterprise mutual aid)": [
       "A2"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A3"
+    ]
    },
    "key_shields": {
     "Gate B: the person's income stops or falls sharply (starting threat)": [
@@ -5613,7 +5718,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "cost_of_living": {
    "keywords": [
@@ -5945,6 +6050,9 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
+    ],
+    "default_starts": [
+     "A1"
     ]
    },
    "key_shields": {
@@ -5965,7 +6073,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Out-of-court dispute settlement for decisions by online platforms (EU: certified bodies under Article 21 of the Digital Services Act, such as Appeals Centre Europe): An independent body reviews the suspension, and many platform decisions are overturned, so the account and its data can come back."
    ],
-   "last_checked": "2026-12-12 10:30"
+   "last_checked": "2026-12-17 00:30"
   },
   "gnss_space_disruption": {
    "keywords": [
@@ -6008,7 +6116,11 @@ export const KB = {
      "A2": "People who spoof satellite signals",
      "A3": "Solar storms",
      "A4": "Failures of the satellite systems themselves"
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A3"
+    ]
    },
    "key_shields": {
     "Gate A1: radio jamming drowns out satellite navigation signals (deliberate jammers, including near conflict areas, or faulty equipment)": [
@@ -6031,7 +6143,7 @@ export const KB = {
     "Gate C2: networks and systems that take their time from satellites drift": []
    },
    "worst_case_shields": [],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-17 00:30"
   },
   "online_extortion": {
    "keywords": [
@@ -6080,7 +6192,11 @@ export const KB = {
       "A2"
      ]
     },
-    "if_happening_now": "Do not pay and do not send more images. Keep the messages, block the sender, and tell the police (US: ic3.gov; Japan: #9110). If you are under 18, tell an adult you trust; Take It Down (takeitdown.ncmec.org) helps to get images removed."
+    "if_happening_now": "Do not pay and do not send more images. Keep the messages, block the sender, and tell the police (US: ic3.gov; Japan: #9110). If you are under 18, tell an adult you trust; Take It Down (takeitdown.ncmec.org) helps to get images removed.",
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
    },
    "key_shields": {
     "Gate A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password": [
@@ -6104,7 +6220,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "home_lifeline_outage": {
    "keywords": [
@@ -6141,15 +6257,17 @@ export const KB = {
     "stop_rule_by_entry": {
      "A1": "Failures of the power grid, from disasters, accidents and equipment faults",
      "A2": "Failures of the water supply, from disasters, accidents and equipment faults"
-    }
+    },
+    "if_happening_now": "During a power cut, run a generator only outdoors, well away from doors and windows, and never heat a room with a grill or camping stove: the fumes kill without a smell. If someone depends on a medical device and the battery is running low, call the emergency number."
    },
    "key_shields": {
     "Gate A1: the power supply to the home stops (a grid failure, a storm, an earthquake or an accident at a substation)": [
      "[Defense][Individual] Home battery with rooftop solar set to back up the home automatically (e.g. Tesla Powerwall, Enphase IQ Battery; Japan: home storage batteries with a self-sustaining mode): The home switches to the battery when the grid fails and recharges from the sun, which breaks the chain to Gate B1.",
-     "[Defense][Individual] Standby generator with an automatic transfer switch (e.g. Generac, Kohler home standby generators): The generator starts by itself within seconds of a power cut and runs the home's main circuits, which breaks the chain to Gate B1."
+     "[Defense][Individual] Standby generator with an automatic transfer switch (e.g. Generac, Kohler home standby generators): The generator starts by itself within seconds of a power cut and runs the home's main circuits, which breaks the chain to Gate B1. Limit: it is installed outdoors by a professional, away from doors and windows, because its exhaust is deadly."
     ],
     "Gate B1: the home is without power for hours or days (starting threat)": [
-     "[Defense][Individual] Uninterruptible power supply or portable power station kept plugged in for medical devices and the internet router (e.g. APC Back-UPS; Jackery, EcoFlow, Anker SOLIX with pass-through charging): Devices switch to the battery without a break when the power fails, which breaks the chain to Gate C1."
+     "[Defense][Individual] Uninterruptible power supply or portable power station kept plugged in for medical devices and the internet router (e.g. APC Back-UPS; Jackery, EcoFlow, Anker SOLIX with pass-through charging): Devices switch to the battery without a break when the power fails, which breaks the chain to Gate C1.",
+     "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the power cut set off the alarm before they harm anyone, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once."
     ],
     "Gate A2: the water supply to the home stops (a broken main, a power cut at a pumping station or a disaster)": [
      "[Defense][Individual] Water storage tank fitted in line with the home's supply pipe (Japan: household in-line water storage tanks): Tap water flows through the tank all the time, so it stays fresh with no one replacing it, and the stored water can still be drawn when the supply stops, which breaks the chain to Gate B2."
@@ -6162,7 +6280,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
     "(via Gate C2) [Recovery][Individual] Public emergency water supply (water trucks and supply points run by the water utility or the city): Drinking water is provided during a long outage; it depends on the city and may mean queuing."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-17 00:30"
   },
   "crypto_asset_loss": {
    "keywords": [
@@ -6223,7 +6341,11 @@ export const KB = {
       "A2",
       "A3"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
    },
    "key_shields": {
     "Gate A1: a crypto exchange or broker that holds the person's assets is hacked": [
@@ -6248,7 +6370,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Investor protection funds for securities brokers (Japan: the Japan Investor Protection Fund, up to 10 million yen per person when a failed broker cannot return segregated assets; US: SIPC): Securities a failed broker cannot return are paid for up to the limit; crypto assets have no such fund."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "mail_check_fraud": {
    "keywords": [
@@ -6948,7 +7070,8 @@ export const KB = {
      "DNS record monitoring that checks name servers and address records all the time and raises an alert when they change (e.g. UptimeRobot, Oh Dear)": [
       "A3"
      ]
-    }
+    },
+    "if_happening_now": "Put up a maintenance page, keep a copy of the site and its logs, change every administrator password from a clean device, and restore a version from before the break-in. If a payment page was changed, tell your payment processor at once."
    },
    "key_shields": {
     "Gate A1: attackers exploit a flaw in the website's software (the content management system, plug-ins or web server) or log in with a stolen administrator password": [
@@ -6972,7 +7095,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-17 00:30"
   },
   "card_skimming": {
    "keywords": [
@@ -7013,7 +7136,10 @@ export const KB = {
      "A1": "Criminals who fit skimmers, hidden cameras and fake keypads to cash machines and pumps",
      "A2": "Criminals who tamper with or swap card terminals in shops"
     },
-    "if_happening_now": "At a tampered machine: take it out of service, leave the device in place for the police, and tell the card issuers. For your own card: call the issuer at once and ask for a new card."
+    "if_happening_now": {
+     "individual": "Call the card issuer or bank at once, have the card blocked and ask for a new one, and report each payment you did not make. Tell the police if the bank asks for a report.",
+     "organization": "Take the machine out of service, leave the device in place for the police, and tell the card issuers or your payment processor."
+    }
    },
    "key_shields": {
     "Gate A1: a skimmer with a hidden camera or a fake keypad is fitted to a cash machine or fuel pump": [
@@ -7034,7 +7160,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Protection against unauthorised use under the card's terms and the law (card networks' zero-liability policies; in Japan, the card company's compensation for unauthorised use; in the US, the Truth in Lending Act and Regulation E limits): money taken with a cloned card is refunded. Limit: for debit and cash cards the refund can depend on how soon the loss is reported."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-17 00:30"
   },
   "fraudulent_claims": {
    "keywords": [

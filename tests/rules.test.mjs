@@ -907,8 +907,10 @@ test("the root cause and the situation keep to the chosen starting points", () =
   assert.match(draw("business_disaster", "organization", ["A1", "A5"]).stop_rule, /Earthquakes.*; Wars/);
   assert.equal(draw("home_accident", "individual", ["A4"]).start_threat, "A child falls from a window or balcony");
   assert.match(draw("ai_loss_of_control", "organization", ["A3"]).start_threat, /false information/);
-  // All of them, or none named: the category's own sentence.
-  assert.equal(draw("home_fire", "individual", []).stop_rule, KB.categories.home_fire.structure.stop_rule);
+  // All of them: the category's own sentence. None named: the common causes.
+  const every = PrescriptionRules.startingPoints("home_fire", "individual").map((point) => point.id);
+  assert.equal(draw("home_fire", "individual", every).stop_rule, KB.categories.home_fire.structure.stop_rule);
+  assert.doesNotMatch(draw("home_fire", "individual", []).stop_rule, /lightning|solar/i);
 });
 
 test("a route reaches every end the knowledge base gives it, for life and for the home", () => {
@@ -957,4 +959,18 @@ test("what to do first stands apart from the shields and reaches the agent's ans
     const map = PrescriptionRules.assemble({ category: "sns_investment_fraud", audience: "individual", starting_points: ["A2"] }).map;
     assert.equal(App.facts(map)[0][0], "If it is happening now");
   }
+});
+
+test("a worry that names no cause gets its common causes, and each default exists", () => {
+  for (const [id, data] of Object.entries(KB.categories)) {
+    const all = new Set(["individual", "organization"].flatMap((audience) => PrescriptionRules.startingPoints(id, audience).map((point) => point.id)));
+    for (const start of data.structure?.default_starts || []) {
+      assert.ok(all.has(start), `${id} has no starting point ${start}`);
+    }
+  }
+  const drawn = (starting_points) => PrescriptionRules.assemble({ category: "traffic_accident", audience: "individual", starting_points }).starting_points;
+  assert.deepEqual(drawn(["all"]), ["A1", "A2"]);
+  assert.deepEqual(drawn(["A5"]), ["A5"]);
+  assert.match(PrescriptionRules.ifHappeningNow("account_takeover", "organization"), /admin console/);
+  assert.match(PrescriptionRules.ifHappeningNow("account_takeover", "individual"), /recovery page/);
 });

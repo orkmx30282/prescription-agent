@@ -1758,7 +1758,8 @@
    "case_ja": "ClickFix(偽の認証画面からコマンドを実行させる手口)",
    "entries": {
     "malware_infection": [
-     "A1"
+     "A3",
+     "A1?"
     ]
    }
   },
