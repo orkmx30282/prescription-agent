@@ -27,8 +27,16 @@ export class App {
     this.prescription = null;
     this.version = 0;
     this.refused = 0;
-    this.askEntries = true;
-    this.askedEntries = "";
+    this.choicePanel = document.getElementById("map-choice");
+    this.choicePoints = document.getElementById("map-choice-points");
+    this.choiceList = document.getElementById("map-choice-list");
+    this.choiceHint = document.getElementById("map-choice-hint");
+    this.choiceOthers = document.getElementById("map-choice-others");
+    this.choiceOtherList = document.getElementById("map-choice-other-list");
+    this.choiceStatus = document.getElementById("map-choice-status");
+    this.choice = null;
+    this.choiceShown = "";
+    this.choiceBoxes = new Map();
     this.browsing = "";
     for (const entry of PrescriptionRules.listCategories().categories) {
       this.select.append(new Option(App.label(entry.id), entry.id));
@@ -163,6 +171,7 @@ export class App {
       version: this.version,
       browsing: this.browsing,
       prescription: this.prescription ? structuredClone(this.prescription) : null,
+      choice: this.prescription && this.choice ? structuredClone(this.choice) : null,
     };
   }
 
@@ -216,40 +225,169 @@ export class App {
   }
 
   /**
-   * Check a prescription map with the site's rules and, if it passes, draw it.
+   * Draw a registered worry's prescription from the agent's choices. The page builds it from the
+   * knowledge base (PrescriptionRules.assemble).
+   *
+   * :param choice: {category, audience, subject, protect, starting_points, other_worries}.
+   * :return: {ok: true, version, ...what the agent needs for its reply} or {ok: false, reason}.
+   */
+  drawRegistered(choice) {
+    const built = PrescriptionRules.assemble(choice);
+    if (!built.ok) {
+      return this.refuse(built);
+    }
+    const others = (choice.other_worries || []).filter((id, index, list) => id !== choice.category && list.indexOf(id) === index
+      && PrescriptionRules.assemble({ ...choice, category: id, starting_points: [] }).ok).slice(0, 2);
+    this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, starting_points: built.starting_points, other_worries: others };
+    this.draw(built.map);
+    const names = (list) => (list || []).map((shield) => shield.name);
+    return {
+      ok: true,
+      version: this.version,
+      root_cause: built.map.stop_rule,
+      gates: built.map.threats.map((gate) => ({ id: gate.id, threat: gate.description, shields: names(gate.shields) })),
+      worst_cases: built.map.worst_cases.map((item) => ({ threat: item.description, shields: names(item.shields) })),
+    };
+  }
+
+  /**
+   * Draw again after the visitor changes a starting point or picks another worry on the page.
+   * No model is called.
+   *
+   * :param change: The parts of the choice that change.
+   */
+  changeChoice(change) {
+    const result = PrescriptionRules.assemble({ ...this.choice, ...change });
+    if (!result.ok) {
+      return;
+    }
+    this.choice = { ...this.choice, ...change, starting_points: result.starting_points };
+    this.prescription = result.map;
+    this.version += 1;
+    this.renderMap();
+    if (this.choiceStatus) {
+      this.choiceStatus.textContent = "The prescription below has been updated.";
+    }
+  }
+
+  /**
+   * Draw an unregistered worry's map, which the agent writes itself, if it passes the site's rules.
+   * A map for a registered worry is built from the knowledge base instead: only its choices count.
    *
    * :param map: The prescription map.
    * :return: {ok: true, version, gates, shields} or {ok: false, reason, problems}.
    */
   showPrescription(map) {
-    // Smaller models often write a placeholder shield such as "[]", leave out the links between
-    // gates, put a worst-case shield at a gate, keep shields for gates they left out and copy
-    // shields meant for the other audience; tidy these from the knowledge base.
-    const question = this.askEntries ? PrescriptionRules.entryQuestion(PrescriptionRules.fixGateIds(map)) : "";
-    if (question && this.askedEntries !== map.category) {
-      // Asked once for each worry, and not counted as a refused draft.
-      this.askedEntries = map.category;
-      return { ok: false, reason: question };
+    if (map?.category !== PrescriptionRules.UNREGISTERED && PrescriptionRules.categoryIds().includes(map?.category)) {
+      const drawn = PrescriptionRules.fixGateIds(map).threats;
+      const known = PrescriptionRules.startingPoints(map.category, map.audience).map((point) => point.id);
+      const points = (Array.isArray(drawn) ? drawn : []).map((gate) => String(gate?.id || "").replace(/^Gate /, "").trim()).filter((id) => known.includes(id));
+      return this.drawRegistered({ ...map, starting_points: points });
     }
-    map = PrescriptionRules.dropOrgOnlyGates(PrescriptionRules.dropOtherAudience(PrescriptionRules.dropUnknownShields(PrescriptionRules.dropPlaceholders(PrescriptionRules.restoreKbNames(PrescriptionRules.knownGateIds(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map))))))));
-    map = PrescriptionRules.dropOffRoute(PrescriptionRules.placeShieldsFromKb(PrescriptionRules.linkFromKb(PrescriptionRules.completeChain(PrescriptionRules.addEntryGates(map)))));
-    map = PrescriptionRules.mergeWorstCases(PrescriptionRules.fillMissingShields(PrescriptionRules.dedupeShields(map)));
+    map = PrescriptionRules.dropPlaceholders(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map)));
+    map = PrescriptionRules.mergeWorstCases(PrescriptionRules.dedupeShields(map));
     const check = PrescriptionRules.check(map);
     if (!check.ok) {
-      this.refused += 1;
-      if (this.refused >= App.MAX_REFUSED) {
-        check.reason += ` This is refused draft ${this.refused}. Stop trying: draw nothing, tell the visitor the main problems in two short lines, and suggest a larger model in the AI model settings.`;
-      }
-      return check;
+      return this.refuse(check);
     }
+    this.choice = null;
+    this.draw(map);
+    const shields = map.threats.reduce((sum, gate) => sum + (gate.shields || []).length, 0);
+    return { ok: true, version: this.version, gates: map.threats.length, shields: shields };
+  }
+
+  /**
+   * Count a refused draft, and after a few tell the agent to stop.
+   *
+   * :param check: {ok: false, reason}.
+   * :return: The same answer, with the advice to stop when it is time.
+   */
+  refuse(check) {
+    this.refused += 1;
+    if (this.refused >= App.MAX_REFUSED) {
+      check.reason += ` This is refused draft ${this.refused}. Stop trying: draw nothing, tell the visitor the main problems in two short lines, and suggest a larger model in the AI model settings.`;
+    }
+    return check;
+  }
+
+  /**
+   * Put a checked map on the page and bring it into view.
+   *
+   * :param map: The map.
+   */
+  draw(map) {
     this.refused = 0;
-    this.askedEntries = "";
-    this.prescription = PrescriptionRules.fillFromKb(map);
+    this.prescription = map;
     this.version += 1;
     this.renderMap();
     App.showMapHeading();
-    const shields = map.threats.reduce((sum, gate) => sum + (gate.shields || []).length, 0);
-    return { ok: true, version: this.version, gates: map.threats.length, shields: shields };
+  }
+
+  /**
+   * Show what the prescription assumes, so the visitor can put it right: the starting points as
+   * checkboxes and the next closest worries as buttons.
+   */
+  renderChoice() {
+    if (!this.choicePanel) {
+      return;
+    }
+    const choice = this.prescription && this.choice;
+    const points = choice ? PrescriptionRules.startingPoints(choice.category, choice.audience) : [];
+    const several = points.length > 1;
+    this.choicePanel.hidden = !(several || choice?.other_worries.length);
+    if (this.choiceStatus) {
+      this.choiceStatus.textContent = "";
+    }
+    this.choicePoints.hidden = !several;
+    this.choiceOthers.hidden = !choice?.other_worries.length;
+    const shown = choice ? `${choice.category}|${choice.audience}` : "";
+    // The same boxes stay in place, so the keyboard focus is not lost when the map is redrawn.
+    if (shown !== this.choiceShown) {
+      this.choiceShown = shown;
+      this.choiceBoxes = new Map();
+      const rows = (several ? points : []).map((point) => {
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.setAttribute("type", "checkbox");
+        box.addEventListener("change", () => this.choosePoints(point.id, box.checked));
+        const text = document.createElement("span");
+        text.textContent = point.words.charAt(0).toUpperCase() + point.words.slice(1);
+        label.append(box, text);
+        this.choiceBoxes.set(point.id, box);
+        return label;
+      });
+      this.choiceList.replaceChildren(...rows);
+      const others = (choice?.other_worries || []).map((id) => {
+        const button = document.createElement("button");
+        button.setAttribute("type", "button");
+        button.textContent = App.label(id);
+        button.addEventListener("click", () => this.changeChoice({ category: id, starting_points: [], other_worries: [this.choice.category, ...this.choice.other_worries.filter((other) => other !== id)] }));
+        return button;
+      });
+      this.choiceOtherList.replaceChildren(...others);
+    }
+    for (const [id, box] of this.choiceBoxes) {
+      box.checked = Boolean(choice?.starting_points.includes(id));
+    }
+    this.choiceHint.textContent = several && choice.starting_points.length === points.length
+      ? "All of these are drawn. Keep only the ones that apply to you."
+      : "Change this if it is not what you meant. The prescription is redrawn at once, at no cost.";
+  }
+
+  /**
+   * Turn one starting point on or off. The last one stays on: a prescription needs a start.
+   *
+   * :param id: The starting point, such as "A1".
+   * :param on: Whether it applies.
+   */
+  choosePoints(id, on) {
+    const points = this.choice.starting_points.filter((item) => item !== id).concat(on ? [id] : []);
+    if (!points.length) {
+      this.choiceBoxes.get(id).checked = true;
+      this.choiceStatus.textContent = "At least one must stay selected. Select another one first.";
+      return;
+    }
+    this.changeChoice({ starting_points: points });
   }
 
   /**
@@ -260,6 +398,7 @@ export class App {
   clearPrescription() {
     if (this.prescription) {
       this.prescription = null;
+      this.choice = null;
       this.version += 1;
       this.renderMap();
     }
@@ -469,7 +608,7 @@ export class App {
     const parents = new Set(map.threats.flatMap((gate) => gate.next_threats || []));
     const parts = ["Your prescription", App.facts(map).map(([label, value]) => `${label}: ${value}`).join("\n")];
     if (map.category === PrescriptionRules.UNREGISTERED) {
-      parts.push("This worry is not in the knowledge base. Check the shields before you rely on them.");
+      parts.push("Unchecked draft: this worry is not in the knowledge base. Check the shields before you rely on them.");
     }
     for (const gate of App.rows(map.threats).flat()) {
       const shields = stoppedBy.get(gate.id) || [];
@@ -523,6 +662,7 @@ export class App {
     }
     this.mapBanner.hidden = !(map && map.category === PrescriptionRules.UNREGISTERED);
     this.mapWorstHeading.hidden = !map;
+    this.renderChoice();
     if (!map) {
       this.mapMeta.replaceChildren();
       this.mapGates.replaceChildren();

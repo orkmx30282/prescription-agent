@@ -21,8 +21,8 @@ low spending limit, then delete the saved setup and close the tab afterwards.
 
 | Agent | Job |
 | --- | --- |
-| `prescription_coordinator` (front) | Picks the category, reads it and the axioms, builds the prescription, asks the reviewer, draws it |
-| `axiom_reviewer` | Checks the draft against the axioms and the knowledge base, lists problems with fixes |
+| `prescription_coordinator` (front) | Compares the closest worries and chooses the worry, the audience and the starting points; the page builds the prescription. For a worry that is not registered it drafts a map and asks the reviewer |
+| `axiom_reviewer` | Checks the draft for an unregistered worry against the axioms, lists problems with fixes |
 
 Worries in the knowledge base use only its gates and shields. For other worries the prescription
 follows the axioms and the closest categories, and takes its shields from the shield
@@ -40,7 +40,9 @@ catalogue. The page shows that such a prescription is not checked against the kn
 | `get_axioms` | read | `PrescriptionRules.getAxioms` |
 | `get_shield_catalogue` | read | `PrescriptionRules.getCatalogue`: the general shields for a worry outside the knowledge base |
 | `get_map` | read | `App.page.getState` (js/app.js) |
-| `show_prescription` | write | `App.page.showPrescription`: checks the structure and the checkable axioms (`PrescriptionRules.check`), refuses with `ok: false`, else draws the prescription. When a draft has every starting point of a worry with three or more, or none, it asks once, also with `ok: false`, which ones the worry describes |
+| `compare_worries` | read | `PrescriptionRules.compareWorries`: the notes and starting points of up to three worries, to choose between them |
+| `draw_prescription` | write | `App.page.drawRegistered`: the agent only chooses the worry, the audience and the starting points; `PrescriptionRules.assemble` builds every gate, shield and worst case from the knowledge base. The visitor can change the starting points or the worry on the page, without a model |
+| `show_prescription` | write | `App.page.showPrescription`: for a worry that is not registered, checks the map the agent drafted (`PrescriptionRules.check`), refuses with `ok: false`, else draws it as an unchecked draft |
 
 The bridge (`bridge/bridge-actions.js`) shares the three knowledge-base reads with every
 agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page.
@@ -78,7 +80,7 @@ End-to-end, on a real model (about 4.6 US dollars for all 306 cases on Gemma 4 3
     node tools/run_kb_tests.mjs --replay         # judge the saved drafts again, no model and no cost
 
 A case passes only when it reaches the expected category for the right audience and the
-prescription itself is sound: it runs to its final gates, keeps the knowledge base's shields and
+prescription itself is sound: it starts where the worry starts (`entries` in the test cases), runs to its final gates, keeps the knowledge base's shields and
 repeats nothing (`tools/map_quality.mjs`). Whether the gates and shields make sense to a reader
 is not judged; read `tools/out/kb_test_prescriptions.txt` for that.
 

@@ -18,7 +18,19 @@
     <section class="panel" aria-labelledby="map-heading">
         <h2 id="map-heading">Your prescription</h2>
         <p id="map-empty">No prescription yet. Ask the assistant below, for example: "a scam call pretending to be my bank".</p>
-        <p id="map-banner" class="banner" hidden>This worry is not in the knowledge base. The prescription follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
+        <p id="map-banner" class="banner" hidden><strong>Unchecked draft.</strong> This worry is not in the knowledge base. The prescription follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
+        <section id="map-choice" class="map-choice" aria-label="What this prescription assumes" hidden>
+            <fieldset id="map-choice-points">
+                <legend>This prescription assumes it starts with:</legend>
+                <p id="map-choice-hint"></p>
+                <div id="map-choice-list"></div>
+            </fieldset>
+            <div id="map-choice-others">
+                <p>Not your worry? See it as:</p>
+                <div id="map-choice-other-list"></div>
+            </div>
+            <p id="map-choice-status" role="status" aria-live="polite"></p>
+        </section>
         <div id="map-meta"></div>
         <div id="map-gates"></div>
         <h3 id="map-worst-heading" hidden>💀 Worst cases</h3>
@@ -30,7 +42,7 @@
 
     <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask for a prescription</h2>
-        <p>Tell the assistant what worries you. It picks the matching worry from the knowledge base, builds the prescription, has a second agent check it against the axioms, and draws it above.</p>
+        <p>Tell the assistant what worries you. It picks the matching worry from the knowledge base, and how it starts, and the page builds the prescription from the knowledge base above. If your worry is not there, the assistant drafts one and a second agent checks it against the axioms.</p>
         <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing on this site can be bought, booked or sent: the assistant only reads the knowledge base and draws the prescription.</p>
         <details class="start-guide" open>
           <summary>How to start</summary>

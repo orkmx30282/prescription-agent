@@ -151,18 +151,30 @@ await registerActions({ register: registry.register.bind(registry, scope) });
 let lastRefusal = "";
 let refusedTotal = 0;
 let refusals = [];
-const showPrescription = App.page.showPrescription.bind(App.page);
 let drafts = [];
-App.page.showPrescription = (map) => {
-  drafts.push(structuredClone(map));
-  const check = showPrescription(map);
-  if (check && check.ok === false) {
-    lastRefusal = String(check.reason || "");
-    refusedTotal += 1;
-    refusals.push(lastRefusal);
-  }
-  return check;
-};
+// Both ways to draw: the agent's choice for a registered worry, and its own map for another. One
+// hands over to the other inside the page, so only the outer call is kept.
+let inside = false;
+for (const name of ["drawRegistered", "showPrescription"]) {
+  const original = App.page[name].bind(App.page);
+  App.page[name] = (args) => {
+    if (inside) return original(args);
+    drafts.push(structuredClone(args));
+    inside = true;
+    let check;
+    try {
+      check = original(args);
+    } finally {
+      inside = false;
+    }
+    if (check && check.ok === false) {
+      lastRefusal = String(check.reason || "");
+      refusedTotal += 1;
+      refusals.push(lastRefusal);
+    }
+    return check;
+  };
+}
 
 /**
  * Count what one run cost: model calls, the seconds spent waiting for the model, and refused drafts.
@@ -197,7 +209,6 @@ function usage(trace) {
 async function runOne(text) {
   App.page.clearPrescription();
   App.page.refused = 0;
-  App.page.askedEntries = "";
   lastRefusal = "";
   refusedTotal = 0;
   refusals = [];
@@ -234,13 +245,12 @@ async function runOne(text) {
 function replayOne(saved) {
   App.page.clearPrescription();
   App.page.refused = 0;
-  App.page.askedEntries = "";
   lastRefusal = "";
   refusedTotal = 0;
   refusals = [];
   drafts = [];
   for (const draft of saved.drafts) {
-    App.page.showPrescription(structuredClone(draft));
+    App.page[Array.isArray(draft.threats) ? "showPrescription" : "drawRegistered"](structuredClone(draft));
   }
   return { map: App.page.prescription, reply: saved.reply || "", refused: App.page.refused, why: lastRefusal, error: "", calls: 0, modelSeconds: 0, refusedTotal, refusals: [...refusals], tools: [] };
 }
@@ -263,11 +273,15 @@ function judge(item, run) {
   const sound = (text) => (faults.length ? ["fail", `${text}, but ${faults.join("; ")}`] : ["pass", text]);
   if (item.expect === "unregistered" && drawn !== "unregistered") return ["fail", `drew ${drawn}, expected unregistered`];
   if (item.expect === "unregistered") return sound(`drew ${drawn}`);
-  // Starting points that have nothing to do with the worry make a prescription hard to read.
+  // The right worry from the wrong start gives the wrong shields. "A1" must be drawn, "A1?" may be,
+  // and "*" means the worry names no start, so any will do.
   const wanted = item.entries?.[drawn];
-  if (wanted) {
-    const off = run.map.threats.map((gate) => gate.id.slice(5)).filter((id) => id[0] === "A" && !wanted.includes(id));
+  if (wanted && !wanted.includes("*")) {
+    const points = run.map.threats.map((gate) => gate.id.slice(5)).filter((id) => id[0] === "A");
+    const off = points.filter((id) => !wanted.includes(id) && !wanted.includes(`${id}?`));
+    const lost = wanted.filter((id) => !id.endsWith("?") && !points.includes(id));
     if (off.length) faults.push(`starting points the worry does not describe: ${off.join(", ")}`);
+    if (lost.length) faults.push(`starting points the worry describes but the map lacks: ${lost.join(", ")}`);
   }
   if (run.map.audience && run.map.audience !== item.audience) return ["fail", `drew for ${run.map.audience}, expected ${item.audience}`];
   return item.expect.includes(drawn) ? sound(`drew ${drawn}`) : ["fail", `drew ${drawn}, expected ${item.expect.join(" or ")}`];
@@ -331,8 +345,6 @@ if (!resume) {
 }
 let savedDrafts = [];
 if (replay) {
-  // Nobody is there to answer which starting points the worry describes.
-  App.page.askEntries = false;
   const named = process.argv[process.argv.indexOf("--replay") + 1];
   const file = named && !named.startsWith("--") ? named : draftsFile;
   try {
@@ -379,9 +391,9 @@ for (const [index, item] of chosen.entries()) {
     savedDrafts.push({ id: item.id, audience: item.audience, input: item.input, drafts: structuredClone(drafts), reply: run.reply });
     await writeFile(draftsFile, JSON.stringify({ model, version, cases: savedDrafts }));
   }
-  const mended = MapQuality.mended(drafts.at(-1));
   const [verdict, judged] = judge(item, run);
-  const reason = mended.length ? `${judged} [mended by the page: ${mended.join("; ")}]` : judged;
+  const start = App.page.choice?.starting_points.join("+");
+  const reason = start ? `${judged} [start ${start}]` : judged;
   const seconds = Math.round((Date.now() - started) / 1000);
   const cost = `${run.calls || 0} calls, ${run.refusedTotal || 0} refused, model ${run.modelSeconds || 0}s`;
   rows.push({ n: index, id: item.id, audience: item.audience, verdict, reason, seconds, cost, reply: run.reply.replace(/\s+/g, " ").slice(0, 200) });

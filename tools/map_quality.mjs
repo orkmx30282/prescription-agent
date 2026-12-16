@@ -40,6 +40,15 @@ export class MapQuality {
     for (const gap of R.unfinished(map)) {
       found.push(`stops at ${gap.gate}; ${gap.next.map((item) => item.id).join(" and ")} missing`);
     }
+    // Every gate and link the knowledge base has from these starting points, and nothing else.
+    const entries = gates.map((gate) => gate.id).filter((id) => id[5] === "A");
+    for (const step of R.route(map.category, map.audience, entries)) {
+      const gate = gates.find((one) => one.id === step.id);
+      const lost = step.next.filter((id) => !(gate?.next_threats || []).includes(id));
+      if (!gate || lost.length) {
+        found.push(gate ? `${step.id} does not lead on to ${lost.join(" and ")}` : `${step.id} is missing`);
+      }
+    }
     const chain = R.chainLinks(map.category) || new Map();
     for (const gate of gates) {
       if (!chain.has(gate.id)) {

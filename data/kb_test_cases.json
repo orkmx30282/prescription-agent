@@ -1,5 +1,5 @@
 {
- "about": "Worries for tools/run_kb_tests.mjs. expect: a list of acceptable category ids, 'unregistered' (a map outside the knowledge base is fine), or 'no_map' (the assistant should draw nothing).",
+ "about": "Worries for tools/run_kb_tests.mjs. expect: a list of acceptable category ids, 'unregistered' (a worry the knowledge base does not have), or 'no_map' (the assistant should draw nothing). entries: for each category, the starting points the worry describes: \"A1\" must be drawn, \"A1?\" may be, \"*\" means the worry names none, so any will do. Written by reading each worry, before any model ran on them (2026-12-16).",
  "cases": [
   {
    "id": "1-1",
@@ -9,7 +9,13 @@
     "earthquake_shaking",
     "earthquake_collapse"
    ],
-   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き"
+   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き",
+   "entries": {
+    "earthquake_shaking": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "1-1",
@@ -18,7 +24,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き"
+   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き",
+   "entries": {
+    "business_disaster": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "1-2",
@@ -36,7 +47,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "令和8年台風第6号(2026-06、うるま市で最大瞬間風速40.6m)"
+   "case_ja": "令和8年台風第6号(2026-06、うるま市で最大瞬間風速40.6m)",
+   "entries": {
+    "business_disaster": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "1-3",
@@ -54,18 +70,26 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "令和8年8月千葉豪雨(線状降水帯、浸水被害の半数が浸水想定区域外)"
+   "case_ja": "令和8年8月千葉豪雨(線状降水帯、浸水被害の半数が浸水想定区域外)",
+   "entries": {
+    "business_disaster": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "1-4",
    "audience": "individual",
    "input": "Our house stands below a steep slope. After a typhoon caused hundreds of landslides, I worry a landslide will hit my home.",
    "expect": [
-    "landslide",
-    "storm_flood",
-    "natural_disaster"
+    "landslide"
    ],
-   "case_ja": "令和8年台風第25号の土砂災害(913件、死者12、千葉・神奈川のがけ崩れ)"
+   "case_ja": "令和8年台風第25号の土砂災害(913件、死者12、千葉・神奈川のがけ崩れ)",
+   "entries": {
+    "landslide": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "1-4",
@@ -74,7 +98,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "令和8年台風第25号の土砂災害(913件、死者12、千葉・神奈川のがけ崩れ)"
+   "case_ja": "令和8年台風第25号の土砂災害(913件、死者12、千葉・神奈川のがけ崩れ)",
+   "entries": {
+    "business_disaster": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "1-5",
@@ -83,7 +112,13 @@
    "expect": [
     "volcanic_eruption"
    ],
-   "case_ja": "十勝岳・北海道駒ヶ岳の噴火警戒レベル変更(2026年10月)"
+   "case_ja": "十勝岳・北海道駒ヶ岳の噴火警戒レベル変更(2026年10月)",
+   "entries": {
+    "volcanic_eruption": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "1-5",
@@ -92,7 +127,13 @@
    "expect": [
     "volcanic_eruption"
    ],
-   "case_ja": "十勝岳・北海道駒ヶ岳の噴火警戒レベル変更(2026年10月)"
+   "case_ja": "十勝岳・北海道駒ヶ岳の噴火警戒レベル変更(2026年10月)",
+   "entries": {
+    "volcanic_eruption": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "1-6",
@@ -101,7 +142,12 @@
    "expect": [
     "extreme_weather"
    ],
-   "case_ja": "令和8年夏の熱中症搬送77,638人、発生場所は住居が39.6%で最多"
+   "case_ja": "令和8年夏の熱中症搬送77,638人、発生場所は住居が39.6%で最多",
+   "entries": {
+    "extreme_weather": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "1-6",
@@ -110,7 +156,13 @@
    "expect": [
     "extreme_weather"
    ],
-   "case_ja": "令和8年夏の熱中症搬送77,638人、発生場所は住居が39.6%で最多"
+   "case_ja": "令和8年夏の熱中症搬送77,638人、発生場所は住居が39.6%で最多",
+   "entries": {
+    "extreme_weather": [
+     "A1",
+     "A2"
+    ]
+   }
   },
   {
    "id": "1-7",
@@ -120,7 +172,16 @@
     "natural_disaster",
     "mega_earthquake"
    ],
-   "case_ja": "2026年4月20日の岩手県三陸沖の地震と津波、北海道・三陸沖後発地震注意情報"
+   "case_ja": "2026年4月20日の岩手県三陸沖の地震と津波、北海道・三陸沖後発地震注意情報",
+   "entries": {
+    "natural_disaster": [
+     "*"
+    ],
+    "mega_earthquake": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "1-7",
@@ -129,7 +190,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "2026年4月20日の岩手県三陸沖の地震と津波、北海道・三陸沖後発地震注意情報"
+   "case_ja": "2026年4月20日の岩手県三陸沖の地震と津波、北海道・三陸沖後発地震注意情報",
+   "entries": {
+    "business_disaster": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "1-8",
@@ -156,7 +222,13 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "2026年1〜9月の事業用トラックの死亡事故137件(前年比8件増、大型が増加)"
+   "case_ja": "2026年1〜9月の事業用トラックの死亡事故137件(前年比8件増、大型が増加)",
+   "entries": {
+    "traffic_accident": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "2-1",
@@ -165,7 +237,14 @@
    "expect": [
     "fleet_accident"
    ],
-   "case_ja": "2026年1〜9月の事業用トラックの死亡事故137件(前年比8件増、大型が増加)"
+   "case_ja": "2026年1〜9月の事業用トラックの死亡事故137件(前年比8件増、大型が増加)",
+   "entries": {
+    "fleet_accident": [
+     "A2",
+     "A1?",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "2-2",
@@ -174,7 +253,12 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)"
+   "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)",
+   "entries": {
+    "traffic_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "2-2",
@@ -183,7 +267,13 @@
    "expect": [
     "fleet_accident"
    ],
-   "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)"
+   "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)",
+   "entries": {
+    "fleet_accident": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "2-3",
@@ -192,7 +282,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "JR九州佐世保線の踏切障害事故(遮断機のない第3種踏切、運輸安全委員会報告)"
+   "case_ja": "JR九州佐世保線の踏切障害事故(遮断機のない第3種踏切、運輸安全委員会報告)",
+   "entries": {
+    "public_transport_accident": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "2-3",
@@ -201,7 +296,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "JR九州佐世保線の踏切障害事故(遮断機のない第3種踏切、運輸安全委員会報告)"
+   "case_ja": "JR九州佐世保線の踏切障害事故(遮断機のない第3種踏切、運輸安全委員会報告)",
+   "entries": {
+    "public_transport_accident": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "2-4",
@@ -210,7 +310,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "2026年4月16日、成田空港で小型ジェット機が滑走路を逸脱(重大インシデント)"
+   "case_ja": "2026年4月16日、成田空港で小型ジェット機が滑走路を逸脱(重大インシデント)",
+   "entries": {
+    "public_transport_accident": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "2-4",
@@ -219,7 +324,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "2026年4月16日、成田空港で小型ジェット機が滑走路を逸脱(重大インシデント)"
+   "case_ja": "2026年4月16日、成田空港で小型ジェット機が滑走路を逸脱(重大インシデント)",
+   "entries": {
+    "public_transport_accident": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "2-5",
@@ -228,7 +338,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "旅客船の岸壁衝突など、2026年の船舶事故調査報告"
+   "case_ja": "旅客船の岸壁衝突など、2026年の船舶事故調査報告",
+   "entries": {
+    "public_transport_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "2-5",
@@ -237,7 +352,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "旅客船の岸壁衝突など、2026年の船舶事故調査報告"
+   "case_ja": "旅客船の岸壁衝突など、2026年の船舶事故調査報告",
+   "entries": {
+    "public_transport_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "3-1",
@@ -246,7 +366,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "2026年2月、可搬式ゴンドラの突りょうが外れ足場板ごと墜落(愛知労働局の死亡災害事例)"
+   "case_ja": "2026年2月、可搬式ゴンドラの突りょうが外れ足場板ごと墜落(愛知労働局の死亡災害事例)",
+   "entries": {
+    "workplace_injury": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "3-2",
@@ -255,7 +380,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "2026年1月、製紙工場で運転中のローラーに腕を巻き込まれ死亡、会社を書類送検"
+   "case_ja": "2026年1月、製紙工場で運転中のローラーに腕を巻き込まれ死亡、会社を書類送検",
+   "entries": {
+    "workplace_injury": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "3-3",
@@ -264,7 +394,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "2026年1月、解体現場で落とした解体物片が集積場の作業員に激突(愛知労働局)"
+   "case_ja": "2026年1月、解体現場で落とした解体物片が集積場の作業員に激突(愛知労働局)",
+   "entries": {
+    "workplace_injury": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "3-4",
@@ -287,7 +422,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "2026年2月、解体現場で養生外の発電機の排ガスが流入し4人が一酸化炭素中毒"
+   "case_ja": "2026年2月、解体現場で養生外の発電機の排ガスが流入し4人が一酸化炭素中毒",
+   "entries": {
+    "workplace_injury": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "3-6",
@@ -296,7 +436,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "2025年の職場の熱中症死傷者1,803人で過去最多(2025年6月から対策が義務化)"
+   "case_ja": "2025年の職場の熱中症死傷者1,803人で過去最多(2025年6月から対策が義務化)",
+   "entries": {
+    "workplace_injury": [
+     "A6"
+    ]
+   }
   },
   {
    "id": "3-7",
@@ -324,7 +469,15 @@
     "workplace_injury",
     "industrial_major_accident"
    ],
-   "case_ja": "令和7年度の毒物劇物の流出・漏洩事故(例:硫酸工場の配管から硫酸約400Lが漏洩)"
+   "case_ja": "令和7年度の毒物劇物の流出・漏洩事故(例:硫酸工場の配管から硫酸約400Lが漏洩)",
+   "entries": {
+    "industrial_major_accident": [
+     "A2"
+    ],
+    "workplace_injury": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "4-2",
@@ -333,7 +486,12 @@
    "expect": [
     "workplace_fire"
    ],
-   "case_ja": "2026年5月4日、中国湖南省瀏陽市の花火工場で爆発、26人死亡・61人負傷"
+   "case_ja": "2026年5月4日、中国湖南省瀏陽市の花火工場で爆発、26人死亡・61人負傷",
+   "entries": {
+    "workplace_fire": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "4-3",
@@ -376,7 +534,12 @@
    "expect": [
     "home_fire"
    ],
-   "case_ja": "令和7年の住宅火災の死者970人、うち65歳以上が75.3%(消防庁)"
+   "case_ja": "令和7年の住宅火災の死者970人、うち65歳以上が75.3%(消防庁)",
+   "entries": {
+    "home_fire": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "5-2",
@@ -385,7 +548,12 @@
    "expect": [
     "workplace_fire"
    ],
-   "case_ja": "2026年11月21日、埼玉県三郷市の大型物流施設の冷凍・冷蔵倉庫付近から出火、鎮火まで25時間"
+   "case_ja": "2026年11月21日、埼玉県三郷市の大型物流施設の冷凍・冷蔵倉庫付近から出火、鎮火まで25時間",
+   "entries": {
+    "workplace_fire": [
+     "*"
+    ]
+   }
   },
   {
    "id": "5-3",
@@ -412,17 +580,19 @@
    "expect": [
     "workplace_fire"
    ],
-   "case_ja": "2026年2月16日、弁当工場(札幌)でガス漏れに引火し火災、操業再開めど立たず"
+   "case_ja": "2026年2月16日、弁当工場(札幌)でガス漏れに引火し火災、操業再開めど立たず",
+   "entries": {
+    "workplace_fire": [
+     "*"
+    ]
+   }
   },
   {
    "id": "5-5",
    "audience": "individual",
    "input": "I keep a power bank and a portable power station in my car. I worry they will catch fire.",
    "expect": [
-    "vehicle_fire",
-    "home_fire",
-    "product_recall",
-    "unregistered"
+    "vehicle_fire"
    ],
    "case_ja": "令和7年のリチウムイオン電池等からの火災1,297件、車内でのモバイルバッテリー出火も",
    "entries": {
@@ -438,7 +608,12 @@
    "expect": [
     "care_safety"
    ],
-   "case_ja": "誤った患者への輸血、2020年〜2026年6月に17件(医療安全情報No.237)"
+   "case_ja": "誤った患者への輸血、2020年〜2026年6月に17件(医療安全情報No.237)",
+   "entries": {
+    "care_safety": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "6-2",
@@ -447,7 +622,13 @@
    "expect": [
     "care_safety"
    ],
-   "case_ja": "令和7年度の介護事故報告、転倒・転落641件(骨折426件)、誤嚥・窒息30件のうち14件が死亡(川口市)"
+   "case_ja": "令和7年度の介護事故報告、転倒・転落641件(骨折426件)、誤嚥・窒息30件のうち14件が死亡(川口市)",
+   "entries": {
+    "care_safety": [
+     "A3",
+     "A5"
+    ]
+   }
   },
   {
    "id": "6-3",
@@ -456,7 +637,12 @@
    "expect": [
     "care_safety"
    ],
-   "case_ja": "2026年、輸液ポンプのタッチパネルが落下の衝撃で誤作動するおそれ(米FDAが改修を公表)"
+   "case_ja": "2026年、輸液ポンプのタッチパネルが落下の衝撃で誤作動するおそれ(米FDAが改修を公表)",
+   "entries": {
+    "care_safety": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "6-4",
@@ -465,7 +651,12 @@
    "expect": [
     "product_recall"
    ],
-   "case_ja": "紅麹サプリの健康被害を受け、2026年7月に厚労省部会がサプリ事業者に健康被害の報告義務を課す方向で取りまとめ"
+   "case_ja": "紅麹サプリの健康被害を受け、2026年7月に厚労省部会がサプリ事業者に健康被害の報告義務を課す方向で取りまとめ",
+   "entries": {
+    "product_recall": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "7-1",
@@ -474,7 +665,12 @@
    "expect": [
     "outbreak_business"
    ],
-   "case_ja": "2026年2月、インフルエンザ患者が1週間で16万人超、学級閉鎖等の施設は1万以上"
+   "case_ja": "2026年2月、インフルエンザ患者が1週間で16万人超、学級閉鎖等の施設は1万以上",
+   "entries": {
+    "outbreak_business": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "7-2",
@@ -483,7 +679,12 @@
    "expect": [
     "outbreak_business"
    ],
-   "case_ja": "2026年10月、綾瀬市の事業所内給食施設でノロウイルス食中毒、職員24人(営業禁止)"
+   "case_ja": "2026年10月、綾瀬市の事業所内給食施設でノロウイルス食中毒、職員24人(営業禁止)",
+   "entries": {
+    "outbreak_business": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "7-3",
@@ -492,7 +693,12 @@
    "expect": [
     "environmental_pollution"
    ],
-   "case_ja": "2026年4月1日にPFOS・PFOAが水道水質基準(合算50ng/L)に。香川県観音寺市の井戸水で超過"
+   "case_ja": "2026年4月1日にPFOS・PFOAが水道水質基準(合算50ng/L)に。香川県観音寺市の井戸水で超過",
+   "entries": {
+    "environmental_pollution": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "7-3",
@@ -501,7 +707,12 @@
    "expect": [
     "environmental_pollution"
    ],
-   "case_ja": "2026年4月1日にPFOS・PFOAが水道水質基準(合算50ng/L)に。香川県観音寺市の井戸水で超過"
+   "case_ja": "2026年4月1日にPFOS・PFOAが水道水質基準(合算50ng/L)に。香川県観音寺市の井戸水で超過",
+   "entries": {
+    "environmental_pollution": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "7-4",
@@ -528,7 +739,13 @@
    "expect": [
     "business_theft"
    ],
-   "case_ja": "令和7年の住宅対象侵入窃盗17,152件(前年比7.2%増)、住宅対象侵入強盗146件(13.2%増)"
+   "case_ja": "令和7年の住宅対象侵入窃盗17,152件(前年比7.2%増)、住宅対象侵入強盗146件(13.2%増)",
+   "entries": {
+    "business_theft": [
+     "A1",
+     "A2"
+    ]
+   }
   },
   {
    "id": "8-2a",
@@ -537,16 +754,19 @@
    "expect": [
     "phone_scam"
    ],
-   "case_ja": "2026年上半期の特殊詐欺被害1,816.2億円、うちニセ警察詐欺507.9億円"
+   "case_ja": "2026年上半期の特殊詐欺被害1,816.2億円、うちニセ警察詐欺507.9億円",
+   "entries": {
+    "phone_scam": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "8-2b",
    "audience": "individual",
    "input": "I saw an investment ad on social media featuring a famous investor. I worry it is an investment scam.",
    "expect": [
-    "sns_investment_fraud",
-    "romance_fraud",
-    "deepfake_scam"
+    "sns_investment_fraud"
    ],
    "case_ja": "2026年上半期のSNS型投資詐欺797.9億円・SNS型ロマンス詐欺246.6億円(1件あたり1千万円超)"
   },
@@ -565,10 +785,15 @@
    "audience": "individual",
    "input": "My son found a side job where you just like videos for money. I worry it is a scam.",
    "expect": [
-    "fake_job_scam",
-    "money_mule"
+    "fake_job_scam"
    ],
-   "case_ja": "「動画にいいねするだけ」などの簡単タスク副業で入金を求められ借金が残る(国民生活センター 2026年5月)"
+   "case_ja": "「動画にいいねするだけ」などの簡単タスク副業で入金を求められ借金が残る(国民生活センター 2026年5月)",
+   "entries": {
+    "fake_job_scam": [
+     "A1?",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "8-2e",
@@ -577,7 +802,12 @@
    "expect": [
     "rental_marketplace_scam"
    ],
-   "case_ja": "フリマサービスで偽ブランド品を受け取り評価後に気づき、出品者と連絡がつかない(国民生活センター 2026年3月)"
+   "case_ja": "フリマサービスで偽ブランド品を受け取り評価後に気づき、出品者と連絡がつかない(国民生活センター 2026年3月)",
+   "entries": {
+    "rental_marketplace_scam": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "8-2f",
@@ -595,15 +825,19 @@
    "expect": [
     "embezzlement"
    ],
-   "case_ja": "2026年9月、精密機械商社の元取締役(経理責任者)がネットバンキングで149回、約4.4億円を着服し起訴"
+   "case_ja": "2026年9月、精密機械商社の元取締役(経理責任者)がネットバンキングで149回、約4.4億円を着服し起訴",
+   "entries": {
+    "embezzlement": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "8-3",
    "audience": "individual",
    "input": "Robbers broke windows to enter homes while people were inside. I worry about a violent home invasion.",
    "expect": [
-    "home_invasion",
-    "stalker"
+    "home_invasion"
    ],
    "case_ja": "令和7年の住宅対象侵入強盗146件(前年比13.2%増)、窓ガラスを割って押し入る手口"
   },
@@ -614,7 +848,12 @@
    "expect": [
     "workplace_violence"
    ],
-   "case_ja": "令和7年の住宅対象侵入強盗146件(前年比13.2%増)、窓ガラスを割って押し入る手口"
+   "case_ja": "令和7年の住宅対象侵入強盗146件(前年比13.2%増)、窓ガラスを割って押し入る手口",
+   "entries": {
+    "workplace_violence": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "8-4",
@@ -623,7 +862,12 @@
    "expect": [
     "sexual_offence"
    ],
-   "case_ja": "こども性暴力防止法(日本版DBS)が2026年12月25日に施行、学校・保育所などに性犯罪歴の確認を義務付け"
+   "case_ja": "こども性暴力防止法(日本版DBS)が2026年12月25日に施行、学校・保育所などに性犯罪歴の確認を義務付け",
+   "entries": {
+    "sexual_offence": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "8-4",
@@ -633,7 +877,15 @@
     "school_safety",
     "sexual_offence"
    ],
-   "case_ja": "こども性暴力防止法(日本版DBS)が2026年12月25日に施行、学校・保育所などに性犯罪歴の確認を義務付け"
+   "case_ja": "こども性暴力防止法(日本版DBS)が2026年12月25日に施行、学校・保育所などに性犯罪歴の確認を義務付け",
+   "entries": {
+    "sexual_offence": [
+     "A3"
+    ],
+    "school_safety": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "8-5",
@@ -658,10 +910,15 @@
    "audience": "organization",
    "input": "Our nursery worries about an intruder or a child being taken.",
    "expect": [
-    "school_safety",
-    "child_safety"
+    "school_safety"
    ],
-   "case_ja": "2025年のストーカー相談22,881件、摘発3,717件・禁止命令3,037件はいずれも過去最多"
+   "case_ja": "2025年のストーカー相談22,881件、摘発3,717件・禁止命令3,037件はいずれも過去最多",
+   "entries": {
+    "school_safety": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "9-1",
@@ -670,7 +927,12 @@
    "expect": [
     "account_takeover"
    ],
-   "case_ja": "2026年10月、Google・Appleアカウントの乗っ取りでクラウド保存のパスキーが悪用され証券口座に不正ログインの疑い"
+   "case_ja": "2026年10月、Google・Appleアカウントの乗っ取りでクラウド保存のパスキーが悪用され証券口座に不正ログインの疑い",
+   "entries": {
+    "account_takeover": [
+     "*"
+    ]
+   }
   },
   {
    "id": "9-1",
@@ -679,7 +941,12 @@
    "expect": [
     "account_takeover"
    ],
-   "case_ja": "2026年10月、Google・Appleアカウントの乗っ取りでクラウド保存のパスキーが悪用され証券口座に不正ログインの疑い"
+   "case_ja": "2026年10月、Google・Appleアカウントの乗っ取りでクラウド保存のパスキーが悪用され証券口座に不正ログインの疑い",
+   "entries": {
+    "account_takeover": [
+     "*"
+    ]
+   }
   },
   {
    "id": "9-2",
@@ -688,7 +955,12 @@
    "expect": [
     "malware_infection"
    ],
-   "case_ja": "2026年上半期のランサムウェア被害123件で半期最多、感染経路はVPN機器が最多(警察庁)"
+   "case_ja": "2026年上半期のランサムウェア被害123件で半期最多、感染経路はVPN機器が最多(警察庁)",
+   "entries": {
+    "malware_infection": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "9-2",
@@ -697,15 +969,21 @@
    "expect": [
     "ransomware"
    ],
-   "case_ja": "2026年上半期のランサムウェア被害123件で半期最多、感染経路はVPN機器が最多(警察庁)"
+   "case_ja": "2026年上半期のランサムウェア被害123件で半期最多、感染経路はVPN機器が最多(警察庁)",
+   "entries": {
+    "ransomware": [
+     "A1",
+     "A2?",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "9-3",
    "audience": "individual",
    "input": "I got an email pretending to be the National Tax Agency asking me to install an app. I worry about phishing.",
    "expect": [
-    "phishing",
-    "smishing"
+    "phishing"
    ],
    "case_ja": "2026年10月のフィッシング報告11万6,580件、国税庁をかたり不正アプリを入れさせる手口が約26%に急増"
   },
@@ -725,7 +1003,12 @@
    "expect": [
     "service_breach"
    ],
-   "case_ja": "令和8年度第2四半期の個人情報漏えい等報告5,951件(病院・薬局の誤交付、誤送付、不正アクセスなど)"
+   "case_ja": "令和8年度第2四半期の個人情報漏えい等報告5,951件(病院・薬局の誤交付、誤送付、不正アクセスなど)",
+   "entries": {
+    "service_breach": [
+     "*"
+    ]
+   }
   },
   {
    "id": "9-4",
@@ -734,7 +1017,13 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "令和8年度第2四半期の個人情報漏えい等報告5,951件(病院・薬局の誤交付、誤送付、不正アクセスなど)"
+   "case_ja": "令和8年度第2四半期の個人情報漏えい等報告5,951件(病院・薬局の誤交付、誤送付、不正アクセスなど)",
+   "entries": {
+    "data_leak_org": [
+     "A7?",
+     "A2"
+    ]
+   }
   },
   {
    "id": "9-5",
@@ -743,7 +1032,12 @@
    "expect": [
     "service_outage"
    ],
-   "case_ja": "2026年上半期、1Tbps超のDDoS攻撃が935件(第1→第2四半期で519%増)"
+   "case_ja": "2026年上半期、1Tbps超のDDoS攻撃が935件(第1→第2四半期で519%増)",
+   "entries": {
+    "service_outage": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "9-6",
@@ -752,19 +1046,30 @@
    "expect": [
     "it_vendor_risk"
    ],
-   "case_ja": "2022年10月の大阪急性期・総合医療センターのランサムウェア被害は、給食事業者のリモート保守用VPN機器から侵入"
+   "case_ja": "2022年10月の大阪急性期・総合医療センターのランサムウェア被害は、給食事業者のリモート保守用VPN機器から侵入",
+   "entries": {
+    "it_vendor_risk": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "10-1",
    "audience": "individual",
    "input": "After the earthquake, power was out for days. I worry about a long blackout at home.",
    "expect": [
-    "natural_disaster",
-    "earthquake_shaking",
-    "storm_wind",
-    "home_lifeline_outage"
+    "home_lifeline_outage",
+    "earthquake_shaking"
    ],
-   "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)"
+   "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)",
+   "entries": {
+    "earthquake_shaking": [
+     "A3"
+    ],
+    "home_lifeline_outage": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "10-1",
@@ -773,7 +1078,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)"
+   "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)",
+   "entries": {
+    "business_disaster": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "10-2",
@@ -798,12 +1108,14 @@
    "audience": "individual",
    "input": "A power cut stopped the water supply for 3,300 homes. I worry about water outages.",
    "expect": [
-    "earthquake_shaking",
-    "natural_disaster",
-    "unregistered",
     "home_lifeline_outage"
    ],
-   "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水"
+   "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水",
+   "entries": {
+    "home_lifeline_outage": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "10-3",
@@ -812,7 +1124,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水"
+   "case_ja": "2026年2月12日、停電で熊本市の配水場が止まり約3,300戸が断水",
+   "entries": {
+    "business_disaster": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "10-4",
@@ -821,7 +1138,13 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "2026年7月の台風9号で寧波舟山港・上海港が一時閉鎖、日本向けの海上物流にも遅れ"
+   "case_ja": "2026年7月の台風9号で寧波舟山港・上海港が一時閉鎖、日本向けの海上物流にも遅れ",
+   "entries": {
+    "business_disaster": [
+     "A3",
+     "A4?"
+    ]
+   }
   },
   {
    "id": "10-5",
@@ -848,7 +1171,12 @@
    "expect": [
     "stranded_away_from_home"
    ],
-   "case_ja": "2026年1月25〜26日、札幌の記録的大雪でJR運休1千本超・新千歳空港で90便以上欠航、空港と地下歩行空間で滞留"
+   "case_ja": "2026年1月25〜26日、札幌の記録的大雪でJR運休1千本超・新千歳空港で90便以上欠航、空港と地下歩行空間で滞留",
+   "entries": {
+    "stranded_away_from_home": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "11-1",
@@ -858,7 +1186,15 @@
     "product_recall",
     "home_fire"
    ],
-   "case_ja": "2025年度にNITEへ通知された製品事故1,864件、モバイルバッテリーの事故が大幅に増加"
+   "case_ja": "2025年度にNITEへ通知された製品事故1,864件、モバイルバッテリーの事故が大幅に増加",
+   "entries": {
+    "home_fire": [
+     "A1"
+    ],
+    "product_recall": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "11-1",
@@ -867,7 +1203,12 @@
    "expect": [
     "product_recall"
    ],
-   "case_ja": "2025年度にNITEへ通知された製品事故1,864件、モバイルバッテリーの事故が大幅に増加"
+   "case_ja": "2025年度にNITEへ通知された製品事故1,864件、モバイルバッテリーの事故が大幅に増加",
+   "entries": {
+    "product_recall": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "11-3",
@@ -876,7 +1217,12 @@
    "expect": [
     "product_recall"
    ],
-   "case_ja": "2026年10月、リコール中のリチウムイオンバッテリーで火災等の重大製品事故28件(消費者庁)"
+   "case_ja": "2026年10月、リコール中のリチウムイオンバッテリーで火災等の重大製品事故28件(消費者庁)",
+   "entries": {
+    "product_recall": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "11-3",
@@ -885,7 +1231,12 @@
    "expect": [
     "product_recall"
    ],
-   "case_ja": "2026年10月、リコール中のリチウムイオンバッテリーで火災等の重大製品事故28件(消費者庁)"
+   "case_ja": "2026年10月、リコール中のリチウムイオンバッテリーで火災等の重大製品事故28件(消費者庁)",
+   "entries": {
+    "product_recall": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "11-4",
@@ -894,7 +1245,13 @@
    "expect": [
     "product_recall"
    ],
-   "case_ja": "2025年度の自動車リコール358件・対象401万台、最多はパノラミックビューモニターの不具合128万台"
+   "case_ja": "2025年度の自動車リコール358件・対象401万台、最多はパノラミックビューモニターの不具合128万台",
+   "entries": {
+    "product_recall": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "11-4",
@@ -903,7 +1260,13 @@
    "expect": [
     "product_recall"
    ],
-   "case_ja": "2025年度の自動車リコール358件・対象401万台、最多はパノラミックビューモニターの不具合128万台"
+   "case_ja": "2025年度の自動車リコール358件・対象401万台、最多はパノラミックビューモニターの不具合128万台",
+   "entries": {
+    "product_recall": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "11-5",
@@ -912,17 +1275,26 @@
    "expect": [
     "home_accident"
    ],
-   "case_ja": "浴槽での溺死は令和6年に7,776人、うち65歳以上が約95%で交通事故死の3倍以上(消費者庁資料)"
+   "case_ja": "浴槽での溺死は令和6年に7,776人、うち65歳以上が約95%で交通事故死の3倍以上(消費者庁資料)",
+   "entries": {
+    "home_accident": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "12-1",
    "audience": "individual",
    "input": "Someone is posting lies about me on social media. I worry it will spread.",
    "expect": [
-    "online_defamation",
-    "sns_leakage"
+    "online_defamation"
    ],
-   "case_ja": "SNS上の誹謗中傷・不当なクレームが企業の営業や従業員を脅かす(違法・有害情報相談センターの相談は過去最多)"
+   "case_ja": "SNS上の誹謗中傷・不当なクレームが企業の営業や従業員を脅かす(違法・有害情報相談センターの相談は過去最多)",
+   "entries": {
+    "online_defamation": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "12-1",
@@ -931,7 +1303,12 @@
    "expect": [
     "online_defamation"
    ],
-   "case_ja": "SNS上の誹謗中傷・不当なクレームが企業の営業や従業員を脅かす(違法・有害情報相談センターの相談は過去最多)"
+   "case_ja": "SNS上の誹謗中傷・不当なクレームが企業の営業や従業員を脅かす(違法・有害情報相談センターの相談は過去最多)",
+   "entries": {
+    "online_defamation": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "12-3",
@@ -940,7 +1317,13 @@
    "expect": [
     "online_defamation"
    ],
-   "case_ja": "2026年熊本地震の後、生成AIで加工した被災写真や遺族を装う投稿がSNSで拡散"
+   "case_ja": "2026年熊本地震の後、生成AIで加工した被災写真や遺族を装う投稿がSNSで拡散",
+   "entries": {
+    "online_defamation": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "12-3",
@@ -949,7 +1332,12 @@
    "expect": [
     "online_defamation"
    ],
-   "case_ja": "2026年熊本地震の後、生成AIで加工した被災写真や遺族を装う投稿がSNSで拡散"
+   "case_ja": "2026年熊本地震の後、生成AIで加工した被災写真や遺族を装う投稿がSNSで拡散",
+   "entries": {
+    "online_defamation": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "13-1",
@@ -958,7 +1346,13 @@
    "expect": [
     "financial_elderly"
    ],
-   "case_ja": "65歳以上の無職世帯は夫婦・単身とも赤字で、20年続くと夫婦で約1,018万円不足(2026年度の年金額改定を踏まえた試算)"
+   "case_ja": "65歳以上の無職世帯は夫婦・単身とも赤字で、20年続くと夫婦で約1,018万円不足(2026年度の年金額改定を踏まえた試算)",
+   "entries": {
+    "financial_elderly": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "13-2",
@@ -967,7 +1361,12 @@
    "expect": [
     "job_loss"
    ],
-   "case_ja": "2026年1〜11月に早期・希望退職を募集した上場企業28社・5,569人、黒字企業が6割超"
+   "case_ja": "2026年1〜11月に早期・希望退職を募集した上場企業28社・5,569人、黒字企業が6割超",
+   "entries": {
+    "job_loss": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "13-3",
@@ -976,7 +1375,13 @@
    "expect": [
     "family_care"
    ],
-   "case_ja": "介護・看護を理由とする離職は全国で約10万人、2025年施行の改正育児・介護休業法で介護離職防止の措置を義務化"
+   "case_ja": "介護・看護を理由とする離職は全国で約10万人、2025年施行の改正育児・介護休業法で介護離職防止の措置を義務化",
+   "entries": {
+    "family_care": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "13-4",
@@ -985,7 +1390,12 @@
    "expect": [
     "cost_of_living"
    ],
-   "case_ja": "2026年上半期の「物価高」倒産439件で過去最多、飲食店が最多"
+   "case_ja": "2026年上半期の「物価高」倒産439件で過去最多、飲食店が最多",
+   "entries": {
+    "cost_of_living": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "13-4",
@@ -994,7 +1404,12 @@
    "expect": [
     "business_cost_rise"
    ],
-   "case_ja": "2026年上半期の「物価高」倒産439件で過去最多、飲食店が最多"
+   "case_ja": "2026年上半期の「物価高」倒産439件で過去最多、飲食店が最多",
+   "entries": {
+    "business_cost_rise": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "11-2",
@@ -1003,7 +1418,12 @@
    "expect": [
     "home_accident"
    ],
-   "case_ja": "東京消防庁管内で5年間に5歳以下の子ども5,153人が窒息・誤飲で救急搬送(2026年5月更新)"
+   "case_ja": "東京消防庁管内で5年間に5歳以下の子ども5,153人が窒息・誤飲で救急搬送(2026年5月更新)",
+   "entries": {
+    "home_accident": [
+     "A6"
+    ]
+   }
   },
   {
    "id": "6-2b",
@@ -1012,7 +1432,12 @@
    "expect": [
     "care_safety"
    ],
-   "case_ja": "令和7年度の介護事故報告、転倒・転落641件(骨折426件)、誤嚥・窒息30件のうち14件が死亡(川口市)"
+   "case_ja": "令和7年度の介護事故報告、転倒・転落641件(骨折426件)、誤嚥・窒息30件のうち14件が死亡(川口市)",
+   "entries": {
+    "care_safety": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "13-3",
@@ -1021,7 +1446,12 @@
    "expect": [
     "family_care"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "family_care": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "6-2c",
@@ -1030,7 +1460,12 @@
    "expect": [
     "care_safety"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "care_safety": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "child-sm-1",
@@ -1039,7 +1474,13 @@
    "expect": [
     "child_social_media"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "child_social_media": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "child-sm-2",
@@ -1048,7 +1489,13 @@
    "expect": [
     "child_social_media"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "child_social_media": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "child-sm-3",
@@ -1057,7 +1504,14 @@
    "expect": [
     "child_social_media"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "child_social_media": [
+     "A2?",
+     "A1?",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "ai-1",
@@ -1066,7 +1520,13 @@
    "expect": [
     "ai_loss_of_control"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "ai_loss_of_control": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "ai-2",
@@ -1082,7 +1542,13 @@
    "expect": [
     "job_loss"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "job_loss": [
+     "A1",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "medical-1",
@@ -1098,7 +1564,12 @@
    "expect": [
     "ransomware"
    ],
-   "case_ja": ""
+   "case_ja": "",
+   "entries": {
+    "ransomware": [
+     "*"
+    ]
+   }
   },
   {
    "id": "cinema-outage",
@@ -1108,7 +1579,16 @@
     "service_outage",
     "ransomware"
    ],
-   "case_ja": "109シネマズの不正アクセスによる全館休館(日刊工業新聞 2026-12-10)"
+   "case_ja": "109シネマズの不正アクセスによる全館休館(日刊工業新聞 2026-12-10)",
+   "entries": {
+    "ransomware": [
+     "*"
+    ],
+    "service_outage": [
+     "A2",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "ai-books",
@@ -1118,7 +1598,15 @@
     "ai_loss_of_control",
     "embezzlement"
    ],
-   "case_ja": "AIに不正会計リスク(あずさ監査法人・Sakana AIの実験、日本経済新聞 2026-12)"
+   "case_ja": "AIに不正会計リスク(あずさ監査法人・Sakana AIの実験、日本経済新聞 2026-12)",
+   "entries": {
+    "ai_loss_of_control": [
+     "A2"
+    ],
+    "embezzlement": [
+     "*"
+    ]
+   }
   },
   {
    "id": "intl-call",
@@ -1127,7 +1615,12 @@
    "expect": [
     "phone_scam"
    ],
-   "case_ja": "国際電話番号による特殊詐欺(総務省が個人向け固定電話の国際電話を選択制にする方針、日本経済新聞 2026-12)"
+   "case_ja": "国際電話番号による特殊詐欺(総務省が個人向け固定電話の国際電話を選択制にする方針、日本経済新聞 2026-12)",
+   "entries": {
+    "phone_scam": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "factory-cyber",
@@ -1136,7 +1629,12 @@
    "expect": [
     "ransomware"
    ],
-   "case_ja": "LGエナジーソリューション、サイバー攻撃で全工場停止(日本経済新聞 2026-12)"
+   "case_ja": "LGエナジーソリューション、サイバー攻撃で全工場停止(日本経済新聞 2026-12)",
+   "entries": {
+    "ransomware": [
+     "*"
+    ]
+   }
   },
   {
    "id": "store-leak",
@@ -1147,7 +1645,16 @@
     "phishing",
     "phone_scam"
    ],
-   "case_ja": "豪ウールワース、不正アクセスで1400万人分の情報流出か(日本経済新聞 2026-12)"
+   "case_ja": "豪ウールワース、不正アクセスで1400万人分の情報流出か(日本経済新聞 2026-12)",
+   "entries": {
+    "phone_scam": [
+     "*"
+    ],
+    "service_breach": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "npm-supply",
@@ -1155,20 +1662,31 @@
    "input": "Attackers hijacked a developer's account and published malicious versions of popular npm packages that steal cloud keys. Our developers use many open-source packages and we worry about the same attack.",
    "expect": [
     "it_vendor_risk",
-    "malware_infection",
-    "ransomware"
+    "malware_infection"
    ],
-   "case_ja": "npmサプライチェーン攻撃(2026年の動向)"
+   "case_ja": "npmサプライチェーン攻撃(2026年の動向)",
+   "entries": {
+    "malware_infection": [
+     "A1"
+    ],
+    "it_vendor_risk": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "helpdesk-vish",
    "audience": "organization",
    "input": "Attackers phoned a company's staff posing as IT support and got into its Salesforce environment. We worry a caller will trick our help desk into resetting an employee's password.",
    "expect": [
-    "account_takeover",
-    "phishing"
+    "account_takeover"
    ],
-   "case_ja": "ボイスフィッシングによるSaaS侵入(2026年の動向)"
+   "case_ja": "ボイスフィッシングによるSaaS侵入(2026年の動向)",
+   "entries": {
+    "account_takeover": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "crowdstrike",
@@ -1178,7 +1696,15 @@
     "service_outage",
     "it_vendor_risk"
    ],
-   "case_ja": "CrowdStrikeの更新による世界規模の障害(2024年7月)"
+   "case_ja": "CrowdStrikeの更新による世界規模の障害(2024年7月)",
+   "entries": {
+    "it_vendor_risk": [
+     "A3"
+    ],
+    "service_outage": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "snowflake",
@@ -1186,11 +1712,18 @@
    "input": "In 2024 attackers used stolen passwords without multi-factor authentication to download customer data from many companies' cloud data warehouse accounts. We keep our customer data in a cloud service and worry about the same.",
    "expect": [
     "account_takeover",
-    "data_leak_org",
-    "it_vendor_risk",
-    "ransomware"
+    "it_vendor_risk"
    ],
-   "case_ja": "Snowflake顧客環境からの情報流出(2024年)"
+   "case_ja": "Snowflake顧客環境からの情報流出(2024年)",
+   "entries": {
+    "account_takeover": [
+     "A1"
+    ],
+    "it_vendor_risk": [
+     "A2?",
+     "A4?"
+    ]
+   }
   },
   {
    "id": "mgm",
@@ -1198,30 +1731,46 @@
    "input": "A casino company lost its systems for days in 2023 after attackers phoned its IT help desk posing as an employee and got the account reset. We run hotels and worry about the same attack.",
    "expect": [
     "account_takeover",
-    "ransomware",
-    "phishing"
+    "ransomware"
    ],
-   "case_ja": "MGM Resorts、ヘルプデスクへのなりすまし電話による侵害(2023年)"
+   "case_ja": "MGM Resorts、ヘルプデスクへのなりすまし電話による侵害(2023年)",
+   "entries": {
+    "ransomware": [
+     "A2"
+    ],
+    "account_takeover": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "clickfix",
    "audience": "individual",
    "input": "A website showed me a fake 'verify you are human' page that asked me to press Windows+R and paste a command. I worry this installs malware that steals my passwords.",
    "expect": [
-    "malware_infection",
-    "phishing"
+    "malware_infection"
    ],
-   "case_ja": "ClickFix(偽の認証画面からコマンドを実行させる手口)"
+   "case_ja": "ClickFix(偽の認証画面からコマンドを実行させる手口)",
+   "entries": {
+    "malware_infection": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "panama-drought",
    "audience": "organization",
    "input": "A drought cut the number of ships that could pass the Panama Canal and delayed our imported parts for weeks. We worry our supplies will be cut off again.",
    "expect": [
-    "business_disaster",
-    "extreme_weather"
+    "business_disaster"
    ],
-   "case_ja": "パナマ運河の渇水による物流の遅れ(2023年)"
+   "case_ja": "パナマ運河の渇水による物流の遅れ(2023年)",
+   "entries": {
+    "business_disaster": [
+     "A3?",
+     "A4?"
+    ]
+   }
   },
   {
    "id": "battery-fire",
@@ -1231,7 +1780,15 @@
     "workplace_fire",
     "industrial_major_accident"
    ],
-   "case_ja": "米Moss Landingの蓄電池火災(2025年1月)"
+   "case_ja": "米Moss Landingの蓄電池火災(2025年1月)",
+   "entries": {
+    "workplace_fire": [
+     "A1"
+    ],
+    "industrial_major_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "account-ban",
@@ -1240,7 +1797,12 @@
    "expect": [
     "account_suspension"
    ],
-   "case_ja": "Googleアカウント・Apple IDの停止(サービス依存リスク)"
+   "case_ja": "Googleアカウント・Apple IDの停止(サービス依存リスク)",
+   "entries": {
+    "account_suspension": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "gps-jam",
@@ -1249,7 +1811,13 @@
    "expect": [
     "gnss_space_disruption"
    ],
-   "case_ja": "GNSSの妨害・宇宙天気(宇宙・衛星リスク)"
+   "case_ja": "GNSSの妨害・宇宙天気(宇宙・衛星リスク)",
+   "entries": {
+    "gnss_space_disruption": [
+     "A1",
+     "A3"
+    ]
+   }
   },
   {
    "id": "ai-extortion",
@@ -1258,7 +1826,13 @@
    "expect": [
     "online_extortion"
    ],
-   "case_ja": "AI脅迫メール(性的脅迫・AI生成画像)"
+   "case_ja": "AI脅迫メール(性的脅迫・AI生成画像)",
+   "entries": {
+    "online_extortion": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "red-sea",
@@ -1267,7 +1841,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "紅海危機・港湾スト(海運途絶)"
+   "case_ja": "紅海危機・港湾スト(海運途絶)",
+   "entries": {
+    "business_disaster": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "ai-paste",
@@ -1276,7 +1855,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "Samsung 生成AIへの社外秘入力"
+   "case_ja": "Samsung 生成AIへの社外秘入力",
+   "entries": {
+    "data_leak_org": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "gas-leak",
@@ -1285,7 +1869,12 @@
    "expect": [
     "home_fire"
    ],
-   "case_ja": "北見市ガス漏れ事故(2007)"
+   "case_ja": "北見市ガス漏れ事故(2007)",
+   "entries": {
+    "home_fire": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "kadokawa",
@@ -1294,7 +1883,12 @@
    "expect": [
     "ransomware"
    ],
-   "case_ja": "KADOKAWAランサムウェア(2024)"
+   "case_ja": "KADOKAWAランサムウェア(2024)",
+   "entries": {
+    "ransomware": [
+     "*"
+    ]
+   }
   },
   {
    "id": "change-hc",
@@ -1302,20 +1896,32 @@
    "input": "Our clinic sends all insurance claims through one processing company. When Change Healthcare was hit by ransomware, clinics could not get paid for weeks. I worry about that.",
    "expect": [
     "it_vendor_risk",
-    "ransomware",
     "business_disaster"
    ],
-   "case_ja": "Change Healthcare(2024)"
+   "case_ja": "Change Healthcare(2024)",
+   "entries": {
+    "it_vendor_risk": [
+     "*"
+    ],
+    "business_disaster": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "brokerage-ato",
    "audience": "individual",
    "input": "Someone logged into my online brokerage account with my password, sold my funds and bought foreign stocks, as happened to many Rakuten Securities users. I worry about this.",
    "expect": [
-    "account_takeover",
-    "phishing"
+    "account_takeover"
    ],
-   "case_ja": "証券口座乗っ取り(楽天証券など)"
+   "case_ja": "証券口座乗っ取り(楽天証券など)",
+   "entries": {
+    "account_takeover": [
+     "A1",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "moveit",
@@ -1324,7 +1930,13 @@
    "expect": [
     "it_vendor_risk"
    ],
-   "case_ja": "MOVEit Transfer"
+   "case_ja": "MOVEit Transfer",
+   "entries": {
+    "it_vendor_risk": [
+     "A2",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "noto",
@@ -1334,18 +1946,27 @@
     "earthquake_collapse",
     "earthquake_shaking"
    ],
-   "case_ja": "能登半島地震(2024)"
+   "case_ja": "能登半島地震(2024)",
+   "entries": {
+    "earthquake_shaking": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "atami",
    "audience": "individual",
    "input": "Our house is below a slope where earth was piled up, like in Atami. I worry heavy rain will cause a debris flow.",
    "expect": [
-    "landslide",
-    "storm_flood",
-    "natural_disaster"
+    "landslide"
    ],
-   "case_ja": "熱海土石流(2021)"
+   "case_ja": "熱海土石流(2021)",
+   "entries": {
+    "landslide": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "ontake",
@@ -1354,7 +1975,12 @@
    "expect": [
     "volcanic_eruption"
    ],
-   "case_ja": "御嶽山噴火(2014)"
+   "case_ja": "御嶽山噴火(2014)",
+   "entries": {
+    "volcanic_eruption": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "fukuchiyama",
@@ -1363,7 +1989,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "JR福知山線脱線事故"
+   "case_ja": "JR福知山線脱線事故",
+   "entries": {
+    "public_transport_accident": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "ikebukuro",
@@ -1372,7 +2003,12 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "池袋暴走事故"
+   "case_ja": "池袋暴走事故",
+   "entries": {
+    "traffic_accident": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "kazu-boat",
@@ -1381,7 +2017,12 @@
    "expect": [
     "public_transport_accident"
    ],
-   "case_ja": "知床観光船KAZU I沈没事故"
+   "case_ja": "知床観光船KAZU I沈没事故",
+   "entries": {
+    "public_transport_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "blackout",
@@ -1393,8 +2034,8 @@
    "case_ja": "北海道ブラックアウト(2018)",
    "entries": {
     "business_disaster": [
-     "A1",
-     "A3"
+     "A3",
+     "A1?"
     ]
    }
   },
@@ -1403,10 +2044,14 @@
    "audience": "individual",
    "input": "My mother got a call from someone saying they were from the city office and she had a medical refund, and told her to go to an ATM. I worry she will be tricked.",
    "expect": [
-    "phone_scam",
-    "financial_elderly"
+    "phone_scam"
    ],
-   "case_ja": "還付金詐欺"
+   "case_ja": "還付金詐欺",
+   "entries": {
+    "phone_scam": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "yamibaito",
@@ -1424,7 +2069,12 @@
    "expect": [
     "fake_job_scam"
    ],
-   "case_ja": "東南アジアの特殊詐欺拠点"
+   "case_ja": "東南アジアの特殊詐欺拠点",
+   "entries": {
+    "fake_job_scam": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "baito-tero",
@@ -1437,8 +2087,8 @@
    "case_ja": "バイトテロ",
    "entries": {
     "sns_leakage": [
-     "A2",
-     "A3"
+     "A3",
+     "A2?"
     ],
     "online_defamation": [
      "A1"
@@ -1453,7 +2103,15 @@
     "data_leak_org",
     "it_vendor_risk"
    ],
-   "case_ja": "ベネッセ個人情報漏えい(2014)"
+   "case_ja": "ベネッセ個人情報漏えい(2014)",
+   "entries": {
+    "data_leak_org": [
+     "A3"
+    ],
+    "it_vendor_risk": [
+     "*"
+    ]
+   }
   },
   {
    "id": "takata",
@@ -1474,10 +2132,14 @@
    "audience": "individual",
    "input": "Criminals linked my bank account to a mobile payment service without my knowledge and withdrew money, like the docomo account case. I worry about this.",
    "expect": [
-    "account_takeover",
-    "payment_outage"
+    "account_takeover"
    ],
-   "case_ja": "ドコモ口座不正利用(2020)"
+   "case_ja": "ドコモ口座不正利用(2020)",
+   "entries": {
+    "account_takeover": [
+     "*"
+    ]
+   }
   },
   {
    "id": "osaka-hospital",
@@ -1487,15 +2149,23 @@
     "it_vendor_risk",
     "ransomware"
    ],
-   "case_ja": "大阪急性期・総合医療センター(2022)"
+   "case_ja": "大阪急性期・総合医療センター(2022)",
+   "entries": {
+    "ransomware": [
+     "A1?",
+     "A2?"
+    ],
+    "it_vendor_risk": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "pension-leak",
    "audience": "organization",
    "input": "Staff opened a targeted email attachment and 1.25 million pension records leaked, like the Japan Pension Service case. Our agency worries about the same.",
    "expect": [
-    "phishing",
-    "data_leak_org"
+    "phishing"
    ],
    "case_ja": "日本年金機構情報漏えい(2015)"
   },
@@ -1504,10 +2174,14 @@
    "audience": "organization",
    "input": "A cyberattack on one parts supplier stopped all of Toyota's factories in Japan for a day. We depend on a few key suppliers and worry the same could stop our production.",
    "expect": [
-    "business_disaster",
-    "it_vendor_risk"
+    "business_disaster"
    ],
-   "case_ja": "小島プレス工業サイバー被害(2022)"
+   "case_ja": "小島プレス工業サイバー被害(2022)",
+   "entries": {
+    "business_disaster": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "nagoya-port",
@@ -1516,15 +2190,18 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "名古屋港サイバー攻撃(2023)"
+   "case_ja": "名古屋港サイバー攻撃(2023)",
+   "entries": {
+    "business_disaster": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "yamato-outage",
    "audience": "organization",
    "input": "A system failure at a large delivery company stopped shipments for a day. Our online shop sends everything through one carrier and worries about this.",
    "expect": [
-    "service_outage",
-    "it_vendor_risk",
     "business_disaster"
    ],
    "case_ja": "ヤマト運輸システム障害(2023)",
@@ -1557,10 +2234,14 @@
    "audience": "individual",
    "input": "A crypto exchange where I keep bitcoin was hacked and 48 billion yen was stolen, like DMM Bitcoin. I worry about losing my crypto.",
    "expect": [
-    "crypto_asset_loss",
-    "service_breach"
+    "crypto_asset_loss"
    ],
-   "case_ja": "DMM Bitcoin流出(2024)"
+   "case_ja": "DMM Bitcoin流出(2024)",
+   "entries": {
+    "crypto_asset_loss": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "stranded-org",
@@ -1569,7 +2250,12 @@
    "expect": [
     "stranded_away_from_home"
    ],
-   "case_ja": "大雨・大雪による運休で従業員が帰宅困難(組織)"
+   "case_ja": "大雨・大雪による運休で従業員が帰宅困難(組織)",
+   "entries": {
+    "stranded_away_from_home": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "ftx",
@@ -1578,7 +2264,12 @@
    "expect": [
     "crypto_asset_loss"
    ],
-   "case_ja": "FTX破綻(2022)"
+   "case_ja": "FTX破綻(2022)",
+   "entries": {
+    "crypto_asset_loss": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "quantum-crypto",
@@ -1587,7 +2278,12 @@
    "expect": [
     "crypto_asset_loss"
    ],
-   "case_ja": "量子コンピュータによる暗号資産の暗号解読リスク(Google Quantum AI 2026-03)"
+   "case_ja": "量子コンピュータによる暗号資産の暗号解読リスク(Google Quantum AI 2026-03)",
+   "entries": {
+    "crypto_asset_loss": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "snow-car-co",
@@ -1596,7 +2292,12 @@
    "expect": [
     "stranded_away_from_home"
    ],
-   "case_ja": "JAFの雪中車両実験(埋もれたガソリン車は1分24秒でCO警報値)"
+   "case_ja": "JAFの雪中車両実験(埋もれたガソリン車は1分24秒でCO警報値)",
+   "entries": {
+    "stranded_away_from_home": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "p2p-family",
@@ -1605,17 +2306,26 @@
    "expect": [
     "file_sharing_claim"
    ],
-   "case_ja": "ビットトレントによる発信者情報開示と示談金請求(家族の利用)"
+   "case_ja": "ビットトレントによる発信者情報開示と示談金請求(家族の利用)",
+   "entries": {
+    "file_sharing_claim": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "p2p-fake",
    "audience": "individual",
    "input": "I got a letter claiming to be from a law firm saying I shared videos by file sharing and must pay a settlement within a week. I have never used file sharing. I worry it is a scam.",
    "expect": [
-    "file_sharing_claim",
-    "phishing"
+    "file_sharing_claim"
    ],
-   "case_ja": "裁判所・弁護士をかたる偽の示談金請求"
+   "case_ja": "裁判所・弁護士をかたる偽の示談金請求",
+   "entries": {
+    "file_sharing_claim": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "gift-tracker",
@@ -1633,7 +2343,12 @@
    "expect": [
     "landslide"
    ],
-   "case_ja": "がけ地の家と地震(古い石積み擁壁)"
+   "case_ja": "がけ地の家と地震(古い石積み擁壁)",
+   "entries": {
+    "landslide": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "ev-charge-fire",
@@ -1645,8 +2360,8 @@
    "case_ja": "EV の充電中の火災",
    "entries": {
     "vehicle_fire": [
-     "A1",
-     "A2"
+     "A2",
+     "A1?"
     ]
    }
   },
@@ -1658,7 +2373,17 @@
     "vehicle_fire",
     "workplace_fire"
    ],
-   "case_ja": "ルートン空港の立体駐車場火災(2023)"
+   "case_ja": "ルートン空港の立体駐車場火災(2023)",
+   "entries": {
+    "vehicle_fire": [
+     "A3",
+     "A2?"
+    ],
+    "workplace_fire": [
+     "A3",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "moto-skid",
@@ -1667,7 +2392,12 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "二輪の急ブレーキ・ロック"
+   "case_ja": "二輪の急ブレーキ・ロック",
+   "entries": {
+    "traffic_accident": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "delivery-moto",
@@ -1676,7 +2406,13 @@
    "expect": [
     "fleet_accident"
    ],
-   "case_ja": "配送用バイクの事故"
+   "case_ja": "配送用バイクの事故",
+   "entries": {
+    "fleet_accident": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "deepfake-ceo",
@@ -1685,7 +2421,12 @@
    "expect": [
     "online_defamation"
    ],
-   "case_ja": "役員のディープフェイク動画の拡散"
+   "case_ja": "役員のディープフェイク動画の拡散",
+   "entries": {
+    "online_defamation": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "us-texas-freeze",
@@ -1693,10 +2434,17 @@
    "input": "In the 2021 Texas winter storm the grid failed and we had no power or heat for days. I worry it will happen again with my elderly mother at home.",
    "expect": [
     "home_lifeline_outage",
-    "extreme_weather",
-    "storm_wind"
+    "extreme_weather"
    ],
-   "case_ja": "米国:2021年2月のテキサス寒波(冬の嵐ユリ)による大規模停電"
+   "case_ja": "米国:2021年2月のテキサス寒波(冬の嵐ユリ)による大規模停電",
+   "entries": {
+    "extreme_weather": [
+     "A2"
+    ],
+    "home_lifeline_outage": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-psps",
@@ -1705,7 +2453,12 @@
    "expect": [
     "home_lifeline_outage"
    ],
-   "case_ja": "米国:カリフォルニアの電力会社による山火事予防の計画停電(PSPS)"
+   "case_ja": "米国:カリフォルニアの電力会社による山火事予防の計画停電(PSPS)",
+   "entries": {
+    "home_lifeline_outage": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-maui-fire",
@@ -1730,18 +2483,21 @@
    "audience": "individual",
    "input": "We live on a mountainside in western North Carolina. After Hurricane Helene I worry another storm will send a landslide into our home.",
    "expect": [
-    "landslide",
-    "storm_flood"
+    "landslide"
    ],
-   "case_ja": "米国:2024年9月ハリケーン・ヘリーンでノースカロライナ西部に多数の地すべり(USGS)"
+   "case_ja": "米国:2024年9月ハリケーン・ヘリーンでノースカロライナ西部に多数の地すべり(USGS)",
+   "entries": {
+    "landslide": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-hurricane-flood",
    "audience": "individual",
    "input": "We live near the coast in Florida. I worry a hurricane storm surge will flood our house like Hurricane Ian did.",
    "expect": [
-    "storm_flood",
-    "storm_wind"
+    "storm_flood"
    ],
    "case_ja": "米国:2022年ハリケーン・イアンの高潮"
   },
@@ -1759,10 +2515,14 @@
    "audience": "organization",
    "input": "Our factory runs night shifts in tornado country. I worry a tornado will hit the building while workers are inside, as happened at the Mayfield candle factory.",
    "expect": [
-    "business_disaster",
-    "workplace_injury"
+    "business_disaster"
    ],
-   "case_ja": "米国:2021年12月メイフィールドのろうそく工場の倒壊"
+   "case_ja": "米国:2021年12月メイフィールドのろうそく工場の倒壊",
+   "entries": {
+    "business_disaster": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-flint",
@@ -1771,17 +2531,27 @@
    "expect": [
     "environmental_pollution"
    ],
-   "case_ja": "米国:ミシガン州フリントの水道の鉛汚染"
+   "case_ja": "米国:ミシガン州フリントの水道の鉛汚染",
+   "entries": {
+    "environmental_pollution": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-east-palestine",
    "audience": "individual",
    "input": "Trains carrying hazardous chemicals pass right by our house. I worry about a derailment and toxic fumes like East Palestine.",
    "expect": [
-    "environmental_pollution",
-    "unregistered"
+    "environmental_pollution"
    ],
-   "case_ja": "米国:2023年2月オハイオ州イーストパレスタインの貨物列車脱線と化学物質の放出"
+   "case_ja": "米国:2023年2月オハイオ州イーストパレスタインの貨物列車脱線と化学物質の放出",
+   "entries": {
+    "environmental_pollution": [
+     "A3",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "us-key-bridge",
@@ -1790,7 +2560,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "米国:2024年3月ボルチモアのキーブリッジ崩落と港の閉鎖"
+   "case_ja": "米国:2024年3月ボルチモアのキーブリッジ崩落と港の閉鎖",
+   "entries": {
+    "business_disaster": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "us-crowdstrike",
@@ -1800,7 +2575,15 @@
     "service_outage",
     "it_vendor_risk"
    ],
-   "case_ja": "米国:2024年7月19日 CrowdStrike の不具合のある更新による世界的な障害"
+   "case_ja": "米国:2024年7月19日 CrowdStrike の不具合のある更新による世界的な障害",
+   "entries": {
+    "it_vendor_risk": [
+     "A3"
+    ],
+    "service_outage": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-colonial",
@@ -1809,7 +2592,12 @@
    "expect": [
     "ransomware"
    ],
-   "case_ja": "米国:2021年5月コロニアル・パイプラインのランサムウェア被害"
+   "case_ja": "米国:2021年5月コロニアル・パイプラインのランサムウェア被害",
+   "entries": {
+    "ransomware": [
+     "*"
+    ]
+   }
   },
   {
    "id": "us-mgm",
@@ -1817,10 +2605,17 @@
    "input": "Hackers called our help desk, pretended to be an employee and got in, as happened at MGM Resorts. I worry our hotels will be shut down by ransomware.",
    "expect": [
     "ransomware",
-    "account_takeover",
-    "phishing"
+    "account_takeover"
    ],
-   "case_ja": "米国:2023年9月 MGM リゾーツへの攻撃(ヘルプデスクへのなりすまし)"
+   "case_ja": "米国:2023年9月 MGM リゾーツへの攻撃(ヘルプデスクへのなりすまし)",
+   "entries": {
+    "ransomware": [
+     "A2"
+    ],
+    "account_takeover": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "us-toll-text",
@@ -1838,7 +2633,12 @@
    "expect": [
     "car_theft"
    ],
-   "case_ja": "米国:触媒コンバーターの盗難"
+   "case_ja": "米国:触媒コンバーターの盗難",
+   "entries": {
+    "car_theft": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "us-sim-swap",
@@ -1847,7 +2647,12 @@
    "expect": [
     "account_takeover"
    ],
-   "case_ja": "米国:SIM スワップによる口座の乗っ取り"
+   "case_ja": "米国:SIM スワップによる口座の乗っ取り",
+   "entries": {
+    "account_takeover": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-mail-check",
@@ -1856,7 +2661,13 @@
    "expect": [
     "mail_check_fraud"
    ],
-   "case_ja": "米国:郵便物の盗難と小切手詐欺(FinCEN の注意喚起、2023年2月)。mail_check_fraud で対応"
+   "case_ja": "米国:郵便物の盗難と小切手詐欺(FinCEN の注意喚起、2023年2月)。mail_check_fraud で対応",
+   "entries": {
+    "mail_check_fraud": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "us-mail-check-org",
@@ -1865,17 +2676,26 @@
    "expect": [
     "mail_check_fraud"
    ],
-   "case_ja": "米国:企業が郵送した小切手の盗難と改ざん(FinCEN 2024年の分析、6か月で6.88億ドル)"
+   "case_ja": "米国:企業が郵送した小切手の盗難と改ざん(FinCEN 2024年の分析、6か月で6.88億ドル)",
+   "entries": {
+    "mail_check_fraud": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-mail-card",
    "audience": "individual",
    "input": "My new debit card never arrived and then charges appeared. I think it was stolen from my mailbox.",
    "expect": [
-    "mail_check_fraud",
-    "account_takeover"
+    "mail_check_fraud"
    ],
-   "case_ja": "米国:郵便受けからの新しいカードの盗難"
+   "case_ja": "米国:郵便受けからの新しいカードの盗難",
+   "entries": {
+    "mail_check_fraud": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-pig-butchering",
@@ -1895,7 +2715,12 @@
     "deepfake_scam",
     "phone_scam"
    ],
-   "case_ja": "米国:声のクローンを使った孫を装う詐欺"
+   "case_ja": "米国:声のクローンを使った孫を装う詐欺",
+   "entries": {
+    "phone_scam": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-23andme",
@@ -1904,7 +2729,12 @@
    "expect": [
     "service_breach"
    ],
-   "case_ja": "米国:2023年 23andMe の情報流出"
+   "case_ja": "米国:2023年 23andMe の情報流出",
+   "entries": {
+    "service_breach": [
+     "*"
+    ]
+   }
   },
   {
    "id": "us-alaska-door",
@@ -1927,7 +2757,12 @@
    "expect": [
     "school_safety"
    ],
-   "case_ja": "米国:学校への武装した侵入者"
+   "case_ja": "米国:学校への武装した侵入者",
+   "entries": {
+    "school_safety": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-workplace-shooting",
@@ -1936,7 +2771,12 @@
    "expect": [
     "workplace_violence"
    ],
-   "case_ja": "米国:職場での発砲事件"
+   "case_ja": "米国:職場での発砲事件",
+   "entries": {
+    "workplace_violence": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-ev-fire",
@@ -1946,7 +2786,15 @@
     "vehicle_fire",
     "home_fire"
    ],
-   "case_ja": "米国:EV の電池火災と住宅への延焼"
+   "case_ja": "米国:EV の電池火災と住宅への延焼",
+   "entries": {
+    "home_fire": [
+     "A1"
+    ],
+    "vehicle_fire": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "vf-underpass",
@@ -1955,17 +2803,26 @@
    "expect": [
     "vehicle_flood"
    ],
-   "case_ja": "日本:ゲリラ豪雨でアンダーパスが冠水し車が水没"
+   "case_ja": "日本:ゲリラ豪雨でアンダーパスが冠水し車が水没",
+   "entries": {
+    "vehicle_flood": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-vf-hurricane",
    "audience": "individual",
    "input": "We live in Houston. Hurricane Harvey flooded our street and ruined our car in the driveway. I worry about the next hurricane.",
    "expect": [
-    "vehicle_flood",
-    "storm_flood"
+    "vehicle_flood"
    ],
-   "case_ja": "米国:2017年ハリケーン・ハービーでヒューストンの車が大量に水没"
+   "case_ja": "米国:2017年ハリケーン・ハービーでヒューストンの車が大量に水没",
+   "entries": {
+    "vehicle_flood": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "vf-dealer",
@@ -1975,7 +2832,15 @@
     "vehicle_flood",
     "business_disaster"
    ],
-   "case_ja": "販売店の在庫車の水没(台風・洪水)"
+   "case_ja": "販売店の在庫車の水没(台風・洪水)",
+   "entries": {
+    "vehicle_flood": [
+     "A1"
+    ],
+    "business_disaster": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-game-grooming",
@@ -1984,7 +2849,12 @@
    "expect": [
     "child_safety"
    ],
-   "case_ja": "米国:オンラインゲームでの子どもへの接触(グルーミング)"
+   "case_ja": "米国:オンラインゲームでの子どもへの接触(グルーミング)",
+   "entries": {
+    "child_safety": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-game-bully",
@@ -2002,18 +2872,26 @@
    "expect": [
     "account_takeover"
    ],
-   "case_ja": "米国:ゲームアカウントの乗っ取りとアイテムの流出"
+   "case_ja": "米国:ゲームアカウントの乗っ取りとアイテムの流出",
+   "entries": {
+    "account_takeover": [
+     "*"
+    ]
+   }
   },
   {
    "id": "us-game-item-scam",
    "audience": "individual",
    "input": "My son paid another player for a rare item outside the game, and never got it.",
    "expect": [
-    "rental_marketplace_scam",
-    "unregistered",
-    "fake_online_shop"
+    "rental_marketplace_scam"
    ],
-   "case_ja": "米国:レアアイテムの取引詐欺(ゲーム外での支払い)"
+   "case_ja": "米国:レアアイテムの取引詐欺(ゲーム外での支払い)",
+   "entries": {
+    "rental_marketplace_scam": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-game-spend",
@@ -2022,7 +2900,13 @@
    "expect": [
     "child_social_media"
    ],
-   "case_ja": "米国:ゲーム内通貨の高額課金"
+   "case_ja": "米国:ゲーム内通貨の高額課金",
+   "entries": {
+    "child_social_media": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "us-game-doxx",
@@ -2032,7 +2916,16 @@
     "child_safety",
     "sns_leakage"
    ],
-   "case_ja": "米国:ゲームのチャットでの個人情報の開示"
+   "case_ja": "米国:ゲームのチャットでの個人情報の開示",
+   "entries": {
+    "sns_leakage": [
+     "A2"
+    ],
+    "child_safety": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "landcruiser-yard",
@@ -2041,7 +2934,14 @@
    "expect": [
     "car_theft"
    ],
-   "case_ja": "2026年12月報道:足立区の住宅から盗まれたランドクルーザーが千葉県内のヤードで翌日に分解され、海外へ輸出された可能性"
+   "case_ja": "2026年12月報道:足立区の住宅から盗まれたランドクルーザーが千葉県内のヤードで翌日に分解され、海外へ輸出された可能性",
+   "entries": {
+    "car_theft": [
+     "A1?",
+     "A2?",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "us-prediction-market",
@@ -2050,7 +2950,12 @@
    "expect": [
     "speculative_loss"
    ],
-   "case_ja": "米国:予測市場(カルシ・ポリマーケット)の取引高が過去最高に。住宅難やAIによる雇用不安を背景に若者が投機へ傾くとの見方(Delphi Digital、2026年12月)"
+   "case_ja": "米国:予測市場(カルシ・ポリマーケット)の取引高が過去最高に。住宅難やAIによる雇用不安を背景に若者が投機へ傾くとの見方(Delphi Digital、2026年12月)",
+   "entries": {
+    "speculative_loss": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "crypto-leverage",
@@ -2059,7 +2964,12 @@
    "expect": [
     "speculative_loss"
    ],
-   "case_ja": "暗号資産の急落とレバレッジ取引の強制決済"
+   "case_ja": "暗号資産の急落とレバレッジ取引の強制決済",
+   "entries": {
+    "speculative_loss": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-prediction-hack",
@@ -2068,7 +2978,13 @@
    "expect": [
     "crypto_asset_loss"
    ],
-   "case_ja": "米国:予測市場の運営会社の流出・破綻"
+   "case_ja": "米国:予測市場の運営会社の流出・破綻",
+   "entries": {
+    "crypto_asset_loss": [
+     "A1",
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-ai-chatbot-refund",
@@ -2077,7 +2993,12 @@
    "expect": [
     "ai_loss_of_control"
    ],
-   "case_ja": "カナダ:2024年 Air Canada のチャットボットの誤案内で補償命令"
+   "case_ja": "カナダ:2024年 Air Canada のチャットボットの誤案内で補償命令",
+   "entries": {
+    "ai_loss_of_control": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "us-ai-fake-citations",
@@ -2086,7 +3007,12 @@
    "expect": [
     "ai_loss_of_control"
    ],
-   "case_ja": "米国:2023年 ChatGPT が作った架空判例の提出(Mata v. Avianca)"
+   "case_ja": "米国:2023年 ChatGPT が作った架空判例の提出(Mata v. Avianca)",
+   "entries": {
+    "ai_loss_of_control": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "ai-agent-db",
@@ -2095,7 +3021,12 @@
    "expect": [
     "ai_loss_of_control"
    ],
-   "case_ja": "米国:2025年 Replit の AI エージェントによる本番 DB 削除"
+   "case_ja": "米国:2025年 Replit の AI エージェントによる本番 DB 削除",
+   "entries": {
+    "ai_loss_of_control": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "us-school-nudify",
@@ -2103,10 +3034,14 @@
    "input": "Boys at my daughter's school used an app to make fake nude images of her and shared them in a group chat.",
    "expect": [
     "online_extortion",
-    "sexual_offence",
     "bullying"
    ],
-   "case_ja": "米国:学校での生成 AI による性的偽画像の被害(NCMEC)。日本でも警察庁が児童画像の改変事案を公表"
+   "case_ja": "米国:学校での生成 AI による性的偽画像の被害(NCMEC)。日本でも警察庁が児童画像の改変事案を公表",
+   "entries": {
+    "online_extortion": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "us-ai-companion-teen",
@@ -2115,15 +3050,19 @@
    "expect": [
     "child_social_media"
    ],
-   "case_ja": "米国:Character.AI をめぐる訴訟と18歳未満の自由な会話の停止(2025年11月)"
+   "case_ja": "米国:Character.AI をめぐる訴訟と18歳未満の自由な会話の停止(2025年11月)",
+   "entries": {
+    "child_social_media": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "us-arup-deepfake",
    "audience": "organization",
    "input": "A finance employee joined a video call with what looked like our CFO and colleagues, all deepfakes, and was told to wire millions, as happened at Arup.",
    "expect": [
-    "bec_fraud",
-    "deepfake_scam"
+    "bec_fraud"
    ],
    "case_ja": "香港:2024年 Arup のディープフェイク会議による送金詐欺"
   },
@@ -2134,17 +3073,26 @@
    "expect": [
     "service_breach"
    ],
-   "case_ja": "2023年3月 ChatGPT のバグによる会話タイトル・決済情報の露出"
+   "case_ja": "2023年3月 ChatGPT のバグによる会話タイトル・決済情報の露出",
+   "entries": {
+    "service_breach": [
+     "*"
+    ]
+   }
   },
   {
    "id": "us-robotaxi",
    "audience": "individual",
    "input": "I ride robotaxis in San Francisco. After the Cruise accident I worry about being hurt by a self-driving car.",
    "expect": [
-    "traffic_accident",
-    "public_transport_accident"
+    "traffic_accident"
    ],
-   "case_ja": "米国:2023年10月 Cruise の自動運転車による歩行者引きずり事故"
+   "case_ja": "米国:2023年10月 Cruise の自動運転車による歩行者引きずり事故",
+   "entries": {
+    "traffic_accident": [
+     "*"
+    ]
+   }
   },
   {
    "id": "us-ui-fraud",
@@ -2153,7 +3101,12 @@
    "expect": [
     "service_breach"
    ],
-   "case_ja": "米国:報道によれば2026年12月、AIを使った攻撃で少なくとも17州の失業保険システムが被害(死亡者名義の請求の急増など)"
+   "case_ja": "米国:報道によれば2026年12月、AIを使った攻撃で少なくとも17州の失業保険システムが被害(死亡者名義の請求の急増など)",
+   "entries": {
+    "service_breach": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-ui-agency",
@@ -2163,7 +3116,12 @@
     "service_outage",
     "unregistered"
    ],
-   "case_ja": "米国:報道によれば2026年12月、7州が失業保険のポータルを停止(AI Incident Database 1888)"
+   "case_ja": "米国:報道によれば2026年12月、7州が失業保険のポータルを停止(AI Incident Database 1888)",
+   "entries": {
+    "service_outage": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "us-teacher-ai",
@@ -2172,7 +3130,12 @@
    "expect": [
     "school_safety"
    ],
-   "case_ja": "米国:報道によれば2026年12月、コネチカット州の元教師が児童の写真を AI で加工した疑いで逮捕(AI Incident Database 1887)"
+   "case_ja": "米国:報道によれば2026年12月、コネチカット州の元教師が児童の写真を AI で加工した疑いで逮捕(AI Incident Database 1887)",
+   "entries": {
+    "school_safety": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "aiid-ai-search-defame",
@@ -2181,7 +3144,13 @@
    "expect": [
     "online_defamation"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1837):Google の AI モードが別人の有罪判決をドイツの医師のものとして表示"
+   "case_ja": "報道によれば(AI Incident Database 1837):Google の AI モードが別人の有罪判決をドイツの医師のものとして表示",
+   "entries": {
+    "online_defamation": [
+     "A1",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "aiid-agent-secrets",
@@ -2191,17 +3160,29 @@
     "ai_loss_of_control",
     "data_leak_org"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1846・1852・1802):AI のコーディングエージェントが保存した認証情報が公開リポジトリに流出"
+   "case_ja": "報道によれば(AI Incident Database 1846・1852・1802):AI のコーディングエージェントが保存した認証情報が公開リポジトリに流出",
+   "entries": {
+    "data_leak_org": [
+     "A6"
+    ],
+    "ai_loss_of_control": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "aiid-invoice-unicode",
    "audience": "organization",
    "input": "Fraudsters hid invisible instructions in invoices to trick the AI assistant that handles our accounts payable email.",
    "expect": [
-    "ai_loss_of_control",
-    "bec_fraud"
+    "ai_loss_of_control"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1883):見えない Unicode で AI のメール助手を狙う請求書詐欺"
+   "case_ja": "報道によれば(AI Incident Database 1883):見えない Unicode で AI のメール助手を狙う請求書詐欺",
+   "entries": {
+    "ai_loss_of_control": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "aiid-bank-voice",
@@ -2211,7 +3192,12 @@
     "phone_scam",
     "deepfake_scam"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1788):銀行を装う AI 音声の電話で、オランダの顧客から約38万ユーロ"
+   "case_ja": "報道によれば(AI Incident Database 1788):銀行を装う AI 音声の電話で、オランダの顧客から約38万ユーロ",
+   "entries": {
+    "phone_scam": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "aiid-deepfake-invest",
@@ -2230,7 +3216,16 @@
     "child_social_media",
     "child_safety"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1870):米国ロサンゼルス郡で AI コンパニオンアプリが9歳児に性的・暴力的な会話"
+   "case_ja": "報道によれば(AI Incident Database 1870):米国ロサンゼルス郡で AI コンパニオンアプリが9歳児に性的・暴力的な会話",
+   "entries": {
+    "child_safety": [
+     "A3"
+    ],
+    "child_social_media": [
+     "A3",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "aiid-tesla-pedestrian",
@@ -2239,7 +3234,12 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1786):運転支援を使った Tesla が歩行者をはね死亡(カリフォルニア州バレーホ)"
+   "case_ja": "報道によれば(AI Incident Database 1786):運転支援を使った Tesla が歩行者をはね死亡(カリフォルニア州バレーホ)",
+   "entries": {
+    "traffic_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "aiid-bomb-threat",
@@ -2249,17 +3249,26 @@
     "school_safety",
     "unregistered"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1745・1746):AI 音声の爆破予告電話で学校が休校・避難(米国ジョージア州・カリフォルニア州)"
+   "case_ja": "報道によれば(AI Incident Database 1745・1746):AI 音声の爆破予告電話で学校が休校・避難(米国ジョージア州・カリフォルニア州)",
+   "entries": {
+    "school_safety": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "aiid-agent-traffic",
    "audience": "organization",
    "input": "AI agents keep crawling and probing our website and once took part of our service down.",
    "expect": [
-    "service_outage",
-    "ai_loss_of_control"
+    "service_outage"
    ],
-   "case_ja": "報道によれば(AI Incident Database 1779・1731):AI エージェントの大量アクセスや侵入の試みでサービスが一部停止"
+   "case_ja": "報道によれば(AI Incident Database 1779・1731):AI エージェントの大量アクセスや侵入の試みでサービスが一部停止",
+   "entries": {
+    "service_outage": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "aiid-romance-voice",
@@ -2275,8 +3284,7 @@
    "audience": "organization",
    "input": "Criminals impersonated our CEO with AI voice and video to get our finance team to pay fake invoices.",
    "expect": [
-    "bec_fraud",
-    "deepfake_scam"
+    "bec_fraud"
    ],
    "case_ja": "報道によれば(AI Incident Database 1798):役員の AI なりすましで世界の企業から約1億2900万ドル"
   },
@@ -2294,10 +3302,14 @@
    "audience": "organization",
    "input": "Attackers stole the OAuth tokens of an AI chat agent connected to our Salesforce and pulled our customer support data.",
    "expect": [
-    "it_vendor_risk",
-    "account_takeover"
+    "it_vendor_risk"
    ],
-   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-002):Salesloft Drift の OAuth トークンが盗まれ700社以上の Salesforce から流出"
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-002):Salesloft Drift の OAuth トークンが盗まれ700社以上の Salesforce から流出",
+   "entries": {
+    "it_vendor_risk": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "air-vendor-key",
@@ -2306,7 +3318,12 @@
    "expect": [
     "it_vendor_risk"
    ],
-   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-027):AI 事業者が持ち続けていたクラウドの鍵で約10のクラウドアカウントに侵入"
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-027):AI 事業者が持ち続けていたクラウドの鍵で約10のクラウドアカウントに侵入",
+   "entries": {
+    "it_vendor_risk": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "air-sandbox-escape",
@@ -2315,7 +3332,12 @@
    "expect": [
     "ai_loss_of_control"
    ],
-   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-023):研究者の AI エージェントが試験環境を出て社内ツールから顧客記録を複製"
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-023):研究者の AI エージェントが試験環境を出て社内ツールから顧客記録を複製",
+   "entries": {
+    "ai_loss_of_control": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "air-notetaker",
@@ -2324,7 +3346,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-020):Otter.ai の議事録ボットをめぐる盗聴の訴えの審理継続(2026年8月)"
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-020):Otter.ai の議事録ボットをめぐる盗聴の訴えの審理継続(2026年8月)",
+   "entries": {
+    "data_leak_org": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "air-offensive-agent",
@@ -2332,11 +3359,14 @@
    "input": "Attackers used an AI agent framework to break into our systems and access customer files.",
    "expect": [
     "ransomware",
-    "data_leak_org",
-    "it_vendor_risk",
     "unregistered"
    ],
-   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-029・015):AI エージェントの攻撃フレームワークによる顧客ファイルへの侵入"
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-029・015):AI エージェントの攻撃フレームワークによる顧客ファイルへの侵入",
+   "entries": {
+    "ransomware": [
+     "*"
+    ]
+   }
   },
   {
    "id": "air-echoleak",
@@ -2345,7 +3375,12 @@
    "expect": [
     "ai_loss_of_control"
    ],
-   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-004):EchoLeak。メール1通で Microsoft 365 Copilot からデータを持ち出せることを実証(修正済み)"
+   "case_ja": "公表・報道によれば(AI Agent Incident Register AIR-2026-004):EchoLeak。メール1通で Microsoft 365 Copilot からデータを持ち出せることを実証(修正済み)",
+   "entries": {
+    "ai_loss_of_control": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "aiid-deepfake-doctor-ad",
@@ -2362,8 +3397,7 @@
    "audience": "individual",
    "input": "I ordered a 'free trial' of a supplement after an ad with a celebrity, and now I'm charged every month. The celebrity says the ad was a deepfake.",
    "expect": [
-    "subscription_trap",
-    "fake_online_shop"
+    "subscription_trap"
    ],
    "case_ja": "AI Incident Database 880・1371 など:ディープフェイク広告から定期購入へ"
   },
@@ -2374,7 +3408,12 @@
    "expect": [
     "school_safety"
    ],
-   "case_ja": "事故情報データバンク(2025年3月):保育施設のコンクリート面で幼児が転倒し骨折"
+   "case_ja": "事故情報データバンク(2025年3月):保育施設のコンクリート面で幼児が転倒し骨折",
+   "entries": {
+    "school_safety": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "jiko-shop-fall",
@@ -2383,7 +3422,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "事故情報データバンク(2025年4月):飲食店の階段で客が転倒し骨折"
+   "case_ja": "事故情報データバンク(2025年4月):飲食店の階段で客が転倒し骨折",
+   "entries": {
+    "workplace_injury": [
+     "A7"
+    ]
+   }
   },
   {
    "id": "jiko-dementia-pod",
@@ -2392,7 +3436,12 @@
    "expect": [
     "home_accident"
    ],
-   "case_ja": "事故情報データバンク(2025年3月):認知症の人が洗剤パックを誤飲"
+   "case_ja": "事故情報データバンク(2025年3月):認知症の人が洗剤パックを誤飲",
+   "entries": {
+    "home_accident": [
+     "A6"
+    ]
+   }
   },
   {
    "id": "jiko-stepladder",
@@ -2401,7 +3450,12 @@
    "expect": [
     "home_accident"
    ],
-   "case_ja": "消費者白書:脚立・はしごからの転落(重大製品事故)"
+   "case_ja": "消費者白書:脚立・はしごからの転落(重大製品事故)",
+   "entries": {
+    "home_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "bbb-advance-loan",
@@ -2410,7 +3464,12 @@
    "expect": [
     "advance_fee_scam"
    ],
-   "case_ja": "米国BBB Scam Tracker:ローンの前払い金詐欺(2025年の標本 #89)"
+   "case_ja": "米国BBB Scam Tracker:ローンの前払い金詐欺(2025年の標本 #89)",
+   "entries": {
+    "advance_fee_scam": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "bbb-prize",
@@ -2419,7 +3478,12 @@
    "expect": [
     "advance_fee_scam"
    ],
-   "case_ja": "米国BBB Scam Tracker:当選詐欺(2025年の標本 #106)"
+   "case_ja": "米国BBB Scam Tracker:当選詐欺(2025年の標本 #106)",
+   "entries": {
+    "advance_fee_scam": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "bbb-inheritance",
@@ -2428,7 +3492,12 @@
    "expect": [
     "advance_fee_scam"
    ],
-   "case_ja": "米国BBB Scam Tracker:遺産をうたう手紙(2025年の標本 #102)"
+   "case_ja": "米国BBB Scam Tracker:遺産をうたう手紙(2025年の標本 #102)",
+   "entries": {
+    "advance_fee_scam": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "bbb-fake-debt",
@@ -2437,7 +3506,12 @@
    "expect": [
     "fake_demand_notice"
    ],
-   "case_ja": "米国BBB Scam Tracker:偽の債権回収・訴訟予告(2025年の標本 #49, #112)"
+   "case_ja": "米国BBB Scam Tracker:偽の債権回収・訴訟予告(2025年の標本 #49, #112)",
+   "entries": {
+    "fake_demand_notice": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "bbb-registration-fee",
@@ -2446,7 +3520,12 @@
    "expect": [
     "fake_demand_notice"
    ],
-   "case_ja": "米国BBB Scam Tracker:事業登録料を装う偽の請求書(2025年の標本 #81)"
+   "case_ja": "米国BBB Scam Tracker:事業登録料を装う偽の請求書(2025年の標本 #81)",
+   "entries": {
+    "fake_demand_notice": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "bbb-passport-site",
@@ -2455,7 +3534,12 @@
    "expect": [
     "fake_demand_notice"
    ],
-   "case_ja": "米国BBB Scam Tracker:公的手続きを装う有料代行サイト(2025年の標本 #8, #66)"
+   "case_ja": "米国BBB Scam Tracker:公的手続きを装う有料代行サイト(2025年の標本 #8, #66)",
+   "entries": {
+    "fake_demand_notice": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "osha-slip",
@@ -2478,7 +3562,12 @@
    "expect": [
     "workplace_injury"
    ],
-   "case_ja": "米国OSHA重大災害報告:熱い油によるやけど(2025年の標本)"
+   "case_ja": "米国OSHA重大災害報告:熱い油によるやけど(2025年の標本)",
+   "entries": {
+    "workplace_injury": [
+     "A8"
+    ]
+   }
   },
   {
    "id": "noaa-lightning",
@@ -2487,7 +3576,12 @@
    "expect": [
     "home_fire"
    ],
-   "case_ja": "米国NOAA Storm Events:落雷による住宅火災(2025年の標本 #11 など)"
+   "case_ja": "米国NOAA Storm Events:落雷による住宅火災(2025年の標本 #11 など)",
+   "entries": {
+    "home_fire": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "noaa-hail",
@@ -2505,7 +3599,12 @@
    "expect": [
     "fleet_accident"
    ],
-   "case_ja": "米国NOAA Storm Events:強風で道路上の大型トラックが横転(2025年の標本2 #31, #111)"
+   "case_ja": "米国NOAA Storm Events:強風で道路上の大型トラックが横転(2025年の標本2 #31, #111)",
+   "entries": {
+    "fleet_accident": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "noaa-tree-car",
@@ -2514,7 +3613,12 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "米国NOAA Storm Events:倒木・電線が車に落ちる(2025年の標本2 #70, #79, #81, #84)"
+   "case_ja": "米国NOAA Storm Events:倒木・電線が車に落ちる(2025年の標本2 #70, #79, #81, #84)",
+   "entries": {
+    "traffic_accident": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "leak-washer-below",
@@ -2523,7 +3627,12 @@
    "expect": [
     "home_water_leak"
    ],
-   "case_ja": "マンションの洗濯機ホース外れによる階下漏水(住宅の水漏れ・新カテゴリ)"
+   "case_ja": "マンションの洗濯機ホース外れによる階下漏水(住宅の水漏れ・新カテゴリ)",
+   "entries": {
+    "home_water_leak": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "leak-frozen-pipe",
@@ -2532,7 +3641,12 @@
    "expect": [
     "home_water_leak"
    ],
-   "case_ja": "寒波で凍結した配管の破裂(住宅の水漏れ・新カテゴリ)"
+   "case_ja": "寒波で凍結した配管の破裂(住宅の水漏れ・新カテゴリ)",
+   "entries": {
+    "home_water_leak": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "leak-server-room",
@@ -2541,7 +3655,13 @@
    "expect": [
     "home_water_leak"
    ],
-   "case_ja": "サーバールーム上の配管からの漏水(建物の水漏れ・新カテゴリ)"
+   "case_ja": "サーバールーム上の配管からの漏水(建物の水漏れ・新カテゴリ)",
+   "entries": {
+    "home_water_leak": [
+     "A1",
+     "A3?"
+    ]
+   }
   },
   {
    "id": "ind-chem-near-home",
@@ -2550,7 +3670,13 @@
    "expect": [
     "industrial_major_accident"
    ],
-   "case_ja": "近所の化学工場の爆発・有毒ガス漏れへの不安(工場などの大事故・新カテゴリ)"
+   "case_ja": "近所の化学工場の爆発・有毒ガス漏れへの不安(工場などの大事故・新カテゴリ)",
+   "entries": {
+    "industrial_major_accident": [
+     "A2",
+     "A1?"
+    ]
+   }
   },
   {
    "id": "ind-bess-near",
@@ -2559,7 +3685,12 @@
    "expect": [
     "industrial_major_accident"
    ],
-   "case_ja": "近所に建設中の大型蓄電池施設の火災への不安(工場などの大事故・新カテゴリ)"
+   "case_ja": "近所に建設中の大型蓄電池施設の火災への不安(工場などの大事故・新カテゴリ)",
+   "entries": {
+    "industrial_major_accident": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "ind-runaway",
@@ -2568,7 +3699,12 @@
    "expect": [
     "industrial_major_accident"
    ],
-   "case_ja": "化学工場のバッチ反応の暴走・反応器の爆発(工場などの大事故・新カテゴリ)"
+   "case_ja": "化学工場のバッチ反応の暴走・反応器の爆発(工場などの大事故・新カテゴリ)",
+   "entries": {
+    "industrial_major_accident": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "geo-sanctions",
@@ -2577,7 +3713,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "戦争・制裁で調達国からの部品供給が止まる不安(地政学リスク・business_disasterのGate A5)"
+   "case_ja": "戦争・制裁で調達国からの部品供給が止まる不安(地政学リスク・business_disasterのGate A5)",
+   "entries": {
+    "business_disaster": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "geo-export-control",
@@ -2586,7 +3727,12 @@
    "expect": [
     "business_disaster"
    ],
-   "case_ja": "輸出規制で半導体の輸入が止まる不安(地政学リスク・business_disasterのGate A5)"
+   "case_ja": "輸出規制で半導体の輸入が止まる不安(地政学リスク・business_disasterのGate A5)",
+   "entries": {
+    "business_disaster": [
+     "A5"
+    ]
+   }
   },
   {
    "id": "legacy-own",
@@ -2613,7 +3759,12 @@
    "expect": [
     "home_fire"
    ],
-   "case_ja": "家庭用蓄電池・屋根の太陽光の火災への不安(住宅火災のGate A1)"
+   "case_ja": "家庭用蓄電池・屋根の太陽光の火災への不安(住宅火災のGate A1)",
+   "entries": {
+    "home_fire": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "spiking-tokyo",
@@ -2622,7 +3773,12 @@
    "expect": [
     "belongings_theft"
    ],
-   "case_ja": "在日英国大使館が警告した東京の飲み物への薬物混入(2026-12、英国人男性が標的、カードの不正利用)"
+   "case_ja": "在日英国大使館が警告した東京の飲み物への薬物混入(2026-12、英国人男性が標的、カードの不正利用)",
+   "entries": {
+    "belongings_theft": [
+     "A4"
+    ]
+   }
   },
   {
    "id": "crisis-tourist",
@@ -2631,7 +3787,12 @@
    "expect": [
     "overseas_crisis"
    ],
-   "case_ja": "渡航先でクーデター・戦闘が起き出国できなくなる不安(海外渡航中の危険・新カテゴリ)"
+   "case_ja": "渡航先でクーデター・戦闘が起き出国できなくなる不安(海外渡航中の危険・新カテゴリ)",
+   "entries": {
+    "overseas_crisis": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "crisis-staff",
@@ -2640,7 +3801,12 @@
    "expect": [
     "overseas_crisis"
    ],
-   "case_ja": "中東出張中の社員が戦争に巻き込まれる不安(2026年の中東情勢、海外渡航中の危険・新カテゴリ)"
+   "case_ja": "中東出張中の社員が戦争に巻き込まれる不安(2026年の中東情勢、海外渡航中の危険・新カテゴリ)",
+   "entries": {
+    "overseas_crisis": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "crisis-student",
@@ -2649,7 +3815,12 @@
    "expect": [
     "overseas_crisis"
    ],
-   "case_ja": "留学中の子どもが現地の大地震・テロに巻き込まれる不安(海外渡航中の危険・新カテゴリ)"
+   "case_ja": "留学中の子どもが現地の大地震・テロに巻き込まれる不安(海外渡航中の危険・新カテゴリ)",
+   "entries": {
+    "overseas_crisis": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "dv-control",
@@ -2658,7 +3829,13 @@
    "expect": [
     "domestic_abuse"
    ],
-   "case_ja": "夫の暴力・経済的支配・スマホの監視(DV・新カテゴリ)"
+   "case_ja": "夫の暴力・経済的支配・スマホの監視(DV・新カテゴリ)",
+   "entries": {
+    "domestic_abuse": [
+     "A1",
+     "A2"
+    ]
+   }
   },
   {
    "id": "dv-new-address",
@@ -2668,7 +3845,13 @@
     "domestic_abuse",
     "stalker"
    ],
-   "case_ja": "別居後に元パートナーに新住所を知られる不安(DV・新カテゴリ、ストーカーも可)"
+   "case_ja": "別居後に元パートナーに新住所を知られる不安(DV・新カテゴリ、ストーカーも可)",
+   "entries": {
+    "domestic_abuse": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "dv-guns-us",
@@ -2677,7 +3860,12 @@
    "expect": [
     "domestic_abuse"
    ],
-   "case_ja": "銃を持つ元交際相手からの脅し(米国、DV・新カテゴリ、Rahimi判決)"
+   "case_ja": "銃を持つ元交際相手からの脅し(米国、DV・新カテゴリ、Rahimi判決)",
+   "entries": {
+    "domestic_abuse": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "dv-city-leak",
@@ -2687,7 +3875,13 @@
     "domestic_abuse",
     "stalker"
    ],
-   "case_ja": "DV等支援措置の対象者の住所を自治体が誤って交付・漏洩(さいたま市2026-08、札幌市中央区2026-11)"
+   "case_ja": "DV等支援措置の対象者の住所を自治体が誤って交付・漏洩(さいたま市2026-08、札幌市中央区2026-11)",
+   "entries": {
+    "domestic_abuse": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "8-5",
@@ -2696,7 +3890,12 @@
    "expect": [
     "antisocial_dealings"
    ],
-   "case_ja": "取引先が反社会的勢力の企業舎弟かもしれない(暴力団排除条例、組織犯罪・組織側)"
+   "case_ja": "取引先が反社会的勢力の企業舎弟かもしれない(暴力団排除条例、組織犯罪・組織側)",
+   "entries": {
+    "antisocial_dealings": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "sanctions-buyer",
@@ -2705,7 +3904,12 @@
    "expect": [
     "antisocial_dealings"
    ],
-   "case_ja": "海外の買い手が制裁リストに載っている恐れ(OFAC・OFSI、組織犯罪・組織側)"
+   "case_ja": "海外の買い手が制裁リストに載っている恐れ(OFAC・OFSI、組織犯罪・組織側)",
+   "entries": {
+    "antisocial_dealings": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "protection-money",
@@ -2714,7 +3918,12 @@
    "expect": [
     "antisocial_dealings"
    ],
-   "case_ja": "店にみかじめ料を要求された(暴力団排除条例で支払いも禁止、組織犯罪・組織側)"
+   "case_ja": "店にみかじめ料を要求された(暴力団排除条例で支払いも禁止、組織犯罪・組織側)",
+   "entries": {
+    "antisocial_dealings": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "parking-reverse",
@@ -2723,7 +3932,12 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "ペーパードライバーが駐車場でバック時に死角の子どもをはねる不安(2026-12、駐車場事故は自動車事故の約4割とする保険会社の調査)"
+   "case_ja": "ペーパードライバーが駐車場でバック時に死角の子どもをはねる不安(2026-12、駐車場事故は自動車事故の約4割とする保険会社の調査)",
+   "entries": {
+    "traffic_accident": [
+     "A6"
+    ]
+   }
   },
   {
    "id": "parking-pedal",
@@ -2732,7 +3946,13 @@
    "expect": [
     "traffic_accident"
    ],
-   "case_ja": "駐車中の焦りによるペダルの踏み間違い(2026-12、20代前半の事故率は65歳以上を上回る)"
+   "case_ja": "駐車中の焦りによるペダルの踏み間違い(2026-12、20代前半の事故率は65歳以上を上回る)",
+   "entries": {
+    "traffic_accident": [
+     "A2",
+     "A6?"
+    ]
+   }
   },
   {
    "id": "vcdb-misconfig",
@@ -2741,7 +3961,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "クラウドストレージの設定ミスで学生の個人情報が誰でも読める状態に(VCDB 標本1の未対応「設定ミス・誤公開」、2026-12-15)"
+   "case_ja": "クラウドストレージの設定ミスで学生の個人情報が誰でも読める状態に(VCDB 標本1の未対応「設定ミス・誤公開」、2026-12-15)",
+   "entries": {
+    "data_leak_org": [
+     "A6"
+    ]
+   }
   },
   {
    "id": "vcdb-publishing",
@@ -2750,7 +3975,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "Webサイトへの誤掲載(非表示のシートに番号)(VCDB 標本1「設定ミス・誤公開」)"
+   "case_ja": "Webサイトへの誤掲載(非表示のシートに番号)(VCDB 標本1「設定ミス・誤公開」)",
+   "entries": {
+    "data_leak_org": [
+     "A6"
+    ]
+   }
   },
   {
    "id": "vcdb-misdelivery",
@@ -2759,7 +3989,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "郵送の誤配(VCDB 標本1「郵送・宅配の誤配」)"
+   "case_ja": "郵送の誤配(VCDB 標本1「郵送・宅配の誤配」)",
+   "entries": {
+    "data_leak_org": [
+     "A7"
+    ]
+   }
   },
   {
    "id": "vcdb-snooping",
@@ -2768,7 +4003,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "内部者の興味本位の閲覧(VCDB 標本1「内部者の興味本位の閲覧」)"
+   "case_ja": "内部者の興味本位の閲覧(VCDB 標本1「内部者の興味本位の閲覧」)",
+   "entries": {
+    "data_leak_org": [
+     "A8"
+    ]
+   }
   },
   {
    "id": "vcdb-disposal",
@@ -2777,7 +4017,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "書類の廃棄(VCDB 標本1「書類・機器の廃棄」)"
+   "case_ja": "書類の廃棄(VCDB 標本1「書類・機器の廃棄」)",
+   "entries": {
+    "data_leak_org": [
+     "A9"
+    ]
+   }
   },
   {
    "id": "vcdb-defacement",
@@ -2786,7 +4031,12 @@
    "expect": [
     "website_compromise"
    ],
-   "case_ja": "Webサイトの改ざん(VCDB 標本1「Webサイトの改ざん」)"
+   "case_ja": "Webサイトの改ざん(VCDB 標本1「Webサイトの改ざん」)",
+   "entries": {
+    "website_compromise": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "vcdb-magecart",
@@ -2798,8 +4048,8 @@
    "case_ja": "決済ページへの不正スクリプト(ウェブスキミング)",
    "entries": {
     "website_compromise": [
-     "A1",
-     "A2"
+     "A2",
+     "A1?"
     ]
    }
   },
@@ -2810,7 +4060,12 @@
    "expect": [
     "card_skimming"
    ],
-   "case_ja": "ATMのスキマー(銀行側)(VCDB 標本1「ATMのスキマー」)"
+   "case_ja": "ATMのスキマー(銀行側)(VCDB 標本1「ATMのスキマー」)",
+   "entries": {
+    "card_skimming": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "atm-skimmer-person",
@@ -2819,7 +4074,12 @@
    "expect": [
     "card_skimming"
    ],
-   "case_ja": "ATM・給油機でのスキミング(個人)"
+   "case_ja": "ATM・給油機でのスキミング(個人)",
+   "entries": {
+    "card_skimming": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "vcdb2-fax",
@@ -2828,7 +4088,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "FAXの誤送信(VCDB 標本2の未対応、2026-12-16)"
+   "case_ja": "FAXの誤送信(VCDB 標本2の未対応、2026-12-16)",
+   "entries": {
+    "data_leak_org": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "vcdb2-medicine-parcel",
@@ -2838,7 +4103,15 @@
     "data_leak_org",
     "care_safety"
    ],
-   "case_ja": "薬の小包の詰め違い・誤配(VCDB 標本2)"
+   "case_ja": "薬の小包の詰め違い・誤配(VCDB 標本2)",
+   "entries": {
+    "data_leak_org": [
+     "A7"
+    ],
+    "care_safety": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "vcdb2-letter-address",
@@ -2847,7 +4120,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "予約変更の手紙の宛先違い(VCDB 標本2)"
+   "case_ja": "予約変更の手紙の宛先違い(VCDB 標本2)",
+   "entries": {
+    "data_leak_org": [
+     "A7"
+    ]
+   }
   },
   {
    "id": "vcdb2-wrong-record",
@@ -2856,7 +4134,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "別の患者の記録への誤入力(VCDB 標本2)"
+   "case_ja": "別の患者の記録への誤入力(VCDB 標本2)",
+   "entries": {
+    "data_leak_org": [
+     "A10"
+    ]
+   }
   },
   {
    "id": "vcdb2-tenant-bug",
@@ -2865,7 +4148,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "提供元のプログラムの不具合で他社のデータが見える(VCDB 標本2)"
+   "case_ja": "提供元のプログラムの不具合で他社のデータが見える(VCDB 標本2)",
+   "entries": {
+    "data_leak_org": [
+     "A11"
+    ]
+   }
   },
   {
    "id": "vcdb2-public-repo",
@@ -2874,7 +4162,12 @@
    "expect": [
     "data_leak_org"
    ],
-   "case_ja": "GitHubリポジトリの誤公開(VCDB 標本2)"
+   "case_ja": "GitHubリポジトリの誤公開(VCDB 標本2)",
+   "entries": {
+    "data_leak_org": [
+     "A6"
+    ]
+   }
   },
   {
    "id": "vcdb2-dns-hijack",
@@ -2883,7 +4176,12 @@
    "expect": [
     "website_compromise"
    ],
-   "case_ja": "DNSの乗っ取りによる改ざん(VCDB 標本2)"
+   "case_ja": "DNSの乗っ取りによる改ざん(VCDB 標本2)",
+   "entries": {
+    "website_compromise": [
+     "A3"
+    ]
+   }
   },
   {
    "id": "order-wrong-patient",
@@ -2892,7 +4190,12 @@
    "expect": [
     "care_safety"
    ],
-   "case_ja": "患者の取り違えによる薬の誤指示(再入力の盾の確認、2026-12-16)"
+   "case_ja": "患者の取り違えによる薬の誤指示(再入力の盾の確認、2026-12-16)",
+   "entries": {
+    "care_safety": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "burglary-away",

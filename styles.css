@@ -141,3 +141,15 @@ body > dialog button { margin-right: 8px; }
 .gate .stops { font-size: .9rem; font-weight: 600; color: var(--muted); margin: 4px 0 2px; }
 
 .shield-new { color: #92400e; font-size: .85rem; }
+.map-choice { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 10px 14px; margin: 0 0 12px; }
+.map-choice fieldset { border: 0; margin: 0; padding: 0; }
+.map-choice legend, #map-choice-others p { font-weight: 700; padding: 0; margin: 0; }
+#map-choice-hint { color: var(--muted); margin: 2px 0 6px; }
+select { max-width: 100%; }
+#map-choice-list label { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+#map-choice-list input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; }
+#map-choice-others { margin-top: 8px; }
+#map-choice-other-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+#map-choice-status { margin: 6px 0 0; color: var(--blue); font-weight: 600; }
+#map-choice-status:empty { display: none; }
+[hidden] { display: none !important; }

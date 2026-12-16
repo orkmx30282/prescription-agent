@@ -2,6 +2,14 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (the page builds registered prescriptions; the agent only chooses)
+- The agent chooses the worry, the audience and the starting points. PrescriptionRules.assemble walks the threat chain and adds every gate, shield and worst case, so the same choice always gives the same prescription. All 3,061 combinations are checked by the automated tests.
+- New structure fields: stop_rule_by_entry (the root cause for each starting point), start_by_entry and start_threat_organization (the situation), gates_only_for (carbon monoxide in a buried car only for a trapped car), audiences (bec_fraud is for organizations).
+- only_for also in ai_loss_of_control, workplace_injury and stranded_away_from_home.
+- New shields: ransomware A2 (Remote Desktop off and approval on the phone), sexual_offence A2 (lighting and cameras on the organization's own paths), home_water_leak A3 (leak sensors and cables for water from above), vehicle_fire B (interconnected heat alarm and fire-resistant separation for a garage at home).
+- vehicle_fire, volcanic_eruption C1, workplace_injury C1, extreme_weather B, overseas_crisis and stranded_away_from_home: wording for the right people and cause.
+- Test worries: accepted categories narrowed in 44 cases (a tsunami no longer passes for a power cut), and the starting points each worry describes are given for every case.
+
 ## 2026-12-16 (what does not belong to the worry)
 - Found by reading the second ten judged cases: nothing was broken in the nine that passed, but four prescriptions held things the worry did not ask about.
 - structure.only_for names shields that fit only certain starting points. business_disaster: natural-hazard insurance, disaster loans and parametric insurance stay with disasters, political risk insurance with wars. The page leaves them out elsewhere.
