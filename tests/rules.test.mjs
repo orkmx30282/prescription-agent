@@ -797,3 +797,14 @@ test("every registered worry reaches its final gates and keeps its worst-case sh
     }
   }
 });
+
+test("a map with only its entry gates is carried on to the end", () => {
+  const car = tidyLikeThePage(stoppedMap("car_theft", "individual", 1));
+  assert.deepEqual(car.check, { ok: true });
+  assert.deepEqual(car.map.threats.map((gate) => gate.id), ["Gate A1", "Gate A2", "Gate A3", "Gate A4", "Gate B", "Gate C"]);
+  assert.ok(car.map.threats.filter((gate) => gate.id !== "Gate C").every((gate) => gate.shields.length));
+  const volcano = tidyLikeThePage(stoppedMap("volcanic_eruption", "organization", 1));
+  assert.deepEqual(volcano.check, { ok: true });
+  assert.ok(volcano.map.threats.some((gate) => gate.id === "Gate D"), "the branch to Gate D is drawn too");
+  assert.ok(volcano.map.worst_cases.some((worst) => worst.shields.length));
+});

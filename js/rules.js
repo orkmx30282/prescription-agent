@@ -846,9 +846,11 @@ export class PrescriptionRules {
    * leads to no drawn gate, though the chain leads on and the next gates happen to the audience.
    *
    * :param map: The prescription map.
+   * :param added: IDs of gates completeChain added itself; these lead to every next gate, since
+   *     nobody chose only some of the branches.
    * :return: [{gate, next: [{id, words}]}], empty when the map reaches the end.
    */
-  static unfinished(map) {
+  static unfinished(map, added = new Set()) {
     const chain = KB.categories[map?.category] ? PrescriptionRules.chainLinks(map.category) : null;
     if (!chain || !Array.isArray(map.threats)) {
       return [];
@@ -860,7 +862,8 @@ export class PrescriptionRules {
       const id = String(gate?.id || "").trim();
       const after = chain.get(id) || [];
       const goesOn = after.some((next) => drawn.has(next)) || (gate?.next_threats || []).some((next) => drawn.has(String(next).trim()));
-      if (finals.has(id) || goesOn) {
+      const whole = added.has(id) && after.some((item) => !drawn.has(item) && PrescriptionRules.gateWords(map.category, item, map.audience));
+      if (finals.has(id) || (goesOn && !whole)) {
         continue;
       }
       const next = after.map((item) => ({ id: item, words: PrescriptionRules.gateWords(map.category, item, map.audience) })).filter((item) => item.words);
@@ -885,7 +888,7 @@ export class PrescriptionRules {
     const copy = structuredClone(map);
     const stopped = new Set();
     const added = new Set();
-    for (let gaps = PrescriptionRules.unfinished(copy); gaps.length; gaps = PrescriptionRules.unfinished(copy)) {
+    for (let gaps = PrescriptionRules.unfinished(copy, added); gaps.length; gaps = PrescriptionRules.unfinished(copy, added)) {
       for (const gap of gaps) {
         const gate = copy.threats.find((item) => String(item?.id || "").trim() === gap.gate);
         gate.next_threats = gap.next.map((item) => item.id);
