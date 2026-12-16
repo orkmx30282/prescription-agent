@@ -48,3 +48,31 @@ test("a sound prescription has no faults, wherever the model stopped", () => {
   }
   assert.deepEqual(MapQuality.problems(drawn("car_theft", "individual", "A", true)), []);
 });
+
+test("the faults of the first ten judged cases are found", () => {
+  const bess = drawn("industrial_major_accident", "individual", "D", true);
+  bess.threats.find((gate) => gate.id === "Gate C1").next_threats = ["Gate D"];
+  assert.match(MapQuality.problems(bess).join(), /Gate C1 is a final threat in the knowledge base, but the map goes on to Gate D/);
+  const water = drawn("environmental_pollution", "individual", "C", true);
+  const filter = water.threats.flatMap((gate) => gate.shields).find((shield) => shield.name.startsWith("Mechanical ventilation"));
+  water.threats.find((gate) => gate.id === "Gate B").shields.push(filter);
+  assert.match(MapQuality.problems(water).join(), /at Gate B says it stops Gate B/);
+  water.threats.forEach((gate) => { gate.shields = []; });
+  assert.match(MapQuality.problems(water).join(), /no gate has any shield/);
+});
+
+test("a gate ID the knowledge base does not have is matched by its words", () => {
+  const draft = { category: "environmental_pollution", audience: "individual", threats: [
+    { id: "Gate A", description: "a site near your home leaks chemicals, oil or waste", next_threats: ["Gate B"], shields: [] },
+    { id: "Gate B", description: "You are exposed to the pollutant", next_threats: [], shields: [] }], worst_cases: [] };
+  assert.deepEqual(R.knownGateIds(draft).threats.map((gate) => gate.id), ["Gate A3", "Gate B"]);
+  draft.threats[0].description = "something else entirely";
+  assert.equal(R.knownGateIds(draft).threats[0].id, "Gate A");
+});
+
+test("a final gate leads nowhere, and a gate drawn without the one before it gets it", () => {
+  const links = R.chainLinks("outbreak_business");
+  assert.deepEqual([links.get("Gate C1"), links.get("Gate C2")], [[], ["Gate D"]]);
+  const draft = { category: "outbreak_business", audience: "organization", threats: ["Gate A1", "Gate B", "Gate C1", "Gate D"].map((id) => ({ id, description: id, next_threats: [], shields: [] })), worst_cases: [] };
+  assert.ok(R.completeChain(draft).threats.some((gate) => gate.id === "Gate C2"));
+});

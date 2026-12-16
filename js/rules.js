@@ -315,7 +315,9 @@ export class PrescriptionRules {
         if (homes.length === 1 && homes[0] !== "worst" && homes[0] !== id) {
           const home = copy.threats.find((other) => String(other?.id || "").trim() === homes[0]);
           if (!home) {
-            return true;
+            // Its own gate is not drawn. It may stay only where it still stops a later gate.
+            const later = PrescriptionRules.shieldTargets({ ...matches[0], at: "" }).filter((target) => target[5] > id[5]);
+            return later.length > 0;
           }
           if (!Array.isArray(home.shields)) {
             home.shields = [];
@@ -859,6 +861,59 @@ export class PrescriptionRules {
   }
 
   /**
+   * Give a gate whose ID the knowledge base does not have ("Gate A" where it has A1 to A3) the ID of
+   * the gate at that level whose words are closest. Links follow. An ID is left as it is when no
+   * gate shares two words with it or the closest one is drawn already.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with the knowledge base's gate IDs.
+   */
+  static knownGateIds(map) {
+    const copy = structuredClone(map);
+    const chain = KB.categories[copy?.category] ? PrescriptionRules.chainLinks(copy.category) : null;
+    if (!chain || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const routes = new Map((KB.categories[copy.category].entry_routes || []).map((route) => {
+      const found = /^\s*([A-Z][0-9]*)\s*:\s*(.*?)(?:→|->|$)/.exec(String(route));
+      return found ? [`Gate ${found[1]}`, found[2]] : ["", ""];
+    }));
+    const words = (text) => new Set(String(text || "").toLowerCase().match(/[a-z]{4,}/g) || []);
+    const drawn = new Set(copy.threats.filter(Boolean).map((gate) => String(gate.id || "").trim()));
+    const renamed = new Map();
+    for (const gate of copy.threats) {
+      const id = String(gate?.id || "").trim();
+      if (!PrescriptionRules.GATE_ID.test(id) || chain.has(id)) {
+        continue;
+      }
+      const own = words(gate.description);
+      const scored = [...chain.keys()].filter((item) => item[5] === id[5] && !drawn.has(item)).map((item) => {
+        const text = PrescriptionRules.gateWords(copy.category, item, copy.audience) || routes.get(item);
+        return [item, [...words(text)].filter((word) => own.has(word)).length];
+      }).sort((first, second) => second[1] - first[1]);
+      if (scored.length && scored[0][1] >= 2) {
+        renamed.set(id, scored[0][0]);
+        drawn.add(scored[0][0]);
+        gate.id = scored[0][0];
+      }
+    }
+    if (renamed.size) {
+      const swap = (text) => String(text || "").replace(/Gate [A-Z][0-9]*/g, (id) => renamed.get(id) || id);
+      for (const gate of copy.threats) {
+        if (Array.isArray(gate?.next_threats)) {
+          gate.next_threats = gate.next_threats.map(swap);
+        }
+      }
+      for (const worst of Array.isArray(copy.worst_cases) ? copy.worst_cases : []) {
+        if (worst) {
+          worst.description = swap(worst.description);
+        }
+      }
+    }
+    return copy;
+  }
+
+  /**
    * Find where a registered worry's map stops before the knowledge base's chain ends: a gate that
    * leads to no drawn gate, though the chain leads on and the next gates happen to the audience.
    *
@@ -905,6 +960,33 @@ export class PrescriptionRules {
     const copy = structuredClone(map);
     const stopped = new Set();
     const added = new Set();
+    const chain = KB.categories[copy?.category] ? PrescriptionRules.chainLinks(copy.category) : null;
+    if (chain && Array.isArray(copy.threats)) {
+      const ids = () => copy.threats.filter(Boolean).map((gate) => String(gate.id || "").trim());
+      for (const gate of copy.threats) {
+        // A final gate of the knowledge base leads nowhere, whatever the model wrote.
+        if (gate && chain.has(String(gate.id).trim()) && !chain.get(String(gate.id).trim()).length) {
+          gate.next_threats = [];
+          gate.is_final = true;
+        }
+      }
+      // A gate that only undrawn gates lead to gets the one before it (D drawn without C2).
+      for (let again = true; again;) {
+        again = false;
+        for (const id of ids()) {
+          const before = [...chain].filter(([, next]) => next.includes(id)).map(([from]) => from);
+          if (id[5] === "A" || !before.length || before.some((from) => ids().includes(from)) || before.every((from) => from[5] === "A")) {
+            continue;
+          }
+          const from = before.find((item) => PrescriptionRules.gateWords(copy.category, item, copy.audience));
+          if (from) {
+            copy.threats.push({ id: from, description: PrescriptionRules.gateWords(copy.category, from, copy.audience), next_threats: [id], shields: [], is_final: false });
+            again = true;
+          }
+        }
+      }
+      copy.threats.sort((first, second) => String(first?.id).localeCompare(String(second?.id), "en", { numeric: true }));
+    }
     for (let gaps = PrescriptionRules.unfinished(copy, added); gaps.length; gaps = PrescriptionRules.unfinished(copy, added)) {
       for (const gap of gaps) {
         const gate = copy.threats.find((item) => String(item?.id || "").trim() === gap.gate);
@@ -923,7 +1005,9 @@ export class PrescriptionRules {
       return copy;
     }
     const plain = (text) => String(text || "").toLowerCase().replace(/\(via [^)]*\)/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-    const ends = copy.threats.filter((gate) => added.has(gate?.id) && !gate.next_threats.length);
+    // An added gate may lead to a gate that was drawn already; linkFromKb links those afterwards.
+    const here = new Set(copy.threats.filter(Boolean).map((gate) => String(gate.id || "").trim()));
+    const ends = copy.threats.filter((gate) => added.has(gate?.id) && !gate.next_threats.length && !(chain?.get(gate.id) || []).some((id) => here.has(id)));
     const extra = [];
     const kept = [];
     for (const worst of (Array.isArray(copy.worst_cases) ? copy.worst_cases : []).filter(Boolean)) {
@@ -1037,6 +1121,12 @@ export class PrescriptionRules {
     const named = [...links.keys()];
     if (kbGates.some((gate) => !links.has(gate))) {
       return null;
+    }
+    // "C1 / C2 → D" reads as if both led to D. A gate the knowledge base lists as final leads nowhere.
+    for (const gate of data.structure.final_gates || []) {
+      if (links.has(gate)) {
+        links.set(gate, []);
+      }
     }
     return new Map(named.map((gate) => [`Gate ${gate}`, links.get(gate).map((next) => `Gate ${next}`)]));
   }

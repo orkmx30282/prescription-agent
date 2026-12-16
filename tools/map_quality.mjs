@@ -40,6 +40,30 @@ export class MapQuality {
     for (const gap of R.unfinished(map)) {
       found.push(`stops at ${gap.gate}; ${gap.next.map((item) => item.id).join(" and ")} missing`);
     }
+    const chain = R.chainLinks(map.category) || new Map();
+    for (const gate of gates) {
+      if (!chain.has(gate.id)) {
+        found.push(`${gate.id} is not a gate of ${map.category}`);
+      } else if (!chain.get(gate.id).length && ((gate.next_threats || []).length || !gate.is_final)) {
+        found.push(`${gate.id} is a final threat in the knowledge base, but the map goes on to ${(gate.next_threats || []).join(", ")}`);
+      }
+      for (const shield of gate.shields || []) {
+        const targets = R.shieldTargets({ ...shield, at: "" });
+        if (targets.length && !targets.some((id) => id[5] > gate.id[5])) {
+          found.push(`"${String(shield.name).slice(0, 40)}" at ${gate.id} says it stops ${targets.join(", ")}`);
+        }
+      }
+    }
+    for (const item of worst) {
+      const via = /\(via (Gate [A-Z][0-9]*)\)/.exec(String(item.description || ""))?.[1];
+      const gate = via && gates.find((one) => one.id === via);
+      if (via && !gate?.is_final) {
+        found.push(`a worst case comes from ${via}, which is not a final gate of the map`);
+      }
+    }
+    if (!gates.some((gate) => (gate.shields || []).length)) {
+      found.push("no gate has any shield");
+    }
     const fits = R.AUDIENCES[map.audience] || [];
     const drawn = new Set(gates.map((gate) => gate.id));
     const placed = new Set(gates.concat(worst).flatMap((item) => (item.shields || []).map((shield) => String(shield.name).trim())));
