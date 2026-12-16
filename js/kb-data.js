@@ -987,7 +987,7 @@ export const KB = {
     "[Recovery][Organization] Takedown requests and legal claims through a lawyer: Removal of posts and damages are pursued through legal procedures.",
     "[Recovery][Organization] Cyber insurance: Damages and response costs are covered within the policy."
    ],
-   "last_checked": "2026-12-17 00:30",
+   "last_checked": "2026-12-16 23:59",
    "structure": {
     "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)",
     "threat_chain": "A1 / A2 / A3 / A4 → B → C1 → D1 / C2 → D2",
@@ -1110,7 +1110,7 @@ export const KB = {
     "[Recovery][Individual] Personal-belongings cover in the car or home insurance policy: Items stolen with the car are paid for within the policy.",
     "[Recovery][Individual] Comprehensive insurance that covers stolen parts: A new catalytic converter and the damage done in taking the old one are paid for, less the deductible."
    ],
-   "last_checked": "2026-12-17 00:30",
+   "last_checked": "2026-12-16 23:59",
    "structure": {
     "stop_rule": "The existence and activity of car thieves and organized theft gangs (cannot be controlled)",
     "start_threat": "The car is driven or carried away",
@@ -1252,7 +1252,7 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-12-17 00:30",
+   "last_checked": "2026-12-16 23:59",
    "structure": {
     "stop_rule": "People who seek to harm children, in public places and online, and AI chatbots and companion apps that produce sexual or violent content for children (cannot be controlled)",
     "threat_chain": "A1 / A2 → B (starting threat) → C → D; A3 → D",
@@ -1398,7 +1398,7 @@ export const KB = {
     "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered.",
     "(via Gate C1) [Recovery][Organization] School social workers and the local education office's support services (Japan: school social workers; UK: education welfare officers): The school gets outside help for students whose daily life has broken down."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "home_invasion": {
    "keywords": [
@@ -2468,7 +2468,7 @@ export const KB = {
     "(via Gate E4) [Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so the data can be restored without paying the ransom.",
     "(via Gate E4) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "malware_infection": {
    "keywords": [
@@ -2561,7 +2561,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Cyber insurance with incident response services: Investigation, recovery and losses are covered.",
     "(via Gate D2) [Recovery][Individual] Factory reset and restore from a backup made before the infection (iPhone or Android backup, Windows reset): The malware is removed and the device can be used safely again."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "data_leak_org": {
    "keywords": [
@@ -2720,7 +2720,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "it_vendor_risk": {
    "keywords": [
@@ -2812,7 +2812,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "ai_loss_of_control": {
    "keywords": [
@@ -2924,7 +2924,7 @@ export const KB = {
     "(via Gate C) [Recovery][Organization] Isolated backups and a manual way to run critical work: Data and services are restored and work continues while the AI is switched off.",
     "(via Gate C) [Recovery][Organization] AI liability insurance or technology errors and omissions cover that names AI errors (e.g. Armilla's AI liability insurance, underwritten at Lloyd's): Damages and legal costs from claims caused by a chatbot or AI tool are paid within the policy. Limit: some policies pay only when the AI performs well below its expected level, so check the trigger."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "deepfake_scam": {
    "keywords": [
@@ -3102,7 +3102,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "vehicle_fire": {
    "keywords": [
@@ -3170,7 +3170,12 @@ export const KB = {
       "A2",
       "A3"
      ]
-    }
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "If a vehicle smokes, hisses or burns, stop, get everyone out and well away, and call the fire service (US 911, UK 999, Australia 000, Japan 119). Say that it is electric if it is. Do not open the bonnet or go back for belongings; a battery can catch fire again hours later."
    },
    "key_shields": {
     "Gate A1: a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle": [
@@ -3203,7 +3208,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Motor insurance that covers fire (Japan: vehicle insurance; UK: comprehensive, or third party, fire and theft; US: comprehensive coverage): The burned vehicle is repaired or its value is paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Fleet motor insurance with fire cover, and property and business interruption insurance for the car park, depot or building: Lost vehicles, damage to the building and lost income are paid within the policy."
    ],
-   "last_checked": "2026-12-16 23:50"
+   "last_checked": "2026-12-16 23:59"
   },
   "vehicle_flood": {
    "keywords": [
@@ -3409,7 +3414,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim.",
     "(via Gate D1) [Recovery][Individual] Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car): Treatment and lost income are paid even when the driver flees or has no insurance. Limit: policies and states differ, so ask the insurer whether walking and cycling are covered."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "bicycle_theft": {
    "keywords": [
@@ -3477,7 +3482,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Bicycle theft insurance or theft compensation (Japan: theft compensation sold with a new bicycle by the maker or shop; UK: specialist cycle insurance, which often requires a Sold Secure Gold or Diamond lock; US: homeowners or renters insurance, or a recovery warranty such as 529 Garage's): The cost of a replacement bike is paid within the policy.",
     "(via Gate C2) [Recovery][Individual] E-bike battery theft compensation from the maker (Japan: Panasonic's Sakizonae pays 70% of a new battery; Yamaha's e-Anshin Plus One replaces the battery for 30% of its price): A stolen battery is replaced for a fraction of its price."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "home_accident": {
    "keywords": [
@@ -3609,7 +3614,7 @@ export const KB = {
     "(via Gate B4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy.",
     "(via Gate B4) [Recovery][Individual] Personal accident insurance that accepts an older person with dementia and covers accidental swallowing: Part of the treatment costs is paid within the policy. Limit: many policies set an age limit or exclude dementia, so check the terms."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "belongings_theft": {
    "keywords": [
@@ -3699,7 +3704,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Card fraud protection (US: Fair Credit Billing Act and zero-liability policies; UK and Australia: card issuers' fraud refunds; Japan: card issuers' fraud cover): Charges made with a stolen card are refunded.",
     "(via Gate C3) [Recovery][Individual] Phone insurance with theft and loss cover (e.g. AppleCare+ with Theft and Loss, carriers' device insurance, or personal-possessions cover on home contents insurance): A replacement phone is paid for within the policy."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "business_disaster": {
    "keywords": [
@@ -3793,6 +3798,12 @@ export const KB = {
      ],
      "Storm shelter or safe room for everyone on shift, built to FEMA P-361 / ICC 500 (tornado and hurricane areas)": [
       "A2"
+     ],
+     "Premises liability insurance and accident insurance for guests, customers and visitors": [
+      "A1",
+      "A2",
+      "A6",
+      "A7"
      ]
     },
     "stop_rule_by_entry": {
@@ -3809,6 +3820,16 @@ export const KB = {
      "A1",
      "A2",
      "A3"
+    ],
+    "start_by_entry": {
+     "A6": "A tsunami reaches the site, with people and buildings in its path"
+    },
+    "if_happening_now": "After strong or long shaking near the coast, or when a tsunami, flood or landslide warning comes, move everyone to high ground or a safe upper floor at once and stay there until the all-clear. Do not wait for a warning after strong shaking, and do not go back for equipment.",
+    "if_happening_now_for": [
+     "A1",
+     "A2",
+     "A6",
+     "A7"
     ]
    },
    "key_shields": {
@@ -3848,7 +3869,7 @@ export const KB = {
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
      "[Detection][Organization] Mass notification system that relays official warnings to every phone, siren and loudspeaker on the site by itself (e.g. Everbridge, AlertMedia): A tsunami, flood or tornado warning reaches everyone on the site at once, without anyone having to pass it on, which breaks the chain to Gate C1. Limit: a tsunami from a nearby earthquake can arrive before the warning, so strong shaking alone means going to high ground. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Tsunami refuge on or next to the site above the expected water depth (US: a vertical evacuation structure designed to FEMA P-646; Japan: a tsunami evacuation building or tower): Staff reach safety in minutes when there is no time to leave the flood zone, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Tsunami refuge on or next to the site above the expected water depth (US: a vertical evacuation structure designed to FEMA P-646; Japan: a tsunami evacuation building or tower): Staff and visitors reach safety in minutes when there is no time to leave the flood zone, which breaks the chain to Gate C1.",
      "[Defense][Organization] Storm shelter or safe room for everyone on shift, built to FEMA P-361 / ICC 500 (tornado and hurricane areas): People inside are protected even if the building fails, which breaks the chain to Gate C1."
     ],
     "Gate C2: operations stop": [
@@ -3862,9 +3883,10 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Property and business interruption insurance with natural-hazard cover (Japan: corporate fire insurance with an earthquake extension, and business interruption cover; US: commercial property and business income insurance, with separate flood and earthquake policies): Repairs and lost income are paid, so the organization can reopen.",
     "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed.",
     "(via Gate E) [Recovery][Organization] Political risk and trade insurance (Japan: NEXI overseas investment insurance and trade insurance; US: DFC political risk insurance; World Bank Group: MIGA guarantees): losses are paid when an overseas site is destroyed by war or confiscated, or when an export cannot be delivered or paid for because of war or an import ban, so the organization can keep going. Limit: cover depends on the country, the contract and the policy, and a war already under way may be excluded.",
-    "(via Gate E) [Recovery][Organization] Contingent (dependent) business interruption insurance that names key suppliers and carriers: Lost income is paid when a supplier or carrier the organization depends on stops. Limit: many policies pay only after physical damage at the supplier, or only for a security failure, so check that a system failure is covered too."
+    "(via Gate E) [Recovery][Organization] Contingent (dependent) business interruption insurance that names key suppliers and carriers: Lost income is paid when a supplier or carrier the organization depends on stops. Limit: many policies pay only after physical damage at the supplier, or only for a security failure, so check that a system failure is covered too.",
+    "(via Gate C1) [Recovery][Organization] Premises liability insurance and accident insurance for guests, customers and visitors: Treatment and compensation are paid if a visitor is hurt on the site. Limit: many liability policies pay only where the organization was at fault, and tsunami and earthquake may need an extension."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "fleet_accident": {
    "keywords": [
@@ -3953,7 +3975,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
     "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "workplace_fire": {
    "keywords": [
@@ -4722,7 +4744,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan): The cost of closing fraudulent accounts and restoring your identity is paid.",
     "(via Gate D3) [Recovery][Both] Registration of trips abroad with the foreign ministry (Japan: Tabireg or the overseas residency registration; US: the Smart Traveler Enrollment Program): Embassies know the person is in the country and can work to locate and rescue them, though help is not guaranteed."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "embezzlement": {
    "keywords": [
@@ -4892,7 +4914,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate D) [Recovery][Both] Insurance that covers volcanic eruption (Japan: earthquake insurance, which covers eruption, attached to fire insurance; US and elsewhere: check that the home or commercial policy covers volcanic eruption and ash): Repairs and, for organizations, lost income are paid within the policy."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "extreme_weather": {
    "keywords": [
@@ -5653,7 +5675,7 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy.",
     "(via Gate C2) [Recovery][Organization] Property and business interruption insurance with a denial-of-access or threat extension: Extra costs and lost income are paid when the authorities close the site after a threat. Limit: the extension is optional, and the threat must usually lead to an official order."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "job_loss": {
    "keywords": [
@@ -5718,7 +5740,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "cost_of_living": {
    "keywords": [
@@ -6073,7 +6095,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Out-of-court dispute settlement for decisions by online platforms (EU: certified bodies under Article 21 of the Digital Services Act, such as Appeals Centre Europe): An independent body reviews the suspension, and many platform decisions are overturned, so the account and its data can come back."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "gnss_space_disruption": {
    "keywords": [
@@ -6143,7 +6165,7 @@ export const KB = {
     "Gate C2: networks and systems that take their time from satellites drift": []
    },
    "worst_case_shields": [],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "online_extortion": {
    "keywords": [
@@ -6220,7 +6242,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "home_lifeline_outage": {
    "keywords": [
@@ -6280,7 +6302,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
     "(via Gate C2) [Recovery][Individual] Public emergency water supply (water trucks and supply points run by the water utility or the city): Drinking water is provided during a long outage; it depends on the city and may mean queuing."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "crypto_asset_loss": {
    "keywords": [
@@ -6370,7 +6392,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Investor protection funds for securities brokers (Japan: the Japan Investor Protection Fund, up to 10 million yen per person when a failed broker cannot return segregated assets; US: SIPC): Securities a failed broker cannot return are paid for up to the limit; crypto assets have no such fund."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "mail_check_fraud": {
    "keywords": [
@@ -7095,7 +7117,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "card_skimming": {
    "keywords": [
@@ -7160,7 +7182,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Protection against unauthorised use under the card's terms and the law (card networks' zero-liability policies; in Japan, the card company's compensation for unauthorised use; in the US, the Truth in Lending Act and Regulation E limits): money taken with a cloned card is refunded. Limit: for debit and cash cards the refund can depend on how soon the loss is reported."
    ],
-   "last_checked": "2026-12-17 00:30"
+   "last_checked": "2026-12-16 23:59"
   },
   "fraudulent_claims": {
    "keywords": [

@@ -974,3 +974,8 @@ test("a worry that names no cause gets its common causes, and each default exist
   assert.match(PrescriptionRules.ifHappeningNow("account_takeover", "organization"), /admin console/);
   assert.match(PrescriptionRules.ifHappeningNow("account_takeover", "individual"), /recovery page/);
 });
+
+test("what to do first keeps to the starting points it belongs to", () => {
+  assert.match(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A6"]), /high ground/);
+  assert.equal(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A4"]), "");
+});

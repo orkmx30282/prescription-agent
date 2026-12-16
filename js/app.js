@@ -236,12 +236,14 @@ export class App {
    */
   drawRegistered(choice) {
     // Smaller models sometimes send an empty or garbled choice for a worry that names its start.
-    // Ask once, with the starting points to pick from; it is not counted as a refused draft.
+    // Ask, with the starting points to pick from, twice at most; it is not counted as a refused draft.
     const points = PrescriptionRules.startingPoints(choice?.category, choice?.audience);
     const sent = (choice?.starting_points || []).map((item) => String(item).trim());
     const named = sent.some((item) => /^all$/i.test(item) || points.some((point) => point.id === /\bA[0-9]*\b/.exec(item)?.[0]));
-    if (this.askStart && points.length > 1 && !named && this.askedStart !== choice.category) {
-      this.askedStart = choice.category;
+    const broken = PrescriptionRules.isBroken(choice?.subject) || PrescriptionRules.isBroken(choice?.protect);
+    const asked = this.askedStart.split(" ").filter((id) => id === choice?.category).length;
+    if (this.askStart && points.length > 1 && (!named || broken) && asked < 2) {
+      this.askedStart += ` ${choice.category}`;
       return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}. Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
     }
     const built = PrescriptionRules.assemble(choice);
@@ -253,7 +255,7 @@ export class App {
     this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, starting_points: built.starting_points, other_worries: others };
     this.draw(built.map);
     const names = (list) => (list || []).map((shield) => shield.name);
-    const now = PrescriptionRules.ifHappeningNow(choice.category, choice.audience);
+    const now = PrescriptionRules.ifHappeningNow(choice.category, choice.audience, built.starting_points);
     return {
       ok: true,
       version: this.version,
@@ -384,8 +386,9 @@ export class App {
     for (const [id, box] of this.choiceBoxes) {
       box.checked = Boolean(choice?.starting_points.includes(id));
     }
-    this.choiceHint.textContent = several && choice.starting_points.length === points.length
-      ? "All of these are drawn. Keep only the ones that apply to you."
+    const broad = several && choice.starting_points.length > 1 && String(choice.starting_points) === String(PrescriptionRules.usualStarts(choice.category, choice.audience).map((point) => point.id));
+    this.choiceHint.textContent = broad || (several && choice.starting_points.length === points.length)
+      ? "Several causes are drawn. Keep only the ones that apply to you, or add another."
       : "Change this if it is not what you meant. The prescription is redrawn at once, at no cost.";
   }
 
@@ -563,7 +566,7 @@ export class App {
     const registered = map.category !== PrescriptionRules.UNREGISTERED;
     const audience = { individual: "An individual or family (shields you can set up yourself)", organization: "An organization (shields the organization sets up)" }[map.audience];
     const checked = registered ? String(PrescriptionRules.getCategory(map.category).last_checked || "").slice(0, 10) || "date not recorded" : "";
-    const now = registered ? PrescriptionRules.ifHappeningNow(map.category, map.audience) : "";
+    const now = registered ? PrescriptionRules.ifHappeningNow(map.category, map.audience, map.threats.map((gate) => gate.id.slice(5))) : "";
     return [["If it is happening now", now], ["For", audience], ["Who", map.subject], ["What to protect", map.protect],
       ["Root cause (STOP Rule)", map.stop_rule], ["The situation you face", map.start_threat],
       ["Worry type", registered ? App.label(map.category) : "Not in the knowledge base"],
