@@ -386,8 +386,9 @@ export class App {
     for (const [id, box] of this.choiceBoxes) {
       box.checked = Boolean(choice?.starting_points.includes(id));
     }
-    this.choiceHint.textContent = several && choice.starting_points.length === points.length
-      ? "All of these are drawn. Keep only the ones that apply to you."
+    const broad = several && String(choice.starting_points) === String(PrescriptionRules.usualStarts(choice.category, choice.audience).map((point) => point.id));
+    this.choiceHint.textContent = broad || (several && choice.starting_points.length === points.length)
+      ? "Several causes are drawn. Keep only the ones that apply to you, or add another."
       : "Change this if it is not what you meant. The prescription is redrawn at once, at no cost.";
   }
 

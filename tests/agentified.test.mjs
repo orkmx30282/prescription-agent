@@ -833,7 +833,7 @@ test("the visitor can change the starting points and the worry on the page, with
   assert.equal(boxes[0].checked, true);
   assert.deepEqual(ids(), ["Gate A1"]);
   assert.match(document.getElementById("map-choice-status").textContent, /At least one/);
-  // Another worry: all its starting points are drawn, and the visitor is asked to narrow them.
+  // Another worry: its common starting points are drawn, and the visitor is asked to narrow them.
   document.getElementById("map-choice-other-list").children[0].dispatch("click");
   assert.equal(App.page.prescription.category, "vehicle_fire");
   assert.deepEqual(ids(), ["Gate A1", "Gate A2"]);

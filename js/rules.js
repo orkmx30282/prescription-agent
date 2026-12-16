@@ -423,6 +423,19 @@ export class PrescriptionRules {
   }
 
   /**
+   * The starting points drawn when a worry names no cause: its common ones, or all of them.
+   *
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :return: The starting points, as startingPoints gives them.
+   */
+  static usualStarts(id, audience) {
+    const points = PrescriptionRules.startingPoints(id, audience);
+    const usual = points.filter((point) => KB.categories[id]?.structure?.default_starts?.includes(point.id));
+    return usual.length ? usual : points;
+  }
+
+  /**
    * What an agent needs to choose between a few worries: the note that says when another worry fits
    * better, and the starting points for each audience.
    *
@@ -560,8 +573,7 @@ export class PrescriptionRules {
     }
     // When the worry names no cause, only its common causes are drawn: a driver's worry does not
     // get motorcycles and falling trees (structure.default_starts). The page offers the others.
-    const usual = points.filter((point) => data.structure.default_starts?.includes(point.id));
-    const chosen = asked.length ? points.filter((point) => asked.includes(point.id)) : usual.length ? usual : points;
+    const chosen = asked.length ? points.filter((point) => asked.includes(point.id)) : PrescriptionRules.usualStarts(id, audience);
     const route = PrescriptionRules.route(id, audience, chosen.map((point) => `Gate ${point.id}`));
     let map = PrescriptionRules.fixSubject({
       category: id,
