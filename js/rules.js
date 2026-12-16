@@ -455,6 +455,19 @@ export class PrescriptionRules {
   }
 
   /**
+   * What to do first when the worry has already come true, such as paying no more money. It is an
+   * action for the visitor, not a shield, so it stands apart from the gates.
+   *
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :return: The text, or "" when the category has none.
+   */
+  static ifHappeningNow(id, audience) {
+    const text = KB.categories[id]?.structure?.if_happening_now || "";
+    return typeof text === "string" ? text : text[audience] || "";
+  }
+
+  /**
    * The situation the visitor faces, in the words of the gates the map draws. The knowledge base's
    * own sentence describes one gate; a route that does not pass it gets its first gate's words.
    *
@@ -537,7 +550,10 @@ export class PrescriptionRules {
     if (wrong.length) {
       return { ok: false, reason: `${id} has no starting point ${wrong.join(", ")} for an ${audience}. Choose from: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}.` };
     }
-    const chosen = asked.length ? points.filter((point) => asked.includes(point.id)) : points;
+    // When the worry names no cause, only its common causes are drawn: a driver's worry does not
+    // get motorcycles and falling trees (structure.default_starts). The page offers the others.
+    const usual = points.filter((point) => data.structure.default_starts?.includes(point.id));
+    const chosen = asked.length ? points.filter((point) => asked.includes(point.id)) : usual.length ? usual : points;
     const route = PrescriptionRules.route(id, audience, chosen.map((point) => `Gate ${point.id}`));
     let map = PrescriptionRules.fixSubject({
       category: id,

@@ -2,6 +2,29 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (worries that name no cause; safety wording)
+- structure.default_starts (23 worries): when the visitor names no cause, the page draws the common ones instead of all. A worry about the wrong pedal no longer shows motorcycles and falling trees.
+- volcanic_eruption: entry restrictions now say that Mount Ontake erupted in 2014 at alert level 1; eruption alerts on the phone added.
+- home_lifeline_outage: a carbon monoxide alarm, and where a generator must stand.
+- malware_infection A3: a web page that asks the visitor to paste a command.
+- if_happening_now: six more worries, and separate words for individuals and organizations in account_takeover and card_skimming.
+
+## 2026-12-16 (one starting point, one kind of cause)
+- Found by reading 34 judged cases: 33 passed, yet several held shields for someone else or missed the main one. The cause was starting points that lumped different people or causes together.
+- traffic_accident: walking (A3) and cycling (A7) apart. business_disaster: tsunamis (A6), landslides (A7) and key suppliers (A8) apart from floods and shipping; staff on the site now have warnings, a tsunami refuge and a storm shelter. home_fire: wiring (A1), small batteries (A6), home batteries and solar (A7) apart. sns_investment_fraud: adverts (A1) and a stranger's message (A2) apart. account_takeover A5: game accounts. it_vendor_risk A5: a flaw in a bought product.
+- New worry: fraudulent_claims (false claims and applications sent to an organization). 94 categories.
+- structure.if_happening_now: what to do first when the worry has already come true (19 worries). It is an action, not a shield; the page shows it first and the agent's tool result carries it.
+- account_takeover: the root cause names all the ways in. Official alerts name Japan's too. wildfire alerts are for organizations as well.
+- The category list may hold 62,500 characters (was 60,000); the runtime's limit is 65,536.
+
+## 2026-12-16 (every shield read against its starting points)
+- All 1,166 shields were read against the starting points they appear under. 82 shields are now shown only where they fit (structure.only_for; 23 before).
+- New starting points: sns_leakage A4 (staff film pranks; document watermarks no longer appear there), home_accident A7 (an older person with dementia, apart from small children), service_breach A3 (leaked identity data, apart from passwords and cards), crypto_asset_loss A4 (cash at a prediction market or trading platform), school_safety A5 (bomb threats and hoax calls, with its own path B2 to C2).
+- service_breach: the root cause covers a fault as well as a break-in. sns_leakage A1, A3 and A4 are for organizations only.
+- New shields, checked against public sources: workplace_injury A4 (trapped-key interlocks and infrared inspection windows for high-voltage equipment; RCDs are now said to protect low-voltage circuits only), school_safety A3 (pupils' photos only on managed devices, a filter for nudify sites), vehicle_fire A2 (charge limit, battery recall alerts; the charger shield says it does not stop a fault inside the battery), antisocial_dealings A2 (stop order under Japan's Anti-Boryokudan Act), car_theft A4 (insurance that covers stolen parts).
+- Names that say whom they are for: the WhatsApp and game-account shields, the airbag vest and the pedestrian braking.
+- Near-repeated keywords taken out of five categories, so the category list stays under its 60,000-character limit.
+
 ## 2026-12-16 (the page builds registered prescriptions; the agent only chooses)
 - The agent chooses the worry, the audience and the starting points. PrescriptionRules.assemble walks the threat chain and adds every gate, shield and worst case, so the same choice always gives the same prescription. All 3,061 combinations are checked by the automated tests.
 - New structure fields: stop_rule_by_entry (the root cause for each starting point), start_by_entry and start_threat_organization (the situation), gates_only_for (carbon monoxide in a buried car only for a trapped car), audiences (bec_fraud is for organizations).
