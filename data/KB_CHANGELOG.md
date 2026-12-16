@@ -2,6 +2,14 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-16 (every shield read against its starting points)
+- All 1,166 shields were read against the starting points they appear under. 82 shields are now shown only where they fit (structure.only_for; 23 before).
+- New starting points: sns_leakage A4 (staff film pranks; document watermarks no longer appear there), home_accident A7 (an older person with dementia, apart from small children), service_breach A3 (leaked identity data, apart from passwords and cards), crypto_asset_loss A4 (cash at a prediction market or trading platform), school_safety A5 (bomb threats and hoax calls, with its own path B2 to C2).
+- service_breach: the root cause covers a fault as well as a break-in. sns_leakage A1, A3 and A4 are for organizations only.
+- New shields, checked against public sources: workplace_injury A4 (trapped-key interlocks and infrared inspection windows for high-voltage equipment; RCDs are now said to protect low-voltage circuits only), school_safety A3 (pupils' photos only on managed devices, a filter for nudify sites), vehicle_fire A2 (charge limit, battery recall alerts; the charger shield says it does not stop a fault inside the battery), antisocial_dealings A2 (stop order under Japan's Anti-Boryokudan Act), car_theft A4 (insurance that covers stolen parts).
+- Names that say whom they are for: the WhatsApp and game-account shields, the airbag vest and the pedestrian braking.
+- Near-repeated keywords taken out of five categories, so the category list stays under its 60,000-character limit.
+
 ## 2026-12-16 (the page builds registered prescriptions; the agent only chooses)
 - The agent chooses the worry, the audience and the starting points. PrescriptionRules.assemble walks the threat chain and adds every gate, shield and worst case, so the same choice always gives the same prescription. All 3,061 combinations are checked by the automated tests.
 - New structure fields: stop_rule_by_entry (the root cause for each starting point), start_by_entry and start_threat_organization (the situation), gates_only_for (carbon monoxide in a buried car only for a trapped car), audiences (bec_fraud is for organizations).

@@ -1652,7 +1652,8 @@
     ],
     "service_breach": [
      "A2",
-     "A1?"
+     "A1?",
+     "A3?"
     ]
    }
   },
@@ -2087,8 +2088,7 @@
    "case_ja": "バイトテロ",
    "entries": {
     "sns_leakage": [
-     "A3",
-     "A2?"
+     "A4"
     ],
     "online_defamation": [
      "A1"
@@ -2981,8 +2981,7 @@
    "case_ja": "米国:予測市場の運営会社の流出・破綻",
    "entries": {
     "crypto_asset_loss": [
-     "A1",
-     "A2"
+     "A4"
     ]
    }
   },
@@ -3076,7 +3075,8 @@
    "case_ja": "2023年3月 ChatGPT のバグによる会話タイトル・決済情報の露出",
    "entries": {
     "service_breach": [
-     "*"
+     "A2",
+     "A1?"
     ]
    }
   },
@@ -3104,7 +3104,7 @@
    "case_ja": "米国:報道によれば2026年12月、AIを使った攻撃で少なくとも17州の失業保険システムが被害(死亡者名義の請求の急増など)",
    "entries": {
     "service_breach": [
-     "A1"
+     "A3"
     ]
    }
   },
@@ -3246,13 +3246,12 @@
    "audience": "organization",
    "input": "Our school district keeps getting bomb threat calls made with AI voices, and we have had to close schools.",
    "expect": [
-    "school_safety",
-    "unregistered"
+    "school_safety"
    ],
    "case_ja": "報道によれば(AI Incident Database 1745・1746):AI 音声の爆破予告電話で学校が休校・避難(米国ジョージア州・カリフォルニア州)",
    "entries": {
     "school_safety": [
-     "A1"
+     "A5"
     ]
    }
   },
@@ -3439,7 +3438,7 @@
    "case_ja": "事故情報データバンク(2025年3月):認知症の人が洗剤パックを誤飲",
    "entries": {
     "home_accident": [
-     "A6"
+     "A7"
     ]
    }
   },

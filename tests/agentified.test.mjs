@@ -883,7 +883,7 @@ test("an empty choice of starting points is asked about once, with the points to
   assert.equal(App.page.prescription.subject, "Your organization");
   // "all" is an answer, and a model that sends nothing twice still gets a prescription.
   assert.equal(App.page.drawRegistered(choice(["all"])).ok, true);
-  assert.equal(App.page.choice.starting_points.length, 4);
+  assert.equal(App.page.choice.starting_points.length, 5);
   assert.equal(App.page.drawRegistered(choice([])).ok, false);
   assert.equal(App.page.drawRegistered(choice([])).ok, true);
   // A worry with one start needs no question.

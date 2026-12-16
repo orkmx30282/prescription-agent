@@ -396,10 +396,11 @@ test("without a readable chain, a gate leads to the next level, keeping numbered
 });
 
 test("without a chain, a category's entry routes say where each entry gate leads", () => {
-  const ids = ["Gate A1", "Gate A2", "Gate B1", "Gate B2", "Gate B3", "Gate C"];
+  const ids = ["Gate A1", "Gate A2", "Gate A3", "Gate B1", "Gate B2", "Gate B3", "Gate C"];
   const map = { category: "service_breach", threats: ids.map((id) => ({ id, next_threats: [], shields: [] })) };
   const next = Object.fromEntries(PrescriptionRules.linkFromKb(map).threats.map((gate) => [gate.id, gate.next_threats]));
-  assert.deepEqual(next["Gate A1"], ["Gate B1", "Gate B2", "Gate B3"]);
+  assert.deepEqual(next["Gate A1"], ["Gate B1", "Gate B2"]);
+  assert.deepEqual(next["Gate A3"], ["Gate B3"]);
   assert.deepEqual(next["Gate A2"], ["Gate B1", "Gate B2"]);
   const ransomware = { category: "ransomware", threats: [
     { id: "Gate A1", next_threats: [], shields: [] },
@@ -462,10 +463,11 @@ test("a gate's shield put under the worst cases goes back to its gate", () => {
 test("a shield for a gate the map leaves out is taken out; with that gate drawn it stays", () => {
   const gate = PrescriptionRules.getCategory("traffic_accident").gates.find((item) => item.gate.startsWith("Gate C1:"));
   const shield = { name: gate.shields[0].name, summary: gate.shields[0].summary };
-  const without = { category: "traffic_accident", threats: [{ id: "Gate C1", shields: [shield] }] };
-  assert.deepEqual(PrescriptionRules.dropOffRoute(without).threats[0].shields, []);
-  const withGate = { category: "traffic_accident", threats: [{ id: "Gate C1", shields: [shield] }, { id: "Gate D1", shields: [] }] };
-  assert.equal(PrescriptionRules.dropOffRoute(withGate).threats[0].shields.length, 1);
+  const start = { id: "Gate A1", shields: [] };
+  const without = { category: "traffic_accident", threats: [start, { id: "Gate C1", shields: [shield] }] };
+  assert.deepEqual(PrescriptionRules.dropOffRoute(without).threats[1].shields, []);
+  const withGate = { category: "traffic_accident", threats: [start, { id: "Gate C1", shields: [shield] }, { id: "Gate D1", shields: [] }] };
+  assert.equal(PrescriptionRules.dropOffRoute(withGate).threats[1].shields.length, 1);
 });
 
 test("a shield for the other audience is taken out", () => {
