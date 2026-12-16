@@ -79,10 +79,23 @@ export class PrescriptionRules {
       // so the list keeps each starting point up to its arrow and leaves out the check date.
       categories: Object.entries(KB.categories).map(([id, data]) => ({
         id: id,
-        keywords: data.keywords || [],
+        keywords: PrescriptionRules.shortKeywords(data.keywords || []),
         startingPoints: (data.entry_routes || []).map((route) => String(route).split(" → ")[0]),
       })),
     };
+  }
+
+  /**
+   * Leave out keywords whose words already stand inside a longer keyword of the same category
+   * ("wrong attachment" inside "sent the wrong attachment"), so the list stays under its limit.
+   * get_category still returns every keyword.
+   *
+   * :param keywords: The category's keywords.
+   * :return: The keywords without those repeats.
+   */
+  static shortKeywords(keywords) {
+    const lower = keywords.map((word) => word.toLowerCase());
+    return keywords.filter((word, index) => !lower.some((other, at) => at !== index && other.length > lower[index].length && other.includes(lower[index])));
   }
 
   /**

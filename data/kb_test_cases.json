@@ -2763,6 +2763,79 @@
     "card_skimming"
    ],
    "case_ja": "ATM・給油機でのスキミング(個人)"
+  },
+  {
+   "id": "vcdb2-fax",
+   "audience": "organization",
+   "input": "Our clinic faxed a patient's test results to the wrong number and a stranger's office received them.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "FAXの誤送信(VCDB 標本2の未対応、2026-12-16)"
+  },
+  {
+   "id": "vcdb2-medicine-parcel",
+   "audience": "organization",
+   "input": "Our mail-order pharmacy put one customer's medicines and paperwork in a parcel addressed to another customer.",
+   "expect": [
+    "data_leak_org",
+    "care_safety"
+   ],
+   "case_ja": "薬の小包の詰め違い・誤配(VCDB 標本2)"
+  },
+  {
+   "id": "vcdb2-letter-address",
+   "audience": "organization",
+   "input": "A letter about a changed appointment went to the wrong address because our staff typed the address by hand.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "予約変更の手紙の宛先違い(VCDB 標本2)"
+  },
+  {
+   "id": "vcdb2-wrong-record",
+   "audience": "organization",
+   "input": "A nurse saved one patient's notes in another patient's record, and that other patient read them online.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "別の患者の記録への誤入力(VCDB 標本2)"
+  },
+  {
+   "id": "vcdb2-tenant-bug",
+   "audience": "organization",
+   "input": "A bug in the online service we run let some customers see other customers' invoices and addresses.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "提供元のプログラムの不具合で他社のデータが見える(VCDB 標本2)"
+  },
+  {
+   "id": "vcdb2-public-repo",
+   "audience": "organization",
+   "input": "One of our private GitHub repositories with customer data in it was switched to public by mistake.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "GitHubリポジトリの誤公開(VCDB 標本2)"
+  },
+  {
+   "id": "vcdb2-dns-hijack",
+   "audience": "organization",
+   "input": "Attackers changed the DNS records of our domain, so people who typed our web address saw the attackers' page.",
+   "expect": [
+    "website_compromise"
+   ],
+   "case_ja": "DNSの乗っ取りによる改ざん(VCDB 標本2)"
+  },
+  {
+   "id": "order-wrong-patient",
+   "audience": "organization",
+   "input": "At our hospital a doctor had two charts open and ordered a medicine for the wrong patient. We worry it will happen again.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "患者の取り違えによる薬の誤指示(再入力の盾の確認、2026-12-16)"
   }
  ]
 }
