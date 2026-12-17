@@ -627,7 +627,7 @@ export class App {
     const parents = new Set(map.threats.flatMap((gate) => gate.next_threats || []));
     const parts = ["Your prescription", App.facts(map).map(([label, value]) => `${label}: ${value}`).join("\n")];
     if (map.category === PrescriptionRules.UNREGISTERED) {
-      parts.push("Unchecked draft: this worry is not in the knowledge base. Check the shields before you rely on them.");
+      parts.push("AI-generated draft, not yet reviewed by a person: this worry is not in the knowledge base. Check the shields before you rely on them.");
     }
     for (const gate of App.rows(map.threats).flat()) {
       const shields = stoppedBy.get(gate.id) || [];
