@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-17 (drafts refused for their form)
+- Found by the author on the live site: "I worry my dog will run away during fireworks and never come home" ended without a prescription, because the draft's gates were not linked the way the page accepts. The page had mended such slips until 2026-12-16; the rebuild of that day left the mending out for worries outside the knowledge base.
+- tidyDraft (js/rules.js) mends the form only: numbered gates, links left out, written as words or leading back, two steps on one level, is_final, and a shield placed at the gate it protects. Catalogue names are put back again. What the agent has to think about (a shield that depends on attention, two outcomes in one worst case) is still refused. No knowledge-base change.
+
 ## 2026-12-17 (wording of drafts; an old pass rate removed)
 - A prescription for a worry outside the knowledge base now reads "AI-generated draft. Not yet reviewed by a person." on the page, in the copied text and in the assistant's reply. "Unchecked" was not right: a second agent and the page do check it. No knowledge-base change.
 - data/REAL_CASE_COVERAGE.md: the regression pass rate (162 of 165) is taken out. That run checked only the category and the audience, not the gates and shields.

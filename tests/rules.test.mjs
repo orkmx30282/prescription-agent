@@ -979,3 +979,37 @@ test("what to do first keeps to the starting points it belongs to", () => {
   assert.match(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A6"]), /high ground/);
   assert.equal(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A4"]), "");
 });
+
+test("tidyDraft leaves every well-formed map as it is", () => {
+  const form = (map) => map.threats.map((gate) => [gate.id, gate.next_threats, gate.is_final, (gate.shields || []).length]);
+  for (const category of PrescriptionRules.categoryIds()) {
+    for (const audience of ["individual", "organization"]) {
+      const built = PrescriptionRules.assemble({ category, audience, subject: "You", protect: "x", starting_points: ["all"] });
+      if (built.ok) {
+        const draft = { ...built.map, category: "unregistered" };
+        const links = (map) => form(map).map((row) => row.slice(0, 3));
+        assert.deepEqual(links(PrescriptionRules.tidyDraft(draft)), links(draft), `${category} ${audience}`);
+      }
+    }
+  }
+});
+
+test("tidyDraft mends numbers, links in words and steps on one level, and keeps two ends apart", () => {
+  const gate = (id, next, final = false, description = id) => ({ id, description, next_threats: next, is_final: final, shields: [] });
+  const tidy = (threats) => PrescriptionRules.tidyDraft({ category: "unregistered", threats, worst_cases: [] }).threats.map((item) => [item.id, item.next_threats, item.is_final]);
+  assert.deepEqual(tidy([gate("Gate 1", ["Gate 2"]), gate("Gate 2", [], true)]), [["Gate A", ["Gate B"], false], ["Gate B", [], true]]);
+  assert.deepEqual(tidy([gate("Gate A", ["the dog panics"]), gate("Gate B", [], true, "The dog panics.")]), [["Gate A", ["Gate B"], false], ["Gate B", [], true]]);
+  assert.deepEqual(tidy([gate("Gate A1", ["Gate A2"]), gate("Gate A2", ["Gate A3"]), gate("Gate A3", [], true)]), [["Gate A", ["Gate B"], false], ["Gate B", ["Gate C"], false], ["Gate C", [], true]]);
+  const ends = [gate("Gate A", ["Gate B1", "Gate B2"]), gate("Gate B1", [], true), gate("Gate B2", ["Gate C2"]), gate("Gate C2", [], true)];
+  assert.deepEqual(tidy(ends), ends.map((item) => [item.id, item.next_threats, item.is_final]));
+});
+
+test("tidyDraft moves a shield that names its own gate to the gate before it", () => {
+  const shield = { name: "Self-closing double gate", summary: "It closes by itself, which breaks the chain to Gate B.", new: true };
+  const map = { category: "unregistered", worst_cases: [], threats: [
+    { id: "Gate A", description: "a", next_threats: ["Gate B"], is_final: false, shields: [] },
+    { id: "Gate B", description: "b", next_threats: [], is_final: true, shields: [shield] },
+  ] };
+  const tidy = PrescriptionRules.tidyDraft(map);
+  assert.deepEqual(tidy.threats.map((gate) => gate.shields.length), [1, 0]);
+});

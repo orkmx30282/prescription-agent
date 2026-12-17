@@ -1403,6 +1403,148 @@ export class PrescriptionRules {
   }
 
   /**
+   * The drawn gates one level after a gate: the nearest later level the map draws (a chain may
+   * skip a level, as earthquake_shaking's A3 → C does).
+   *
+   * :param id: The gate ID.
+   * :param ids: The IDs of the map's gates.
+   * :return: The IDs of the gates that follow it.
+   */
+  static nextLevel(id, ids) {
+    const own = PrescriptionRules.parseId(id);
+    if (!own) {
+      return [];
+    }
+    const levels = ids.map((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0)).filter((code) => code > own.letter.charCodeAt(0));
+    const nearest = levels.length ? Math.min(...levels) : -1;
+    const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === nearest);
+    // A later gate with its own number follows the gate with that number; a later gate whose
+    // number no gate at this level has follows every gate at this level.
+    const numbers = ids.map((other) => PrescriptionRules.parseId(other)).filter((other) => other && other.letter === own.letter).map((other) => other.number);
+    const same = later.filter((target) => {
+      const number = PrescriptionRules.parseId(target).number;
+      return number === own.number || !numbers.includes(number);
+    });
+    return same.length ? same : later;
+  }
+
+  /**
+   * Mend the form of a draft the agent wrote for an unregistered worry: gates numbered instead of
+   * lettered, links written as words or left out, a link back, two steps on one level, is_final
+   * that does not match the links, and a shield placed at the very gate it keeps from happening.
+   * The threats, the shields and their words stay as the agent wrote them.
+   *
+   * :param map: The prescription map.
+   * :return: A copy of the map with its form mended.
+   */
+  static tidyDraft(map) {
+    const copy = structuredClone(map);
+    if (copy?.category !== PrescriptionRules.UNREGISTERED || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    const gates = copy.threats.filter((gate) => gate && typeof gate === "object");
+    copy.threats = gates;
+    const texts = (change) => {
+      for (const item of gates.concat(Array.isArray(copy.worst_cases) ? copy.worst_cases : [])) {
+        if (item && gates.includes(item) === false && typeof item.description === "string") {
+          item.description = change(item.description);
+        }
+        for (const shield of Array.isArray(item?.shields) ? item.shields : []) {
+          if (shield && typeof shield.summary === "string") {
+            shield.summary = change(shield.summary);
+          }
+        }
+      }
+    };
+    // Gate 1, Gate 2... become Gate A, Gate B...
+    const digits = gates.map((gate) => /^\s*(?:gate[\s\-_]*)?([0-9]{1,2})\s*$/i.exec(String(gate.id ?? ""))?.[1]);
+    const numbered = digits.length > 0 && digits.every(Boolean) && new Set(digits).size === digits.length && digits.length <= 26;
+    const letters = new Map(numbered ? [...digits].sort((one, two) => one - two).map((digit, index) => [digit, `Gate ${String.fromCharCode(65 + index)}`]) : []);
+    if (numbered) {
+      gates.forEach((gate, index) => {
+        gate.id = letters.get(digits[index]);
+      });
+      texts((text) => text.replace(/\bGate ([0-9]{1,2})\b/g, (all, digit) => letters.get(digit) || all));
+    }
+    const ids = gates.map((gate) => String(gate.id || "").trim());
+    const words = (text) => String(text ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    // A link may come as an object, as "Gate B: the dog panics" or as the next gate's words.
+    const target = (link) => {
+      const text = String((link && typeof link === "object" ? link.id ?? link.gate : link) ?? "").trim();
+      const digit = /^(?:gate[\s\-_]*)?([0-9]{1,2})$/i.exec(text)?.[1];
+      if (digit && letters.has(digit)) {
+        return letters.get(digit);
+      }
+      const named = /^(?:gate[\s\-_]*)?([a-z][0-9]*)(?=$|\s*[:(–—-])/i.exec(text)?.[1];
+      if (named && ids.includes(`Gate ${named.toUpperCase()}`)) {
+        return `Gate ${named.toUpperCase()}`;
+      }
+      const at = words(text) ? gates.findIndex((gate) => words(gate.description) === words(text)) : -1;
+      return at >= 0 ? ids[at] : "";
+    };
+    const level = (id) => PrescriptionRules.parseId(id)?.letter.charCodeAt(0) ?? 0;
+    const number = (id) => Number(PrescriptionRules.parseId(id)?.number || 0);
+    const before = (one, two) => level(one) < level(two) || (level(one) === level(two) && number(one) < number(two));
+    for (const gate of gates) {
+      const links = Array.isArray(gate.next_threats) ? gate.next_threats : gate.next_threats ? [gate.next_threats] : [];
+      // Links to the gate itself, to an earlier gate or to a gate that is not drawn lead nowhere.
+      gate.next_threats = [...new Set(links.map(target))].filter((id) => id && before(gate.id, id));
+    }
+    // A gate that is not marked final but leads nowhere goes on to the next level.
+    for (const gate of gates) {
+      if (!gate.next_threats.length && gate.is_final !== true) {
+        gate.next_threats = PrescriptionRules.nextLevel(gate.id, ids);
+      }
+    }
+    // A later gate that nothing leads to follows the gates one level before it.
+    for (const id of ids) {
+      if (!PrescriptionRules.parseId(id) || level(id) === 65 || gates.some((gate) => gate.next_threats.includes(id))) {
+        continue;
+      }
+      const parents = gates.filter((gate) => PrescriptionRules.nextLevel(gate.id, ids).includes(id));
+      for (const gate of parents) {
+        gate.next_threats.push(id);
+      }
+    }
+    // Two steps on one level (Gate A1 → Gate A2): letter the gates again by their place in the chain.
+    if (new Set(ids).size === ids.length && ids.every((id) => PrescriptionRules.parseId(id))
+      && gates.some((gate) => gate.next_threats.some((id) => level(id) === level(gate.id)))) {
+      const depth = new Map(ids.map((id) => [id, 0]));
+      for (const gate of [...gates].sort((one, two) => (before(one.id, two.id) ? -1 : 1))) {
+        for (const id of gate.next_threats) {
+          depth.set(id, Math.max(depth.get(id), depth.get(gate.id) + 1));
+        }
+      }
+      const renamed = new Map();
+      for (const id of ids) {
+        const row = ids.filter((other) => depth.get(other) === depth.get(id));
+        renamed.set(id, `Gate ${String.fromCharCode(65 + depth.get(id))}${row.length > 1 ? row.indexOf(id) + 1 : ""}`);
+      }
+      for (const gate of gates) {
+        gate.id = renamed.get(String(gate.id).trim());
+        gate.next_threats = gate.next_threats.map((id) => renamed.get(id));
+      }
+      texts((text) => text.replace(/\bGate [A-Z][0-9]*\b/g, (id) => renamed.get(id) || id));
+    }
+    for (const gate of gates) {
+      gate.is_final = gate.next_threats.length === 0;
+    }
+    // "Breaks the chain to Gate C" at Gate C itself belongs at the gate before it.
+    for (const gate of gates) {
+      const parent = gates.find((other) => other.next_threats.includes(gate.id));
+      if (!parent || !Array.isArray(gate.shields)) {
+        continue;
+      }
+      const own = gate.shields.filter((shield) => /breaks the chain to (Gate [A-Z][0-9]*)/.exec(String(shield?.summary || ""))?.[1] === gate.id);
+      if (own.length) {
+        gate.shields = gate.shields.filter((shield) => !own.includes(shield));
+        parent.shields = (Array.isArray(parent.shields) ? parent.shields : []).concat(own);
+      }
+    }
+    return copy;
+  }
+
+  /**
    * Fill in the links a smaller model left out. A drawn gate with no next_threats gets the drawn
    * gates the knowledge base's threat chain leads it to; when the chain cannot be read, it gets the
    * drawn gates one level later (those with its own number when there are any). Gates that already
@@ -1450,19 +1592,7 @@ export class PrescriptionRules {
       if (entries.has(id)) {
         return entries.get(id).filter((target) => ids.includes(target));
       }
-      // The nearest later level the map draws (a chain may skip a level, as earthquake_shaking's
-      // A3 → C does).
-      const levels = ids.map((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0)).filter((code) => code > own.letter.charCodeAt(0));
-      const nearest = levels.length ? Math.min(...levels) : -1;
-      const later = ids.filter((target) => PrescriptionRules.parseId(target)?.letter.charCodeAt(0) === nearest);
-      // A later gate with its own number follows the gate with that number; a later gate whose
-      // number no gate at this level has follows every gate at this level.
-      const numbers = ids.map((other) => PrescriptionRules.parseId(other)).filter((other) => other && other.letter === own.letter).map((other) => other.number);
-      const same = later.filter((target) => {
-        const number = PrescriptionRules.parseId(target).number;
-        return number === own.number || !numbers.includes(number);
-      });
-      return same.length ? same : later;
+      return PrescriptionRules.nextLevel(id, ids);
     };
     for (const gate of copy.threats) {
       if (!gate || (Array.isArray(gate.next_threats) && gate.next_threats.length)) {
