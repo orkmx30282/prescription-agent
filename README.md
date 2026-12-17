@@ -42,7 +42,7 @@ catalogue. The page shows that such a prescription is not checked against the kn
 | `get_map` | read | `App.page.getState` (js/app.js) |
 | `compare_worries` | read | `PrescriptionRules.compareWorries`: the notes and starting points of up to three worries, to choose between them |
 | `draw_prescription` | write | `App.page.drawRegistered`: the agent only chooses the worry, the audience and the starting points; `PrescriptionRules.assemble` builds every gate, shield and worst case from the knowledge base. The visitor can change the starting points or the worry on the page, without a model |
-| `show_prescription` | write | `App.page.showPrescription`: for a worry that is not registered, checks the map the agent drafted (`PrescriptionRules.check`), refuses with `ok: false`, else draws it as an unchecked draft |
+| `show_prescription` | write | `App.page.showPrescription`: for a worry that is not registered, checks the map the agent drafted (`PrescriptionRules.check`), refuses with `ok: false`, else draws it, marked as an AI-generated draft not yet reviewed by a person |
 
 The bridge (`bridge/bridge-actions.js`) shares the three knowledge-base reads with every
 agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page.
