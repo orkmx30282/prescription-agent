@@ -300,7 +300,10 @@ export class App {
       const points = (Array.isArray(drawn) ? drawn : []).map((gate) => String(gate?.id || "").replace(/^Gate /, "").trim()).filter((id) => known.includes(id));
       return this.drawRegistered({ ...map, starting_points: points });
     }
-    map = PrescriptionRules.dropPlaceholders(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map)));
+    // Smaller models often slip in the form of a draft (links, levels, catalogue names). Mend the
+    // form here, so a refusal is left for what the agent has to think about again.
+    map = PrescriptionRules.tidyDraft(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map)));
+    map = PrescriptionRules.restoreKbNames(PrescriptionRules.dropPlaceholders(map));
     map = PrescriptionRules.mergeWorstCases(PrescriptionRules.dedupeShields(map));
     const check = PrescriptionRules.check(map);
     if (!check.ok) {

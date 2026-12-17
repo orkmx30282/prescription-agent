@@ -669,11 +669,11 @@ class PageTest {
     const before = await AgentifiedSiteTest.readState(registry);
     const page = document.snapshot();
     const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
-    map.threats.find((gate) => gate.id === "Gate D1").next_threats = ["Gate D2"];
+    map.subject = "The scammer";
     const receipt = await dispatchToolCall(ctx, entry, map, null, []);
     assert.equal(receipt.status, "succeeded");
     assert.equal(receipt.result.ok, false);
-    assert.match(receipt.result.reason, /only to a later level/);
+    assert.match(receipt.result.reason, /must be the visitor/);
     assert.deepEqual(await AgentifiedSiteTest.readState(registry), before);
     assert.deepEqual(document.snapshot(), page);
   }
@@ -850,6 +850,23 @@ test("a registered worry sent as a whole map is built from the knowledge base al
   map.worst_cases = [];
   assert.equal(App.page.showPrescription(map).ok, true);
   assert.deepEqual(App.page.prescription, PrescriptionRules.assemble({ ...CHOICE, subject: map.subject, protect: map.protect }).map);
+});
+
+test("a draft with slips in its form is mended and drawn, not refused", async () => {
+  const { App } = await import("../js/app.js");
+  const slips = {
+    "a step on the same level": (map) => { map.threats.find((gate) => gate.id === "Gate D1").next_threats = ["Gate D2"]; },
+    "no links": (map) => map.threats.forEach((gate) => { gate.next_threats = []; }),
+    "a final gate that leads on": (map) => { map.threats[0].is_final = true; },
+    "a link back": (map) => { map.threats.at(-1).next_threats = [map.threats[0].id]; },
+  };
+  for (const [name, slip] of Object.entries(slips)) {
+    const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+    slip(map);
+    const result = App.page.showPrescription(map);
+    assert.equal(result.ok, true, `${name}: ${result.reason}`);
+  }
+  App.page.clearPrescription();
 });
 
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
