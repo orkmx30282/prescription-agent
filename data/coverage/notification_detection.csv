@@ -1,0 +1,100 @@
+#,カテゴリ,ゲート,対策名
+1,phishing,Gate F1,Real-time transaction alerts by push notification or text (Gate G1)
+2,smishing,Gate E1,Instant card transaction alerts (Gate F1)
+3,impersonation_combined,Gate D,Instant transaction alerts and a trusted contact on the account (Gate E)
+4,phone_scam,Gate D1,Instant transaction alerts sent to you and a trusted family member (Gate E)
+5,service_breach,Gate B1,New sign-in notifications
+6,service_breach,Gate B2,Instant card transaction alerts (Gate C2)
+7,service_breach,Gate B3,Credit monitoring with alerts for new accounts or searches (Gate C3)
+8,service_breach,Gate C1,Alerts for every payment and transfer (Gate D1)
+9,ransomware,Gate D2,"SIEM (e.g. Microsoft Sentinel, Splunk)"
+10,bec_fraud,Gate E,AI email analysis for urgency and secrecy phrases
+11,romance_fraud,Gate D,Transaction alerts shared with a trusted family member (Gate E)
+12,sns_investment_fraud,Gate D,Transaction alerts shared with a trusted family member (Gate E)
+13,money_mule,Gate C,"Account alerts for incoming and outgoing payments on a young person's account, shared with a parent where the bank allows"
+14,sns_leakage,Gate C2,Dark-web monitoring service
+15,sns_leakage,Gate A3,Access logging and anomaly detection (SIEM)
+16,car_theft,Gate A3,Car alarm with tilt and motion sensors
+17,car_theft,Gate B,Hidden GPS tracker with its own battery that alerts the owner's phone the moment the car moves
+18,stalker,Gate A,Unknown-tracker alerts on iPhone and Android
+19,stalker,Gate A,Mobile security app that detects stalkerware
+20,child_safety,Gate A1,"Kids' GPS smartwatch with SOS (e.g. Apple Watch with Family Setup, Gabb Watch, Bark Watch)"
+21,child_safety,Gate A1,Location alerts for set places (arrival and departure notifications)
+22,child_safety,Gate C,GPS smartwatch or phone location sharing with SOS (Gate D)
+23,bullying,Gate A,"Parental AI monitoring with alerts only (e.g. Bark, Qustodio) on a child's device, used openly"
+24,bullying,Gate A,"Parental controls showing changes in app use (Screen Time, Family Link)"
+25,doorstep_scam,Gate D1,Transaction alerts shared with a trusted family member
+26,animal_disease,Gate C,"Daily automated monitoring of mortality, feed and water intake and egg production"
+27,animal_disease,Gate C,Participation in official surveillance testing
+28,bear_damage,Gate B,Signing up for local wildlife alerts where your city or state wildlife agency offers them
+29,bear_damage,Gate B,"AI camera systems that detect bears and send alerts to staff, residents and schools (used by towns in Japan and North America)"
+30,natural_disaster,Gate A1,Signing up for official emergency alerts
+31,natural_disaster,Gate A2,NOAA Weather Radio with SAME alerts (US) or a battery radio tuned to emergency broadcasts
+32,storm_wind,Gate A,Signing up for official emergency alerts
+33,storm_flood,Gate A,Signing up for official emergency alerts
+34,storm_flood,Gate A,Water-level sensor or flood alarm at home
+35,storm_flood,Gate D,Phone with Emergency SOS and location sharing (including iPhone Emergency SOS via satellite when there is no mobile signal) (Gate E)
+36,landslide,Gate A1,Push alerts for landslide danger at the home's address
+37,landslide,Gate C1,"Phone with Emergency SOS and location sharing, including SOS by satellite where there is no signal"
+38,earthquake_shaking,Gate A1,Earthquake early warning on your phone
+39,earthquake_collapse,Gate B,"Location sharing with family set up in advance (Gate C2) (Find My on iPhone, location sharing in Google Maps)"
+40,earthquake_collapse,Gate C2,Personal safety alarm or phone with emergency SOS and location sharing
+41,mega_earthquake,Gate A1,Earthquake early warning on your phone
+42,mega_earthquake,Gate A2,Signing up for official emergency alerts
+43,stranded_away_from_home,Gate A1,Disruption alerts for a saved route in the official rail or transit app
+44,stranded_away_from_home,Gate A1,Official emergency alerts registered for both home and workplace
+45,stranded_away_from_home,Gate A1,"Transit and weather alerts linked to an automatic message to staff on the affected lines (e.g. Everbridge, or Japan's safety-confirmation services such as Safetylink24)"
+46,stranded_away_from_home,Gate A2,Road closure and heavy-snow alerts for the route pushed to the phone
+47,fake_online_shop,Gate C2,Instant card transaction alerts
+48,subscription_trap,Gate C,Instant card transaction alerts
+49,account_takeover,Gate A1,Compromised-password checks in the password manager
+50,account_takeover,Gate B,"New sign-in alerts (e.g. Google security alerts, Facebook alerts about unrecognized logins)"
+51,account_takeover,Gate C2,Alerts for every payment and transfer
+52,account_takeover,Gate C4,Identity threat detection and response (ITDR)
+53,it_vendor_risk,Gate A2,"Automated scanning of firewall, server and cloud settings that flags open rules, test settings and default passwords"
+54,it_vendor_risk,Gate A2,Automated checks of the settings of the SaaS services the organization uses (SaaS security posture management)
+55,it_vendor_risk,Gate A4,Monitoring of what connected apps pull from SaaS services
+56,ai_loss_of_control,Gate B,Automated reconciliation of the transactions and books an AI agent handles against outside records
+57,deepfake_scam,Gate B,"Deepfake detection software on the computer (e.g. McAfee Deepfake Detector, Norton Deepfake Protection)"
+58,deepfake_scam,Gate D,Instant transaction alerts sent to you and a trusted family member
+59,vehicle_flood,Gate A2,Push alerts for flood danger where the person is
+60,vehicle_flood,Gate A2,Fleet dispatch and telematics that receive flood warnings and road closures and hold or reroute trips
+61,bicycle_theft,Gate A2,Security camera with motion alerts covering where the bike is kept
+62,bicycle_theft,Gate B1,"Hidden tracker (e.g. an Apple AirTag in a hidden mount, a GPS tracker with its own SIM, or an e-bike with built-in GPS)"
+63,home_accident,Gate B1,Water heater with bath monitoring
+64,belongings_theft,Gate A3,"Left-behind alerts (e.g. Apple Find My's Notify When Left Behind, Samsung SmartTag, Tile)"
+65,belongings_theft,Gate B,Instant card transaction alerts and card controls in the bank app
+66,business_disaster,Gate A2,"Slope monitoring with extensometers, tilt meters or ground-movement sensors that alert the site and the operations office"
+67,fleet_accident,Gate A2,In-cab driver monitoring camera that detects drowsiness and distraction and alerts the driver and the operations office
+68,workplace_fire,Gate A1,"Infrared thermography of switchboards and machines under a yearly maintenance contract, or permanent temperature sensors on switchgear"
+69,workplace_injury,Gate A6,Heat-stress (WBGT) sensors in the workplace that alert supervisors and workers' devices when limits are reached
+70,care_safety,Gate A2,"Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered"
+71,care_safety,Gate A3,"Bed- and chair-exit sensors or monitoring cameras that alert staff, and door sensors for residents who may wander"
+72,care_safety,Gate A4,RFID- or barcode-tagged surgical sponges with an automated count
+73,care_safety,Gate B,"Early warning scores calculated automatically from vital signs, which alert the rapid response team"
+74,outbreak_business,Gate A2,"Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones"
+75,business_theft,Gate B,"GPS trackers on vehicles, plant and high-value tools, and marking with a forensic marker"
+76,service_outage,Gate B,"External uptime monitoring from several locations, with alerts to the on-call engineer's phone"
+77,online_defamation,Gate A1,Brand and name monitoring service with alerts
+78,online_defamation,Gate A3,"Brand-protection service that watches for deepfake videos and ads, fake websites and lookalike domains and has them taken down"
+79,fake_job_scam,Gate C3,Live location sharing with family set up before travel
+80,embezzlement,Gate B,Automated reconciliation and anomaly detection on payments
+81,embezzlement,Gate B,External audit and surprise cash counts by an outside firm under contract
+82,volcanic_eruption,Gate A1,Emergency alerts pushed to phones
+83,extreme_weather,Gate B,Room temperature sensors that alert family members' phones when an older relative's room gets too hot or cold
+84,wildfire,Gate A,Emergency alerts and wildfire alert apps pushed to phones
+85,public_transport_accident,Gate A2,Collision avoidance and terrain warning systems on aircraft (TCAS and EGPWS)
+86,public_transport_accident,Gate A3,"AIS, radar with collision alarms and electronic chart systems (ECDIS) with grounding alarms on ships"
+87,nuclear_accident,Gate B,Official emergency alerts pushed to phones and local sirens
+88,sexual_offence,Gate A1,"Hidden-camera detection sweeps and tamper-evident fittings in toilets and changing rooms, under a contract with a security firm"
+89,sexual_offence,Gate A2,Phone emergency SOS set up in advance
+90,product_recall,Gate B,Product registration and automatic recall alerts
+91,product_recall,Gate B,Lot coding and serial-number traceability with customer records
+92,workplace_harassment,Gate A,"Automatic detection of abusive language in work chat and email, with alerts sent to a team outside the line management"
+93,family_care,Gate A2,Door sensors that alert the family's phones when the relative goes out
+94,family_care,Gate B2,"GPS trackers in shoes or a pendant, and local registration for people who may wander"
+95,gnss_space_disruption,Gate A3,Space weather alerts by email
+96,mail_check_fraud,Gate A2,Mail-arrival notices with scanned images of the letters due that day
+97,mail_check_fraud,Gate C,"Real-time alerts for every check paid and every large withdrawal, with check images in online banking"
+98,advance_fee_scam,Gate C1,"Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage"
+99,fake_demand_notice,Gate C1,"Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage"

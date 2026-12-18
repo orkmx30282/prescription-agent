@@ -1,0 +1,43 @@
+# Where things are
+
+One record has one master copy. This page lists each record, its master and how it is kept
+up to date. Read it before you change a record or make a new one.
+
+## Rules
+
+1. Each kind of record has one master, listed below. Copies elsewhere are not edited.
+2. Before making a new record, look here, in this repository and in the author's artifacts
+   for one that already exists. Extend it instead of starting another.
+3. Numbers in the README and on Devpost are taken from generated files
+   (`data/coverage/SUMMARY.md`, the output of `tools/list_source_checks.mjs`), not typed by hand.
+4. A handover note for the next session lists every place outside this repository that the
+   work touched.
+
+## In this repository (master)
+
+| Record | File | Kept up to date by |
+|---|---|---|
+| Knowledge base | `data/knowledge_base_en.json` | `node tools/build_kb.mjs` builds `js/kb-data.js` from it |
+| Catalogue of general shields | `data/shield_catalogue.json` | by hand, through pull requests |
+| Agent network | `prescription_map.hocon` | builds `prescription_map.network.json` |
+| Test cases the runner uses | `data/kb_test_cases.json` | by hand, through pull requests |
+| Shields checked against sources | `data/SOURCE_CHECKS.csv` | `node tools/list_source_checks.mjs` (a test fails if it falls behind the knowledge base) |
+| Coverage records: risk map, well-known incidents, test case history, random samples from seven incident databases, alert-type shields, search for tools | `data/coverage/*.csv`, `data/coverage/samples/*.csv` | by hand, through pull requests |
+| Coverage numbers | `data/coverage/SUMMARY.md` | `node tools/coverage_summary.mjs` (a test fails if it falls behind the records) |
+| How the AIID sample was judged | `data/AIID_COVERAGE.md` | by hand |
+| Review dates of categories | `data/kb_review.md` | `node tools/check_kb.mjs` |
+| Changes to the knowledge base | `data/KB_CHANGELOG.md` | by hand, with each change |
+
+## Outside this repository
+
+| What | Where | Master? |
+|---|---|---|
+| The live site | Netlify, https://prescriptions-peace-of-mind.netlify.app | No: a zip made from `main` with `git archive` and uploaded by the author |
+| Project page and its text | Devpost, Open Agentic Web Challenge | Yes, for the submission text |
+| Demo video | YouTube, https://youtu.be/NpuNjOjZlVU | Yes, for the video |
+| Video script (draft) | Claude Docs in the author's account | Yes, for the script; not data |
+| Coverage sheet ("処方箋 KB カバー率管理表") | Claude Sheets in the author's account | No: frozen on 2026-12-18 and moved here (`data/coverage/`, `data/SOURCE_CHECKS.csv`) |
+| Coverage write-up for Devpost (2026-12-12) | Claude Docs in the author's account | No: old; the numbers are in `data/coverage/SUMMARY.md` |
+| Monthly knowledge-base check | Scheduled task in the author's Claude account (1st of each month) | Opens pull requests here |
+| App version of the method (Japanese, English, Korean) | Hugging Face Spaces `orkmx30282/prescription-jp`, `-en`, `-kr` | A separate system with its own knowledge base |
+| Author's working folder | `C:\work\pa` on the author's computer | No: a copy of this repository |

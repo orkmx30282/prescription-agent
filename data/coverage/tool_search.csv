@@ -1,0 +1,133 @@
+#,カテゴリ,ゲート,候補,出典,評価,メモ
+1,storm_wind,C2,一酸化炭素がたまると自動で止まる携帯発電機(ANSI/UL 2201 または ANSI/PGMA G300 の認証),Consumer Reports; CPSC 2022報告(UL 2201準拠ならほぼ100%の死亡を回避と推計),高,D2(発電機による中毒)への連鎖を切る。CO警報器と違い人の行動が要らない
+2,earthquake_collapse,A,耐震シェルター・防災ベッド(東京都「安価で信頼できる耐震改修工法・装置」選定品、多くの自治体で設置補助),名古屋市・練馬区・荒川区など自治体の助成ページ,高,家が倒れても寝室・一室の空間が残る。耐震改修より安価
+3,earthquake_shaking,B,同上(防災ベッド・耐震シェルター),同上,中,家具の転倒・天井落下からも守る。主な効果は倒壊時
+4,storm_flood,C,水位上昇で自動的に立ち上がる止水板・ゲート(電源・人手不要。FloodBreak、Flood Risk America など),Business Wire 2025-09-16; Caltrans調査 2020,中,車の浸水(vehicle_flood A1)には既にある。住宅にも明示する
+5,stranded_away_from_home,A2,通行止めや大雪時の通行規制を受信して自動でルートを再計算するカーナビ(日本:VICS WIDE),VICSセンター資料・ホンダ取扱説明書,中,運転者は示されたルートから選ぶ。規制前に渋滞へ入ると効かない
+6,vehicle_flood,A2,同上(冠水・通行規制情報で再計算するカーナビ),同上,低〜中,冠水の全てが規制情報になるわけではない
+7,vehicle_flood,C1,脱出用ハンマー・シートベルトカッター,AAA 2019,見送り,使うのは人で、パニック下の操作に頼る。合わせガラスは割れない
+8,stranded_away_from_home,C2,停車中に長時間アイドリングするとエンジンを自動停止する機能(Kia/Hyundai等),Kia取扱説明書,見送り,停止まで約60分。COはそれより早く危険域に達しうる。既存のCO警報器で受ける
+9,impersonation_combined,B2,銀行アプリの「通話確認」:本当に銀行と通話中かを表示(英国:Monzo・Starling・Nationwide・Revolut・Barclays。Starlingは支払い画面に自動表示、Revolutはアプリを開くと通話を自動検知),Which?; Starling 2024-11-01発表; Monzo 2023-09,高,送金しようとした時点で『銀行は電話していない』と自動で出る。日本・米国では未確認
+10,phone_scam,B,同上(銀行アプリの通話確認),同上,高,銀行・警察を装う電話のうち、銀行を装うものに効く
+11,advance_fee_scam / fake_demand_notice,C1,銀行が詐欺の疑いのある送金を最長4営業日止めて調べる仕組み(英国:Payment Services (Amendment) Regulations 2024、2024-10-30施行),FCA FG24/6; HM Treasury,中〜高,通知を見て人が止めるのではなく、銀行側が止める。英国の口座に限る
+12,phone_scam / impersonation_combined / advance_fee_scam,C・D,高齢者のATM振込・引出し限度額の自動引き下げ(日本:大阪府条例で70歳以上・3年間ATM振込なしは1日10万円まで、2025-10施行。三菱UFJ信託など全国の銀行も自主的に実施),豊中市・堺市資料; SMBC; りそな(Impress Watch); 三菱UFJ信託,中〜高,本人が設定しなくても自動で下がる。既存の『本人が設定する限度額』と並べる
+13,service_breach,B3,(既存のA1に信用情報の凍結があり十分),-,不要,通知型だが、前段に自動で効く対策がある
+14,fake_online_shop / subscription_trap,C2・C,(既存のBに使い捨て・加盟店限定のバーチャルカードがあり十分),-,不要,同上
+15,romance_fraud / money_mule / bec_fraud / online_extortion / crypto_asset_loss / embezzlement,B・E・H・C1・B2・C,有力な道具は見つからず(関係の構築・脅迫・海外送金後など、本人や組織が仕組みで止められない段階),-,なし,前後のゲートの対策で受ける
+16,sexual_offence,A2,到着しないと自動で家族に知らせる機能(iPhoneの『到着確認(Check In)』、Pixelの『安全確認(Safety Check)』):予定どおり着かず応答もないと、位置などが自動で送られる,Apple Personal Safety ガイド; AARP,中〜高,一人で帰る夜道に効く。本人が押せない状況でも働く。出発時に開始する必要はある
+17,it_vendor_risk,A2,クラウドの予防的ガードレール(AWSのサービスコントロールポリシー、Azure PolicyのDeny、Google Cloudの組織ポリシー):公開設定や全開放のルールを、作る時点で拒否,AWS・Microsoft・Google Cloud 公式文書,高,今ある『見つけて知らせる』走査の前に、そもそも作らせない
+18,child_safety / bullying / family_care / fake_job_scam / home_accident / belongings_theft / care_safety / sns_leakage / animal_disease / gnss / public_transport,通知型の各ゲート,前後のゲートに自動で効く対策があるか、通知を受けた人の対応が本質(救急チームや操縦士など専門職を含む)で、置き換える道具は見つからず,-,なし,現状維持
+19,bear_damage / account_takeover / account_suspension / ai_loss_of_control,C・C3・A1・A3・A2,有力な道具は見つからず,-,なし,Googleの『アカウント無効化管理ツール』は削除後にデータを託す回復策で、削除自体は防げない
+20,natural_disaster / wildfire / volcanic / landslide / earthquake_collapse / storm_flood,通知型のA・C・Dなど,(公的警報・SOSは情報を届ける仕組みとして適切。後段に設備の対策あり),-,不要,現状維持
+21,phone_scam / impersonation_combined / advance_fee_scam / fake_demand_notice,"phone_scam A2・A3, impersonation A2, advance_fee A1, fake_demand A1",通話中の詐欺検知(GoogleのScam Detection:端末内のAIが通話の言い回しから詐欺の疑いを判定し、音・振動・画面で警告。Pixelは日本を含む12か国、Galaxy S26は米国),Google公式ブログ 2025-03・2026-02; Googleヘルプ,中〜高,着信を止める今の対策をすり抜けた電話にも、通話中に効く。通話の検知は初期設定で無効なので一度有効にする必要。最終判断は本人
+22,phone_scam,A3,偽のサポート画面を自動で止めるブラウザ機能(Microsoft Edgeのスケアウェアブロッカー:全画面の偽警告を検知すると全画面を解除し音を止めて警告。多くの端末で初期設定で有効),Microsoft公式ページ・Edgeブログ 2025,高,『パソコンが感染した』という偽画面からのサポート詐欺の入口を断つ
+23,smishing,D2,公式ストア以外からのアプリのインストールを完全に止める機能(SamsungのAuto Blocker。One UI 6.1.1以降の新機種は初期設定で有効),Samsung公式; Android Authority,高,偽サイトに言われて不正アプリを入れる段階を止める
+24,bec_fraud,G1,会議・通話中のディープフェイク検知(Pindrop Pulse for Meetings:Zoom・Teams・Webexで音声と映像を常時分析し警告),Pindrop公式 2025,中〜高,今は『登録番号へのかけ直し』という手順だけ。機械による検知を加える
+25,comms_outage,A,地上の設備に頼らない衛星回線(Starlinkなど)を予備にし、ルーターやSD-WANで自動切り替え,Zyxel検証 2026; MetTel; T-Mobile SuperBroadband,中〜高,今の『2社の回線』は同じ地上設備が壊れると両方止まりうる
+26,その他の対策1つのゲート(保険・法的救済・金融商品・設備など約100か所),-,今ある対策が仕組みとして働いており、追加の有力な道具は見つからず,-,なし,保険や法的手続きなどの『回復』は、性質上1つで足りる場合が多い
+27,【抜き取り1】phishing,F231(機密データの公開),保存期間を過ぎたデータの自動削除、トークン化:盗まれても公開されるデータ自体を減らす,Cybersecurity Insiders; Dark Reading,中,既存は保存データの暗号化のみ
+28,【抜き取り2】stalker,C(行動パターンを知られる),iPhoneの『安全チェック』と『緊急リセット』:位置情報やアカウントの共有を一度にすべて止める,Apple Personal Safety ガイド,中,本人が一度操作する必要。既存は保護命令(回復)のみ
+29,【抜き取り3】fake_online_shop,A(偽ショップが表示される),個人向けの新しい道具はなし(偽ショップの検出・削除サービスはブランド企業向け),Netcraft,なし,-
+30,【抜き取り4】ai_loss_of_control,A1(隠し指示の埋め込み),外部の内容がAIの行動計画を変えられない設計(Google DeepMindのCaMeL、二重LLM方式)と、MicrosoftのSpotlighting,arXiv 2503.18813; Microsoft MSRC 2025-07; Azure AI Foundry,中〜高,Spotlightingは実験で攻撃成功率を50%超から2%未満に下げたと報告
+31,【抜き取り5】ai_loss_of_control,A3(AIの誤情報),回答を出す前に根拠と照合する自動チェック(Amazon Bedrock Guardrailsの文脈グラウンディング確認・自動推論チェック),AWS公式ブログ・文書,高,既存は『自社文書だけから答える』設計のみ
+32,【抜き取り6】workplace_fire,C2(建物・在庫の焼失),なし(前段のBに自動スプリンクラー・防火区画が既にある),-,なし,-
+33,【抜き取り7】workplace_injury,A4(感電),なし(漏電遮断器で十分)。ただし関連して、事業所の電気火災(workplace_fire A1)にアーク故障遮断器(AFDD、IEC 62606)が未収録と判明,Schneider Electric; Siemens,なし(別ゲートで中〜高),住宅には既にある
+34,【抜き取り8】online_defamation,A2(なりすましアカウント),なりすましアカウントを自動で検出し削除申請まで行うサービス(ZeroFox、Netcraft など),ZeroFox・Netcraft 公式,中〜高,既存は公式アカウントの認証バッジのみ
+35,【抜き取り9】product_recall,A1(欠陥が検査をすり抜ける),なし(既存の自動検査と同等。合格しないと出荷できない最終工程のポカヨケ),MDPI 2026,なし,-
+36,【抜き取り10】mail_check_fraud,B(盗まれた小切手の改ざん・使用),銀行側のAIによる小切手画像の偽造・改ざん検出(Mitek Check Fraud Defender、Fiservと提携),Mitek・Fiserv 公式,中,銀行が導入しているかに左右される
+37,【抜き取りの集計】,-,10か所中6か所で、追加に値する道具が見つかった(95%信頼区間 31〜83%),-,-,『十分』と判断した約100か所にも、半数前後は見落としがある可能性
+【残り93か所の全数検索(2026-12-13)】対策が1つだけのゲートのうち、抜き取り10か所を除く全部,,,,,,
+38,phishing,E1(unauthorized login with the stolen ID/pa),銀行ログインをパスキー(端末に結びついたFIDO認証)にする:盗まれたパスワードだけではログインできない,FIDO Alliance; Yubico,中,既存: Separate accounts (a savings account with no online transfer
+39,phishing,E23(a ransom is demanded),書き換え・削除できない(イミュータブル)オフラインバックアップ:身代金を払わずに復旧できる,Akamai 2025; IBM; Sophos 2025,中,既存: Cyber insurance with incident-response services (Gate F231)
+40,smishing,E2(the app steals data and sends scam texts),Androidの制限付き設定(13以降)と、Android 15以降でストア外アプリのSMS・通知・ユーザー補助の権限を強く制限。Play Protectの不正防止強化はSMS等を求めるストア外アプリのインストールを自動で阻止,Googleヘルプ; 9to5Google; Bitdefender,高,既存: Blocking carrier billing and premium-rate charges on your mo
+41,service_breach,C3(lenders demand repayment of debts taken ),信用情報からなりすましの借入を消す『ブロック』請求(米国FCRA、本人確認報告書で申請)と7年間の延長不正警告,CFPB; Experian; Equifax,中,既存: Identity theft restoration service or insurance (often added
+42,ransomware,E1(confidential data is exfiltrated),端末側のDLPで外部転送ツール(Rclone、MEGA等)による持ち出しを阻止(Microsoft Purview DLP)。ただし同様のNDRがD1に既にある,Microsoft Tech Community; Zscaler,低,既存: Encryption of stored data (Gate F)
+43,ransomware,"F(a ransom is demanded, using stolen data,)",既存の専門会社との契約に加え、自動隔離はC・D段で既に収録,Fortinet; Veeam Coveware,なし,既存: Incident response retainer with a specialist firm (e.g. Mand
+44,bec_fraud,A(executives' details are collected from p),役員の個人情報をデータブローカーから継続的に削除するサービス(DeleteMe、Verizon Executive Identity Protection),DeleteMe; Verizon,中〜高,既存: Removing metadata and limiting executive voice and video in
+45,bec_fraud,F(the conversation is moved to a chat app ),既存のMDMによる許可アプリ以外の禁止で十分,ManageEngine; ITPro,なし,既存: Approved-communication-tools policy enforced by MDM
+46,romance_fraud,A(contact from a fake profile),新規利用者全員に顔の本人確認を課すアプリ(Tinder Face Check、2025年12月から米国全土)と、会話中の詐欺的な言い回しをAIが検知して警告,米国議会合同経済委員会報告; Match Group,中,既存: Using dating apps' verified-profile features where available
+47,sns_investment_fraud,A(contact through a fake investment ad or ),広告側の対策(Metaの顔認識による有名人なりすまし広告の自動排除)は利用者が選べるものではない,"Meta 2024-10, 2025-12",低,既存: Ad blocking or limiting personalized ads in social-media set
+48,money_mule,A(sees a fake 'easy money' job ad and cons),既存の保護者設定で十分。求人サイト側の認証バッジは事業者側,LinkedIn 2026; Which?,低,"既存: Parental controls for minors (Apple Screen Time, Google Fami"
+49,money_mule,B(moved to an anonymous messaging app such),年齢制限を超えるアプリ(Telegramは17+)を子どもの端末で自動的に表示しない仕組みと、新しい連絡先に親の承認を要する『通信制限』(Apple 2025)。既存の承認制とほぼ同じ,Apple Newsroom 2025-06・09,低〜中,"既存: App-install approval for minors (Ask to Buy, Family Link app"
+50,money_mule,D(threatened into committing crimes),脅迫されて犯罪をさせられる段階は法的支援で受けるしかない,-,なし,既存: Criminal defense lawyer or legal aid (US public defender; UK
+51,car_theft,"C(the car is broken up for parts, resold o)",窓ガラスや触媒コンバーターへの車台番号の刻印:部品として売れにくくし、輸出・転売を妨げる,NHTSA報告; 米司法省; 警察の刻印事業,中,既存: Comprehensive car insurance (theft cover) (Gate D)
+52,stalker,D(physical or psychological harm),裁判所命令による加害者のGPS監視と、被害者のスマートフォンに接近を自動通知するアプリ(SCRAM Ally、ワシントン州EMVNT),SCRAM Systems; ワシントン州裁判所,中,既存: Monitored personal safety alarm with GPS
+53,child_safety,B(the child is lured or persuaded),親が承認した相手としか連絡できない子ども用端末(Gabb、TickTalk)と、新しい連絡先に親の承認が必要なAppleの通信制限,SafeWise 2025; Apple 2025-09,中,既存: Video doorbell and home cameras with app alerts
+54,bullying,B(the school must act immediately as an or),匿名でいじめを学校に知らせるアプリ(STOPit。千葉県柏市が市内中学生全員に提供),App Store; All About,中,既存: A written complaint from the parent to the school under its
+55,bullying,"D(violence, extortion or online crime)",暴力・恐喝の段階は法的手段で受ける,-,なし,既存: A lawyer for civil claims against the bullies' families or t
+56,child_social_media,A3(the child talks for hours with AI chatbo),事業者側の対策(Character.AIの18歳未満の自由会話禁止、OpenAIの年齢推定による自動切替)。利用者側の道具としては既存の保護者設定と同等,Axios 2025-10; TechCrunch 2025-12,低,"既存: Parental controls on the AI chatbot, with the teen's account"
+57,home_invasion,C(the intruders get in),侵入を検知すると数秒で部屋を濃い煙幕で満たす防犯フォグ装置(欧州規格EN 50131-8)。犯人は何も見えず盗めない,Wikipedia Security smoke; BANDIT,中,既存: Loud alarm siren and a panic button (wall unit or wearable)
+58,home_invasion,D(violence escalates),既存の避難部屋で十分,-,なし,"既存: Safe room with a solid-core door, a strong lock and a charge"
+59,doorstep_scam,B(the trader gets inside and makes false c),玄関の呼び出しが離れた家族のスマートフォンにも届き、家族が代わりに応対できるドアホン(Ring等)と、録画機能付きテレビドアホン,現代ビジネス; パナソニック,中,既存: Smart lock that family members can keep locked remotely
+60,doorstep_scam,C(the trader blocks cancellation),(日本)2022年6月から電子メール等でもクーリング・オフ可能。既存の権利の補足,国民生活センター,低,既存: Legal cooling-off rights (US
+61,financial_elderly,A1(inflation drives up living costs),既存の物価連動の収入(TIPS・年金)で十分,Morningstar,なし,既存: Inflation-linked income (US
+62,financial_elderly,B1(savings are drawn down every month),既存の終身年金で十分,-,なし,既存: Lifetime income annuity or an account-based pension drawdown
+63,financial_elderly,A2(falling ill),既存の自己負担上限のある医療保険で十分,-,なし,既存: Health cover with an out-of-pocket cap (US
+64,animal_disease,B1(vehicles bring the virus onto the farm),車両を感知して自動で噴霧する消毒ゲート(Sanigene等)。既存の洗浄・消毒施設の自動化版,Farmers Weekly; Hendrix Genetics,低,既存: Vehicle wash and disinfection station that every vehicle mus
+65,animal_disease,B3(wild animals and rodents bring the virus),ネズミの出入りや餌の減りを無線で知らせる監視型ベイトステーション(Rentokil PestConnect、Bayer RMS)。既存の侵入防止工事に検知の層を足す,Purdue Extension; MDPI Sensors 2020; Rentokil,中,"既存: Rodent-proofing (buried wire mesh around foundations, sealed"
+66,animal_disease,D(the flock is culled and the business is ),既存のAPHIS監査で十分,APHIS,なし,既存: Passing a USDA APHIS biosecurity audit to keep eligibility f
+67,natural_disaster,B(the water reaches homes),逃げ遅れる人(高齢者・障害者)のための、敷地に係留して津波に浮く個人用シェルター(Survival Capsule。高知県黒潮町を想定した研究あり),Pure and Applied Geophysics 2022; Fast Company,中,既存: Choosing a home outside the tsunami hazard zone or on high g
+68,storm_flood,B(residents cannot start evacuating),(日本)市町村による個別避難計画:誰がどこへ避難を手伝うかを事前に決める(2021年災害対策基本法改正で努力義務),内閣府防災白書2021・2022; 横浜市,中,既存: Registering with your utility's or council's priority or vul
+69,landslide,A2(an earthquake shakes the slope above the),斜面の傾斜センサーによる監視は既に別ゲートに収録。地震による崩壊は前兆が短い,JSCE 2023,低,既存: Retaining wall rebuilt or reinforced to current seismic stan
+70,earthquake_shaking,C(life after the quake is threatened (shel),既存の医療機器の登録で十分,-,なし,既存: Registering medical devices with your utility (e.g. US medic
+71,earthquake_fire,A1(leaking gas ignites),ガスの自動遮断は既存。感震ブレーカーも別ゲートに収録済み,消防庁,なし,既存: Automatic seismic gas shutoff valve and excess-flow valves
+72,subscription_trap,A(an ad offering a free or heavily discoun),使い捨てカードは別ゲートに収録済み,-,なし,既存: Limiting personalized ads in social-media settings and using
+73,account_takeover,A3(attackers steal a signed-in session (a s),個人向け:Chromeの『Device Bound Session Credentials』(Windows版Chrome 146で一般提供、2026年4月)。盗まれたCookieを別端末で使えなくする。既存は組織向けのEntraのみ,Google Security Blog 2026-04; BleepingComputer,中,"既存: Token protection that binds sign-in sessions to the device,"
+74,data_leak_org,A5(an AI notetaker joins a meeting and reco),既存の会議設定で十分(Teamsのボット検知は既存の『同様の機能』に含まれる),Microsoft Learn,なし,既存: Meeting-platform settings that keep unapproved AI notetaker
+75,it_vendor_risk,A1(attackers get in through a vendor's or c),既存のPAM経由のアクセスで十分,-,なし,既存: Vendor access only through the organization's own access gat
+76,it_vendor_risk,A3(a software package or update the organiz),パッケージ管理ツール自体の公開直後版の保留設定(pnpm 11は既定で24時間、npm 11.10のmin-release-age)。既存のプロキシと同じ働きを無料で,Socket; pnpm,低,既存: Dependencies pinned in lockfiles and pulled through a packag
+77,it_vendor_risk,B(attackers are inside the organization's ),既存の短命認証情報で十分,-,なし,既存: Short-lived credentials for build pipelines and cloud access
+78,it_vendor_risk,C(systems stop or personal data leaks),取引先停止をカバーするサイバー保険は既にGate Dに収録,-,なし,既存: Contracts that set out each side's security duties and the v
+79,deepfake_scam,A(attackers collect voice and video clips ),公開する音声に人に聞こえない加工をしてAIの声まねを妨げる技術(AntiFake、SafeSpeech)。研究段階で、加工を除去する手法(De-AntiFake)もある,USENIX Security; ICML 2025,低,既存: Private social-media accounts with followers limited to peop
+80,home_fire,A3(a fire in a neighbouring home or buildin),屋外スプリンクラー(屋根・外壁を濡らす)は山火事・地震火災には収録済みだが、住宅火災の隣家延焼(A3)には未収録。火災追跡で自動作動する方式(Frontline)もある,NC Forest Service; Frontline Wildfire Defense,中,既存: Fire-resistant exterior when building or renovating (non-com
+81,home_fire,C1(people are trapped by smoke and flames),煙から呼吸を守る避難用フード(CPSCと米消防庁が評価)。効果の裏付けは限定的,USFA,低,既存: Escape ladder kept in upper-floor bedrooms
+82,vehicle_fire,B(the vehicle is on fire (starting threat)),屋内駐車場の熱画像カメラ・ガス検知と、火災時に充電器の電源を切る遮断スイッチ(英国政府の屋内駐車場EV防火指針),英国政府指針2023; Siemens白書,中,既存: Fire-separated charging bays with smoke ventilation (chargin
+83,traffic_accident,A1(another vehicle enters the person's path),車同士・信号と通信して右折時や見通しの悪い交差点で警告するV2X(米国2024年展開計画)。普及はまだ初期,米運輸省ITS; NPR 2024,低,"既存: Car with automatic emergency braking (AEB), including juncti"
+84,traffic_accident,A4(the motorcycle or scooter the person rid),転倒を検知して地面に当たる前に膨らむバイク用エアバッグベスト(Alpinestars Tech-Air、Dainese、In&Motion)。KBにバイク乗員の身体を守る対策がない,Wikipedia Air bag vest; Alpinestars; KTM,高,"既存: Motorcycle or scooter with ABS or a combined braking system,"
+85,traffic_accident,C1(the person is seriously injured),既存の自動事故通報で十分,-,なし,既存: Automatic crash notification (EU and UK
+86,traffic_accident,C2(the person is held liable for injury or ),賠償責任保険は既にGate D2に収録,-,なし,既存: Dashcam that records continuously
+87,bicycle_theft,A3(thieves target the battery of a parked e),スマートフォンが近くにないとモーターが動かない電動アシスト自転車のデジタルロック(Bosch eBike Lock、無料)と、バッテリー・フレーム内蔵の追跡機,Tern; bike-magazin 2026,中,既存: Battery lock and security fasteners for wheels and saddle (e
+88,home_accident,A2(a small child gets into the bathroom alo),浴室のドアが開くと鳴るドアアラームと、濡れるとすぐ親機が鳴る子ども用リストバンド(Safety Turtle)。鍵に加えて検知の層を足す,Stanford Children's; NDPA,中,既存: Baby gate or a door lock fitted out of a child's reach on th
+89,home_accident,B2(a person falls at home),身に着けなくても電波で転倒を検知して自動で連絡する壁掛けセンサー(Vayyar/Walabot Home。カメラなしで浴室にも使える)。既存は腕時計型のみで、着けていないと働かない,Engadget 2018; Fierce Biotech,高,既存: Fall detection that calls for help (Apple Watch fall detecti
+90,belongings_theft,"A2(a pickpocket in a crowd or on a train, o)",スマートフォンの盗難検知ロックは別ゲートに収録済み,-,なし,既存: Bag with locking or hidden zips and pockets that sit against
+91,business_disaster,C2(operations stop),震度などの指標が基準を超えたら損害査定なしで決まった額がすぐ払われるパラメトリック保険(日本:Swiss Reの地震事業継続費用保険、Munich Re One Quake)。資金繰りの破綻を防ぐ,NAIC; Swiss Re Japan 2022事例; Insurance Journal 2026,高,既存: Contracts with force majeure clauses and disaster-recovery s
+92,workplace_injury,"B(a worker, customer or visitor falls, is )",フォークリフトの歩行者検知はA3に収録済み(UWBタグ型もここに含まれる),-,なし,既存: Lone-worker and man-down alarms (wearables that detect a fal
+93,care_safety,A5(a frail patient or resident is served fo),既存のIDDSIによる電子カルテ連動で十分,-,なし,既存: Meal texture ordered in the electronic record from the swall
+94,outbreak_business,"B(an outbreak among staff, residents or cu)",CO2モニターで換気不足を自動で知らせ、HEPA空気清浄機で室内のウイルスを減らす(米CDC・ドイツDGUVの職場向け指針),CDC NIOSH; DGUV 2024,中,"既存: Remote-work systems (cloud tools, VPN, laptops issued in adv"
+95,service_outage,"A1(attackers flood the website, app or netw)",既存のDDoS対策で十分(Cloudflareは無料プランでも無制限の緩和),Cloudflare,なし,既存: DDoS protection service and a content delivery network in fr
+96,service_outage,"A3(the organization's own servers, network )",ディスクの故障予兆を検知して事前に移す仕組み(Azureの故障予測)。クラウド事業者側の機能,Microsoft Azure Blog,低,"既存: Redundant hardware (clustered servers, mirrored disks, dual"
+97,service_outage,C(sales and services stop: customers canno),既存のSLAで十分,-,なし,既存: Service level agreements with providers that pay service cre
+98,fake_job_scam,"A2(unsolicited messages on LINE, WhatsApp o)",WhatsAppの『Scam Alert』(2026年12月):知らない相手からの詐欺パターンのメッセージを端末内で判定し、会話を止めて相手の情報を表示。現在は英語・一部の国のみ,Meta Newsroom 2026-12; Android Headlines,中,既存: Messaging privacy settings that block messages from people n
+99,fake_job_scam,"C1(the person pays for a course, a 'manual')",既存のクーリング・オフで十分,-,なし,既存: Cooling-off and cancellation rights (Japan
+100,fake_job_scam,A3(a high-paying job offer abroad (often in),政府の求人・仲介業者の確認制度(フィリピンDMW/POEAの照会)と、在外公館への登録(米STEP、日本『たびレジ』)。日本には海外求人の公的照会制度はない,FBI IC3 2023; POEA,低〜中,既存: Messages from strangers turned off on social media and messa
+101,extreme_weather,A1(a heat wave),室温が上がると離れた家族に通知する見守りセンサー、深部体温を推定して知らせる腕時計(環境省2026年実証)。既存の自動冷房を補う,nippon.com 2026-08; BCN,低,既存: Air conditioner or smart thermostat that switches cooling on
+102,extreme_weather,A3(a drought and water restrictions),浴室・洗濯の排水を浄化してトイレに再利用する家庭用中水装置(Hydraloop、Greyter)と、漏水を検知して元栓を自動で閉める装置(Moen Flo、Phyn),Green Builder; Moen,中,"既存: Rainwater tanks and, for organizations, water recycling and"
+103,public_transport_accident,"B(a train, plane, ship or bus is in an acc)",既存の補償制度で十分,-,なし,既存: Travel accident insurance and compensation set by law or tre
+104,sexual_offence,B(a sexual offence happens (starting threa),既存のワンストップ支援センターで十分(性暴力被害者支援看護師の配置はその中身),内閣府; 法務省,なし,既存: One-stop support services for victims of sexual violence (Ja
+105,workplace_violence,"A3(customers at an airport, station or port)",空港の地上係員のボディカメラ(ボローニャ空港で試行)。ボディカメラ自体は同カテゴリの別ゲートに収録済み,9colonne; GMB,低,既存: Automatic rebooking and notices sent to every customer's pho
+106,school_safety,"A2(a child leaves the site alone, or is lef)",ランドセルのICタグが校門を通ると保護者のスマートフォンに登下校を自動通知(ミマモルメ等),箕面市; 総務省実証,中,既存: Child-left-behind alarms on buses (a button at the back that
+107,job_loss,C(savings run out and bills and loans cann),既存の返済猶予・住居確保給付金で十分,-,なし,既存: Payment relief schemes from lenders and public housing suppo
+108,cost_of_living,A2(interest rates rise and payments on a va),既存の固定金利・返済額上限で十分,三菱UFJ銀行,なし,"既存: A fixed-rate mortgage, or a variable rate with a cap on paym"
+109,cost_of_living,C(savings run out),既存の貸付自粛制度で十分。カードのギャンブル決済ブロック(英国の銀行の約9割)はギャンブル依存の別テーマ,金融庁; Monzo,低,既存: Registering to block new borrowing (Japan
+110,cost_of_living,D(bills are covered by high-interest borro),既存のBreathing Space等で十分,GOV.UK,なし,"既存: A legal pause on collection while a debt plan is made (UK, E"
+111,business_cost_rise,A3(interest rates on the organization's loa),金利スワップ・金利キャップで変動金利を実質固定にする(固定金利借入と同じ働き),Fifth Third; UOB,低,既存: Fixed-rate business loans
+112,business_cost_rise,B(costs rise faster than the prices the or),エネルギー・原材料の固定価格契約。既存の価格調整条項と同じ層,-,低,既存: Price adjustment clauses in customer contracts that move pri
+113,rental_marketplace_scam,C(the money or goods are sent),既存のカード・プラットフォームの購入者保護で十分,-,なし,既存: Card and platform buyer protection (US
+114,account_suspension,A2(a payment problem locks the account (a d),既存の予備の支払方法で十分(Appleは最大60日再請求を試みる),Apple,なし,既存: A backup payment method on the account (Apple Account and Go
+115,gnss_space_disruption,A1(radio jamming drowns out satellite navig),既存の耐妨害受信機で十分,-,なし,既存: Receivers with built-in interference mitigation and anti-jam
+116,gnss_space_disruption,A2(spoofing sends fake satellite signals th),既存のOSNMA等で十分,-,なし,既存: Receivers that check signal authenticity and flag spoofing (
+117,gnss_space_disruption,A4(a satellite navigation system or its gro),衛星なしで時刻を保つ原子時計は別ゲートに収録済み,-,なし,"既存: Multi-constellation, multi-frequency receivers that use seve"
+118,online_extortion,A1(a bulk extortion email claims the person),既存の迷惑メールフィルタとパスワード管理で十分,-,なし,"既存: Spam and scam filtering in the mail service left on, with a"
+119,online_extortion,A2(a stranger gets intimate images of the p),InstagramのDMで裸の画像を端末内で検知してぼかし、送る前に警告する『ヌード保護』(18歳未満は既定でオン、全世界展開),Meta 2024-04・10,中,既存: Private social-media accounts with messages from strangers t
+120,online_extortion,A3(someone makes sexual fake images of the ),画像そのものを渡さず、端末で作った『指紋(ハッシュ)』を登録して参加各社(Facebook、Instagram、TikTok、Reddit、Bing等)への投稿を事前に止める仕組み(成人:StopNCII.org、18歳未満:NCMECのTake It Down。AI生成画像も対象)。既存は掲載後の削除請求のみ,Kaspersky; Meta; eSafety; TechCrunch 2024,高,既存: Removal requests under the US TAKE IT DOWN Act (covered plat
+121,home_lifeline_outage,B1(the home is without power for hours or d),家庭用蓄電池の自動切替は別ゲートに収録済み,-,なし,既存: Uninterruptible power supply or portable power station kept
+122,home_lifeline_outage,A2(the water supply to the home stops (a br),既存の給水管直結型貯水槽で十分(厚労省2023年通知で扱いが明確化),厚労省,なし,既存: Water storage tank fitted in line with the home's supply pip
+123,home_lifeline_outage,B2(the home is without running water),既存の雨水タンクで十分,-,なし,既存: Rainwater tank connected for toilet flushing and washing
+124,crypto_asset_loss,A1(a crypto exchange or broker that holds t),既存の登録業者(顧客資産の分別・95%コールドウォレット)で十分,Japan Times 2023,なし,既存: Using only registered exchanges that must keep customers' cr
+125,crypto_asset_loss,A2(a crypto exchange or broker fails or mis),(日本)交換業者に補償用の責任準備金を義務づける法案(2026年提出予定)。制度側,The Block 2025-11; Decrypt,低,既存: Using only providers that must keep customers' assets separa
+126,crypto_asset_loss,B1(assets held by the provider are stolen o),複数の鍵の承認が要るマルチシグ(2-of-3)と、25番目の語(パスフレーズ)で隠しアカウントを作る機能。端末やリカバリーフレーズを盗まれたり脅されたりしても資産を動かせない,Ledger Academy,中,既存: Long-term crypto kept in a hardware wallet the person contro
+127,crypto_asset_loss,"A3(in the future, quantum computers work ou)",既存で十分,-,なし,既存: Wallets that give a new address for every receipt and use cu
+128,speculative_loss,A1(a sharp price move hits a leveraged or m),損失が口座残高を超えない『マイナス残高保護』と、価格が飛んでも指定価格で決済される『保証付き逆指値』(欧州ESMAが個人のCFDに義務化:証拠金50%で強制決済、レバレッジ上限),ESMA; FCA PS19/18,中,"既存: Brokerage and exchange accounts kept as cash accounts, with"
+129,file_sharing_claim,B(the contract holder's details are disclo),開示後の段階は法的対応しかない。手前の段階ならルーターの保護者設定でP2Pソフトを遮断,国民生活センター2022,低,既存: Low daily transfer limit with a waiting period to raise it
+130,fake_demand_notice,A3(a website made to look official charges ),既存の広告ブロックで十分,-,なし,"既存: Ad blocking in the browser (for example uBlock Origin, or th"
+131,【残り93か所の集計】,-,93か所中31か所で追加に値する道具(評価「中」以上)が見つかった(33%、95%信頼区間 25%〜43%)。内訳:高5・中〜高1・中25・低〜中2・低19・なし41,-,-,抜き取りの見込み(31〜83%)の範囲内。見落としは半数ではなく約3分の1だった

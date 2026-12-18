@@ -1,0 +1,109 @@
+分野,事例,年,扱い,KBの分野・外した理由,地域
+サイバー,MGM Resorts,2023,カバー,"account_takeover, ransomware",米国
+サイバー,Caesars Entertainment,2023,カバー,account_takeover,米国
+サイバー,KADOKAWA,2024,カバー,ransomware,日本
+サイバー,Change Healthcare,2024,カバー,"it_vendor_risk, ransomware",米国
+サイバー,大阪急性期・総合医療センター,2022,カバー,"it_vendor_risk, ransomware",日本
+サイバー,SolarWinds,2020,カバー,it_vendor_risk,米国
+サイバー,MOVEit Transfer,2023,カバー,it_vendor_risk,米国
+サイバー,Snowflake関連の流出,2024,カバー,"account_takeover, it_vendor_risk",米国
+サイバー,楽天証券など証券口座の乗っ取り,2025,カバー,account_takeover,日本
+サイバー,ドコモ口座の不正利用,2020,カバー,account_takeover,日本
+サイバー,日本年金機構の情報漏えい,2015,カバー,"phishing, data_leak_org",日本
+サイバー,国税庁をかたる偽メール,継続,カバー,phishing,日本
+サイバー,ベネッセ個人情報漏えい,2014,カバー,data_leak_org,日本
+サイバー,Samsung 生成AIへの社外秘入力,2023,カバー,data_leak_org,その他・世界
+自然災害,能登半島地震,2024,カバー,"earthquake_shaking, earthquake_collapse",日本
+自然災害,熊本地震,2016,カバー,"earthquake_shaking, earthquake_collapse",日本
+自然災害,東日本大震災の津波,2011,カバー,"natural_disaster, business_disaster",日本
+自然災害,西日本豪雨,2018,カバー,storm_flood,日本
+自然災害,九州北部豪雨,2017,カバー,storm_flood,日本
+自然災害,台風19号,2019,カバー,"storm_flood, storm_wind",日本
+自然災害,熱海土石流,2021,カバー,storm_flood,日本
+自然災害,御嶽山噴火,2014,カバー,volcanic_eruption,日本
+自然災害,パナマ運河の渇水,2023,カバー,"business_disaster, extreme_weather",その他・世界
+交通,JR福知山線脱線事故,2005,カバー,public_transport_accident,日本
+交通,JAL516便と海保機の衝突,2024,カバー,public_transport_accident,日本
+交通,知床観光船KAZU I沈没,2022,カバー,public_transport_accident,日本
+交通,池袋暴走事故,2019,カバー,traffic_accident,日本
+物流,紅海危機,2024,カバー,business_disaster,その他・世界
+物流,スエズ運河の座礁,2021,カバー,business_disaster,その他・世界
+物流,米国の港湾スト,2024,カバー,business_disaster,米国
+物流,コロナ禍の半導体不足,2020〜2023,カバー,business_disaster,全般
+物流,小島プレス工業→トヨタ全工場停止,2022,カバー,business_disaster,日本
+物流,名古屋港サイバー攻撃,2023,カバー,business_disaster,日本
+物流,ヤマト運輸のシステム障害,2023,カバー,"service_outage, it_vendor_risk",日本
+医療・健康(組織側),横浜市大病院の患者取り違え,1999,カバー,care_safety,日本
+医療・健康(組織側),新型コロナウイルス,2020〜,カバー,outbreak_business,全般
+医療・健康(組織側),O157堺市集団食中毒,1996,カバー,outbreak_business,日本
+医療・健康(旅行者),エボラ出血熱の流行,継続,カバー,overseas_health,その他・世界
+エネルギー・インフラ,福島第一原発事故,2011,カバー,nuclear_accident,日本
+エネルギー・インフラ,北海道ブラックアウト,2018,カバー,business_disaster,日本
+エネルギー・インフラ,Moss Landing蓄電池火災,2025,カバー,workplace_fire,米国
+エネルギー・インフラ,北見市ガス漏れ事故,2007,カバー,home_fire,日本
+製品,パロマ湯沸かし器事故,2006,カバー,product_recall,日本
+製品,タカタ製エアバッグ,2008〜,カバー,product_recall,日本
+犯罪,還付金詐欺,継続,カバー,phone_scam,日本
+犯罪,闇バイトによる連続強盗,2022〜2024,カバー,home_invasion,日本
+犯罪,東南アジアの特殊詐欺拠点,2024〜,カバー,fake_job_scam,その他・世界
+犯罪,著名人なりすまし投資詐欺,2023〜,カバー,sns_investment_fraud,日本
+犯罪,小金井ストーカー事件,2016,カバー,stalker,日本
+レピュテーション,バイトテロ,2013〜,カバー,sns_leakage,日本
+AI,ディープフェイクによる送金詐欺,2024〜,カバー,"deepfake_scam, bec_fraud",その他・世界
+AI,幹部の音声を模倣した詐欺,2019〜,カバー,deepfake_scam,英国・欧州
+AI,AIによる偽求人・偽投資勧誘,2024〜,カバー,"fake_job_scam, sns_investment_fraud",全般
+医療・健康,C型肝炎訴訟(薬害),継続,意図的に外した,医療の領域は扱わない,日本
+医療・健康,薬害エイズ事件,1980年代〜,意図的に外した,医療の領域は扱わない,日本
+品質不正,ダイハツ認証不正,2023,意図的に外した,防ぐ手段が人の誠実さに頼る,日本
+品質不正,トヨタグループ認証問題,2024,意図的に外した,防ぐ手段が人の誠実さに頼る,日本
+品質不正,神戸製鋼データ改ざん,2017,意図的に外した,防ぐ手段が人の誠実さに頼る,日本
+品質不正,三菱電機検査不正,2021,意図的に外した,防ぐ手段が人の誠実さに頼る,日本
+ブランド毀損,ビッグモーター問題,2023,意図的に外した,防ぐ手段が人の誠実さに頼る,日本
+ブランド毀損,ジャニーズ問題,2023,意図的に外した,防ぐ手段が人の誠実さに頼る,日本
+サイバー,KARTE関連の情報漏えい,2026,意図的に外した,事実を確認できない,日本
+サイバー,欧州スーパーの冷蔵設備攻撃,2026,意図的に外した,事実を確認できない,英国・欧州
+金融,Mt.Gox,2014,カバー,crypto_asset_loss(取引所の流出・破綻),日本
+金融,Coincheck流出,2018,カバー,crypto_asset_loss(取引所の流出・破綻),日本
+金融,DMM Bitcoin流出,2024,カバー,crypto_asset_loss(取引所の流出・破綻),日本
+金融,FTX破綻,2022,カバー,crypto_asset_loss(取引所の流出・破綻),米国
+インフラ,笹子トンネル天井板崩落,2012,意図的に外した,利用者が設定できる盾がない公共インフラ,日本
+インフラ,和歌山市六十谷水管橋崩落,2021,カバー,home_lifeline_outage(家庭の断水として),日本
+エネルギー,秋田の風車ブレード落下,2023,意図的に外した,対策できるのは発電事業者だけ,日本
+犯罪,HSBCのマネーロンダリング,2012,意図的に外した,銀行の法令遵守の問題で、利用者が設定できる盾がない,英国・欧州
+AI,顔認証の誤認,継続,意図的に外した,誤認される側が設定できる盾がなく、導入側の対策は人の確認に頼る,全般
+金融,豊田商事事件,1985,未対応,古い型(既存カテゴリとの重なりを確認中),日本
+自然災害,テキサス寒波と大停電(冬の嵐ユリ),2021,カバー,"home_lifeline_outage, extreme_weather",米国
+自然災害,マウイ島ラハイナの山火事,2023,カバー,wildfire,米国
+自然災害,ロサンゼルスの山火事,2025,カバー,wildfire,米国
+自然災害,ハリケーン・ヘリーンの地すべり,2024,カバー,"landslide, storm_flood",米国
+自然災害,ハリケーン・イアンの高潮,2022,カバー,storm_flood,米国
+自然災害,メイフィールドの竜巻とろうそく工場の倒壊,2021,カバー,"storm_wind, business_disaster",米国
+自然災害,ハリケーン・ハービーでの車の水没,2017,カバー,vehicle_flood,米国
+環境,フリントの水道の鉛汚染,2014〜,カバー,environmental_pollution,米国
+環境,イーストパレスタインの貨物列車脱線,2023,カバー,environmental_pollution(沿線住民として),米国
+物流,ボルチモアのキーブリッジ崩落と港の閉鎖,2024,カバー,business_disaster,米国
+サイバー,CrowdStrikeの更新による世界的な障害,2024,カバー,service_outage,米国
+サイバー,Colonial Pipelineのランサムウェア,2021,カバー,ransomware,米国
+サイバー,23andMeの情報流出,2023,カバー,service_breach,米国
+交通,アラスカ航空1282便のドアプラグ脱落,2024,カバー,public_transport_accident,米国
+交通,Cruiseの自動運転車による歩行者引きずり,2023,カバー,traffic_accident,米国
+火災,ルートン空港の立体駐車場火災,2023,カバー,vehicle_fire,英国・欧州
+犯罪,通行料を装うSMSフィッシング,2024〜,カバー,smishing,米国
+犯罪,郵便物の盗難と小切手詐欺,2023〜,カバー,mail_check_fraud(新カテゴリ、PR#107・2026-12-12マージ),米国
+犯罪,ランドクルーザーの盗難とヤードでの解体,2026,カバー,car_theft,日本
+金融,予測市場・レバレッジ取引での損失,2026,カバー,speculative_loss,米国
+AI,Air Canadaのチャットボットの誤案内,2024,カバー,ai_loss_of_control(A3),その他・世界
+AI,Replitのエージェントによる本番DB削除,2025,カバー,ai_loss_of_control,米国
+AI,Salesloft DriftのOAuthトークン窃取,2025,カバー,it_vendor_risk(A4),米国
+AI,Character.AIと未成年の利用,2024〜,カバー,child_social_media(A3),米国
+AI,学校での生成AIによる性的偽画像,2023〜,カバー,online_extortion(A3),全般
+AI,有名人・医師のディープフェイク商品広告,2023〜,カバー,"fake_online_shop, subscription_trap",全般
+製品(事故情報データバンク),化粧品のかぶれ・健康食品による皮膚障害や消化器障害(危害情報の上位2つ),2022年度,意図的に外した,医療の領域は扱わない,日本
+製品(事故情報データバンク),スーパーの食品への金属・プラスチック片の混入(危険情報の最多),2022年度,カバー,product_recall(製造者側)。消費者側は軽い被害で盾が不要,日本
+製品(事故情報データバンク),家電・スマホ・照明器具の過熱・発煙・発火,2022年度,カバー,"home_fire(A1), product_recall",日本
+製品(事故情報データバンク),石油ストーブ・ガスバーナーの重大製品事故,2022年度,カバー,home_fire(A2・A4),日本
+製品(事故情報データバンク),脚立・踏み台・はしごからの転落(重大製品事故),2022年度,カバー,home_accident A3(PR#108で脚立・はしご・踏み台を追加),日本
+製品(事故情報データバンク),自転車の破損による事故(重大製品事故),2022年度,カバー,"product_recall(リコール通知), traffic_accident",日本
+施設の安全(事故情報データバンク),保育施設の遊びや園庭での幼児のけが,2025,カバー,school_safety A4(PR#108),日本
+施設の安全(事故情報データバンク),飲食店・ジムなど店や施設での客のけが,2025,カバー,workplace_injury A7(PR#108),日本
+家庭内事故(事故情報データバンク),認知症の高齢者による洗剤パックの誤飲,2025,カバー,home_accident A6(PR#108),日本
