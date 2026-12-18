@@ -100,3 +100,20 @@ test("a category without shields for the audience is refused", () => {
   draft.audience = "organization";
   assert.match(R.check(draft).reason, /car_theft has no shields for an organization/);
 });
+
+test("an AI draft without types, without the STOP Rule wording or with recovery at the final gate is found", () => {
+  // The lost-dog draft from the live site on 2026-12-18.
+  const map = { category: "unregistered", audience: "individual", subject: "You", protect: "your dog", start_threat: "fireworks go off",
+    stop_rule: "The discharge of loud fireworks by people",
+    threats: [
+      { id: "Gate A", description: "your dog is frightened", is_final: false, next_threats: ["Gate B"], shields: [] },
+      { id: "Gate B", description: "your dog escapes", is_final: false, next_threats: ["Gate C"], shields: [{ name: "Indoor confinement", summary: "The dog cannot leave, which breaks the chain to Gate C.", new: true }] },
+      { id: "Gate C", description: "your dog is lost", is_final: true, next_threats: [], shields: [{ type: "detection", name: "GPS collar", summary: "Found at once, which breaks the chain to the worst case.", new: true }] },
+    ],
+    worst_cases: [{ description: "your dog is lost (via Gate C)", shields: [{ type: "detection", name: "Lost-pet alerts", summary: "More people look.", new: true }] }] };
+  const found = MapQuality.problems(map).join("\n");
+  assert.match(found, /cannot be controlled/);
+  assert.match(found, /"Indoor confinement" at Gate B has no type/);
+  assert.match(found, /"GPS collar" at Gate C cuts off the worst case/);
+  assert.match(found, /"Lost-pet alerts" in a worst case is not a recovery shield/);
+});

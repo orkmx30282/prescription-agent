@@ -2,6 +2,17 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (tests: worries outside the knowledge base)
+
+- The live test set had only one worry outside the knowledge base (4-3), so the faults of AI
+  drafts found today were never tested with a real model.
+- data/kb_test_cases.json: 10 new worries expected to be "unregistered" (u-1 to u-10: pets,
+  hobbies, a zoo, a museum, an orchestra, noise from a neighbour), written before any model ran.
+  u-2 contains "hit by a car" on purpose: it is about a cat, not traffic_accident.
+- tools/map_quality.mjs: an AI draft fails when a gate shield has no type, the root cause does not
+  say it cannot be controlled, a final gate holds a shield that cuts off the worst case, or a
+  worst-case shield is not a recovery shield.
+
 ## 2026-12-18 (agents told to give every shield a type)
 
 - On the live site the lost-dog draft was drawn, but every gate shield showed "[Type not given]":

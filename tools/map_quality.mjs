@@ -35,6 +35,28 @@ export class MapQuality {
       found.push(`a worst case appears twice: "${text.slice(0, 60)}"`);
     }
     if (map.category === R.UNREGISTERED) {
+      // What a visitor of an AI draft sees at once: the method's four types, the STOP Rule's
+      // wording, and recovery shields kept for the worst case.
+      if (!/cannot be controlled/i.test(String(map.stop_rule || ""))) {
+        found.push("the root cause does not say it cannot be controlled");
+      }
+      for (const gate of gates) {
+        for (const shield of gate.shields || []) {
+          if (!R.SHIELD_TYPES.includes(shield.type)) {
+            found.push(`"${String(shield.name || "").slice(0, 50)}" at ${gate.id} has no type`);
+          }
+          if (gate.is_final && /\bworst case\b/i.test(String(shield.summary || ""))) {
+            found.push(`"${String(shield.name || "").slice(0, 50)}" at ${gate.id} cuts off the worst case, so it belongs there`);
+          }
+        }
+      }
+      for (const item of worst) {
+        for (const shield of item.shields || []) {
+          if (shield.type !== "recovery") {
+            found.push(`"${String(shield.name || "").slice(0, 50)}" in a worst case is not a recovery shield`);
+          }
+        }
+      }
       return found;
     }
     for (const gap of R.unfinished(map)) {
