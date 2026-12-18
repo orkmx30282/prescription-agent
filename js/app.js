@@ -540,7 +540,7 @@ export class App {
     const item = document.createElement("li");
     const tag = document.createElement("span");
     tag.className = `shield-type type-${shield.type || "none"}`;
-    tag.textContent = shield.type ? `[${App.label(shield.type)}]` : "[Type not given]";
+    tag.textContent = shield.type ? `[${App.label(shield.type)}${shield.inferred ? ", inferred" : ""}]` : "[Type not given]";
     const name = document.createElement("strong");
     name.textContent = ` ${shield.name}`;
     const summary = document.createElement("span");
@@ -625,7 +625,7 @@ export class App {
    * :return: The text.
    */
   static asText(map) {
-    const line = (shield) => `- ${shield.type ? `[${App.label(shield.type)}]` : "[Type not given]"} ${shield.name}: ${shield.summary}`
+    const line = (shield) => `- ${shield.type ? `[${App.label(shield.type)}${shield.inferred ? ", inferred" : ""}]` : "[Type not given]"} ${shield.name}: ${shield.summary}`
       + (shield.catalogue === true ? " (from the shield catalogue, added for this worry)" : "")
       + (shield.new === true ? " (not in the shield catalogue: check it before you rely on it)" : "");
     const stoppedBy = App.shieldsByGate(map);

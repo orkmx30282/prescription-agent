@@ -876,14 +876,29 @@ test("a draft whose shields have no type is asked about once, then drawn with th
     map.threats.forEach((gate) => (gate.shields || []).forEach((shield) => { delete shield.type; }));
     return map;
   };
+  // Words that name no type: nothing can be inferred.
+  const bare = () => {
+    const map = untyped();
+    map.threats.forEach((gate) => (gate.shields || []).forEach((shield, index) => {
+      shield.name = `${gate.id} plan ${index + 1}`;
+      shield.summary = shield.summary.replace(/^.*?(which breaks the chain to .*)$/, "It is set up once, $1");
+    }));
+    return map;
+  };
   App.page.clearPrescription();
   App.page.refused = 0;
-  const first = App.page.showPrescription(untyped());
+  const first = App.page.showPrescription(bare());
   assert.equal(first.ok, false);
   assert.match(first.reason, /has no type/);
-  const second = App.page.showPrescription(untyped());
+  const second = App.page.showPrescription(bare());
   assert.equal(second.ok, true, second.reason);
   assert.match(App.asText(App.page.prescription), /\[Type not given\]/);
+  // Words that name a type: the type is inferred and shown as inferred, with no refusal.
+  App.page.refused = 0;
+  const inferred = App.page.showPrescription(untyped());
+  assert.equal(inferred.ok, true, inferred.reason);
+  assert.equal(App.page.refused, 0);
+  assert.match(App.asText(App.page.prescription), /\[(Deterrence|Defense|Detection|Recovery), inferred\]/);
   // Types written another way are read: capitals, "defence", or a "[Detection]" tag in the name.
   const mixed = untyped();
   const shields = mixed.threats.flatMap((gate) => gate.shields || []);

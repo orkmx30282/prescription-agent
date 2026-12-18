@@ -1040,3 +1040,19 @@ test("tidyDraft leaves a root cause that already says it cannot be controlled", 
   ] };
   assert.equal(PrescriptionRules.tidyDraft(map).stop_rule, "Scam networks (cannot be controlled)");
 });
+
+test("a shield's type is inferred from its words, and lists joined by or are not outcomes", () => {
+  const cases = {
+    "A GPS tracker collar: the dog is tracked in real time": "detection",
+    "Pet insurance: the cost of the search is paid back": "recovery",
+    "A registered microchip: a finder can reunite the dog with you": "recovery",
+    "A secure, reinforced fence: the dog is physically held in": "defense",
+    "Noise-cancelling ear muffs: the sound is muffled, so the dog stays calm": "deterrence",
+    "Something set up once: it works": "",
+  };
+  for (const [text, type] of Object.entries(cases)) {
+    assert.equal(PrescriptionRules.inferType(text), type, text);
+  }
+  assert.doesNotMatch(PrescriptionRules.withoutListOr("The debris strikes staff, visitors, or nearby residents, causing death"), /\bor\b/);
+  assert.match(PrescriptionRules.withoutListOr("death or serious injury"), /\bor\b/);
+});
