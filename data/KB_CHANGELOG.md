@@ -2,6 +2,22 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (drafts: insurance that fits, no missing measure as root cause)
+
+- Live run 4 with Gemma 4 31B (12 cases, medical-1 included): 12 of 12 passed the automatic
+  checks; medical-1 was still declined. Read by hand: the catalogue's home and contents insurance
+  was copied for a lost dog, fish, houseplants and a harvest (u-1, u-3, u-4, u-10); u-4's root
+  cause was "the absence of a caregiver", a missing measure; u-9's humidifier was inferred as
+  recovery from "restores moisture"; u-1 named an "implanted GPS tracker", which does not exist
+  (left to the draft warning: no web search to check it).
+- tidyDraft: home and contents insurance under a worst case stays only when the worry is about the
+  home (home, contents, theft, fire, flood and the like).
+- inferType: "restore" marks recovery only with what is restored (from a copy, the original, data,
+  files, service...).
+- axiom_reviewer: rule 1 names "the absence of a caregiver" and "no backup" as missing measures;
+  rule 6 says insurance only where it really pays for this loss.
+- map_quality: also finds home and contents insurance under a worst case that is not about the home.
+
 ## 2026-12-18 (drafts: every gate shield typed, worst cases in their gate's words, no refusal of a drawable worry)
 
 - Live run 3 with Gemma 4 31B (11 cases): 9 of 11 passed. u-3 had a shield with no telling words
