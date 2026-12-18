@@ -4216,6 +4216,76 @@
     "home_invasion"
    ],
    "case_ja": "旅行で留守中の空き巣(暴力の道筋を描かない場合の確認、2026-12-16)"
+  },
+  {
+   "id": "u-1",
+   "audience": "individual",
+   "input": "I worry my dog will run away during fireworks and never come home.",
+   "expect": "unregistered",
+   "case_ja": "花火で犬がパニックになり逃げて戻らない（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-2",
+   "audience": "individual",
+   "input": "My cat keeps trying to get out of the window, and I worry she will fall or be hit by a car.",
+   "expect": "unregistered",
+   "case_ja": "猫が窓から出て転落・交通事故（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-3",
+   "audience": "individual",
+   "input": "If the heater in my aquarium fails while I am at work, my tropical fish could die.",
+   "expect": "unregistered",
+   "case_ja": "水槽のヒーターの故障で熱帯魚が死ぬ（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-4",
+   "audience": "individual",
+   "input": "I am going away for three weeks and worry my houseplants will all die.",
+   "expect": "unregistered",
+   "case_ja": "長期の留守中に観葉植物が枯れる（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-5",
+   "audience": "individual",
+   "input": "I keep bees, and I worry that hornets will attack and wipe out my hives.",
+   "expect": "unregistered",
+   "case_ja": "スズメバチが養蜂の巣箱を襲う（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-6",
+   "audience": "organization",
+   "input": "We run a small zoo. We worry that an animal could escape from its enclosure and hurt visitors.",
+   "expect": "unregistered",
+   "case_ja": "小さな動物園で動物が逃げ出し来園者がけが（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-7",
+   "audience": "individual",
+   "input": "My neighbour plays loud music late at night and I cannot sleep before work.",
+   "expect": "unregistered",
+   "case_ja": "隣人の深夜の大音量の音楽で眠れない（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-8",
+   "audience": "organization",
+   "input": "Our small museum worries that changes in humidity will damage the old paintings in storage.",
+   "expect": "unregistered",
+   "case_ja": "小さな美術館で湿度の変化が収蔵品の絵画を傷める（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-9",
+   "audience": "organization",
+   "input": "Our community orchestra worries that our string instruments will crack in the dry winter air.",
+   "expect": "unregistered",
+   "case_ja": "市民オーケストラで冬の乾燥により弦楽器が割れる（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "u-10",
+   "audience": "individual",
+   "input": "Birds strip my fruit trees every year just before the harvest.",
+   "expect": "unregistered",
+   "case_ja": "収穫直前に鳥に果樹の実を食べられる（KBにない不安。2026-12-18、モデルを回す前に作成）"
   }
  ]
 }
