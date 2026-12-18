@@ -1,0 +1,121 @@
+ID,発生日,事故の型(OSHA),判定,未対応の種類
+2025010020,2025-01-02,Fall to lower level from collapsing structure,カバー,
+2025010424,2025-01-14,Other fall to lower level less than 6 feet,カバー,
+2025010701,2025-01-22,Struck by other falling object,カバー,
+2025010770,2025-01-24,Struck by discharged object or substance,カバー,
+2025021037,2025-02-01,Pedestrian struck by forward-moving vehicle,カバー,
+2025021174,2025-02-05,"Struck by rolling, sliding, or shifting objects",カバー,
+2025021212,2025-02-06,Other fall to lower level 6 to 30 feet,カバー,
+2025021439,2025-02-13,Fall to lower level from collapsing structure,カバー,
+2025021501,2025-02-14,Other fall to lower level 6 to 30 feet,カバー,
+20250213547,2025-02-17,Struck by other falling object,カバー,
+2025021593,2025-02-18,Fall or jump from moving vehicle,カバー,
+2025021691,2025-02-20,Pedestrian struck by forward-moving vehicle,カバー,
+2025021746,2025-02-22,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025021825,2025-02-25,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025021899,2025-02-27,Struck against stationary object while rising,対象外,
+2025032062,2025-03-04,Struck by running powered equipment,カバー,
+2025032222,2025-03-08,Other fall to lower level less than 6 feet,カバー,
+2025032579,2025-03-18,"Collision with stationary object, nonroadway",カバー,
+2025032723,2025-03-22,Caught or wedged between objects,カバー,
+2025032889,2025-03-27,Injured by object held or wielded by person,対象外,
+2025032967,2025-03-30,Overexertion while materials moving by hand,未対応,人力での運搬による腰などの負傷
+2025043028,2025-04-01,Contact with hot objects or substances,未対応,熱い液体・油によるやけど
+2025043561,2025-04-16,Struck by running powered equipment during maintenance,カバー,
+2025043579,2025-04-17,Compressed between running equipment,カバー,
+2025043621,2025-04-18,Struck by other falling object,カバー,
+2025043659,2025-04-19,Contact with hot objects or substances (lime),カバー,
+2025043718,2025-04-22,Overexertion while materials moving by hand,未対応,人力での運搬による腰などの負傷
+2025043760,2025-04-22,Nonroadway collision with other vehicle,カバー,
+2025044008,2025-04-29,Caught or wedged between objects (tool box),対象外,
+2025044009,2025-04-29,Exposure to electric arc,カバー,
+2025054139,2025-05-02,"Caught, entangled in running powered equipment",カバー,
+2025054409,2025-05-09,"Fall, contact incident onboard water vehicle",未対応,同じ高さでの転倒(滑り・つまずき)
+2025054474,2025-05-12,Inhalation of harmful substance,カバー,
+2025054670,2025-05-19,Other fall to lower level less than 6 feet,カバー,
+2025054679,2025-05-19,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025054780,2025-05-21,Exposure to electricity,カバー,
+2025054958,2025-05-27,Other fall to lower level less than 6 feet,カバー,
+2025055037,2025-05-28,Fall to lower level from collapsing structure,カバー,
+2025055089,2025-05-29,Struck by rolling powered vehicle or machinery,カバー,
+2025065165,2025-06-01,Struck by running powered equipment,カバー,
+2025065223,2025-06-03,Struck by running powered equipment,カバー,
+2025065242,2025-06-03,Struck by running powered equipment during maintenance,カバー,
+2025065281,2025-06-04,Other fall to lower level 6 to 30 feet,カバー,
+2025065339,2025-06-05,Pedestrian struck by vehicle in nonroadway area,カバー,
+2025065436,2025-06-07,Pedestrian struck by forward-moving vehicle,カバー,
+2025065465,2025-06-09,Fall to lower level from collapsing structure,カバー,
+2025065632,2025-06-12,Struck by running powered equipment,カバー,
+2025065683,2025-06-14,Struck by other falling object,カバー,
+2025065687,2025-06-14,Struck by running powered equipment,カバー,
+2025065752,2025-06-17,Caught or wedged between objects,カバー,
+2025065923,2025-06-21,Fall on same level,未対応,同じ高さでの転倒(滑り・つまずき)
+2025065930,2025-06-22,Exposure to electric arc,カバー,
+2025066052,2025-06-24,Struck by object dropped by person,対象外,
+2025066098,2025-06-25,Other fall to lower level,カバー,
+2025066167,2025-06-26,Nonroadway collision with other vehicle,カバー,
+2025076342,2025-07-01,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025076347,2025-07-01,Pedestrian struck by vehicle backing up,カバー,
+2025076493,2025-07-07,Other fall to lower level,カバー,
+2025076606,2025-07-09,Exposure to environmental heat outdoor,カバー,
+2025076652,2025-07-09,"Caught, entangled in running powered equipment",カバー,
+2025076660,2025-07-10,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025076681,2025-07-10,Bite or sting insects,対象外,
+2025076708,2025-07-11,Struck by other falling object,カバー,
+2025076790,2025-07-14,Struck by running powered equipment during maintenance,カバー,
+2025076893,2025-07-16,Struck by running powered equipment during maintenance,カバー,
+2025077233,2025-07-24,Caught or wedged between objects,カバー,
+2025077434,2025-07-29,Exposure to environmental heat outdoor,カバー,
+2025077566,2025-07-31,Nonroadway incident involving motorized vehicle,カバー,
+2025087677,2025-08-04,Fall on same level,未対応,同じ高さでの転倒(滑り・つまずき)
+2025087728,2025-08-05,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025087844,2025-08-08,Fall on same level,未対応,同じ高さでの転倒(滑り・つまずき)
+2025087877,2025-08-09,"Caught, entangled in running powered equipment",カバー,
+2025088061,2025-08-14,"Caught, entangled in running powered equipment",カバー,
+2025088115,2025-08-15,Vehicle or machinery fire,カバー,
+2025088137,2025-08-15,Other fall to lower level less than 6 feet,カバー,
+2025088169,2025-08-17,Struck by running powered equipment during maintenance,カバー,
+2025088272,2025-08-19,Struck by falling object,カバー,
+2025088363,2025-08-21,Caught or wedged between objects,カバー,
+2025088676,2025-08-29,Struck by other falling object,カバー,
+2025098746,2025-09-02,Exposure through intact tissue (acid),カバー,
+2025098857,2025-09-04,Contact with hot objects or substances,未対応,熱い液体・油によるやけど
+2025099012,2025-09-09,"Caught, entangled in running powered equipment",カバー,
+2025099053,2025-09-10,Other fall to lower level,カバー,
+2025099243,2025-09-16,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025099248,2025-09-16,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+2025099328,2025-09-18,Struck by other falling object,カバー,
+2025099513,2025-09-23,Overexertion while wielding tools,未対応,人力での運搬による腰などの負傷
+2025099517,2025-09-23,Struck by object tipping over,カバー,
+2025099534,2025-09-23,Other fall to lower level less than 6 feet,カバー,
+2025099630,2025-09-25,Event or exposure unspecified,対象外,
+2025099667,2025-09-26,Other fall to lower level 6 to 30 feet,カバー,
+2025099688,2025-09-27,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+20251010052,2025-10-07,Nonroadway vehicle overturn,カバー,
+20251010097,2025-10-08,Struck by dislodged or detached object,カバー,
+20251010122,2025-10-09,Other fall to lower level (tripped),未対応,同じ高さでの転倒(滑り・つまずき)
+20251010152,2025-10-10,Struck by running powered equipment during maintenance,カバー,
+20251010201,2025-10-12,"Caught, entangled in running powered equipment",カバー,
+20251010348,2025-10-16,Fall or jump from machine,カバー,
+20251010380,2025-10-17,Overexertion while materials moving by hand,未対応,人力での運搬による腰などの負傷
+20251010527,2025-10-22,"Caught, entangled in running powered equipment",カバー,
+20251010574,2025-10-23,Struck by running powered equipment,カバー,
+20251010633,2025-10-24,Exposure to electric arc,カバー,
+20251010837,2025-10-30,Caught or wedged between objects,カバー,
+20251110884,2025-11-01,Overexertion while materials moving by hand,未対応,人力での運搬による腰などの負傷
+20251111127,2025-11-08,Fall to lower level,カバー,
+20251118826,2025-11-10,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+20251111204,2025-11-11,Caught or wedged between objects,カバー,
+20251111231,2025-11-12,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+20251111246,2025-11-12,Fall on same level,未対応,同じ高さでの転倒(滑り・つまずき)
+20251111254,2025-11-12,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+20251111265,2025-11-12,"Caught, entangled in running powered equipment",カバー,
+20251111477,2025-11-18,Struck by discharged object or substance,カバー,
+20251111661,2025-11-24,Fall to lower level from collapsing structure,カバー,
+20251111709,2025-11-26,Pedestrian struck by vehicle backing up,カバー,
+20251111752,2025-11-28,Other fall to lower level less than 6 feet,カバー,
+20251111758,2025-11-29,Fall on same level due to slip or trip,未対応,同じ高さでの転倒(滑り・つまずき)
+20251212312,2025-12-14,Fall from skis,対象外,
+20251212475,2025-12-18,"Caught, entangled in running powered equipment",カバー,
+20251212488,2025-12-18,Struck by other falling object,カバー,
+20251212666,2025-12-28,Struck by running powered equipment during maintenance,カバー,

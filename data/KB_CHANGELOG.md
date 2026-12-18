@@ -2,6 +2,23 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (coverage records moved into the repository)
+
+- The author's coverage sheet ("処方箋 KB カバー率管理表") was the master of the coverage records,
+  apart from copies here that had fallen behind. Its sheets are now CSV files in `data/coverage/`
+  (risk map, 108 well-known incidents, 252 test case records, 12 random samples from seven
+  databases, alert-type shields, the search for tools). The sheet is frozen.
+- `tools/coverage_summary.mjs` works out every coverage number into `data/coverage/SUMMARY.md`;
+  a test fails if the summary falls behind the records.
+- Removed as copies: `data/REAL_CASE_COVERAGE.md` (73 incidents as of 2026-12-12; the current
+  108 are in `data/coverage/real_cases.csv`) and `data/aiid_sample_2026-12-07.json` (same IDs
+  and judgments as `data/coverage/samples/aiid_1.csv`).
+- Two lines of the sheet were not carried over: old regression pass rates of a run that checked
+  only the category and audience (162 of 165, 83 of 86).
+- `data/AIID_COVERAGE.md`: the sample was judged by an AI (Claude), not "by hand" by one person,
+  and the after-update figure re-judged the same incidents. Both now said.
+- New `docs/WHERE_THINGS_ARE.md`: each record, its master and how it is kept up to date.
+
 ## 2026-12-18 (list of source checks built from the knowledge base)
 
 - The list published earlier today had only 161 entries: it was made by hand on 2026-12-06

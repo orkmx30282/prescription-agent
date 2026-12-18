@@ -75,6 +75,13 @@ notes are partly checked. The other 725 are not checked yet. When a checked shie
 changes, the tool sets it back to "needs recheck", and a test fails if the list falls behind
 the knowledge base.
 
+## Coverage
+
+The coverage records (risk map, well-known incidents, random samples from seven public
+incident databases) are in `data/coverage/`. The numbers are worked out from them by
+`node tools/coverage_summary.mjs` into `data/coverage/SUMMARY.md`. Where each record is kept,
+and which copy is the master, is listed in `docs/WHERE_THINGS_ARE.md`.
+
 ## Tests
 
     node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json --check

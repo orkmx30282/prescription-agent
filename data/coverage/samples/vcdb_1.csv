@@ -1,0 +1,121 @@
+VCDBのID,発生年,VERISの行為,概要(VCDB、英語),判定,未対応の種類
+0126CA21-1F33-4091-A6C0-A280D76993DF,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+023DD26D-1743-4EE3-9ED5-F476F79B921F,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+04490A97-BE49-4880-A1BE-63069237ABD6,2013,hacking:Unknown,Anonymous publishes five encrypted files that purportedly contain clas,対象外,
+049C50C1-D7BA-46BE-A437-559AA848A5C1,2011,misuse:Privilege abuse,Secretary accessed almost 24K records over a five year period; some us,カバー,
+085c3b16-4552-40bc-95ad-1133d5dd9106,2020,error:Misconfiguration,"The personal information of more than one million students, mostly in",未対応,設定ミス・誤公開
+09c166ff-8463-4b0f-9ae3-1656cad890ba,2017,error:Loss,Travel notes of PM left on train,カバー,
+0DB3F0A1-FCDA-4468-AE7B-5090DD52BF0D,2013,"hacking:SQLi,Exploit vuln","Gaming company hacked via unknown methods, usernames, e-mails, and pas",カバー,
+0DF5FC98-ADDB-48BF-8104-D20188692336,2012,"hacking:Abuse of functionality,Brute force;malware:Backdoor,Adminware;social:Phishing",A single malicious email sent to workers at the South Carolina  Depart,カバー,
+101278F2-8031-49FC-ABF9-0918E861F9B9,2012,error:Loss,Those affected by the student loan privacy breach announced on Jan. 11,カバー,
+15F7F199-0CBB-4F3B-B4A0-3803A0C3C3FB,2012,error:Loss,Past 5 months of medical records that we sent to the patient never mad,未対応,郵送・宅配の誤配
+1B19DDC2-A883-423A-A9DC-486F19130EFE,2011,environmental:Humidity,Weather conditions cause data center to flood with moist air which con,カバー,
+1C35BCE7-23C7-464B-B6A9-995EE9964F8C,2013,error:Publishing error,Erroneous publication of PII on public website.,未対応,設定ミス・誤公開
+1CEE19F9-F5F6-4D59-B76F-92D55F290A40,2011,hacking:Unknown,,対象外,
+1EA619DF-3CD1-449A-8F42-2AF824719A13,2010,hacking:Unknown,Hackers gained unauthorized access to trading accounts of customers an,カバー,
+1F99A077-B1CF-43B7-B148-013264171636,2014,hacking:Unknown,Members of the hacktivist group RedHack have hacked the website of the,未対応,Webサイトの改ざん
+1e658ea9-ed1e-43b4-bde5-2da05551ee2a,2016,hacking:Unknown;malware:Capture app data,"Lengthy GameStop hack may have compromised customer credit cards, pers",カバー,
+20E31A11-D4DA-4430-9A4B-676458990BD7,2016,hacking:Unknown,web server had been compromised exposing PII,カバー,
+2166926F-6009-45D6-9611-957FF20BB3D5,2012,error:Loss,,対象外,
+225076E4-22B3-4587-AFA6-F5AAB526BB23,2013,hacking:Unknown,A server breach or other incident related to credit cards may have aff,カバー,
+27CC6B1C-C0AF-4014-BF19-054BF440C434,2011,misuse:Privilege abuse,University Medical Center in Tucson fired three employees for snooping,未対応,内部者の興味本位の閲覧
+2CE5D9F3-4B12-43BD-9C6A-6E31D0056F5C,2013,misuse:Privilege abuse,The Department of Health Care Policy and Financing announced today tha,カバー,
+2D7C5D0F-65A5-4831-9DE2-740ACA6B9330,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+2D8DA244-64F9-4B6F-B7A5-7A5DB77656DB,2012,error:Loss,A hospital lost a filing cabinet containing vulnerable patients confid,カバー,
+2DE823A6-FC65-4328-8ADD-CF91281E0D49,2012,"hacking:SQLi,Exploit vuln",Web site was hacked and despite using industry standard encryption t,カバー,
+2b1a85ba-3638-42ec-babe-e51e4154623d,2017,physical:Theft,Patients’ personal therapy records were stolen from the car of a membe,カバー,
+316EEA1D-E1B4-4A55-87A5-305AE93DB584,2013,misuse:Privilege abuse,"On or about September 16, 2013, a RailWorks corporate employee separat",カバー,
+36AC1990-6633-481D-BC83-36A823500AD0,2008,misuse:Data mishandling,Janesville Pharmacist Charged with Health Care Fraud & Identity Theft,対象外,
+381b711c-17d8-45f4-98b9-c8878c988d64,2016,malware:Ransomware,Wood Specialties Company a small business in Wisconsin fell victim to,カバー,
+3EA16CF9-45E2-4A1E-96A4-BC48FFA87018,2014,misuse:Privilege abuse,Public furor erupted in July after it was revealed that workers at the,対象外,
+3F099EF4-7EB4-4D1A-A07D-6FF5A1CB0F69,2013,error:Unknown,Some type of vulnerability or error (going with error) exposed 3 milli,未対応,設定ミス・誤公開
+405A5CCF-0D80-450B-A28F-0EFD6DD2623E,2010,error:Misdelivery,A patient was admitted on 6/29/10 from the ER to SICU. At approximatel,対象外,
+443C22C7-6AAD-4EF9-A631-552FD6B1779B,2010,"hacking:Unknown;malware:Disable controls,Backdoor;social:Phishing",external actor uses spearphishing to entice a user to click a link and,カバー,
+4817272B-136A-4992-A533-D46D66A573CB,2014,misuse:Privilege abuse,"About 2,400 patients of University of Massachusetts Memorial Medical C",カバー,
+48D172C9-7B85-4F18-A411-5ABA8E6AE8A3,2026,"misuse:Privilege abuse,Data mishandling","NSW Police were told on July 22, 2026 that a Northern Sydney Local Hea",カバー,
+4902e01e-6a09-40b3-abe1-c53bda6ce3e1,2017,malware:Adware;social:Scam,Latvian man indicted for scareware hacking scheme on Minneapolis Sta,未対応,Webサイトの改ざん
+4C308866-625F-433E-AD03-7563C4298FF3,2014,physical:Theft,Stolen laptop,カバー,
+4CF4894F-7ED5-40BE-B3A7-F0CA6C95400C,2013,error:Gaffe,A nurse disclosed a Veterans symptoms in the lobby around other Vetera,対象外,
+4D30B911-D73B-4ECE-ABAC-BA4B9810AACC,2013,error:Publishing error,A flaw in Coinbase's systems cause the information of some merchants t,未対応,設定ミス・誤公開
+4F151AEB-3F3C-4913-897D-128B632FEF33,2007,unknown:,The Houston Chronicle is reporting that sources say that at least one,対象外,
+51D09252-4375-4705-BFEC-DA55AE9FF782,2013,physical:Theft,A burglar swiped a laptop and hard drive containing sensitive medical,カバー,
+5298503b-7490-41d3-8763-ea4d5075152c,2018,physical:Skimmer,A skimming device was found on on a Bank of Guam automated teller mach,未対応,ATMのスキマー
+53BC4282-98C5-4655-B806-568677EBBC22,2009,misuse:Privilege abuse,Insider viewed medical records of patients not under her care.,未対応,内部者の興味本位の閲覧
+53E07328-6A11-418A-9077-8EA3787FFF42,2013,error:Disposal error,company in kansas disposed of box of customer/employee records in a du,未対応,書類・機器の廃棄
+541ED68A-14F6-47E7-81AB-7B02E0CB9A44,2026,hacking:Unknown;malware:Ransomware,"A hacker accessed files on the network of Rocky Mountain Care, a Utah",カバー,
+5447F473-1FE3-4095-B721-8C5E90994B91,2014,hacking:Use of stolen creds,Threat actors logged into front-end area of ticket selling website a,カバー,
+552d2c89-188f-431e-8449-d600eea377c1,2021,hacking:Unknown,Over two million Airtel numbers along with users details like the addr,カバー,
+558C6B5D-71F4-45C4-A333-BDAB757C7610,2013,hacking:Unknown,Hackers of the Turkish Ajan collective have breached the official webs,未対応,Webサイトの改ざん
+58782940-5E96-4CE2-BAD6-A5F41BEA655B,2010,unknown:,,対象外,
+59CD581F-F358-4FDA-9CDF-E7CEE3F99FA5,2015,malware:Unknown,Ecommerce site for clothing retailer suffered malware infection,カバー,
+59EAACB3-BB07-4182-AF65-9184093DA166,2013,hacking:Unknown,Hackers accessed Beachbody's Powder Blue website. Beachbody learned of,カバー,
+5A422BE2-302E-4F70-A983-51535BB9D283,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+5C2CD056-C000-445E-8401-50ED8D6B5162,2026,"hacking:Use of stolen creds,Backdoor;malware:Backdoor or C2,Backdoor;social:Phishing","On June 5, 2026 a Humanity Protocol director opened a phishing email i",カバー,
+5C3A08BE-EF75-4011-8150-B0B02C2ED9BA,2014,hacking:Unknown,StumbleUpon has locked out an unknown number of app users following de,カバー,
+5C5D8C14-9751-4EA9-90F6-2F89A71A4B73,2010,physical:Theft,,対象外,
+5D06A24B-DAB5-4239-8288-6B9E8F0547B5,2014,unknown:,The official site for Angry Birds was defaced in response to allegatio,未対応,Webサイトの改ざん
+5DC7F44C-B350-4578-8948-86974D1C5028,2014,unknown:,Users visiting the NBC.com website were exposed to malicious iframe at,未対応,Webサイトの改ざん
+5E579462-4A1F-47D5-B554-AD0EA1E2C27E,2015,physical:Theft,two computers were stolen from the Registrar's office,カバー,
+5c3425b3-e0a6-45bd-92d1-d5bb6f200e4e,2019,physical:Theft,The Northwest Territories is facing a lawsuit over a stolen laptop con,カバー,
+5ff35145-fbd9-4f09-91ee-72a0337777ea,2020,error:Misdelivery,13000 letters were mailed to the wrong people from Welsh NHS,未対応,郵送・宅配の誤配
+62049047-3B23-47F0-A876-826DA8ECF70D,2014,hacking:Unknown;malware:Destroy data,Unknown hacker used unknown attack to gain access to Sony Pictures. Re,カバー,
+628E0961-367B-4801-8204-760828E1BFCC,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+63865538-F4CB-4745-B174-B84760FEA872,2010,error:Misdelivery,Veteran A requested that a copy of his medical records be sent to an a,未対応,郵送・宅配の誤配
+654D977D-3D6E-4273-8AC3-6E1F9F9C63E1,2012,"hacking:Unknown,Abuse of functionality",Online retailer payment application breached and payment card informat,カバー,
+68EF076E-8D78-4A60-A398-86C38F4046C5,2014,hacking:Unknown,not much informtaion is available. Writer sys 'somebody snuck in throu,カバー,
+692DEEBA-F5CD-414E-B516-1ED7ABFB29C3,2012,hacking:Unknown,The hacktivist group Anonymous now has a Chinese branch. An Anonymous,対象外,
+6BF90744-70E0-4B09-A93E-BF87F70AEAA1,2016,error:Misdelivery,outsourced courier company delivers wrong PHI,未対応,郵送・宅配の誤配
+6C0DFEEA-CEAD-4B6D-B537-D79D3F329E6D,2005,misuse:Privilege abuse,"In 2005, the NSA OIG was notified that, on the subject's first day of",未対応,内部者の興味本位の閲覧
+6C6DCD1A-C5A6-44F6-97CC-4887EB254A62,2011,error:Disposal error,,未対応,書類・機器の廃棄
+6E2065F8-0D5A-4B07-859E-45A9C98EFC2D,2013,"hacking:Unknown,Use of stolen creds","Core Technology Services, the information technology arm of the North",カバー,
+6F2F1205-340C-4E87-B1A2-BCFDCE9B03CB,2016,misuse:Knowledge abuse;social:Bribery,nuclear espionage to China,対象外,
+6b5dac65-181b-4cd7-9086-44b6d2ed1571,2015,hacking:Unknown,Website hack - no details provided,カバー,
+703E6593-E90B-4811-BA22-FBBB884706EA,2010,unknown:,,対象外,
+72a96d40-a86d-458d-b0e7-a1a03ce726c1,2017,misuse:Privilege abuse,Woman steals patient data to use for student financial aid fraud.,カバー,
+731A0781-5F3B-4130-8D64-FFDEE8B40C75,2014,error:Misdelivery,Veteran A contacted the Medical Center to inform them that she receive,未対応,郵送・宅配の誤配
+7474B96E-93C8-4883-B224-B88BABC22792,2010,error:Misdelivery,Veteran A received Veteran B's prescription packet as the wrong Vetera,未対応,郵送・宅配の誤配
+76C7E106-AD62-4961-AC7F-AAFFDFEEFC00,2016,hacking:Use of stolen creds;malware:Unknown;social:Phishing,phising email lands PII,カバー,
+78998712-160B-497C-8883-3EB94755BAF8,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+79C40EB2-4AA2-4838-BA43-1AF31B3BD3E8,2012,hacking:Unknown,usernames and encrypted pw dumped on pastebin. PHP vulnerability likel,カバー,
+7A1BD0C5-04A7-43E1-99D9-35A20C16991E,2011,misuse:Privilege abuse,A payroll employee intentionally added an unauthorized person to post,カバー,
+7C4A1BFF-D336-48A6-9625-ABEDF4D3D34A,2013,physical:Theft,Laptop with medical records of patients stolen from an employee.,カバー,
+7EB6376D-C095-418B-A682-B61457720E7E,2016,"physical:Tampering,Disabled controls",A skimming device complete with a camera that record users putting in,未対応,ATMのスキマー
+7FF954CB-E3A6-46FD-B445-34E404CF74F1,2026,hacking:Unknown;social:Extortion,"In January 2026 the Everest ransomware gang listed ASRock Rack, the en",カバー,
+7b33520d-d682-4644-98c3-55e40c3e3743,2018,"hacking:Other,Exploit vuln",A malicious party hacked into the Virginia Department of Environment,未対応,Webサイトの改ざん
+7f2db7b6-b3b7-4779-8ffd-33f870a7a568,2018,social:Phishing,One of Iowa’s main hospital and clinic systems has notified about 1.4,カバー,
+807C10AB-AE06-4857-979D-BD9B34FAE596,2012,hacking:Unknown,Hacker compromised Adult Insider Network posted encrypted authenticati,カバー,
+820DF2AE-E4B2-4DD1-8149-14EF465E0865,2016,misuse:Privilege abuse,the American College of Education (ACE) in Indiana fired IT administra,カバー,
+8222e8a3-0f96-4709-86cf-1ec50b67fb62,2020,hacking:Unknown;malware:Ransomware,Cyber criminals have used the Maze ransomware that can be used to atta,カバー,
+851C128A-8F83-4577-B00A-8C34225E39FB,2014,physical:Theft,A Groveland City vehicle was broken into while unlocked in a city mana,カバー,
+859D9E74-0C0A-4911-99D0-150A707DE26A,2016,social:Phishing,spoofed email causes transfer of 40 million Euros,カバー,
+8C1471E0-877C-413B-BD84-40D4B2D6B780,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+8DD5345A-323F-4EAE-9F33-49BFE62CD1EE,2013,"misuse:Knowledge abuse,Data mishandling",Patients who had X-rays at Raleigh Orthopaedic Clinic before 2008 are,未対応,書類・機器の廃棄
+9025A0C4-FE2A-47F3-84FA-CDED3CA37EE9,2016,error:Malfunction,Let's Encrypt accidentally disclosed the email addresses of several th,未対応,設定ミス・誤公開
+91F6D9DB-70F8-44D0-9CBE-93FC931F6D07,2024,hacking:Unknown,"Northwestern Community Services Board, a provider of behavioral health",カバー,
+92eaf404-175e-47ba-b78f-3b6a7c2692c7,2017,misuse:Data mishandling,Dr. mishandled data by sending to colleagues against policy,カバー,
+96935139-5B04-44FA-907F-158D81BB8BD0,2013,hacking:Unknown,"Syrian Electronic Army defaced marines.com, the official website of th",未対応,Webサイトの改ざん
+96B5401B-E681-41D3-B6DD-EAFD4993A695,2015,misuse:Knowledge abuse,Cosmetic surgeon used before and after photos of woman's cosmetic surg,対象外,
+9BB7EDFC-50BD-4419-9D32-733F8DBCFDC8,2013,error:Malfunction,Issue with core routers caused major network outage for Century Link.,カバー,
+9DBB0D82-3056-4158-B423-21373C513322,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+A1DD9FC8-8DAD-41A6-BE3C-01E55EC33FE6,2014,error:Misdelivery,The latest issue of Banner Healths Smart &Healthy Magazine arrived to,未対応,設定ミス・誤公開
+AC030EB7-36E1-4962-8D84-A1203A9AA06A,2010,error:Publishing error,A Minneapolis PC technician reported finding an .xps document saved to,対象外,
+ACC8472A-48C5-4672-B01A-F7C9FB5F1B55,2013,hacking:Unknown,hacker using the handle Game Over has leaked data that comes from a we,カバー,
+AD413D9B-CFCD-4CC3-B50C-FC6AC795A8E8,2011,misuse:Privilege abuse,A service chief reported that employees have been accessing the electr,未対応,内部者の興味本位の閲覧
+AE98C5E9-DA17-45FB-A231-559CEB223AD3,2013,error:Publishing error,Users who registered on healthcare.gov received a downloadable confirm,未対応,設定ミス・誤公開
+AEB633F4-521F-4232-9CF0-6FA976FFE256,2023,"hacking:Exploit vuln,Backdoor;malware:Backdoor,Backdoor or C2",MOVEit vulnerability exploited.  Data stolen.,カバー,
+AF3BEE5E-7FF8-4C93-B703-EF9E8C9AE142,2013,"physical:Tampering,Disabled controls",Police say they retrieved a skimming device from the Royal Bank of Sco,未対応,ATMのスキマー
+B20EFBC7-4930-4C33-88E4-9CC820699D5F,2013,error:Misdelivery,a MNsure (Minnesota health exchange) employee accidentally sent an ema,カバー,
+B354D520-F5C3-4D4D-A3C8-AC620C88DDB9,2025,error:Publishing error,"In November 2025 the City of Daytona Beach, Florida published a new we",未対応,設定ミス・誤公開
+B658D29E-E064-411B-94B6-08CF0115C874,2013,hacking:Unknown,Hacker Maxney of the Turkish Ajan Hacker Group recently breached and d,未対応,Webサイトの改ざん
+B669718F-62A0-11E3-9156-14109FCE954D,2013,error:Gaffe,A domiciliary patient filed a complaint that staff is releasing patien,対象外,
+B66AA36B-62A0-11E3-99D0-14109FCE954D,2013,physical:Theft,A patient snatched a provider's appointment book from the provider's d,対象外,
+B66B0423-62A0-11E3-A840-14109FCE954D,2013,error:Misdelivery,A Primary Care Nurse put a podiatry appointment list containing 22 Vet,対象外,
+B96F0A1A-B74D-481C-8858-CEB8E423A14F,2005,misuse:Knowledge abuse,"Coventry Health Care, Inc. (Coventry) has agreed to pay the United Sta",対象外,
+BABBCB22-BF69-4682-8FA2-48B86687F6DB,2015,error:Publishing error,WorkSafeNB has sent out more than three thousand letters of apology ov,未対応,設定ミス・誤公開
+BBA27971-8390-48F1-86B4-59F9F28F129A,2013,hacking:Unknown,Employee PII and banking information breached from assisted living cor,カバー,
+C1530609-1C72-4B02-AE48-A3D6F39E4CA7,2016,"hacking:Forced browsing,Exploit vuln",Website designed to allow customers to view 3D ultrasounds made all fi,未対応,設定ミス・誤公開
+C31F2F1A-B972-42A7-93DD-C6185351A510,2026,hacking:Use of stolen creds,"SportsMed Physical Therapy, with clinics in New Jersey and Connecticut",カバー,
+C4B722EE-E8E1-4E6D-B985-7D57DCA35CB4,2026,hacking:Unknown,"Ascent Global Logistics, a Michigan shipping and logistics company, di",カバー,
+C86BCB75-B132-4219-9163-4042FB9017E8,2016,misuse:Privilege abuse,ooked up customer information without a business reason,未対応,内部者の興味本位の閲覧
+C9662993-D156-4229-A2A5-F72874B4E9EF,2013,misuse:Privilege abuse,A partner agency had an employee misuse access to CNA customer data to,カバー,
+C9EDDE18-32CA-4181-B29D-B672A405ECA9,2014,error:Publishing error,The social security numbers of all Danes on the so-called Robinson Li,未対応,設定ミス・誤公開
