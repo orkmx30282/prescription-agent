@@ -117,3 +117,23 @@ test("an AI draft without types, without the STOP Rule wording or with recovery 
   assert.match(found, /"GPS collar" at Gate C cuts off the worst case/);
   assert.match(found, /"Lost-pet alerts" in a worst case is not a recovery shield/);
 });
+
+test("an AI draft with a shield twice, insurance left at the final gate or a lettered situation is found", () => {
+  // From the live run of 2026-12-18 (fruit trees and houseplants).
+  const insurance = { type: "recovery", name: "Crop insurance", summary: "The lost harvest is paid for.", new: true };
+  const map = { category: "unregistered", audience: "individual", subject: "You", protect: "your fruit harvest", start_threat: "A: birds visit the garden",
+    stop_rule: "The activity of birds (cannot be controlled)",
+    threats: [
+      { id: "Gate A", description: "birds visit the garden", is_final: false, next_threats: ["Gate B"], shields: [] },
+      { id: "Gate B", description: "birds reach the fruit", is_final: false, next_threats: ["Gate C"], shields: [{ type: "defense", name: "Netting", summary: "Birds cannot reach the fruit, which breaks the chain to Gate C.", new: true }] },
+      { id: "Gate C", description: "birds strip the fruit", is_final: true, next_threats: [], shields: [insurance] },
+    ],
+    worst_cases: [{ description: "birds strip the fruit (via Gate C)", shields: [insurance, { ...insurance }] }] };
+  const found = MapQuality.problems(map).join("\n");
+  assert.match(found, /"Crop insurance" at Gate C is a recovery shield/);
+  assert.match(found, /"Crop insurance" appears twice in a worst case/);
+  assert.match(found, /starting situation begins with a gate's letter/);
+  // The page's own tidying mends all three.
+  const tidy = R.tidyDraft(R.fixSubject(map));
+  assert.deepEqual(MapQuality.problems(tidy), []);
+});

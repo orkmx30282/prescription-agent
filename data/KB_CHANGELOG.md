@@ -2,6 +2,25 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (drafts: one worst case per outcome, recovery after the harm, finish the turn)
+
+- Live run with Gemma 4 31B, 11 cases (4-3 and u-1 to u-10): 8 of 11 passed. 4-3 showed one worst
+  case twice (once with "(via Gate D)"); u-2 had a shield whose words named no type ("Soft landing
+  surfaces"); u-7 ended with "I will draft a custom map" and drew nothing. Passed cases also left
+  insurance at the final gate (u-2, u-3, u-8, u-9, u-10), listed crop insurance twice (u-10) and
+  began the situation with "A:" (u-4); the quality check did not look for these.
+- tidyDraft: a recovery shield at a final gate goes to that gate's worst case; worst cases with the
+  same words become one, with the shields of both; a shield name appears once in each worst case.
+- inferType: soft, cushion, absorb and padding mark defense; a shield that only says it breaks the
+  chain to a gate is defense (inferred).
+- fixSubject: "A:" at the start of the situation is taken off, as "Gate A:" already was.
+- runtime/runner.js: a front-agent reply that says it will draw, with no tool call, is asked once
+  to draw in the same turn. A reply that declines promises nothing and ends as before.
+- Coordinator: "Never end saying you will draw; draw it now." (the three-attempts line shortened to
+  stay within 16,000 characters a call).
+- map_quality: also finds a recovery shield left at a final gate, a shield twice in one gate or
+  worst case, and a situation that begins with a gate's letter.
+
 ## 2026-12-18 (drafts: shield types inferred and marked; lists joined by "or")
 
 - Live run with Gemma 4 31B (u-1, u-2, 4-3): even when told and sent back, the model gives no

@@ -576,6 +576,10 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
     // A smaller model sometimes ends a turn with no tool call and no words at all, so the visitor
     // sees nothing. The front agent is asked once to finish instead.
     let emptyNudged = false;
+    // It may also end by saying it will draw ("I will draft a custom map"), then call nothing.
+    // It is asked once to do it in this turn; a reply that declines promises nothing, so it ends.
+    let promiseNudged = false;
+    const PROMISE = /\b(?:I will|I'll|let me|I am going to|I'm going to)\s+(?:now\s+)?(?:draft|draw|create|make|build|prepare)\b/i;
     for (let step = 0; step < maxSteps; step++) {
       if (isTopFrontMan) {
         applyPendingSteering(ctx.turnControl, (text) => messages.push({ role: "user", content: text }));
@@ -596,6 +600,12 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
         if (isTopFrontMan && !emptyNudged && !String(res.content || "").trim() && step + 1 < maxSteps) {
           emptyNudged = true;
           messages.push({ role: "user", content: "Your last reply was empty. Finish the task now: call the tools you need and draw the prescription, or tell the visitor in two short lines why you cannot." });
+          continue;
+        }
+        if (isTopFrontMan && !promiseNudged && PROMISE.test(String(res.content || "")) && step + 1 < maxSteps) {
+          promiseNudged = true;
+          messages.push({ role: "assistant", content: res.content });
+          messages.push({ role: "user", content: "You said you would draw it. Do it now in this turn: call the tools and draw the prescription." });
           continue;
         }
         finalText = res.content;

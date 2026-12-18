@@ -795,6 +795,32 @@ async function testWholeTurnWithReviewer() {
 
 test("a whole turn for an unregistered worry: read, review with axiom_reviewer, then draw", testWholeTurnWithReviewer);
 
+test("a reply that says it will draw, with no tool call, is asked once to draw now; a refusal is not", async () => {
+  const loaded = await AgentifiedSiteTest.load();
+  const registry = await AgentifiedSiteTest.registry();
+  // From a live run: the noise worry ended with "I will draft a custom map" and nothing drawn.
+  const model = new ScriptedModel([
+    { tool: "website_list_categories", arguments: {} },
+    { text: "Your worry is not registered. However, I will draft a custom map based on the general principles." },
+    { tool: "website_draw_prescription", arguments: CHOICE },
+    { text: "The prescription is drawn above." },
+  ]);
+  const ctx = AgentifiedSiteTest.context(loaded, registry, model, AgentifiedSiteTest.approve);
+  const result = await runAgent(ctx, ctx.frontMan, "My neighbour plays loud music late at night.", null, []);
+  assert.equal(model.calls.length, 4);
+  assert.match(JSON.stringify(model.calls[2].messages.at(-1)), /You said you would draw it/);
+  assert.match(result.text, /drawn above/);
+  // A reply that declines (a person's own illness) promises nothing, so the turn ends there.
+  const declined = new ScriptedModel([
+    { tool: "website_list_categories", arguments: {} },
+    { text: "Knee pain is a medical question, so please ask a doctor or pharmacist." },
+  ]);
+  const ctx2 = AgentifiedSiteTest.context(loaded, registry, declined, AgentifiedSiteTest.approve);
+  const answer = await runAgent(ctx2, ctx2.frontMan, "My knee hurts when I walk.", null, []);
+  assert.equal(declined.calls.length, 2);
+  assert.match(answer.text, /doctor/);
+});
+
 test("after three refused drafts the site tells the agent to stop", async () => {
   const { App } = await import("../js/app.js");
   const bad = MapFixtures.asUnregistered(MapFixtures.phoneScam());
@@ -881,7 +907,7 @@ test("a draft whose shields have no type is asked about once, then drawn with th
     const map = untyped();
     map.threats.forEach((gate) => (gate.shields || []).forEach((shield, index) => {
       shield.name = `${gate.id} plan ${index + 1}`;
-      shield.summary = shield.summary.replace(/^.*?(which breaks the chain to .*)$/, "It is set up once, $1");
+      shield.summary = "It is set up once.";
     }));
     return map;
   };
@@ -893,6 +919,17 @@ test("a draft whose shields have no type is asked about once, then drawn with th
   const second = App.page.showPrescription(bare());
   assert.equal(second.ok, true, second.reason);
   assert.match(App.asText(App.page.prescription), /\[Type not given\]/);
+  // A shield that only says it breaks the chain to a gate stops the threat there: defense, inferred.
+  App.page.refused = 0;
+  const chain = untyped();
+  chain.threats.forEach((gate) => (gate.shields || []).forEach((shield, index) => {
+    shield.name = `${gate.id} plan ${index + 1}`;
+    shield.summary = shield.summary.replace(/^.*?(which breaks the chain to .*)$/, "It is set up once, $1");
+  }));
+  const fourth = App.page.showPrescription(chain);
+  assert.equal(fourth.ok, true, fourth.reason);
+  assert.equal(App.page.refused, 0);
+  assert.match(App.asText(App.page.prescription), /\[Defense, inferred\]/);
   // Words that name a type: the type is inferred and shown as inferred, with no refusal.
   App.page.refused = 0;
   const inferred = App.page.showPrescription(untyped());

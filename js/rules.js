@@ -766,7 +766,7 @@ export class PrescriptionRules {
     }
     // "Gate A: your home is chosen" in the starting situation repeats the gate's label: keep the words.
     if (typeof copy.start_threat === "string") {
-      copy.start_threat = copy.start_threat.replace(/^Gate\s+[A-Z][0-9]*\s*[:：]\s*/i, "");
+      copy.start_threat = copy.start_threat.replace(/^\s*(?:[Gg]ate\s+)?[A-Z][0-9]*\s*[:：]\s*/, "");
     }
     // An empty root cause or starting situation of a registered worry is the knowledge base's own.
     const structure = KB.categories[copy.category]?.structure;
@@ -1441,10 +1441,11 @@ export class PrescriptionRules {
     const kinds = [
       ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w*|backup\w*|reunit\w*|microchip\w*|claim\w*)\b/],
       ["detection", /\b(alert\w*|alarm\w*|notif\w*|detect\w*|monitor\w*|sensor\w*|track\w*|gps|camera\w*|warn\w*)\b/],
-      ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*)\b/],
+      ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*|soft\w*|cushion\w*|absorb\w*|padd\w*|mat|mats)\b/],
       ["deterrence", /\b(prevent\w*|keep\w*|stop\w*|block\w*|filter\w*|limit\w*|avoid\w*|reduc\w*|calm\w*|sooth\w*|silenc\w*|cancel\w*|muffl\w*|deter\w*|discourag\w*|repel\w*|control\w*|regulat\w*|humidif\w*|automatic\w*)\b/],
     ];
-    return kinds.find(([, pattern]) => pattern.test(words))?.[0] || "";
+    // A shield that says only that it breaks the chain to a gate stops the threat there: defense.
+    return kinds.find(([, pattern]) => pattern.test(words))?.[0] || (/\bbreaks? the chain\b/.test(words) ? "defense" : "");
   }
 
   /**
@@ -1620,6 +1621,53 @@ export class PrescriptionRules {
           shield.type = inferred;
           shield.inferred = true;
         }
+      }
+    }
+    // A recovery shield at a final gate (insurance, a replacement) works after the harm: it belongs
+    // to that gate's worst case, found by its "(via ...)" or its words, or made from the gate.
+    const plain = (text) => words(String(text || "").replace(/\s*\(via [^)]*\)\s*$/i, ""));
+    const worstOf = (gate) => copy.worst_cases.find((item) => String(item?.description || "").includes(`(via ${gate.id})`))
+      || copy.worst_cases.find((item) => plain(item?.description) && plain(item?.description) === plain(gate.description))
+      || (copy.worst_cases.length === 1 && gates.filter((item) => item.is_final).length === 1 ? copy.worst_cases[0] : null);
+    for (const gate of gates.filter((item) => item.is_final && Array.isArray(item.shields))) {
+      const recovery = gate.shields.filter((shield) => shield?.type === "recovery");
+      if (!recovery.length) {
+        continue;
+      }
+      let worst = worstOf(gate);
+      if (!worst) {
+        worst = { description: `${gate.description} (via ${gate.id})`, shields: [] };
+        copy.worst_cases.push(worst);
+      }
+      gate.shields = gate.shields.filter((shield) => !recovery.includes(shield));
+      worst.shields = (Array.isArray(worst.shields) ? worst.shields : []).concat(recovery);
+    }
+    // Worst cases with the same words are one worst case: keep the first, with the shields of both.
+    const merged = [];
+    for (const item of copy.worst_cases) {
+      const same = item && merged.find((other) => plain(other?.description) && plain(other.description) === plain(item.description));
+      if (same) {
+        same.shields = (Array.isArray(same.shields) ? same.shields : []).concat(Array.isArray(item.shields) ? item.shields : []);
+        if (!/\(via /.test(String(same.description || "")) && /\(via /.test(String(item.description || ""))) {
+          same.description = item.description;
+        }
+      } else {
+        merged.push(item);
+      }
+    }
+    copy.worst_cases = merged;
+    // One shield name once in each worst case: the model often writes the same insurance twice.
+    for (const item of copy.worst_cases) {
+      if (Array.isArray(item?.shields)) {
+        const seen = new Set();
+        item.shields = item.shields.filter((shield) => {
+          const key = PrescriptionRules.nameKey(shield?.name);
+          if (key && seen.has(key)) {
+            return false;
+          }
+          seen.add(key);
+          return true;
+        });
       }
     }
     // "Breaks the chain to Gate C" at Gate C itself belongs at the gate before it.
