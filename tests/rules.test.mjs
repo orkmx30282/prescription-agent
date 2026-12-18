@@ -1013,3 +1013,30 @@ test("tidyDraft moves a shield that names its own gate to the gate before it", (
   const tidy = PrescriptionRules.tidyDraft(map);
   assert.deepEqual(tidy.threats.map((gate) => gate.shields.length), [1, 0]);
 });
+
+test("tidyDraft says the root cause cannot be controlled and moves worst-case shields out of a final gate", () => {
+  // From a live run: a lost-dog draft put recovery shields at its final gate and left out
+  // "(cannot be controlled)" and every shield type.
+  const gps = { name: "A GPS tracker for dogs", summary: "The dog is tracked in real time, which breaks the chain to the worst case.", new: true };
+  const harness = { name: "A secure, escape-proof indoor area", summary: "The dog cannot escape, which breaks the chain to Gate C.", new: true };
+  const map = { category: "unregistered", stop_rule: "The existence of loud fireworks.", worst_cases: [{ description: "your dog runs away from home and is never found", shields: [{ name: "Local lost-pet alerts", summary: "More people search.", new: true }] }], threats: [
+    { id: "Gate A", description: "your dog panics", next_threats: ["Gate B"], is_final: false, shields: [] },
+    { id: "Gate B", description: "your dog breaks free", next_threats: ["Gate C"], is_final: false, shields: [harness] },
+    { id: "Gate C", description: "your dog runs away", next_threats: [], is_final: true, shields: [gps] },
+  ] };
+  const tidy = PrescriptionRules.tidyDraft(map);
+  assert.equal(tidy.stop_rule, "The existence of loud fireworks (cannot be controlled)");
+  assert.deepEqual(tidy.threats.find((gate) => gate.id === "Gate C").shields, []);
+  assert.deepEqual(tidy.worst_cases[0].shields.map((shield) => [shield.name, shield.type]), [["Local lost-pet alerts", "recovery"], ["A GPS tracker for dogs", "recovery"]]);
+  // The gate shield with no type is not guessed: the check sends it back to the agent.
+  const problems = PrescriptionRules.check({ ...tidy, audience: "individual", subject: "You", protect: "your dog", start_threat: "your dog panics" }).problems;
+  assert.ok(problems.some((line) => /"A secure, escape-proof indoor area" at Gate B has no type/.test(line)), problems.join("\n"));
+});
+
+test("tidyDraft leaves a root cause that already says it cannot be controlled", () => {
+  const map = { category: "unregistered", stop_rule: "Scam networks (cannot be controlled)", worst_cases: [], threats: [
+    { id: "Gate A", description: "a", next_threats: ["Gate B"], is_final: false, shields: [] },
+    { id: "Gate B", description: "b", next_threats: [], is_final: true, shields: [] },
+  ] };
+  assert.equal(PrescriptionRules.tidyDraft(map).stop_rule, "Scam networks (cannot be controlled)");
+});

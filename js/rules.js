@@ -1529,6 +1529,43 @@ export class PrescriptionRules {
     for (const gate of gates) {
       gate.is_final = gate.next_threats.length === 0;
     }
+    // The root cause is the STOP Rule: say, as the knowledge base does, that it cannot be controlled.
+    if (typeof copy.stop_rule === "string" && copy.stop_rule.trim() && !/cannot be controlled/i.test(copy.stop_rule)) {
+      copy.stop_rule = `${copy.stop_rule.trim().replace(/[.\s]+$/, "")} (cannot be controlled)`;
+    }
+    // A shield at a final gate that says it cuts off the worst case is a recovery shield of that worst case.
+    if (!Array.isArray(copy.worst_cases)) {
+      copy.worst_cases = [];
+    }
+    for (const gate of gates.filter((item) => item.is_final && Array.isArray(item.shields))) {
+      const later = gate.shields.filter((shield) => /\bworst case\b/i.test(String(shield?.summary || ""))
+        && !/breaks the chain to Gate [A-Z]/.test(String(shield?.summary || "")));
+      if (!later.length) {
+        continue;
+      }
+      let worst = copy.worst_cases.find((item) => String(item?.description || "").includes(`(via ${gate.id})`))
+        || (copy.worst_cases.length === 1 ? copy.worst_cases[0] : null);
+      if (!worst) {
+        worst = { description: `${gate.description} (via ${gate.id})`, shields: [] };
+        copy.worst_cases.push(worst);
+      }
+      gate.shields = gate.shields.filter((shield) => !later.includes(shield));
+      worst.shields = (Array.isArray(worst.shields) ? worst.shields : []).concat(later.map((shield) => ({ ...shield, type: shield.type || "recovery" })));
+    }
+    // A catalogue shield takes the catalogue's type, and a worst case's shield is a recovery shield.
+    for (const shield of gates.flatMap((gate) => gate.shields || [])) {
+      const listed = shield && !shield.type ? CATALOGUE.shields.find((item) => item.name === shield.name) : null;
+      if (listed?.type) {
+        shield.type = listed.type;
+      }
+    }
+    for (const worst of copy.worst_cases) {
+      for (const shield of Array.isArray(worst?.shields) ? worst.shields : []) {
+        if (shield && typeof shield === "object" && !shield.type) {
+          shield.type = CATALOGUE.shields.find((item) => item.name === shield.name)?.type || "recovery";
+        }
+      }
+    }
     // "Breaks the chain to Gate C" at Gate C itself belongs at the gate before it.
     for (const gate of gates) {
       const parent = gates.find((other) => other.next_threats.includes(gate.id));
@@ -1705,6 +1742,13 @@ export class PrescriptionRules {
       }
     });
     if (map?.category === PrescriptionRules.UNREGISTERED) {
+      for (const gate of gates) {
+        for (const shield of gate.shields || []) {
+          if (!PrescriptionRules.SHIELD_TYPES.includes(shield?.type)) {
+            problems.push(`"${String(shield?.name || "").slice(0, 60)}" at ${gate.id} has no type. Give every shield one type of the method: deterrence, defense, detection or recovery.`);
+          }
+        }
+      }
       const order = (id) => {
         const found = /^Gate ([A-Z])/.exec(id);
         return found ? found[1].charCodeAt(0) : 0;

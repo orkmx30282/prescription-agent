@@ -2,6 +2,19 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (drafts: shield types, worst-case shields, STOP Rule wording; busy free model)
+
+- Found by the author on the live site: the lost-dog draft showed "[Shield 1]" with no type of
+  the method, put recovery shields (GPS tracker, microchip) at its final gate, and left
+  "(cannot be controlled)" out of the root cause.
+- tidyDraft (js/rules.js): adds "(cannot be controlled)" to the root cause when it is missing;
+  moves a final gate's shields that say they cut off the worst case to that worst case; gives
+  catalogue shields the catalogue's type and worst-case shields the type recovery.
+- check: every shield of a draft must have a type (deterrence, defense, detection or recovery);
+  a missing one is sent back to the agent.
+- runtime/ui.js: a busy free model (HTTP 429) now shows plain words and the way out (wait, or
+  choose the paid setup in AI model settings), instead of the router's raw error.
+
 ## 2026-12-18 (source checks: shields that name a law and a number)
 
 - 38 entries that name a law or programme and give a number were checked against official

@@ -673,7 +673,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; });
     } catch (err) {
       turnStatusController.clear();
-      addBubble(msgs, "bot", "⚠️ " + err.message);
+      addBubble(msgs, "bot", "⚠️ " + plainError(err.message));
     } finally {
       turnStatusController.clear();
       if (activeTurnStream === stream) activeTurnStream = null;
@@ -1518,6 +1518,24 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     const welcome = renderWidget(msgs, { ...manifest.welcome.widget, id: "welcome" }, runUserTurn, "welcome");
     welcome.dataset.welcome = "true";
   }
+}
+
+/**
+ * Turn a model router's raw error into words a visitor can act on. A busy free model
+ * (HTTP 429) is the usual case; other errors are shown as they are.
+ *
+ * :param message: The error message.
+ * :return: The message to show.
+ */
+function plainError(message) {
+  const text = String(message || "");
+  if (/LLM HTTP 429/.test(text)) {
+    const free = /:free\b/.test(text);
+    return free
+      ? "The free model is busy right now (too many requests). Wait a minute and send your worry again, or open ⚙ AI model settings and choose the paid setup (about 1 US cent a question)."
+      : "The AI service is busy right now (too many requests). Wait a minute and send your worry again.";
+  }
+  return text;
 }
 
 function addBubble(msgs, cls, text) {
