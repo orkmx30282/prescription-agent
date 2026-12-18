@@ -66,7 +66,12 @@ every 365 days. Each month a scheduled agent runs `node tools/check_kb.mjs`, che
 due categories against official sources and opens a pull request with a table of changes
 and sources. A person reviews and merges it. Changes are logged in `data/KB_CHANGELOG.md`.
 Shields that name a law, a date or a standard are also being checked one by one against
-official sources, with the source and check date recorded for each.
+official sources. The record is `data/SOURCE_CHECKS.csv`: so far 37 of 161 have been checked,
+each with its source URL, check date and grade of evidence, and all 37 were found correct.
+Where a shield gives examples from several countries, the note says which ones were not
+checked. Fixes found on the way (dates, limits) are in the knowledge base. The other 124 are
+not checked yet. The column `kb_text_now` shows whether the checked text is still in the
+knowledge base or has been reworded since.
 
 ## Tests
 

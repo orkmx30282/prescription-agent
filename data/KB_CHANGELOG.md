@@ -2,6 +2,18 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (record of source checks published)
+
+- `data/SOURCE_CHECKS.csv`: the record of shields that name a law, a date or a standard,
+  checked one by one against official sources. 161 shields are listed; 37 were checked on
+  2026-12-06, each with its source URL and grade of evidence, and all were correct. Notes say
+  which countries' examples were not checked. The fixes found then (start date of Japan's act
+  on sexual violence against children, the PFAS certification limit, the limit of Japanese
+  bank refunds after malware or phishing) are already in the knowledge base. 124 are not
+  checked yet. The record was kept in the author's coverage sheet until now.
+- New test `tests/source_checks.test.mjs`: every row names a known category, and every
+  checked row has a source URL, a check date and a grade of evidence.
+
 ## 2026-12-17 (drafts refused for their form)
 - Found by the author on the live site: "I worry my dog will run away during fireworks and never come home" ended without a prescription, because the draft's gates were not linked the way the page accepts. The page had mended such slips until 2026-12-16; the rebuild of that day left the mending out for worries outside the knowledge base.
 - tidyDraft (js/rules.js) mends the form only: numbered gates, links left out, written as words or leading back, two steps on one level, is_final, and a shield placed at the gate it protects. Catalogue names are put back again. What the agent has to think about (a shield that depends on attention, two outcomes in one worst case) is still refused. No knowledge-base change.
