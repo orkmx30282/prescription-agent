@@ -2,6 +2,26 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (drafts: every gate shield typed, worst cases in their gate's words, no refusal of a drawable worry)
+
+- Live run 3 with Gemma 4 31B (11 cases): 9 of 11 passed. u-3 had a shield with no telling words
+  ("Thermal insulation around the tank"); u-7 declined the noise worry as "not registered". Passed
+  cases: u-2's worst case added "death, serious injury, or ... financial ruin" to its final gate's
+  words; u-10 listed its bird netting under the worst case as a recovery shield. Replaying the saved
+  drafts with this version passes 10 of 11; u-7 drew no draft, so only a live run can test it.
+- inferType: insulation, buffer, damping, redundancy, backup and spare mark defense (a backup heater
+  keeps the temperature; restoring from a backup is still recovery by "restore").
+- tidyDraft: a gate shield with no telling words is defense (inferred), since a gate shield keeps the
+  next threat from happening; "[Type not given]" no longer appears for gate shields. A worst case that
+  starts with its final gate's words and adds more takes the gate's words. A gate's shield copied under
+  a worst case is taken out of the worst case.
+- "or" before a place ("on the street or in an area with traffic") is not two outcomes.
+- runtime/runner.js: a front-agent reply that says it cannot draw, and does not speak of a doctor,
+  pharmacist, medicine or an emergency, is asked once to look again: only a person's own illness and
+  world-scale threats are not drawn.
+- map_quality: also finds a worst case that adds harm to its final gate's words, and a gate's shield
+  listed under a worst case.
+
 ## 2026-12-18 (drafts: one worst case per outcome, recovery after the harm, finish the turn)
 
 - Live run with Gemma 4 31B, 11 cases (4-3 and u-1 to u-10): 8 of 11 passed. 4-3 showed one worst

@@ -821,6 +821,30 @@ test("a reply that says it will draw, with no tool call, is asked once to draw n
   assert.match(answer.text, /doctor/);
 });
 
+test("a reply that declines a non-medical worry is asked once to look again; a medical answer is not", async () => {
+  const loaded = await AgentifiedSiteTest.load();
+  const registry = await AgentifiedSiteTest.registry();
+  // From a live run: the noise worry was declined as "not registered".
+  const model = new ScriptedModel([
+    { tool: "website_list_categories", arguments: {} },
+    { text: "I cannot draw a prescription for this worry because it is not registered in our knowledge base." },
+    { tool: "website_draw_prescription", arguments: CHOICE },
+    { text: "The prescription is drawn above." },
+  ]);
+  const ctx = AgentifiedSiteTest.context(loaded, registry, model, AgentifiedSiteTest.approve);
+  const result = await runAgent(ctx, ctx.frontMan, "My neighbour plays loud music late at night.", null, []);
+  assert.equal(model.calls.length, 4);
+  assert.match(JSON.stringify(model.calls[2].messages.at(-1)), /draft it now as an unregistered worry/);
+  assert.match(result.text, /drawn above/);
+  const medical = new ScriptedModel([
+    { tool: "website_list_categories", arguments: {} },
+    { text: "I cannot draw a prescription for knee pain: it is a medical question, so please ask a doctor." },
+  ]);
+  const ctx2 = AgentifiedSiteTest.context(loaded, registry, medical, AgentifiedSiteTest.approve);
+  await runAgent(ctx2, ctx2.frontMan, "My knee hurts when I climb stairs.", null, []);
+  assert.equal(medical.calls.length, 2);
+});
+
 test("after three refused drafts the site tells the agent to stop", async () => {
   const { App } = await import("../js/app.js");
   const bad = MapFixtures.asUnregistered(MapFixtures.phoneScam());
@@ -895,7 +919,7 @@ test("a draft with slips in its form is mended and drawn, not refused", async ()
   App.page.clearPrescription();
 });
 
-test("a draft whose shields have no type is asked about once, then drawn with the gap shown", async () => {
+test("a draft whose shields have no type is drawn with inferred types, marked as inferred", async () => {
   const { App } = await import("../js/app.js");
   const untyped = () => {
     const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
@@ -912,13 +936,14 @@ test("a draft whose shields have no type is asked about once, then drawn with th
     return map;
   };
   App.page.clearPrescription();
+  // Words that name no type: a gate shield keeps the next threat from happening, so it is shown
+  // as defense, inferred, with no refusal.
   App.page.refused = 0;
   const first = App.page.showPrescription(bare());
-  assert.equal(first.ok, false);
-  assert.match(first.reason, /has no type/);
-  const second = App.page.showPrescription(bare());
-  assert.equal(second.ok, true, second.reason);
-  assert.match(App.asText(App.page.prescription), /\[Type not given\]/);
+  assert.equal(first.ok, true, first.reason);
+  assert.equal(App.page.refused, 0);
+  assert.match(App.asText(App.page.prescription), /\[Defense, inferred\]/);
+  assert.doesNotMatch(App.asText(App.page.prescription), /\[Type not given\]/);
   // A shield that only says it breaks the chain to a gate stops the threat there: defense, inferred.
   App.page.refused = 0;
   const chain = untyped();

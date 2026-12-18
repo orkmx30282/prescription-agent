@@ -137,3 +137,18 @@ test("an AI draft with a shield twice, insurance left at the final gate or a let
   const tidy = R.tidyDraft(R.fixSubject(map));
   assert.deepEqual(MapQuality.problems(tidy), []);
 });
+
+test("an AI draft whose worst case adds harm or repeats a gate's shield is found", () => {
+  const netting = { type: "defense", name: "Bird netting", summary: "Birds cannot reach the fruit, which breaks the chain to Gate B.", new: true };
+  const map = { category: "unregistered", audience: "individual", subject: "You", protect: "your fruit", start_threat: "birds visit",
+    stop_rule: "The activity of birds (cannot be controlled)",
+    threats: [
+      { id: "Gate A", description: "birds visit", is_final: false, next_threats: ["Gate B"], shields: [netting] },
+      { id: "Gate B", description: "birds eat the fruit", is_final: true, next_threats: [], shields: [] },
+    ],
+    worst_cases: [{ description: "birds eat the fruit, resulting in financial ruin", shields: [{ ...netting, type: "recovery" }] }] };
+  const found = MapQuality.problems(map).join("\n");
+  assert.match(found, /adds harm its final gate does not name/);
+  assert.match(found, /"Bird netting" is a gate's shield, also listed under a worst case/);
+  assert.deepEqual(MapQuality.problems(R.tidyDraft(map)), []);
+});
