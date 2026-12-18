@@ -2,6 +2,17 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (source checks: shields that name a law and a number)
+
+- 38 entries that name a law or programme and give a number were checked against official
+  sources (`data/SOURCE_CHECKS.csv`): 32 correct, 3 corrected, 3 notes with no fact to check.
+- speculative_loss Gate A2: BetStop's period cannot be shortened, but removal can be requested
+  after the first 3 months (ACMA). Worst case: Breathing Space covers England and Wales, not the
+  whole UK, for up to 60 days (GOV.UK).
+- child_social_media worst case: a limit added; purchases on a parent's account, or where the
+  child claimed to be an adult, are often not refunded (National Consumer Affairs Center of Japan).
+- New result "nothing to check" for category notes with structure rules only.
+
 ## 2026-12-18 (coverage records moved into the repository)
 
 - The author's coverage sheet ("処方箋 KB カバー率管理表") was the master of the coverage records,
