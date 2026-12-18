@@ -2,6 +2,19 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (list of source checks built from the knowledge base)
+
+- The list published earlier today had only 161 entries: it was made by hand on 2026-12-06
+  from 87 categories and only for laws, dates and standards, so it had fallen behind.
+- `tools/list_source_checks.mjs` now builds `data/SOURCE_CHECKS.csv` from the knowledge base:
+  every shield with a name of a law, programme, product, app or service, a number, a standard
+  or a one-country example, and every category note (762 in all). Earlier results are kept;
+  a checked shield whose text changes goes back to "needs recheck".
+- Six checked shields were reworded by the fixes from their own check or by a sentence on who
+  decides after an alert; their results were carried over by hand (4 "corrected", 2 "correct").
+  Two checked passages of category notes are now "partly checked" on the whole note.
+- Tests: the list must match the knowledge base; checked rows need a source, date and grade.
+
 ## 2026-12-18 (record of source checks published)
 
 - `data/SOURCE_CHECKS.csv`: the record of shields that name a law, a date or a standard,

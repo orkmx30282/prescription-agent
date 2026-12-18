@@ -1,65 +1,52 @@
-// Checks data/SOURCE_CHECKS.csv: the record of shields checked one by one against sources.
+// Checks data/SOURCE_CHECKS.csv, the list of shields to check one by one against sources,
+// and the tool that builds it from the knowledge base.
 // Run: node --test "tests/*.test.mjs"
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { RESULTS, buildChecks, kindsOf, readRows, writeCsv } from "../tools/list_source_checks.mjs";
 
-const RESULTS = ["correct", "corrected", "removed", "not checked"];
-const NOW = ["still in KB", "reworded since", "not found"];
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const kb = JSON.parse(read("../data/knowledge_base_en.json"));
+const csvText = read("../data/SOURCE_CHECKS.csv");
 
-/**
- * Parse a CSV text with quoted fields.
- *
- * :param text: The CSV text.
- * :return: The rows, each a list of fields.
- */
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch === '"' && text[i + 1] === '"') { field += '"'; i += 1; }
-      else if (ch === '"') quoted = false;
-      else field += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ",") { row.push(field); field = ""; }
-    else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i += 1;
-      row.push(field); rows.push(row); row = []; field = "";
-    } else field += ch;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
+test("the list of source checks is up to date with the knowledge base", () => {
+  // Fails when the knowledge base changed and node tools/list_source_checks.mjs was not run.
+  assert.equal(writeCsv(buildChecks(kb.categories, readRows(csvText))), csvText);
+});
 
-/**
- * Read the source checks as objects keyed by the header.
- *
- * :return: The rows as objects.
- */
-function readChecks() {
-  const [header, ...rows] = parseCsv(readFileSync(new URL("../data/SOURCE_CHECKS.csv", import.meta.url), "utf8"));
-  return rows.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i]])));
-}
-
-test("every source check names a known category, result and state", () => {
-  const kb = JSON.parse(readFileSync(new URL("../data/knowledge_base_en.json", import.meta.url), "utf8"));
-  const checks = readChecks();
-  assert.ok(checks.length > 0);
-  for (const c of checks) {
-    assert.ok(kb.categories[c.category], `unknown category ${c.category} (No. ${c.no})`);
-    assert.ok(RESULTS.includes(c.result), `unknown result ${c.result} (No. ${c.no})`);
-    assert.ok(NOW.includes(c.kb_text_now), `unknown state ${c.kb_text_now} (No. ${c.no})`);
+test("every source check names a known category and result", () => {
+  const rows = readRows(csvText);
+  assert.ok(rows.length > 0);
+  for (const r of rows) {
+    assert.ok(kb.categories[r.category], `unknown category ${r.category} (No. ${r.no})`);
+    assert.ok(RESULTS.includes(r.result), `unknown result ${r.result} (No. ${r.no})`);
   }
 });
 
-test("every checked shield has a source URL and a check date", () => {
-  for (const c of readChecks().filter((x) => x.result !== "not checked")) {
-    assert.match(c.source_url, /^https:\/\//, `No. ${c.no} has no source`);
-    assert.match(c.checked_on, /^\d{4}-\d{2}-\d{2}$/, `No. ${c.no} has no date`);
-    assert.ok(c.evidence, `No. ${c.no} has no grade of evidence`);
+test("every checked shield has a source URL, a check date and a grade of evidence", () => {
+  for (const r of readRows(csvText).filter((x) => !["not checked"].includes(x.result))) {
+    assert.match(r.source_url, /^https:\/\//, `No. ${r.no} has no source`);
+    assert.match(r.checked_on, /^\d{4}-\d{2}-\d{2}$/, `No. ${r.no} has no date`);
+    assert.ok(r.evidence, `No. ${r.no} has no grade of evidence`);
   }
+});
+
+test("shields with facts are listed, plain ones are not", () => {
+  assert.equal(kindsOf("[Defense][Individual] A deadbolt on the door: it holds, which breaks the chain to Gate B1."), "");
+  assert.equal(kindsOf("[Recovery][Individual] Refund (UK: Section 75 for purchases over £100): money back."), "name+number+country");
+});
+
+test("a checked shield whose text changes goes back to needs recheck, with its source kept", () => {
+  const line = "[Recovery][Individual] Refund under the Consumer Credit Act for card purchases over £100 and up to £30,000: money comes back, which breaks the chain to Gate D.";
+  const cats = { demo: { key_shields: { "Gate A: x": [line] } } };
+  const first = buildChecks(cats, []);
+  assert.equal(first.length, 1);
+  assert.equal(first[0].result, "not checked");
+  const checked = [{ ...first[0], result: "correct", evidence: "A law, programme or standard", source_url: "https://example.org", checked_on: "2026-12-06", note: "ok" }];
+  assert.equal(buildChecks(cats, checked)[0].result, "correct");
+  cats.demo.key_shields["Gate A: x"] = [line.replace("£30,000", "£30,000 (UK only)")];
+  const again = buildChecks(cats, checked)[0];
+  assert.equal(again.result, "needs recheck");
+  assert.equal(again.source_url, "https://example.org");
 });

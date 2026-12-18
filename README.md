@@ -65,13 +65,15 @@ Shields that name a law, programme, product or service are reviewed every 90 day
 every 365 days. Each month a scheduled agent runs `node tools/check_kb.mjs`, checks the
 due categories against official sources and opens a pull request with a table of changes
 and sources. A person reviews and merges it. Changes are logged in `data/KB_CHANGELOG.md`.
-Shields that name a law, a date or a standard are also being checked one by one against
-official sources. The record is `data/SOURCE_CHECKS.csv`: so far 37 of 161 have been checked,
-each with its source URL, check date and grade of evidence, and all 37 were found correct.
-Where a shield gives examples from several countries, the note says which ones were not
-checked. Fixes found on the way (dates, limits) are in the knowledge base. The other 124 are
-not checked yet. The column `kb_text_now` shows whether the checked text is still in the
-knowledge base or has been reworded since.
+Shields are also checked one by one against official sources. The list is
+`data/SOURCE_CHECKS.csv`, built from the knowledge base by `node tools/list_source_checks.mjs`:
+every shield that names a law, programme, product, app or service, gives a number (a date,
+an amount, a limit, a rating), names a standard or gives an example for one country, and
+every category note. So far 35 of 762 are checked, each with its source URL, check date and
+grade of evidence; all 35 were correct, 4 of them after a date or a limit was added. Two
+notes are partly checked. The other 725 are not checked yet. When a checked shield's text
+changes, the tool sets it back to "needs recheck", and a test fails if the list falls behind
+the knowledge base.
 
 ## Tests
 
