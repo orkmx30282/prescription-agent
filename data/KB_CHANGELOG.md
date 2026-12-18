@@ -2,6 +2,16 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (agents told to give every shield a type)
+
+- On the live site the lost-dog draft was drawn, but every gate shield showed "[Type not given]":
+  the agents' instructions never asked for a type on a new shield.
+- prescription_coordinator: "give every shield a type (deterrence, defense, detection,
+  recovery)". axiom_reviewer, check 4: each shield has a type. To stay within the size limit of
+  a model call, the coordinator's line on what to do after three attempts now points to the site,
+  which already gives that advice with the third refusal.
+- prescription_map.network.json edited to match the HOCON (the build script is not in this repository).
+
 ## 2026-12-18 (drafts: a missing shield type no longer stops the prescription)
 
 - Found by the author right after the last change: the lost-dog draft was refused three times
