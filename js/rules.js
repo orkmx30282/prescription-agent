@@ -1439,7 +1439,7 @@ export class PrescriptionRules {
   static inferType(text) {
     const words = String(text || "").toLowerCase();
     const kinds = [
-      ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w*|reunit\w*|microchip\w*|claim\w*)\b/],
+      ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w* (?:from|after|the original|what|lost|data|files|service|access|operations)|reunit\w*|microchip\w*|claim\w*)\b/],
       ["detection", /\b(alert\w*|alarm\w*|notif\w*|detect\w*|monitor\w*|sensor\w*|track\w*|gps|camera\w*|warn\w*)\b/],
       ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*|soft\w*|cushion\w*|absorb\w*|padd\w*|mat|mats|insulat\w*|buffer\w*|dampen\w*|redundan\w*|backup\w*|spare)\b/],
       ["deterrence", /\b(prevent\w*|keep\w*|stop\w*|block\w*|filter\w*|limit\w*|avoid\w*|reduc\w*|calm\w*|sooth\w*|silenc\w*|cancel\w*|muffl\w*|deter\w*|discourag\w*|repel\w*|control\w*|regulat\w*|humidif\w*|automatic\w*)\b/],
@@ -1672,6 +1672,15 @@ export class PrescriptionRules {
     for (const item of copy.worst_cases) {
       if (Array.isArray(item?.shields)) {
         item.shields = item.shields.filter((shield) => !atGates.has(PrescriptionRules.nameKey(shield?.name)));
+      }
+    }
+    // The catalogue's home and contents insurance pays for a home and what is in it: it does not cover
+    // a lost pet, fish, plants or a harvest, so it stays only where the worry is about the home.
+    const HOME = /\b(?:home|house|flat|apartment|contents|belongings|property|furniture|burglar\w*|theft|stolen|fire|flood\w*|water damage|storm|roof)\b/i;
+    const HOME_INSURANCE = "Home and contents insurance that covers the risk";
+    for (const item of copy.worst_cases) {
+      if (Array.isArray(item?.shields) && !HOME.test(`${copy.protect || ""} ${item.description || ""}`)) {
+        item.shields = item.shields.filter((shield) => String(shield?.name || "").trim() !== HOME_INSURANCE);
       }
     }
     // One shield name once in each worst case: the model often writes the same insurance twice.

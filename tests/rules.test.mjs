@@ -1075,6 +1075,8 @@ test("a shield's type is inferred from its words, and lists joined by or are not
     "A plan set up once, which breaks the chain to Gate C": "defense",
     "Thermal insulation around the tank: insulation slows the temperature drop": "defense",
     "A redundant backup heater: a second heater keeps the temperature": "defense",
+    "Automatic humidification systems: the system restores moisture to the wood": "deterrence",
+    "Offline backups: files are restored from a copy": "recovery",
     "Something set up once: it works": "",
   };
   for (const [text, type] of Object.entries(cases)) {
@@ -1100,4 +1102,15 @@ test("tidyDraft keeps a worst case in its final gate's words and drops gate shie
   assert.deepEqual(tidy.worst_cases[0].shields, []);
   // Two places for one outcome are not two outcomes.
   assert.doesNotMatch(PrescriptionRules.withoutListOr("the cat lands on the street or in an area with traffic"), /\bor\b/);
+});
+
+test("tidyDraft keeps home and contents insurance only for a worry about the home", () => {
+  // From a live run: the catalogue's home insurance was copied for a lost dog, fish, plants and fruit.
+  const home = { name: "Home and contents insurance that covers the risk", summary: "Repair or replacement is paid for.", new: false };
+  const draft = (protect, worst) => ({ category: "unregistered", protect, stop_rule: "x", start_threat: "a", worst_cases: [{ description: worst, shields: [home] }], threats: [
+    { id: "Gate A", description: "a", next_threats: ["Gate B"], is_final: false, shields: [] },
+    { id: "Gate B", description: worst, next_threats: [], is_final: true, shields: [] },
+  ] });
+  assert.deepEqual(PrescriptionRules.tidyDraft(draft("your dog", "your dog is lost")).worst_cases[0].shields, []);
+  assert.equal(PrescriptionRules.tidyDraft(draft("your flat", "water damages your belongings")).worst_cases[0].shields.length, 1);
 });

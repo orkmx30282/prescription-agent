@@ -69,6 +69,10 @@ export class MapQuality {
           found.push(`worst case "${String(item.description).slice(0, 50)}" adds harm its final gate does not name`);
         }
         for (const shield of item.shields || []) {
+          if (String(shield.name || "").trim() === "Home and contents insurance that covers the risk"
+            && !/\b(?:home|house|flat|apartment|contents|belongings|property|furniture|burglar\w*|theft|stolen|fire|flood\w*|water damage|storm|roof)\b/i.test(`${map.protect || ""} ${item.description || ""}`)) {
+            found.push(`home and contents insurance under "${String(item.description).slice(0, 40)}", which is not about the home`);
+          }
           if (atGates.has(R.nameKey(shield.name))) {
             found.push(`"${String(shield.name || "").slice(0, 50)}" is a gate's shield, also listed under a worst case`);
           }
