@@ -1429,6 +1429,36 @@ export class PrescriptionRules {
   }
 
   /**
+   * Infer the method's type of a shield from its words, for a draft whose model gave none.
+   * Recovery, detection and defense are looked for first, by the words that mark them;
+   * deterrence by words for keeping the threat from happening. No match gives "".
+   *
+   * :param text: The shield's name and summary.
+   * :return: "recovery", "detection", "defense", "deterrence" or "".
+   */
+  static inferType(text) {
+    const words = String(text || "").toLowerCase();
+    const kinds = [
+      ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w*|backup\w*|reunit\w*|microchip\w*|claim\w*)\b/],
+      ["detection", /\b(alert\w*|alarm\w*|notif\w*|detect\w*|monitor\w*|sensor\w*|track\w*|gps|camera\w*|warn\w*)\b/],
+      ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*)\b/],
+      ["deterrence", /\b(prevent\w*|keep\w*|stop\w*|block\w*|filter\w*|limit\w*|avoid\w*|reduc\w*|calm\w*|sooth\w*|silenc\w*|cancel\w*|muffl\w*|deter\w*|discourag\w*|repel\w*|control\w*|regulat\w*|humidif\w*|automatic\w*)\b/],
+    ];
+    return kinds.find(([, pattern]) => pattern.test(words))?.[0] || "";
+  }
+
+  /**
+   * Take out lists of people or things joined by "or" ("staff, visitors, or nearby residents"),
+   * so that only an "or" between outcomes is left to find.
+   *
+   * :param text: A worst case's words.
+   * :return: The words with such lists replaced.
+   */
+  static withoutListOr(text) {
+    return String(text || "").replace(/(?:[^,.;]+,\s*)+[^,.;]+?,?\s+or\s+[^,.;]+/gi, "LIST");
+  }
+
+  /**
    * Mend the form of a draft the agent wrote for an unregistered worry: gates numbered instead of
    * lettered, links written as words or left out, a link back, two steps on one level, is_final
    * that does not match the links, and a shield placed at the very gate it keeps from happening.
@@ -1579,6 +1609,16 @@ export class PrescriptionRules {
       for (const shield of Array.isArray(worst?.shields) ? worst.shields : []) {
         if (shield && typeof shield === "object" && !shield.type) {
           shield.type = CATALOGUE.shields.find((item) => item.name === shield.name)?.type || "recovery";
+        }
+      }
+    }
+    // A gate shield still without a type gets one inferred from its words, marked as inferred.
+    for (const shield of gates.flatMap((gate) => (Array.isArray(gate.shields) ? gate.shields : []))) {
+      if (shield && typeof shield === "object" && !shield.type) {
+        const inferred = PrescriptionRules.inferType(`${shield.name || ""} ${shield.summary || ""}`);
+        if (inferred) {
+          shield.type = inferred;
+          shield.inferred = true;
         }
       }
     }
@@ -1743,7 +1783,7 @@ export class PrescriptionRules {
       }
     }
     (map?.category === PrescriptionRules.UNREGISTERED && Array.isArray(map?.worst_cases) ? map.worst_cases : []).forEach((item, index) => {
-      if (/\bor\b/i.test(PrescriptionRules.withoutSeverityRange(item?.description))) {
+      if (/\bor\b/i.test(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(item?.description)))) {
         problems.push(`Worst case ${index + 1} ("${String(item.description).slice(0, 60)}") joins outcomes with "or". Give one realistic outcome per worst case; split it if both are real.`);
       }
     });

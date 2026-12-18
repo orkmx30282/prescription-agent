@@ -2,6 +2,17 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (drafts: shield types inferred and marked; lists joined by "or")
+
+- Live run with Gemma 4 31B (u-1, u-2, 4-3): even when told and sent back, the model gives no
+  shield type. 4-3 was refused three times because a worst case listed "staff, visitors, or
+  nearby residents".
+- PrescriptionRules.inferType: a gate shield with no type gets one from its words (recovery,
+  detection, defense, then deterrence), and the page shows it as "[Defense, inferred]". A shield
+  whose words name no type still shows "[Type not given]".
+- PrescriptionRules.withoutListOr: a list of people or things joined by "or" is not taken as two
+  outcomes; "death or serious injury" still is.
+
 ## 2026-12-18 (tests: worries outside the knowledge base)
 
 - The live test set had only one worry outside the knowledge base (4-3), so the faults of AI
