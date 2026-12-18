@@ -1028,9 +1028,32 @@ test("tidyDraft says the root cause cannot be controlled and moves worst-case sh
   assert.equal(tidy.stop_rule, "The existence of loud fireworks (cannot be controlled)");
   assert.deepEqual(tidy.threats.find((gate) => gate.id === "Gate C").shields, []);
   assert.deepEqual(tidy.worst_cases[0].shields.map((shield) => [shield.name, shield.type]), [["Local lost-pet alerts", "recovery"], ["A GPS tracker for dogs", "recovery"]]);
-  // The gate shield with no type is not guessed: the check sends it back to the agent.
-  const problems = PrescriptionRules.check({ ...tidy, audience: "individual", subject: "You", protect: "your dog", start_threat: "your dog panics" }).problems;
-  assert.ok(problems.some((line) => /"A secure, escape-proof indoor area" at Gate B has no type/.test(line)), problems.join("\n"));
+  // The gate shield with no type word says it breaks the chain to a gate: defense, marked inferred.
+  const inside = tidy.threats.find((gate) => gate.id === "Gate B").shields[0];
+  assert.deepEqual([inside.type, inside.inferred], ["defense", true]);
+});
+
+test("tidyDraft moves recovery shields of final gates to their worst case and merges repeated worst cases", () => {
+  // From live runs: a wind farm draft gave one worst case twice (once with "(via Gate D)"), and a
+  // fruit-tree draft put crop insurance at its final gate and twice under the worst case.
+  const insurance = (summary) => ({ name: "Business interruption insurance", summary, type: "recovery", new: true });
+  const reserve = { name: "Business continuity reserve funds", summary: "Reserves replace assets, which breaks the chain to Gate D.", type: "recovery", new: true };
+  const sensors = { name: "Structural health monitoring", summary: "Sensors raise the alarm, which breaks the chain to Gate C.", type: "detection", new: true };
+  const map = { category: "unregistered", stop_rule: "Storm gusts", start_threat: "Gate A: a blade breaks off", worst_cases: [
+    { description: "the organization suffers lasting financial losses", shields: [insurance("Insurance covers lost revenue.")] },
+    { description: "the organization suffers lasting financial losses (via Gate C)", shields: [insurance("Insurance covers lost revenue during the outage.")] },
+  ], threats: [
+    { id: "Gate A", description: "a blade breaks off", next_threats: ["Gate B"], is_final: false, shields: [] },
+    { id: "Gate B", description: "the blade strikes the plant", next_threats: ["Gate C"], is_final: false, shields: [sensors] },
+    { id: "Gate C", description: "the organization suffers lasting financial losses", next_threats: [], is_final: true, shields: [reserve] },
+  ] };
+  const tidy = PrescriptionRules.tidyDraft(PrescriptionRules.fixSubject(map));
+  assert.equal(tidy.worst_cases.length, 1);
+  assert.equal(tidy.worst_cases[0].description, "the organization suffers lasting financial losses (via Gate C)");
+  assert.deepEqual(tidy.worst_cases[0].shields.map((shield) => shield.name), ["Business interruption insurance", "Business continuity reserve funds"]);
+  assert.deepEqual(tidy.threats.find((gate) => gate.id === "Gate C").shields, []);
+  assert.equal(tidy.start_threat, "a blade breaks off");
+  assert.equal(PrescriptionRules.fixSubject({ ...map, start_threat: "A: you are away" }).start_threat, "you are away");
 });
 
 test("tidyDraft leaves a root cause that already says it cannot be controlled", () => {
@@ -1048,6 +1071,8 @@ test("a shield's type is inferred from its words, and lists joined by or are not
     "A registered microchip: a finder can reunite the dog with you": "recovery",
     "A secure, reinforced fence: the dog is physically held in": "defense",
     "Noise-cancelling ear muffs: the sound is muffled, so the dog stays calm": "deterrence",
+    "Soft landing surfaces: soft turf below the window absorbs the fall": "defense",
+    "A plan set up once, which breaks the chain to Gate C": "defense",
     "Something set up once: it works": "",
   };
   for (const [text, type] of Object.entries(cases)) {

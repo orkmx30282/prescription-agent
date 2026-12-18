@@ -47,7 +47,19 @@ export class MapQuality {
           }
           if (gate.is_final && /\bworst case\b/i.test(String(shield.summary || ""))) {
             found.push(`"${String(shield.name || "").slice(0, 50)}" at ${gate.id} cuts off the worst case, so it belongs there`);
+          } else if (gate.is_final && shield.type === "recovery") {
+            found.push(`"${String(shield.name || "").slice(0, 50)}" at ${gate.id} is a recovery shield, so it belongs to the worst case`);
           }
+        }
+      }
+      if (/^\s*(?:[Gg]ate\s+)?[A-Z][0-9]*\s*:/.test(String(map.start_threat || ""))) {
+        found.push(`the starting situation begins with a gate's letter: "${String(map.start_threat).slice(0, 40)}"`);
+      }
+      for (const item of gates.concat(worst)) {
+        const names = (item.shields || []).map((shield) => R.nameKey(shield.name)).filter(Boolean);
+        for (const name of repeated(names)) {
+          const shown = (item.shields || []).find((shield) => R.nameKey(shield.name) === name).name;
+          found.push(`"${String(shown).slice(0, 50)}" appears twice in ${item.id || "a worst case"}`);
         }
       }
       for (const item of worst) {
