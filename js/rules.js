@@ -1552,6 +1552,22 @@ export class PrescriptionRules {
       gate.shields = gate.shields.filter((shield) => !later.includes(shield));
       worst.shields = (Array.isArray(worst.shields) ? worst.shields : []).concat(later.map((shield) => ({ ...shield, type: shield.type || "recovery" })));
     }
+    // A type may come capitalised, spelt another way, or as a "[Defense]" tag at the start of the name.
+    const typeWords = { deterrence: "deterrence", deterrent: "deterrence", deter: "deterrence", prevention: "deterrence",
+      defense: "defense", defence: "defense", protection: "defense", detection: "detection", detect: "detection",
+      monitoring: "detection", alert: "detection", recovery: "recovery", recover: "recovery" };
+    for (const shield of gates.concat(copy.worst_cases).flatMap((item) => (Array.isArray(item?.shields) ? item.shields : []))) {
+      if (!shield || typeof shield !== "object") {
+        continue;
+      }
+      const tag = /^\s*\[([A-Za-z]+)\]\s*/.exec(String(shield.name || ""));
+      if (tag && typeWords[tag[1].toLowerCase()]) {
+        shield.type = shield.type || typeWords[tag[1].toLowerCase()];
+        shield.name = String(shield.name).slice(tag[0].length);
+      }
+      const given = typeWords[String(shield.type || "").trim().toLowerCase().replace(/[^a-z]/g, "")];
+      shield.type = given || (PrescriptionRules.SHIELD_TYPES.includes(shield.type) ? shield.type : "");
+    }
     // A catalogue shield takes the catalogue's type, and a worst case's shield is a recovery shield.
     for (const shield of gates.flatMap((gate) => gate.shields || [])) {
       const listed = shield && !shield.type ? CATALOGUE.shields.find((item) => item.name === shield.name) : null;

@@ -869,6 +869,36 @@ test("a draft with slips in its form is mended and drawn, not refused", async ()
   App.page.clearPrescription();
 });
 
+test("a draft whose shields have no type is asked about once, then drawn with the gap shown", async () => {
+  const { App } = await import("../js/app.js");
+  const untyped = () => {
+    const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+    map.threats.forEach((gate) => (gate.shields || []).forEach((shield) => { delete shield.type; }));
+    return map;
+  };
+  App.page.clearPrescription();
+  App.page.refused = 0;
+  const first = App.page.showPrescription(untyped());
+  assert.equal(first.ok, false);
+  assert.match(first.reason, /has no type/);
+  const second = App.page.showPrescription(untyped());
+  assert.equal(second.ok, true, second.reason);
+  assert.match(App.asText(App.page.prescription), /\[Type not given\]/);
+  // Types written another way are read: capitals, "defence", or a "[Detection]" tag in the name.
+  const mixed = untyped();
+  const shields = mixed.threats.flatMap((gate) => gate.shields || []);
+  shields.forEach((shield, index) => {
+    if (index % 3 === 0) shield.type = "Defense";
+    else if (index % 3 === 1) shield.type = "defence";
+    else shield.name = `[Detection] ${shield.name}`;
+  });
+  App.page.refused = 0;
+  const third = App.page.showPrescription(mixed);
+  assert.equal(third.ok, true, third.reason);
+  assert.doesNotMatch(App.asText(App.page.prescription), /\[Type not given\]|\[Detection\] \[Detection\]/);
+  App.page.clearPrescription();
+});
+
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
   const { App } = await import("../js/app.js");
   App.page.drawRegistered(structuredClone(CHOICE));

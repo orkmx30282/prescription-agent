@@ -2,6 +2,15 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-18 (drafts: a missing shield type no longer stops the prescription)
+
+- Found by the author right after the last change: the lost-dog draft was refused three times
+  for missing shield types and nothing was drawn.
+- tidyDraft reads a type written another way (capitals, "defence", "protection", a "[Detection]"
+  tag at the start of the name).
+- app.js: a missing type is asked for once; if the next draft still lacks it, the draft is drawn
+  and the shield shows "[Type not given]" instead of a type.
+
 ## 2026-12-18 (drafts: shield types, worst-case shields, STOP Rule wording; busy free model)
 
 - Found by the author on the live site: the lost-dog draft showed "[Shield 1]" with no type of
