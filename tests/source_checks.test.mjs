@@ -25,7 +25,7 @@ test("every source check names a known category and result", () => {
 });
 
 test("every checked shield has a source URL, a check date and a grade of evidence", () => {
-  for (const r of readRows(csvText).filter((x) => !["not checked"].includes(x.result))) {
+  for (const r of readRows(csvText).filter((x) => !["not checked", "nothing to check"].includes(x.result))) {
     assert.match(r.source_url, /^https:\/\//, `No. ${r.no} has no source`);
     assert.match(r.checked_on, /^\d{4}-\d{2}-\d{2}$/, `No. ${r.no} has no date`);
     assert.ok(r.evidence, `No. ${r.no} has no grade of evidence`);

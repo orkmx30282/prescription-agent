@@ -1395,7 +1395,7 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Local child and family support services (Japan: Children and Family Centers in each municipality; UK: Family Hubs): Families get free advice and support for the child's daily life.",
-    "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered.",
+    "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered. Limit: purchases made on a parent's account, or where the child claimed to be an adult, are often not refunded.",
     "(via Gate C1) [Recovery][Organization] School social workers and the local education office's support services (Japan: school social workers; UK: education welfare officers): The school gets outside help for students whose daily life has broken down."
    ],
    "last_checked": "2026-12-16 23:59"
@@ -6508,7 +6508,7 @@ export const KB = {
     ],
     "Gate A2: losses build up on prediction markets, sports betting or speculative trading apps that are open around the clock": [
      "[Defense][Individual] Deposit limits set in each prediction market or betting app (e.g. Kalshi monthly deposit limits; Polymarket daily, weekly or monthly caps for US users, which can be lowered at once but not raised at once): No more than the set amount can go in, however the bets go, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Self-exclusion across platforms (US: each platform's self-exclusion and SelfExclude.io for participating prediction markets; UK: GAMSTOP for licensed online gambling; Australia: BetStop, from 3 months to a lifetime, which cannot be shortened): The person cannot open an account or place a bet with the covered providers for the chosen period, which breaks the chain to Gate B. Limit: providers outside the scheme, and unlicensed offshore sites, are not covered."
+     "[Deterrence][Individual] Self-exclusion across platforms (US: each platform's self-exclusion and SelfExclude.io for participating prediction markets; UK: GAMSTOP for licensed online gambling; Australia: BetStop, from 3 months to a lifetime; the period cannot be shortened, though removal can be requested after the first 3 months): The person cannot open an account or place a bet with the covered providers for the chosen period, which breaks the chain to Gate B. Limit: providers outside the scheme, and unlicensed offshore sites, are not covered."
     ],
     "Gate B: losses grow beyond what the person can afford (starting threat)": [
      "[Deterrence][Individual] Gambling block on bank cards (UK: offered in the apps of many banks, e.g. Barclays, Halifax and RBS; Australia: e.g. Westpac and ANZ; US: some card issuers, e.g. Revolut's US card control): Card payments coded as gambling are refused, so living money in that account cannot be sent to betting sites, which breaks the chain to Gate C. Limit: it covers card payments only, not every transfer, wallet or crypto deposit.",
@@ -6517,7 +6517,7 @@ export const KB = {
     "Gate C: savings and money for living costs are used up, or money is borrowed to keep going": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (US: non-profit credit counselling through NFCC members; UK: free debt advice and the Breathing Space scheme, which pauses most creditor action for 60 days; Australia: the National Debt Helpline): Debts are reorganised and creditors are held off while a plan is made, so the household is not ruined."
+    "(via Gate D) [Recovery][Individual] Free debt advice and formal debt relief (US: non-profit credit counselling through NFCC members; UK: free debt advice, and in England and Wales the Breathing Space scheme, which pauses most creditor action for up to 60 days; Australia: the National Debt Helpline): Debts are reorganised and creditors are held off while a plan is made, so the household is not ruined."
    ],
    "last_checked": "2026-12-16 23:50"
   },

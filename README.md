@@ -69,9 +69,10 @@ Shields are also checked one by one against official sources. The list is
 `data/SOURCE_CHECKS.csv`, built from the knowledge base by `node tools/list_source_checks.mjs`:
 every shield that names a law, programme, product, app or service, gives a number (a date,
 an amount, a limit, a rating), names a standard or gives an example for one country, and
-every category note. So far 35 of 762 are checked, each with its source URL, check date and
-grade of evidence; all 35 were correct, 4 of them after a date or a limit was added. Two
-notes are partly checked. The other 725 are not checked yet. When a checked shield's text
+every category note. So far 70 of 762 are checked, each with its source URL, check date and
+grade of evidence: 63 were correct and 7 were corrected (a date, a limit or the area a scheme
+covers). Two notes are partly checked, three notes hold no fact to check, and the other 687
+are not checked yet. When a checked shield's text
 changes, the tool sets it back to "needs recheck", and a test fails if the list falls behind
 the knowledge base.
 
