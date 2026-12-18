@@ -62,6 +62,18 @@ export class MapQuality {
           found.push(`"${String(shown).slice(0, 50)}" appears twice in ${item.id || "a worst case"}`);
         }
       }
+      const atGates = new Set(gates.flatMap((gate) => (gate.shields || []).map((shield) => R.nameKey(shield.name))));
+      for (const item of worst) {
+        const finalWords = gates.filter((gate) => gate.is_final).map((gate) => plain(gate.description));
+        if (finalWords.some((text) => text && plain(item.description) !== text && plain(item.description).startsWith(`${text} `))) {
+          found.push(`worst case "${String(item.description).slice(0, 50)}" adds harm its final gate does not name`);
+        }
+        for (const shield of item.shields || []) {
+          if (atGates.has(R.nameKey(shield.name))) {
+            found.push(`"${String(shield.name || "").slice(0, 50)}" is a gate's shield, also listed under a worst case`);
+          }
+        }
+      }
       for (const item of worst) {
         for (const shield of item.shields || []) {
           if (shield.type !== "recovery") {

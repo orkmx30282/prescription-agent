@@ -1439,9 +1439,9 @@ export class PrescriptionRules {
   static inferType(text) {
     const words = String(text || "").toLowerCase();
     const kinds = [
-      ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w*|backup\w*|reunit\w*|microchip\w*|claim\w*)\b/],
+      ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w*|reunit\w*|microchip\w*|claim\w*)\b/],
       ["detection", /\b(alert\w*|alarm\w*|notif\w*|detect\w*|monitor\w*|sensor\w*|track\w*|gps|camera\w*|warn\w*)\b/],
-      ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*|soft\w*|cushion\w*|absorb\w*|padd\w*|mat|mats)\b/],
+      ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*|soft\w*|cushion\w*|absorb\w*|padd\w*|mat|mats|insulat\w*|buffer\w*|dampen\w*|redundan\w*|backup\w*|spare)\b/],
       ["deterrence", /\b(prevent\w*|keep\w*|stop\w*|block\w*|filter\w*|limit\w*|avoid\w*|reduc\w*|calm\w*|sooth\w*|silenc\w*|cancel\w*|muffl\w*|deter\w*|discourag\w*|repel\w*|control\w*|regulat\w*|humidif\w*|automatic\w*)\b/],
     ];
     // A shield that says only that it breaks the chain to a gate stops the threat there: defense.
@@ -1456,7 +1456,9 @@ export class PrescriptionRules {
    * :return: The words with such lists replaced.
    */
   static withoutListOr(text) {
-    return String(text || "").replace(/(?:[^,.;]+,\s*)+[^,.;]+?,?\s+or\s+[^,.;]+/gi, "LIST");
+    // "on the street or in an area with traffic" gives two places for one outcome, not two outcomes.
+    return String(text || "").replace(/(?:[^,.;]+,\s*)+[^,.;]+?,?\s+or\s+[^,.;]+/gi, "LIST")
+      .replace(/\s+or\s+(?=(?:in|on|at|into|onto|near|inside|outside|under|from)\s)/gi, " PLACE ");
   }
 
   /**
@@ -1617,10 +1619,9 @@ export class PrescriptionRules {
     for (const shield of gates.flatMap((gate) => (Array.isArray(gate.shields) ? gate.shields : []))) {
       if (shield && typeof shield === "object" && !shield.type) {
         const inferred = PrescriptionRules.inferType(`${shield.name || ""} ${shield.summary || ""}`);
-        if (inferred) {
-          shield.type = inferred;
-          shield.inferred = true;
-        }
+        // A gate shield keeps the next threat from happening, so with no telling words it is defense.
+        shield.type = inferred || "defense";
+        shield.inferred = true;
       }
     }
     // A recovery shield at a final gate (insurance, a replacement) works after the harm: it belongs
@@ -1656,6 +1657,23 @@ export class PrescriptionRules {
       }
     }
     copy.worst_cases = merged;
+    // A worst case titled with its final gate's words and more ("..., resulting in death, serious
+    // injury or financial ruin") adds harm the gate does not name: keep the gate's own words.
+    for (const item of copy.worst_cases) {
+      const via = /\s*\(via [^)]*\)\s*$/i.exec(String(item?.description || ""))?.[0] || "";
+      const gate = item && gates.find((one) => one.is_final && plain(one.description) && plain(item.description) !== plain(one.description)
+        && plain(item.description).startsWith(`${plain(one.description)} `));
+      if (gate) {
+        item.description = `${String(gate.description).trim()}${via}`;
+      }
+    }
+    // A gate's shield copied under a worst case is not a recovery shield: it stays at its gate only.
+    const atGates = new Set(gates.flatMap((gate) => (Array.isArray(gate.shields) ? gate.shields : []).map((shield) => PrescriptionRules.nameKey(shield?.name))).filter(Boolean));
+    for (const item of copy.worst_cases) {
+      if (Array.isArray(item?.shields)) {
+        item.shields = item.shields.filter((shield) => !atGates.has(PrescriptionRules.nameKey(shield?.name)));
+      }
+    }
     // One shield name once in each worst case: the model often writes the same insurance twice.
     for (const item of copy.worst_cases) {
       if (Array.isArray(item?.shields)) {

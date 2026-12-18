@@ -1073,6 +1073,8 @@ test("a shield's type is inferred from its words, and lists joined by or are not
     "Noise-cancelling ear muffs: the sound is muffled, so the dog stays calm": "deterrence",
     "Soft landing surfaces: soft turf below the window absorbs the fall": "defense",
     "A plan set up once, which breaks the chain to Gate C": "defense",
+    "Thermal insulation around the tank: insulation slows the temperature drop": "defense",
+    "A redundant backup heater: a second heater keeps the temperature": "defense",
     "Something set up once: it works": "",
   };
   for (const [text, type] of Object.entries(cases)) {
@@ -1080,4 +1082,22 @@ test("a shield's type is inferred from its words, and lists joined by or are not
   }
   assert.doesNotMatch(PrescriptionRules.withoutListOr("The debris strikes staff, visitors, or nearby residents, causing death"), /\bor\b/);
   assert.match(PrescriptionRules.withoutListOr("death or serious injury"), /\bor\b/);
+});
+
+test("tidyDraft keeps a worst case in its final gate's words and drops gate shields copied under it", () => {
+  // From live runs: the cat draft added "resulting in death, serious injury, or ..." to its final
+  // gate's words; the fruit-tree draft listed its bird netting at every gate and under the worst case.
+  const netting = (gate) => ({ name: "Bird netting", summary: `Netting keeps birds off, which breaks the chain to ${gate}.`, new: true });
+  const map = { category: "unregistered", stop_rule: "Birds", start_threat: "birds visit", worst_cases: [
+    { description: "the birds eat the fruit, resulting in a lost harvest or financial ruin", shields: [netting("Gate C")] },
+  ], threats: [
+    { id: "Gate A", description: "birds visit", next_threats: ["Gate B"], is_final: false, shields: [netting("Gate B")] },
+    { id: "Gate B", description: "birds land on the branches", next_threats: ["Gate C"], is_final: false, shields: [] },
+    { id: "Gate C", description: "the birds eat the fruit", next_threats: [], is_final: true, shields: [] },
+  ] };
+  const tidy = PrescriptionRules.tidyDraft(map);
+  assert.equal(tidy.worst_cases[0].description, "the birds eat the fruit");
+  assert.deepEqual(tidy.worst_cases[0].shields, []);
+  // Two places for one outcome are not two outcomes.
+  assert.doesNotMatch(PrescriptionRules.withoutListOr("the cat lands on the street or in an area with traffic"), /\bor\b/);
 });
