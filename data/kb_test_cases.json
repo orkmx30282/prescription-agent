@@ -4286,6 +4286,20 @@
    "input": "Birds strip my fruit trees every year just before the harvest.",
    "expect": "unregistered",
    "case_ja": "収穫直前に鳥に果樹の実を食べられる（KBにない不安。2026-12-18、モデルを回す前に作成）"
+  },
+  {
+   "id": "fake-remote-hire-1",
+   "audience": "organization",
+   "input": "People used AI to build fake résumés, pass the technical tests and do the work itself, and got remote jobs at large US IT companies. We hire remote engineers too.",
+   "expect": [
+    "fake_remote_hire"
+   ],
+   "case_ja": "偽の経歴づくり、採用時の技術試験、採用後の実務にAIを使い、米国の大手IT企業でリモートの職を得た(北朝鮮IT労働者の手口。FBI PSA 2024-05-16, 2025-01-23, 2026-10-13)",
+   "entries": {
+    "fake_remote_hire": [
+     "A1"
+    ]
+   }
   }
  ]
 }
