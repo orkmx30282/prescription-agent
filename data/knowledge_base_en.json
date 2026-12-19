@@ -418,13 +418,13 @@
      "[Deterrence][Individual] Browser scareware blocker (Microsoft Edge: when a full-screen fake 'your computer is infected' page is detected, the browser leaves full screen, stops the sound and warns; on by default on many devices): the fake support screen that leads to the scam call is stopped, which breaks the chain to Gate B. Limit: Edge only, and it does not stop a scam call that comes in without a fake screen."
     ],
     "Gate B: trusts the caller": [
-     "[Deterrence][Individual] Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off): Without remote-access software or permissions, a fake technician cannot take control of the computer, which breaks the chain to Gate C.",
      "[Detection][Individual] For calls posing as your bank, the bank app's call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: panics because of urgency and secrecy": [
      "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D1.",
      "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D1.",
-     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D1. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the limit can be lifted at a branch with ID."
+     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D1. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the limit can be lifted at a branch with ID.",
+     "[Deterrence][Individual] Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off): Without remote-access software or permissions, a fake technician cannot take control of the computer, which breaks the chain to Gate D2."
     ],
     "Gate D1: sends money by transfer, wire, gift cards or crypto": [
      "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate E. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
@@ -440,7 +440,7 @@
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-16 23:55",
+   "last_checked": "2026-12-19 16:30",
    "structure": {
     "stop_rule": "Scam networks that run call centers, spoof caller ID and buy victims' details (cannot be controlled)",
     "threat_chain": "A1 / A2 / A3 → B → C → D1 / D2 → E",
@@ -907,11 +907,10 @@
    "note": "Single type. STOP Rule: criminal groups run recruitment for money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled). 'Financial hardship' or 'low awareness' must never be the STOP Rule. A (sees a fake job ad and considers applying) → B (moved to an anonymous messaging app) → C (asked to send ID, bank details or to let money pass through their account: the point of no return) → D (threatened into committing crimes) → E (escalation to serious crime and danger). Victims are often young or in financial difficulty, so shields that work through parents' device settings and legal-aid systems are allowed. A person's resolve ('don't apply') is never a shield.",
    "key_shields": {
     "Gate A: sees a fake 'easy money' job ad and considers applying": [
-     "[Deterrence][Individual] Parental controls for minors (Apple Screen Time, Google Family Link) restricting app installs and adult content: A child's device cannot install unapproved apps or reach unsuitable job ads, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Parental controls for minors (Apple Screen Time, Google Family Link) restricting app installs and adult content: A child's device cannot install unapproved apps or reach unsuitable job ads, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] App-install approval for minors (Ask to Buy, Family Link approvals): New apps need a parent's approval, so a child cannot install the messaging app the recruiter asks for, which breaks the chain to Gate B."
     ],
-    "Gate B: moved to an anonymous messaging app such as Telegram, Signal or WhatsApp": [
-     "[Deterrence][Individual] App-install approval for minors (Ask to Buy, Family Link approvals): New apps need a parent's approval, so a child cannot install the messaging app the recruiter asks for, which breaks the chain to Gate C."
-    ],
+    "Gate B: moved to an anonymous messaging app such as Telegram, Signal or WhatsApp": [],
     "Gate C: asked to send ID or bank details, or to let money pass through their account (point of no return)": [
      "[Detection][Individual] Account alerts for incoming and outgoing payments on a young person's account, shared with a parent where the bank allows: Unusual money moving through the account is seen at once, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ],
@@ -923,7 +922,7 @@
    "worst_case_shields": [
     "[Recovery][Individual] Criminal defense lawyer or legal aid: Legal representation limits the consequences that can no longer be undone."
    ],
-   "last_checked": "2026-12-13 11:30",
+   "last_checked": "2026-12-19 16:30",
    "structure": {
     "stop_rule": "Criminal groups that recruit money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled)",
     "threat_chain": "A → B → C → D → E",
@@ -970,10 +969,6 @@
      "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate B. Limit: not in changing rooms, toilets or break rooms."
     ],
     "Gate B: work or personal information, photos or videos are posted": [
-     "[Deterrence][Organization] Invisible watermarking of printed and digital documents: The source and time of a photographed document can be identified automatically, which deters leaks and breaks the chain to Gate C1.",
-     "[Deterrence][Organization] Distributing documents as DRM-protected PDFs instead of paper: There is no paper copy to photograph and copying is restricted, which breaks the chain to Gate C1.",
-     "[Deterrence][Organization] Phone-free secure areas enforced by lockers and access control: Phones cannot be brought into areas with confidential material, which breaks the chain to Gate C1.",
-     "[Deterrence][Organization] Screenshot blocking in work apps (DRM or screen protection): Work apps disable screenshots on Android and iOS, which breaks the chain to Gate C1.",
      "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so they cannot collect and combine your details, which breaks the chain to Gate C2."
     ],
     "Gate C1: the post spreads and trust in the organization collapses": [
@@ -987,14 +982,18 @@
      "[Deterrence][Organization] Dedicated, MDM-managed devices for official accounts: Official accounts can be used only on dedicated devices where personal accounts cannot sign in, so posts from the wrong account do not happen, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Blocking social-media apps during shifts by MDM policy: Social-media apps cannot be opened on enrolled phones during work hours, which breaks the chain to Gate B.",
      "[Detection][Organization] Access logging and anomaly detection (SIEM): Unusual access or mass downloads of sensitive data trigger alerts, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Automatic removal of access when staff leave (identity lifecycle management): All accounts and access are disabled when someone leaves, so former staff cannot take data, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Automatic removal of access when staff leave (identity lifecycle management): All accounts and access are disabled when someone leaves, so former staff cannot take data, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Invisible watermarking of printed and digital documents: The source and time of a photographed document can be identified automatically, which deters leaks and breaks the chain to Gate B.",
+     "[Deterrence][Organization] Distributing documents as DRM-protected PDFs instead of paper: There is no paper copy to photograph and copying is restricted, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Phone-free secure areas enforced by lockers and access control: Phones cannot be brought into areas with confidential material, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Screenshot blocking in work apps (DRM or screen protection): Work apps disable screenshots on Android and iOS, which breaks the chain to Gate B."
     ]
    },
    "worst_case_shields": [
     "[Recovery][Organization] Takedown requests and legal claims through a lawyer: Removal of posts and damages are pursued through legal procedures.",
     "[Recovery][Organization] Cyber insurance: Damages and response costs are covered within the policy."
    ],
-   "last_checked": "2026-12-16 23:59",
+   "last_checked": "2026-12-19 16:30",
    "structure": {
     "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)",
     "threat_chain": "A1 / A2 / A3 / A4 → B → C1 → D1 / C2 → D2",
@@ -1182,19 +1181,18 @@
      "[Detection][Individual] Unknown-tracker alerts on iPhone and Android: The phone detects an unknown AirTag or other Bluetooth tracker moving with you and alerts you, which breaks the chain to Gate B1; it does not detect GPS trackers that report over the mobile network, and a tag that stays at home may not move with the phone. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] iPhone Safety Check / Android privacy checkup (review and stop location sharing and device access): Location sharing and app access that someone else set up are switched off in one pass, which breaks the chain to Gate B1.",
      "[Detection][Individual] Mobile security app that detects stalkerware: Monitoring apps hidden on the phone are detected so they can be removed, which breaks the chain to Gate B1. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Filtering messages from strangers (iPhone Messages: Filter Unknown Senders; Instagram and Facebook message controls; LINE: reject messages from people who are not friends): Messages from unknown people do not reach your main inbox or are refused, so contact and threats do not get through, which breaks the chain to Gate B2."
+     "[Deterrence][Individual] Filtering messages from strangers (iPhone Messages: Filter Unknown Senders; Instagram and Facebook message controls; LINE: reject messages from people who are not friends): Messages from unknown people do not reach your main inbox or are refused, so contact and threats do not get through, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Address confidentiality programs (US: state programs such as California's Safe at Home; UK: anonymous electoral registration; Australia: silent electoral enrolment): Your address is kept off public records, so it cannot be found through them, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Stripping location data from photos before posting (camera and social-media settings): Photos are shared without GPS data, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] One-step reset of location and account sharing (iPhone: Safety Check and Emergency Reset; Android: privacy and safety checkups): all location sharing, shared albums and app access for other people are stopped at once, which breaks the chain to Gate B1. Limit: the person must run it once, and it does not find hidden trackers or stalkerware."
     ],
-    "Gate B1: home or workplace is identified": [
-     "[Deterrence][Individual] Address confidentiality programs (US: state programs such as California's Safe at Home; UK: anonymous electoral registration; Australia: silent electoral enrolment): Your address is kept off public records, so it cannot be found through them, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Stripping location data from photos before posting (camera and social-media settings): Photos are shared without GPS data, which breaks the chain to Gate C."
-    ],
+    "Gate B1: home or workplace is identified": [],
     "Gate B2: contact and threats": [
      "[Deterrence][Individual] Video doorbell and cameras with cloud recording: Visible cameras put a stalker off, and anyone approaching the home is recorded automatically and the footage is kept off-site as evidence, which breaks the chain to Gate C.",
      "[Deterrence][Individual] Smart lock with auto-lock and rekeyed locks: Doors lock automatically and old or copied keys stop working, which breaks the chain to Gate C."
     ],
     "Gate C: routines are learned": [
      "[Recovery][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order): A court order bans contact and approach, and breaching it is a crime, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] One-step reset of location and account sharing (iPhone: Safety Check and Emergency Reset; Android: privacy and safety checkups): all location sharing, shared albums and app access for other people are stopped at once, which breaks the chain to Gate D. Limit: the person must run it once, and it does not find hidden trackers or stalkerware.",
      "[Deterrence][Individual] Monitored personal safety alarm with GPS: One press sends your location to a monitoring center or family, so help comes quickly, which breaks the chain to Gate D.",
      "[Detection][Individual] Court-ordered GPS monitoring of the offender with a victim alert app (e.g. SCRAM Ally, Washington State's victim notification program): the victim's phone and the monitoring center are alerted when the offender comes within a set distance, so police can come before contact, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ],
@@ -1204,7 +1202,7 @@
     "[Recovery][Individual] Victim support and compensation schemes (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime financial assistance): Financial help is provided after violent crime.",
     "[Recovery][Individual] A lawyer or legal aid for further court orders: Legal steps strengthen and enforce protection."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-19 16:30"
   },
   "child_safety": {
    "keywords": [
@@ -1241,15 +1239,15 @@
     ],
     "Gate A2: someone contacts the child online": [
      "[Deterrence][Individual] Parental controls (Apple Screen Time with Communication Limits, Google Family Link): Only approved contacts can message the child, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Apple Communication Safety and in-app parental controls (e.g. Roblox, Xbox, PlayStation family settings): Nudity is blurred for child accounts and chat with strangers is turned off or limited, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Apple Communication Safety and in-app parental controls (e.g. Roblox, Xbox, PlayStation family settings): Nudity is blurred for child accounts and chat with strangers is turned off or limited, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] A child's phone or watch that can contact only parent-approved people (e.g. Gabb, TickTalk; Apple Communication Limits, where parents approve new contacts): strangers cannot call or message the child, which breaks the chain to Gate B. Limit: it does not cover other devices or games the child uses."
     ],
     "Gate A3: an AI chatbot or AI companion app sends the child sexual or violent messages": [
      "[Deterrence][Individual] Parental controls that block apps above the child's age rating and need a parent's approval for every download (Apple Screen Time content restrictions and Ask to Buy; Google Family Link): Companion apps rated for older users cannot be installed, which breaks the chain to Gate D. Limit: the ratings come from app makers and stores, and chatbots used in a web browser need web filters as well.",
      "[Deterrence][Individual] Parental controls on the AI chatbot, with the child's account linked to a parent's (e.g. ChatGPT parental controls: extra safeguards that reduce graphic, sexual, romantic or violent role-play): The riskiest kinds of conversation are reduced, which breaks the chain to Gate D. Limit: it works only on the linked account and only for users old enough for the service (ChatGPT: 13 and over)."
     ],
     "Gate B: the child is lured or persuaded": [
-     "[Deterrence][Individual] Video doorbell and home cameras with app alerts: Parents see who comes to the door when the child is home alone, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] A child's phone or watch that can contact only parent-approved people (e.g. Gabb, TickTalk; Apple Communication Limits, where parents approve new contacts): strangers cannot call or message the child, which breaks the chain to Gate C. Limit: it does not cover other devices or games the child uses."
+     "[Deterrence][Individual] Video doorbell and home cameras with app alerts: Parents see who comes to the door when the child is home alone, which breaks the chain to Gate C."
     ],
     "Gate C: the child is taken away or meets the person": [
      "[Detection][Individual] GPS smartwatch or phone location sharing with SOS: The child's location helps police find them quickly, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
@@ -1259,7 +1257,7 @@
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-12-16 23:59",
+   "last_checked": "2026-12-19 16:30",
    "structure": {
     "stop_rule": "People who seek to harm children, in public places and online, and AI chatbots and companion apps that produce sexual or violent content for children (cannot be controlled)",
     "threat_chain": "A1 / A2 → B (starting threat) → C → D; A3 → D",
@@ -1482,17 +1480,16 @@
     "Gate A: a rogue trader knocks on the door or calls": [
      "[Deterrence][Individual] Video doorbell answered remotely by a family member (e.g. Ring, Google Nest with shared access): The doorbell rings on a family member's phone and they can talk to the caller, so the older person does not have to decide at the door, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Call-blocker device or carrier call screening on the landline (e.g. trueCall in the UK): Unknown callers are screened or blocked before the phone rings, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] 'No cold callers' door sticker (UK: also council No Cold Calling Zones where available): The sticker tells callers you do not deal at the door, and in Australia a door-to-door trader must leave when asked, which breaks the chain to Gate B."
+     "[Deterrence][Individual] 'No cold callers' door sticker (UK: also council No Cold Calling Zones where available): The sticker tells callers you do not deal at the door, and in Australia a door-to-door trader must leave when asked, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Smart lock that family members can keep locked remotely: The door stays locked from a family member's phone, so it cannot simply be opened to the trader, which breaks the chain to Gate B.",
+     "[Detection][Individual] Video doorbell that rings on family members' phones too, so they can see and talk to the visitor (e.g. Ring), with recording: family can turn away a trader before the door is opened, and visits are recorded, which breaks the chain to Gate B. Limit: family must be free to answer. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: the trader gets inside and makes false claims to pressure a quick decision": [
-     "[Deterrence][Individual] Smart lock that family members can keep locked remotely: The door stays locked from a family member's phone, so it cannot simply be opened to the trader, which breaks the chain to Gate C.",
-     "[Detection][Individual] Video doorbell that rings on family members' phones too, so they can see and talk to the visitor (e.g. Ring), with recording: family can turn away a trader before the door is opened, and visits are recorded, which breaks the chain to Gate C. Limit: family must be free to answer. The final decision and action rest with whoever receives the alert."
-    ],
+    "Gate B: the trader gets inside and makes false claims to pressure a quick decision": [],
     "Gate C: the trader blocks cancellation": [
-     "[Recovery][Individual] Legal cooling-off rights (US: FTC Cooling-Off Rule, 3 business days for in-home sales of $25 or more; UK: 14-day cancellation under the Consumer Contracts Regulations; Australia: 10 business days for unsolicited consumer agreements): Contracts signed at home can be cancelled within the period for a full refund, which breaks the chain to Gates D1 and D2."
+     "[Recovery][Individual] Legal cooling-off rights (US: FTC Cooling-Off Rule, 3 business days for in-home sales of $25 or more; UK: 14-day cancellation under the Consumer Contracts Regulations; Australia: 10 business days for unsolicited consumer agreements): Contracts signed at home can be cancelled within the period for a full refund, which breaks the chain to Gate E.",
+     "[Deterrence][Individual] Low daily transfer limit set in advance with a family member: Large payments are impossible without changing the limit first, which breaks the chain to Gate D1."
     ],
     "Gate D1: pays a large sum by bank transfer": [
-     "[Deterrence][Individual] Low daily transfer limit set in advance with a family member: Large payments are impossible without changing the limit first, which breaks the chain to Gate E.",
      "[Detection][Individual] Transaction alerts shared with a trusted family member: A family member is alerted to the payment and can contact the bank at once, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D2: hands over cash or a card": [
@@ -1503,7 +1500,7 @@
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): Bank transfers to rogue traders made because of a scam can be reimbursed.",
     "[Recovery][Individual] Card chargebacks and consumer-law remedies through Trading Standards, a state consumer agency or a lawyer: Money paid can be pursued under consumer law."
    ],
-   "last_checked": "2026-12-13 16:00",
+   "last_checked": "2026-12-19 16:30",
    "structure": {
     "stop_rule": "Rogue traders who use fake inspections or urgent repairs to push expensive contracts (cannot be controlled)",
     "threat_chain": "A → B → C → D1 / D2 → E",
@@ -1992,21 +1989,20 @@
     ],
     "Gate B: people are trapped in the collapsed building": [
      "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, so fire does not start in the rubble, which breaks the chain to Gate C1.",
-     "[Detection][Individual] Location sharing with family set up in advance (Find My on iPhone, location sharing in Google Maps): Your family can tell rescuers where you are, so the search is shorter, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Location sharing with family set up in advance (Find My on iPhone, location sharing in Google Maps): Your family can tell rescuers where you are, so the search is shorter, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold the fire back, which breaks the chain to Gate C1.",
+     "[Detection][Individual] Personal safety alarm or phone with emergency SOS and location sharing: Your location can be sent to rescuers, which helps them find you and breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C1: fire spreads to the trapped people": [
-     "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold the fire back, which breaks the chain to Gate D.",
      "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C2: rescue is delayed beyond survival time": [
-     "[Detection][Individual] Personal safety alarm or phone with emergency SOS and location sharing: Your location can be sent to rescuers, which helps them find you and breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
-    ]
+    "Gate C2: rescue is delayed beyond survival time": []
    },
    "worst_case_shields": [
     "(via Gate B2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies): Rebuilding and living costs are paid for within the policy.",
     "(via Gate B2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 21:00"
+   "last_checked": "2026-12-19 16:30"
   },
   "earthquake_fire": {
    "keywords": [

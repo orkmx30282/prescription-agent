@@ -2,6 +2,25 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (shields shown under the threat their own words say they prevent)
+
+- All 94 categories were read gate by gate, each shield against its own words. Sixteen shields were
+  shown under another gate than the one whose threat their words say they keep from happening;
+  each now names, and is shown under, that gate. Words, names and sources are unchanged.
+  - phone_scam: disabling remote-access tools, C to D2 (a fake technician cannot take control).
+  - money_mule: app-install approval for minors, C to B (cannot install the recruiter's app).
+  - doorstep_scam: the remotely locked smart lock and the doorbell that rings on family phones, C
+    to B; the low transfer limit, E to D1; legal cooling-off rights, D1 and D2 to E (a refund).
+  - earthquake_collapse: home sprinklers, D to C1; the phone or alarm with SOS and location, D to C2.
+  - sns_leakage (organization): watermarking, DRM-protected PDFs, phone-free areas and screenshot
+    blocking, C1 to B (nothing can be photographed or copied out).
+  - stalker: address confidentiality, stripping photo location data and the one-step reset of
+    location sharing, C and D to B1 (the home cannot be found).
+  - child_safety: a phone or watch that reaches only parent-approved contacts, C to B.
+- The cooling-off shield keeps its source check: only the gate it names changed.
+- Shields whose gate could be read either way were left as they were (the stalker's cameras and
+  smart lock, a child's GPS watch, interconnected smoke alarms after an earthquake).
+
 ## 2026-12-19 (bec_fraud: each shield under the threat it keeps from happening; one definition)
 
 - bec_fraud: shields were shown one gate late (DMARC under "one person can approve a large
