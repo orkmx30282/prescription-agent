@@ -152,12 +152,11 @@ export const KB = {
      "[Deterrence][Organization] Short session-token lifetimes and token binding: Session tokens expire quickly and are bound to the device, so a stolen session cookie cannot be replayed from another device, which breaks the chain to Gate E1.",
      "[Deterrence][Individual] Passkeys for online banking where the bank offers them: signing in needs the person's own device and fingerprint or face, so a stolen ID and password alone do not open the account, which breaks the chain to Gate E1. Limit: only at banks that offer passkeys."
     ],
-    "Gate E1: unauthorized login with the stolen ID/password": [
-     "[Deterrence][Individual] Separate accounts (a savings account with no online transfers plus a spending account topped up by a fixed automatic transfer): Most money sits in an account set to view-only or a $0/£0 online transfer limit, and only a set monthly amount moves to the spending account, so an intruder cannot move the savings, which breaks the chain to Gate F1."
-    ],
+    "Gate E1: unauthorized login with the stolen ID/password": [],
     "Gate F1: fraudulent transfer from online banking": [
      "[Defense][Both] Lower daily transfer limits in online banking: The bank enforces a low daily limit on transfers to new payees, which caps the loss and breaks the chain to bankruptcy (Gate G1).",
-     "[Detection][Both] Real-time transaction alerts by push notification or text: Every transfer triggers an instant alert so the account can be frozen within minutes, which breaks the chain to bankruptcy (Gate G1). The final decision and action rest with whoever receives the alert."
+     "[Detection][Both] Real-time transaction alerts by push notification or text: Every transfer triggers an instant alert so the account can be frozen within minutes, which breaks the chain to bankruptcy (Gate G1). The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): an intruder who signs in cannot move the savings, which breaks the chain to bankruptcy (Gate G1)."
     ],
     "Gate C2: opens the email's attachment": [
      "[Deterrence][Organization] Blocking macros in files from the internet by policy (Microsoft 365 Group Policy or Intune): Office macros in files marked as from the internet cannot run, so macro malware in attachments has no way to execute, which breaks the chain to Gates D21, D22 and D23.",
@@ -182,12 +181,12 @@ export const KB = {
      "[Deterrence][Both] FIDO2 / passkeys (stolen data cannot be used to log in): Passwords in the stolen data are not enough to sign in, which breaks the chain to Gate E22."
     ],
     "Gate E22: unauthorized login": [
-     "[Deterrence][Individual] Separate accounts (view-only savings plus a spending account topped up automatically, after data theft): Most money sits where online transfers are disabled, so an intruder can reach only the spending balance, which breaks the chain to Gate F22.",
      "[Detection][Organization] SIEM alerts for unusual sign-ins: Sign-ins from unusual IP addresses, times or devices trigger automatic account suspension, which breaks the chain to fraudulent transfer (Gate F22)."
     ],
     "Gate F22: fraudulent transfer": [
      "[Defense][Both] Lower daily transfer limits: The bank enforces a low daily limit, which caps the loss and breaks the chain to bankruptcy (Gate G22).",
-     "[Detection][Both] Transaction alerts and the bank's fraud monitoring: Instant alerts and automated holds on unusual payments stop further transfers, which breaks the chain to bankruptcy (Gate G22)."
+     "[Detection][Both] Transaction alerts and the bank's fraud monitoring: Instant alerts and automated holds on unusual payments stop further transfers, which breaks the chain to bankruptcy (Gate G22).",
+     "[Deterrence][Individual] Savings kept where online transfers are switched off (view-only or a $0/£0 online transfer limit, after data theft): an intruder who signs in with stolen data cannot move the savings, which breaks the chain to bankruptcy (Gate G22)."
     ],
     "Gate D23: data is encrypted": [
      "[Recovery][Both] Automatic versioned cloud backup with deletion protection (e.g. Backblaze with Object Lock, or file version history in OneDrive or Google Drive): Backups run automatically and earlier versions cannot be deleted by malware on the PC, so files can be restored from before the encryption, which breaks the chain to an unusable PC (Gate F232).",
@@ -268,9 +267,9 @@ export const KB = {
      "[Deterrence][Individual] Card 3-D Secure with in-app approval (Visa Secure, Mastercard Identity Check): Online card payments need approval in your banking app, so stolen card numbers alone cannot complete a payment, which breaks the chain to Gate E1."
     ],
     "Gate E1: unauthorized login or card misuse": [
-     "[Deterrence][Individual] Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer): Most money sits where online transfers are disabled, so a login reaches only the spending balance, which breaks the chain to Gate F1.",
      "[Defense][Individual] Lower card spending limits or card controls in the banking app: Low limits and blocks on online or overseas use cap what can be spent, which breaks the chain to further loss (Gate F1).",
-     "[Detection][Individual] Instant card transaction alerts: Every card use sends an alert so the card can be frozen in the app at once, which breaks the chain to further loss (Gate F1). The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Instant card transaction alerts: Every card use sends an alert so the card can be frozen in the app at once, which breaks the chain to further loss (Gate F1). The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): an intruder who signs in cannot move the savings, which breaks the chain to Gate F1."
     ],
     "Gate D2: installs a malicious app as told by the fake site": [
      "[Deterrence][Both] Google Play Protect and mobile security apps: Installed apps are scanned and malicious ones are disabled or removed, so data theft and sending scam texts do not start, which breaks the chain to Gate E2.",
@@ -353,9 +352,9 @@ export const KB = {
      "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the limit can be lifted at a branch with ID."
     ],
     "Gate D: fraudulent transfer or withdrawal": [
-     "[Deterrence][Individual] Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer): Most money sits where online transfers are disabled, so even an instructed transfer cannot move it, which breaks the chain to Gate E.",
      "[Defense][Both] Lower daily transfer and withdrawal limits: The bank enforces a low daily limit, so a single scam cannot empty the account, which breaks the chain to losing savings (Gate E).",
-     "[Detection][Individual] Instant transaction alerts and a trusted contact on the account: Alerts reach you and a family member at once so the account can be frozen quickly, which breaks the chain to losing savings (Gate E). The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Instant transaction alerts and a trusted contact on the account: Alerts reach you and a family member at once so the account can be frozen quickly, which breaks the chain to losing savings (Gate E). The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): even a transfer the person is talked into cannot move the savings online, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -809,7 +808,7 @@ export const KB = {
     ],
     "Gate D: more payments and escalation": [
      "[Detection][Individual] Transaction alerts shared with a trusted family member: Alerts for each payment reach a family member, who can contact the bank before the savings are gone, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Individual] Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer): Most money cannot be transferred online, so the loss is limited to the spending balance, which breaks the chain to Gate E."
+     "[Defense][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): the savings cannot be sent online, so the loss is limited, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -860,10 +859,10 @@ export const KB = {
     "Gate C: small 'profits' build trust, then large payments are requested": [],
     "Gate D: withdrawals are refused and 'fees' are demanded": [
      "[Detection][Individual] Transaction alerts shared with a trusted family member: Alerts for each payment reach a family member, who can contact the bank before the savings are gone, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Individual] Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer): Most money cannot be transferred online, so further 'fees' can only come from the spending balance, which breaks the chain to Gate E.",
      "[Deterrence][Individual] Low daily transfer limit and blocking payments to crypto platforms where the bank offers it: Large payments and payments to crypto exchanges are refused unless you change the settings, which breaks the chain to Gate E.",
      "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and scam warnings for new payees: The payee's name is checked and warnings are shown for first-time payments, which breaks the chain to Gate E. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
-     "[Detection][Individual] A trusted contact on brokerage accounts (US: FINRA Rule 4512 trusted contact person): The firm can contact a person you named if it suspects exploitation, which breaks the chain to Gate E. Limit: it covers money leaving the brokerage account, not transfers made straight from a bank. The final decision and action rest with whoever is contacted."
+     "[Detection][Individual] A trusted contact on brokerage accounts (US: FINRA Rule 4512 trusted contact person): The firm can contact a person you named if it suspects exploitation, which breaks the chain to Gate E. Limit: it covers money leaving the brokerage account, not transfers made straight from a bank. The final decision and action rest with whoever is contacted.",
+     "[Defense][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): further 'fees' cannot be paid online from the savings, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -7599,7 +7598,7 @@ export const CATALOGUE = {
   },
   {
    "domain": "money and cards",
-   "name": "Separate accounts: savings with online transfers off and a spending account topped up automatically",
+   "name": "Savings kept where online transfers are switched off (a view-only account or a zero online transfer limit)",
    "type": "deterrence",
    "actor": "individual",
    "stops": "an intruder or scammer moving your savings"

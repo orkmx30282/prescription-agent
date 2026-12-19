@@ -193,7 +193,7 @@
     },
     {
       "domain": "money and cards",
-      "name": "Separate accounts: savings with online transfers off and a spending account topped up automatically",
+      "name": "Savings kept where online transfers are switched off (a view-only account or a zero online transfer limit)",
       "type": "deterrence",
       "actor": "individual",
       "stops": "an intruder or scammer moving your savings"
