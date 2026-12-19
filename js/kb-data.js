@@ -149,11 +149,11 @@ export const KB = {
      "[Deterrence][Both] FIDO2 / passkeys (phishing-resistant sign-in): A passkey is bound to the genuine domain and never typed, so stolen passwords alone cannot be used to log in, which breaks the chain to Gate E1.",
      "[Deterrence][Both] Multi-factor authentication (authenticator app or security key): A second factor is required at every login, so a password alone cannot be used to sign in, which breaks the chain to Gate E1.",
      "[Deterrence][Organization] Policy blocking fallback to weaker sign-in methods (e.g. Microsoft Entra Conditional Access authentication strengths): The identity provider refuses SMS or email one-time codes for protected accounts, so an adversary-in-the-middle cannot downgrade sign-in, which breaks the chain to Gate E1.",
-     "[Deterrence][Organization] Short session-token lifetimes and token binding: Session tokens expire quickly and are bound to the device, so a stolen session cookie cannot be replayed from another device, which breaks the chain to Gate E1."
+     "[Deterrence][Organization] Short session-token lifetimes and token binding: Session tokens expire quickly and are bound to the device, so a stolen session cookie cannot be replayed from another device, which breaks the chain to Gate E1.",
+     "[Deterrence][Individual] Passkeys for online banking where the bank offers them: signing in needs the person's own device and fingerprint or face, so a stolen ID and password alone do not open the account, which breaks the chain to Gate E1. Limit: only at banks that offer passkeys."
     ],
     "Gate E1: unauthorized login with the stolen ID/password": [
-     "[Deterrence][Individual] Separate accounts (a savings account with no online transfers plus a spending account topped up by a fixed automatic transfer): Most money sits in an account set to view-only or a $0/£0 online transfer limit, and only a set monthly amount moves to the spending account, so an intruder cannot move the savings, which breaks the chain to Gate F1.",
-     "[Deterrence][Individual] Passkeys for online banking where the bank offers them: signing in needs the person's own device and fingerprint or face, so a stolen ID and password alone do not open the account, which breaks the chain to Gate F1. Limit: only at banks that offer passkeys."
+     "[Deterrence][Individual] Separate accounts (a savings account with no online transfers plus a spending account topped up by a fixed automatic transfer): Most money sits in an account set to view-only or a $0/£0 online transfer limit, and only a set monthly amount moves to the spending account, so an intruder cannot move the savings, which breaks the chain to Gate F1."
     ],
     "Gate F1: fraudulent transfer from online banking": [
      "[Defense][Both] Lower daily transfer limits in online banking: The bank enforces a low daily limit on transfers to new payees, which caps the loss and breaks the chain to bankruptcy (Gate G1).",
@@ -211,7 +211,7 @@ export const KB = {
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Legal protection for unauthorized transfers (US Regulation E, UK Payment Services Regulations, Australia's ePayments Code): Banks must refund unauthorized electronic transfers when they are reported promptly, within each country's conditions.",
     "(via Gate G22, B→C2→D22→E22→F22→G22) [Recovery][Individual] Debt relief through a lawyer or a free debt-advice service (e.g. bankruptcy or an IVA in the UK, Chapter 7/13 in the US, a debt agreement in Australia): Formal procedures give a fresh start after fraud leaves debts that cannot be paid."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-19 17:00"
   },
   "smishing": {
    "keywords": [
@@ -260,7 +260,8 @@ export const KB = {
     ],
     "Gate C: taps the link and opens the fake site": [
      "[Deterrence][Both] Password manager autofill limited to the saved domain: Credentials are never filled on a domain other than the genuine one, so nothing is entered on the fake site, which breaks the chain to Gate D1.",
-     "[Deterrence][Both] Keeping Android's 'Install unknown apps' permission off (the default): Apps can be installed only from official stores, so a fake site cannot get a malicious app onto the phone, which breaks the chain to Gate D2."
+     "[Deterrence][Both] Keeping Android's 'Install unknown apps' permission off (the default): Apps can be installed only from official stores, so a fake site cannot get a malicious app onto the phone, which breaks the chain to Gate D2.",
+     "[Deterrence][Individual] Blocking app installs from outside the official store (Samsung Auto Blocker, on by default on new models with One UI 6.1.1 or later; Google Play Protect's enhanced fraud protection, which blocks sideloaded apps that ask for SMS, notification or accessibility access in many countries): the app the fake site tells the person to install cannot be installed, which breaks the chain to Gate D2. Limit: the person can turn these off, and it depends on the phone model and country."
     ],
     "Gate D1: enters ID/password, card details or a one-time code on the fake site": [
      "[Deterrence][Both] FIDO2 / passkeys (phishing-resistant sign-in): Domain-bound passkeys are never typed, so stolen passwords or codes cannot be used to log in, which breaks the chain to Gate E1.",
@@ -273,11 +274,10 @@ export const KB = {
     ],
     "Gate D2: installs a malicious app as told by the fake site": [
      "[Deterrence][Both] Google Play Protect and mobile security apps: Installed apps are scanned and malicious ones are disabled or removed, so data theft and sending scam texts do not start, which breaks the chain to Gate E2.",
-     "[Deterrence][Individual] Blocking app installs from outside the official store (Samsung Auto Blocker, on by default on new models with One UI 6.1.1 or later; Google Play Protect's enhanced fraud protection, which blocks sideloaded apps that ask for SMS, notification or accessibility access in many countries): the app the fake site tells the person to install cannot be installed, which breaks the chain to Gate E2. Limit: the person can turn these off, and it depends on the phone model and country."
+     "[Deterrence][Individual] Android restricted settings (Android 13 and later, tighter in Android 15): an app installed from outside the store cannot be given SMS, notification-listener or accessibility access without extra steps, so it cannot read one-time codes or send texts, which breaks the chain to Gate E2. Limit: a determined person can still grant the access by following the scammer's instructions."
     ],
     "Gate E2: the app steals data and sends scam texts from the phone": [
-     "[Deterrence][Individual] Blocking carrier billing and premium-rate charges on your mobile account: The account cannot be charged for third-party purchases, so a hijacked phone cannot run up carrier-billing charges, which breaks the chain to Gate F2.",
-     "[Deterrence][Individual] Android restricted settings (Android 13 and later, tighter in Android 15): an app installed from outside the store cannot be given SMS, notification-listener or accessibility access without extra steps, so it cannot read one-time codes or send texts, which breaks the chain to Gate F2. Limit: a determined person can still grant the access by following the scammer's instructions."
+     "[Deterrence][Individual] Blocking carrier billing and premium-rate charges on your mobile account: The account cannot be charged for third-party purchases, so a hijacked phone cannot run up carrier-billing charges, which breaks the chain to Gate F2."
     ]
    },
    "worst_case_shields": [
@@ -285,7 +285,7 @@ export const KB = {
     "(via Gate F1, B→C→D1→E1→F1) [Recovery][Individual] Bank reimbursement for unauthorized or scam payments (US Regulation E; UK APP fraud reimbursement up to £85,000; Australia's ePayments Code and Scams Prevention Framework): Money taken from a bank account can be recovered within each scheme's conditions.",
     "(via Gate F2, B→C→D2→E2→F2) [Recovery][Individual] Factory reset and restore from a clean backup: Resetting the phone removes the malicious app, which stops the data theft and the scam texts."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-19 17:00"
   },
   "impersonation_combined": {
    "keywords": [
@@ -616,7 +616,9 @@ export const KB = {
      "[Deterrence][Organization] Windows LAPS (Local Administrator Password Solution): Each device has a unique, regularly rotated local admin password, so a password taken from the foothold cannot be reused on other machines, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Management servers (Active Directory, virtual desktop and device management) reachable only from dedicated admin workstations on a separate admin network (tiered administration): A foothold on ordinary systems cannot reach the servers that control every PC, which breaks the chain to Gate D2.",
      "[Detection][Organization] EDR (command-and-control and in-memory threat detection, with tamper protection): Beaconing, process injection and fileless payloads are detected in real time and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate D2.",
-     "[Deterrence][Individual] Windows Controlled folder access on a home PC: Turned on once in Windows Security > Virus & threat protection > Ransomware protection, it lets only allowed apps change your protected folders, so ransomware cannot encrypt them, which breaks the chain to Gate E2."
+     "[Deterrence][Individual] Windows Controlled folder access on a home PC: Turned on once in Windows Security > Virus & threat protection > Ransomware protection, it lets only allowed apps change your protected folders, so ransomware cannot encrypt them, which breaks the chain to Gate E2.",
+     "[Detection][Organization] SIEM (e.g. Microsoft Sentinel, Splunk): Authentication anomalies and internal scanning typical of lateral movement trigger alerts in real time, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] SOAR (e.g. Palo Alto Cortex XSOAR, Splunk SOAR): Playbooks isolate devices and disable accounts automatically on detection, which breaks the chain to Gate D2."
     ],
     "Gate D1: the attacker escalates to administrator privileges": [
      "[Deterrence][Organization] Data minimization (automatic deletion after the retention period): Data no longer needed is deleted automatically, so there is less to steal, which breaks the chain to Gate E1.",
@@ -625,8 +627,6 @@ export const KB = {
      "[Detection][Organization] NDR (e.g. Darktrace, ExtraHop): Large unusual uploads are detected and cut off automatically, which breaks the chain to Gate E1."
     ],
     "Gate D2: the attacker moves laterally inside the network": [
-     "[Detection][Organization] SIEM (e.g. Microsoft Sentinel, Splunk): Authentication anomalies and internal scanning typical of lateral movement trigger alerts in real time, which breaks the chain to Gates E1 and E2. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] SOAR (e.g. Palo Alto Cortex XSOAR, Splunk SOAR): Playbooks isolate devices and disable accounts automatically on detection, which breaks the chain to Gates E1 and E2.",
      "[Deterrence][Organization] Controlled folder access (Microsoft Defender, enforced by Group Policy or Intune): Untrusted processes cannot change files in protected folders, so ransomware cannot encrypt them, which breaks the chain to Gate E2.",
      "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection stops EDR-killer tools from switching the agent off first, which breaks the chain to Gate E2."
     ],
@@ -647,7 +647,7 @@ export const KB = {
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-16 23:55",
+   "last_checked": "2026-12-19 17:00",
    "structure": {
     "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)",
     "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F → G1 / G2; B2 → C2 → D2 → E1 / E2 → F",
@@ -828,23 +828,23 @@ export const KB = {
    "note": "Single type. STOP Rule: the existence and organization of scam groups. Entry through social-media ads or celebrity impersonation is the core. A (scam groups run fake investment ads or pose as celebrities on social media) → B (the person is drawn in and moved to a messaging group or a fake trading app: starting threat) → C (small 'profits' build trust, then large payments are requested) → D (withdrawals refused and 'fees' demanded) → E (the person keeps paying and loses their savings). The final threat is E. Checking regulators' warning lists is an action by the person, not a shield.",
    "key_shields": {
     "Gate A1: scam groups run fake investment ads or pose as celebrities on social media": [
-     "[Deterrence][Individual] Ad blocking or limiting personalized ads in social-media settings: Fewer investment ads are shown, so the scam ad is less likely to reach you, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Ad blocking or limiting personalized ads in social-media settings: Fewer investment ads are shown, so the scam ad is less likely to reach you, which breaks the chain to Gate B.",
+     "[Deterrence][Both] Browser and device phishing protection (Google Safe Browsing, Microsoft Defender SmartScreen): Known scam trading sites are blocked when opened, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Installing apps only from official app stores (Android 'Install unknown apps' off): A fake trading app shared as a download link cannot be installed, which breaks the chain to Gate B."
     ],
     "Gate A2: a stranger starts a friendly chat (a 'wrong number' text, a dating app, a messaging app) and brings up investing": [
-     "[Deterrence][Individual] Texts and messages from unknown senders filtered or blocked (iPhone: Filter Unknown Senders; Google Messages spam protection; WhatsApp: block unknown account messages and group adds limited to contacts): A 'wrong number' text goes to a separate list or never arrives, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Texts and messages from unknown senders filtered or blocked (iPhone: Filter Unknown Senders; Google Messages spam protection; WhatsApp: block unknown account messages and group adds limited to contacts): A 'wrong number' text goes to a separate list or never arrives, which breaks the chain to Gate B.",
+     "[Deterrence][Both] Browser and device phishing protection (Google Safe Browsing, Microsoft Defender SmartScreen): Known scam trading sites are blocked when opened, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Installing apps only from official app stores (Android 'Install unknown apps' off): A fake trading app shared as a download link cannot be installed, which breaks the chain to Gate B."
     ],
-    "Gate B: the person is drawn in and moved to a messaging group or a fake trading app": [
-     "[Deterrence][Both] Browser and device phishing protection (Google Safe Browsing, Microsoft Defender SmartScreen): Known scam trading sites are blocked when opened, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Installing apps only from official app stores (Android 'Install unknown apps' off): A fake trading app shared as a download link cannot be installed, which breaks the chain to Gate C."
-    ],
-    "Gate C: small 'profits' build trust, then large payments are requested": [
-     "[Deterrence][Individual] Low daily transfer limit and blocking payments to crypto platforms where the bank offers it: Large payments and payments to crypto exchanges are refused unless you change the settings, which breaks the chain to Gate D.",
-     "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and scam warnings for new payees: The payee's name is checked and warnings are shown for first-time payments, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
-     "[Detection][Individual] A trusted contact on brokerage accounts (US: FINRA Rule 4512 trusted contact person): The firm can contact a person you named if it suspects exploitation, which breaks the chain to Gate D. Limit: it covers money leaving the brokerage account, not transfers made straight from a bank. The final decision and action rest with whoever is contacted."
-    ],
+    "Gate B: the person is drawn in and moved to a messaging group or a fake trading app": [],
+    "Gate C: small 'profits' build trust, then large payments are requested": [],
     "Gate D: withdrawals are refused and 'fees' are demanded": [
      "[Detection][Individual] Transaction alerts shared with a trusted family member: Alerts for each payment reach a family member, who can contact the bank before the savings are gone, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Individual] Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer): Most money cannot be transferred online, so further 'fees' can only come from the spending balance, which breaks the chain to Gate E."
+     "[Defense][Individual] Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer): Most money cannot be transferred online, so further 'fees' can only come from the spending balance, which breaks the chain to Gate E.",
+     "[Deterrence][Individual] Low daily transfer limit and blocking payments to crypto platforms where the bank offers it: Large payments and payments to crypto exchanges are refused unless you change the settings, which breaks the chain to Gate E.",
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and scam warnings for new payees: The payee's name is checked and warnings are shown for first-time payments, which breaks the chain to Gate E. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
+     "[Detection][Individual] A trusted contact on brokerage accounts (US: FINRA Rule 4512 trusted contact person): The firm can contact a person you named if it suspects exploitation, which breaks the chain to Gate E. Limit: it covers money leaving the brokerage account, not transfers made straight from a bank. The final decision and action rest with whoever is contacted."
     ]
    },
    "worst_case_shields": [
@@ -854,7 +854,7 @@ export const KB = {
     "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
    ],
-   "last_checked": "2026-12-16 23:55",
+   "last_checked": "2026-12-19 17:00",
    "structure": {
     "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)",
     "start_threat": "The person is drawn in and moved to a messaging group or a fake trading app",
@@ -953,15 +953,15 @@ export const KB = {
      "[Deterrence][Organization] CASB (cloud access security broker): Uploads of sensitive keywords and files to social media are detected and blocked in the cloud, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Zero-trust network access with no local storage of work data: Work data is reached only through authenticated sessions and is not stored on personal devices, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Work containers on personal phones (Microsoft Intune App Protection, Samsung Knox): Work data cannot be copied or shared outside the managed container, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] DLP (blocking sending of files to personal email, cloud storage and social media): Files with sensitive data are blocked from leaving work devices, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Turning off location recording in the phone camera (iPhone: Settings > Privacy & Security > Location Services > Camera > Never; Android: the camera app's location setting): Photos are saved without location data, so a posted photo does not reveal where you live or go, which breaks the chain to Gate B."
+     "[Deterrence][Organization] DLP (blocking sending of files to personal email, cloud storage and social media): Files with sensitive data are blocked from leaving work devices, which breaks the chain to Gate B."
     ],
     "Gate A4: staff film pranks or bad behaviour at work and post the videos": [
      "[Deterrence][Organization] Personal phones kept in lockers during shifts, with the locker area and the work area separated by a door: There is no camera at hand in the kitchen or on the shop floor, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate B. Limit: not in changing rooms, toilets or break rooms."
     ],
     "Gate B: work or personal information, photos or videos are posted": [
-     "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so they cannot collect and combine your details, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so they cannot collect and combine your details, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Turning off location recording in the phone camera (iPhone: Settings > Privacy & Security > Location Services > Camera > Never; Android: the camera app's location setting): Photos are saved without location data, so a posted photo does not reveal where you live or go, which breaks the chain to Gate C2."
     ],
     "Gate C1: the post spreads and trust in the organization collapses": [
      "[Detection][Organization] 24-hour social listening (e.g. Brandwatch, Meltwater): Mentions of the company and sensitive keywords are monitored and leaks trigger the incident response automatically, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
@@ -985,7 +985,7 @@ export const KB = {
     "[Recovery][Organization] Takedown requests and legal claims through a lawyer: Removal of posts and damages are pursued through legal procedures.",
     "[Recovery][Organization] Cyber insurance: Damages and response costs are covered within the policy."
    ],
-   "last_checked": "2026-12-19 16:30",
+   "last_checked": "2026-12-19 17:00",
    "structure": {
     "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)",
     "threat_chain": "A1 / A2 / A3 / A4 → B → C1 → D1 / C2 → D2",
@@ -1682,21 +1682,22 @@ export const KB = {
    },
    "key_shields": {
     "Gate A1: waves overtop seawalls": [
-     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which gives time to evacuate before the water arrives and breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground (check state tsunami evacuation maps when moving): If the home is outside the inundation zone, the water does not reach it, which breaks the chain to Gate B."
     ],
     "Gate A2: water surges up rivers and drainage channels": [
-     "[Detection][Individual] NOAA Weather Radio with SAME alerts (US) or a battery radio tuned to emergency broadcasts: Warnings are received even if the power or mobile network fails, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground (check state tsunami evacuation maps when moving): If the home is outside the inundation zone, the water does not reach it, which breaks the chain to Gate B."
     ],
     "Gate B: the water reaches homes": [
-     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground (check state tsunami evacuation maps when moving): If the home is outside the inundation zone, the water does not reach it, which breaks the chain to Gates C1 and C2.",
-     "[Defense][Individual] A floating tsunami shelter capsule anchored on the property, for people who cannot evacuate in time (e.g. Survival Capsule, studied for Kuroshio Town, Japan): people inside float with the water and are protected from debris, which breaks the chain to Gate C1. Limit: a specialist product with little field use so far; evacuating to high ground comes first."
+     "[Defense][Individual] A floating tsunami shelter capsule anchored on the property, for people who cannot evacuate in time (e.g. Survival Capsule, studied for Kuroshio Town, Japan): people inside float with the water and are protected from debris, which breaks the chain to Gate C1. Limit: a specialist product with little field use so far; evacuating to high ground comes first.",
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which gives time to evacuate before the water arrives and breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] NOAA Weather Radio with SAME alerts (US) or a battery radio tuned to emergency broadcasts: Warnings are received even if the power or mobile network fails, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
     "(via Gate C2) [Recovery][Individual] Flood insurance that covers tsunami flooding (US: NFIP flood insurance; check private policies in other countries): Damage to the home and contents is paid for so the household can rebuild. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early.",
     "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; UK: local authority hardship support; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-19 17:00"
   },
   "storm_wind": {
    "keywords": [
@@ -1745,12 +1746,11 @@ export const KB = {
     ],
     "Gate B: residents are not yet safe when the wind arrives": [
      "[Deterrence][Individual] Storm shutters or impact-rated windows and doors (Australia: cyclone-rated shutters in cyclone regions): Openings are protected before the wind arrives without last-minute boarding up, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1."
+     "[Deterrence][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1.",
+     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gate C1.",
+     "[Deterrence][Individual] Impact-resistant roofing tested to UL 2218 Class 4 (some US states require insurers to give a discount for it): Hail and wind-blown debris do not break the roof covering, so the house stays closed to wind and rain, which breaks the chain to Gate C1."
     ],
-    "Gate C1: the wind damages the building": [
-     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gates D1 and D3.",
-     "[Deterrence][Individual] Impact-resistant roofing tested to UL 2218 Class 4 (some US states require insurers to give a discount for it): Hail and wind-blown debris do not break the roof covering, so the house stays closed to wind and rain, which breaks the chain to Gates D1 and D3."
-    ],
+    "Gate C1: the wind damages the building": [],
     "Gate C2: the power is cut for a long time": [
      "[Deterrence][Individual] Backup power (battery storage or a generator with a transfer switch): Lights, communication and medical devices keep working through an outage, which breaks the chain to Gate D2.",
      "[Defense][Individual] Cold-weather kit at home (warm bedding, layers, battery lights and radio, food that needs no cooking): Once in place, it keeps people warm, informed and fed through a long outage, which breaks the chain to Gate D2.",
@@ -1767,7 +1767,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured by debris or collapse in the storm.",
     "(via Gate D2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-19 17:00"
   },
   "storm_flood": {
    "keywords": [
@@ -2539,7 +2539,8 @@ export const KB = {
      "[Deterrence][Both] Antivirus that stays on and updates itself (e.g. Microsoft Defender Antivirus, built into Windows): Known malware is stopped when it starts, before it can steal passwords, which breaks the chain to Gate C1.",
      "[Detection][Organization] EDR with tamper protection and automatic isolation (e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): Malicious behaviour is detected and the device is cut off from the network, so it cannot be controlled remotely, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] A standard (non-administrator) account for daily use on the computer: Malware cannot install itself deeply or read other users' data, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] Android restricted settings left on (Android 13 and later): Apps installed from outside the store cannot simply be given accessibility access, which fake apps use to control the phone remotely, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] Android restricted settings left on (Android 13 and later): Apps installed from outside the store cannot simply be given accessibility access, which fake apps use to control the phone remotely, which breaks the chain to Gate C2.",
+     "[Deterrence][Both] Protective DNS that blocks known malicious domains on the home or office network (e.g. Quad9, Cloudflare 1.1.1.2, Cisco Umbrella): The malware cannot reach its command servers, which breaks the chain to Gate C2."
     ],
     "Gate C1: saved passwords, signed-in sessions and card details are stolen": [
      "[Deterrence][Both] Passkeys, or two-step verification with an authenticator app or security key: A stolen password alone cannot sign in, which breaks the chain to Gate D1. Limit: a stolen signed-in session can still be used until it ends.",
@@ -2547,7 +2548,6 @@ export const KB = {
      "[Defense][Individual] Low limits on online banking transfers and card payments: The amount that can be taken is capped, which breaks the chain to Gate D1."
     ],
     "Gate C2: the device is controlled remotely: it is spied on, or used in a botnet to attack others": [
-     "[Deterrence][Both] Protective DNS that blocks known malicious domains on the home or office network (e.g. Quad9, Cloudflare 1.1.1.2, Cisco Umbrella): The malware cannot reach its command servers, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Egress filtering that allows only approved outbound connections (next-generation firewall): The malware cannot receive orders or send data out, which breaks the chain to Gate D2."
     ]
    },
@@ -2556,7 +2556,7 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Cyber insurance with incident response services: Investigation, recovery and losses are covered.",
     "(via Gate D2) [Recovery][Individual] Factory reset and restore from a backup made before the infection (iPhone or Android backup, Windows reset): The malware is removed and the device can be used safely again."
    ],
-   "last_checked": "2026-12-16 23:59"
+   "last_checked": "2026-12-19 17:00"
   },
   "data_leak_org": {
    "keywords": [
@@ -3182,7 +3182,8 @@ export const KB = {
      "[Detection][Both] Recall alerts for the car's battery, registered by VIN, with automatic over-the-air updates turned on (US: the NHTSA SaferCar app; Japan: the maker's recall notices and the transport ministry's recall search): A battery defect and its repair reach the owner as soon as they are announced, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Charge limit set once in the car or its app (often 80%): The battery is not held at full charge; makers have told owners to set such a limit in recalls for battery fire risk, which breaks the chain to Gate B. Limit: it lowers the risk and does not repair a faulty battery; a recall notice may also say to park outside.",
      "[Deterrence][Individual] Home charger installed by a qualified electrician on its own circuit with residual-current protection (UK: to the Wiring Regulations; US: to NEC Article 625; Japan: a dedicated EV outlet or charger fitted by an electrician): The charger and wiring are rated for hours of high current and cut off on a fault, so they do not overheat, which breaks the chain to Gate B. Limit: it does not stop a fault inside the battery itself.",
-     "[Detection][Organization] Heat detection or thermal-imaging cameras over EV charging bays, linked to an alarm and to the chargers' power: A battery that starts to heat up is found and charging is cut automatically, often before flames appear, which breaks the chain to Gate B."
+     "[Detection][Organization] Heat detection or thermal-imaging cameras over EV charging bays, linked to an alarm and to the chargers' power: A battery that starts to heat up is found and charging is cut automatically, often before flames appear, which breaks the chain to Gate B.",
+     "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up is found early and charging stops, which breaks the chain to Gate B. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: fire spreads from another vehicle in a car park or on a ship, or someone sets the vehicle alight": [
      "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate B.",
@@ -3190,7 +3191,6 @@ export const KB = {
     ],
     "Gate B: the vehicle is on fire (starting threat)": [
      "[Defense][Organization] Fire-separated charging bays with smoke ventilation (charging placed on open decks or in bays with fire-resistant walls and smoke extraction): Fire and smoke from one vehicle are kept away from people and the rest of the building, which breaks the chain to Gates C1 and C2.",
-     "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up is found early and charging stops, which breaks the chain to Gates C1 and C2. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Heat alarm in the garage or carport at home, interconnected with the smoke alarms in the house: A fire in a parked or charging car sounds every alarm in the house, so people asleep are woken in time, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once.",
      "[Defense][Individual] Fire-resistant wall, ceiling and self-closing door between an attached garage and the house: A burning car is kept apart from the living space for long enough to get out, which breaks the chain to Gate C1. Limit: it slows the fire and does not put it out."
     ],
@@ -3203,7 +3203,7 @@ export const KB = {
     "(via Gate D2) [Recovery][Individual] Motor insurance that covers fire (Japan: vehicle insurance; UK: comprehensive, or third party, fire and theft; US: comprehensive coverage): The burned vehicle is repaired or its value is paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Fleet motor insurance with fire cover, and property and business interruption insurance for the car park, depot or building: Lost vehicles, damage to the building and lost income are paid within the policy."
    ],
-   "last_checked": "2026-12-16 23:59"
+   "last_checked": "2026-12-19 17:00"
   },
   "vehicle_flood": {
    "keywords": [
@@ -6967,20 +6967,20 @@ export const KB = {
     ],
     "Gate B: the abuse is repeated and grows worse (starting threat)": [
      "[Defense][Individual] Court protection order that bans contact and can make the abuser leave the home (Japan: protection orders under the Act on the Prevention of Spousal Violence; US: civil protective or restraining orders; England and Wales: Domestic Abuse Protection Orders and non-molestation orders; Australia: apprehended violence orders or intervention orders): the abuser is ordered to stay away and to stop contact, and a breach is a crime the police act on, which breaks the chain to Gates C1 and C2. In Japan the approach ban was lengthened to one year and penalties for breaches raised in April 2024; in England and Wales, Domestic Abuse Protection Orders became available nationwide on 25 November 2026. Limit: an order is only as strong as its enforcement, and the period after it is served can be dangerous.",
-     "[Defense][Individual] Firearm ban that comes with a protection order (US: federal law bars anyone under a qualifying domestic violence restraining order from having guns, upheld by the Supreme Court in United States v. Rahimi in 2024, and many states require the guns to be surrendered): the abuser must give up guns and cannot buy one through a background check, which breaks the chain to Gate D. Limit: it depends on the order being entered in the background check system and on surrender being enforced."
+     "[Defense][Individual] Firearm ban that comes with a protection order (US: federal law bars anyone under a qualifying domestic violence restraining order from having guns, upheld by the Supreme Court in United States v. Rahimi in 2024, and many states require the guns to be surrendered): the abuser must give up guns and cannot buy one through a background check, which breaks the chain to Gate D. Limit: it depends on the order being entered in the background check system and on surrender being enforced.",
+     "[Deterrence][Individual] Address protection for victims (Japan: the DV support measures that stop the abuser from getting the victim's residence record and family register attachments; US: state address confidentiality programs that give a substitute address; UK: anonymous registration on the electoral register): official records no longer reveal the new address, which breaks the chain to Gate C2. Limit: the address can still be found through friends, social media or a tracker, and clerical errors at city offices have handed protected addresses to abusers (in Japan, Saitama City in August 2026 and Sapporo's Chuo Ward in November 2026)."
     ],
     "Gate C1: the person cannot get away safely": [
      "[Detection][Individual] Phone emergency SOS set up in advance, with emergency contacts (pressing the side button several times calls the emergency number and sends the location to chosen contacts; iPhone and Android): help is called and the location shared in seconds, even when the person cannot speak, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: after separating, the abuser finds the person's new address or keeps coming after them": [
-     "[Deterrence][Individual] Address protection for victims (Japan: the DV support measures that stop the abuser from getting the victim's residence record and family register attachments; US: state address confidentiality programs that give a substitute address; UK: anonymous registration on the electoral register): official records no longer reveal the new address, which breaks the chain to Gate D. Limit: the address can still be found through friends, social media or a tracker, and clerical errors at city offices have handed protected addresses to abusers (in Japan, Saitama City in August 2026 and Sapporo's Chuo Ward in November 2026).",
      "[Detection][Individual] Court-ordered GPS monitoring of the abuser with a victim alert (e.g. SCRAM Ally, state victim notification programs in the US): the victim's phone is warned when the abuser comes within a set distance, and the monitoring center calls the police, which breaks the chain to Gate D. Limit: only where a court orders it. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): public schemes pay for treatment, lost income and, after a death, the family's costs."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-19 17:00"
   },
   "antisocial_dealings": {
    "keywords": [
