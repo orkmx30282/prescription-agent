@@ -2,6 +2,17 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (ransomware: shields on every way into the gate they protect)
+
+- The author's real-case test after PR #158: from A1 (a flaw in a public server) the organization's
+  map showed no shield under E1 (data is exfiltrated), because the exfiltration shields were filed
+  only on the email way in (D1) and SIEM and SOAR had moved to D2. Fixed: data minimization, DLP,
+  egress allow-listing and NDR are also filed on the D2 way into E1; egress restriction with DNS
+  filtering and EDR with tamper protection are also filed on the A1 way into C2. The EDR whose words
+  say it detects command-and-control beaconing is shown under C2 (the foothold), not D2.
+- Shields that the knowledge base files on one way in only, at gates after the first step, are
+  listed for the author to judge in the review sheet (sheet "入口で欠ける盾").
+
 ## 2026-12-19 (deepfake_scam: carrier scam-call blocking under Gate B)
 
 - The author's real-case test: carrier scam-call blocking either stops a known scam number before

@@ -588,7 +588,10 @@
     "Gate A1: attackers target software vulnerabilities in public servers or network devices": [
      "[Deterrence][Organization] Removing unnecessary internet exposure (replacing VPN appliances with ZTNA such as Zscaler Private Access, Cloudflare Access or Palo Alto Prisma Access; hiding admin interfaces): Devices and admin pages that need not be public are not exposed, so there is no publicly reachable appliance to exploit, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Automatic security updates for servers (e.g. ManageEngine Patch Manager Plus, AWS Systems Manager Patch Manager, unattended-upgrades on Linux) plus the vendor's automatic firmware updates for VPN and firewall appliances that support them: Fixes for the OS, middleware such as PHP and appliance firmware are applied automatically once vendors release them, so known vulnerabilities stay closed, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Web application firewall (e.g. Cloudflare WAF, AWS WAF): Requests matching known exploit patterns are blocked in front of the web server, which breaks the chain to Gate C2."
+     "[Deterrence][Organization] Web application firewall (e.g. Cloudflare WAF, AWS WAF): Requests matching known exploit patterns are blocked in front of the web server, which breaks the chain to Gate C2.",
+     "[Detection][Organization] EDR (command-and-control and in-memory threat detection, with tamper protection): Beaconing, process injection and fileless payloads are detected in real time and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Egress restriction and DNS filtering (next-generation firewall allow-list, Cisco Umbrella, etc.): Traffic to unapproved destinations and lookups of malicious domains are blocked, so the malware cannot reach a command-and-control server, which breaks the chain to Gate C2.",
+     "[Detection][Organization] EDR with tamper protection enabled (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint with Tamper Protection): Malicious behavior is detected in real time, the process is killed and the device isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2."
     ],
     "Gate A2: attackers brute-force or use stolen credentials against RDP and other remote access": [
      "[Deterrence][Organization] Not exposing RDP to the internet (block TCP 3389 at the firewall): Remote Desktop is not reachable from the internet, so there is nothing to brute-force, which breaks the chain to Gate C1.",
@@ -623,7 +626,6 @@
      "[Deterrence][Organization] Network segmentation (VLANs, micro-segmentation): Business systems, sensitive servers, backups, user devices and each factory's control network (OT, kept apart from office IT) are separated and only necessary traffic is allowed, so the foothold cannot reach other hosts or stop every plant at once, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Windows LAPS (Local Administrator Password Solution): Each device has a unique, regularly rotated local admin password, so a password taken from the foothold cannot be reused on other machines, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Management servers (Active Directory, virtual desktop and device management) reachable only from dedicated admin workstations on a separate admin network (tiered administration): A foothold on ordinary systems cannot reach the servers that control every PC, which breaks the chain to Gate D2.",
-     "[Detection][Organization] EDR (command-and-control and in-memory threat detection, with tamper protection): Beaconing, process injection and fileless payloads are detected in real time and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate D2.",
      "[Deterrence][Individual] Windows Controlled folder access on a home PC: Turned on once in Windows Security > Virus & threat protection > Ransomware protection, it lets only allowed apps change your protected folders, so ransomware cannot encrypt them, which breaks the chain to Gate E2.",
      "[Detection][Organization] SIEM (e.g. Microsoft Sentinel, Splunk): Authentication anomalies and internal scanning typical of lateral movement trigger alerts in real time, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
      "[Defense][Organization] SOAR (e.g. Palo Alto Cortex XSOAR, Splunk SOAR): Playbooks isolate devices and disable accounts automatically on detection, which breaks the chain to Gate D2."
@@ -636,7 +638,11 @@
     ],
     "Gate D2: the attacker moves laterally inside the network": [
      "[Deterrence][Organization] Controlled folder access (Microsoft Defender, enforced by Group Policy or Intune): Untrusted processes cannot change files in protected folders, so ransomware cannot encrypt them, which breaks the chain to Gate E2.",
-     "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection stops EDR-killer tools from switching the agent off first, which breaks the chain to Gate E2."
+     "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection stops EDR-killer tools from switching the agent off first, which breaks the chain to Gate E2.",
+     "[Deterrence][Organization] Data minimization (automatic deletion after the retention period): Data no longer needed is deleted automatically, so there is less to steal, which breaks the chain to Gate E1.",
+     "[Deterrence][Organization] DLP (e.g. Microsoft Purview, Symantec DLP): Files with sensitivity labels are blocked from leaving the organization, which breaks the chain to Gate E1.",
+     "[Deterrence][Organization] Egress allow-listing (next-generation firewall, e.g. Palo Alto, Fortinet): All outbound traffic except to approved destinations is blocked, so data cannot be sent to the attackers' servers, which breaks the chain to Gate E1.",
+     "[Detection][Organization] NDR (e.g. Darktrace, ExtraHop): Large unusual uploads are detected and cut off automatically, which breaks the chain to Gate E1."
     ],
     "Gate E1: confidential data is exfiltrated": [
      "[Defense][Organization] Encryption of stored data: Confidential data is stored encrypted, so stolen copies cannot be read or used as leverage, which breaks the chain to extortion (Gate F)."
@@ -655,7 +661,7 @@
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-19 17:00",
+   "last_checked": "2026-12-19 18:00",
    "structure": {
     "stop_rule": "The existence and activity of ransomware attackers and criminal groups (cannot be controlled)",
     "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F → G1 / G2; B2 → C2 → D2 → E1 / E2 → F",
