@@ -6,6 +6,7 @@ Each entry says what changed, in which category, and why. The date of each check
 
 - subscription_trap: the duty to promptly cancel a direct debit is now credited to Australia's Banking Code of Practice and Customer Owned Banking Code of Practice, not the ePayments Code, which has no such general duty.
 - home_accident: removed the Japan example from the button-battery compartment shield; the 子供PSC technical standard for toys for under-3s does not name battery compartments.
+- ransomware: Gate F's encryption shield now names encryption whose keys and decryption rights sit outside the systems attackers can take over, with its limit (whole-disk and transparent database encryption do not count). The incident response retainer at Gates G1 and G2 now says that the attackers decide whether to publish, so plan on publication.
 - ransomware: merged two EDR shields at Gate C2 that described the same product into one; it is still shown from A1 and A3.
 
 ## 2026-12-19 (ransomware made with generative AI)
