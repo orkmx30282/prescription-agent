@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (new category: fake_remote_hire)
+
+- fake_remote_hire (organization): fraudulent remote workers, including North Korean IT workers, who use stolen or AI-made identities, AI help in technical tests, stand-ins and laptop farms to get remote jobs (A1) or contracts through freelance platforms (A2). Shields at B: live identity verification, duplicate checks in the applicant tracking system, laptops shipped only to the verified address, remote-access tools blocked, risky sign-in detection; at C1: pay only to the worker's own local bank account; at C2: least privilege, DLP, insider risk detection. Sources: FBI PSAs of 16 May 2024, 23 January 2025 and 13 October 2026; the joint alert of Japan, the US and Korea (31 July 2026). Added after a real case on the live site was refused as deception.
+
 ## 2026-12-19 (source checks and a duplicate)
 
 - subscription_trap: the duty to promptly cancel a direct debit is now credited to Australia's Banking Code of Practice and Customer Owned Banking Code of Practice, not the ePayments Code, which has no such general duty.
