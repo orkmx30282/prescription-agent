@@ -2955,11 +2955,11 @@ export const KB = {
    },
    "key_shields": {
     "Gate A: attackers collect voice and video clips of a relative or friend from public posts": [
-     "[Deterrence][Individual] Private social-media accounts with followers limited to people you know (privacy settings on Instagram, Facebook, TikTok and similar): Voice and video clips are no longer public, so strangers have fewer samples to clone, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Private social-media accounts with followers limited to people you know (privacy settings on Instagram, Facebook, TikTok and similar): Voice and video clips are no longer public, so strangers have fewer samples to clone, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Carrier scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK: e.g. BT Call Protect; Australia: your carrier's scam-call filter): Known scam numbers are blocked or labeled 'Scam Likely' before the phone rings, which breaks the chain to Gate B."
     ],
     "Gate B: a call, video call or voice message in a relative's cloned voice or face arrives, claiming an emergency (starting threat)": [
      "[Deterrence][Individual] Silencing calls from unknown numbers (iPhone: Silence Unknown Callers; Android: Call Screen; WhatsApp: Silence Unknown Callers): A call from a number not in your contacts is screened or does not ring, so the cloned voice does not reach you live, which breaks the chain to Gate C. It does not stop calls that spoof a number saved in your contacts.",
-     "[Deterrence][Individual] Carrier scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK: e.g. BT Call Protect; Australia: your carrier's scam-call filter): Known scam numbers are blocked or labeled 'Scam Likely' before the phone rings, which breaks the chain to Gate C.",
      "[Detection][Individual] Deepfake detection software on the computer (e.g. McAfee Deepfake Detector, Norton Deepfake Protection): An alert appears when a video or audio played on the computer contains an AI-generated voice, so a faked video message is flagged before it is believed, which breaks the chain to Gate C. It does not cover ordinary phone calls. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] AI voice detection on ordinary phone calls (e.g. Hiya AI Voice Detection in Hiya-powered phone apps): a synthetic or cloned voice is flagged during the call, which breaks the chain to Gate C. Limit: detection is not certain, and only in apps or carriers that include it. The final decision and action rest with whoever receives the alert."
     ],
@@ -2977,7 +2977,7 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-19 17:30"
   },
   "home_fire": {
    "keywords": [

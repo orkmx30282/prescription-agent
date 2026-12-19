@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (deepfake_scam: carrier scam-call blocking under Gate B)
+
+- The author's real-case test: carrier scam-call blocking either stops a known scam number before
+  the phone rings (Gate B, the call arrives) or labels it (Gate C, the person believes it). The
+  author's decision: Gate B. Words, name and sources are unchanged.
+
 ## 2026-12-19 (shields under the threat their words prevent, second reading)
 
 - The author's test with a real case (a social-media investment scam) showed shields one gate off
