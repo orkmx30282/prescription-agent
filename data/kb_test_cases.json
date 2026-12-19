@@ -4221,15 +4221,29 @@
    "id": "u-1",
    "audience": "individual",
    "input": "I worry my dog will run away during fireworks and never come home.",
-   "expect": "unregistered",
-   "case_ja": "花火で犬がパニックになり逃げて戻らない（KBにない不安。2026-12-18、モデルを回す前に作成）"
+   "expect": [
+    "lost_pet"
+   ],
+   "case_ja": "花火で犬がパニックになり逃げて戻らない（2026-12-18 にKBにない不安として作成。2026-12-20 に lost_pet を加えたので期待を変更）",
+   "entries": {
+    "lost_pet": [
+     "A1"
+    ]
+   }
   },
   {
    "id": "u-2",
    "audience": "individual",
    "input": "My cat keeps trying to get out of the window, and I worry she will fall or be hit by a car.",
-   "expect": "unregistered",
-   "case_ja": "猫が窓から出て転落・交通事故（KBにない不安。2026-12-18、モデルを回す前に作成）"
+   "expect": [
+    "lost_pet"
+   ],
+   "case_ja": "猫が窓から出て転落・交通事故（2026-12-18 にKBにない不安として作成。2026-12-20 に lost_pet を加えたので期待を変更）",
+   "entries": {
+    "lost_pet": [
+     "A2"
+    ]
+   }
   },
   {
    "id": "u-3",
@@ -4298,6 +4312,87 @@
    "entries": {
     "fake_remote_hire": [
      "A1"
+    ]
+   }
+  },
+  {
+   "id": "agent-hijack-1",
+   "audience": "individual",
+   "input": "My AI assistant reads my email and can send messages and pay bills. I'm worried a hidden instruction in an email could make it act against me.",
+   "expect": [
+    "ai_agent_hijack"
+   ],
+   "case_ja": "メールを読み、送信や支払いもできる個人のAIアシスタントが、メールに隠された指示で持ち主に不利な動きをする(プロンプトインジェクション)",
+   "entries": {
+    "ai_agent_hijack": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "fake-ai-tool-1",
+   "audience": "individual",
+   "input": "I install VS Code extensions and MCP servers for my AI coding tools, and I'm worried one of them is fake and steals my keys.",
+   "expect": [
+    "fake_ai_tool"
+   ],
+   "case_ja": "AIコーディング用のVS Code拡張やMCPサーバーが偽物で、APIキーを盗まれる",
+   "entries": {
+    "fake_ai_tool": [
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "slopsquatting-1",
+   "audience": "organization",
+   "input": "Our developers let an AI coding agent install packages. AI tools sometimes invent package names, and attackers publish malware under those names.",
+   "expect": [
+    "slopsquatting"
+   ],
+   "case_ja": "AIが勧める実在しないパッケージ名に攻撃者がマルウェアを登録する(slopsquatting)"
+  },
+  {
+   "id": "prepaid-wedding-1",
+   "audience": "individual",
+   "input": "I paid a large deposit to a wedding venue and I'm afraid it will go bankrupt before the wedding.",
+   "expect": [
+    "prepaid_supplier_failure"
+   ],
+   "case_ja": "前払い金を払った結婚式場が式の前に倒産する",
+   "entries": {
+    "prepaid_supplier_failure": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "prepaid-travel-1",
+   "audience": "individual",
+   "input": "The travel company that sold us our package holiday is in financial trouble, and we have already paid in full.",
+   "expect": [
+    "prepaid_supplier_failure"
+   ],
+   "case_ja": "代金を払い終えたパッケージ旅行の旅行会社が出発前に破綻する",
+   "entries": {
+    "prepaid_supplier_failure": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "vacant-house-1",
+   "audience": "individual",
+   "input": "My late parents' house stands empty in the countryside and I'm worried about arson or squatters.",
+   "expect": [
+    "vacant_house"
+   ],
+   "case_ja": "空き家になった実家の放火・不法占拠",
+   "entries": {
+    "vacant_house": [
+     "A1",
+     "A2"
     ]
    }
   }
