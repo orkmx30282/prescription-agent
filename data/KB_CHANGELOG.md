@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (fake_remote_hire: least privilege removed)
+
+- fake_remote_hire: removed least privilege and just-in-time access from Gate C2. Working as designed, it still leaves the worker the code and data the task needs, to steal or to plant malware in, so it does not keep C2's threat from happening (the author's rule for judging a shield). Gate C2 keeps DLP and insider risk detection. The category note now says why.
+
 ## 2026-12-19 (placement wording in category notes)
 
 - phishing and ransomware notes now describe where a shield goes in the author's words (a shield is written at the gate whose threat it keeps from happening), with the gates the page shows: in ransomware, FIDO2 and MFA at C1, ITDR at D1, SOAR at D2, application and script control at B2, egress filtering at C2, PAM and Credential Guard at D1, segmentation and LAPS at D2, DLP, data minimization and egress allow-listing at E1, stopping encryption at E2. No shield moved.
