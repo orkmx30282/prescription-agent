@@ -1114,3 +1114,38 @@ test("tidyDraft keeps home and contents insurance only for a worry about the hom
   assert.deepEqual(PrescriptionRules.tidyDraft(draft("your dog", "your dog is lost")).worst_cases[0].shields, []);
   assert.equal(PrescriptionRules.tidyDraft(draft("your flat", "water damages your belongings")).worst_cases[0].shields.length, 1);
 });
+
+test("a shield names a gate the map has, and every final gate has its worst case", () => {
+  // From live run 5: a dog's GPS collar broke "the chain to Gate D" with no Gate D, and a cat's map
+  // had a worst case for the fall (Gate C1) but none for being hit by a car (Gate C2).
+  const ghost = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  ghost.threats[1].shields[0].summary = "It blocks scam ads, which breaks the chain to Gate F.";
+  assert.match(PrescriptionRules.check(ghost).reason, /the map has no Gate F/);
+  const two = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  const last = two.threats.find((gate) => gate.id === "Gate E");
+  last.next_threats = [];
+  two.threats.find((gate) => gate.id === "Gate D2").next_threats = ["Gate F"];
+  two.threats.push({ id: "Gate F", description: "The courier disappears with the card", next_threats: [], is_final: true, shields: [] });
+  assert.match(PrescriptionRules.check(two).reason, /Gate F is a final gate, but no worst case follows it/);
+  two.worst_cases.push({ description: "The courier disappears with the card (via Gate F)", shields: [] });
+  assert.doesNotMatch(PrescriptionRules.check(two).reason || "", /no worst case follows it/);
+  // One shared outcome that names no final gate is not asked for more.
+  const shared = structuredClone(two);
+  shared.worst_cases = [{ description: "The person loses their savings", shields: [] }];
+  assert.doesNotMatch(PrescriptionRules.check(shared).reason || "", /no worst case follows it/);
+});
+
+test("tidyDraft moves a recovery shield that names a final gate to that worst case, once", () => {
+  const vet = { name: "Pet insurance (Emergency care)", summary: "It pays for emergency care, which breaks the chain to Gate C1.", type: "recovery", new: true };
+  const screens = { name: "Cat-proof window screens", summary: "They keep the cat in, which breaks the chain to Gate B1.", type: "defense", new: true };
+  const map = { category: "unregistered", stop_rule: "Road traffic", start_threat: "A window is open", worst_cases: [
+    { description: "Your cat is injured by the fall", shields: [{ name: "Pet insurance (Recovery)", summary: "It covers treatment.", type: "recovery", new: true }] },
+  ], threats: [
+    { id: "Gate A", description: "A window is open", next_threats: ["Gate B1"], is_final: false, shields: [screens] },
+    { id: "Gate B1", description: "Your cat falls from the window", next_threats: ["Gate C1"], is_final: false, shields: [vet] },
+    { id: "Gate C1", description: "Your cat is injured by the fall", next_threats: [], is_final: true, shields: [] },
+  ] };
+  const tidy = PrescriptionRules.tidyDraft(PrescriptionRules.fixSubject(map));
+  assert.deepEqual(tidy.threats.find((gate) => gate.id === "Gate B1").shields, []);
+  assert.deepEqual(tidy.worst_cases.map((item) => item.shields.map((shield) => shield.name)), [["Pet insurance (Recovery)"]]);
+});

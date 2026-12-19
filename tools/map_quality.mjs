@@ -50,6 +50,10 @@ export class MapQuality {
           } else if (gate.is_final && shield.type === "recovery") {
             found.push(`"${String(shield.name || "").slice(0, 50)}" at ${gate.id} is a recovery shield, so it belongs to the worst case`);
           }
+          const target = /breaks the chain to (Gate [A-Z][0-9]*)/.exec(String(shield.summary || ""))?.[1];
+          if (!gate.is_final && shield.type === "recovery" && gates.some((other) => other.id === target && other.is_final)) {
+            found.push(`"${String(shield.name || "").slice(0, 50)}" before ${target} is a recovery shield, so it belongs to the worst case`);
+          }
         }
       }
       if (/^\s*(?:[Gg]ate\s+)?[A-Z][0-9]*\s*:/.test(String(map.start_threat || ""))) {
