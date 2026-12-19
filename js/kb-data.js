@@ -340,10 +340,12 @@ export const KB = {
     ],
     "Gate B1: calls the number written in the email or text, or opens the link": [
      "[Deterrence][Both] Browser and carrier phishing protection (Google Safe Browsing, etc.): Links to known fake sites are blocked when opened, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Call-screening app with a scam-number database (e.g. Hiya, Truecaller): Numbers flagged as scams are warned about or blocked when dialed or answered, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Call-screening app with a scam-number database (e.g. Hiya, Truecaller): Numbers flagged as scams are warned about or blocked when dialed or answered, which breaks the chain to Gate C.",
+     "[Detection][Individual] Bank app call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B2: believes the caller is the genuine bank or official": [
-     "[Detection][Individual] Bank app call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Bank app call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): while a call is going on, the app shows whether the bank is really calling, Starling shows it on the payment screen by itself and Revolut detects an ongoing call when the app is opened: a caller posing as the person's bank is shown not to be the bank at the moment a payment would be made, which breaks the chain to Gate C. Limit: only at these banks, not yet seen in Japan or the US, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Call-screening app with a scam-number database (e.g. Hiya, Truecaller): Numbers flagged as scams are warned about or blocked when dialed or answered, which breaks the chain to Gate C."
     ],
     "Gate C: follows the attacker's instructions (gives credentials or codes, or makes a transfer)": [
      "[Deterrence][Both] FIDO2 / passkeys (no one-time codes to read out): Sign-in uses passkeys bound to the genuine site, so anything the caller learns cannot be used to log in, which breaks the chain to Gate D.",
@@ -442,14 +444,17 @@ export const KB = {
     },
     "only_for": {
      "Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off)": [
-      "A3"
+      "A3",
+      "A1",
+      "A2"
      ],
      "For calls posing as your bank, the bank app's call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays)": [
       "A1"
      ],
      "ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own)": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "Video doorbell with recording": [
       "A1",
@@ -589,7 +594,9 @@ export const KB = {
      "[Deterrence][Organization] Not exposing RDP to the internet (block TCP 3389 at the firewall): Remote Desktop is not reachable from the internet, so there is nothing to brute-force, which breaks the chain to Gate C1.",
      "[Deterrence][Organization] Multi-factor authentication enforced on remote logins (e.g. Duo for Windows Logon, Microsoft Entra MFA): Remote logins always require a second factor, so a password alone cannot log in, which breaks the chain to Gate C1.",
      "[Deterrence][Organization] Account lockout policy (Windows security policy): Accounts lock after repeated failed sign-ins (with a lockout duration of 0 an administrator must unlock them), which defeats mass password guessing and breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Remote Desktop left switched off (it is off by default, and Windows Home editions cannot accept it), and any remote-access app set to ask for approval on your phone (e.g. TeamViewer's two-factor authentication for connections): A stolen or guessed password alone cannot open the PC from outside, which breaks the chain to Gate C1."
+     "[Deterrence][Individual] Remote Desktop left switched off (it is off by default, and Windows Home editions cannot accept it), and any remote-access app set to ask for approval on your phone (e.g. TeamViewer's two-factor authentication for connections): A stolen or guessed password alone cannot open the PC from outside, which breaks the chain to Gate C1.",
+     "[Deterrence][Both] FIDO2 / passkeys (Windows Hello for Business, YubiKey): Public-key sign-in keeps the private key on the device, so details entered on a fake site cannot be used to log in, which breaks the chain to Gate C1.",
+     "[Deterrence][Organization] MFA for internal systems that do not support FIDO2: Systems without FIDO2 still require a second factor, so a stolen password alone cannot log in, which breaks the chain to Gate C1."
     ],
     "Gate A3: attackers send malicious email (phishing URL or malicious attachment)": [
      "[Deterrence][Organization] Secure email gateway with content disarm and reconstruction (e.g. Proofpoint, Mimecast): SPF/DKIM/DMARC are enforced and attachments are rebuilt without active content before delivery, which breaks the chain to Gates B1 and B2.",
@@ -598,7 +605,8 @@ export const KB = {
      "[Deterrence][Organization] Email sandboxing (e.g. Palo Alto WildFire, Proofpoint TAP): Attachments are detonated in isolation and malicious ones are quarantined before delivery, which breaks the chain to Gate B2.",
      "[Deterrence][Organization] Application control (AppLocker, App Control for Business): Only approved software can run, so a payload from an attachment is blocked before it starts, which breaks the chain to Gate B2.",
      "[Deterrence][Organization] Script and macro control (PowerShell Constrained Language Mode; VBA macros blocked by Group Policy): The script paths attachments use are closed, which breaks the chain to Gate B2.",
-     "[Deterrence][Individual] Smart App Control on a home PC (Windows 11, Windows Security > App & browser control, where available): Apps and files that Microsoft cannot vouch for are blocked before they run, so a malicious attachment cannot start, which breaks the chain to Gate B2. On some PCs it can be turned on only after resetting Windows."
+     "[Deterrence][Individual] Smart App Control on a home PC (Windows 11, Windows Security > App & browser control, where available): Apps and files that Microsoft cannot vouch for are blocked before they run, so a malicious attachment cannot start, which breaks the chain to Gate B2. On some PCs it can be turned on only after resetting Windows.",
+     "[Detection][Organization] EDR (command-and-control and in-memory threat detection, with tamper protection): Beaconing, process injection and fileless payloads are detected in real time and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2."
     ],
     "Gate B1: an employee's credentials are stolen on a phishing site": [
      "[Deterrence][Both] FIDO2 / passkeys (Windows Hello for Business, YubiKey): Public-key sign-in keeps the private key on the device, so details entered on a fake site cannot be used to log in, which breaks the chain to Gate C1.",
@@ -607,12 +615,15 @@ export const KB = {
     "Gate B2: the attachment runs and malware starts": [
      "[Deterrence][Organization] Egress restriction and DNS filtering (next-generation firewall allow-list, Cisco Umbrella, etc.): Traffic to unapproved destinations and lookups of malicious domains are blocked, so the malware cannot reach a command-and-control server, which breaks the chain to Gate C2.",
      "[Detection][Organization] EDR with tamper protection enabled (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint with Tamper Protection): Malicious behavior is detected in real time, the process is killed and the device isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] Using a standard (non-administrator) account for daily use: Malware started from your everyday account runs without administrator rights, so it cannot take over the whole PC without an extra approval, which breaks the chain to Gate D1."
+     "[Deterrence][Individual] Using a standard (non-administrator) account for daily use: Malware started from your everyday account runs without administrator rights, so it cannot take over the whole PC without an extra approval, which breaks the chain to Gate D1.",
+     "[Deterrence][Organization] Not exposing RDP to the internet (block TCP 3389 at the firewall): Remote Desktop is not reachable from the internet, so there is nothing to brute-force, which breaks the chain to Gate C1.",
+     "[Deterrence][Organization] Multi-factor authentication enforced on remote logins (e.g. Duo for Windows Logon, Microsoft Entra MFA): Remote logins always require a second factor, so a password alone cannot log in, which breaks the chain to Gate C1."
     ],
     "Gate C1: an unauthorized login to internal systems succeeds": [
      "[Detection][Organization] Identity threat detection and response (ITDR, e.g. Microsoft Defender for Identity, CrowdStrike Falcon Identity Protection): Suspicious authentication and privilege activity after login is detected and the account is disabled automatically, which breaks the chain to Gate D1.",
      "[Deterrence][Organization] Privileged access management (PAM, e.g. CyberArk, BeyondTrust): Standing admin rights are removed and elevation is granted only for approved, time-limited sessions, which breaks the chain to Gate D1.",
-     "[Deterrence][Organization] Windows Defender Credential Guard: Virtualization-based security isolates hashes and Kerberos tickets, so they cannot be taken from memory to escalate, which breaks the chain to Gate D1."
+     "[Deterrence][Organization] Windows Defender Credential Guard: Virtualization-based security isolates hashes and Kerberos tickets, so they cannot be taken from memory to escalate, which breaks the chain to Gate D1.",
+     "[Deterrence][Individual] Using a standard (non-administrator) account for daily use: Malware started from your everyday account runs without administrator rights, so it cannot take over the whole PC without an extra approval, which breaks the chain to Gate D1."
     ],
     "Gate C2: malware keeps running and a remote-control foothold is set up": [
      "[Deterrence][Organization] Network segmentation (VLANs, micro-segmentation): Business systems, sensitive servers, backups, user devices and each factory's control network (OT, kept apart from office IT) are separated and only necessary traffic is allowed, so the foothold cannot reach other hosts or stop every plant at once, which breaks the chain to Gate D2.",
@@ -645,7 +656,10 @@ export const KB = {
      "[Recovery][Individual] OneDrive file restore: OneDrive keeps earlier versions of files, and Microsoft 365 Personal and Family subscribers can roll the whole OneDrive back to any point in the last 30 days, so encrypted files are restored without paying, which breaks the chain to Gate G2."
     ],
     "Gate F: a ransom is demanded, using stolen data, encryption or both": [
-     "[Defense][Organization] Incident response retainer with a specialist firm (e.g. Mandiant, CrowdStrike, Palo Alto Unit 42): Containment, forensics, negotiation support and communications are led by experts from the moment of extortion, which breaks the chain to Gates G1 and G2."
+     "[Defense][Organization] Incident response retainer with a specialist firm (e.g. Mandiant, CrowdStrike, Palo Alto Unit 42): Containment, forensics, negotiation support and communications are led by experts from the moment of extortion, which breaks the chain to Gates G1 and G2.",
+     "[Recovery][Individual] OneDrive file restore: OneDrive keeps earlier versions of files, and Microsoft 365 Personal and Family subscribers can roll the whole OneDrive back to any point in the last 30 days, so encrypted files are restored without paying, which breaks the chain to Gate G2.",
+     "[Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so backups survive even a fully compromised admin account, which breaks the chain to Gate G2. Limit: it does not stop the ransom demand or the publication of data that was already stolen.",
+     "[Recovery][Organization] Logically air-gapped backup vault (e.g. AWS Backup logically air-gapped vault, Cohesity FortKnox, Rubrik Cloud Vault): Backups are copied automatically to an isolated vault that production credentials cannot reach or delete, which breaks the chain to Gate G2. Limit: it does not stop the ransom demand or the publication of data that was already stolen."
     ]
    },
    "worst_case_shields": [
@@ -1270,7 +1284,8 @@ export const KB = {
     },
     "only_for": {
      "Video doorbell and home cameras with app alerts": [
-      "A1"
+      "A1",
+      "A2"
      ],
      "A child's phone or watch that can contact only parent-approved people (e.g. Gabb, TickTalk; Apple Communication Limits, where parents approve new contacts)": [
       "A2"
@@ -1369,7 +1384,8 @@ export const KB = {
     "only_for": {
      "Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only)": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ]
     },
     "default_starts": [
@@ -1535,7 +1551,8 @@ export const KB = {
      "[Defense][Individual] Lifetime income annuity or an account-based pension drawdown plan: Part of the savings buys an income that cannot run out, which breaks the chain to savings running out (Gate C)."
     ],
     "Gate A2: falling ill": [
-     "[Recovery][Individual] Health cover with an out-of-pocket cap (US: Medicare plus Medigap or an out-of-pocket maximum, and the Part D annual cap on drug costs; Australia: Medicare Safety Net and private health insurance): Large medical bills are capped by insurance, which breaks the chain to savings running out (Gate C)."
+     "[Recovery][Individual] Health cover with an out-of-pocket cap (US: Medicare plus Medigap or an out-of-pocket maximum, and the Part D annual cap on drug costs; Australia: Medicare Safety Net and private health insurance): Large medical bills are capped by insurance, which breaks the chain to savings running out (Gate C).",
+     "[Defense][Individual] Lifetime income annuity or an account-based pension drawdown plan: Part of the savings buys an income that cannot run out, which breaks the chain to savings running out (Gate C)."
     ],
     "Gate C: savings run out and quality of life falls sharply": [
      "[Recovery][Individual] Means-tested support (US: SSI, SNAP, Medicaid; UK: Pension Credit, Attendance Allowance; Australia: Age Pension and Rent Assistance): Income support and help with costs are paid, which breaks the chain to Gate D.",
@@ -1940,7 +1957,11 @@ export const KB = {
      "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate C.",
      "[Deterrence][Individual] Registering medical devices with your utility (e.g. US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate C. Limit: priority support is not a guarantee that power stays on."
     ],
-    "Gate B: people inside are hurt by debris": [],
+    "Gate B: people inside are hurt by debris": [
+     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically when strong shaking is detected, which prevents leaks and fire and breaks the chain to Gate C.",
+     "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Registering medical devices with your utility (e.g. US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate C. Limit: priority support is not a guarantee that power stays on."
+    ],
     "Gate C: life after the quake is threatened (shelters, outages, disaster-related deaths)": []
    },
    "worst_case_shields": [
@@ -2644,7 +2665,14 @@ export const KB = {
       "A1",
       "A2",
       "A3",
-      "A6"
+      "A6",
+      "A4",
+      "A5",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A11"
      ],
      "Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf)": [
       "A2"
@@ -2769,7 +2797,10 @@ export const KB = {
     "only_for": {
      "Short-lived credentials for build pipelines and cloud access (OIDC federation in CI/CD instead of long-lived keys) with automated secret scanning that blocks keys pushed into code (e.g. GitHub secret scanning with push protection)": [
       "A3",
-      "A4"
+      "A4",
+      "A1",
+      "A2",
+      "A5"
      ],
      "Automatic deletion of files from the transfer or sharing system after a few days, with the data encrypted before it is uploaded": [
       "A5"
@@ -2862,34 +2893,42 @@ export const KB = {
     "only_for": {
      "Least privilege for AI agents": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "Human approval for irreversible actions, enforced by the target systems": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "Agent action logs with an automatic kill switch": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "For AI agents that handle money or trades, automated reconciliation of their transactions and books against outside records (bank statements, inventory and market prices), flagging unusual trades such as prices far from the market or goods sold back and forth between the same parties": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "AI agents run in an isolated sandbox (a separate virtual machine or container holding no production credentials, with outbound network access limited to an allow-list)": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "Isolated backups and a manual way to run critical work": [
       "A1",
       "A2"
      ],
      "For AI agents that write code, secret scanning with push protection on every code repository that people or AI agents push to (e.g. GitHub push protection, on by default for pushes to public repositories)": [
-      "A2"
+      "A2",
+      "A1",
+      "A3"
      ],
      "For AI-drafted documents, document and publishing systems that will not send or publish an AI-drafted document to customers, courts, clients or the public until a named approver signs it off in the system": [
       "A2",
-      "A3"
+      "A3",
+      "A1"
      ]
     },
     "start_by_entry": {
@@ -3157,15 +3196,18 @@ export const KB = {
     "only_for": {
      "Heat alarm in the garage or carport at home, interconnected with the smoke alarms in the house": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "Fire-resistant wall, ceiling and self-closing door between an attached garage and the house": [
       "A1",
-      "A2"
+      "A2",
+      "A3"
      ],
      "Fire-separated charging bays with smoke ventilation (charging placed on open decks or in bays with fire-resistant walls and smoke extraction)": [
       "A2",
-      "A3"
+      "A3",
+      "A1"
      ],
      "Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks)": [
       "A2",
@@ -3347,11 +3389,19 @@ export const KB = {
      "Dashcam that records continuously": [
       "A1",
       "A2",
-      "A6"
+      "A6",
+      "A4",
+      "A5",
+      "A7"
      ],
      "Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection)": [
       "A3",
-      "A7"
+      "A7",
+      "A1",
+      "A2",
+      "A4",
+      "A5",
+      "A6"
      ],
      "Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car)": [
       "A3",
@@ -3792,7 +3842,9 @@ export const KB = {
      ],
      "Mass notification system that relays official warnings to every phone, siren and loudspeaker on the site by itself (e.g. Everbridge, AlertMedia)": [
       "A2",
-      "A6"
+      "A6",
+      "A1",
+      "A7"
      ],
      "Tsunami refuge on or next to the site above the expected water depth (US: a vertical evacuation structure designed to FEMA P-646; Japan: a tsunami evacuation building or tower)": [
       "A6"
@@ -3846,15 +3898,30 @@ export const KB = {
     ],
     "Gate A3: a disaster elsewhere stops suppliers, power or water, even though the site itself is undamaged": [
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
-     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2."
+     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
+     "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
+     "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate A4: a shipping route or port closes (a storm, a drought, a strike, an accident or a cyberattack), or a delivery company stops": [
      "[Deterrence][Organization] Contracts for a second shipping route and mode arranged in advance (a second forwarder using other ports, rail or air freight for urgent parts): When a sea route or port is closed or a port's systems are down, goods move another way, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
+     "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
+     "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
+     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict": [
      "[Deterrence][Organization] Key parts and materials qualified from suppliers in more than one country or trading bloc, with the second source approved and under contract: when a war, sanctions or export controls cut off one country, deliveries continue from the other, which breaks the chain to Gate C2. Limit: a second source in another country usually costs more and must be kept qualified.",
-     "[Detection][Organization] Supply-chain risk monitoring that maps suppliers below the first tier and alerts on conflicts, new sanctions and export-control listings (e.g. Resilinc, Everstream Analytics, Interos): the organization learns which parts depend on the affected country while there is still stock, so it can switch to another source, which breaks the chain to Gate C2. Limit: it covers only the suppliers mapped into the service. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] Supply-chain risk monitoring that maps suppliers below the first tier and alerts on conflicts, new sanctions and export-control listings (e.g. Resilinc, Everstream Analytics, Interos): the organization learns which parts depend on the affected country while there is still stock, so it can switch to another source, which breaks the chain to Gate C2. Limit: it covers only the suppliers mapped into the service. The final decision and action rest with whoever receives the alert.",
+     "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
+     "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
+     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate A6: a tsunami hits the site": [
      "[Deterrence][Organization] Critical equipment raised above the expected tsunami depth (electrical rooms, generators, servers and key machines placed above the depth on the local hazard map): Water that enters the site does not reach what keeps the business running, which breaks the chain to Gate B."
@@ -3864,14 +3931,23 @@ export const KB = {
      "[Deterrence][Organization] Slope stabilisation works on slopes the organization owns (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not give way onto the site, which breaks the chain to Gate B."
     ],
     "Gate A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide": [
-     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
+     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
+     "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
+     "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
+     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate B: buildings, equipment, stock or IT are damaged (starting threat)": [
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
      "[Detection][Organization] Mass notification system that relays official warnings to every phone, siren and loudspeaker on the site by itself (e.g. Everbridge, AlertMedia): A tsunami, flood or tornado warning reaches everyone on the site at once, without anyone having to pass it on, which breaks the chain to Gate C1. Limit: a tsunami from a nearby earthquake can arrive before the warning, so strong shaking alone means going to high ground. The final decision and action rest with whoever receives the alert.",
      "[Defense][Organization] Tsunami refuge on or next to the site above the expected water depth (US: a vertical evacuation structure designed to FEMA P-646; Japan: a tsunami evacuation building or tower): Staff and visitors reach safety in minutes when there is no time to leave the flood zone, which breaks the chain to Gate C1.",
-     "[Defense][Organization] Storm shelter or safe room for everyone on shift, built to FEMA P-361 / ICC 500 (tornado and hurricane areas): People inside are protected even if the building fails, which breaks the chain to Gate C1."
+     "[Defense][Organization] Storm shelter or safe room for everyone on shift, built to FEMA P-361 / ICC 500 (tornado and hurricane areas): People inside are protected even if the building fails, which breaks the chain to Gate C1.",
+     "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
+     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate C2: operations stop": [
      "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D.",
@@ -4023,7 +4099,9 @@ export const KB = {
     },
     "only_for": {
      "Inert-gas or clean-agent suppression in server rooms and electrical rooms": [
-      "A1"
+      "A1",
+      "A2",
+      "A3"
      ]
     }
    },
@@ -4345,7 +4423,8 @@ export const KB = {
       "A1",
       "A2",
       "A3",
-      "A4"
+      "A4",
+      "A5"
      ]
     }
    },
@@ -4560,7 +4639,8 @@ export const KB = {
     "only_for": {
      "A standby site or backups that can be restored in another region, tested on a schedule by an automated job": [
       "A2",
-      "A3"
+      "A3",
+      "A1"
      ],
      "Service level agreements with providers that pay service credits, and force majeure clauses in customer contracts": [
       "A2"
@@ -4908,7 +4988,8 @@ export const KB = {
     "Gate B: ash covers roofs, roads, power lines and machines (starting threat)": [
      "[Defense][Both] Roofs built or reinforced for the expected ash load, with steep pitches where ash falls often: Wet ash does not collapse the roof, which breaks the chain to Gate C1.",
      "[Defense][Organization] Filtered air intakes and sealed enclosures for machinery, generators and data rooms: Fine ash does not get into engines, cooling and electronics, which breaks the chain to Gate C2.",
-     "[Defense][Both] Backup power and stored water (a generator or a home battery, and a water tank): The home or site keeps running while ash cuts power and fouls water supplies, which breaks the chain to Gate C2."
+     "[Defense][Both] Backup power and stored water (a generator or a home battery, and a water tank): The home or site keeps running while ash cuts power and fouls water supplies, which breaks the chain to Gate C2.",
+     "[Detection][Individual] Eruption alerts on the phone through a disaster app (Japan: apps that push the Japan Meteorological Agency's eruption flash report, funka sokuho; New Zealand: the GeoNet app): People on the mountain learn within minutes that an eruption has started and can take cover, which breaks the chain to Gate C1. Limit: near the crater, rocks can fall before any alert, and there is often no signal. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: homes and sites are damaged and power, water and transport stop": []
    },
@@ -5303,7 +5384,8 @@ export const KB = {
      "[Deterrence][Organization] Rooms designed so no one is out of sight (glass panels in doors, cameras in corridors, door access logs): Private spaces where offences happen are removed, which breaks the chain to Gate B."
     ],
     "Gate B: a sexual offence happens (starting threat)": [
-     "[Recovery][Individual] One-stop support services for victims of sexual violence (Japan: one-stop support centres; UK: sexual assault referral centres; US: rape crisis centres; Australia: sexual assault services): Medical care, evidence collection, counselling and legal help are arranged in one place, which breaks the chain to Gate C."
+     "[Recovery][Individual] One-stop support services for victims of sexual violence (Japan: one-stop support centres; UK: sexual assault referral centres; US: rape crisis centres; Australia: sexual assault services): Medical care, evidence collection, counselling and legal help are arranged in one place, which breaks the chain to Gate C.",
+     "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: the person is harmed and the harm lasts": []
    },
@@ -5424,7 +5506,8 @@ export const KB = {
       "A2"
      ],
      "Lot coding and serial-number traceability with customer records": [
-      "A1"
+      "A1",
+      "A2"
      ]
     }
    },
@@ -5440,7 +5523,8 @@ export const KB = {
     "Gate B: a defective product is in use (starting threat)": [
      "[Detection][Individual] Product registration and automatic recall alerts (US: NHTSA recall alerts by VIN and CPSC recalls; UK: Product Recall alerts; Japan: the Consumer Affairs Agency's recall information email; registering products with the maker): You are told directly when something you own is recalled, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
      "[Defense][Individual] Cars and devices that receive safety fixes by over-the-air update: The defect is fixed without a visit to the dealer, which breaks the chain to Gate C1.",
-     "[Detection][Organization] Lot coding and serial-number traceability with customer records: The maker knows exactly which units and which buyers are affected and can reach them at once, which breaks the chain to Gates C1 and C2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] Lot coding and serial-number traceability with customer records: The maker knows exactly which units and which buyers are affected and can reach them at once, which breaks the chain to Gates C1 and C2. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] A fail-safe that brings the vehicle or machine to a safe stop by itself when the system detects a fault or leaves its operating conditions (a minimal risk manoeuvre, as automated-driving safety standards require): A software fault ends in a controlled stop instead of a crash, which breaks the chain to Gate C1."
     ],
     "Gate C2: for the maker or seller: recall costs and claims": []
    },
@@ -5507,10 +5591,12 @@ export const KB = {
     "Gate A2: a passenger on a plane, train, bus or ship becomes abusive or violent toward crew, often when a trip is delayed, diverted or cancelled": [
      "[Deterrence][Organization] Legal penalties for disrupting crew, announced on board (Japan: the Civil Aeronautics Act lets the captain order a passenger to stop, and ignoring the order can lead to a fine of up to 500,000 yen; US: FAA civil penalties per violation): Passengers know abuse has legal consequences, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Automatic rebooking and notices sent to every passenger's phone when a trip is diverted or cancelled: Passengers get a new plan without queuing at crew, which removes a main trigger of anger and breaks the chain to Gate B.",
-     "[Detection][Organization] On-board alarms that reach the flight deck, driver or control centre at a press, with police waiting at the next stop: Help is arranged at once, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] On-board alarms that reach the flight deck, driver or control centre at a press, with police waiting at the next stop: Help is arranged at once, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police: Help comes at once without anyone having to make a call, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: customers at an airport, station or port turn on ground staff because a trip is delayed, diverted or cancelled": [
-     "[Deterrence][Organization] Automatic rebooking and notices sent to every customer's phone when a trip is delayed, diverted or cancelled: Customers get a new plan without queuing at the counter, which removes a main trigger of anger and breaks the chain to Gate B."
+     "[Deterrence][Organization] Automatic rebooking and notices sent to every customer's phone when a trip is delayed, diverted or cancelled: Customers get a new plan without queuing at the counter, which removes a main trigger of anger and breaks the chain to Gate B.",
+     "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police: Help comes at once without anyone having to make a call, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: staff leave and the organization is held liable": []
    },
@@ -6224,11 +6310,15 @@ export const KB = {
    },
    "key_shields": {
     "Gate A1: a bulk extortion email claims the person's device was hacked and recorded them, often quoting an old leaked password": [
-     "[Deterrence][Individual] Spam and scam filtering in the mail service left on, with a password manager that replaced old reused passwords (e.g. Gmail or Outlook filtering; 1Password, Bitwarden): Mass extortion emails go to spam, and an old leaked password no longer works anywhere, so the bluff loses its hold, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Spam and scam filtering in the mail service left on, with a password manager that replaced old reused passwords (e.g. Gmail or Outlook filtering; 1Password, Bitwarden): Mass extortion emails go to spam, and an old leaked password no longer works anywhere, so the bluff loses its hold, which breaks the chain to Gate B.",
+     "[Recovery][Individual] Removal requests under the US TAKE IT DOWN Act (covered platforms must remove reported intimate images, real or AI-made, and known identical copies within 48 hours of a valid request; complaints about platforms that fail go to the FTC at TakeItDown.ftc.gov), with hash-blocking through NCMEC's Take It Down for anyone under 18: The fake images are taken down within two days and copies are blocked on participating platforms, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Hash-blocking of intimate images, real or AI-made, before they are posted (adults: StopNCII.org; under 18: NCMEC's Take It Down): a digital fingerprint of the image is made on the person's own device and shared with participating platforms (Facebook, Instagram, TikTok, Reddit, Bing and others), which block matching uploads, which breaks the chain to Gate C2. Limit: only participating platforms, and an edited copy may not match."
     ],
     "Gate A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos": [
      "[Deterrence][Individual] Private social-media accounts with messages from strangers turned off (Instagram and TikTok privacy settings; teen accounts that apply this by default): Strangers cannot collect photos or start private chats, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Nudity protection in direct messages (Instagram: images with nudity are blurred on the device and senders are warned; on by default for teens under 18): an intimate image is harder to send or receive by impulse or pressure, which breaks the chain to Gate B. Limit: Instagram only."
+     "[Deterrence][Individual] Nudity protection in direct messages (Instagram: images with nudity are blurred on the device and senders are warned; on by default for teens under 18): an intimate image is harder to send or receive by impulse or pressure, which breaks the chain to Gate B. Limit: Instagram only.",
+     "[Recovery][Individual] Removal requests under the US TAKE IT DOWN Act (covered platforms must remove reported intimate images, real or AI-made, and known identical copies within 48 hours of a valid request; complaints about platforms that fail go to the FTC at TakeItDown.ftc.gov), with hash-blocking through NCMEC's Take It Down for anyone under 18: The fake images are taken down within two days and copies are blocked on participating platforms, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Hash-blocking of intimate images, real or AI-made, before they are posted (adults: StopNCII.org; under 18: NCMEC's Take It Down): a digital fingerprint of the image is made on the person's own device and shared with participating platforms (Facebook, Instagram, TikTok, Reddit, Bing and others), which block matching uploads, which breaks the chain to Gate C2. Limit: only participating platforms, and an edited copy may not match."
     ],
     "Gate A3: someone makes sexual fake images of the person with AI (for example a classmate using a 'nudify' app) and shares them, with no demand for money": [
      "[Recovery][Individual] Removal requests under the US TAKE IT DOWN Act (covered platforms must remove reported intimate images, real or AI-made, and known identical copies within 48 hours of a valid request; complaints about platforms that fail go to the FTC at TakeItDown.ftc.gov), with hash-blocking through NCMEC's Take It Down for anyone under 18: The fake images are taken down within two days and copies are blocked on participating platforms, which breaks the chain to Gate C2.",
@@ -6431,7 +6521,8 @@ export const KB = {
     },
     "only_for": {
      "Payee Positive Pay from the bank (the organization sends the bank a file of every check it issues; the bank matches each check's number, amount and payee name and holds any mismatch for the organization to approve)": [
-      "A1"
+      "A1",
+      "A2"
      ]
     }
    },
@@ -6558,7 +6649,8 @@ export const KB = {
     },
     "only_for": {
      "Low daily transfer limit with a waiting period to raise it": [
-      "A2"
+      "A2",
+      "A1"
      ]
     }
    },
@@ -6788,12 +6880,14 @@ export const KB = {
     ],
     "Gate A3: water leaks in from the flat or unit above, or from the building's shared pipes": [
      "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the supply can be closed before the rooms are soaked, which breaks the chain to Gate C1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Organization] Leak detection cables above ceilings and along shared pipes, linked to the building management system and to valves that close that line: Water coming from above is found and cut off before it reaches floors and equipment, which breaks the chain to Gate C1. Limit: covers only where the cables are laid."
+     "[Detection][Organization] Leak detection cables above ceilings and along shared pipes, linked to the building management system and to valves that close that line: Water coming from above is found and cut off before it reaches floors and equipment, which breaks the chain to Gate C1. Limit: covers only where the cables are laid.",
+     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates C1 and C2. Limit: covers only where the cables are laid."
     ],
     "Gate B: water escapes inside the home or building and keeps flowing (starting threat)": [
      "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Plus): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gates C1 and C2. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized.",
      "[Defense][Individual] Drain tray under the washing machine and water heater, piped to a drain (Japan: the waterproof pan that most flats have under the washing machine): water from a leak is caught and drained instead of spreading across the floor, which breaks the chain to Gate C2. Limit: it holds only small or slow leaks; a burst hose can overflow it.",
-     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates C1 and C2. Limit: covers only where the cables are laid."
+     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates C1 and C2. Limit: covers only where the cables are laid.",
+     "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the supply can be closed before the rooms are soaked, which breaks the chain to Gate C1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C1: floors, walls, ceilings, belongings or equipment are soaked, and mould grows": [],
     "Gate C2: the water reaches the flat below or a neighbour, and the person or organization is held liable": []

@@ -2,6 +2,18 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (shields shown from every starting point that reaches their gate)
+
+- 57 shields in 24 categories were shown under their gate from some starting points but not from
+  others, although their own words keep that gate's threat from happening whichever way the worry
+  began (for example backups and an alternate site in business_disaster, least privilege and human
+  approval in ai_loss_of_control, immutable backups in ransomware). Each is now shown from every
+  starting point that reaches the gate: its starting points were added to structure.only_for, or
+  the same shield was also filed on the missing ways in. No shield's words changed and none was
+  taken away. Shields that fit one starting point only (a tsunami refuge, a catalytic-converter
+  cage) were left as they were. The judgement for each of the 130 such shields is in the review
+  sheet; the author checks it against real cases.
+
 ## 2026-12-19 (a public list of where each shield is shown)
 
 - data/SHIELD_PLACEMENT.csv, built by tools/list_shield_placement.mjs: every shield the page shows,
