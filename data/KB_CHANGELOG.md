@@ -2,6 +2,20 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (bec_fraud: each shield under the threat it keeps from happening; one definition)
+
+- bec_fraud: shields were shown one gate late (DMARC under "one person can approve a large
+  payment", the approved-tools policy under the deepfake gate). Each is now shown under the gate
+  whose threat it keeps from happening: FIDO2 and MFA under B, DMARC and AI email security under C,
+  dual approval and the single-person refusal under D, AI email analysis under E, the approved-tools
+  policy under F, bank payee verification under H with the other money-flow shields. Names, words
+  and sources are unchanged; only the gate each names. The note says where each is shown.
+- One definition, the author's: a gate is a threat and a shield keeps that threat from happening,
+  so it belongs to that gate. axiom_reviewer rule 5, the show_prescription summary description,
+  the check's messages and docs/WHERE_THINGS_ARE.md now say only this. The knowledge base's
+  key_shields key says which way into the chain a shield belongs to, not its gate, and
+  SOURCE_CHECKS.csv now gives each shield's place as the gate it is shown under.
+
 ## 2026-12-19 (online_defamation: correction requests to AI and search services; every root cause says it cannot be controlled)
 
 - A sample of 13 unused cases with Gemma 4 31B (7-4, 8-2f, 13-4 x2, ai-1, aiid-ai-search-defame,
