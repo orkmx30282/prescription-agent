@@ -32,6 +32,7 @@ up to date. Read it before you change a record or make a new one.
 | Catalogue of general shields | `data/shield_catalogue.json` | by hand, through pull requests |
 | Agent network | `prescription_map.hocon` | builds `prescription_map.network.json` |
 | Test cases the runner uses | `data/kb_test_cases.json` | by hand, through pull requests |
+| Where each shield is shown (gate, threat, shield, its words, starting points) | `data/SHIELD_PLACEMENT.csv` | `node tools/list_shield_placement.mjs` (a test fails if it falls behind the knowledge base or the page) |
 | Shields checked against sources | `data/SOURCE_CHECKS.csv` | `node tools/list_source_checks.mjs` (a test fails if it falls behind the knowledge base) |
 | Coverage records: risk map, well-known incidents, test case history, random samples from seven incident databases, alert-type shields, search for tools | `data/coverage/*.csv`, `data/coverage/samples/*.csv` | by hand, through pull requests |
 | Coverage numbers | `data/coverage/SUMMARY.md` | `node tools/coverage_summary.mjs` (a test fails if it falls behind the records) |

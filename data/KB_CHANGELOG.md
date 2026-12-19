@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (a public list of where each shield is shown)
+
+- data/SHIELD_PLACEMENT.csv, built by tools/list_shield_placement.mjs: every shield the page shows,
+  with the gate it is shown under, that gate's threat, the shield's own words and the starting
+  points from which it is shown, so anyone can check that each shield sits under the threat it keeps
+  from happening. The author is checking the rows against real cases; not every row is checked.
+
 ## 2026-12-19 (ransomware: shields on every way into the gate they protect)
 
 - The author's real-case test after PR #158: from A1 (a flaw in a public server) the organization's
