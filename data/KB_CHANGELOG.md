@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (shield rule 7 in the author's words)
+
+- common_axioms.shield_rules, rule 7 (where a shield goes) now uses the author's definition: a gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate. It used to say a shield goes at the gate before the threat it prevents, which disagreed with axiom_reviewer's rule 5.
+
 ## 2026-12-19 (the author's rule for judging a shield)
 
 - common_axioms.shield_rules: a shield is judged by what it does when it works: working as designed, it keeps its gate's threat from happening. Conditions under which it might not work are not listed and no new limits are written for them. A measure that leaves the threat possible even when it works (deleting old messages leaves recent ones to read) is not a shield. The same rule is in docs/WHERE_THINGS_ARE.md and in axiom_reviewer's rule 10.
