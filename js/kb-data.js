@@ -4658,7 +4658,8 @@ export const KB = {
     ],
     "Gate B: the posts spread and are seen widely (starting threat)": [
      "[Recovery][Both] Removal requests under laws that require large platforms to answer quickly (Japan: the Information Distribution Platform Act, under which designated platforms must decide on a removal request and reply within seven days; EU: the Digital Services Act's notice-and-action duties; UK: the Online Safety Act's duties to take down illegal content): Unlawful posts are taken down within days instead of staying up, which breaks the chain to Gate C.",
-     "[Recovery][Both] A lawyer or reputation-management firm retained in advance, with legal costs insurance (Japan: lawyer-fee insurance or personal cyber insurance covering online defamation): Takedowns and disclosure of the poster's identity start at once, without waiting to find and pay a lawyer, which breaks the chain to Gate C."
+     "[Recovery][Both] A lawyer or reputation-management firm retained in advance, with legal costs insurance (Japan: lawyer-fee insurance or personal cyber insurance covering online defamation): Takedowns and disclosure of the poster's identity start at once, without waiting to find and pay a lawyer, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Correction or erasure requests under data protection law to a search engine or AI service that shows false claims about the person (EU and UK: the GDPR rights to rectification and erasure, Articles 16 and 17; the company must answer within one month, which it can extend by two months only if it says why): a false statement about a named person, such as a conviction that belongs to someone else, is corrected or no longer shown, which breaks the chain to Gate C. Limit: EU and UK only, the company may refuse, and the next step is a complaint to the data protection authority."
     ],
     "Gate C: reputation is damaged": []
    },
@@ -4666,7 +4667,7 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] Legal costs and personal cyber insurance that cover online defamation (Japan: lawyer-fee insurance and personal cyber insurance; elsewhere, legal expenses insurance): The cost of having posts removed and of claiming damages is paid.",
     "(via Gate D) [Recovery][Organization] Cyber or media liability insurance with reputation crisis cover: The cost of a crisis response and lost income after a smear campaign are paid within the policy."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-19 15:30"
   },
   "fake_job_scam": {
    "keywords": [

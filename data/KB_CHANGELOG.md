@@ -2,6 +2,19 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (online_defamation: correction requests to AI and search services; every root cause says it cannot be controlled)
+
+- A sample of 13 unused cases with Gemma 4 31B (7-4, 8-2f, 13-4 x2, ai-1, aiid-ai-search-defame,
+  aiid-companion-child, air-echoleak, dv-control, geo-sanctions, us-23andme, us-sim-swap,
+  us-vf-hurricane): 13 of 13 passed. Read by hand: aiid-ai-search-defame (an AI search summary
+  that gives someone else's conviction) was drawn from A1, as the note says, but no shield spoke to
+  an AI or search service; service_breach's root cause did not say it cannot be controlled.
+- online_defamation, Gate B: correction or erasure requests under the GDPR (Articles 16 and 17,
+  answered within one month, extendable by two; Article 12(3)) to a search engine or AI service
+  that shows false claims about a person. Individual only; EU and UK. Source: gdpr-info.eu, Art. 12.
+- rootCause: a whole root cause that does not already say it cannot be controlled (service_breach,
+  building_equipment) gets "(cannot be controlled)", like the others.
+
 ## 2026-12-19 (drafts: worst cases keep recovery shields and name real gates)
 
 - Live run 8 with Gemma 4 31B, after the changes below it (same 11 cases, so not a quality

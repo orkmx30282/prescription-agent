@@ -465,7 +465,10 @@ export class PrescriptionRules {
   static rootCause(id, entries) {
     const { stop_rule: whole, stop_rule_by_entry: parts } = KB.categories[id].structure;
     const texts = [...new Set(entries.map((entry) => parts?.[entry]))];
-    return !texts.length || texts.some((text) => !text) ? whole : `${texts.join("; ")} (cannot be controlled)`;
+    // A few categories (service_breach, building_equipment) give the whole root cause without saying
+    // it cannot be controlled; the page says it for every category alike.
+    const said = (text) => (/\bcan(?:not)?\b.*\b(?:control\w*|removed)\b/i.test(text) ? text : `${String(text).trim().replace(/[.\s]+$/, "")} (cannot be controlled)`);
+    return !texts.length || texts.some((text) => !text) ? said(whole) : `${texts.join("; ")} (cannot be controlled)`;
   }
 
   /**
