@@ -178,7 +178,8 @@ export const KB = {
      "[Deterrence][Organization] Data loss prevention (DLP): Files containing sensitive data are blocked from leaving the organization, so stolen credentials do not get out, which breaks the chain to Gate E22.",
      "[Deterrence][Organization] Network detection and response (NDR): Unusual large outbound transfers are detected and cut off in real time, which breaks the chain to Gate E22.",
      "[Deterrence][Organization] Egress allow-listing on the firewall: Outbound connections to anything but approved destinations are blocked, which breaks the chain to Gate E22.",
-     "[Deterrence][Both] FIDO2 / passkeys (stolen data cannot be used to log in): Passwords in the stolen data are not enough to sign in, which breaks the chain to Gate E22."
+     "[Deterrence][Both] FIDO2 / passkeys (stolen data cannot be used to log in): Passwords in the stolen data are not enough to sign in, which breaks the chain to Gate E22.",
+     "[Deterrence][Both] Multi-factor authentication (stolen data cannot be used to log in): A second factor is required at every login, so passwords in the stolen data are not enough to sign in, which breaks the chain to Gate E22. Limit: it does not stop a stolen session cookie that is already signed in."
     ],
     "Gate E22: unauthorized login": [
      "[Detection][Organization] SIEM alerts for unusual sign-ins: Sign-ins from unusual IP addresses, times or devices trigger automatic account suspension, which breaks the chain to fraudulent transfer (Gate F22)."
