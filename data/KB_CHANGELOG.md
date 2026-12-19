@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (account_takeover: AI accounts and payments)
+
+- account_takeover: new final gate C5 (private messages, files and AI conversations kept in the account are read and exposed), drawn for individuals and organizations; C2 now also names charges billed to the account, such as usage of AI API keys. New shields: at C2, authentication for every purchase (Google Play, Apple), no payment card saved in the account, and card issuer verification of online payments (EMV 3-D Secure; required of Japanese online shops in principle from the end of March 2025); at D2, a spending cap on AI API accounts (prepaid credits without automatic recharge). Gate C5 stays empty: deleting old conversations leaves recent ones to read, so it cannot break the chain to C5.
+
 ## 2026-12-19 (worst-case shields under every worst case they are filed for)
 
 - The page now shows a worst-case shield under each worst case the knowledge base files it for, even when the copies share a name. Before, only the first copy was shown: phishing's refund laws and debt relief appeared after the link (G1) but not after the attachment (G22), and storm_wind lost one copy of personal accident insurance. A test now also fails if two gate shields in a category share a name but keep different gates from happening, since one of them would not be shown.
