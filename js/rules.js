@@ -744,7 +744,8 @@ export class PrescriptionRules {
   /**
    * Mend a subject a smaller model left empty or garbled (":", say), or wrote from the visitor's
    * side ("My company", "Our school"). An empty one becomes "You" or "Your organization" by the
-   * audience; "My"/"Our" becomes "Your". Any other subject is left for the check.
+   * audience; "My"/"Our" becomes "Your". Any other subject is left for the check. What to protect
+   * is written as the visitor's too: "their"/"my"/"our" at its start becomes "Your".
    *
    * :param map: The prescription map.
    * :return: A copy of the map with the subject mended where that is safe.
@@ -780,6 +781,15 @@ export class PrescriptionRules {
     }
     if (!String(copy.protect ?? "").trim()) {
       copy.protect = copy.audience === "organization" ? "Your people, operations and trust" : "Your safety, money and daily life";
+    }
+    // What to protect is the visitor's, like the subject: "their systems and data" becomes
+    // "Your systems and data", and "her savings" for "Your mother" becomes "Your mother's savings".
+    if (typeof copy.protect === "string") {
+      const who = String(copy.subject ?? "").trim();
+      const owner = /^Your\s+\S/.test(who) && copy.audience !== "organization" ? `${who}'s ` : "Your ";
+      copy.protect = copy.protect.trim()
+        .replace(/^(?:my|our|your)\s+/i, "Your ")
+        .replace(/^(?:their|his|her)\s+/i, owner);
     }
     const subject = String(copy.subject ?? "").trim();
     if (!/\p{L}/u.test(subject)) {
