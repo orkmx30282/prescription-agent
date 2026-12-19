@@ -2,6 +2,17 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (a pet's worry is not drawn from a people's category)
+
+- Live run 6 with Gemma 4 31B, after the changes below it (same 11 cases, so not a quality
+  measure): 10 of 11 passed. No draft pointed to a gate the map lacks, and none was stopped three
+  times. u-2 (a cat at the window) was drawn as home_accident with subject "Your cat": a child's
+  window and child accident insurance. In run 5 the model had drawn home_accident first as well,
+  then replaced it with a draft. Also read: u-4's root cause was "a travel schedule", the visitor's
+  own plan (the reviewer's new rule 1 did not catch it).
+- drawRegistered: a registered worry whose subject or what to protect is an animal, with no person
+  or home named, is refused (except animal_disease), with the advice to draw "unregistered".
+
 ## 2026-12-19 (drafts: shields name real gates, every final gate has its worst case)
 
 - Live run 5 with Gemma 4 31B (11 cases, medical-1 included): 11 of 11 passed the automatic

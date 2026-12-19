@@ -246,6 +246,10 @@ export class App {
       this.askedStart += ` ${choice.category}`;
       return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}. Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
     }
+    // A pet's worry drawn from a people's category gives a child's window or a bath for a cat.
+    if (PrescriptionRules.animalOnly(choice)) {
+      return this.refuse({ ok: false, reason: `Nothing is drawn: ${choice.category} is about people, but the visitor's worry is about an animal (${String(choice.protect || choice.subject || "").slice(0, 40)}). Draw a map with category "unregistered" with show_prescription: subject "You", and the animal in protect.` });
+    }
     const built = PrescriptionRules.assemble(choice);
     if (!built.ok) {
       return this.refuse(built);

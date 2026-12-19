@@ -1149,3 +1149,12 @@ test("tidyDraft moves a recovery shield that names a final gate to that worst ca
   assert.deepEqual(tidy.threats.find((gate) => gate.id === "Gate B1").shields, []);
   assert.deepEqual(tidy.worst_cases.map((item) => item.shields.map((shield) => shield.name)), [["Pet insurance (Recovery)"]]);
 });
+
+test("a pet's worry is not drawn from a people's category", () => {
+  // From live run 6: a cat that may fall from a window was drawn as home_accident (a child's window).
+  assert.equal(PrescriptionRules.animalOnly({ category: "home_accident", subject: "Your cat", protect: "your cat's life and health" }), true);
+  assert.equal(PrescriptionRules.animalOnly({ category: "home_accident", subject: "You", protect: "your dog" }), true);
+  assert.equal(PrescriptionRules.animalOnly({ category: "home_fire", subject: "You", protect: "your family and pets" }), false);
+  assert.equal(PrescriptionRules.animalOnly({ category: "animal_disease", subject: "Your farm", protect: "your livestock" }), false);
+  assert.equal(PrescriptionRules.animalOnly({ category: "phone_scam", subject: "You", protect: "your savings" }), false);
+});

@@ -1429,6 +1429,23 @@ export class PrescriptionRules {
   }
 
   /**
+   * Whether a registered worry is asked for an animal only (a cat, a dog, bees), not for people.
+   * Only animal_disease is about animals; the other categories' gates speak of people.
+   *
+   * :param choice: {category, subject, protect}.
+   * :return: true when the subject or what to protect is an animal and names no person or home.
+   */
+  static animalOnly(choice) {
+    if (choice?.category === "animal_disease") {
+      return false;
+    }
+    const words = `${choice?.subject || ""} ${choice?.protect || ""}`;
+    const animal = /\b(?:pets?|dogs?|pupp(?:y|ies)|cats?|kittens?|horses?|birds?|parrots?|fish|hamsters?|rabbits?|tortoises?|turtles?|bees?|hives?|colon(?:y|ies) of bees|livestock|cattle|cows?|sheep|goats?|pigs?|chickens?|hens?)\b/i;
+    const people = /\b(?:family|children|child|kids?|people|person|staff|visitors?|customers?|home|house|flat|apartment|savings|money)\b/i;
+    return animal.test(words) && !people.test(words);
+  }
+
+  /**
    * Infer the method's type of a shield from its words, for a draft whose model gave none.
    * Recovery, detection and defense are looked for first, by the words that mark them;
    * deterrence by words for keeping the threat from happening. No match gives "".
