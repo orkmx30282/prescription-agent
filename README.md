@@ -6,8 +6,8 @@ describes an everyday worry; the assistant traces the chain from the root cause 
 Rule) to the worst case and draws a prescription with shields at each gate. Every shield is
 a system, a public program or a setting, never "be careful". It runs in the visitor's
 browser on the visitor's own LLM key. The knowledge base covers 94 categories of worries from
-individuals and organizations. A person's own medical and health worries are not covered;
-an organization's safety management, hospitals' included, is.
+individuals and organizations. A person's own medical and health worries are not covered,
+but an organization's safety management, including a hospital's, is.
 
 ## Run locally
 
