@@ -2,6 +2,16 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (drafts: worst cases keep recovery shields and name real gates)
+
+- Live run 8 with Gemma 4 31B, after the changes below it (same 11 cases, so not a quality
+  measure): 9 of 11 passed. u-2 and u-6 were drawn as unregistered; u-2 left out the car. u-1 put a
+  GPS tracker (detection) under its worst case; u-9 wrote "(via Gate D)" with no Gate D; u-7 asked
+  the visitor three questions and drew nothing (it drew in the three runs before).
+- tidyDraft: a "(via Gate X)" to a gate the map lacks points to the only final gate, or is dropped
+  when there are several. A detection, defense or deterrence shield under a worst case goes to the
+  final gate that worst case follows.
+
 ## 2026-12-19 (drafts: a missing worst case is added, animals drawn as unregistered)
 
 - Live run 7 with Gemma 4 31B, on the no-CRUSE branch (same 11 cases, so not a quality measure):
