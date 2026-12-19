@@ -594,9 +594,8 @@
      "[Deterrence][Organization] Removing unnecessary internet exposure (replacing VPN appliances with ZTNA such as Zscaler Private Access, Cloudflare Access or Palo Alto Prisma Access; hiding admin interfaces): Devices and admin pages that need not be public are not exposed, so there is no publicly reachable appliance to exploit, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Automatic security updates for servers (e.g. ManageEngine Patch Manager Plus, AWS Systems Manager Patch Manager, unattended-upgrades on Linux) plus the vendor's automatic firmware updates for VPN and firewall appliances that support them: Fixes for the OS, middleware such as PHP and appliance firmware are applied automatically once vendors release them, so known vulnerabilities stay closed, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Web application firewall (e.g. Cloudflare WAF, AWS WAF): Requests matching known exploit patterns are blocked in front of the web server, which breaks the chain to Gate C2.",
-     "[Detection][Organization] EDR (command-and-control and in-memory threat detection, with tamper protection): Beaconing, process injection and fileless payloads are detected in real time and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Egress restriction and DNS filtering (next-generation firewall allow-list, Cisco Umbrella, etc.): Traffic to unapproved destinations and lookups of malicious domains are blocked, so the malware cannot reach a command-and-control server, which breaks the chain to Gate C2.",
-     "[Detection][Organization] EDR with tamper protection enabled (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint with Tamper Protection): Malicious behavior is detected in real time, the process is killed and the device isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2."
+     "[Detection][Organization] EDR with tamper protection (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint): Malicious behavior, command-and-control beaconing, process injection and fileless payloads are detected in real time, the process is killed and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Egress restriction and DNS filtering (next-generation firewall allow-list, Cisco Umbrella, etc.): Traffic to unapproved destinations and lookups of malicious domains are blocked, so the malware cannot reach a command-and-control server, which breaks the chain to Gate C2."
     ],
     "Gate A2: attackers brute-force or use stolen credentials against RDP and other remote access": [
      "[Deterrence][Organization] Not exposing RDP to the internet (block TCP 3389 at the firewall): Remote Desktop is not reachable from the internet, so there is nothing to brute-force, which breaks the chain to Gate C1.",
@@ -614,7 +613,7 @@
      "[Deterrence][Organization] Application control (AppLocker, App Control for Business): Only approved software can run, so a payload from an attachment is blocked before it starts, which breaks the chain to Gate B2.",
      "[Deterrence][Organization] Script and macro control (PowerShell Constrained Language Mode; VBA macros blocked by Group Policy): The script paths attachments use are closed, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Smart App Control on a home PC (Windows 11, Windows Security > App & browser control, where available): Apps and files that Microsoft cannot vouch for are blocked before they run, so a malicious attachment cannot start, which breaks the chain to Gate B2. On some PCs it can be turned on only after resetting Windows.",
-     "[Detection][Organization] EDR (command-and-control and in-memory threat detection, with tamper protection): Beaconing, process injection and fileless payloads are detected in real time and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2."
+     "[Detection][Organization] EDR with tamper protection (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint): Malicious behavior, command-and-control beaconing, process injection and fileless payloads are detected in real time, the process is killed and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2."
     ],
     "Gate B1: an employee's credentials are stolen on a phishing site": [
      "[Deterrence][Both] FIDO2 / passkeys (Windows Hello for Business, YubiKey): Public-key sign-in keeps the private key on the device, so details entered on a fake site cannot be used to log in, which breaks the chain to Gate C1.",
@@ -622,7 +621,7 @@
     ],
     "Gate B2: the attachment runs and malware starts": [
      "[Deterrence][Organization] Egress restriction and DNS filtering (next-generation firewall allow-list, Cisco Umbrella, etc.): Traffic to unapproved destinations and lookups of malicious domains are blocked, so the malware cannot reach a command-and-control server, which breaks the chain to Gate C2.",
-     "[Detection][Organization] EDR with tamper protection enabled (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint with Tamper Protection): Malicious behavior is detected in real time, the process is killed and the device isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2.",
+     "[Detection][Organization] EDR with tamper protection (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint): Malicious behavior, command-and-control beaconing, process injection and fileless payloads are detected in real time, the process is killed and the host is isolated, and tamper protection stops EDR-killer tools from switching the agent off, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] Using a standard (non-administrator) account for daily use: Malware started from your everyday account runs without administrator rights, so it cannot take over the whole PC without an extra approval, which breaks the chain to Gate D1.",
      "[Deterrence][Organization] Not exposing RDP to the internet (block TCP 3389 at the firewall): Remote Desktop is not reachable from the internet, so there is nothing to brute-force, which breaks the chain to Gate C1.",
      "[Deterrence][Organization] Multi-factor authentication enforced on remote logins (e.g. Duo for Windows Logon, Microsoft Entra MFA): Remote logins always require a second factor, so a password alone cannot log in, which breaks the chain to Gate C1."
@@ -2538,7 +2537,7 @@
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Stopping a recurring card payment through your card issuer (UK: continuous payment authority): Once you ask, the card issuer must stop the payments even if you have not contacted the business, as long as you ask by the end of the business day before the next payment.",
     "(via Gate C) [Recovery][Individual] Disputing charges you did not agree to with your credit card issuer (US: Fair Credit Billing Act): Billing errors, including charges not authorized as agreed, can be disputed in writing within 60 days of the statement.",
-    "(via Gate C) [Recovery][Individual] Cancelling a direct debit through your bank and chargebacks for card payments (Australia: ePayments Code subscribers): Banks that subscribe to the ePayments Code must promptly process a request to cancel a direct debit, and the card issuer can be asked to dispute card charges."
+    "(via Gate C) [Recovery][Individual] Cancelling a direct debit through your bank and chargebacks for card payments (Australia: the Banking Code of Practice, and the Customer Owned Banking Code of Practice for credit unions and mutual banks): Banks that follow these codes must promptly process a request to cancel a direct debit, and the card issuer can be asked to dispute card charges."
    ],
    "last_checked": "2026-12-16 20:30"
   },
@@ -3851,7 +3850,7 @@
     "Gate C1: no one notices in time": [],
     "Gate C2: the person lies injured and cannot call for help": [],
     "Gate A6: a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)": [
-     "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263; Japan: toys for under-3s carry the PSC mark from 25 December 2025): A child cannot get the battery out, which breaks the chain to Gate B4.",
+     "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263): A child cannot get the battery out, which breaks the chain to Gate B4.",
      "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child cannot open them, which breaks the chain to Gate B4."
     ],
     "Gate A7: an older person with dementia swallows something that is not food (a detergent pod, a battery, medicine)": [
