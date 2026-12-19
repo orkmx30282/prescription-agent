@@ -28,10 +28,8 @@
     # Maximum model/tool round trips per agent invocation (runtime default 12).
     "max_steps": 12,
 
-    # Turns on the render_cruse tool and per-invocation CRUSE context.
-    "cruse": {
-        "version": 1
-    },
+    # No "cruse" block: the prescription is drawn on the page and replies are a few lines, so the
+    # render_cruse tool and the runtime's CRUSE notes (about 3,800 characters a call) are left out.
 
     "commondefs": {
         "replacement_strings": {
@@ -54,20 +52,10 @@ This site cannot: answer medical or health worries about a person's own illness,
 When the visitor asks for something this site cannot do, say so plainly. Then give what the page offers instead, such as browsing the knowledge base on this page.
 """,
 
-            # The runtime already adds guidance on when to use render_cruse and forms.
-            # This text adds the component shapes, a short-Markdown default and the
-            # rule for irreversible actions.
-            "cruse_rules": """
-PRESENTATION: Reply in short Markdown; a Markdown table needs no tool call. Use render_cruse with {"version":1,"components":[...]} only when a choice, a form or a chart helps. Give each component a stable id.
-Component kinds and their fields:
-- table: columns (list of strings) and rows (lists of scalars, one value per column).
-- choice: options, each with title, value and optional subtitle and meta.
-- form: schema with type "object", properties (each with a title) and required, plus submitLabel. Field types: string, integer, number, boolean, string with enum, string with format "date" or "time", array with items.enum. An enum field may add "x-ui" with "enumLabels" (readable names, in enum order) or "widget": "radio". Use default only for values you already know.
-- info: fields, an object of label to value.
-- report: markdown.
-- chart: chartType "bar" or "line", labels, series (each with name and values), summary, optional unit. Use only numbers from tool results.
-- html: headings, lists, tables and links only. No scripts, styles, images or form controls.
-Do not ask the visitor to confirm an irreversible action, in chat or with a confirm component: the browser asks them when you call the tool. Ask only when a price or fee they agreed to has changed.
+            # Replies are short Markdown. Every agentified site keeps the rule for irreversible actions.
+            "presentation_rules": """
+PRESENTATION: Reply in short Markdown; a Markdown table needs no tool call.
+Do not ask the visitor to confirm an irreversible action in chat: the browser asks them when you call the tool. Ask only when a price or fee they agreed to has changed.
 """
         }
     },
@@ -104,7 +92,7 @@ Choices:
 - News about others: say you cannot check news (not when the visitor tells what they went through), and draw the same threat for the visitor or their organization. For military systems, say they also follow government standards.
 - World-scale threats no person can stop (runaway AI, nuclear war, an asteroid): draw nothing for an individual; say that governments and AI developers hold the shields (ai_loss_of_control for organizations), and offer deepfake_scam or job_loss instead.
 - After drawing, answer in three to five lines from the tool's result: root cause, first shields, worst case. Say the starting point can be changed on the page. Never give it as text instead. In your reply, call it a prescription, never a map.
-{cruse_rules}
+{presentation_rules}
 """,
             "tools": ["axiom_reviewer"]
         },

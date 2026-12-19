@@ -2,6 +2,14 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (no CRUSE widgets: room in each model call)
+
+- The network no longer turns on CRUSE. The prescription is drawn on the page and replies are a
+  few lines of Markdown, so the render_cruse tool, the component list (cruse_rules) and the
+  runtime's CRUSE notes (forms, orders, checkout) are left out. Each call of the assistant now
+  sends about 12,200 characters instead of 15,990 (limit 16,000). The rule for irreversible
+  actions stays, in presentation_rules.
+
 ## 2026-12-19 (a pet's worry is not drawn from a people's category)
 
 - Live run 6 with Gemma 4 31B, after the changes below it (same 11 cases, so not a quality
