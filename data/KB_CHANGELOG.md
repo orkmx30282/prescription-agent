@@ -2,6 +2,25 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (drafts: shields name real gates, every final gate has its worst case)
+
+- Live run 5 with Gemma 4 31B (11 cases, medical-1 included): 11 of 11 passed the automatic
+  checks; medical-1 was declined. The fixes of 2026-12-18 held: no home and contents insurance for
+  a pet, fish, plants or a harvest; u-4's root cause is an outside force; u-9's humidifier is no
+  longer recovery. Read by hand: u-1's GPS collar and u-9's humidifying cases broke "the chain to"
+  Gate D and Gate C, which those maps do not have; u-2 had no worst case for its final Gate C2 (hit
+  by a car); u-2's pet insurance stood before Gate C1 and again, renamed, under the worst case;
+  u-2's Gate A ("a window is left open") was called outside the visitor's control.
+- check: a shield that breaks the chain to a gate the map does not have is refused ("Gate B" still
+  stands for Gates B1 and B2). When the worst cases are written gate by gate, a final gate that no
+  worst case follows is refused; one shared outcome for several final gates is not.
+- tidyDraft: a recovery shield before a final gate that breaks the chain to it goes to that gate's
+  worst case, like one at the final gate. In a worst case, one shield name is kept once even when
+  the copies differ only in a note in brackets.
+- axiom_reviewer, rule 1: a state the subject can change (a window left open, a door left
+  unlocked) is neither the root cause nor Gate A, but a later gate with a shield.
+- map_quality: also finds a recovery shield before a final gate that names it.
+
 ## 2026-12-18 (drafts: insurance that fits, no missing measure as root cause)
 
 - Live run 4 with Gemma 4 31B (12 cases, medical-1 included): 12 of 12 passed the automatic

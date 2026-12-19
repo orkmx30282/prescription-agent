@@ -1643,6 +1643,24 @@ export class PrescriptionRules {
       gate.shields = gate.shields.filter((shield) => !recovery.includes(shield));
       worst.shields = (Array.isArray(worst.shields) ? worst.shields : []).concat(recovery);
     }
+    // A recovery shield before a final gate that says it breaks the chain to that gate (pet insurance
+    // "for emergency care" at the gate before the injury) also works after the harm: same place.
+    for (const gate of gates.filter((item) => !item.is_final && Array.isArray(item.shields))) {
+      for (const shield of gate.shields.filter((item) => item?.type === "recovery")) {
+        const target = /breaks the chain to (Gate [A-Z][0-9]*)/.exec(String(shield.summary || ""))?.[1];
+        const final = gates.find((item) => item.id === target && item.is_final);
+        if (!final) {
+          continue;
+        }
+        let worst = worstOf(final);
+        if (!worst) {
+          worst = { description: `${final.description} (via ${final.id})`, shields: [] };
+          copy.worst_cases.push(worst);
+        }
+        gate.shields = gate.shields.filter((item) => item !== shield);
+        worst.shields = (Array.isArray(worst.shields) ? worst.shields : []).concat([shield]);
+      }
+    }
     // Worst cases with the same words are one worst case: keep the first, with the shields of both.
     const merged = [];
     for (const item of copy.worst_cases) {
@@ -1683,12 +1701,13 @@ export class PrescriptionRules {
         item.shields = item.shields.filter((shield) => String(shield?.name || "").trim() !== HOME_INSURANCE);
       }
     }
-    // One shield name once in each worst case: the model often writes the same insurance twice.
+    // One shield name once in each worst case: the model often writes the same insurance twice,
+    // sometimes with a different note in brackets ("Pet insurance (Recovery)").
     for (const item of copy.worst_cases) {
       if (Array.isArray(item?.shields)) {
         const seen = new Set();
         item.shields = item.shields.filter((shield) => {
-          const key = PrescriptionRules.nameKey(shield?.name);
+          const key = PrescriptionRules.nameKey(String(shield?.name || "").replace(/\s*\([^)]*\)\s*$/, ""));
           if (key && seen.has(key)) {
             return false;
           }
@@ -1884,12 +1903,27 @@ export class PrescriptionRules {
         const found = /^Gate ([A-Z])/.exec(id);
         return found ? found[1].charCodeAt(0) : 0;
       };
+      // "Gate B" may stand for Gates B1 and B2; a letter no gate has is a gate the map lacks.
+      const ids = new Set(gates.flatMap((gate) => [gate.id, String(gate.id || "").replace(/[0-9]+$/, "")]));
       for (const gate of gates) {
         for (const shield of gate.shields || []) {
           const target = /breaks the chain to (Gate [A-Z][0-9]*)/.exec(String(shield.summary || ""));
-          if (target && order(target[1]) <= order(gate.id)) {
+          if (target && !ids.has(target[1])) {
+            problems.push(`"${String(shield.name || "").slice(0, 60)}" at ${gate.id} says it breaks the chain to ${target[1]}, but the map has no ${target[1]}. Name the gate it really stops; a shield that works only after the final gate belongs to the worst case.`);
+          } else if (target && order(target[1]) <= order(gate.id)) {
             problems.push(`"${String(shield.name || "").slice(0, 60)}" at ${gate.id} says it breaks the chain to ${target[1]}, which is not after ${gate.id}. A shield at a gate stops a later gate.`);
           }
+        }
+      }
+      // Worst cases written gate by gate must cover every final gate: one that names none of them
+      // (a shared outcome such as "severe injury") is not asked for more.
+      const finals = gates.filter((gate) => gate.is_final);
+      const bare = (text) => PrescriptionRules.looseKey(String(text || "").replace(/\s*\(via [^)]*\)\s*$/i, ""));
+      const follows = (gate) => worstList.some((item) => String(item?.description || "").includes(`(via ${gate.id})`)
+        || (bare(gate.description) && bare(item?.description).startsWith(bare(gate.description))));
+      if (finals.some(follows)) {
+        for (const gate of finals.filter((one) => !follows(one))) {
+          problems.push(`${gate.id} is a final gate, but no worst case follows it. Add its worst case in its words ("${String(gate.description || "").slice(0, 60)}"), with the recovery shields that fit it.`);
         }
       }
     }
