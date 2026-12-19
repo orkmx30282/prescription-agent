@@ -285,7 +285,40 @@ export class LlmClient {
       signal?.removeEventListener("abort", cancel);
     }
 
-    return { content, toolCalls: toolCalls.filter(Boolean), finishReason, usage, model };
+    const calls = toolCalls.filter(Boolean);
+    if (calls.length === 0 && content.includes("<|tool_call>")) {
+      const found = LlmClient.textToolCalls(content);
+      if (found.toolCalls.length) {
+        return { content: found.content, toolCalls: found.toolCalls, finishReason: "tool_calls", usage, model };
+      }
+    }
+    return { content, toolCalls: calls, finishReason, usage, model };
+  }
+
+  /**
+   * Read tool calls that a model wrote into its text in Gemma's own format
+   * (<|tool_call>call:name{key:<|"|>text<|"|>,n:1}<tool_call|>) instead of sending them as tool calls.
+   * Some routers pass Gemma 4's calls through as text, and the visitor then saw the raw call.
+   *
+   * :param content: The text of the model's reply.
+   * :return: {content, toolCalls}: the text without the calls, and the calls that could be read.
+   */
+  static textToolCalls(content) {
+    const toolCalls = [];
+    const QUOTE = '<|"|>';
+    const pattern = /<\|tool_call>\s*call:([\w.-]+)\s*(\{[\s\S]*?\})\s*(?:<tool_call\|>|$)/g;
+    const rest = content.replace(pattern, (whole, name, body) => {
+      const parts = body.split(QUOTE);
+      if (parts.length % 2 === 0) return whole;
+      const json = parts.map((part, i) => (i % 2 === 1
+        ? JSON.stringify(part)
+        : part.replace(/([{,]\s*)([A-Za-z_][\w-]*)\s*:/g, '$1"$2":'))).join("");
+      let args;
+      try { args = JSON.parse(json); } catch { return whole; }
+      toolCalls.push({ id: `text_call_${toolCalls.length + 1}`, type: "function", function: { name, arguments: JSON.stringify(args) } });
+      return "";
+    });
+    return { content: rest.trim(), toolCalls };
   }
 
   /**
