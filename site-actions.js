@@ -177,7 +177,7 @@ class SiteActions {
         type: { type: "string", enum: PrescriptionRules.SHIELD_TYPES },
         actor: { type: "string", enum: PrescriptionRules.ACTORS },
         name: { type: "string", minLength: 1, maxLength: 400 },
-        summary: { type: "string", minLength: 1, maxLength: 1000, description: "One sentence ending '..., which breaks the chain to Gate X.'" },
+        summary: { type: "string", minLength: 1, maxLength: 1000, description: "One sentence ending '..., which breaks the chain to Gate X.', X being the gate whose threat it keeps from happening." },
         new: { type: "boolean", description: "true for a shield that is not in the shield catalogue." },
       },
     };

@@ -1782,7 +1782,8 @@ export class PrescriptionRules {
         });
       }
     }
-    // "Breaks the chain to Gate C" at Gate C itself belongs at the gate before it.
+    // A shield listed at the gate whose threat it keeps from happening ("breaks the chain to Gate C" at
+    // Gate C) is filed under the gate that leads there, which is how the page shows it under Gate C.
     for (const gate of gates) {
       const parent = gates.find((other) => other.next_threats.includes(gate.id));
       if (!parent || !Array.isArray(gate.shields)) {
@@ -1976,8 +1977,10 @@ export class PrescriptionRules {
           const target = /breaks the chain to (Gate [A-Z][0-9]*)/.exec(String(shield.summary || ""));
           if (target && !ids.has(target[1])) {
             problems.push(`"${String(shield.name || "").slice(0, 60)}" at ${gate.id} says it breaks the chain to ${target[1]}, but the map has no ${target[1]}. Name the gate it really stops; a shield that works only after the final gate belongs to the worst case.`);
-          } else if (target && order(target[1]) <= order(gate.id)) {
-            problems.push(`"${String(shield.name || "").slice(0, 60)}" at ${gate.id} says it breaks the chain to ${target[1]}, which is not after ${gate.id}. A shield at a gate stops a later gate.`);
+          } else if (target && target[1] === gate.id && !gates.some((other) => (other.next_threats || []).includes(gate.id))) {
+            problems.push(`"${String(shield.name || "").slice(0, 60)}" names ${gate.id}, which comes straight from the root cause: no shield keeps it from happening. Name the gate whose threat this shield keeps from happening.`);
+          } else if (target && target[1] !== gate.id && order(target[1]) <= order(gate.id)) {
+            problems.push(`"${String(shield.name || "").slice(0, 60)}" is listed at ${gate.id} but names ${target[1]}, an earlier gate. List each shield at the gate whose threat it keeps from happening, and name that gate.`);
           }
         }
       }

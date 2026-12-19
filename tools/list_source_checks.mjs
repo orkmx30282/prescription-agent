@@ -120,8 +120,17 @@ export function buildChecks(categories, earlier) {
   const targets = [];
   for (const [id, data] of Object.entries(categories)) {
     if (MEDICAL.has(id) || !data || !data.key_shields) continue;
+    // "place" is the gate the shield is shown under: the gate whose threat it keeps from happening,
+    // named in its words ("breaks the chain to Gate B"). The key it is filed under in the knowledge
+    // base only says which way into the chain it belongs to.
+    const count = new Map();
     for (const [gate, list] of Object.entries(data.key_shields)) {
-      list.forEach((line, i) => targets.push({ category: id, place: `${gate.split(":")[0]} #${i + 1}`, line }));
+      for (const line of list) {
+        const named = /breaks the chain to (Gates? [A-Z][0-9]*(?:(?:, | and | \/ )[A-Z][0-9]*)*)/.exec(stripVia(line))?.[1];
+        const shown = named || `after ${gate.split(":")[0]}`;
+        count.set(shown, (count.get(shown) || 0) + 1);
+        targets.push({ category: id, place: `${shown} #${count.get(shown)}`, line });
+      }
     }
     (data.worst_case_shields || []).forEach((line, i) => targets.push({ category: id, place: `Worst case #${i + 1}`, line }));
     // The category's note guides the agents, and some notes state facts (laws, dates, cases).

@@ -298,7 +298,7 @@ test("twin worst cases are merged and a shield never points back", () => {
   assert.match(PrescriptionRules.check(map).reason, /Merge them into one worst case/);
   const back = MapFixtures.asUnregistered(MapFixtures.phoneScam());
   back.threats[1].shields[0].summary = "It blocks scam ads, which breaks the chain to Gate A.";
-  assert.match(PrescriptionRules.check(back).reason, /which is not after/);
+  assert.match(PrescriptionRules.check(back).reason, /an earlier gate\. List each shield at the gate whose threat it keeps from happening/);
 });
 
 test("a registered worst case may keep the knowledge base's 'or'", () => {
@@ -1196,4 +1196,25 @@ test("tidyDraft moves a non-recovery shield out of a worst case and mends a via 
   assert.equal(tidy.worst_cases[0].description, "The dog escapes and runs away (via Gate C)");
   assert.deepEqual(tidy.worst_cases[0].shields.map((shield) => shield.name), ["Registered microchip"]);
   assert.deepEqual(tidy.threats.find((gate) => gate.id === "Gate C").shields.map((shield) => shield.name), ["GPS tracker for dogs"]);
+});
+
+test("each bec_fraud shield is shown under the gate whose threat it keeps from happening", () => {
+  // A gate is a threat and a shield keeps that threat from happening, so it is shown under that gate.
+  // In bec_fraud each shield was shown one gate late: DMARC under "one person can approve a payment".
+  const built = PrescriptionRules.assemble({ category: "bec_fraud", audience: "organization", subject: "Your company", protect: "company funds", starting_points: ["A"], other_worries: [] });
+  assert.ok(built.ok);
+  const shownUnder = (name) => {
+    const shield = built.map.threats.flatMap((gate) => gate.shields || []).find((item) => item.name.startsWith(name));
+    return /breaks the chain to (Gate [A-Z][0-9]*)/.exec(shield.summary)[1];
+  };
+  assert.equal(shownUnder("FIDO2"), "Gate B");
+  assert.equal(shownUnder("SPF + DKIM + DMARC"), "Gate C");
+  assert.equal(shownUnder("Dual approval"), "Gate D");
+  assert.equal(shownUnder("AI email analysis"), "Gate E");
+  assert.equal(shownUnder("Approved-communication-tools"), "Gate F");
+  assert.equal(shownUnder("Payee verification"), "Gate H");
+  // A draft shield that names a gate coming straight from the root cause is refused with that reason.
+  const start = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  start.threats[0].shields[0].summary = "It screens calls, which breaks the chain to Gate A1.";
+  assert.match(PrescriptionRules.check(start).reason, /comes straight from the root cause: no shield keeps it from happening/);
 });

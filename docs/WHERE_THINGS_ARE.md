@@ -13,6 +13,17 @@ up to date. Read it before you change a record or make a new one.
 4. A handover note for the next session lists every place outside this repository that the
    work touched.
 
+## Definitions (the author's; use only these words)
+
+- **A gate is a threat.** **A shield keeps that gate's threat from happening.** A shield therefore
+  belongs to that gate: the page shows it under that gate ("Shields that keep this from happening"),
+  and its words end "..., which breaks the chain to Gate X" with X that gate.
+- In `data/knowledge_base_en.json`, `key_shields` files each shield under the gate that leads to the
+  one it protects. That key says only which way into the chain the shield belongs to (a shield filed
+  under A2 is shown only when A2 is drawn). It is not the shield's gate: never describe a shield's
+  place by its key. `data/SOURCE_CHECKS.csv` gives each shield's place as the gate it is shown under.
+- The starting gates (A, A1, A2...) come straight from the root cause: no shield is shown under them.
+
 ## In this repository (master)
 
 | Record | File | Kept up to date by |
@@ -34,7 +45,7 @@ up to date. Read it before you change a record or make a new one.
 |---|---|---|
 | The live site | Netlify, https://prescriptions-peace-of-mind.netlify.app | No: a zip made from `main` with `git archive` and uploaded by the author |
 | Project page and its text | Devpost, Open Agentic Web Challenge | Yes, for the submission text |
-| Demo video | YouTube, https://youtu.be/NpuNjOjZlVU | Yes, for the video |
+| Demo video | YouTube, https://youtu.be/ZkGRWN66tUQ (the earlier NpuNjOjZlVU is private) | Yes, for the video |
 | Video script (draft) | Claude Docs in the author's account | Yes, for the script; not data |
 | Coverage sheet ("処方箋 KB カバー率管理表") | Claude Sheets in the author's account | No: frozen on 2026-12-18 and moved here (`data/coverage/`, `data/SOURCE_CHECKS.csv`) |
 | Coverage write-up for Devpost (2026-12-12) | Claude Docs in the author's account | No: old; the numbers are in `data/coverage/SUMMARY.md` |
