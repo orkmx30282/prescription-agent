@@ -1179,3 +1179,21 @@ test("tidyDraft adds the worst case a final gate lacks, and two verbs joined by 
   assert.equal(PrescriptionRules.withoutListOr("Your dog is unable to be located or identified by others").includes(" or "), false);
   assert.match(PrescriptionRules.withoutListOr("severe damage to your reputation or financial ruin"), / or /);
 });
+
+test("tidyDraft moves a non-recovery shield out of a worst case and mends a via to a missing gate", () => {
+  // From live run 8: u-1 put a GPS tracker (detection) under its worst case, and u-9 wrote
+  // "The instruments crack (via Gate D)" on a map whose final gate is Gate C.
+  const gps = { name: "GPS tracker for dogs", summary: "Its location goes to a phone, which breaks the chain to the worst case.", type: "detection", new: true };
+  const chip = { name: "Registered microchip", summary: "A vet can identify the dog.", type: "recovery", new: true };
+  const map = { category: "unregistered", stop_rule: "Fireworks", start_threat: "Fireworks go off", worst_cases: [
+    { description: "The dog escapes and runs away (via Gate D)", shields: [chip, gps] },
+  ], threats: [
+    { id: "Gate A", description: "Fireworks go off", next_threats: ["Gate B"], is_final: false, shields: [] },
+    { id: "Gate B", description: "The dog panics", next_threats: ["Gate C"], is_final: false, shields: [] },
+    { id: "Gate C", description: "The dog escapes and runs away", next_threats: [], is_final: true, shields: [] },
+  ] };
+  const tidy = PrescriptionRules.tidyDraft(PrescriptionRules.fixSubject(map));
+  assert.equal(tidy.worst_cases[0].description, "The dog escapes and runs away (via Gate C)");
+  assert.deepEqual(tidy.worst_cases[0].shields.map((shield) => shield.name), ["Registered microchip"]);
+  assert.deepEqual(tidy.threats.find((gate) => gate.id === "Gate C").shields.map((shield) => shield.name), ["GPS tracker for dogs"]);
+});

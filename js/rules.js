@@ -1704,6 +1704,17 @@ export class PrescriptionRules {
         item.description = `${String(gate.description).trim()}${via}`;
       }
     }
+    // "(via Gate D)" when the map has no Gate D: with one final gate it means that gate; otherwise
+    // the note is dropped, since it would name a gate the visitor cannot find.
+    const gateIds = new Set(gates.map((gate) => gate.id));
+    const onlyFinal = gates.filter((gate) => gate.is_final);
+    for (const item of copy.worst_cases) {
+      const via = /\s*\(via (Gate [A-Z][0-9]*)\)\s*$/i.exec(String(item?.description || ""));
+      if (via && !gateIds.has(via[1])) {
+        const rest = String(item.description).slice(0, via.index).trim();
+        item.description = onlyFinal.length === 1 ? `${rest} (via ${onlyFinal[0].id})` : rest;
+      }
+    }
     // Worst cases written gate by gate must cover every final gate: a final gate that none follows
     // gets one in its own words (a small model, asked for it, often sends the same draft again).
     // One shared outcome that names no final gate ("severe injury") is left as it is.
@@ -1722,6 +1733,27 @@ export class PrescriptionRules {
       if (Array.isArray(item?.shields)) {
         item.shields = item.shields.filter((shield) => !atGates.has(PrescriptionRules.nameKey(shield?.name)));
       }
+    }
+    // A worst case keeps recovery shields only: a detection, defense or deterrence shield written under
+    // it (a GPS tracker) works before the harm, so it goes to the final gate the worst case follows.
+    for (const item of copy.worst_cases) {
+      if (!Array.isArray(item?.shields)) {
+        continue;
+      }
+      const via = /\(via (Gate [A-Z][0-9]*)\)\s*$/i.exec(String(item.description || ""))?.[1];
+      const final = gates.find((gate) => gate.is_final && gate.id === via)
+        || gates.find((gate) => gate.is_final && plain(gate.description) && plain(gate.description) === plain(item.description))
+        || (onlyFinal.length === 1 ? onlyFinal[0] : null);
+      if (!final) {
+        continue;
+      }
+      const before = item.shields.filter((shield) => shield?.type && shield.type !== "recovery" && PrescriptionRules.SHIELD_TYPES.includes(shield.type));
+      if (!before.length) {
+        continue;
+      }
+      item.shields = item.shields.filter((shield) => !before.includes(shield));
+      const there = new Set((Array.isArray(final.shields) ? final.shields : []).map((shield) => PrescriptionRules.nameKey(shield?.name)));
+      final.shields = (Array.isArray(final.shields) ? final.shields : []).concat(before.filter((shield) => !there.has(PrescriptionRules.nameKey(shield?.name))));
     }
     // The catalogue's home and contents insurance pays for a home and what is in it: it does not cover
     // a lost pet, fish, plants or a harvest, so it stays only where the worry is about the home.
