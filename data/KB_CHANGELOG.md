@@ -2,6 +2,23 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (drafts: a missing worst case is added, animals drawn as unregistered)
+
+- Live run 7 with Gemma 4 31B, on the no-CRUSE branch (same 11 cases, so not a quality measure):
+  8 of 11 passed; replies and tool use looked as before. u-2 was refused three times for Gate C2
+  with no worst case, and the reviewer's rule 1 took the cat's own behaviour for "a state the
+  subject can change". u-1 was refused three times for "unable to be located or identified by
+  others". u-6 (a zoo animal escapes) was drawn as workplace_injury (visitors slipping) without
+  comparing worries. u-4's root cause was again the visitor's own trip.
+- tidyDraft: when worst cases are written gate by gate, a final gate that none follows gets a worst
+  case in its own words (the check stays, but no longer has to refuse it in the page).
+- withoutListOr: two verbs joined by "or" ("located or identified") are one outcome.
+- axiom_reviewer, rule 1: the state to keep out of the root cause is one the visitor chose or can
+  undo alone (a window they left open, their own trip); an animal's or another person's behaviour
+  is an outside force.
+- prescription_coordinator: a worry centred on animals (a pet, bees, zoo animals) fits no category
+  but animal_disease and is drawn as unregistered. Each call now sends about 12,300 characters.
+
 ## 2026-12-19 (no CRUSE widgets: room in each model call)
 
 - The network no longer turns on CRUSE. The prescription is drawn on the page and replies are a
