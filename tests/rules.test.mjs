@@ -1237,3 +1237,18 @@ test("shields whose words protect an earlier or later gate are shown under that 
   assert.equal(shownUnder("child_safety", "individual", "A child's phone or watch"), "Gate B");
   assert.equal(shownUnder("money_mule", "individual", "App-install approval"), "Gate B");
 });
+
+test("the second reading: each shield under the threat its words say it prevents", () => {
+  const shownUnder = (category, audience, name) => {
+    const built = PrescriptionRules.assemble({ category, audience, subject: "You", protect: "x", starting_points: ["all"], other_worries: [] });
+    const shield = built.map.threats.flatMap((gate) => gate.shields || []).find((item) => item.name.startsWith(name));
+    return /breaks the chain to (Gate [A-Z][0-9]*)/.exec(shield.summary)[1];
+  };
+  assert.equal(shownUnder("sns_investment_fraud", "individual", "Installing apps only from official app stores"), "Gate B");
+  assert.equal(shownUnder("sns_investment_fraud", "individual", "A trusted contact on brokerage accounts"), "Gate E");
+  assert.equal(shownUnder("natural_disaster", "individual", "Choosing a home outside the tsunami hazard zone"), "Gate B");
+  assert.equal(shownUnder("natural_disaster", "individual", "Signing up for official emergency alerts"), "Gate C1");
+  assert.equal(shownUnder("storm_wind", "individual", "Roof strengthening"), "Gate C1");
+  assert.equal(shownUnder("domestic_abuse", "individual", "Address protection for victims"), "Gate C2");
+  assert.equal(shownUnder("ransomware", "organization", "SIEM"), "Gate D2");
+});

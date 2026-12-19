@@ -2,6 +2,27 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (shields under the threat their words prevent, second reading)
+
+- The author's test with a real case (a social-media investment scam) showed shields one gate off
+  that the first reading, by shield names, had missed. Every category was then read again against
+  each shield's words. Nineteen more shields now name, and are shown under, the gate whose threat
+  their words say they keep from happening. Words, names and sources are unchanged.
+  - sns_investment_fraud: phishing protection and official-store-only installs, C to B (the fake
+    trading site or app cannot be reached); the transfer limit, Confirmation of Payee and the
+    brokerage trusted contact, D to E (they stop paying, not the refusal to withdraw).
+  - phishing (individual): passkeys for online banking, F1 to E1.
+  - smishing: blocking installs from outside the store, E2 to D2; Android restricted settings, F2 to E2.
+  - ransomware (organization): SIEM and SOAR, E1 and E2 to D2 (they stop lateral movement).
+  - sns_leakage (individual): camera location recording off, B to C2.
+  - natural_disaster: official alerts and NOAA radio, B to C1; living outside the hazard zone, C1
+    and C2 to B.
+  - storm_wind: roof strengthening and impact-resistant roofing, D1 and D3 to C1.
+  - malware_infection: protective DNS, D2 to C2.
+  - vehicle_fire (organization): thermal cameras and gas detection, C1 and C2 to B.
+  - domestic_abuse: address protection for victims, D to C2.
+- The author keeps testing with real cases; a shield is moved only by what its own words say.
+
 ## 2026-12-19 (shields shown under the threat their own words say they prevent)
 
 - All 94 categories were read gate by gate, each shield against its own words. Sixteen shields were
