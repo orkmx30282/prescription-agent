@@ -485,6 +485,16 @@ test("a shield for the other audience is taken out", () => {
   assert.deepEqual(tidy.worst_cases[0].shields, []);
 });
 
+test("what to protect is written as the visitor's: their/my/our become Your", () => {
+  const fix = (subject, protect, audience) => PrescriptionRules.fixSubject({ subject, protect, audience }).protect;
+  assert.equal(fix("Your organization", "their systems and data", "organization"), "Your systems and data");
+  assert.equal(fix("You", "my savings", "individual"), "Your savings");
+  assert.equal(fix("Your company", "our customers' data", "organization"), "Your customers' data");
+  assert.equal(fix("Your mother", "her savings", "individual"), "Your mother's savings");
+  assert.equal(fix("You", "your accounts and funds", "individual"), "Your accounts and funds");
+  assert.equal(fix("You", "Getting home safely", "individual"), "Getting home safely");
+});
+
 test("an empty or garbled subject is filled in by audience; My/Our becomes Your", () => {
   assert.equal(PrescriptionRules.fixSubject({ subject: ":", audience: "organization" }).subject, "Your organization");
   assert.equal(PrescriptionRules.fixSubject({ subject: "", audience: "individual" }).subject, "You");

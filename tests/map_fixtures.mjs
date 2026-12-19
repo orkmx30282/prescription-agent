@@ -51,7 +51,7 @@ export class MapFixtures {
       category: "phone_scam",
       audience: "individual",
       subject: "You",
-      protect: "Their savings",
+      protect: "Your savings",
       stop_rule: "Scam networks run call centres and spoof caller ID (cannot be controlled)",
       start_threat: "A scam call reaches the person",
       threats: [
