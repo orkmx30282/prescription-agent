@@ -610,8 +610,8 @@ test("an unregistered map's empty links are filled by level, and catalogue names
 });
 
 test("a name that drops the knowledge base's last bracket is put back", () => {
-  const map = { category: "sns_investment_fraud", threats: [{ id: "Gate D", shields: [{ name: "Separate accounts", summary: "x" }] }] };
-  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].name, "Separate accounts (view-only savings plus a spending account topped up by a fixed automatic transfer)");
+  const map = { category: "sns_investment_fraud", threats: [{ id: "Gate D", shields: [{ name: "Savings kept where online transfers are switched off", summary: "x" }] }] };
+  assert.equal(PrescriptionRules.restoreKbNames(map).threats[0].shields[0].name, "Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit)");
 });
 
 test("no shield name carries a gate number, and an old name with one is put back without it", () => {

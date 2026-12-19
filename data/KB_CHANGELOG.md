@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (savings kept where online transfers are off)
+
+- phishing, smishing, impersonation_combined, romance_fraud, sns_investment_fraud: the 'separate accounts' shield is now only its working part, savings kept where online transfers are switched off (a view-only account or a $0/£0 online transfer limit). The spending account topped up each month is a way of living with it and leans on the person, so it is no longer part of the shield. In phishing the shield is shown at G1 and G22 (bankruptcy), not F1 and F22: a fraudulent transfer can still come from the spending balance, so what it keeps from happening is the loss of the savings. The catalogue entry was renamed to match.
+
 ## 2026-12-19 (new category: fake_remote_hire)
 
 - fake_remote_hire (organization): fraudulent remote workers, including North Korean IT workers, who use stolen or AI-made identities, AI help in technical tests, stand-ins and laptop farms to get remote jobs (A1) or contracts through freelance platforms (A2). Shields at B: live identity verification, duplicate checks in the applicant tracking system, laptops shipped only to the verified address, remote-access tools blocked, risky sign-in detection; at C1: pay only to the worker's own local bank account; at C2: least privilege, DLP, insider risk detection. Sources: FBI PSAs of 16 May 2024, 23 January 2025 and 13 October 2026; the joint alert of Japan, the US and Korea (31 July 2026). Added after a real case on the live site was refused as deception.
