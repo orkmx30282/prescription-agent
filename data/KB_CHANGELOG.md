@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (the author's rule for judging a shield)
+
+- common_axioms.shield_rules: a shield is judged by what it does when it works: working as designed, it keeps its gate's threat from happening. Conditions under which it might not work are not listed and no new limits are written for them. A measure that leaves the threat possible even when it works (deleting old messages leaves recent ones to read) is not a shield. The same rule is in docs/WHERE_THINGS_ARE.md and in axiom_reviewer's rule 10.
+
 ## 2026-12-19 (account_takeover: AI accounts and payments)
 
 - account_takeover: new final gate C5 (private messages, files and AI conversations kept in the account are read and exposed), drawn for individuals and organizations; C2 now also names charges billed to the account, such as usage of AI API keys. New shields: at C2, authentication for every purchase (Google Play, Apple), no payment card saved in the account, and card issuer verification of online payments (EMV 3-D Secure; required of Japanese online shops in principle from the end of March 2025); at D2, a spending cap on AI API accounts (prepaid credits without automatic recharge). Gate C5 stays empty: deleting old conversations leaves recent ones to read, so it cannot break the chain to C5.

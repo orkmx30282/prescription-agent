@@ -18,7 +18,8 @@
    "Each summary is one complete, natural sentence that says what the shield does",
    "Place the most shields upstream (the A series). If the chain is stopped upstream, the downstream gates never happen",
    "Each gate describes only one threat. Mixing several threats in one gate is strictly forbidden",
-   "Shields must be technologies, programs or arrangements that actually exist and are sold or operated in the user's country (the United States, the United Kingdom or Australia). Fictitious, futuristic, infeasible or ethically unacceptable technologies are strictly forbidden as shields. Name the country for a program that exists in only one country"
+   "Shields must be technologies, programs or arrangements that actually exist and are sold or operated in the user's country (the United States, the United Kingdom or Australia). Fictitious, futuristic, infeasible or ethically unacceptable technologies are strictly forbidden as shields. Name the country for a program that exists in only one country",
+   "Judge a shield by what it does when it works: it belongs at a gate if, working as designed, it keeps that gate's threat from happening. Do not list conditions under which it might not work, and add no limits for them. A measure that leaves the threat possible even when it works as designed (deleting old messages still leaves recent ones to read) is not a shield; leave that gate empty"
   ],
   "integrity_rules": [
    "Every ID listed in next_threats must exist in the threats array",

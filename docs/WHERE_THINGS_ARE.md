@@ -18,6 +18,12 @@ up to date. Read it before you change a record or make a new one.
 - **A gate is a threat.** **A shield keeps that gate's threat from happening.** A shield therefore
   belongs to that gate: the page shows it under that gate ("Shields that keep this from happening"),
   and its words end "..., which breaks the chain to Gate X" with X that gate.
+- **A shield is judged by what it does when it works.** It belongs at a gate if, working as designed,
+  it keeps that gate's threat from happening. Conditions under which it might not work (a stolen
+  password, a service that does not support it) are not listed, and no new limits are written for
+  them. A measure that leaves the threat possible even when it works as designed (deleting old
+  messages still leaves recent ones to read) is not a shield: that gate stays empty. (The author's
+  rule, 2026-12-19.)
 - In `data/knowledge_base_en.json`, `key_shields` files each shield under the gate that leads to the
   one it protects. That key says only which way into the chain the shield belongs to (a shield filed
   under A2 is shown only when A2 is drawn). It is not the shield's gate: never describe a shield's

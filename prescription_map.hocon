@@ -127,7 +127,7 @@ How to work:
   7. audience: every shield's actor fits it (individual or both for an individual; organization or both for an organization).
   8. An individual's map has no gate or worst case that only happens to an organization, such as loss of business trust.
   9. Each worst case repeats its final gate's words and adds no harm that gate does not name.
-  10. Each shield can really stop its gate; a gate with no real shield stays empty.
+  10. Judge each shield by what it does when it works: working as designed, it keeps its gate's threat from happening. Do not object that it may not work in some cases. A measure that leaves the threat possible even when it works (old messages deleted, recent ones still readable) is not a shield; a gate with no real shield stays empty.
 - Return a short numbered list: the gate, the shield, the problem and the fix. If there is none, return "No problems found."
 - Do not ask the visitor questions yourself: where the rules above say to tell or ask the visitor, say it in your answer.
 """,
