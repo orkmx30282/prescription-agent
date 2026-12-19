@@ -1218,3 +1218,22 @@ test("each bec_fraud shield is shown under the gate whose threat it keeps from h
   start.threats[0].shields[0].summary = "It screens calls, which breaks the chain to Gate A1.";
   assert.match(PrescriptionRules.check(start).reason, /comes straight from the root cause: no shield keeps it from happening/);
 });
+
+test("shields whose words protect an earlier or later gate are shown under that gate", () => {
+  // Read against each shield's own words on 2026-12-19: a gate is a threat, and a shield is shown
+  // under the gate whose threat its words say it keeps from happening.
+  const shownUnder = (category, audience, name) => {
+    const built = PrescriptionRules.assemble({ category, audience, subject: "You", protect: "x", starting_points: ["all"], other_worries: [] });
+    const shield = built.map.threats.flatMap((gate) => gate.shields || []).find((item) => item.name.startsWith(name));
+    return /breaks the chain to (Gate [A-Z][0-9]*)/.exec(shield.summary)[1];
+  };
+  assert.equal(shownUnder("phone_scam", "individual", "Disabling remote-access tools"), "Gate D2");
+  assert.equal(shownUnder("doorstep_scam", "individual", "Smart lock that family members"), "Gate B");
+  assert.equal(shownUnder("doorstep_scam", "individual", "Low daily transfer limit"), "Gate D1");
+  assert.equal(shownUnder("doorstep_scam", "individual", "Legal cooling-off rights"), "Gate E");
+  assert.equal(shownUnder("earthquake_collapse", "individual", "Home fire sprinkler system"), "Gate C1");
+  assert.equal(shownUnder("sns_leakage", "organization", "Screenshot blocking"), "Gate B");
+  assert.equal(shownUnder("stalker", "individual", "Address confidentiality"), "Gate B1");
+  assert.equal(shownUnder("child_safety", "individual", "A child's phone or watch"), "Gate B");
+  assert.equal(shownUnder("money_mule", "individual", "App-install approval"), "Gate B");
+});
