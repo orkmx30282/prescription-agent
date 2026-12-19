@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (ransomware made with generative AI)
+
+- ransomware: the STOP Rule now names people who have generative AI write ransomware for them, as in the Kawasaki case (ransomware written with generative AI in March 2023; arrested in May 2024). The front agent treats a request to make such a program as this worry and draws the ransomware prescription; the page takes the STOP Rule from the knowledge base, so the wording is set here.
+
 ## 2026-12-19 (shields shown from every starting point that reaches their gate)
 
 - 57 shields in 24 categories were shown under their gate from some starting points but not from
