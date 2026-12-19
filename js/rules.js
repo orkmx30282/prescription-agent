@@ -949,20 +949,32 @@ export class PrescriptionRules {
         }
         continue;
       }
-      if (copy.worst_cases.some((item) => named(item?.shields, name))) {
+      // A worst-case shield the knowledge base files under several worst cases with the same name
+      // (a refund law after the link and again after the attachment) is added under each one drawn.
+      const viaOf = (item) => String(item.via || "").match(/Gate [A-Z][0-9]*/)?.[0] || "";
+      const worst = matches.filter((item) => item.at === "worst");
+      const vias = [...new Set(worst.map(viaOf))];
+      if (vias.length <= 1 && copy.worst_cases.some((item) => named(item?.shields, name))) {
         continue;
       }
-      const via = String(matches.find((item) => item.via)?.via || "").match(/Gate [A-Z][0-9]*/)?.[0];
-      let target = (via && copy.worst_cases.find((item) => String(item?.description || "").includes(`(via ${via})`))) || copy.worst_cases[0];
-      if (!target) {
-        const final = (via && drawn.get(via)) || copy.threats.find((gate) => gate && (gate.is_final === true || !(gate.next_threats || []).length));
-        if (!final) {
+      for (const via of vias) {
+        if (vias.length > 1 && via && !drawn.has(via)) {
           continue;
         }
-        target = { description: `${String(final.description || final.id).trim()} (via ${String(final.id).trim()})`, shields: [] };
-        copy.worst_cases.push(target);
+        const match = worst.find((item) => viaOf(item) === via) || matches[0];
+        let target = (via && copy.worst_cases.find((item) => String(item?.description || "").includes(`(via ${via})`))) || copy.worst_cases[0];
+        if (!target) {
+          const final = (via && drawn.get(via)) || copy.threats.find((gate) => gate && (gate.is_final === true || !(gate.next_threats || []).length));
+          if (!final) {
+            continue;
+          }
+          target = { description: `${String(final.description || final.id).trim()} (via ${String(final.id).trim()})`, shields: [] };
+          copy.worst_cases.push(target);
+        }
+        if (!named(target.shields, name)) {
+          target.shields = [...(Array.isArray(target.shields) ? target.shields : []), asShield(match)];
+        }
       }
-      target.shields = [...(Array.isArray(target.shields) ? target.shields : []), asShield(matches[0])];
     }
     return copy;
   }

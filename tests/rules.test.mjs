@@ -1262,3 +1262,20 @@ test("the second reading: each shield under the threat its words say it prevents
   assert.equal(shownUnder("domestic_abuse", "individual", "Address protection for victims"), "Gate C2");
   assert.equal(shownUnder("ransomware", "organization", "SIEM"), "Gate D2");
 });
+
+test("a gate shield's copies under one name all keep the same gate from happening, so none is dropped", () => {
+  for (const entry of PrescriptionRules.listCategories().categories) {
+    for (const [name, matches] of PrescriptionRules.knownShields(entry.id)) {
+      const gates = matches.filter((item) => item.at !== "worst")
+        .map((item) => PrescriptionRules.shieldTargets(item).sort().join(" "));
+      assert.ok(new Set(gates).size <= 1, `${entry.id}: "${name.slice(0, 60)}" keeps different gates from happening (${[...new Set(gates)].join(" | ")}); give each copy its own name`);
+    }
+  }
+});
+
+test("a worst-case shield filed under two worst cases is shown under both", () => {
+  const { map } = PrescriptionRules.assemble({ category: "phishing", audience: "individual", subject: "You", protect: "Your savings", starting_points: [] });
+  const refund = (item) => item.shields.some((shield) => shield.name.startsWith("Legal protection for unauthorized transfers"));
+  assert.ok(map.worst_cases.find((item) => item.description.includes("(via Gate G1)") && refund(item)));
+  assert.ok(map.worst_cases.find((item) => item.description.includes("(via Gate G22)") && refund(item)));
+});
