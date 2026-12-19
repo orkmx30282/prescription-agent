@@ -1158,3 +1158,24 @@ test("a pet's worry is not drawn from a people's category", () => {
   assert.equal(PrescriptionRules.animalOnly({ category: "animal_disease", subject: "Your farm", protect: "your livestock" }), false);
   assert.equal(PrescriptionRules.animalOnly({ category: "phone_scam", subject: "You", protect: "your savings" }), false);
 });
+
+test("tidyDraft adds the worst case a final gate lacks, and two verbs joined by or are one outcome", () => {
+  // From live run 7: u-2 was refused three times for Gate C2 with no worst case, and u-1 three
+  // times for "unable to be located or identified by others".
+  const map = { category: "unregistered", stop_rule: "Road traffic", start_threat: "Your cat reaches the window", worst_cases: [
+    { description: "Your cat is injured by the fall", shields: [] },
+  ], threats: [
+    { id: "Gate A", description: "Your cat reaches the window", next_threats: ["Gate B1", "Gate B2"], is_final: false, shields: [] },
+    { id: "Gate B1", description: "Your cat falls from the window", next_threats: ["Gate C1"], is_final: false, shields: [] },
+    { id: "Gate B2", description: "Your cat gets outside", next_threats: ["Gate C2"], is_final: false, shields: [] },
+    { id: "Gate C1", description: "Your cat is injured by the fall", next_threats: [], is_final: true, shields: [] },
+    { id: "Gate C2", description: "Your cat is hit by a vehicle", next_threats: [], is_final: true, shields: [] },
+  ] };
+  const tidy = PrescriptionRules.tidyDraft(PrescriptionRules.fixSubject(map));
+  assert.deepEqual(tidy.worst_cases.map((item) => item.description), ["Your cat is injured by the fall", "Your cat is hit by a vehicle (via Gate C2)"]);
+  const shared = structuredClone(map);
+  shared.worst_cases = [{ description: "Your cat is badly hurt", shields: [] }];
+  assert.equal(PrescriptionRules.tidyDraft(shared).worst_cases.length, 1);
+  assert.equal(PrescriptionRules.withoutListOr("Your dog is unable to be located or identified by others").includes(" or "), false);
+  assert.match(PrescriptionRules.withoutListOr("severe damage to your reputation or financial ruin"), / or /);
+});

@@ -1475,7 +1475,9 @@ export class PrescriptionRules {
   static withoutListOr(text) {
     // "on the street or in an area with traffic" gives two places for one outcome, not two outcomes.
     return String(text || "").replace(/(?:[^,.;]+,\s*)+[^,.;]+?,?\s+or\s+[^,.;]+/gi, "LIST")
-      .replace(/\s+or\s+(?=(?:in|on|at|into|onto|near|inside|outside|under|from)\s)/gi, " PLACE ");
+      .replace(/\s+or\s+(?=(?:in|on|at|into|onto|near|inside|outside|under|from)\s)/gi, " PLACE ")
+      // "unable to be located or identified" gives two verbs for one outcome, not two outcomes.
+      .replace(/\b\w+(?:ed|en)\s+or\s+\w+(?:ed|en)\b/gi, "VERBS");
   }
 
   /**
@@ -1700,6 +1702,18 @@ export class PrescriptionRules {
         && plain(item.description).startsWith(`${plain(one.description)} `));
       if (gate) {
         item.description = `${String(gate.description).trim()}${via}`;
+      }
+    }
+    // Worst cases written gate by gate must cover every final gate: a final gate that none follows
+    // gets one in its own words (a small model, asked for it, often sends the same draft again).
+    // One shared outcome that names no final gate ("severe injury") is left as it is.
+    const finals = gates.filter((gate) => gate.is_final);
+    const bare = (text) => PrescriptionRules.looseKey(String(text || "").replace(/\s*\(via [^)]*\)\s*$/i, ""));
+    const follows = (gate) => copy.worst_cases.some((item) => String(item?.description || "").includes(`(via ${gate.id})`)
+      || (bare(gate.description) && bare(item?.description).startsWith(bare(gate.description))));
+    if (finals.some(follows)) {
+      for (const gate of finals.filter((one) => !follows(one))) {
+        copy.worst_cases.push({ description: `${String(gate.description || "").trim()} (via ${gate.id})`, shields: [] });
       }
     }
     // A gate's shield copied under a worst case is not a recovery shield: it stays at its gate only.
