@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-19 (placement wording in category notes)
+
+- phishing and ransomware notes now describe where a shield goes in the author's words (a shield is written at the gate whose threat it keeps from happening), with the gates the page shows: in ransomware, FIDO2 and MFA at C1, ITDR at D1, SOAR at D2, application and script control at B2, egress filtering at C2, PAM and Credential Guard at D1, segmentation and LAPS at D2, DLP, data minimization and egress allow-listing at E1, stopping encryption at E2. No shield moved.
+
 ## 2026-12-19 (shield rule 7 in the author's words)
 
 - common_axioms.shield_rules, rule 7 (where a shield goes) now uses the author's definition: a gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate. It used to say a shield goes at the gate before the threat it prevents, which disagreed with axiom_reviewer's rule 5.
