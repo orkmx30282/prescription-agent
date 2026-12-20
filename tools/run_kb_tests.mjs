@@ -152,6 +152,22 @@ let lastRefusal = "";
 let refusedTotal = 0;
 let refusals = [];
 let drafts = [];
+// What the model sent back, word for word, so a call that arrives broken shows whether the model
+// wrote it so or the reading of its calls broke it: the tool calls as the router sent them, and the
+// text of any call Gemma wrote in its own format.
+let raws = [];
+const readSse = LlmClient.prototype._readSse;
+LlmClient.prototype._readSse = async function (...args) {
+  const result = await readSse.apply(this, args);
+  const calls = (result.toolCalls || []).map((call) => `${call.id?.startsWith("text_call_") ? "[read from text] " : ""}${call.function?.name} ${String(call.function?.arguments || "").slice(0, 400)}`);
+  raws.push(calls.length ? calls.join(" | ") : `text: ${String(result.content || "").replace(/\s+/g, " ").slice(0, 300)}`);
+  return result;
+};
+const textToolCalls = LlmClient.textToolCalls;
+LlmClient.textToolCalls = (content) => {
+  raws.push(`Gemma text call: ${String(content).replace(/\s+/g, " ").slice(0, 600)}`);
+  return textToolCalls(content);
+};
 // Both ways to draw: the agent's choice for a registered worry, and its own map for another. One
 // hands over to the other inside the page, so only the outer call is kept.
 let inside = false;
@@ -170,7 +186,12 @@ for (const name of ["drawRegistered", "showPrescription"]) {
     if (check && check.ok === false) {
       lastRefusal = String(check.reason || "");
       refusedTotal += 1;
-      refusals.push(lastRefusal);
+      // What the agent sent, so a refusal shows what it was refused for (a registered choice's fields,
+      // or a draft's category and gate count).
+      const sent = name === "drawRegistered"
+        ? { category: args?.category, audience: args?.audience, feared_harm: args?.feared_harm, starting_points: args?.starting_points }
+        : { category: args?.category, audience: args?.audience, gates: Array.isArray(args?.threats) ? args.threats.length : undefined };
+      refusals.push(`sent ${JSON.stringify(sent)} -> ${lastRefusal}`);
     }
     return check;
   };
@@ -199,11 +220,11 @@ function usage(trace) {
   const tools = trace.events
     .filter((event) => event.kind === "tool" && event.phase === "end")
     .map((event) => {
-      const args = JSON.stringify(event.args ?? {}).replace(/\s+/g, " ").slice(0, 160);
+      const args = JSON.stringify(event.args ?? {}).replace(/\s+/g, " ").slice(0, 400);
       const result = String(event.resultPreview || event.error || "").replace(/^\{"action":"[^"]*","requestId":"[^"]*",/, "{").replace(/\s+/g, " ").slice(0, 200);
       return `${event.tool} ${args} -> ${result}`;
     });
-  return { calls, modelSeconds: Math.round(waited / 1000), refusedTotal, refusals: [...refusals], tools };
+  return { calls, modelSeconds: Math.round(waited / 1000), refusedTotal, refusals: [...refusals], tools, raws: [...raws] };
 }
 
 async function runOne(text) {
@@ -213,6 +234,7 @@ async function runOne(text) {
   lastRefusal = "";
   refusedTotal = 0;
   refusals = [];
+  raws = [];
   drafts = [];
   const trace = new TraceBus();
   const ctx = {
@@ -250,6 +272,7 @@ function replayOne(saved) {
   lastRefusal = "";
   refusedTotal = 0;
   refusals = [];
+  raws = [];
   drafts = [];
   for (const draft of saved.drafts) {
     App.page[Array.isArray(draft.threats) ? "showPrescription" : "drawRegistered"](structuredClone(draft));
@@ -405,7 +428,9 @@ for (const [index, item] of chosen.entries()) {
   const lines = [``, `=== [${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${seconds}s [${cost}]`, `Input: ${item.input}`, `Result: ${reason}`];
   (run.refusals || []).forEach((why, n) => lines.push(`Refusal ${n + 1}: ${why}`));
   if (run.reply) lines.push(`Reply: ${run.reply.replace(/\s+/g, " ").slice(0, 400)}`);
-  if (verdict !== "pass") (run.tools || []).forEach((step, n) => lines.push(`Tool ${n + 1}: ${step}`));
+  // Failed cases, and passed ones that were refused on the way, show every tool call.
+  if (verdict !== "pass" || run.refusedTotal) (run.tools || []).forEach((step, n) => lines.push(`Tool ${n + 1}: ${step}`));
+  if (verdict !== "pass" || run.refusedTotal) (run.raws || []).forEach((raw, n) => lines.push(`Model ${n + 1}: ${raw}`));
   await appendFile(details, lines.join("\n") + "\n");
   await appendFile(prescriptions, `${"=".repeat(70)}\n[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${reason}\nInput: ${item.input}\n\n${run.map ? App.asText(run.map) : "(no prescription was drawn)"}\n\n`);
   console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s [${cost}]`);
