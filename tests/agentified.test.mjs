@@ -1097,3 +1097,14 @@ test("an empty choice of starting points is asked about once, with the points to
   // A worry with one start needs no question.
   assert.equal(App.page.drawRegistered({ category: "building_equipment", audience: "organization", subject: "You", protect: "people", feared_harm: "C1", starting_points: [] }).ok, true);
 });
+
+test("a prescription says so beside its date when its knowledge is older than the review cycle", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  const map = PrescriptionRules.assemble({ category: "sns_investment_fraud", audience: "individual", starting_points: ["A2"] }).map;
+  const state = PrescriptionRules.categoryReviewState("sns_investment_fraud");
+  const later = new Date(new Date(state.checked).getTime() + (state.cycle + 1) * 86400000);
+  const checked = (today) => App.facts(map, today).find(([label]) => label === "Knowledge base checked")[1];
+  assert.equal(checked(new Date(state.checked)), state.checked);
+  assert.match(checked(later), /^\d{4}-\d{2}-\d{2} \(more than 90 days ago: the laws, programmes and products named below may have changed; confirm them with official sources before acting\)$/);
+});

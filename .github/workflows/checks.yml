@@ -1,0 +1,40 @@
+# Checks every pull request and every change to main without anyone running them by hand
+# (docs/SUSTAINABILITY.md, step 1). No model is called and no key is needed.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the knowledge base for the page
+        run: node tools/build_kb.mjs
+      - name: Check the knowledge base
+        run: |
+          node tools/check_kb.mjs
+          git checkout -- data/kb_review.md
+      - name: Rebuild the generated lists
+        run: |
+          node tools/list_source_checks.mjs
+          node tools/list_shield_placement.mjs
+          node tools/coverage_summary.mjs
+      - name: The generated files must match what the tools build
+        run: |
+          if ! git diff --quiet; then
+            echo "These files differ from what the tools build. Run the tools and commit the result:"
+            git diff --stat
+            exit 1
+          fi
+      - name: Scripted tests (no model)
+        run: node --test tests/*.test.mjs

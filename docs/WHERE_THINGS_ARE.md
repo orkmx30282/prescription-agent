@@ -10,8 +10,8 @@ up to date. Read it before you change a record or make a new one.
    for one that already exists. Extend it instead of starting another.
 3. Numbers in the README and on Devpost are taken from generated files
    (`data/coverage/SUMMARY.md`, the output of `tools/list_source_checks.mjs`), not typed by hand.
-4. A handover note for the next session lists every place outside this repository that the
-   work touched.
+4. The handover note, `docs/HANDOVER.md`, is updated at the end of each working session and lists
+   every place outside this repository that the work touched.
 
 ## Definitions (the author's; use only these words)
 
@@ -45,6 +45,8 @@ up to date. Read it before you change a record or make a new one.
 | How the AIID sample was judged | `data/AIID_COVERAGE.md` | by hand |
 | Review dates of categories | `data/kb_review.md` | `node tools/check_kb.mjs` |
 | Changes to the knowledge base | `data/KB_CHANGELOG.md` | by hand, with each change |
+| Handover: working rules, open issues and next steps | `docs/HANDOVER.md` | by hand, through a pull request at the end of each working session |
+| Outside reviews by other AI systems and what came of them | `docs/EXTERNAL_REVIEWS.md` | by hand, after each review |
 | Plan for keeping the site going after the challenge | `docs/SUSTAINABILITY.md` | by hand, through pull requests; each step says whether it is done |
 
 ## Outside this repository

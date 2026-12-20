@@ -13,6 +13,28 @@ stop**: every test, deploy, decision and handover now passes through one person,
 absence stops everything. A shield is something that, once set up, keeps working without anyone
 watching. Asking the author to be more careful is not a shield.
 
+## Who does what
+
+| Who | Role |
+|---|---|
+| The author | **Field tests**: tries real worries on the live site and runs the real-model tests on his computer (`tools/run_kb_tests.mjs`, results in `C:\work\pa\tools\out`). **Outside reviews**: from time to time asks other AI systems to check the quality of the site and the knowledge base, and passes their findings to Claude. **Decisions**: approves merges and publishing, and decides the words of gates, shields and definitions. |
+| Claude (in a working session) | Makes the changes, runs the tools, sorts outside reviews and field-test results into proposals, asks the author once per batch, and keeps `docs/HANDOVER.md` current. |
+| Machines | Checks on every pull request, the note on old knowledge, and (after the deadline) deploys and monthly real-model tests. |
+
+### Outside reviews
+
+A finding from another AI is a suggestion, not a fact. Claude sorts each one into:
+
+1. **Already covered**: the knowledge base already has it; say where.
+2. **Not taken**: it breaks the method's rules (for example, a measure that depends on people being
+   careful, or one that leaves the gate's threat possible even when it works), or it cannot be
+   confirmed with an official source; say why.
+3. **Proposed**: worth changing; Claude checks it against official sources and the knowledge base,
+   then puts it to the author with the others in one batch.
+
+Each review is logged in `docs/EXTERNAL_REVIEWS.md` (date, which AI, what was asked, how many
+findings fell into each group, and what changed), so the same suggestion is not judged twice.
+
 ## How upkeep breaks today
 
 | Step | Today | What goes wrong when the author stops |
@@ -32,7 +54,7 @@ watching. Asking the author to be more careful is not a shield.
   `node tools/build_kb.mjs`, `node tools/check_kb.mjs`, and a check that the generated files
   (`js/kb-data.js`, `data/SOURCE_CHECKS.csv`, `data/SHIELD_PLACEMENT.csv`,
   `data/coverage/SUMMARY.md`) match what the tools build. A pull request that fails is not
-  merged. *Before the deadline.* Not done.
+  merged. *Before the deadline.* Done: `.github/workflows/checks.yml`.
 - **Deploy from `main`**: Netlify builds the site from the repository whenever `main` changes.
   No zip, no upload by hand, no old zip by mistake. This changes the deploy procedure, so it is
   the author's decision. *After the deadline.* Not done.
@@ -60,17 +82,18 @@ watching. Asking the author to be more careful is not a shield.
 
 - **A warning when the knowledge is old**: each prescription already shows "Knowledge base
   checked" with the category's date. When that date is older than its review period (90 days for
-  shields that name a law, a programme or a product; 365 days for others), the page will say so
-  above the prescription: the laws, programmes and products it names may have changed, and should
+  shields that name a law, a programme or a product; 365 days for others), the page says so
+  beside that date: the laws, programmes and products it names may have changed, and should
   be confirmed with official sources. If upkeep stops, visitors are told, without anyone having to
-  remember. *Before the deadline.* Not done.
+  remember. *Before the deadline.* Done: the note stands beside the date
+  (`PrescriptionRules.reviewState` in `js/rules.js`, which `tools/check_kb.mjs` also uses).
 
 ### 4. Easy to pick up again
 
 - **Handover in the repository**: the working rules, the definitions (already in
   `docs/WHERE_THINGS_ARE.md`), the open issues and the next steps are kept in `docs/`, so a new
   session or another person starts from the repository rather than from a note passed by hand.
-  *Before the deadline.* Not done.
+  *Before the deadline.* Done: `docs/HANDOVER.md`.
 - **Not one person**: the co-author of the method, or other people, can take part in judging
   meaning, with this page and `docs/WHERE_THINGS_ARE.md` as the rules and pull-request review as
   the way in. The knowledge base is CC BY 4.0, so anyone may build on it. *After the deadline.*

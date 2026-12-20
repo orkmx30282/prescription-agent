@@ -14,18 +14,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { PrescriptionRules } from "../js/rules.js";
 
-const VOLATILE_DAYS = 90;
-const STABLE_DAYS = 365;
+// The review cycles and the words that mark a shield whose facts can change are the page's own
+// (js/rules.js), so the page and this checklist agree on when a category is out of date.
+const { VOLATILE_DAYS, STABLE_DAYS } = PrescriptionRules;
+
 const MEDICAL = new Set(["prostate_cancer", "cancer_general", "knee_osteoarthritis", "overseas_health"]);
 
-// Words that mark a shield whose facts can change.
-const VOLATILE = new RegExp([
-  "\\bAct\\b", "Regulations?\\b", "\\bCode\\b", "\\blaw\\b", "\\bscheme\\b", "\\bprogramme\\b", "\\bprogram\\b",
-  "Framework", "reimbursement", "\\be\\.g\\.", "subscri", "Windows", "iPhone", "Android", "Gmail", "Outlook",
-  "Google", "Microsoft", "Apple", "OneDrive", "LINE\\b", "Instagram", "Facebook", "Revolut", "Privacy\\.com",
-  "\\bapp\\b", "\\(US\\b", "\\bUK\\b", "Australia",
-].join("|"));
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const kb = JSON.parse(readFileSync(join(root, "data", "knowledge_base_en.json"), "utf8"));
@@ -56,11 +52,9 @@ for (const [id, data] of Object.entries(categories)) {
   if (MEDICAL.has(id) || !data || typeof data !== "object" || !data.key_shields) continue;
   const lines = Object.entries(data.key_shields).flatMap(([gate, list]) => list.map((line) => ({ gate: gate.split(":")[0], line })))
     .concat((data.worst_case_shields || []).map((line) => ({ gate: "worst case", line })));
-  const volatile = lines.filter((item) => VOLATILE.test(item.line));
-  const checked = data.last_checked ? new Date(String(data.last_checked).slice(0, 10)) : null;
-  const age = checked ? Math.floor((today - checked) / 86400000) : null;
-  const cycle = volatile.length ? VOLATILE_DAYS : STABLE_DAYS;
-  const due = age === null || age > cycle;
+  const state = PrescriptionRules.reviewState(data, today);
+  const volatile = lines.filter((item) => PrescriptionRules.VOLATILE.test(item.line));
+  const { age, cycle, due } = state;
   rows.push({ id, checked: data.last_checked ? String(data.last_checked).slice(0, 10) : "", age, cycle, due, volatile, total: lines.length });
 }
 rows.sort((a, b) => Number(b.due) - Number(a.due) || (b.age ?? 99999) - (a.age ?? 99999));
