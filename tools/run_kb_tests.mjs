@@ -170,7 +170,12 @@ for (const name of ["drawRegistered", "showPrescription"]) {
     if (check && check.ok === false) {
       lastRefusal = String(check.reason || "");
       refusedTotal += 1;
-      refusals.push(lastRefusal);
+      // What the agent sent, so a refusal shows what it was refused for (a registered choice's fields,
+      // or a draft's category and gate count).
+      const sent = name === "drawRegistered"
+        ? { category: args?.category, audience: args?.audience, feared_harm: args?.feared_harm, starting_points: args?.starting_points }
+        : { category: args?.category, audience: args?.audience, gates: Array.isArray(args?.threats) ? args.threats.length : undefined };
+      refusals.push(`sent ${JSON.stringify(sent)} -> ${lastRefusal}`);
     }
     return check;
   };
@@ -199,7 +204,7 @@ function usage(trace) {
   const tools = trace.events
     .filter((event) => event.kind === "tool" && event.phase === "end")
     .map((event) => {
-      const args = JSON.stringify(event.args ?? {}).replace(/\s+/g, " ").slice(0, 160);
+      const args = JSON.stringify(event.args ?? {}).replace(/\s+/g, " ").slice(0, 400);
       const result = String(event.resultPreview || event.error || "").replace(/^\{"action":"[^"]*","requestId":"[^"]*",/, "{").replace(/\s+/g, " ").slice(0, 200);
       return `${event.tool} ${args} -> ${result}`;
     });
@@ -405,7 +410,8 @@ for (const [index, item] of chosen.entries()) {
   const lines = [``, `=== [${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${seconds}s [${cost}]`, `Input: ${item.input}`, `Result: ${reason}`];
   (run.refusals || []).forEach((why, n) => lines.push(`Refusal ${n + 1}: ${why}`));
   if (run.reply) lines.push(`Reply: ${run.reply.replace(/\s+/g, " ").slice(0, 400)}`);
-  if (verdict !== "pass") (run.tools || []).forEach((step, n) => lines.push(`Tool ${n + 1}: ${step}`));
+  // Failed cases, and passed ones that were refused on the way, show every tool call.
+  if (verdict !== "pass" || run.refusedTotal) (run.tools || []).forEach((step, n) => lines.push(`Tool ${n + 1}: ${step}`));
   await appendFile(details, lines.join("\n") + "\n");
   await appendFile(prescriptions, `${"=".repeat(70)}\n[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${reason}\nInput: ${item.input}\n\n${run.map ? App.asText(run.map) : "(no prescription was drawn)"}\n\n`);
   console.log(`[${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} (${reason}) ${seconds}s [${cost}]`);
