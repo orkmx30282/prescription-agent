@@ -5859,6 +5859,9 @@
       "A1",
       "A2"
      ]
+    },
+    "if_happening_now": {
+     "individual": "If the product is on a recall list, or it overheats, swells, smokes or smells of burning, stop using it at once: unplug it or take out the battery, keep it away from anything that burns, and contact the maker or the seller."
     }
    },
    "key_shields": {
@@ -5872,6 +5875,7 @@
     ],
     "Gate B: a defective product is in use (starting threat)": [
      "[Detection][Individual] Product registration and automatic recall alerts (US: NHTSA recall alerts by VIN and CPSC recalls; UK: Product Recall alerts; Japan: the Consumer Affairs Agency's recall information email; registering products with the maker): You are told directly when something you own is recalled, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power before it can ignite anything, which breaks the chain to Gate C1.",
      "[Defense][Individual] Cars and devices that receive safety fixes by over-the-air update: The defect is fixed without a visit to the dealer, which breaks the chain to Gate C1.",
      "[Detection][Organization] Lot coding and serial-number traceability with customer records: The maker knows exactly which units and which buyers are affected and can reach them at once, which breaks the chain to Gates C1 and C2. The final decision and action rest with whoever receives the alert.",
      "[Defense][Organization] A fail-safe that brings the vehicle or machine to a safe stop by itself when the system detects a fault or leaves its operating conditions (a minimal risk manoeuvre, as automated-driving safety standards require): A software fault ends in a controlled stop instead of a crash, which breaks the chain to Gate C1."

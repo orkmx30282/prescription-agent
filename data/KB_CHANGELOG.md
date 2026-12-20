@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (product_recall: from a Gemini review)
+
+- product_recall: "If it is happening now" for individuals: stop using a recalled product, or one that overheats, swells, smokes or smells of burning; unplug it or take out the battery, keep it away from anything that burns, and contact the maker or the seller. Organizations get none.
+- product_recall: arc-fault protection on home circuits (AFCI breakers; AFDDs), already a shield in home_fire, is now also shown at Gate C1 for individuals: when it detects dangerous arcing in wiring and cords from a defective product, it cuts the power before anything ignites.
+- How the review's other findings were sorted is in docs/EXTERNAL_REVIEWS.md.
+
 ## 2026-12-20 (business_disaster and storm wording)
 
 - business_disaster: removed the shield "For a key part or supplier, a long-term supply agreement …". It said the same as "Long-term supply agreements for key parts …", and both were shown at Gate C2. The second one stays.
