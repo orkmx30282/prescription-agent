@@ -83,7 +83,7 @@ class SiteActions {
           subject: { type: "string", maxLength: 200, description: "\"You\", \"Your mother\", \"Your company\". Never the threat." },
           protect: { type: "string", maxLength: 200, description: "What is at risk, in a few words: \"your savings\"." },
           feared_harm: { type: "string", maxLength: 4, description: "The gate id, from compare_worries harms, whose threat is what the visitor fears, such as \"C\". If none is, this worry does not fit." },
-          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only those this worry describes, such as [\"A2\"]. [\"all\"] when it names none." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Every starting point whose cause the worry names: [\"A1\"] for one cause, [\"A1\", \"A2\"] for two. None it does not name. [\"all\"] when it names no cause." },
           other_worries: { type: "array", maxItems: 2, items: { type: "string" }, description: "The next closest ids, offered to the visitor." },
         },
       },

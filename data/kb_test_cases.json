@@ -4465,6 +4465,81 @@
      "A2"
     ]
    }
+  },
+  {
+   "id": "multi-fire-1",
+   "audience": "individual",
+   "input": "I worry about a fire at home from the frying pan on the stove or from my e-bike battery charging overnight.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "揚げ物の鍋と、夜間充電中の電動自転車のバッテリーからの火災(原因2つ)",
+   "entries": {
+    "home_fire": [
+     "A2",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-ato-1",
+   "audience": "individual",
+   "input": "My password was in a data breach, and I also read about SIM swaps. I'm afraid someone will take over my email account.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "漏えいしたパスワードとSIMスワップの両方でメールを乗っ取られる(原因2つ)",
+   "entries": {
+    "account_takeover": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "multi-theft-1",
+   "audience": "individual",
+   "input": "On my trip I'm afraid a pickpocket on the train or a thief on a motorbike will take my phone.",
+   "expect": [
+    "belongings_theft"
+   ],
+   "case_ja": "電車のスリと、バイクのひったくりでスマホを盗られる(原因2つ)",
+   "entries": {
+    "belongings_theft": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "multi-malware-1",
+   "audience": "individual",
+   "input": "I worry that cracked software on my PC or a fake app on my phone will steal my bank login.",
+   "expect": [
+    "malware_infection"
+   ],
+   "case_ja": "PCの海賊版ソフトと、スマホの偽アプリによるマルウェア(原因2つ)",
+   "entries": {
+    "malware_infection": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "multi-car-1",
+   "audience": "individual",
+   "input": "Thieves near me use relay attacks on keyless cars and also cut off catalytic converters. I worry about my car.",
+   "expect": [
+    "car_theft"
+   ],
+   "case_ja": "リレーアタックと触媒コンバーターの切り取り(原因2つ)",
+   "entries": {
+    "car_theft": [
+     "A1",
+     "A4"
+    ]
+   }
   }
  ]
 }
