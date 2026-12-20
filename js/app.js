@@ -234,7 +234,7 @@ export class App {
    * :param choice: {category, audience, subject, protect, starting_points, other_worries}.
    * :return: {ok: true, version, ...what the agent needs for its reply} or {ok: false, reason}.
    */
-  drawRegistered(choice) {
+  drawRegistered(choice, { checkFit = true } = {}) {
     // Smaller models sometimes send an empty or garbled choice for a worry that names its start.
     // Ask, with the starting points to pick from, twice at most; it is not counted as a refused draft.
     const points = PrescriptionRules.startingPoints(choice?.category, choice?.audience);
@@ -250,13 +250,20 @@ export class App {
     if (PrescriptionRules.animalOnly(choice)) {
       return this.refuse({ ok: false, reason: `Nothing is drawn: ${choice.category} is about people, but the visitor's worry is about an animal (${String(choice.protect || choice.subject || "").slice(0, 40)}). Draw a map with category "unregistered" with show_prescription: subject "You", and the animal in protect.` });
     }
+    // A worry is chosen for what the visitor fears, not for a word it shares with the cause: the
+    // agent names the gate whose threat that is, and a worry without such a gate does not fit.
+    const harms = PrescriptionRules.harms(choice?.category, choice?.audience);
+    const feared = /\b[A-Z][0-9]*\b/.exec(String(choice?.feared_harm || "").replace(/^Gate\s+/i, ""))?.[0];
+    if (checkFit && harms.length && !harms.some((harm) => harm.id === feared)) {
+      return { ok: false, reason: `Nothing is drawn yet: feared_harm must name the gate of ${choice.category} whose threat is what the visitor fears: ${harms.map((harm) => `${harm.id} (${harm.kind}: ${harm.threat.slice(0, 110)})`).join("; ")}. If none of these is what the visitor fears, ${choice.category} is not the visitor's worry: compare others, or draw it as unregistered.` };
+    }
     const built = PrescriptionRules.assemble(choice);
     if (!built.ok) {
       return this.refuse(built);
     }
     const others = (choice.other_worries || []).filter((id, index, list) => id !== choice.category && list.indexOf(id) === index
       && PrescriptionRules.assemble({ ...choice, category: id, starting_points: [] }).ok).slice(0, 2);
-    this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, starting_points: built.starting_points, other_worries: others };
+    this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, ...(feared ? { feared_harm: feared } : {}), starting_points: built.starting_points, other_worries: others };
     this.draw(built.map);
     const names = (list) => (list || []).map((shield) => shield.name);
     const now = PrescriptionRules.ifHappeningNow(choice.category, choice.audience, built.starting_points);
@@ -302,7 +309,8 @@ export class App {
       const drawn = PrescriptionRules.fixGateIds(map).threats;
       const known = PrescriptionRules.startingPoints(map.category, map.audience).map((point) => point.id);
       const points = (Array.isArray(drawn) ? drawn : []).map((gate) => String(gate?.id || "").replace(/^Gate /, "").trim()).filter((id) => known.includes(id));
-      return this.drawRegistered({ ...map, starting_points: points });
+      // A whole map already names the gates the agent drew, so it is not asked which one is feared.
+      return this.drawRegistered({ ...map, starting_points: points }, { checkFit: false });
     }
     // Smaller models often slip in the form of a draft (links, levels, catalogue names). Mend the
     // form here, so a refusal is left for what the agent has to think about again.

@@ -11,8 +11,8 @@ Each entry says what changed, in which category, and why. The date of each check
   - prepaid_supplier_failure (individual): a business paid in advance stops trading. Shields at B: paying by credit card (UK section 75 for £100 to £30,000; chargeback), ATOL or ABTA package protection, wedding insurance with supplier failure cover.
   - vacant_house (individual): arson, theft, vandalism and squatting at a house nobody lives in. Shields: floodlights, cellular cameras (Arlo Go 2), reinforced doors and windows, monitored smoke and intruder alarms; worst cases: unoccupied property insurance.
   - lost_pet (individual): a pet panics and bolts, slips out, or is stolen. Shields: a secure fence with self-closing gates, cat-proof window netting, a registered microchip (England: cats since 10 June 2024), a GPS tracker with a virtual fence (Tractive); worst case: pet insurance with accident cover.
-- Notes now point to the new categories: job_loss and fake_online_shop (prepaid_supplier_failure), home_invasion (vacant_house), malware_infection (fake_ai_tool), ai_loss_of_control (ai_agent_hijack, slopsquatting), it_vendor_risk (slopsquatting), animal_disease (lost_pet).
-- The front agent's instructions now send a pet that runs away, gets lost or is stolen to lost_pet.
+- No existing note was changed. Worries had been drawn in the wrong category because they shared one word with its cause (a wedding deposit drawn as job_loss for "bankrupt", an empty house as home_invasion for "house", a fake VS Code extension as malware_infection for "fake") while sharing none with what that category protects. That is now handled by how a worry is chosen, not by notes: list_categories gives each worry the threat it starts with and the final threats it ends in (in place of its starting points, which compare_worries gives in full), compare_worries gives every threat with its gate id, and draw_prescription draws only when the agent names the gate whose threat the visitor fears (feared_harm).
+- The front agent's instructions say that a worry centred on animals fits only animal_disease or lost_pet.
 
 ## 2026-12-20 (fake_remote_hire: least privilege removed)
 

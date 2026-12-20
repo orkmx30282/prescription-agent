@@ -55,8 +55,15 @@ test("every knowledge-base read stays well under the runtime's 65,536-character 
   for (const entry of PrescriptionRules.listCategories().categories) {
     assert.ok(size(PrescriptionRules.getCategory(entry.id)) < limit, `${entry.id} is too large.`);
   }
-  const entry = PrescriptionRules.listCategories().categories.find((item) => item.id === "belongings_theft");
-  assert.ok(entry.startingPoints.every((point) => !point.includes("→")), "the list keeps starting points up to their arrow.");
+  // Each worry in the list says what it starts with and what it ends in, so a worry is told apart by
+  // its harms, not by a word it shares with the cause; the starting points are in compare_worries.
+  const entry = PrescriptionRules.listCategories().categories.find((item) => item.id === "job_loss");
+  assert.equal(entry.starts_with, "the person's income stops or falls sharply");
+  assert.deepEqual(entry.ends_in, ["the home is lost or debts become unmanageable: personal bankruptcy"]);
+  assert.equal(entry.startingPoints, undefined);
+  for (const item of PrescriptionRules.listCategories().categories) {
+    assert.ok(item.starts_with && item.ends_in.length, `${item.id} says what it starts with and ends in.`);
+  }
   assert.deepEqual(PrescriptionRules.shortKeywords(["car crash", "Account hacked", "my account hacked again"]), ["car crash", "my account hacked again"], "the list leaves out keywords repeated inside longer ones.");
   assert.ok(PrescriptionRules.getCategory("belongings_theft").entry_routes.some((route) => route.includes("→")), "get_category keeps the full routes.");
 });
