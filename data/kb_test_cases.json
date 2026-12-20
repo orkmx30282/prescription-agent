@@ -4052,7 +4052,9 @@
    "case_ja": "Webサイトの改ざん(VCDB 標本1「Webサイトの改ざん」)",
    "entries": {
     "website_compromise": [
-     "A1"
+     "A1",
+     "A2?",
+     "A3?"
     ]
    }
   },

@@ -1110,3 +1110,4 @@ Each entry says what changed, in which category, and why. The date of each check
 - Found through test cinema-outage (109 Cinemas, December 2026): a website break-in with data theft and no ransom fitted no definition. Tests: cinema-outage expects ransomware; added breach-waf, breach-app and breach-school.
 - Page code: a worst-case shield filed under one drawn final gate goes to that gate's worst case.
 - Agent instruction and the ["all"] check: leave out a starting point about a device, place or target the visitor does not mention (tests 9-2 individual and vcdb-defacement drew every start).
+- Test vcdb-defacement: A1 is required and A2 and A3 are allowed, since a homepage seen as replaced can come from a hijacked script or DNS record too.
