@@ -1111,3 +1111,14 @@ Each entry says what changed, in which category, and why. The date of each check
 - Page code: a worst-case shield filed under one drawn final gate goes to that gate's worst case.
 - Agent instruction and the ["all"] check: leave out a starting point about a device, place or target the visitor does not mention (tests 9-2 individual and vcdb-defacement drew every start).
 - Test vcdb-defacement: A1 is required and A2 and A3 are allowed, since a homepage seen as replaced can come from a hijacked script or DNS record too.
+
+## 2026-12-20 (gates every route had to pass)
+A check of all 104 definitions and chains for a middle gate that every route must pass, where real incidents often skip it:
+- child_safety: Gate C renamed C1; new C2 (pressured online into sending sexual images or doing what the person demands, without meeting) after B, only on the online route A2.
+- overseas_crisis: Gate C renamed C1; new C2 (the fighting, the attack or the disaster reaches the person where they are, or they are detained) after B.
+- bullying: Gates B and C reworded as threats; Gate D renamed D1; new D2 (the child is shut out, mocked and left alone day after day) before E. Changing schools and escalation now name D1 and D2.
+- money_mule: Gate D renamed D1; new final D2 (the account is closed, the person is reported to fraud databases and may be arrested and prosecuted). Account alerts now name D1 and D2; legal help is the worst-case shield after D2.
+- bec_fraud: Gate B split into B1 (account taken over) and B2 (look-alike domain or spoofed address); Gate D reworded as a threat; Gate F renamed F1 and new F2 (the request stays in email) leads to G2.
+- it_vendor_risk: short-lived credentials shown only on routes A3 and A4; vendor contracts moved from Gate C to the worst case after D1 (they recover only part of the cost); new final D3 (stolen customer data misused) with the key-encryption shield and breach-cost cyber insurance.
+- Tests: child-online-1, overseas-unrest-1, mule-account-1, bullying-ignore-1, bec-lookalike-1, vendor-leak-1.
+- bec_fraud (decided by the author): removing metadata and removing executives' details from data brokers are taken out (they leave less material, but the gate's threat can still happen); Gate B2 split into B2 (an email that spoofs the company's own domain reaches staff), where DMARC p=reject is written, and B3 (an email from a look-alike domain reaches staff), where AI email security is written; Gate C reworded as the payment or bank-detail request.

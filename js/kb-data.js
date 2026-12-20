@@ -752,29 +752,28 @@ export const KB = {
    "definition": "Criminals pose as an executive or supplier by email and get an organization to pay a fake invoice or change bank details, and the money is lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The chain is in time order, one level per step: A (executives' details collected from public sources) → B (email accounts taken over) → C (an impersonation email is delivered) → D (one person can approve a large payment) → E (the finance staff member is manipulated by urgency and secrecy) → F (the conversation moves to a chat app outside email security) → G1 (deepfake video or voice) / G2 (pressure leads to a payment by one person) → H (money is moved through mule accounts and abroad: final threat). Always draw the whole chain from Gate A: only A can start a map. The worst case is H; state '(via Gate H)'. Each shield is shown under the gate whose threat it keeps from happening: B FIDO2 first, MFA second; C DMARC p=reject first, AI email security second; D dual approval enforced in the ERP or payment system, and a payment system that refuses single-person payments; E AI email analysis for urgency and secrecy; F an approved-communication-tools policy enforced by MDM; H call-back to a pre-registered number with a passphrase, deepfake detection, bank transfer limits and alerts, and bank payee verification.",
+   "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The chain is in time order, one level per step: A (executives' details collected from public sources) → B1 (email accounts taken over), B2 (an email that spoofs the company's own domain reaches staff) or B3 (an email from a look-alike domain of the company or a supplier reaches staff) → C (the email asks for an urgent payment or a change of bank details) → D (a large payment or a change of bank details is put to one staff member to act on alone) → E (the finance staff member is manipulated by urgency and secrecy) → F1 (the conversation moves to a chat app outside email security) or F2 (the request stays in email) → G1 (deepfake video or voice, after F1) / G2 (pressure leads to a payment by one person) → H (money is moved through mule accounts and abroad: final threat). Always draw the whole chain from Gate A: only A can start a map. The worst case is H; state '(via Gate H)'. Each shield is shown under the gate whose threat it keeps from happening: B1 FIDO2 first, MFA second; B2 DMARC p=reject; B3 AI email security; D dual approval enforced in the ERP or payment system, and a payment system that refuses single-person payments; E AI email analysis for urgency and secrecy; F an approved-communication-tools policy enforced by MDM; H call-back to a pre-registered number with a passphrase, deepfake detection, bank transfer limits and alerts, and bank payee verification.",
    "key_shields": {
     "Gate A: executives' details are collected from public sources (website, social media, earnings videos)": [
-     "[Deterrence][Both] FIDO2 / passkeys: Sign-in without passwords means stolen credentials cannot be used to take over mailboxes, which breaks the chain to Gate B.",
-     "[Deterrence][Both] Multi-factor authentication for systems without FIDO2: A second factor is always required, so a password alone cannot log in, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Removing metadata and limiting executive voice and video in published content (metadata removal tools; publishing policy enforced in the CMS): Published files carry no metadata and executive voice samples are limited, so less material is available for impersonation and voice cloning, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Ongoing removal of executives' personal details from data-broker and people-search sites (e.g. DeleteMe, Verizon Executive Identity Protection): home addresses, personal phone numbers and family details are taken down and re-checked, so attackers have less to build a convincing story with, which breaks the chain to Gate B. Limit: it cannot remove what executives post themselves or what the company publishes."
+     "[Deterrence][Both] FIDO2 / passkeys: Sign-in without passwords means stolen credentials cannot be used to take over mailboxes, which breaks the chain to Gate B1.",
+     "[Deterrence][Both] Multi-factor authentication for systems without FIDO2: A second factor is always required, so a password alone cannot log in, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] SPF + DKIM + DMARC p=reject: Mail spoofing your domain is rejected by receiving servers, which breaks the chain to Gate B2.",
+     "[Deterrence][Organization] AI email security (e.g. Abnormal AI, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate B3."
     ],
-    "Gate B: email accounts are taken over by phishing or unauthorized access": [
-     "[Deterrence][Organization] SPF + DKIM + DMARC p=reject: Mail spoofing your domain is rejected by receiving servers, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] AI email security (e.g. Abnormal AI, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate C."
-    ],
-    "Gate C: an impersonation email is delivered": [
+    "Gate B1: email accounts are taken over by phishing or unauthorized access": [],
+    "Gate B2: an email that spoofs the company's own domain reaches staff": [],
+    "Gate B3: an email from a look-alike domain of the company or a supplier reaches staff": [],
+    "Gate C: the email asks for an urgent payment or a change of bank details": [
      "[Deterrence][Organization] Dual approval enforced in the ERP or payment system: Payments over a threshold need two approvers and bank-detail changes requested by email are refused by the system, which breaks the chain to Gate D.",
      "[Deterrence][Organization] Payment system that refuses single-person payments regardless of who asks: Even a request from a senior executive cannot bypass dual approval in the system, which breaks the chain to Gate D."
     ],
-    "Gate D: one person can approve a large payment": [
+    "Gate D: a large payment or a change of bank details is put to one staff member to act on alone": [
      "[Detection][Organization] AI email analysis for urgency and secrecy phrases: Incoming and internal mail is analyzed for BEC phrases and a warning is raised automatically, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
     ],
     "Gate E: the finance staff member is manipulated by urgency and secrecy": [
-     "[Deterrence][Organization] Approved-communication-tools policy enforced by MDM: MDM blocks unapproved messaging apps on work devices, so the attacker cannot move the conversation outside monitored channels, which breaks the chain to Gate F."
+     "[Deterrence][Organization] Approved-communication-tools policy enforced by MDM: MDM blocks unapproved messaging apps on work devices, so the attacker cannot move the conversation outside monitored channels, which breaks the chain to Gate F1."
     ],
-    "Gate F: the conversation is moved to a chat app outside email security": [],
+    "Gate F1: the conversation is moved to a chat app outside email security": [],
     "Gate G1: deepfake video or voice impersonates an executive": [
      "[Deterrence][Organization] Call-back to a pre-registered number and a passphrase check for payment instructions: Payment instructions given in calls or video meetings are executed only after a call-back to the number on file and a passphrase match, so an impersonated instruction cannot be completed, which breaks the chain to Gate H.",
      "[Detection][Organization] Deepfake detection in meetings and calls (e.g. Pindrop Pulse for Meetings on Zoom, Teams and Webex): the voice and video of each participant are analysed throughout and a synthetic voice or face is flagged, which breaks the chain to Gate H. Limit: detection is not certain and must be bought and set up for each platform. The final decision and action rest with whoever receives the alert."
@@ -790,17 +789,22 @@ export const KB = {
     "(via Gate H) [Recovery][Organization] Cyber or crime insurance with social-engineering fraud cover: Part of the loss after funds leave the country is covered within the policy.",
     "(via Gate H) [Recovery][Organization] Legal action through a lawyer: Civil claims and asset tracing are pursued to recover what can be recovered."
    ],
-   "last_checked": "2026-12-19 16:00",
+   "last_checked": "2026-12-20",
    "structure": {
     "stop_rule": "The existence and organization of BEC criminal groups (cannot be controlled)",
-    "threat_chain": "A → B → C → D → E → F → G1 / G2 → H",
+    "threat_chain": "A → B1 / B2 / B3 → C → D → E → F1 / F2; F1 → G1 / G2; F2 → G2; G1 / G2 → H",
     "start_threat": "Attackers collect the executives' details",
     "final_gates": [
      "H"
     ],
     "audiences": [
      "organization"
-    ]
+    ],
+    "gates_without_shields": {
+     "F2": {
+      "organization": "the request stays in email and the staff member acts on it without moving to another channel"
+     }
+    }
    }
   },
   "romance_fraud": {
@@ -939,7 +943,7 @@ export const KB = {
    "definition": "A person, often young, answers an 'easy money' offer and is used to move criminal money through their own account, and faces prosecution and danger.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: criminal groups run recruitment for money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled). 'Financial hardship' or 'low awareness' must never be the STOP Rule. A (sees a fake job ad and considers applying) → B (moved to an anonymous messaging app) → C (asked to send ID, bank details or to let money pass through their account: the point of no return) → D (threatened into committing crimes) → E (escalation to serious crime and danger). Victims are often young or in financial difficulty, so shields that work through parents' device settings and legal-aid systems are allowed. A person's resolve ('don't apply') is never a shield.",
+   "note": "Single type. STOP Rule: criminal groups run recruitment for money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled). 'Financial hardship' or 'low awareness' must never be the STOP Rule. A (sees a fake job ad and considers applying) → B (moved to an anonymous messaging app) → C (asked to send ID, bank details or to let money pass through their account: the point of no return) → D1 (threatened into committing crimes) → E (escalation to serious crime and danger), or → D2 (the bank closes the account, the person is reported to fraud databases, and they may be arrested and prosecuted: final threat, even with no threats). Victims are often young or in financial difficulty, so shields that work through parents' device settings and legal-aid systems are allowed. A person's resolve ('don't apply') is never a shield.",
    "key_shields": {
     "Gate A: sees a fake 'easy money' job ad and considers applying": [
      "[Deterrence][Individual] Parental controls for minors (Apple Screen Time, Google Family Link) restricting app installs and adult content: A child's device cannot install unapproved apps or reach unsuitable job ads, which breaks the chain to Gate B.",
@@ -947,21 +951,30 @@ export const KB = {
     ],
     "Gate B: moved to an anonymous messaging app such as Telegram, Signal or WhatsApp": [],
     "Gate C: asked to send ID or bank details, or to let money pass through their account (point of no return)": [
-     "[Detection][Individual] Account alerts for incoming and outgoing payments on a young person's account, shared with a parent where the bank allows: Unusual money moving through the account is seen at once, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Account alerts for incoming and outgoing payments on a young person's account, shared with a parent where the bank allows: Unusual money moving through the account is seen at once, which breaks the chain to Gates D1 and D2. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate D: threatened into committing crimes": [
+    "Gate D1: threatened into committing crimes": [
      "[Recovery][Individual] Criminal defense lawyer or legal aid (US public defender; UK duty solicitor and legal aid; Australia Legal Aid): Early legal help gives access to protection and to options that limit criminal liability, which breaks the chain to Gate E."
     ],
     "Gate E: escalation to serious crime and physical danger": []
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Criminal defense lawyer or legal aid: Legal representation limits the consequences that can no longer be undone."
+    "(via Gate D2) [Recovery][Individual] Criminal defense lawyer or legal aid: Legal representation limits the consequences that can no longer be undone."
    ],
-   "last_checked": "2026-12-19 16:30",
+   "last_checked": "2026-12-20",
    "structure": {
     "stop_rule": "Criminal groups that recruit money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled)",
-    "threat_chain": "A → B → C → D → E",
-    "start_threat": "A fake 'easy money' job ad is seen"
+    "threat_chain": "A → B → C → D1 / D2; D1 → E",
+    "start_threat": "A fake 'easy money' job ad is seen",
+    "final_gates": [
+     "D2",
+     "E"
+    ],
+    "gates_without_shields": {
+     "D2": {
+      "individual": "the bank closes the account, the person is reported to fraud databases, and they may be arrested and prosecuted"
+     }
+    }
    }
   },
   "sns_leakage": {
@@ -1264,7 +1277,7 @@ export const KB = {
    "definition": "An adult or older child lures or persuades a child, online or in person, and the child is harmed.",
    "stop_rule_type": "multi",
    "max_depth": "D",
-   "note": "Multi type. STOP Rules are the people and products that can harm children: (1) strangers in public places, (2) people who approach children online, (3) AI chatbots and companion apps that produce sexual or violent content for children. A1 (approached in public) / A2 (contacted online) → B (lured or persuaded) → C (taken away or met in person) → D (harm). A3 (an AI chatbot or companion app sends the child sexual or violent messages) leads straight to D; do not draw B or C for it. For A3 the reply says to keep the messages and report the app to the app store, and does not describe the content. For hours of use of AI companions without such content, use child_social_media (A3). Restraint devices attached to a child's body and fictional technologies are strictly forbidden. Use shields:[] where no real shield exists. Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
+   "note": "Multi type. STOP Rules are the people and products that can harm children: (1) strangers in public places, (2) people who approach children online, (3) AI chatbots and companion apps that produce sexual or violent content for children. A1 (approached in public) / A2 (contacted online) → B (lured or persuaded) → C1 (taken away or met in person) → D (harm); from A2 also B → C2 (pressured online into sending sexual images or doing what the person demands, without meeting) → D. A3 (an AI chatbot or companion app sends the child sexual or violent messages) leads straight to D; do not draw B, C1 or C2 for it. For A3 the reply says to keep the messages and report the app to the app store, and does not describe the content. For hours of use of AI companions without such content, use child_social_media (A3). Restraint devices attached to a child's body and fictional technologies are strictly forbidden. Use shields:[] where no real shield exists. Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
    "entry_routes": [
     "A1: a stranger approaches the child in a public place (on the way to school, in a park)",
     "A2: someone contacts the child through social media, games or messaging apps",
@@ -1286,9 +1299,9 @@ export const KB = {
      "[Deterrence][Individual] Parental controls on the AI chatbot, with the child's account linked to a parent's (e.g. ChatGPT parental controls: extra safeguards that reduce graphic, sexual, romantic or violent role-play): The riskiest kinds of conversation are reduced, which breaks the chain to Gate D. Limit: it works only on the linked account and only for users old enough for the service (ChatGPT: 13 and over)."
     ],
     "Gate B: the child is lured or persuaded": [
-     "[Deterrence][Individual] Video doorbell and home cameras with app alerts: Parents see who comes to the door when the child is home alone, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Video doorbell and home cameras with app alerts: Parents see who comes to the door when the child is home alone, which breaks the chain to Gate C1."
     ],
-    "Gate C: the child is taken away or meets the person": [
+    "Gate C1: the child is taken away or meets the person": [
      "[Detection][Individual] GPS smartwatch or phone location sharing with SOS: The child's location helps police find them quickly, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D: the child is harmed": []
@@ -1296,10 +1309,10 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support is provided."
    ],
-   "last_checked": "2026-12-19 16:30",
+   "last_checked": "2026-12-20",
    "structure": {
     "stop_rule": "People who seek to harm children, in public places and online, and AI chatbots and companion apps that produce sexual or violent content for children (cannot be controlled)",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D; A3 → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D; A3 → D",
     "start_threat": "The child is lured or persuaded",
     "stop_rule_by_entry": {
      "A1": "People who seek to harm children in public places",
@@ -1321,7 +1334,17 @@ export const KB = {
     "default_starts": [
      "A1",
      "A2"
-    ]
+    ],
+    "gates_only_for": {
+     "C2": [
+      "A2"
+     ]
+    },
+    "gates_without_shields": {
+     "C2": {
+      "individual": "the child is pressured online into sending sexual images or doing what the person demands, without ever meeting them"
+     }
+    }
    }
   },
   "bullying": {
@@ -1341,22 +1364,22 @@ export const KB = {
    "definition": "Other children pick on and isolate a child, in person or online, and the child suffers depression, trauma or stops going to school.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: the existence of the bullies and their continued attacks (cannot be controlled). [Most important] Shields must never rely on the victim acting (collecting evidence, telling a teacher, standing up to the bully). Bullies silence, threaten and isolate victims, so every shield must work through parents, school, third parties or systems. The victim's silence is evidence that the bullying works, not consent. A (bullies pick and isolate the target before adults notice) → B (immediate organized intervention by the school) → C (escalation when the school fails) → D (violence, extortion or online crime) → E (lasting harm). Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
+   "note": "Single type. STOP Rule: the existence of the bullies and their continued attacks (cannot be controlled). [Most important] Shields must never rely on the victim acting (collecting evidence, telling a teacher, standing up to the bully). Bullies silence, threaten and isolate victims, so every shield must work through parents, school, third parties or systems. The victim's silence is evidence that the bullying works, not consent. A (bullies pick and isolate the target before adults notice) → B (the bullying goes on and the school has not yet stepped in) → C (the school does not stop it and the bullying grows) → D1 (violence, extortion or online crime) or D2 (the child is shut out, mocked and left alone day after day, with no crime) → E (lasting harm). Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
    "key_shields": {
     "Gate A: bullies pick and isolate the child before adults notice": [
      "[Detection][Individual] Parental AI monitoring with alerts only (e.g. Bark, Qustodio) on a child's device, used openly: AI scans messages and social media for signs of bullying, self-harm or abuse and alerts parents without showing the full messages, so problems are found without the child having to speak up, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Parental controls showing changes in app use (Screen Time, Family Link): Sudden changes in use and late-night activity are visible to parents, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: the school must act immediately as an organization": [
+    "Gate B: the bullying goes on and the school has not yet stepped in": [
      "[Deterrence][Individual] A written complaint from the parent to the school under its anti-bullying policy (US: district policies required by state anti-bullying laws; UK: the behaviour policy schools must have to prevent bullying; Australia: state and territory education department policies): A written complaint starts the school's formal procedure and records, so the school must act without the child having to report, which breaks the chain to Gate C.",
      "[Detection][Organization] Anonymous reporting app run by the school or local authority (e.g. STOPit, given to every junior high school student in Kashiwa, Japan): pupils can report bullying with photos without being identified, and the report reaches the staff responsible at once, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C: the school does not act and the case is escalated": [
-     "[Deterrence][Individual] Escalation to the district, academy trust or education department (US: district or state education agency complaint; UK: governing body then the Department for Education; Australia: state education department): The case moves to a body that can direct the school, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] eSafety Commissioner's cyberbullying scheme for children (Australia): eSafety can require platforms to remove serious cyberbullying material aimed at a child, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Changing schools or moving to online or home schooling: The child is removed from the environment where the bullies are, which breaks the chain to Gate D."
+    "Gate C: the school does not stop it and the bullying grows": [
+     "[Deterrence][Individual] Escalation to the district, academy trust or education department (US: district or state education agency complaint; UK: governing body then the Department for Education; Australia: state education department): The case moves to a body that can direct the school, which breaks the chain to Gates D1 and D2.",
+     "[Deterrence][Individual] eSafety Commissioner's cyberbullying scheme for children (Australia): eSafety can require platforms to remove serious cyberbullying material aimed at a child, which breaks the chain to Gate D1.",
+     "[Deterrence][Individual] Changing schools or moving to online or home schooling: The child is removed from the environment where the bullies are, which breaks the chain to Gates D1 and D2."
     ],
-    "Gate D: violence, extortion or online crime": [],
+    "Gate D1: violence, extortion or online crime": [],
     "Gate E: depression, PTSD or refusal to attend school": []
    },
    "worst_case_shields": [
@@ -1365,11 +1388,16 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Treatment by a child psychiatrist or psychologist (covered by health insurance, the NHS or Medicare): Professional treatment of trauma and depression supports recovery.",
     "(via Gate E) [Recovery][Individual] Alternative education routes (online school, high-school equivalency, home education): Education continues even if the child cannot attend school, which prevents lasting isolation."
    ],
-   "last_checked": "2026-12-16 20:30",
+   "last_checked": "2026-12-20",
    "structure": {
     "stop_rule": "The existence of the bullies and their continued attacks (cannot be controlled)",
-    "threat_chain": "A → B → C → D → E",
-    "start_threat": "Bullies pick and isolate the child"
+    "threat_chain": "A → B → C → D1 / D2 → E",
+    "start_threat": "Bullies pick and isolate the child",
+    "gates_without_shields": {
+     "D2": {
+      "individual": "the child is shut out, mocked and left alone day after day"
+     }
+    }
    }
   },
   "child_social_media": {
@@ -2856,26 +2884,27 @@ export const KB = {
    "structure": {
     "stop_rule": "Attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled)",
     "start_threat": "Attackers are inside the organization's systems",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C → D1 / D2",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C → D1 / D2 / D3",
     "gates_without_shields": {
      "D1": {
       "organization": "the organization bears recovery costs and lost business"
      },
      "D2": {
       "organization": "an organization that is itself the vendor pays damages or a settlement to its customer"
+     },
+     "D3": {
+      "organization": "the stolen customer or personal data is misused, and the organization must notify the people in it and faces regulators, claims and lost trust"
      }
     },
     "final_gates": [
      "D1",
-     "D2"
+     "D2",
+     "D3"
     ],
     "only_for": {
      "Short-lived credentials for build pipelines and cloud access (OIDC federation in CI/CD instead of long-lived keys) with automated secret scanning that blocks keys pushed into code (e.g. GitHub secret scanning with push protection)": [
       "A3",
-      "A4",
-      "A1",
-      "A2",
-      "A5"
+      "A4"
      ],
      "Automatic deletion of files from the transfer or sharing system after a few days, with the data encrypted before it is uploaded": [
       "A5"
@@ -2912,14 +2941,16 @@ export const KB = {
      "[Defense][Organization] Automatic deletion of files from the transfer or sharing system after a few days, with the data encrypted before it is uploaded: Little is there to steal and what is there cannot be read, which breaks the chain to Gate C."
     ],
     "Gate C: systems stop or personal data leaks": [
-     "[Recovery][Organization] Contracts that set out each side's security duties and the vendor's liability for its part: The organization can recover part of its costs from the vendor, which breaks the chain to Gate D1."
+     "[Defense][Organization] Encryption of confidential data whose keys and decryption rights sit outside the systems attackers can take over (e.g. sensitivity labels with encryption in Microsoft Purview, SQL Server Always Encrypted, client-side encryption with keys in a separate key management service): Copies taken from servers or backups stay unreadable even with a stolen administrator account, which breaks the chain to the data being misused (Gate D3). Limit: it does not protect files opened through an account or device allowed to decrypt them, and whole-disk or transparent database encryption does not count, because the running system decrypts it for anyone who can log in."
     ]
    },
    "worst_case_shields": [
+    "(via Gate D1) [Recovery][Organization] Contracts that set out each side's security duties and the vendor's liability for its part: The organization can recover part of its costs from the vendor.",
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
-    "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy."
+    "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy.",
+    "(via Gate D3) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
-   "last_checked": "2026-12-16 23:59"
+   "last_checked": "2026-12-20"
   },
   "ai_loss_of_control": {
    "keywords": [
@@ -7099,13 +7130,17 @@ export const KB = {
     "A1: an armed conflict, a coup or civil unrest breaks out or spreads in the country the person is visiting or working in → B (the person is in a dangerous area without reliable information or a way to reach help: starting threat)",
     "A2: a terrorist attack, a major natural disaster or a serious outbreak hits the area the person is visiting → B"
    ],
-   "note": "Multi type. [Subject] An individual travelling, studying or working abroad, or an organization that sends staff or students abroad; keep their shields apart. For a disaster at home, use natural_disaster or the hazard's own category; for supplies cut off by a war, use business_disaster; for the person's own illness abroad, which is medical, the knowledge base gives no prescription. STOP Rule: armed conflict, coups, civil unrest, terrorism, major disasters and outbreaks in the country the person is in (cannot be controlled). A1 (conflict, a coup or unrest) and A2 (a terrorist attack, a disaster or an outbreak) converge on B (the person is in a dangerous area without reliable information or a way to reach help: starting threat) → C (flights stop, borders or airports close, and the person cannot leave) → D (the person is hurt, detained or killed: final threat). The worst case is D; state '(via Gate D)'. Gates A1 and A2 stay empty on purpose: such events cannot be prevented by the person or the organization. Choosing not to travel, checking the news, keeping a low profile and avoiding crowds depend on people's decisions each time and are not shields; mention the government's travel advice levels in the reply, outside the map. Government registration and alert services are shields only where the government sends the alerts and can contact the person itself. Draw A1 for war, coups and unrest, A2 for terrorism, disasters and outbreaks; both if the worry names none.",
+   "note": "Multi type. [Subject] An individual travelling, studying or working abroad, or an organization that sends staff or students abroad; keep their shields apart. For a disaster at home, use natural_disaster or the hazard's own category; for supplies cut off by a war, use business_disaster; for the person's own illness abroad, which is medical, the knowledge base gives no prescription. STOP Rule: armed conflict, coups, civil unrest, terrorism, major disasters and outbreaks in the country the person is in (cannot be controlled). A1 (conflict, a coup or unrest) and A2 (a terrorist attack, a disaster or an outbreak) converge on B (the person is in a dangerous area without reliable information or a way to reach help: starting threat) → C1 (flights stop, borders or airports close, and the person cannot leave) or C2 (the fighting, the attack or the disaster reaches the person where they are, or the person is detained, whether or not they could leave) → D (the person is hurt, detained or killed: final threat). The worst case is D; state '(via Gate D)'. Gates A1 and A2 stay empty on purpose: such events cannot be prevented by the person or the organization. Choosing not to travel, checking the news, keeping a low profile and avoiding crowds depend on people's decisions each time and are not shields; mention the government's travel advice levels in the reply, outside the map. Government registration and alert services are shields only where the government sends the alerts and can contact the person itself. Draw A1 for war, coups and unrest, A2 for terrorism, disasters and outbreaks; both if the worry names none.",
    "structure": {
     "stop_rule": "Armed conflict, coups, civil unrest, terrorism, major disasters and outbreaks in the country the person is in (cannot be controlled)",
     "start_threat": "The person is in a dangerous area without reliable information or a way to reach help",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D",
     "gates_without_shields": {
-     "D": "the person is hurt, detained or killed"
+     "D": "the person is hurt, detained or killed",
+     "C2": {
+      "individual": "the fighting, the attack or the disaster reaches the person where they are, or the person is detained",
+      "organization": "the fighting, the attack or the disaster reaches staff where they are, or staff are detained"
+     }
     },
     "final_gates": [
      "D"
@@ -7124,11 +7159,14 @@ export const KB = {
      "B": {
       "organization": "staff are in a dangerous area without reliable information or a way to reach help"
      },
-     "C": {
-      "organization": "flights stop, borders or airports close, and staff cannot leave"
-     },
      "D": {
       "organization": "staff are hurt, detained or killed"
+     },
+     "C1": {
+      "organization": "flights stop, borders or airports close, and staff cannot leave"
+     },
+     "C2": {
+      "organization": "the fighting, the attack or the disaster reaches staff where they are, or staff are detained"
      }
     },
     "start_threat_organization": "Staff are in a dangerous area without reliable information or a way to reach help"
@@ -7137,10 +7175,10 @@ export const KB = {
     "Gate A1: an armed conflict, a coup or civil unrest breaks out or spreads in the country the person is visiting or working in": [],
     "Gate A2: a terrorist attack, a major natural disaster or a serious outbreak hits the area the person is visiting": [],
     "Gate B: the person is in a dangerous area without reliable information or a way to reach help (starting threat)": [
-     "[Detection][Individual] Trip registration with the government's consular service (US: Smart Traveler Enrollment Program; Japan: Tabireg and the overseas safety app; Australia and UK: see the summary): alerts and instructions from the embassy reach the person's phone and email, and in an emergency the embassy can contact the person or the family to check they are safe and arrange help, which breaks the chain to Gate C. Japan's Tabireg can also send the messages to family and the workplace, and travel agents and insurers can register trips automatically. Limit: Australia ended pre-trip registration in 2019 and the UK ended its LOCATE register in 2013; both now offer email alerts by destination and open a crisis registration when a crisis starts, so the government cannot contact a traveller it does not know about. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Organization] Travel risk management with traveller tracking linked to the booking system (e.g. International SOS, Crisis24, Global Rescue): every trip booked through the organization is registered automatically, so when a crisis starts the organization knows at once who is in the area, alerts them and asks each to check in, which breaks the chain to Gate C. Limit: trips booked outside the system are not seen. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Trip registration with the government's consular service (US: Smart Traveler Enrollment Program; Japan: Tabireg and the overseas safety app; Australia and UK: see the summary): alerts and instructions from the embassy reach the person's phone and email, and in an emergency the embassy can contact the person or the family to check they are safe and arrange help, which breaks the chain to Gate C1. Japan's Tabireg can also send the messages to family and the workplace, and travel agents and insurers can register trips automatically. Limit: Australia ended pre-trip registration in 2019 and the UK ended its LOCATE register in 2013; both now offer email alerts by destination and open a crisis registration when a crisis starts, so the government cannot contact a traveller it does not know about. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Travel risk management with traveller tracking linked to the booking system (e.g. International SOS, Crisis24, Global Rescue): every trip booked through the organization is registered automatically, so when a crisis starts the organization knows at once who is in the area, alerts them and asks each to check in, which breaks the chain to Gate C1. Limit: trips booked outside the system are not seen. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C: flights stop, borders or airports close, and the person cannot leave": [
+    "Gate C1: flights stop, borders or airports close, and the person cannot leave": [
      "[Recovery][Organization] Security evacuation contract for staff abroad (e.g. International SOS, Crisis24, Global Rescue): a provider with its own transport and local teams moves staff to safety or out of the country when commercial flights stop, which breaks the chain to Gate D. Limit: in an active war zone even contracted evacuation can be impossible for a time.",
      "[Recovery][Individual] Personal travel security membership that includes evacuation (e.g. Global Rescue security services): the provider organizes the person's evacuation from a security crisis or a disaster when they cannot leave on their own, which breaks the chain to Gate D. Limit: each provider excludes some countries and situations."
     ]
@@ -7149,7 +7187,7 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] Travel insurance with emergency medical evacuation and repatriation: treatment abroad, medical evacuation and bringing the person home are paid within the policy. Limit: war and terrorism are often excluded, and travelling against the government's advice (for example the UK FCDO's advice against travel) can invalidate the policy.",
     "(via Gate D) [Recovery][Organization] Business travel accident and kidnap and ransom insurance (with crisis response consultants): compensation for staff hurt or killed on business, and specialist help and costs if staff are detained or kidnapped, are covered within the policy."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-20"
   },
   "domestic_abuse": {
    "keywords": [
