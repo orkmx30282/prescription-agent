@@ -4816,6 +4816,71 @@
      "A2"
     ]
    }
+  },
+  {
+   "id": "flood-home-ruined-1",
+   "audience": "individual",
+   "input": "Our house is on low ground by the river. Even if we get out in time, I worry a flood will ruin the house and we won't be able to afford the repairs.",
+   "expect": [
+    "storm_flood"
+   ],
+   "case_ja": "避難はできても家が浸水し修理できない（関門 C2）"
+  },
+  {
+   "id": "wind-power-cut-1",
+   "audience": "individual",
+   "input": "When a big winter storm hits, our power goes out for days. I worry the house will get dangerously cold for my elderly mother.",
+   "expect": [
+    "storm_wind",
+    "home_lifeline_outage"
+   ],
+   "case_ja": "暴風で長時間停電し家が危険なほど寒くなる（関門 B2→C2）",
+   "entries": {
+    "storm_wind": [
+     "A"
+    ],
+    "home_lifeline_outage": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "sns-vanish-1",
+   "audience": "individual",
+   "input": "I put money into a trading app that someone in an online group recommended. Now the group chat has gone silent and I worry the app will just disappear with my money.",
+   "expect": [
+    "sns_investment_fraud"
+   ],
+   "case_ja": "出金を試みる前にグループとアプリが消える（関門 D2）",
+   "entries": {
+    "sns_investment_fraud": [
+     "A1?",
+     "A2?"
+    ]
+   }
+  },
+  {
+   "id": "col-unpaid-1",
+   "audience": "individual",
+   "input": "Our savings are gone and prices keep rising. I worry we'll fall behind on the rent and the electricity bill and lose the flat.",
+   "expect": [
+    "cost_of_living"
+   ],
+   "case_ja": "借入なしで家賃・光熱費が払えなくなる（関門 D2）",
+   "entries": {
+    "cost_of_living": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "doorstep-vanish-1",
+   "audience": "individual",
+   "input": "A man came to my father's door saying the roof was unsafe and took a deposit in cash. I worry he'll vanish with the money and never do the work.",
+   "expect": [
+    "doorstep_scam"
+   ],
+   "case_ja": "訪問業者が前金を持って消える（関門 C2→D）"
   }
  ]
 }

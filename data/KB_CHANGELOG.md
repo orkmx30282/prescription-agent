@@ -2,6 +2,17 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (medium and low priority chains)
+
+- storm_flood: the home is ruined when the water reaches it, whether or not the residents got out, so that harm no longer waits for a failed evacuation. New chain: A (the river rises or heavy rain overwhelms drains) → B (the flood or landslide reaches the home) → C1 (residents are still at home) → D1 (trapped) → E (drown or injured); B → C2 (the home is ruined, final). Flood barriers, the sump pump, elevating the home and the self-closing barrier are written at Gate B; alerts and the water-level alarm at Gate C1; the utility priority register at Gate D1. Insurance and public assistance are the worst cases for C2.
+- storm_wind: the building is damaged and the power cut whether or not residents are safe. New chain: A → B1 (the wind damages the building) → C1 (residents still inside or outdoors) → D1 (injured); B1 → C3 (the home cannot be lived in, final); A → B2 (the power is cut for a long time) → C2 (dangerously cold, or carbon monoxide from a generator or heater, final). Shutters and roof strengthening are written at Gate B1; alerts and the safe room at Gate C1; backup power, the cold-weather kit, the CO alarm, the heat source and the generator at Gate C2.
+- sns_investment_fraud: Gate D became D1; new final D2 (the group or the app disappears with the money already paid in, before any withdrawal is tried). The worst-case shields are given for both E and D2.
+- cost_of_living: Gate D became D1 (high-interest borrowing); new D2 (bills, rent or loan payments go unpaid, with no borrowing) → E.
+- doorstep_scam: payment no longer has to pass the cancellation gate first. New chain: A → B → C1 (bank transfer) / C2 (cash or card) → D (the trader blocks cancellation or disappears with the money) → E. The low transfer limit is written at Gate C1; transaction alerts, card controls and cooling-off rights stay at Gate E.
+- fraudulent_claims: Gate B is now "false claims enter the system" (the words "and swamp staff" named a second harm the chain does not follow).
+- embezzlement: Gate C is now "the diversion goes unnoticed and the losses grow" (a threat, not a duration).
+- No shield was added or removed. Five test worries for the new paths (357 in all).
+
 ## 2026-12-20 (complaint statistics, three new categories, definitions)
 
 - Checked the top categories of complaint and fraud-report statistics (FTC Consumer Sentinel 2025, PIO-NET 2025, UK) against the knowledge base (data/coverage/complaint_stats.csv). Four of PIO-NET's top ten were not covered; three new categories now cover them:

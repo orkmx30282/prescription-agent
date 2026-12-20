@@ -88,9 +88,9 @@ test("gates speak to the right audience", () => {
 });
 
 test("a disaster map keeps losing the home beside loss of life", () => {
-  const draft = { category: "storm_flood", audience: "individual", threats: ["A", "B", "C", "D", "E"].map((level) => ({ id: `Gate ${level}`, description: level, next_threats: [], shields: [] })), worst_cases: [{ description: "people drown or are injured (via Gate E)", shields: [] }] };
+  const draft = { category: "storm_flood", audience: "individual", threats: ["A", "B", "C1", "D1", "E"].map((level) => ({ id: `Gate ${level}`, description: level, next_threats: [], shields: [] })), worst_cases: [{ description: "people drown or are injured (via Gate E)", shields: [] }] };
   const map = R.fillMissingShields(R.linkFromKb(R.completeChain(draft)));
-  const home = map.worst_cases.find((worst) => worst.description.includes("(via Gate D2)"));
+  const home = map.worst_cases.find((worst) => worst.description.includes("(via Gate C2)"));
   assert.ok(home.shields.some((shield) => /insurance/i.test(shield.name)));
   assert.ok(!map.worst_cases.find((worst) => worst.description.includes("(via Gate E)")).shields.some((shield) => /insurance/i.test(shield.name)));
 });
