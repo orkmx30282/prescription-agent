@@ -214,7 +214,7 @@ test("a registered map must keep every knowledge-base shield of the gates it use
 test("the built network carries the latest instructions of the hocon", async () => {
   const { readFile } = await import("node:fs/promises");
   const network = await readFile(new URL("../prescription_map.network.json", import.meta.url), "utf8");
-  for (const phrase of ["At most three reviews", "never refuse a non-medical worry", "never for a small loss", "News about others"]) {
+  for (const phrase of ["At most three reviews", "never refuse a non-medical worry", "also names a symptom is not medical", "never for a small loss", "News about others"]) {
     assert.ok(network.includes(phrase), `rebuild the network: "${phrase}" is missing`);
   }
 });
