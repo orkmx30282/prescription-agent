@@ -879,7 +879,7 @@
    "definition": "An ad or message on social media draws the person or organization into a fake investment group or trading app, and the money paid in is lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: the existence and organization of scam groups. Entry through social-media ads or celebrity impersonation is the core. A (scam groups run fake investment ads or pose as celebrities on social media) → B (the person is drawn in and moved to a messaging group or a fake trading app: starting threat) → C (small 'profits' build trust, then large payments are requested) → D (withdrawals refused and 'fees' demanded) → E (the person keeps paying and loses their savings). The final threat is E. Checking regulators' warning lists is an action by the person, not a shield.",
+   "note": "Single type. STOP Rule: the existence and organization of scam groups. Entry through social-media ads or celebrity impersonation is the core. A (scam groups run fake investment ads or pose as celebrities on social media) → B (the person is drawn in and moved to a messaging group or a fake trading app: starting threat) → C (small 'profits' build trust, then large payments are requested) → D1 (withdrawals refused and 'fees' demanded) → E (the person keeps paying and loses their savings), or → D2 (the group or the app disappears with the money already paid in, before any withdrawal is tried). The final threats are D2 and E. Checking regulators' warning lists is an action by the person, not a shield.",
    "key_shields": {
     "Gate A1: scam groups run fake investment ads or pose as celebrities on social media": [
      "[Deterrence][Individual] Ad blocking or limiting personalized ads in social-media settings: Fewer investment ads are shown, so the scam ad is less likely to reach you, which breaks the chain to Gate B.",
@@ -893,7 +893,7 @@
     ],
     "Gate B: the person is drawn in and moved to a messaging group or a fake trading app": [],
     "Gate C: small 'profits' build trust, then large payments are requested": [],
-    "Gate D: withdrawals are refused and 'fees' are demanded": [
+    "Gate D1: withdrawals are refused and 'fees' are demanded": [
      "[Detection][Individual] Transaction alerts shared with a trusted family member: Alerts for each payment reach a family member, who can contact the bank before the savings are gone, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Low daily transfer limit and blocking payments to crypto platforms where the bank offers it: Large payments and payments to crypto exchanges are refused unless you change the settings, which breaks the chain to Gate E.",
      "[Detection][Individual] Confirmation of Payee (UK and Australia; EU: Verification of Payee, required for euro transfers since 9 October 2025) and scam warnings for new payees: The payee's name is checked and warnings are shown for first-time payments, which breaks the chain to Gate E. Limit: a name mismatch only brings a warning, and scammers often tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
@@ -902,21 +902,28 @@
     ]
    },
    "worst_case_shields": [
-    "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim; payments into crypto accounts in your own name are not covered): UK banks must refund most victims of authorized push payment scams.",
-    "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
-    "[Recovery][Individual] Theft loss deduction on the federal income tax return for investment scams (US: Internal Revenue Code section 165; IRS Chief Counsel Advice 202511015, March 2025): Part of the loss can come back as lower tax when the money was sent to make a profit. Limit: conditions apply, including proof of theft under state law, so a tax professional should confirm it.",
-    "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
-    "[Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
+    "(via Gate E) [Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim; payments into crypto accounts in your own name are not covered): UK banks must refund most victims of authorized push payment scams.",
+    "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
+    "(via Gate E) [Recovery][Individual] Theft loss deduction on the federal income tax return for investment scams (US: Internal Revenue Code section 165; IRS Chief Counsel Advice 202511015, March 2025): Part of the loss can come back as lower tax when the money was sent to make a profit. Limit: conditions apply, including proof of theft under state law, so a tax professional should confirm it.",
+    "(via Gate E) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
+    "(via Gate E) [Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible.",
+    "(via Gate D2) [Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim; payments into crypto accounts in your own name are not covered): UK banks must refund most victims of authorized push payment scams.",
+    "(via Gate D2) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 31 March 2027, so redress before then depends on each firm's existing obligations.",
+    "(via Gate D2) [Recovery][Individual] Theft loss deduction on the federal income tax return for investment scams (US: Internal Revenue Code section 165; IRS Chief Counsel Advice 202511015, March 2025): Part of the loss can come back as lower tax when the money was sent to make a profit. Limit: conditions apply, including proof of theft under state law, so a tax professional should confirm it.",
+    "(via Gate D2) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
+    "(via Gate D2) [Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible."
    ],
-   "last_checked": "2026-12-19 17:00",
+   "last_checked": "2026-12-20",
    "structure": {
     "stop_rule": "The existence and organization of investment scam groups (cannot be controlled)",
     "start_threat": "The person is drawn in and moved to a messaging group or a fake trading app",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2; D1 → E",
     "gates_without_shields": {
-     "E": "the person keeps paying and loses their savings"
+     "E": "the person keeps paying and loses their savings",
+     "D2": "the group or the app disappears with the money already paid in"
     },
     "final_gates": [
+     "D2",
      "E"
     ],
     "words_by_audience": {
@@ -925,6 +932,9 @@
      },
      "B": {
       "organization": "a member of staff is drawn in and moved to a messaging group or a fake trading app"
+     },
+     "D2": {
+      "organization": "the group or the app disappears with the organization's money already paid in"
      }
     },
     "start_threat_organization": "A member of staff is drawn in and moved to a messaging group or a fake trading app",
@@ -1556,7 +1566,7 @@
    "definition": "A rogue trader at the door or on the phone sells needless or overpriced repairs or inspections, and the money cannot be recovered.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: rogue traders who use fake inspections or 'urgent repairs' to push expensive contracts (cannot be controlled). [Most important] Shields must not assume an older person notices, decides or acts; technology, family and institutions must step in automatically. A (the trader knocks or calls) → B (gets inside and makes false claims to pressure a quick decision) → C (blocks cancellation) → D1 (payment by bank transfer) / D2 (cash or card handed over) → E (the money cannot be recovered).",
+   "note": "Single type. STOP Rule: rogue traders who use fake inspections or 'urgent repairs' to push expensive contracts (cannot be controlled). [Most important] Shields must not assume an older person notices, decides or acts; technology, family and institutions must step in automatically. A (the trader knocks or calls) → B (gets inside and makes false claims to pressure a quick decision) → C1 (payment by bank transfer) / C2 (cash or card handed over) → D (the trader blocks cancellation or disappears with the money) → E (the money cannot be recovered).",
    "key_shields": {
     "Gate A: a rogue trader knocks on the door or calls": [
      "[Deterrence][Individual] Video doorbell answered remotely by a family member (e.g. Ring, Google Nest with shared access): The doorbell rings on a family member's phone and they can talk to the caller, so the older person does not have to decide at the door, which breaks the chain to Gate B.",
@@ -1565,26 +1575,27 @@
      "[Deterrence][Individual] Smart lock that family members can keep locked remotely: The door stays locked from a family member's phone, so it cannot simply be opened to the trader, which breaks the chain to Gate B.",
      "[Detection][Individual] Video doorbell that rings on family members' phones too, so they can see and talk to the visitor (e.g. Ring), with recording: family can turn away a trader before the door is opened, and visits are recorded, which breaks the chain to Gate B. Limit: family must be free to answer. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: the trader gets inside and makes false claims to pressure a quick decision": [],
-    "Gate C: the trader blocks cancellation": [
-     "[Recovery][Individual] Legal cooling-off rights (US: FTC Cooling-Off Rule, 3 business days for in-home sales of $25 or more; UK: 14-day cancellation under the Consumer Contracts Regulations; Australia: 10 business days for unsolicited consumer agreements): Contracts signed at home can be cancelled within the period for a full refund, which breaks the chain to Gate E.",
-     "[Deterrence][Individual] Low daily transfer limit set in advance with a family member: Large payments are impossible without changing the limit first, which breaks the chain to Gate D1."
+    "Gate B: the trader gets inside and makes false claims to pressure a quick decision": [
+     "[Deterrence][Individual] Low daily transfer limit set in advance with a family member: Large payments are impossible without changing the limit first, which breaks the chain to Gate C1."
     ],
-    "Gate D1: pays a large sum by bank transfer": [
+    "Gate C1: pays a large sum by bank transfer": [
      "[Detection][Individual] Transaction alerts shared with a trusted family member: A family member is alerted to the payment and can contact the bank at once, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate D2: hands over cash or a card": [
+    "Gate C2: hands over cash or a card": [
      "[Deterrence][Individual] Card controls and low ATM withdrawal limits: A handed-over card or a trip to the ATM yields little, which breaks the chain to Gate E."
+    ],
+    "Gate D: the trader blocks cancellation or disappears with the money": [
+     "[Recovery][Individual] Legal cooling-off rights (US: FTC Cooling-Off Rule, 3 business days for in-home sales of $25 or more; UK: 14-day cancellation under the Consumer Contracts Regulations; Australia: 10 business days for unsolicited consumer agreements): Contracts signed at home can be cancelled within the period for a full refund, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): Bank transfers to rogue traders made because of a scam can be reimbursed.",
     "[Recovery][Individual] Card chargebacks and consumer-law remedies through Trading Standards, a state consumer agency or a lawyer: Money paid can be pursued under consumer law."
    ],
-   "last_checked": "2026-12-19 16:30",
+   "last_checked": "2026-12-20",
    "structure": {
     "stop_rule": "Rogue traders who use fake inspections or urgent repairs to push expensive contracts (cannot be controlled)",
-    "threat_chain": "A → B → C → D1 / D2 → E",
+    "threat_chain": "A → B → C1 / C2 → D → E",
     "start_threat": "A rogue trader knocks on the door or calls",
     "gates_without_shields": {
      "E": "the money cannot be recovered"
@@ -1837,52 +1848,52 @@
    "definition": "A typhoon or windstorm damages the home or cuts the power for a long time, and people are injured or the household cannot live there.",
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. A hurricane, cyclone or severe wind storm is the only starting point. A (the storm approaches and warnings are issued) → B (people are not yet safe when the wind arrives) → C1 (the wind damages the building) → D1 (debris or collapse injures people); B → C2 (the power is cut for a long time) → D2 (the home becomes dangerously cold, or a generator or heater used indoors poisons people with carbon monoxide). Shields are what residents can install, sign up for or buy. C1 → D3 (the household cannot live in the damaged home or afford to repair it). Worst cases: D3 (home insurance, public disaster assistance); injury or serious harm to health (via D1 and D2: personal accident insurance).",
+   "note": "Single type. A hurricane, cyclone or severe wind storm is the only starting point. A (the storm brings damaging wind to the area) → B1 (the wind damages the building) → C1 (residents are still in the damaged home or outdoors when debris flies) → D1 (debris or collapse injures people); B1 → C3 (the household cannot live in the damaged home or afford to repair it); A → B2 (the power is cut for a long time) → C2 (the home becomes dangerously cold, or a generator or heater used indoors poisons people with carbon monoxide). The building is damaged and the power cut whether or not residents are safe. Shields are what residents can install, sign up for or buy. Worst cases: C3 (home insurance, public disaster assistance); injury or serious harm to health (via D1 and D2: personal accident insurance).",
    "structure": {
     "stop_rule": "A hurricane, cyclone, tornado or severe storm (including hail) forms and makes landfall (cannot be controlled)",
     "start_threat": "A major storm approaches and wind warnings are issued",
-    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach the residents) → Gate B (residents are not safe when the wind arrives) → Gate C1 (buildings are damaged) → Gate D1 (people are injured by debris or collapse); Gate B → Gate C2 (the power is cut for a long time) → Gate D2 (the home gets dangerously cold or people are poisoned by carbon monoxide); Gate C1 → Gate D3 (the home cannot be lived in)",
-    "threat_chain": "A → B → C1 → D1 / C2 → D2; C1 → D3",
+    "vulnerability_chain": "STOP Rule → Gate A (the storm brings damaging wind) → Gate B1 (the wind damages the building) → Gate C1 (residents are still in the damaged home or outdoors) → Gate D1 (people are injured by debris or collapse); Gate B1 → Gate C3 (the home cannot be lived in); Gate A → Gate B2 (the power is cut for a long time) → Gate C2 (the home gets dangerously cold or people are poisoned by carbon monoxide)",
+    "threat_chain": "A → B1 / B2; B1 → C1 / C3; C1 → D1; B2 → C2",
     "gates_without_shields": {
-     "D3": "the household cannot live in the damaged home or afford to repair it"
+     "D1": "debris or collapse injures people",
+     "C2": "the home becomes dangerously cold, or people are poisoned by a generator or heater used indoors",
+     "C3": "the household cannot live in the damaged home or afford to repair it"
     },
     "final_gates": [
      "D1",
-     "D2",
-     "D3"
+     "C2",
+     "C3"
     ],
     "always_draw": [
-     "D3"
+     "C3"
     ]
    },
    "key_shields": {
-    "Gate A: the storm approaches and warnings do not reach residents": [
-     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    "Gate A: the storm brings damaging wind to the area": [
+     "[Deterrence][Individual] Storm shutters or impact-rated windows and doors (Australia: cyclone-rated shutters in cyclone regions): Openings are protected before the wind arrives without last-minute boarding up, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Impact-resistant roofing tested to UL 2218 Class 4 (some US states require insurers to give a discount for it): Hail and wind-blown debris do not break the roof covering, so the house stays closed to wind and rain, which breaks the chain to Gate B1."
     ],
-    "Gate B: residents are not yet safe when the wind arrives": [
-     "[Deterrence][Individual] Storm shutters or impact-rated windows and doors (Australia: cyclone-rated shutters in cyclone regions): Openings are protected before the wind arrives without last-minute boarding up, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1.",
-     "[Deterrence][Individual] Roof strengthening to a recognized standard (US: IBHS FORTIFIED Roof, with state grant programs in some states such as Alabama and Louisiana; roof-to-wall hurricane straps): The roof stays attached in high winds, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Impact-resistant roofing tested to UL 2218 Class 4 (some US states require insurers to give a discount for it): Hail and wind-blown debris do not break the roof covering, so the house stays closed to wind and rain, which breaks the chain to Gate C1."
+    "Gate B1: the wind damages the building": [
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1."
     ],
-    "Gate C1: the wind damages the building": [],
-    "Gate C2: the power is cut for a long time": [
-     "[Deterrence][Individual] Backup power (battery storage or a generator with a transfer switch): Lights, communication and medical devices keep working through an outage, which breaks the chain to Gate D2.",
-     "[Defense][Individual] Cold-weather kit at home (warm bedding, layers, battery lights and radio, food that needs no cooking): Once in place, it keeps people warm, informed and fed through a long outage, which breaks the chain to Gate D2.",
-     "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the outage set off the alarm before they harm anyone, which breaks the chain to Gate D2. The final decision and action rest with whoever hears the alarm: get out at once.",
-     "[Defense][Individual] A heat source that needs no mains power, installed and vented for indoor use (for example a vented gas or wood stove fitted by a professional): The home keeps one safe warm room without electricity, which breaks the chain to Gate D2.",
-     "[Deterrence][Individual] Portable generator with automatic carbon monoxide shut-off (certified to ANSI/UL 2201 or ANSI/PGMA G300): the generator turns itself off when carbon monoxide builds up around it, even if no one notices, which breaks the chain to Gate D2. Limit: it must still be run outdoors and away from doors and windows, and older generators lack it."
+    "Gate B2: the power is cut for a long time": [
+     "[Deterrence][Individual] Backup power (battery storage or a generator with a transfer switch): Lights, communication and medical devices keep working through an outage, which breaks the chain to Gate C2.",
+     "[Defense][Individual] Cold-weather kit at home (warm bedding, layers, battery lights and radio, food that needs no cooking): Once in place, it keeps people warm, informed and fed through a long outage, which breaks the chain to Gate C2.",
+     "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the outage set off the alarm before they harm anyone, which breaks the chain to Gate C2. The final decision and action rest with whoever hears the alarm: get out at once.",
+     "[Defense][Individual] A heat source that needs no mains power, installed and vented for indoor use (for example a vented gas or wood stove fitted by a professional): The home keeps one safe warm room without electricity, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Portable generator with automatic carbon monoxide shut-off (certified to ANSI/UL 2201 or ANSI/PGMA G300): the generator turns itself off when carbon monoxide builds up around it, even if no one notices, which breaks the chain to Gate C2. Limit: it must still be run outdoors and away from doors and windows, and older generators lack it."
     ],
-    "Gate D1: debris or collapse injures people": [],
-    "Gate D2: the home becomes dangerously cold, or people are poisoned by a generator or heater used indoors": []
+    "Gate C1: residents are still in the damaged home or outdoors when debris flies": []
    },
    "worst_case_shields": [
-    "(via Gate D3) [Recovery][Individual] Home insurance that covers wind and storm damage (check wind or named-storm deductibles in the US): Repairs and temporary housing are paid for within the policy.",
-    "(via Gate D3) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment and state grants): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate C3) [Recovery][Individual] Home insurance that covers wind and storm damage (check wind or named-storm deductibles in the US): Repairs and temporary housing are paid for within the policy.",
+    "(via Gate C3) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment and state grants): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
     "(via Gate D1) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured by debris or collapse in the storm.",
-    "(via Gate D2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
+    "(via Gate C2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
    ],
-   "last_checked": "2026-12-19 17:00"
+   "last_checked": "2026-12-20"
   },
   "storm_flood": {
    "keywords": [
@@ -1899,47 +1910,47 @@
    "definition": "Heavy rain floods the home or area, and people drown or are injured or the home is ruined.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (warnings do not reach residents) → B (residents cannot start evacuating) → C (the flood or landslide reaches the home) → D (people are trapped in flooded buildings) → E (people drown or are injured: final threat); C → D2 (the home is ruined and the household cannot afford to repair it: final threat). State '(via Gate E)' or '(via Gate D2)'; insurance and public assistance belong to D2. Situation: residents at home. Being stranded away from home is out of scope. For a slope above the home that may give way (a debris flow, a slope collapse or a landslide), use landslide.",
+   "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (the river rises or heavy rain overwhelms drains near the home) → B (the flood or landslide reaches the home) → C1 (residents are still at home: the warnings did not reach them, or they could not start evacuating) → D1 (people are trapped in flooded buildings) → E (people drown or are injured: final threat); B → C2 (the home is ruined and the household cannot afford to repair it: final threat), whether or not the residents got out. State '(via Gate E)' or '(via Gate C2)'; insurance and public assistance belong to C2. Situation: residents at home. Being stranded away from home is out of scope. For a slope above the home that may give way (a debris flow, a slope collapse or a landslide), use landslide.",
    "structure": {
     "stop_rule": "Heavy rain, a storm surge or a river flood occurs (cannot be controlled)",
     "start_threat": "Rain intensifies and the risk of flooding and landslides rises sharply",
-    "vulnerability_chain": "STOP Rule → Gate A (warnings do not reach residents) → Gate B (residents cannot start evacuating) → Gate C (flood or landslide reaches people) → Gate D (people are trapped in flooded buildings) → Gate E (people drown or are injured); Gate C → Gate D2 (the home is ruined)",
-    "threat_chain": "A → B → C → D → E / D2",
+    "vulnerability_chain": "STOP Rule → Gate A (the river rises or heavy rain overwhelms drains) → Gate B (the flood or landslide reaches the home) → Gate C1 (residents are still at home) → Gate D1 (people are trapped in flooded buildings) → Gate E (people drown or are injured); Gate B → Gate C2 (the home is ruined)",
+    "threat_chain": "A → B → C1 → D1 → E; B → C2",
     "gates_without_shields": {
-     "D2": "the home is ruined and the household cannot afford to repair it",
+     "C2": "the home is ruined and the household cannot afford to repair it",
      "E": "people drown or are injured"
     },
     "final_gates": [
-     "D2",
+     "C2",
      "E"
     ],
     "always_draw": [
-     "D2"
+     "C2"
     ]
    },
    "key_shields": {
-    "Gate A: flood and landslide warnings do not reach residents": [
-     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Individual] Water-level sensor or flood alarm at home: Rising water in the basement or yard triggers an alarm on your phone, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    "Gate A: the river rises or heavy rain overwhelms drains near the home": [
+     "[Deterrence][Individual] Property flood resilience (flood doors and barriers, air-brick covers, non-return valves; UK: Flood Re 'Build Back Better' funding after a claim): Water is kept out of the house or drains away quickly, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Sump pump with battery backup and a backflow valve: Water is pumped out and sewage cannot back up into the house during an outage, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Elevating the home or taking a voluntary buyout (US: FEMA mitigation grants through your community; elsewhere: state or council resilience grants when a program is open): The home is raised above flood level or the household moves out of the flood zone, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Self-closing flood barrier at doors, garages or driveways that rises on its own as water arrives (e.g. FloodBreak passive barriers): no power and no one is needed to put it up, so water is kept out even when the household is away, which breaks the chain to Gate B. Limit: it covers only the openings where it is fitted, and water can still come up through floors and drains."
     ],
-    "Gate B: residents cannot start evacuating": [
-     "[Deterrence][Individual] Property flood resilience (flood doors and barriers, air-brick covers, non-return valves; UK: Flood Re 'Build Back Better' funding after a claim): Water is kept out of the house or drains away quickly, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Sump pump with battery backup and a backflow valve: Water is pumped out and sewage cannot back up into the house during an outage, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Elevating the home or taking a voluntary buyout (US: FEMA mitigation grants through your community; elsewhere: state or council resilience grants when a program is open): The home is raised above flood level or the household moves out of the flood zone, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Self-closing flood barrier at doors, garages or driveways that rises on its own as water arrives (e.g. FloodBreak passive barriers): no power and no one is needed to put it up, so water is kept out even when the household is away, which breaks the chain to Gate C. Limit: it covers only the openings where it is fitted, and water can still come up through floors and drains."
+    "Gate B: the flood or landslide reaches the home": [
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Water-level sensor or flood alarm at home: Rising water in the basement or yard triggers an alarm on your phone, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C: the flood or landslide reaches the home": [
-     "[Deterrence][Individual] Registering with your utility's or council's priority or vulnerable-persons register (e.g. UK Priority Services Register): People who need help are known to the services that check on them in emergencies, so help comes before they are trapped, which breaks the chain to Gate D."
+    "Gate C1: residents are still at home: the warnings did not reach them, or they could not start evacuating": [
+     "[Deterrence][Individual] Registering with your utility's or council's priority or vulnerable-persons register (e.g. UK Priority Services Register): People who need help are known to the services that check on them in emergencies, so help comes before they are trapped, which breaks the chain to Gate D1."
     ],
-    "Gate D: people are trapped in a flooded building": [
+    "Gate D1: people are trapped in a flooded building": [
      "[Detection][Individual] Phone with Emergency SOS and location sharing (including iPhone Emergency SOS via satellite when there is no mobile signal): Your location reaches emergency services and family so rescuers can find you, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
-    "(via Gate D2) [Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
-    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-20"
   },
   "landslide": {
    "keywords": [
@@ -5177,7 +5188,7 @@
     "A1: a trusted employee or manager who controls payments sets up fake suppliers, changes payee bank details or adds ghost staff to payroll → B (money is diverted from the organization: starting threat)",
     "A2: staff who handle cash, expenses or company cards skim takings, claim false expenses or make personal purchases → B"
    ],
-   "note": "Multi type. [Subject] An organization: a company, nonprofit, school or local government. For outsiders who trick staff into paying, use bec_fraud; for staff who leak or post information, use sns_leakage. STOP Rule: insiders who abuse the trust and access their job gives them (cannot be controlled). Never use 'trusting staff too much' as the STOP Rule. A1 and A2 converge on B (money is diverted from the organization: starting threat) → C (losses grow unnoticed, often for years) → D (the organization cannot cover the losses and loses the trust of funders and customers: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Trust, codes of conduct, training and spot checks depend on people and are not shields; separation of duties enforced by the system, approvals that the bank enforces, automated reconciliation and external audit under contract are. A whistleblowing line depends on someone reporting and is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, nonprofit, school or local government. For outsiders who trick staff into paying, use bec_fraud; for staff who leak or post information, use sns_leakage. STOP Rule: insiders who abuse the trust and access their job gives them (cannot be controlled). Never use 'trusting staff too much' as the STOP Rule. A1 and A2 converge on B (money is diverted from the organization: starting threat) → C (the diversion goes unnoticed and the losses grow) → D (the organization cannot cover the losses and loses the trust of funders and customers: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Trust, codes of conduct, training and spot checks depend on people and are not shields; separation of duties enforced by the system, approvals that the bank enforces, automated reconciliation and external audit under contract are. A whistleblowing line depends on someone reporting and is not a shield.",
    "structure": {
     "stop_rule": "Insiders who abuse the trust and access their job gives them (cannot be controlled)",
     "start_threat": "Money is diverted from the organization",
@@ -5204,12 +5215,12 @@
      "[Detection][Organization] Automated reconciliation and anomaly detection on payments (duplicate invoices, new payees, round amounts, payments to staff bank accounts): Unusual payments are flagged within days, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] External audit and surprise cash counts by an outside firm under contract: Diversions are found by people the insider does not control, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C: losses grow unnoticed, often for years": []
+    "Gate C: the diversion goes unnoticed and the losses grow": []
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Crime or fidelity insurance covering employee dishonesty (Japan: employee dishonesty cover and fidelity guarantee insurance; US and UK: commercial crime insurance): Money lost to staff theft and fraud is paid back within the policy."
    ],
-   "last_checked": "2026-12-13 11:30"
+   "last_checked": "2026-12-20"
   },
   "comms_outage": {
    "keywords": [
@@ -6193,13 +6204,14 @@
     "A1: prices of food, energy and rent rise faster than income → B (the household spends more each month than it earns: starting threat)",
     "A2: interest rates rise and payments on a variable-rate loan go up → B"
    ],
-   "note": "Multi type. [Subject] An individual or household of working age. For worries about money in retirement, use financial_elderly; for losing a job or income, use job_loss. This gives no financial advice on products or investments: it names kinds of contract and public programs only. STOP Rule: rising prices, energy costs and interest rates (cannot be controlled). A1 and A2 converge on B (the household spends more each month than it earns: starting threat) → C (savings run out) → D (bills are covered by high-interest borrowing and debts pile up) → E (arrears, disconnection, loss of the home: personal bankruptcy). The worst case is E; state '(via Gate E)'. Budgeting, comparing prices and cutting back depend on people and are not shields. Looking at spending with a tool that sorts it automatically (a budgeting app linked to bank and card accounts) also depends on people: mention it in the reply, outside the map, as a way to see which shields help most; fixed-price contracts, automatic transfers, registrations and public programs are.",
+   "note": "Multi type. [Subject] An individual or household of working age. For worries about money in retirement, use financial_elderly; for losing a job or income, use job_loss. This gives no financial advice on products or investments: it names kinds of contract and public programs only. STOP Rule: rising prices, energy costs and interest rates (cannot be controlled). A1 and A2 converge on B (the household spends more each month than it earns: starting threat) → C (savings run out) → D1 (bills are covered by high-interest borrowing and debts pile up) or D2 (bills, rent or loan payments go unpaid, with no borrowing) → E (arrears, disconnection, loss of the home: personal bankruptcy). The worst case is E; state '(via Gate E)'. Budgeting, comparing prices and cutting back depend on people and are not shields. Looking at spending with a tool that sorts it automatically (a budgeting app linked to bank and card accounts) also depends on people: mention it in the reply, outside the map, as a way to see which shields help most; fixed-price contracts, automatic transfers, registrations and public programs are.",
    "structure": {
     "stop_rule": "Rising prices, energy costs and interest rates (cannot be controlled)",
     "start_threat": "The household spends more each month than it earns",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2 → E",
     "gates_without_shields": {
-     "E": "arrears, disconnection, loss of the home: personal bankruptcy"
+     "E": "arrears, disconnection, loss of the home: personal bankruptcy",
+     "D2": "bills, rent or loan payments go unpaid"
     },
     "final_gates": [
      "E"
@@ -6224,16 +6236,16 @@
      "[Recovery][Individual] Public support that grows when household income falls (UK: Universal Credit, assessed every month; US: SNAP and the Low Income Home Energy Assistance Program; Japan: housing security benefit when income falls after losing work or hours): Part of the shortfall is paid, which breaks the chain to Gate C."
     ],
     "Gate C: savings run out": [
-     "[Deterrence][Individual] Registering to block new borrowing (Japan: the lending self-restraint system, registered once with the Japan Financial Services Association or the Japanese Bankers Association's credit center and shared with all three credit bureaus for up to 5 years; US: a credit freeze at Equifax, Experian and TransUnion): New card loans and credit applications are refused, which breaks the chain to Gate D. Limit: in Japan the registration informs lenders' checks but does not bind them."
+     "[Deterrence][Individual] Registering to block new borrowing (Japan: the lending self-restraint system, registered once with the Japan Financial Services Association or the Japanese Bankers Association's credit center and shared with all three credit bureaus for up to 5 years; US: a credit freeze at Equifax, Experian and TransUnion): New card loans and credit applications are refused, which breaks the chain to Gate D1. Limit: in Japan the registration informs lenders' checks but does not bind them."
     ],
-    "Gate D: bills are covered by high-interest borrowing and debts pile up": [
+    "Gate D1: bills are covered by high-interest borrowing and debts pile up": [
      "[Recovery][Individual] A legal pause on collection while a debt plan is made (UK, England and Wales: Breathing Space, which freezes most interest and charges and stops most enforcement for up to 60 days; Japan: once a lawyer or judicial scrivener takes on debt consolidation, lenders stop demanding payment from the debtor): The household is not pursued while a plan is set up (and in the UK most interest stops too), which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
     "(via Gate E) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling; UK: free debt advice services such as StepChange and Citizens Advice, and debt relief orders): Debts are restructured under the law, with formal insolvency only as a last resort."
    ],
-   "last_checked": "2026-12-16 23:00"
+   "last_checked": "2026-12-20"
   },
   "business_cost_rise": {
    "keywords": [
@@ -7670,10 +7682,10 @@
     "A1: criminals file claims or applications in bulk with stolen or made-up identities, often with bots or AI → B (false claims enter the system and swamp staff: starting threat)",
     "A2: an applicant sends forged or AI-made documents (a receipt, a payslip, a damage photo) → B"
    ],
-   "note": "Multi type. [Subject] An organization that pays claims, benefits, loans or refunds or opens accounts: a public agency, an insurer, a bank, a shop. For a person whose name was used for a false claim, use service_breach (A3); for staff who steal, use embezzlement; for a site flooded with traffic and no false claims, use service_outage (put it in other_worries when a portal is also down). STOP Rule: criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled). A1 (claims in bulk) and A2 (forged documents) → B (false claims enter the system and swamp staff: starting threat) → C (money is paid or an account is opened for a criminal) → D (the losses are not recovered and trust is lost: final threat). The worst case is D; state '(via Gate D)'. Staff checking by eye is not a shield. Identity checks shut out some honest people, so the reply says to keep a way to apply in person.",
+   "note": "Multi type. [Subject] An organization that pays claims, benefits, loans or refunds or opens accounts: a public agency, an insurer, a bank, a shop. For a person whose name was used for a false claim, use service_breach (A3); for staff who steal, use embezzlement; for a site flooded with traffic and no false claims, use service_outage (put it in other_worries when a portal is also down). STOP Rule: criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled). A1 (claims in bulk) and A2 (forged documents) → B (false claims enter the system: starting threat) → C (money is paid or an account is opened for a criminal) → D (the losses are not recovered and trust is lost: final threat). The worst case is D; state '(via Gate D)'. Staff checking by eye is not a shield. Identity checks shut out some honest people, so the reply says to keep a way to apply in person.",
    "structure": {
     "stop_rule": "Criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled)",
-    "start_threat": "False claims enter the system and swamp staff",
+    "start_threat": "False claims enter the system",
     "threat_chain": "A1 / A2 → B (starting threat) → C → D",
     "final_gates": [
      "D"
@@ -7696,7 +7708,7 @@
     "Gate A2: an applicant sends forged or AI-made documents (a receipt, a payslip, a damage photo)": [
      "[Detection][Organization] Automatic document checks that look for editing, AI-made images and reuse across claims (e.g. Resistant AI, Inscribe): A forged or recycled document is flagged before anyone acts on it, which breaks the chain to Gate B. Limit: good forgeries can pass. The final decision rests with the person who reviews the flag."
     ],
-    "Gate B: false claims enter the system and swamp staff (starting threat)": [
+    "Gate B: false claims enter the system (starting threat)": [
      "[Detection][Organization] Cross-matching of every claim with shared data on identities, bank accounts, devices and earlier claims before payment (US unemployment insurance: NASWA's Integrity Data Hub): One bank account or identity used for many claims is flagged and held, which breaks the chain to Gate C. The final decision rests with the person who reviews the flag.",
      "[Deterrence][Organization] Bank account verification before the first payment and after every change of account: Money goes only to an account in the applicant's own name, which breaks the chain to Gate C."
     ],
@@ -7707,7 +7719,7 @@
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Crime or cyber insurance that covers fraudulent claims and computer fraud: Part of the loss is paid within the policy. Limit: public bodies often cannot buy it, and many policies leave out payments that staff approved."
    ],
-   "last_checked": "2026-12-16 23:55"
+   "last_checked": "2026-12-20"
   },
   "fake_remote_hire": {
    "keywords": [

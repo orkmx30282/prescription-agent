@@ -1256,7 +1256,7 @@ test("shields whose words protect an earlier or later gate are shown under that 
   };
   assert.equal(shownUnder("phone_scam", "individual", "Disabling remote-access tools"), "Gate D2");
   assert.equal(shownUnder("doorstep_scam", "individual", "Smart lock that family members"), "Gate B");
-  assert.equal(shownUnder("doorstep_scam", "individual", "Low daily transfer limit"), "Gate D1");
+  assert.equal(shownUnder("doorstep_scam", "individual", "Low daily transfer limit"), "Gate C1");
   assert.equal(shownUnder("doorstep_scam", "individual", "Legal cooling-off rights"), "Gate E");
   assert.equal(shownUnder("earthquake_collapse", "individual", "Home fire sprinkler system"), "Gate C1");
   assert.equal(shownUnder("sns_leakage", "organization", "Screenshot blocking"), "Gate B");
@@ -1275,7 +1275,7 @@ test("the second reading: each shield under the threat its words say it prevents
   assert.equal(shownUnder("sns_investment_fraud", "individual", "A trusted contact on brokerage accounts"), "Gate E");
   assert.equal(shownUnder("natural_disaster", "individual", "Choosing a home outside the tsunami hazard zone"), "Gate B");
   assert.equal(shownUnder("natural_disaster", "individual", "Signing up for official emergency alerts"), "Gate C1");
-  assert.equal(shownUnder("storm_wind", "individual", "Roof strengthening"), "Gate C1");
+  assert.equal(shownUnder("storm_wind", "individual", "Roof strengthening"), "Gate B1");
   assert.equal(shownUnder("domestic_abuse", "individual", "Address protection for victims"), "Gate C2");
   assert.equal(shownUnder("ransomware", "organization", "SIEM"), "Gate D2");
 });
