@@ -26,7 +26,7 @@ function drawn(id, audience, last, complete) {
 }
 
 test("a prescription that stops early is found", () => {
-  assert.match(MapQuality.problems(drawn("ransomware", "organization", "F", false)).join(), /stops at Gate F; Gate G1 and Gate G2 missing/);
+  assert.match(MapQuality.problems(drawn("ransomware", "organization", "F", false)).join(), /stops at Gate F1; Gate G1 and Gate G2 missing/);
   assert.match(MapQuality.problems(drawn("car_theft", "individual", "A", false)).join(), /stops at Gate A1/);
 });
 

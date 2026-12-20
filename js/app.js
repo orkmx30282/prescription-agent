@@ -66,7 +66,7 @@ export class App {
     impersonation_combined: "Callback scam (email or text, then a call)",
     phone_scam: "Phone scam",
     service_breach: "Data breach at a service you use",
-    ransomware: "Ransomware",
+    ransomware: "Ransomware and break-ins from outside",
     bec_fraud: "Business email compromise (BEC)",
     romance_fraud: "Romance scam",
     sns_investment_fraud: "Social media investment scam",

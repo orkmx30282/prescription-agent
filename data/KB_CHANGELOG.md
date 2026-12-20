@@ -1104,3 +1104,8 @@ Each entry says what changed, in which category, and why. The date of each check
 ## 2026-12-20 (draft check and test 8-6)
 - Draft check for unregistered worries: a worst case may use "or" before its verb ("staff or visitors are killed") or as the knowledge base's own final threats do ("business bankruptcy or closure"). Two outcomes joined by "or" are still sent back.
 - Test 8-6 (individual): stalking by an ex-partner passes as stalker or domestic_abuse; both categories fit.
+
+## 2026-12-20 (ransomware covers every break-in from outside)
+- ransomware now covers break-ins from outside with or without a ransom: new definition, STOP Rule and keywords; Gate F renamed F1 (ransom demand) and a new final Gate F2 after E1 (the stolen customer or personal data is misused, and the organization must notify, shut services down and face regulators and claims), with the breach-cost cyber insurance from data_leak_org as its worst-case shield. The key-encryption shield at E1 now names F1 and F2. Page name: "Ransomware and break-ins from outside".
+- Found through test cinema-outage (109 Cinemas, December 2026): a website break-in with data theft and no ransom fitted no definition. Tests: cinema-outage expects ransomware; added breach-waf, breach-app and breach-school.
+- Page code: a worst-case shield filed under one drawn final gate goes to that gate's worst case.

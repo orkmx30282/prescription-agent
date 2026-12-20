@@ -585,12 +585,19 @@
     "network intrusion",
     "virtual desktop (VDI) management server hacked",
     "cloud PC environment breached",
-    "Active Directory compromised"
+    "Active Directory compromised",
+    "unauthorized access to our website",
+    "customer data stolen from our website",
+    "member data leaked after unauthorized access",
+    "SQL injection",
+    "WAF misconfiguration",
+    "attackers stole our customer database",
+    "we shut down our online services after a break-in"
    ],
-   "definition": "Attackers break into a network or device, encrypt or steal the files and demand a ransom, so work stops and data is lost or published.",
+   "definition": "Attackers break into an organization's network, servers, website or app from outside and steal or encrypt data, so work stops, a ransom is demanded, or customers' data is misused.",
    "stop_rule_type": "multi",
    "max_depth": "G",
-   "note": "[STOP Rule (most important)] The STOP Rule is 'the existence and activity of ransomware attackers and criminal groups'. Never use 'insufficient defenses' as the STOP Rule. It is multi-type because attackers use several independent intrusion methods; each A gate's STOP Rule is a variation of 'attackers who ...'. Researchers who discover and publish a vulnerability may be included in the STOP Rule wording (e.g. 'researchers who disclosed X and attackers who exploit it'). [Placement] A gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate. FIDO2/passkeys and MFA are written at C1 (an unauthorized login succeeds); ITDR at D1 (privilege escalation); SOAR (detect and isolate automatically) at D2 (lateral movement). [Structure] A1 (exploiting public servers or network devices) → C2 (remote-control foothold), A2 (brute force or stolen credentials on RDP and other remote access) → C1 (unauthorized login), A3 (malicious email) → B1 (credentials stolen on a phishing site) or B2 (attachment runs). B1 → C1, B2 → C2, C1 → D1 (privilege escalation), C2 → D2 (lateral movement), D1 → E1 (confidential data exfiltrated), D2 → E1 or E2 (data encrypted). E1 and E2 → F (ransom demand). F is extortion using stolen data, encryption or both. F → G1 (the stolen data is published on a leak site and trust in the organization is lost) / G2 (operations stay down for a long period and the business cannot continue). The final threats are G1 and G2. [One threat per gate] Do not combine escalation, lateral movement, exfiltration, encryption and extortion. [E2 backups] Backups do not stop the ransom demand (F) or a leak (G1); they keep the stoppage from lasting (G2). Software-only WORM can be disabled by a stolen admin account; use hardware WORM or cloud Object Lock in a separate account, plus a logically air-gapped vault that works without anyone disconnecting media. [Reports] Reporting to regulators or the police (e.g. state breach laws, the UK ICO, the OAIC) is not a shield. [Placement in this category] Each shield is written at the gate whose threat it keeps from happening: application and script control at B2, egress filtering at C2, PAM and Credential Guard at D1, segmentation and LAPS at D2, DLP, data minimization and egress allow-listing at E1, stopping encryption at E2. If the worry names data stolen through a targeted email with no encryption or ransom demand, use phishing (or data_leak_org for staff mistakes); ransomware is for encryption or extortion.",
+   "note": "[STOP Rule (most important)] The STOP Rule is 'the existence and activity of attackers and criminal groups who break into organizations' systems from outside, including ransomware groups'. This category covers every break-in from outside, with or without a ransom demand. Never use 'insufficient defenses' as the STOP Rule. It is multi-type because attackers use several independent intrusion methods; each A gate's STOP Rule is a variation of 'attackers who ...'. Researchers who discover and publish a vulnerability may be included in the STOP Rule wording (e.g. 'researchers who disclosed X and attackers who exploit it'). [Placement] A gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate. FIDO2/passkeys and MFA are written at C1 (an unauthorized login succeeds); ITDR at D1 (privilege escalation); SOAR (detect and isolate automatically) at D2 (lateral movement). [Structure] A1 (exploiting public servers or network devices) → C2 (remote-control foothold), A2 (brute force or stolen credentials on RDP and other remote access) → C1 (unauthorized login), A3 (malicious email) → B1 (credentials stolen on a phishing site) or B2 (attachment runs). B1 → C1, B2 → C2, C1 → D1 (privilege escalation), C2 → D2 (lateral movement), D1 → E1 (confidential data exfiltrated), D2 → E1 or E2 (data encrypted). E1 → F1 (ransom demand) or F2 (the stolen customer or personal data is misused, and the organization must notify, shut services down and face regulators and claims: final threat, for break-ins with no ransom, such as data stolen from a website through a flaw); E2 → F1. F1 is extortion using stolen data, encryption or both. F1 → G1 (the stolen data is published on a leak site and trust in the organization is lost) / G2 (operations stay down for a long period and the business cannot continue). The final threats are F2, G1 and G2. [One threat per gate] Do not combine escalation, lateral movement, exfiltration, encryption and extortion. [E2 backups] Backups do not stop the ransom demand (F1) or a leak (G1); they keep the stoppage from lasting (G2). Software-only WORM can be disabled by a stolen admin account; use hardware WORM or cloud Object Lock in a separate account, plus a logically air-gapped vault that works without anyone disconnecting media. [Reports] Reporting to regulators or the police (e.g. state breach laws, the UK ICO, the OAIC) is not a shield. [Placement in this category] Each shield is written at the gate whose threat it keeps from happening: application and script control at B2, egress filtering at C2, PAM and Credential Guard at D1, segmentation and LAPS at D2, DLP, data minimization and egress allow-listing at E1, stopping encryption at E2. If the worry names only staff tricked by a targeted email, use phishing; for staff mistakes, use data_leak_org; for a break-in through an IT vendor, use it_vendor_risk; for a website changed to cheat visitors, use website_compromise. Any other break-in from outside belongs here, with or without a ransom.",
    "entry_routes": [
     "A1: exploiting software vulnerabilities in public servers or network devices (web servers, VPN appliances, etc.) → C2 (remote-control foothold)",
     "A2: brute force or stolen credentials against RDP and other remote access → C1 (unauthorized login)",
@@ -662,14 +669,14 @@
      "[Detection][Organization] NDR (e.g. Darktrace, ExtraHop): Large unusual uploads are detected and cut off automatically, which breaks the chain to Gate E1."
     ],
     "Gate E1: confidential data is exfiltrated": [
-     "[Defense][Organization] Encryption of confidential data whose keys and decryption rights sit outside the systems attackers can take over (e.g. sensitivity labels with encryption in Microsoft Purview, SQL Server Always Encrypted, client-side encryption with keys in a separate key management service): Copies taken from servers or backups stay unreadable even with a stolen administrator account, which breaks the chain to extortion (Gate F). Limit: it does not protect files opened through an account or device allowed to decrypt them, and whole-disk or transparent database encryption does not count, because the running system decrypts it for anyone who can log in."
+     "[Defense][Organization] Encryption of confidential data whose keys and decryption rights sit outside the systems attackers can take over (e.g. sensitivity labels with encryption in Microsoft Purview, SQL Server Always Encrypted, client-side encryption with keys in a separate key management service): Copies taken from servers or backups stay unreadable even with a stolen administrator account, which breaks the chain to extortion (Gate F1) and to the data being misused (Gate F2). Limit: it does not protect files opened through an account or device allowed to decrypt them, and whole-disk or transparent database encryption does not count, because the running system decrypts it for anyone who can log in."
     ],
     "Gate E2: data is encrypted": [
      "[Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so backups survive even a fully compromised admin account, which breaks the chain to Gate G2. Limit: it does not stop the ransom demand or the publication of data that was already stolen.",
      "[Recovery][Organization] Logically air-gapped backup vault (e.g. AWS Backup logically air-gapped vault, Cohesity FortKnox, Rubrik Cloud Vault): Backups are copied automatically to an isolated vault that production credentials cannot reach or delete, which breaks the chain to Gate G2. Limit: it does not stop the ransom demand or the publication of data that was already stolen.",
      "[Recovery][Individual] OneDrive file restore: OneDrive keeps earlier versions of files, and Microsoft 365 Personal and Family subscribers can roll the whole OneDrive back to any point in the last 30 days, so encrypted files are restored without paying, which breaks the chain to Gate G2."
     ],
-    "Gate F: a ransom is demanded, using stolen data, encryption or both": [
+    "Gate F1: a ransom is demanded, using stolen data, encryption or both": [
      "[Defense][Organization] Incident response retainer with a specialist firm (e.g. Mandiant, CrowdStrike, Palo Alto Unit 42): Containment, forensics, negotiation support and communications are led by experts from the moment of extortion, which breaks the chain to Gates G1 and G2. Limit: the attackers decide whether to publish, and paying does not stop it, so plan on the stolen data being published; the retainer limits the harm to trust through prompt, accurate communication.",
      "[Recovery][Individual] OneDrive file restore: OneDrive keeps earlier versions of files, and Microsoft 365 Personal and Family subscribers can roll the whole OneDrive back to any point in the last 30 days, so encrypted files are restored without paying, which breaks the chain to Gate G2.",
      "[Recovery][Organization] Immutable backups in compliance mode, held in a separate account (AWS S3 Object Lock in compliance mode, Azure immutable blob storage, Backblaze B2 or Wasabi with Object Lock, or hardware WORM): Compliance-mode locks cannot be removed by any user until the retention period ends, so backups survive even a fully compromised admin account, which breaks the chain to Gate G2. Limit: it does not stop the ransom demand or the publication of data that was already stolen.",
@@ -677,16 +684,21 @@
     ]
    },
    "worst_case_shields": [
+    "(via Gate F2) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered.",
     "(via Gate G1) [Recovery][Organization] Cyber insurance (data breach and liability cover): Damages and response costs (legal fees, notifications, reputation recovery) after a data breach are covered, so the business does not fail financially.",
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
     "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
    ],
-   "last_checked": "2026-12-19 18:00",
+   "last_checked": "2026-12-20",
    "structure": {
-    "stop_rule": "The existence and activity of ransomware attackers and criminal groups, including people who have generative AI write ransomware for them (cannot be controlled)",
-    "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F → G1 / G2; B2 → C2 → D2 → E1 / E2 → F",
-    "start_threat": "Attackers try to break into the network or device",
+    "stop_rule": "The existence and activity of attackers and criminal groups who break into organizations' systems from outside, including ransomware groups and people who have generative AI write ransomware for them (cannot be controlled)",
+    "threat_chain": "A1 → C2; A2 → C1; A3 → B1 / B2; B1 → C1 → D1 → E1 → F1 / F2; B2 → C2 → D2 → E1 / E2 → F1; F1 → G1 / G2",
+    "start_threat": "Attackers try to break into the network, a server, the website or a device",
     "gates_without_shields": {
+     "F2": {
+      "organization": "the stolen customer or personal data is sold or misused, and the organization must notify the people in it, shut its services down while it investigates, and faces regulators, claims and lost trust",
+      "individual": "the copied files, photos or saved passwords are misused or published"
+     },
      "G1": {
       "organization": "the stolen data is published on a leak site and trust in the organization is lost"
      },
@@ -696,6 +708,7 @@
      }
     },
     "final_gates": [
+     "F2",
      "G1",
      "G2"
     ],
@@ -4899,7 +4912,7 @@
     "A2: a cloud, data-centre, network or software provider fails (an outage or a faulty update) → B",
     "A3: the organization's own servers, network equipment or power supply fail → B"
    ],
-   "note": "Multi type. [Subject] An organization that depends on its website, app or IT systems. For ransomware, use ransomware. STOP Rule: attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled). Never use 'no IT department' as the STOP Rule. A1, A2 and A3 converge on B (the website, app or systems are unavailable: starting threat) → C (sales and services stop: customers cannot order, pay or be served) → D (customers leave and penalties mount: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. A manual workaround on paper and staff ringing customers depend on people and are not shields. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization that depends on its website, app or IT systems. For ransomware or any break-in from outside, use ransomware. STOP Rule: attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled). Never use 'no IT department' as the STOP Rule. A1, A2 and A3 converge on B (the website, app or systems are unavailable: starting threat) → C (sales and services stop: customers cannot order, pay or be served) → D (customers leave and penalties mount: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. A manual workaround on paper and staff ringing customers depend on people and are not shields. Reporting is not a shield.",
    "structure": {
     "stop_rule": "Attackers who launch denial-of-service attacks, and failures at providers and in equipment that the organization cannot control (cannot be controlled)",
     "start_threat": "The website, app or systems are unavailable",

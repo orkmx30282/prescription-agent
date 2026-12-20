@@ -796,15 +796,15 @@ function stoppedMap(id, audience, levels) {
 
 test("a ransomware map that stops at the ransom demand is carried on to both worst cases", () => {
   const stopped = stoppedMap("ransomware", "organization", 6);
-  assert.equal(stopped.threats.at(-1).id, "Gate F");
-  assert.match(PrescriptionRules.check(stopped).reason, /stops at Gate F, but the knowledge base leads on to Gate G1 .* and Gate G2/);
-  stopped.worst_cases = [{ description: "The stolen data is published on a leak site and trust in the organization is lost", shields: [] }, { description: "Operations stay down for a long period and the business cannot continue", shields: [] }];
+  assert.deepEqual(stopped.threats.slice(-2).map((gate) => gate.id), ["Gate F1", "Gate F2"]);
+  assert.match(PrescriptionRules.check(stopped).reason, /stops at Gate F1, but the knowledge base leads on to Gate G1 .* and Gate G2/);
+  stopped.worst_cases = [{ description: "The stolen customer or personal data is sold or misused", shields: [] }, { description: "The stolen data is published on a leak site and trust in the organization is lost", shields: [] }, { description: "Operations stay down for a long period and the business cannot continue", shields: [] }];
   const { map, check } = tidyLikeThePage(stopped);
   assert.deepEqual(check, { ok: true });
-  assert.deepEqual(map.threats.find((gate) => gate.id === "Gate F").next_threats, ["Gate G1", "Gate G2"]);
-  assert.equal(map.worst_cases.length, 2);
+  assert.deepEqual(map.threats.find((gate) => gate.id === "Gate F1").next_threats, ["Gate G1", "Gate G2"]);
+  assert.equal(map.worst_cases.length, 3);
   assert.ok(map.worst_cases.every((worst) => worst.shields.length));
-  assert.ok(map.threats.find((gate) => gate.id === "Gate F").shields.some((shield) => shield.name.startsWith("Incident response retainer")));
+  assert.ok(map.threats.find((gate) => gate.id === "Gate F1").shields.some((shield) => shield.name.startsWith("Incident response retainer")));
   assert.ok(map.protect && map.start_threat);
 });
 
@@ -852,8 +852,8 @@ test("a worst case the model wrote twice in different words is shown once", () =
   ];
   const { map: tidy, check } = tidyLikeThePage(map);
   assert.deepEqual(check, { ok: true });
-  assert.deepEqual(tidy.worst_cases.map((worst) => worst.description.match(/Gate G[12]/)[0]), ["Gate G1", "Gate G2"]);
-  assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 2]);
+  assert.deepEqual(tidy.worst_cases.map((worst) => worst.description.match(/Gate [FG][12]/)[0]), ["Gate G1", "Gate G2", "Gate F2"]);
+  assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 2, 1]);
 });
 
 /**
