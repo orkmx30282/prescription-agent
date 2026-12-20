@@ -1235,7 +1235,7 @@ test("each bec_fraud shield is shown under the gate whose threat it keeps from h
     return /breaks the chain to (Gate [A-Z][0-9]*)/.exec(shield.summary)[1];
   };
   assert.equal(shownUnder("FIDO2"), "Gate B1");
-  assert.equal(shownUnder("SPF + DKIM + DMARC"), "Gate C");
+  assert.equal(shownUnder("SPF + DKIM + DMARC"), "Gate B2");
   assert.equal(shownUnder("Dual approval"), "Gate D");
   assert.equal(shownUnder("AI email analysis"), "Gate E");
   assert.equal(shownUnder("Approved-communication-tools"), "Gate F1");

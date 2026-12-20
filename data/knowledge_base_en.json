@@ -760,20 +760,18 @@
    "definition": "Criminals pose as an executive or supplier by email and get an organization to pay a fake invoice or change bank details, and the money is lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The chain is in time order, one level per step: A (executives' details collected from public sources) → B1 (email accounts taken over) or B2 (email sent from a look-alike domain or a spoofed address) → C (an impersonation email is delivered) → D (a large payment or a change of bank details is put to one staff member to act on alone) → E (the finance staff member is manipulated by urgency and secrecy) → F1 (the conversation moves to a chat app outside email security) or F2 (the request stays in email) → G1 (deepfake video or voice, after F1) / G2 (pressure leads to a payment by one person) → H (money is moved through mule accounts and abroad: final threat). Always draw the whole chain from Gate A: only A can start a map. The worst case is H; state '(via Gate H)'. Each shield is shown under the gate whose threat it keeps from happening: B1 FIDO2 first, MFA second; C DMARC p=reject first, AI email security second; D dual approval enforced in the ERP or payment system, and a payment system that refuses single-person payments; E AI email analysis for urgency and secrecy; F an approved-communication-tools policy enforced by MDM; H call-back to a pre-registered number with a passphrase, deepfake detection, bank transfer limits and alerts, and bank payee verification.",
+   "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The chain is in time order, one level per step: A (executives' details collected from public sources) → B1 (email accounts taken over), B2 (an email that spoofs the company's own domain reaches staff) or B3 (an email from a look-alike domain of the company or a supplier reaches staff) → C (the email asks for an urgent payment or a change of bank details) → D (a large payment or a change of bank details is put to one staff member to act on alone) → E (the finance staff member is manipulated by urgency and secrecy) → F1 (the conversation moves to a chat app outside email security) or F2 (the request stays in email) → G1 (deepfake video or voice, after F1) / G2 (pressure leads to a payment by one person) → H (money is moved through mule accounts and abroad: final threat). Always draw the whole chain from Gate A: only A can start a map. The worst case is H; state '(via Gate H)'. Each shield is shown under the gate whose threat it keeps from happening: B1 FIDO2 first, MFA second; B2 DMARC p=reject; B3 AI email security; D dual approval enforced in the ERP or payment system, and a payment system that refuses single-person payments; E AI email analysis for urgency and secrecy; F an approved-communication-tools policy enforced by MDM; H call-back to a pre-registered number with a passphrase, deepfake detection, bank transfer limits and alerts, and bank payee verification.",
    "key_shields": {
     "Gate A: executives' details are collected from public sources (website, social media, earnings videos)": [
      "[Deterrence][Both] FIDO2 / passkeys: Sign-in without passwords means stolen credentials cannot be used to take over mailboxes, which breaks the chain to Gate B1.",
      "[Deterrence][Both] Multi-factor authentication for systems without FIDO2: A second factor is always required, so a password alone cannot log in, which breaks the chain to Gate B1.",
-     "[Deterrence][Organization] Removing metadata and limiting executive voice and video in published content (metadata removal tools; publishing policy enforced in the CMS): Published files carry no metadata and executive voice samples are limited, so less material is available for impersonation and voice cloning, which breaks the chain to Gates B1 and B2.",
-     "[Deterrence][Organization] Ongoing removal of executives' personal details from data-broker and people-search sites (e.g. DeleteMe, Verizon Executive Identity Protection): home addresses, personal phone numbers and family details are taken down and re-checked, so attackers have less to build a convincing story with, which breaks the chain to Gates B1 and B2. Limit: it cannot remove what executives post themselves or what the company publishes."
+     "[Deterrence][Organization] SPF + DKIM + DMARC p=reject: Mail spoofing your domain is rejected by receiving servers, which breaks the chain to Gate B2.",
+     "[Deterrence][Organization] AI email security (e.g. Abnormal AI, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate B3."
     ],
     "Gate B1: email accounts are taken over by phishing or unauthorized access": [],
-    "Gate B2: the attackers send email from a look-alike domain or a spoofed address": [
-     "[Deterrence][Organization] SPF + DKIM + DMARC p=reject: Mail spoofing your domain is rejected by receiving servers, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] AI email security (e.g. Abnormal AI, Microsoft Defender for Office 365 impersonation protection): Lookalike domains, unusual senders and writing style are analyzed and BEC messages are blocked, which breaks the chain to Gate C."
-    ],
-    "Gate C: an impersonation email is delivered": [
+    "Gate B2: an email that spoofs the company's own domain reaches staff": [],
+    "Gate B3: an email from a look-alike domain of the company or a supplier reaches staff": [],
+    "Gate C: the email asks for an urgent payment or a change of bank details": [
      "[Deterrence][Organization] Dual approval enforced in the ERP or payment system: Payments over a threshold need two approvers and bank-detail changes requested by email are refused by the system, which breaks the chain to Gate D.",
      "[Deterrence][Organization] Payment system that refuses single-person payments regardless of who asks: Even a request from a senior executive cannot bypass dual approval in the system, which breaks the chain to Gate D."
     ],
@@ -802,7 +800,7 @@
    "last_checked": "2026-12-20",
    "structure": {
     "stop_rule": "The existence and organization of BEC criminal groups (cannot be controlled)",
-    "threat_chain": "A → B1 / B2 → C → D → E → F1 / F2; F1 → G1 / G2; F2 → G2; G1 / G2 → H",
+    "threat_chain": "A → B1 / B2 / B3 → C → D → E → F1 / F2; F1 → G1 / G2; F2 → G2; G1 / G2 → H",
     "start_threat": "Attackers collect the executives' details",
     "final_gates": [
      "H"
