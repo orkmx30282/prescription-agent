@@ -721,7 +721,12 @@
    "expect": [
     "animal_disease"
    ],
-   "case_ja": "2025〜26年シーズンの鳥インフルエンザ、16道府県24事例・約576万羽を殺処分"
+   "case_ja": "2025〜26年シーズンの鳥インフルエンザ、16道府県24事例・約576万羽を殺処分",
+   "entries": {
+    "animal_disease": [
+     "*"
+    ]
+   }
   },
   {
    "id": "8-1",
@@ -4392,6 +4397,71 @@
    "entries": {
     "vacant_house": [
      "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "rental-deposit-1",
+   "audience": "individual",
+   "input": "When I moved out of my flat, the agent kept my whole deposit and billed me for repainting and new carpets after four years.",
+   "expect": [
+    "rental_deposit_dispute"
+   ],
+   "case_ja": "退去時に敷金を全額差し引かれ、壁紙・床の張り替え代を請求された(PIO-NET 2025年度 3位「賃貸アパート・マンション」)"
+  },
+  {
+   "id": "telecom-sale-1",
+   "audience": "individual",
+   "input": "A caller said my fibre internet would be cheaper and I agreed, but the new contract costs more and has a cancellation fee.",
+   "expect": [
+    "telecom_mis_selling"
+   ],
+   "case_ja": "電話勧誘で「光回線が安くなる」と言われて契約したが高く、解約料がかかる(PIO-NET 2025年度 7位)",
+   "entries": {
+    "telecom_mis_selling": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "debt-spiral-1",
+   "audience": "individual",
+   "input": "I keep taking out new loans to repay my credit cards, and I'm afraid I will never get out of debt.",
+   "expect": [
+    "debt_spiral"
+   ],
+   "case_ja": "返済のために借入を重ね、借金が膨らむ(PIO-NET 2025年度 9位「フリーローン・サラ金」)",
+   "entries": {
+    "debt_spiral": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "debt-spiral-2",
+   "audience": "individual",
+   "input": "I borrowed from an illegal lender after the banks turned me down, and now they call my family to threaten us.",
+   "expect": [
+    "debt_spiral"
+   ],
+   "case_ja": "ヤミ金から借り、家族に取り立ての脅しが来る",
+   "entries": {
+    "debt_spiral": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "bird-flu-neighbour-1",
+   "audience": "organization",
+   "input": "Bird flu broke out at a farm next to ours, and we are afraid trucks and people will bring it in, and that buyers will stop taking our eggs.",
+   "expect": [
+    "animal_disease"
+   ],
+   "case_ja": "隣の養鶏場で鳥インフルエンザが発生。人や車による持ち込みと風評被害が心配",
+   "entries": {
+    "animal_disease": [
      "A2"
     ]
    }

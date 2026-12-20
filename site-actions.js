@@ -33,7 +33,7 @@ class SiteActions {
   static listCategoriesAction() {
     return {
       name: "list_categories",
-      description: "List the worries in the knowledge base: each category id with its keywords, the threat it starts with (starts_with) and the final threats it ends in (ends_in). Call it first for every new worry, to pick the two or three whose threats are what the visitor fears, or to see that none does.",
+      description: "List the worries in the knowledge base: each category id with its keywords and a one-sentence definition (who is at risk, what happens, what is lost). Call it first for every new worry, to pick the two or three whose definitions match what the visitor fears, or to see that none does.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => PrescriptionRules.listCategories(),

@@ -104,6 +104,7 @@
     "staff opened an email attachment and data was stolen",
     "records leaked after a targeted email"
    ],
+   "definition": "A scam email leads a person or organization to a fake site or a malicious attachment, so logins are stolen or malware is installed and money or files are lost.",
    "stop_rule_type": "single",
    "max_depth": "G",
    "entry_routes": [
@@ -237,6 +238,7 @@
     "Royal Mail text",
     "Australia Post text"
    ],
+   "definition": "A scam text message leads a person to a fake site or app, so card details or logins are stolen and money is taken or the phone is misused.",
    "stop_rule_type": "single",
    "max_depth": "F",
    "entry_routes": [
@@ -307,6 +309,7 @@
     "fake bank call after a text",
     "refund call after an email"
    ],
+   "definition": "Someone posing as a bank, company, official or family member by email, text or call persuades the person or organization to send money, which is lost.",
    "stop_rule_type": "multi",
    "max_depth": "E",
    "entry_routes": [
@@ -396,6 +399,7 @@
     "AI voice pretending to be my bank",
     "told to move my savings to keep them safe"
    ],
+   "definition": "A caller posing as a bank, police, official or relative pressures the person to send money, cards or remote access, and the money cannot be recovered.",
    "stop_rule_type": "multi",
    "max_depth": "E",
    "entry_routes": [
@@ -488,6 +492,7 @@
     "someone claimed my tax refund",
     "identity theft with my Social Security number"
    ],
+   "definition": "A company or service the person uses is breached, and the person's leaked passwords, card or identity data are used against them.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "subject_type": "individual",
@@ -582,6 +587,7 @@
     "cloud PC environment breached",
     "Active Directory compromised"
    ],
+   "definition": "Attackers break into a network or device, encrypt or steal the files and demand a ransom, so work stops and data is lost or published.",
    "stop_rule_type": "multi",
    "max_depth": "G",
    "note": "[STOP Rule (most important)] The STOP Rule is 'the existence and activity of ransomware attackers and criminal groups'. Never use 'insufficient defenses' as the STOP Rule. It is multi-type because attackers use several independent intrusion methods; each A gate's STOP Rule is a variation of 'attackers who ...'. Researchers who discover and publish a vulnerability may be included in the STOP Rule wording (e.g. 'researchers who disclosed X and attackers who exploit it'). [Placement] A gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate. FIDO2/passkeys and MFA are written at C1 (an unauthorized login succeeds); ITDR at D1 (privilege escalation); SOAR (detect and isolate automatically) at D2 (lateral movement). [Structure] A1 (exploiting public servers or network devices) → C2 (remote-control foothold), A2 (brute force or stolen credentials on RDP and other remote access) → C1 (unauthorized login), A3 (malicious email) → B1 (credentials stolen on a phishing site) or B2 (attachment runs). B1 → C1, B2 → C2, C1 → D1 (privilege escalation), C2 → D2 (lateral movement), D1 → E1 (confidential data exfiltrated), D2 → E1 or E2 (data encrypted). E1 and E2 → F (ransom demand). F is extortion using stolen data, encryption or both. F → G1 (the stolen data is published on a leak site and trust in the organization is lost) / G2 (operations stay down for a long period and the business cannot continue). The final threats are G1 and G2. [One threat per gate] Do not combine escalation, lateral movement, exfiltration, encryption and extortion. [E2 backups] Backups do not stop the ransom demand (F) or a leak (G1); they keep the stoppage from lasting (G2). Software-only WORM can be disabled by a stolen admin account; use hardware WORM or cloud Object Lock in a separate account, plus a logically air-gapped vault that works without anyone disconnecting media. [Reports] Reporting to regulators or the police (e.g. state breach laws, the UK ICO, the OAIC) is not a shield. [Placement in this category] Each shield is written at the gate whose threat it keeps from happening: application and script control at B2, egress filtering at C2, PAM and Credential Guard at D1, segmentation and LAPS at D2, DLP, data minimization and egress allow-listing at E1, stopping encryption at E2. If the worry names data stolen through a targeted email with no encryption or ransom demand, use phishing (or data_leak_org for staff mistakes); ransomware is for encryption or extortion.",
@@ -738,6 +744,7 @@
     "deepfake CEO",
     "mandate fraud"
    ],
+   "definition": "Criminals pose as an executive or supplier by email and get an organization to pay a fake invoice or change bank details, and the money is lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: the existence and organization of BEC criminal groups. The chain is in time order, one level per step: A (executives' details collected from public sources) → B (email accounts taken over) → C (an impersonation email is delivered) → D (one person can approve a large payment) → E (the finance staff member is manipulated by urgency and secrecy) → F (the conversation moves to a chat app outside email security) → G1 (deepfake video or voice) / G2 (pressure leads to a payment by one person) → H (money is moved through mule accounts and abroad: final threat). Always draw the whole chain from Gate A: only A can start a map. The worst case is H; state '(via Gate H)'. Each shield is shown under the gate whose threat it keeps from happening: B FIDO2 first, MFA second; C DMARC p=reject first, AI email security second; D dual approval enforced in the ERP or payment system, and a payment system that refuses single-person payments; E AI email analysis for urgency and secrecy; F an approved-communication-tools policy enforced by MDM; H call-back to a pre-registered number with a passphrase, deepfake detection, bank transfer limits and alerts, and bank payee verification.",
@@ -802,6 +809,7 @@
     "sweetheart scam",
     "lives overseas asked for money"
    ],
+   "definition": "Someone met online with a fake profile builds a relationship and then asks for money, and the person's savings are lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: the existence and organization of scam groups who use fake profiles. The core is getting money through romantic feelings. A (contact from a fake profile) → B (an emotional relationship is built) → C (a request for money or an 'investment') → D (more payments and escalation) → E (savings lost). Shields must not depend on the person's judgment ('don't send money to people you haven't met' is not a shield).",
@@ -851,6 +859,7 @@
     "forex scam",
     "wrong number text"
    ],
+   "definition": "An ad or message on social media draws the person or organization into a fake investment group or trading app, and the money paid in is lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: the existence and organization of scam groups. Entry through social-media ads or celebrity impersonation is the core. A (scam groups run fake investment ads or pose as celebrities on social media) → B (the person is drawn in and moved to a messaging group or a fake trading app: starting threat) → C (small 'profits' build trust, then large payments are requested) → D (withdrawals refused and 'fees' demanded) → E (the person keeps paying and loses their savings). The final threat is E. Checking regulators' warning lists is an action by the person, not a shield.",
@@ -922,6 +931,7 @@
     "they want to use my bank account",
     "criminal recruitment"
    ],
+   "definition": "A person, often young, answers an 'easy money' offer and is used to move criminal money through their own account, and faces prosecution and danger.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: criminal groups run recruitment for money mules and couriers through social media, messaging apps and fake job ads (cannot be controlled). 'Financial hardship' or 'low awareness' must never be the STOP Rule. A (sees a fake job ad and considers applying) → B (moved to an anonymous messaging app) → C (asked to send ID, bank details or to let money pass through their account: the point of no return) → D (threatened into committing crimes) → E (escalation to serious crime and danger). Victims are often young or in financial difficulty, so shields that work through parents' device settings and legal-aid systems are allowed. A person's resolve ('don't apply') is never a shield.",
@@ -963,6 +973,7 @@
     "my child gave our address in a game chat",
     "my child shared personal details with players online"
    ],
+   "definition": "Work or personal information posted on social media is used by others to stalk, impersonate or extort the person, or to harm the organization.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "note": "Multi type (organization). STOP Rule 1: attackers run account takeover, phishing and malware infrastructure. STOP Rule 2: information once posted on social media cannot be stopped from being collected and spread by others. STOP Rule 3: insiders (employees, part-timers, former staff) who intend to leak or post. Human-dependent measures (guidelines, double checks, training) are not used. Exposure equals loss of trust; no profiling step is needed. A2 (careless post or wrong setting) → B_spread → C1 (immediate loss of trust) / C2 (profiling). C1 → D1 (regulatory action and damages); C2 → D2 (stalking, impersonation, extortion). A3 converges on B_spread. Reporting to regulators (e.g. US state breach laws, the UK ICO, Australia's OAIC) is not a shield. Leaks by word of mouth cannot be prevented technically; social listening and automatic incident response are the only response. A4 (staff film pranks or bad behaviour and post them) → B → C1 only: nobody's details are profiled. Document watermarks, DRM and screenshot blocking belong to leaks (A2, A3), not to pranks.",
@@ -1096,6 +1107,7 @@
     "my Land Cruiser might be stolen",
     "stolen cars broken up in yards and shipped abroad"
    ],
+   "definition": "Thieves steal a car by relay attack, keyless hacking or towing, and it is broken up, resold or shipped abroad.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "note": "Single type. STOP Rule: the existence and activity of car thieves and organized theft gangs (cannot be controlled). Never use 'not insured' or 'security not complete' as the STOP Rule. Methods: A1 relay attack on keyless entry; A2 CAN injection or OBD-port attacks that bypass the immobilizer; A3 forced entry (breaking glass, tools on the lock). A1, A2 and A3 converge on B (the car is driven or carried away) → C (the car or its parts are broken up, resold or shipped abroad: final threat). A4 (the catalytic converter or other parts are cut off the parked car) goes straight to C; the car alarm and locked parking at A3 also deter it. A steering-wheel lock does not make a car undrivable: a practiced thief can cut one in minutes. Describe its effect as adding time, noise and visibility so thieves choose another car. Theft gangs often take a stolen car to a walled yard, break it up within a day and ship the parts abroad (for example a Land Cruiser stolen in Tokyo and broken up in a yard in Chiba the next day), so shields upstream of Gate B matter most.",
@@ -1187,6 +1199,7 @@
     "tracker hidden in a present for my child",
     "ぬいぐるみ GPS"
    ],
+   "definition": "Someone follows, watches or contacts the person again and again, and the person is put in physical or psychological danger.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "note": "Single type. Following, tracking and unwanted contact stay here, including by an ex-partner. For violence or control within a relationship or a household (hitting, threats at home, control of money or the phone), or violence by an ex-partner after separating, use domestic_abuse. The perpetrator's stalking is the STOP Rule. Place physical and technical detection upstream. A (location is tracked) → B1 (home or workplace identified) / B2 (contact and threats) → C (routines learned) → D (physical or psychological harm). Trackers are also hidden in gifts: a stuffed toy or a present sent as a fake prize or through family (Mito, 2025: a tag in a toy sent to the victim's parents' home in a theme park's name led the offender to her flat). Phone alerts find Bluetooth tags only, not GPS trackers that use the mobile network. In the reply, say that unexpected gifts and prizes, including ones sent to family, can hide trackers, and name the ways to check: a manual scan for Bluetooth tags (the phone's tracker scan or a scanning app); an RF detector, which only catches a GPS tracker while it is transmitting, so one that reports every few minutes or hours can be missed; feeling the seams, or having the item X-rayed or opened, which is the surest way because a GPS tracker needs a board, a SIM card, an antenna and a battery; and talking to the police, who can check the item. These are actions, not shields.",
@@ -1243,6 +1256,7 @@
     "a chatbot sent my child violent messages",
     "an AI app talked to my child about sex"
    ],
+   "definition": "An adult or older child lures or persuades a child, online or in person, and the child is harmed.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "note": "Multi type. STOP Rules are the people and products that can harm children: (1) strangers in public places, (2) people who approach children online, (3) AI chatbots and companion apps that produce sexual or violent content for children. A1 (approached in public) / A2 (contacted online) → B (lured or persuaded) → C (taken away or met in person) → D (harm). A3 (an AI chatbot or companion app sends the child sexual or violent messages) leads straight to D; do not draw B or C for it. For A3 the reply says to keep the messages and report the app to the app store, and does not describe the content. For hours of use of AI companions without such content, use child_social_media (A3). Restraint devices attached to a child's body and fictional technologies are strictly forbidden. Use shields:[] where no real shield exists. Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
@@ -1319,6 +1333,7 @@
     "my child is bullied in an online game",
     "classmates gang up on my child in game voice chat"
    ],
+   "definition": "Other children pick on and isolate a child, in person or online, and the child suffers depression, trauma or stops going to school.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: the existence of the bullies and their continued attacks (cannot be controlled). [Most important] Shields must never rely on the victim acting (collecting evidence, telling a teacher, standing up to the bully). Bullies silence, threaten and isolate victims, so every shield must work through parents, school, third parties or systems. The victim's silence is evidence that the bullying works, not consent. A (bullies pick and isolate the target before adults notice) → B (immediate organized intervention by the school) → C (escalation when the school fails) → D (violence, extortion or online crime) → E (lasting harm). Australia: since 10 December 2025, age-restricted social media platforms must take reasonable steps to stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up.",
@@ -1369,6 +1384,7 @@
     "my child is attached to a chatbot character",
     "AI chatbot and my teenager"
    ],
+   "definition": "A child uses social media and games for hours and late at night, so sleep and schoolwork break down or money is spent in apps.",
    "stop_rule_type": "single",
    "max_depth": "C",
    "entry_routes": [
@@ -1440,6 +1456,7 @@
     "aggravated burglary",
     "intruder"
    ],
+   "definition": "Burglars or robbers break into a home where people live, and family members are hurt or money and valuables are taken.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: burglars and organized gangs plan and carry out break-ins and robberies at homes (cannot be controlled). Gates run in order: A (burglars look for a home to target) → B (the home is chosen and the intruders prepare to break in) → C (the intruders get in: starting threat) → D1 (the intruders turn violent toward the family) → E1 (someone in the home is seriously hurt or killed: final threat); C → D2 (money and valuables are taken and the home is damaged) → E2 (the family is left with financial loss and lasting fear: final threat). Draw both paths when someone may be at home or the worry does not say; leave out D1 and E1 only when the worry is about an empty home. The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Before the home is chosen (Gate A) is the biggest chance to intervene. After entry (Gate C onward), shields assume no resistance or negotiation: a 'give them everything, don't resist' plan is the protection of life; say it in the reply, not as a shield. Gates D1, D2, E1 and E2 stay empty: their chains are broken at Gate C, and the costs are covered in the worst cases. Never use 'lack of security awareness' or 'forgetting to lock up' as the STOP Rule.",
@@ -1495,6 +1512,7 @@
     "home repair scam",
     "cooling-off period"
    ],
+   "definition": "A rogue trader at the door or on the phone sells needless or overpriced repairs or inspections, and the money cannot be recovered.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. STOP Rule: rogue traders who use fake inspections or 'urgent repairs' to push expensive contracts (cannot be controlled). [Most important] Shields must not assume an older person notices, decides or acts; technology, family and institutions must step in automatically. A (the trader knocks or calls) → B (gets inside and makes false claims to pressure a quick decision) → C (blocks cancellation) → D1 (payment by bank transfer) / D2 (cash or card handed over) → E (the money cannot be recovered).",
@@ -1544,6 +1562,7 @@
     "inflation retirement",
     "medical costs in retirement"
    ],
+   "definition": "An older person's living or care costs rise or illness strikes, and they cannot pay for living or care and fall into debt.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "note": "Multi type. Two independent STOP Rules: inflation (external) and illness (cannot be controlled), as parallel starting points A1/A2 that converge at C. A1 (inflation) → B1 (savings drawn down every month) → C; A2 (falling ill) → C. C (savings run out) → D (the person cannot pay for living or care costs and falls into debt). The final threat is D.",
@@ -1603,14 +1622,16 @@
     "farm biosecurity",
     "culling my flock"
    ],
-   "stop_rule_type": "single",
+   "definition": "A livestock or poultry disease reaches a farm from wild birds or a nearby infected farm, and the animals are culled and the business is put at risk, or rumours stop buyers taking even healthy produce.",
+   "stop_rule_type": "multi",
    "max_depth": "D",
-   "note": "Single type. When one bird is confirmed infected, government rules generally require the whole flock on the premises to be culled. [Structure] A (wild birds bring the virus) → B1 (vehicles) / B2 (people) / B3 (wild animals and rodents) → C (birds are exposed and infected, converge) → D (culling and loss of the business). Place several early-detection shields at C.",
+   "note": "Multi type. When one bird is confirmed infected, government rules generally require the whole flock on the premises to be culled. STOP Rule: animal disease viruses in wild birds, wild animals and the environment, and outbreaks at nearby farms (cannot be controlled). [Structure] A1 (wild birds bring the virus to the area) → B1 (vehicles) / B2 (people) / B3 (wild animals and rodents) → C (birds are exposed and infected, converge) → D1 (culling and loss of the business: final threat). A2 (an outbreak at a nearby farm, with vehicles, people and equipment moving between farms) → B1 / B2, and A2 → B4 (buyers shun the farm's products because of rumours, even though its birds are not infected: final threat). The worst cases are D1 and B4; state '(via Gate D1)' or '(via Gate B4)'. Gate A2 stays empty: the farm cannot stop an outbreak at another farm; its vehicles and people are stopped at B1 and B2. Gate B4 stays empty: no scheme the farm can join pays for lost sales from rumours. Place several early-detection shields at C. Draw A2 when the worry names a nearby outbreak or another farm, A1 for wild birds, both if it names neither.",
    "key_shields": {
-    "Gate A: wild and migratory birds bring the virus to the area": [
+    "Gate A1: wild and migratory birds bring the virus to the area": [
      "[Deterrence][Organization] Closed poultry houses with bird-proof netting (mesh 1 cm or smaller) on every opening: Wild birds and their droppings cannot get into the houses, which breaks the chain to Gate C.",
      "[Deterrence][Organization] Removing standing water and feed spills around houses and fencing ponds: Wild birds are not drawn to the farm, which breaks the chain to Gate C."
     ],
+    "Gate A2: an outbreak at a nearby farm, with vehicles, people and equipment moving between farms": [],
     "Gate B1: vehicles bring the virus onto the farm": [
      "[Deterrence][Organization] Vehicle wash and disinfection station that every vehicle must pass: Tires and wheel arches are disinfected at the farm entrance, which breaks the chain to Gate C."
     ],
@@ -1626,19 +1647,38 @@
      "[Detection][Organization] Daily automated monitoring of mortality, feed and water intake and egg production: A sudden change triggers an alert so the farm can call the state or national veterinary authority quickly, which limits spread and breaks the chain to Gate D. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] Participation in official surveillance testing (US: National Poultry Improvement Plan avian influenza monitoring): Regular testing detects infection early, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate D: the flock is culled and the business is at risk": []
+    "Gate D1: the flock is culled and the business is at risk": []
    },
    "worst_case_shields": [
-    "[Recovery][Organization] Government compensation for culled animals (US: USDA APHIS indemnity; UK: APHA compensation for healthy birds culled; Australia: owner reimbursement under the Emergency Animal Disease Response Agreement): Payments for culled birds limit the financial loss.",
-    "[Recovery][Organization] Business interruption or livestock disease insurance where available: Lost income during restocking is covered within the policy.",
-    "(via Gate D) [Recovery][Organization] Passing a USDA APHIS biosecurity audit to keep eligibility for indemnity (US): Farms that pass the audit can receive indemnity for culled birds, which limits the financial loss."
+    "(via Gate D1) [Recovery][Organization] Government compensation for culled animals (US: USDA APHIS indemnity; UK: APHA compensation for healthy birds culled; Australia: owner reimbursement under the Emergency Animal Disease Response Agreement): Payments for culled birds limit the financial loss.",
+    "(via Gate D1) [Recovery][Organization] Business interruption or livestock disease insurance where available: Lost income during restocking is covered within the policy.",
+    "(via Gate D1) [Recovery][Organization] Passing a USDA APHIS biosecurity audit to keep eligibility for indemnity (US): Farms that pass the audit can receive indemnity for culled birds, which limits the financial loss."
    ],
-   "last_checked": "2026-12-16 21:00",
+   "last_checked": "2026-12-20 11:00",
    "structure": {
-    "stop_rule": "The existence of animal disease viruses in wild birds, wild animals and the environment (cannot be controlled)",
-    "threat_chain": "A → B1 / B2 / B3 → C → D",
-    "start_threat": "Wild birds bring the virus to the area"
-   }
+    "stop_rule": "Animal disease viruses in wild birds, wild animals and the environment, and outbreaks at nearby farms (cannot be controlled)",
+    "threat_chain": "A1 → B1 / B2 / B3 → C → D1; A2 → B1 / B2 / B4",
+    "start_threat": "The virus reaches the area or a nearby farm",
+    "gates_without_shields": {
+     "B4": "buyers shun the farm's products because of rumours, even though its birds are not infected"
+    },
+    "final_gates": [
+     "D1",
+     "B4"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Animal disease viruses carried by wild and migratory birds",
+     "A2": "Outbreaks at nearby farms"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ]
+   },
+   "entry_routes": [
+    "A1: wild and migratory birds bring the virus to the area → B1 / B2 / B3",
+    "A2: an outbreak at a nearby farm, with vehicles, people and equipment moving between farms → B1 / B2 / B4"
+   ]
   },
   "bear_damage": {
    "keywords": [
@@ -1654,6 +1694,7 @@
     "bears in our town",
     "bear damage to our farm"
    ],
+   "definition": "Bears come into a neighbourhood, farm or campsite, and someone is attacked and injured.",
    "stop_rule_type": "single",
    "max_depth": "C",
    "note": "Single type. Bears appearing near homes and sites is the STOP Rule (cannot be controlled). Mainly the US, Canada and Japan, where bears increasingly enter towns; the UK and Australia have no wild bears. [Subject] An individual or household, or an organization (a town, school, campsite, resort or farm); keep their shields apart. A (a route into the neighborhood forms) → B (bears approach homes and sites) → C (people are hurt).",
@@ -1690,6 +1731,7 @@
     "wave over the seawall",
     "Cascadia tsunami"
    ],
+   "definition": "A tsunami or other natural disaster strikes the coast or area, and residents are killed or injured or the household loses its home.",
    "stop_rule_type": "single",
    "max_depth": "C",
    "note": "Single type. A tsunami (from an earthquake, volcano or undersea landslide) is the only starting point. Parallel gates A1 (waves overtop seawalls) / A2 (water surges up rivers and channels) converge on B (water reaches homes) → C1 (residents are killed or injured: final threat) / C2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate C1)' or '(via Gate C2)'; insurance and public assistance belong to C2. A1 and A2 are parallel and must not list each other in next_threats. Shields for residents are things they can sign up for, install or buy; public works are not shields.",
@@ -1751,6 +1793,7 @@
     "hailstorm broke my roof",
     "hail damaged my house"
    ],
+   "definition": "A typhoon or windstorm damages the home or cuts the power for a long time, and people are injured or the household cannot live there.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "note": "Single type. A hurricane, cyclone or severe wind storm is the only starting point. A (the storm approaches and warnings are issued) → B (people are not yet safe when the wind arrives) → C1 (the wind damages the building) → D1 (debris or collapse injures people); B → C2 (the power is cut for a long time) → D2 (the home becomes dangerously cold, or a generator or heater used indoors poisons people with carbon monoxide). Shields are what residents can install, sign up for or buy. C1 → D3 (the household cannot live in the damaged home or afford to repair it). Worst cases: D3 (home insurance, public disaster assistance); injury or serious harm to health (via D1 and D2: personal accident insurance).",
@@ -1812,6 +1855,7 @@
     "evacuation order",
     "flood warning"
    ],
+   "definition": "Heavy rain floods the home or area, and people drown or are injured or the home is ruined.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (warnings do not reach residents) → B (residents cannot start evacuating) → C (the flood or landslide reaches the home) → D (people are trapped in flooded buildings) → E (people drown or are injured: final threat); C → D2 (the home is ruined and the household cannot afford to repair it: final threat). State '(via Gate E)' or '(via Gate D2)'; insurance and public assistance belong to D2. Situation: residents at home. Being stranded away from home is out of scope. For a slope above the home that may give way (a debris flow, a slope collapse or a landslide), use landslide.",
@@ -1871,6 +1915,7 @@
     "sediment disaster warning area",
     "landslide after an earthquake"
    ],
+   "definition": "The slope above or below a home gives way, and people in the home are killed or injured or the home is lost.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -1931,6 +1976,7 @@
     "earthquake preparedness",
     "utilities down after a quake"
    ],
+   "definition": "A strong earthquake shakes the home, things fall and utilities stop, and life after the quake is threatened or the home cannot be lived in.",
    "stop_rule_type": "single",
    "max_depth": "C",
    "note": "Single type. Ground shaking is the only starting point. A1 (buildings are damaged) / A2 (furniture and objects fall) / A3 (utilities stop). A1, A2 → B (people inside are hurt) → C. A3 → C (life after the quake is threatened: final threat). A1 → C2 (the damaged home cannot be lived in and the household cannot afford to repair it: final threat). State '(via Gate C)' or '(via Gate C2)'; insurance and public assistance belong to C2.",
@@ -1988,6 +2034,7 @@
     "soft-story building",
     "old house earthquake"
    ],
+   "definition": "A strong earthquake brings down a building with weak earthquake resistance, and people are trapped or the home is lost.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "note": "Single type. Ground shaking is the only starting point. A (a building with weak seismic resistance collapses) → B (people are trapped) → C1 (fire spreads to them) / C2 (rescue is too late) → D (the trapped people die or are left with lasting injury: final threat); A → B2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate D)' or '(via Gate B2)'; insurance and public assistance belong to B2.",
@@ -2040,6 +2087,7 @@
     "space heater tipped over",
     "fire spreading after quake"
    ],
+   "definition": "Fires break out after an earthquake, and people who cannot escape are killed or injured or the home burns.",
    "stop_rule_type": "single",
    "max_depth": "C",
    "note": "Single type. A fire caused by an earthquake is the starting point. A1 (gas leaks ignite) / A2 (electrical fires, including when power returns) / A3 (heaters tip over onto flammable items) converge on B (the fire spreads to the home and people) → C1 (people who cannot escape in time are killed or seriously injured: final threat) / C2 (the household loses its home and cannot afford to rebuild: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'.",
@@ -2097,6 +2145,7 @@
     "afraid of earthquakes",
     "prepare for an earthquake"
    ],
+   "definition": "A very large earthquake brings shaking, a tsunami and fires at once, and survivors' lives are threatened or homes are lost.",
    "stop_rule_type": "single",
    "max_depth": "B",
    "note": "Single type. A very large earthquake is the only starting point. Shaking (A1), tsunami (A2) and fire (A3) are parallel gates converging on B (disaster-related deaths and the collapse of daily life: final threat) and B2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate B)' or '(via Gate B2)'; insurance and public assistance belong to B2. Covers Cascadia, the San Andreas and other major quakes. Combines the main shields of earthquake_shaking, natural_disaster and earthquake_fire.",
@@ -2355,6 +2404,7 @@
     "car stuck in a snowstorm",
     "大雪 立ち往生 車"
    ],
+   "definition": "Trains stop or roads close in a storm, snow or disaster, and the person is stuck away from home without supplies or a safe way back.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "entry_routes": [
@@ -2455,6 +2505,7 @@
     "celebrity deepfake ad for diet pills",
     "AI video of a famous doctor promoting a supplement"
    ],
+   "definition": "A person buys from a fake online shop, the goods never arrive and the money or the card details are lost.",
    "stop_rule_type": "single",
    "max_depth": "C",
    "subject_type": "individual",
@@ -2508,6 +2559,7 @@
     "deepfake celebrity ad for a free trial",
     "doctor deepfake ad with a trial offer"
    ],
+   "definition": "A free trial or one-off purchase turns into a recurring subscription, and cancelling is made hard while charges keep coming.",
    "stop_rule_type": "single",
    "max_depth": "C",
    "subject_type": "individual",
@@ -2563,6 +2615,7 @@
     "hacked gaming account and my items are gone",
     "my AI chatbot account was hacked"
    ],
+   "definition": "An attacker signs in to the person's or organization's online account, locks them out, spends money or reads and leaks what is stored there.",
    "stop_rule_type": "multi",
    "max_depth": "E",
    "entry_routes": [
@@ -2717,6 +2770,7 @@
     "accessibility permission abused",
     "remote control of my smartphone by a fake app"
    ],
+   "definition": "Malware gets onto a computer or phone and steals passwords and money, spies on the person or uses the device to attack others.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -2824,6 +2878,7 @@
     "customers could see other customers' data",
     "our private GitHub repository was made public"
    ],
+   "definition": "Personal or confidential data held by an organization reaches people who should not have it, and the people in it are harmed and the organization faces penalties.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -2974,6 +3029,7 @@
     "an AI vendor still had our cloud keys",
     "a connected SaaS app was breached and our data was pulled"
    ],
+   "definition": "Attackers get into an organization through an IT vendor's connection, software or keys, and systems stop or personal data leaks.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "subject_type": "organization",
@@ -3075,6 +3131,7 @@
     "AI agent escaped its sandbox",
     "a single email made our Copilot leak data"
    ],
+   "definition": "An organization's AI agent or chatbot acts outside its task, through hidden instructions or its own errors, and causes serious harm in the organization's name.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "organization",
@@ -3186,6 +3243,7 @@
     "AI scam call",
     "deepfake video call"
    ],
+   "definition": "A call, video or voice message in a relative's or boss's cloned voice or face asks for urgent money, and the money is lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
    "subject_type": "individual",
@@ -3260,6 +3318,7 @@
     "rooftop solar fire",
     "home battery in the garage on fire"
    ],
+   "definition": "A fire starts in a home from cooking, heaters, wiring or batteries and spreads, and people are killed or injured or the home is lost.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -3372,6 +3431,7 @@
     "power bank caught fire in my car",
     "portable power station in the car"
    ],
+   "definition": "A car, electric vehicle or company vehicle catches fire, and people are hurt or the vehicle and operations are lost.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -3475,6 +3535,7 @@
     "our rental fleet was flooded",
     "typhoon flooded our car park"
    ],
+   "definition": "A car is caught in flood water, and the people inside are in danger or the vehicle is lost.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -3546,6 +3607,7 @@
     "backing into a child I could not see",
     "nervous about parking after years of not driving"
    ],
+   "definition": "A person is in a road collision as a driver, cyclist or pedestrian, and someone is killed or disabled or the household faces large claims.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -3689,6 +3751,7 @@
     "saddle stolen",
     "bike stolen from my garage"
    ],
+   "definition": "A bicycle or its parts are stolen, and the bike cannot be used or is never recovered.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -3768,6 +3831,7 @@
     "my father climbs on a stool to reach shelves",
     "my mother with dementia swallowed a detergent pod"
    ],
+   "definition": "An accident at home, such as drowning in the bath, a fall from a window or swallowing a button battery, harms a child or an older person.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -3897,6 +3961,7 @@
     "drugged drink while travelling",
     "woke up and my wallet was gone after a bar"
    ],
+   "definition": "A phone, wallet or bag is snatched, pickpocketed, lost or taken after a drink is spiked, and money is taken and accounts or data are lost.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -3992,6 +4057,7 @@
     "geopolitical risk to our supply chain",
     "a trade embargo stops our exports"
    ],
+   "definition": "A natural disaster damages an organization's buildings, equipment, stock or IT, and staff are hurt or the organization cannot recover.",
    "stop_rule_type": "multi",
    "max_depth": "E",
    "subject_type": "organization",
@@ -4193,6 +4259,7 @@
     "trailer tipped over in a gust",
     "high-sided vehicles in strong winds"
    ],
+   "definition": "A company vehicle crashes or overturns, and people are killed or injured and the organization is held liable.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -4276,6 +4343,7 @@
     "fire safety for our business",
     "school or hospital fire"
    ],
+   "definition": "A fire starts in an organization's building, and people are trapped or the building and stock burn and operations stop.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -4358,6 +4426,7 @@
     "BESS fire",
     "major industrial accident"
    ],
+   "definition": "A fire, explosion or toxic release breaks out of a plant or storage site, and workers and neighbours are killed or injured.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "both",
@@ -4455,6 +4524,7 @@
     "manual handling injuries",
     "staff burned by hot fryer oil"
    ],
+   "definition": "A worker, customer or visitor falls, is caught, struck, shocked or exposed at work, and is killed or disabled and the employer is held liable.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -4593,6 +4663,7 @@
     "medical device malfunction harmed a patient",
     "medicine ordered for the wrong patient"
    ],
+   "definition": "A patient or resident is harmed in a hospital, clinic, pharmacy or care home, by medication errors, falls or device failures, and the organization is held liable.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -4680,6 +4751,7 @@
     "outbreak at our hotel",
     "our factory's hygiene"
    ],
+   "definition": "An infectious disease or food poisoning spreads among staff, residents or customers, and people fall ill and operations stop.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -4751,6 +4823,7 @@
     "burglary at our store",
     "theft at our business"
    ],
+   "definition": "Goods, cash, equipment or materials are stolen from a shop, office, warehouse or site, and losses mount until the business cannot continue.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -4817,6 +4890,7 @@
     "IT outage",
     "system failure"
    ],
+   "definition": "An organization's website, app or IT systems go down, and customers cannot order, pay or be served and leave.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -4904,6 +4978,7 @@
     "an AI chatbot falsely says our company is a fraud",
     "Google AI Overview spreads false claims about me"
    ],
+   "definition": "False or hostile posts about a person or organization spread online, and their reputation, work or business is damaged for a long time.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -4976,6 +5051,7 @@
     "job abroad turned out to be a scam",
     "lured abroad for work"
    ],
+   "definition": "A fake job or side-job offer asks the person to pay fees or hand over ID and bank details, and the money is lost or their identity is misused.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -5049,6 +5125,7 @@
     "insider fraud at our company",
     "misappropriation of funds"
    ],
+   "definition": "Someone inside an organization diverts its money, losses grow unnoticed, and the organization cannot cover them.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -5104,6 +5181,7 @@
     "card payments stopped because the network is down",
     "backup line"
    ],
+   "definition": "Mobile phones or the internet stop working, and a person cannot call for help or an organization's operations stop.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -5156,6 +5234,7 @@
     "ash on our roof",
     "volcano near our factory"
    ],
+   "definition": "A volcano erupts and ash, rocks or gas reach homes or sites, and people are hurt or homes and operations are lost.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -5223,6 +5302,7 @@
     "power cut in the heat",
     "elderly parent alone in a heat wave"
    ],
+   "definition": "Extreme heat, cold or heavy snow makes a home or site unsafe, and people are harmed or operations stop.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -5299,6 +5379,7 @@
     "our site is in a wildfire area",
     "can't get home insurance because of wildfire"
    ],
+   "definition": "A wildfire reaches homes or sites, and people are trapped or homes and businesses are lost.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -5363,6 +5444,7 @@
     "charter flights we operate",
     "our small aircraft ran off the runway"
    ],
+   "definition": "A train, plane, ship or bus has an accident, and passengers or others are killed or injured.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -5430,6 +5512,7 @@
     "our business near a nuclear plant",
     "radiation in food or water"
    ],
+   "definition": "An accident at a nuclear facility spreads radioactive material, and people are exposed or cannot return home.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -5482,6 +5565,7 @@
     "a train carrying hazardous chemicals could derail near my house",
     "toxic fumes from a derailment near my home"
    ],
+   "definition": "A pollutant in the air, water or soil reaches people, and their health is harmed over time.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -5555,6 +5639,7 @@
     "secretly filmed on a train",
     "my daughter could be groped on the train"
    ],
+   "definition": "A sexual offence is committed against a person, and the harm lasts; an organization that should have kept people safe is held liable.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -5615,6 +5700,7 @@
     "our card terminal stopped working",
     "payroll delayed by a bank outage"
    ],
+   "definition": "Card payments, bank transfers or trading stop working, and a person or organization cannot pay or be paid and losses mount.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -5677,6 +5763,7 @@
     "our appliance has a defect that causes fires",
     "power bank caught fire"
    ],
+   "definition": "A defective product is still in use at home or sold by an organization, and someone is injured or a fire starts.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -5760,6 +5847,7 @@
     "abuse of airport ground staff",
     "angry passengers at the check-in counter"
    ],
+   "definition": "Staff are threatened or attacked by customers, patients or intruders, and are injured or services cannot be kept up.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "subject_type": "organization",
@@ -5827,6 +5915,7 @@
     "abusive supervisor",
     "excluded by colleagues"
    ],
+   "definition": "A person is harassed or bullied at work, it goes unchecked, and they lose health or income while the employer pays claims.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -5890,6 +5979,7 @@
     "children hurt while playing in the schoolyard",
     "swatting"
    ],
+   "definition": "A child is harmed or goes missing, or a threat is made, while in a school's, nursery's or club's care.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -5988,6 +6078,7 @@
     "my job may be automated",
     "AI is taking work from freelancers"
    ],
+   "definition": "A person's or household's income stops or falls sharply through layoff, closure, illness or lost clients, and they lose their home or fall into unmanageable debt.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -6050,6 +6141,7 @@
     "living costs worry",
     "running out of money each month"
    ],
+   "definition": "Prices, energy bills, rent or loan payments rise faster than income, and the household falls into arrears and debt.",
    "stop_rule_type": "multi",
    "max_depth": "E",
    "subject_type": "individual",
@@ -6112,6 +6204,7 @@
     "inflation hurting our company",
     "supplier price hikes"
    ],
+   "definition": "Costs rise faster than an organization's prices, margins disappear, and it cannot pay suppliers, wages or loans.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -6187,6 +6280,7 @@
     "paid another player for a game item and never got it",
     "in-game item trade scam"
    ],
+   "definition": "A fake landlord, buyer or seller on a rental site or second-hand marketplace gets the person to pay or send goods, and the money or goods are not recovered.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -6235,6 +6329,7 @@
     "automatic door accident",
     "mechanical parking accident"
    ],
+   "definition": "A lift, escalator, automatic door or other building equipment moves wrongly or traps someone, who is crushed or injured.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "subject_type": "organization",
@@ -6291,6 +6386,7 @@
     "my mother gets lost outside",
     "dementia person hit by a train"
    ],
+   "definition": "A family caring for a relative cannot keep up, or a relative with dementia goes missing, and the relative is hurt or the carer has to leave work.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -6348,6 +6444,7 @@
     "inactive account deleted",
     "Sign in with Google stopped working"
    ],
+   "definition": "A platform suspends, locks or deletes the person's main account, and their data and access to other services are lost.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -6407,6 +6504,7 @@
     "Galileo outage",
     "QZSS"
    ],
+   "definition": "Satellite positioning or timing is jammed, spoofed or lost, and vehicles, ships or systems that rely on it crash or stop.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -6479,6 +6577,7 @@
     "sexual deepfake of me is being shared",
     "fake explicit images of students at our school"
    ],
+   "definition": "Someone threatens to expose intimate images or private information unless the person pays, and the demands and harm continue.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -6555,6 +6654,7 @@
     "my home medical device needs power",
     "heat or cold during a blackout"
    ],
+   "definition": "A home loses power or water for hours or days, and heating, cooling, medical devices or hygiene fail and health is put at risk.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "individual",
@@ -6619,6 +6719,7 @@
     "a prediction market platform was hacked",
     "my funds are stuck on a prediction market that collapsed"
    ],
+   "definition": "A crypto exchange, wallet or brokerage holding the person's assets is hacked, fails or freezes withdrawals, and the savings are lost.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "individual",
@@ -6708,6 +6809,7 @@
     "an altered check cleared my account",
     "collection box theft"
    ],
+   "definition": "A check, card or checkbook is stolen from the mail and altered or used, and the money is not recovered.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -6773,6 +6875,7 @@
     "chasing losses",
     "borrowing money to keep trading"
    ],
+   "definition": "A person's losses from gambling, trading or other speculation grow beyond what they can afford, and their finances collapse.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -6832,6 +6935,7 @@
     "発信者情報開示 示談金",
     "ビットトレント 請求"
    ],
+   "definition": "A household internet connection is used to share copyrighted files, and the contract holder receives a settlement demand or is sued.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "individual",
@@ -6896,6 +7000,7 @@
     "your car warranty is expiring",
     "home warranty scam"
    ],
+   "definition": "A promised prize, loan, inheritance or refund requires a fee or bank and ID details first, and the money is lost or the identity is misused.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -6968,6 +7073,7 @@
     "kakuu seikyu",
     "fake demand for payment"
    ],
+   "definition": "A fake bill, fine or filing notice makes a person or organization believe they owe money, and they pay or hand over details to scammers.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -7044,6 +7150,7 @@
     "burst pipe in our office",
     "my ceiling is leaking from upstairs"
    ],
+   "definition": "Water escapes from pipes or appliances or comes in from above, and the home or premises is damaged or neighbours claim compensation.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "both",
@@ -7120,6 +7227,7 @@
     "legacy contact",
     "online accounts of someone who died"
    ],
+   "definition": "A person dies or becomes unable to manage their affairs, and nobody can get into their phone and accounts, so data and money are lost.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "subject_type": "individual",
@@ -7171,6 +7279,7 @@
     "studying abroad in a country with unrest",
     "natural disaster while travelling overseas"
    ],
+   "definition": "A person travelling, studying or working abroad is caught in unrest, crime or disaster, and is hurt, detained or killed.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "both",
@@ -7247,6 +7356,7 @@
     "DV",
     "my abusive ex might find my new address"
    ],
+   "definition": "A partner, ex-partner or family member abuses the person again and again, and the abuse grows until the person is seriously hurt.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -7302,6 +7412,7 @@
     "organized crime extorting our business",
     "money laundering through our company"
    ],
+   "definition": "An organization ends up dealing with or paying organized crime or a sanctioned party, and loses its bank accounts, customers and contracts.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -7361,6 +7472,7 @@
     "our domain was hijacked",
     "DNS hijacking"
    ],
+   "definition": "Attackers change an organization's website or online shop, visitors are sent to scams or have their cards stolen, and trust and customers are lost.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -7436,6 +7548,7 @@
     "skimming devices on our ATMs",
     "our card terminal was tampered with"
    ],
+   "definition": "A card's details and PIN are copied at a cash machine or payment terminal, and money is taken from the account.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "both",
@@ -7498,6 +7611,7 @@
     "synthetic identity fraud",
     "fake accounts opened at our bank"
    ],
+   "definition": "False claims for benefits, loans, refunds or new accounts enter an organization's systems, and money is paid to criminals.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -7557,6 +7671,7 @@
     "freelancer with a fake identity",
     "contractor working from a hidden location"
    ],
+   "definition": "A fraudulent worker with a stolen or AI-made identity is hired remotely, sends the pay to a sanctioned regime or steals the organization's data.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
@@ -7622,6 +7737,7 @@
     "AI assistant leaks my private data",
     "AI assistant with access to my calendar and files"
    ],
+   "definition": "Hidden instructions in mail, documents or web pages make a person's AI assistant act for an attacker, sending out private data or spending money.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -7685,6 +7801,7 @@
     "an extension for my AI coding tool stole my API keys",
     "fake AI app from an ad"
    ],
+   "definition": "A fake AI app, browser extension, code editor extension or MCP server is installed and steals keys, passwords and chats.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
@@ -7748,6 +7865,7 @@
     "AI agent installed a malicious npm package",
     "AI-invented dependency"
    ],
+   "definition": "An AI coding tool suggests a package that does not exist, attackers have published malware under that name, and installing it lets them into accounts and systems.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
@@ -7792,6 +7910,7 @@
     "deposit lost when the business failed",
     "airline went bust after I booked"
    ],
+   "definition": "A business paid in advance, such as a wedding venue, travel company, gym, school or builder, stops trading before it delivers, and the money is lost.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "individual",
@@ -7852,6 +7971,7 @@
     "house waiting to be sold stands empty",
     "nobody lives in the family home any more"
    ],
+   "definition": "A house nobody lives in, such as an inherited or second home, is set on fire, broken into, damaged or occupied by squatters.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
@@ -7918,6 +8038,7 @@
     "afraid my dog will never be found",
     "the dog got out through the gate"
    ],
+   "definition": "A pet dog or cat panics and bolts, slips out or is stolen, and is never found or is hurt while loose.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "individual",
@@ -7967,6 +8088,161 @@
     "(via Gate C2) [Recovery][Individual] Pet insurance with accident cover: vet treatment after the pet is hit or injured is paid for within the policy."
    ],
    "last_checked": "2026-12-20 10:00"
+  },
+  "rental_deposit_dispute": {
+   "keywords": [
+    "landlord won't return my deposit",
+    "deposit deductions when moving out",
+    "charged for cleaning and repairs when I moved out",
+    "end of tenancy deposit dispute",
+    "bond not returned",
+    "move-out restoration costs",
+    "charged for normal wear and tear",
+    "letting agent kept my deposit",
+    "bill for repairs after leaving a rented flat"
+   ],
+   "definition": "At move-out a landlord or letting agent withholds the deposit or bills cleaning and repairs beyond normal wear and tear, and the tenant pays what the landlord should bear.",
+   "stop_rule_type": "single",
+   "max_depth": "C",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: at move-out the landlord or letting agent claims cleaning and repair costs beyond normal wear and tear → B (the deposit is withheld or extra charges are billed: starting threat)"
+   ],
+   "note": "Single type. [Subject] A tenant renting a home. For a fake rental listing, use rental_marketplace_scam; for rent rises, use cost_of_living. STOP Rule: landlords and letting agents who charge tenants for cleaning and repairs beyond normal wear and tear at move-out (cannot be controlled). Never use 'not checking the flat' as the STOP Rule. A (the landlord or agent claims costs beyond normal wear and tear) → B (the deposit is withheld or extra charges are billed: starting threat) → C (the tenant pays for wear and tear that the landlord should bear: final threat). The worst case is C; state '(via Gate C)'. Taking photos at move-in and move-out and reading the contract carefully depend on the person and are not shields.",
+   "structure": {
+    "stop_rule": "Landlords and letting agents who charge tenants for cleaning and repairs beyond normal wear and tear at move-out (cannot be controlled)",
+    "start_threat": "The deposit is withheld or extra charges are billed",
+    "threat_chain": "A → B (starting threat) → C",
+    "gates_without_shields": {
+     "C": "the tenant pays for wear and tear that the landlord should bear"
+    },
+    "final_gates": [
+     "C"
+    ],
+    "if_happening_now": "Do not agree to the deductions or pay the bill yet. Ask for an itemised list with evidence, keep your contract, receipts and photos, and use the deposit scheme's free dispute service or your local consumer advice centre."
+   },
+   "key_shields": {
+    "Gate A: at move-out the landlord or letting agent claims cleaning and repair costs beyond normal wear and tear": [
+     "[Deterrence][Individual] The deposit held by a government-run or approved scheme instead of the landlord (England and Wales: a custodial tenancy deposit protection scheme; New South Wales: Rental Bonds Online run by NSW Fair Trading, and state bond authorities elsewhere in Australia): the landlord cannot take money from the deposit without the tenant's agreement or a decision, which breaks the chain to Gate B."
+    ],
+    "Gate B: the deposit is withheld or extra charges are billed (starting threat)": [
+     "[Recovery][Individual] An independent decision on deposit deductions (England and Wales: the free dispute resolution service of the tenancy deposit scheme; New South Wales: the NSW Civil and Administrative Tribunal; Japan: small claims court for up to 600,000 yen, where the Civil Code since April 2020 leaves normal wear and tear to the landlord): deductions beyond the tenant's share are refused and the money is returned, which breaks the chain to Gate C."
+    ]
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-20 11:00"
+  },
+  "telecom_mis_selling": {
+   "keywords": [
+    "a call said my internet bill would be cheaper",
+    "talked into a new broadband contract on the phone",
+    "fibre contract sold by phone",
+    "mobile phone contract I did not want",
+    "salesperson at the door switched my internet provider",
+    "can't cancel a phone contract without a fee",
+    "early termination fee for a contract I was pushed into",
+    "telemarketing for phone and internet plans"
+   ],
+   "definition": "A sales call or a salesperson at the door talks the person into a phone or internet contract, and they pay more and are tied in by cancellation fees.",
+   "stop_rule_type": "multi",
+   "max_depth": "C",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a telemarketer calls and says the person's phone or internet bill will be cheaper → B (the person agrees to a phone or internet contract they did not seek: starting threat)",
+    "A2: a salesperson at the door pushes a new phone or internet contract → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household. For a caller who is a criminal posing as a company, use phone_scam; for rogue traders selling repairs at the door, use doorstep_scam; for a subscription that is hard to cancel, use subscription_trap. STOP Rule: telemarketers and door-to-door salespeople who push phone and internet contracts with misleading promises of lower bills (cannot be controlled). Never use 'agreeing too quickly' as the STOP Rule. A1 (a sales call) and A2 (a salesperson at the door) converge on B (the person agrees to a phone or internet contract they did not seek: starting threat) → C (the person pays more than before and is tied in by cancellation fees: final threat). The worst case is C; state '(via Gate C)'. Gate A2 stays empty: nothing set up in advance stops a salesperson from calling at the door. Saying no and checking the terms depend on the person and are not shields. Draw A1 for calls, A2 for the door, both if the worry names neither.",
+   "structure": {
+    "stop_rule": "Telemarketers and door-to-door salespeople who push phone and internet contracts with misleading promises of lower bills (cannot be controlled)",
+    "start_threat": "The person agrees to a phone or internet contract they did not seek",
+    "threat_chain": "A1 / A2 → B (starting threat) → C",
+    "gates_without_shields": {
+     "C": "the person pays more than before and is tied in by cancellation fees"
+    },
+    "final_gates": [
+     "C"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Telemarketers who push phone and internet contracts with misleading promises of lower bills",
+     "A2": "Door-to-door salespeople who push phone and internet contracts"
+    },
+    "default_starts": [
+     "A1"
+    ],
+    "if_happening_now": "Cancel in writing within the cooling-off period (Japan: within 8 days of receiving the contract document; UK: 14 days; Australia: 10 business days), keep the contract papers, and ask your local consumer advice centre for help."
+   },
+   "key_shields": {
+    "Gate A1: a telemarketer calls and says the person's phone or internet bill will be cheaper": [
+     "[Deterrence][Individual] The phone number registered on the national do-not-call list (US: National Do Not Call Registry; UK: Telephone Preference Service; Australia: Do Not Call Register): telemarketers may not call the number, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a salesperson at the door pushes a new phone or internet contract": [],
+    "Gate B: the person agrees to a phone or internet contract they did not seek (starting threat)": [
+     "[Recovery][Individual] The legal right to cancel a phone or internet contract made by phone or at the door (Japan: initial contract cancellation under the Telecommunications Business Act, within 8 days of receiving the contract document; UK: 14 days under the Consumer Contracts Regulations; Australia: 10 business days for unsolicited consumer agreements): the contract ends without the provider's consent and without a cancellation fee, though work and service already used are paid for in Japan, which breaks the chain to Gate C."
+    ]
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-20 11:00"
+  },
+  "debt_spiral": {
+   "keywords": [
+    "I can't repay my loans",
+    "my debts keep growing",
+    "borrowing to repay other loans",
+    "consumer loans and credit cards maxed out",
+    "loan shark",
+    "illegal lender is threatening me",
+    "yamikin",
+    "payday loan debt",
+    "buy now pay later debt piling up",
+    "I keep borrowing because of gambling"
+   ],
+   "definition": "Easy credit or an illegal lender leaves a person owing more than they can repay, and the debt grows until they lose their home or are threatened.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: lenders make credit easy to get (cards, consumer loans, buy now pay later), and borrowing grows → B (the person owes more than they can repay: starting threat)",
+    "A2: illegal lenders (loan sharks) lend to people turned down elsewhere → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household. For income that stops, use job_loss; for rising prices and bills, use cost_of_living; for an advance-fee loan offer that is a scam, use advance_fee_scam. This gives no financial advice on products: it names public schemes and kinds of help only. STOP Rule: lenders who make credit easy to get, and illegal lenders who prey on people turned down elsewhere (cannot be controlled). Never use 'spending too much' as the STOP Rule. A1 (easy credit) and A2 (illegal lenders) converge on B (the person owes more than they can repay: starting threat) → C1 (repayments fall behind and the debt keeps growing with interest and charges) → D1 (the home is lost or debts become unmanageable: personal bankruptcy: final threat); B → C2 (an illegal lender threatens the person or their family to collect: final threat). C2 is drawn only for A2. The worst cases are D1 and C2; state '(via Gate D1)' or '(via Gate C2)'. Gate A2 stays empty: checking that a lender is registered depends on the person. A pause on interest and enforcement alone (England and Wales: Breathing Space) is not a shield: it ends after 60 days and the debt can grow again. Gate C2 stays empty: reporting to the police is not a shield. Budgeting and willpower depend on the person and are not shields. Draw A2 when the worry names an illegal lender, A1 otherwise.",
+   "structure": {
+    "stop_rule": "Lenders who make credit easy to get, and illegal lenders who prey on people turned down elsewhere (cannot be controlled)",
+    "start_threat": "The person owes more than they can repay",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2",
+    "gates_without_shields": {
+     "D1": "the home is lost or debts become unmanageable: personal bankruptcy",
+     "C2": "an illegal lender threatens the person or their family to collect"
+    },
+    "final_gates": [
+     "D1",
+     "C2"
+    ],
+    "gates_only_for": {
+     "C2": [
+      "A2"
+     ]
+    },
+    "stop_rule_by_entry": {
+     "A1": "Lenders who make credit easy to get",
+     "A2": "Illegal lenders who prey on people turned down elsewhere"
+    },
+    "default_starts": [
+     "A1"
+    ],
+    "if_happening_now": "Stop borrowing to repay other loans and contact a free debt advice service (Japan: the Japan Legal Support Center (Houterasu); UK: a free debt advice service such as StepChange or National Debtline; US: a nonprofit credit counselor). If an illegal lender threatens you or your family, call the police."
+   },
+   "key_shields": {
+    "Gate A1: lenders make credit easy to get (cards, consumer loans, buy now pay later), and borrowing grows": [
+     "[Deterrence][Individual] Self-registration not to be lent to (Japan: the lending self-restriction system of the Japan Financial Services Association and the Japanese Bankers Association, registered with the three credit bureaus for up to five years and not withdrawable for the first three months): lenders who check the credit bureaus see the request and decline new loans, which breaks the chain to Gate B."
+    ],
+    "Gate A2: illegal lenders (loan sharks) lend to people turned down elsewhere": [],
+    "Gate B: the person owes more than they can repay (starting threat)": [],
+    "Gate C1: repayments fall behind and the debt keeps growing with interest and charges": [
+     "[Recovery][Individual] Free debt advice and a formal debt solution (Japan: the Japan Legal Support Center (Houterasu) and debt consolidation; US: nonprofit credit counseling and debt management plans; UK: free debt advice services, debt management plans and debt relief orders): the debts are restructured under the law into payments the person can afford, which breaks the chain to Gate D1."
+    ]
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-20 11:00"
   }
  }
 }

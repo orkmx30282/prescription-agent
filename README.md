@@ -35,7 +35,7 @@ catalogue. The page shows that such a prescription is not checked against the kn
 
 | Action | Effect | Wraps |
 | --- | --- | --- |
-| `list_categories` | read | `PrescriptionRules.listCategories` (js/rules.js): each worry's keywords, the threat it starts with and the final threats it ends in |
+| `list_categories` | read | `PrescriptionRules.listCategories` (js/rules.js): each worry's keywords and its one-sentence definition (who is at risk, what happens, what is lost) |
 | `get_category` | read | `PrescriptionRules.getCategory` |
 | `get_axioms` | read | `PrescriptionRules.getAxioms` |
 | `get_shield_catalogue` | read | `PrescriptionRules.getCatalogue`: the general shields for a worry outside the knowledge base |

@@ -77,18 +77,14 @@ export class PrescriptionRules {
       // Only what is needed to pick a category: get_category returns each starting point in full
       // with the gate it leads to. The runtime refuses any action result over 65,536 characters,
       // so the list keeps each starting point up to its arrow and leaves out the check date.
-      // A worry is told apart by what happens and what is lost, not by a word it shares with the
-      // cause, so each entry says what it starts with and what it ends in. compare_worries gives
-      // the starting points in full.
-      categories: Object.entries(KB.categories).map(([id, data]) => {
-        const harms = PrescriptionRules.harms(id, PrescriptionRules.mainAudience(id));
-        return {
-          id: id,
-          keywords: PrescriptionRules.shortKeywords(data.keywords || []),
-          starts_with: harms.filter((harm) => harm.kind === "starting threat").map((harm) => harm.threat).join("; ") || data.structure?.start_threat || "",
-          ends_in: harms.filter((harm) => harm.kind === "final threat").map((harm) => harm.threat),
-        };
-      }),
+      // A worry is told apart by what happens to whom and what is lost, not by a word it shares with
+      // the cause, so each entry gives the knowledge base's one-sentence definition. compare_worries
+      // gives the starting points and every threat in full.
+      categories: Object.entries(KB.categories).map(([id, data]) => ({
+        id: id,
+        keywords: PrescriptionRules.shortKeywords(data.keywords || []),
+        definition: data.definition || "",
+      })),
     };
   }
 
