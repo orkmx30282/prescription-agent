@@ -4747,6 +4747,75 @@
      "*"
     ]
    }
+  },
+  {
+   "id": "child-online-1",
+   "audience": "individual",
+   "input": "A man my 12-year-old daughter met in an online game keeps asking her to send photos of herself. I worry he will pressure her into sending sexual images.",
+   "expect": [
+    "child_safety"
+   ],
+   "case_ja": "オンラインゲームで知り合った男が娘に写真を送らせようとしている（会わずに被害：関門 C2）",
+   "entries": {
+    "child_safety": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "overseas-unrest-1",
+   "audience": "individual",
+   "input": "My son is studying abroad in a country where protests have turned violent near his campus. I worry he will be caught in the violence or detained.",
+   "expect": [
+    "overseas_crisis"
+   ],
+   "case_ja": "留学先で大学近くの抗議が暴力化（出国の可否と関係なく被害：関門 C2）",
+   "entries": {
+    "overseas_crisis": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "mule-account-1",
+   "audience": "individual",
+   "input": "My 19-year-old son let a friend of a friend use his bank account to receive some payments for cash. I worry his account will be closed and he will be arrested.",
+   "expect": [
+    "money_mule"
+   ],
+   "case_ja": "口座を貸しただけで口座凍結・逮捕の心配（脅されずに至る：関門 D2）"
+  },
+  {
+   "id": "bullying-ignore-1",
+   "audience": "individual",
+   "input": "My daughter's classmates ignore her and laugh at her every day, and now she refuses to go to school.",
+   "expect": [
+    "bullying"
+   ],
+   "case_ja": "無視と嘲笑が毎日続き不登校に（暴力や犯罪を経ない：関門 D2）"
+  },
+  {
+   "id": "bec-lookalike-1",
+   "audience": "organization",
+   "input": "We received an invoice email from a domain that looks almost the same as our supplier's, asking us to pay to new bank details. We worry we will pay criminals.",
+   "expect": [
+    "bec_fraud"
+   ],
+   "case_ja": "取引先に似せたドメインからの口座変更依頼（乗っ取りなし：関門 B2）"
+  },
+  {
+   "id": "vendor-leak-1",
+   "audience": "organization",
+   "input": "Our system vendor left a test firewall rule open and attackers took our customer account data. We worry it will happen again and our customers' data will be misused.",
+   "expect": [
+    "it_vendor_risk"
+   ],
+   "case_ja": "業者がテスト設定のファイアウォールを残し顧客データ流出（関門 D3）",
+   "entries": {
+    "it_vendor_risk": [
+     "A2"
+    ]
+   }
   }
  ]
 }

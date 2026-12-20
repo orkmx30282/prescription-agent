@@ -1234,11 +1234,11 @@ test("each bec_fraud shield is shown under the gate whose threat it keeps from h
     const shield = built.map.threats.flatMap((gate) => gate.shields || []).find((item) => item.name.startsWith(name));
     return /breaks the chain to (Gate [A-Z][0-9]*)/.exec(shield.summary)[1];
   };
-  assert.equal(shownUnder("FIDO2"), "Gate B");
+  assert.equal(shownUnder("FIDO2"), "Gate B1");
   assert.equal(shownUnder("SPF + DKIM + DMARC"), "Gate C");
   assert.equal(shownUnder("Dual approval"), "Gate D");
   assert.equal(shownUnder("AI email analysis"), "Gate E");
-  assert.equal(shownUnder("Approved-communication-tools"), "Gate F");
+  assert.equal(shownUnder("Approved-communication-tools"), "Gate F1");
   assert.equal(shownUnder("Payee verification"), "Gate H");
   // A draft shield that names a gate coming straight from the root cause is refused with that reason.
   const start = MapFixtures.asUnregistered(MapFixtures.phoneScam());
