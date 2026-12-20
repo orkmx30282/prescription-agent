@@ -4899,6 +4899,24 @@
     "subscription_trap"
    ],
    "case_ja": "teiki-rash-ja の英語版"
+  },
+  {
+   "id": "teiki-shampoo-ja",
+   "audience": "individual",
+   "input": "ＳＮＳ広告に白髪染シャンプーが掲載されておりお試しで購入したが定期購入契約だった。解約申請すると違約金請求された",
+   "expect": [
+    "subscription_trap"
+   ],
+   "case_ja": "2026-12-20 大宮さんの実地テスト:お試しのつもりが定期購入、解約で違約金"
+  },
+  {
+   "id": "teiki-supplement-ja",
+   "audience": "individual",
+   "input": "ＳＮＳで初回５００円の広告を見てダイエットサプリを注文したが体に合わない。解約の電話は繋がらず、メールもしたが返答がない",
+   "expect": [
+    "subscription_trap"
+   ],
+   "case_ja": "2026-12-20 大宮さんの実地テスト:解約の電話がつながらずメールにも返答がない(体に合わないの語を含む)"
   }
  ]
 }
