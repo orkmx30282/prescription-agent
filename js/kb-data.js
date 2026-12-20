@@ -2429,7 +2429,7 @@ export const KB = {
      "D": "charges pile up until savings are drained or the card bill cannot be paid: personal bankruptcy"
     },
     "if_happening_now": {
-     "individual": "Cancel on the seller's own page or by email and keep a screenshot of each step. Ask your card issuer to stop the recurring payment and to dispute any charge you did not agree to. If charges keep coming, ask for a new card number."
+     "individual": "Cancel on the seller's own page or by email, and keep a screenshot of each step and a record of every call and email, even those that go unanswered. Ask your card issuer to stop the recurring payment and to dispute any charge you did not agree to. If charges keep coming, ask for a new card number. In Japan, call the consumer hotline 188 for help."
     }
    },
    "key_shields": {

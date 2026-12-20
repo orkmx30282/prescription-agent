@@ -2,6 +2,10 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (subscription_trap: from the author's field tests)
+
+- subscription_trap: "If it is happening now" also says to keep a record of every call and email, even unanswered ones, and, in Japan, to call the consumer hotline 188. From two field tests on the live site (a trial shampoo that turned out to be a subscription with a cancellation penalty; a diet supplement whose seller answered neither calls nor emails), added as test worries teiki-shampoo-ja and teiki-supplement-ja.
+
 ## 2026-12-20 (subscription_trap: from a Gemini review)
 
 - subscription_trap: the chain now runs to what the person protects, their savings: C (cancellation is obstructed and charges keep coming) → new final D (charges pile up until savings are drained or the card bill cannot be paid: personal bankruptcy). C is no longer final.
