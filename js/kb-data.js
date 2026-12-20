@@ -2417,31 +2417,38 @@ export const KB = {
    "entry_routes": [
     "A: dishonest sellers run ads for free or heavily discounted trials on social media or the web → B (the person signs up without realising it is a recurring subscription)"
    ],
-   "note": "Single type. STOP Rule: dishonest online sellers lure people with 'free trial' or 'just pay postage' offers into recurring payments and make cancelling difficult (cannot be controlled). A (dishonest sellers run the ads) → B (signs up without realising it is a subscription: starting threat) → C (cancellation is obstructed and charges keep coming). The final threat is C. Card alerts work after a charge, so they go at C. New laws are not yet in force and are not shields: the UK subscription contracts regime under the Digital Markets, Competition and Consumers Act 2024 is expected from January 2027; Australia's unfair trading practices law starts on 1 July 2027; the US FTC 'click-to-cancel' rule was vacated by a federal appeals court in July 2025. 'Read the terms first' depends on attention and is not a shield. Complaining to a consumer body is not a shield. Gate A includes ads that use deepfake videos of celebrities or doctors to make the trial offer look trustworthy.",
+   "note": "Single type. STOP Rule: dishonest online sellers lure people with 'free trial' or 'just pay postage' offers into recurring payments and make cancelling difficult (cannot be controlled). A (dishonest sellers run the ads) → B (signs up without realising it is a subscription: starting threat) → C (cancellation is obstructed and charges keep coming) → D (charges pile up until savings are drained or the card bill cannot be paid: personal bankruptcy). The final threat is D. Card alerts work after a charge, so they go at D; a low card limit caps what can be taken, so it goes at D. New laws are not yet in force and are not shields: the UK subscription contracts regime under the Digital Markets, Competition and Consumers Act 2024 is expected from January 2027; Australia's unfair trading practices law starts on 1 July 2027; the US FTC 'click-to-cancel' rule was vacated by a federal appeals court in July 2025. 'Read the terms first' depends on attention and is not a shield. Complaining to a consumer body is not a shield. Gate A includes ads that use deepfake videos of celebrities or doctors to make the trial offer look trustworthy.",
    "structure": {
     "stop_rule": "Dishonest online sellers lure people into recurring payments with 'free trial' offers and make cancelling difficult (cannot be controlled)",
     "start_threat": "The person signs up without realising it is a recurring subscription",
-    "threat_chain": "A → B (starting threat) → C",
+    "threat_chain": "A → B (starting threat) → C → D",
     "final_gates": [
-     "C"
-    ]
+     "D"
+    ],
+    "gates_without_shields": {
+     "D": "charges pile up until savings are drained or the card bill cannot be paid: personal bankruptcy"
+    },
+    "if_happening_now": {
+     "individual": "Cancel on the seller's own page or by email and keep a screenshot of each step. Ask your card issuer to stop the recurring payment and to dispute any charge you did not agree to. If charges keep coming, ask for a new card number."
+    }
    },
    "key_shields": {
     "Gate A: dishonest sellers run ads for free or heavily discounted trials on social media or the web": [
      "[Deterrence][Individual] Limiting personalized ads in social-media settings and using ad blocking: Fewer targeted trial offers are shown, so the trap ad is less likely to reach you, which breaks the chain to Gate B."
     ],
     "Gate B: the person signs up without realising it is a recurring subscription": [
-     "[Deterrence][Individual] Single-use or limited virtual card for trials (US: e.g. Privacy.com single-use or merchant-locked cards with a spend limit; UK and Australia: e.g. Revolut single-use virtual cards): The card given for the trial closes after the first payment or refuses anything over its limit, so later recurring charges are declined, which breaks the chain to Gate C.",
-     "[Defense][Individual] Lower card spending limit set in the banking app: A low limit caps how much can be taken before the charges are noticed, which keeps the loss small at Gate C. Limit: charges under the limit still go through."
+     "[Deterrence][Individual] Single-use or limited virtual card for trials (US: e.g. Privacy.com single-use or merchant-locked cards with a spend limit; UK and Australia: e.g. Revolut single-use virtual cards): The card given for the trial closes after the first payment or refuses anything over its limit, so later recurring charges are declined, which breaks the chain to Gate C."
     ],
     "Gate C: cancellation is obstructed and charges keep coming": [
-     "[Detection][Individual] Instant card transaction alerts: The second charge triggers an alert at once, so the payment can be stopped through the card issuer before charges pile up. Limit: it comes after a charge has been made. The final decision and action rest with whoever receives the alert."
+     "[Defense][Individual] Lower card spending limit set in the banking app: A low limit caps how much can be taken, so the charges cannot drain the savings or run up a bill that cannot be paid, which breaks the chain to Gate D. Limit: charges under the limit still go through.",
+     "[Detection][Individual] Instant card transaction alerts: The second charge triggers an alert at once, so the payment can be stopped through the card issuer before charges pile up, which breaks the chain to Gate D. Limit: it comes after a charge has been made. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
-    "(via Gate C) [Recovery][Individual] Stopping a recurring card payment through your card issuer (UK: continuous payment authority): Once you ask, the card issuer must stop the payments even if you have not contacted the business, as long as you ask by the end of the business day before the next payment.",
-    "(via Gate C) [Recovery][Individual] Disputing charges you did not agree to with your credit card issuer (US: Fair Credit Billing Act): Billing errors, including charges not authorized as agreed, can be disputed in writing within 60 days of the statement.",
-    "(via Gate C) [Recovery][Individual] Cancelling a direct debit through your bank and chargebacks for card payments (Australia: the Banking Code of Practice, and the Customer Owned Banking Code of Practice for credit unions and mutual banks): Banks that follow these codes must promptly process a request to cancel a direct debit, and the card issuer can be asked to dispute card charges."
+    "(via Gate D) [Recovery][Individual] Stopping a recurring card payment through your card issuer (UK: continuous payment authority): Once you ask, the card issuer must stop the payments even if you have not contacted the business, as long as you ask by the end of the business day before the next payment.",
+    "(via Gate D) [Recovery][Individual] Disputing charges you did not agree to with your credit card issuer (US: Fair Credit Billing Act): Billing errors, including charges not authorized as agreed, can be disputed in writing within 60 days of the statement.",
+    "(via Gate D) [Recovery][Individual] Cancelling a direct debit through your bank and chargebacks for card payments (Australia: the Banking Code of Practice, and the Customer Owned Banking Code of Practice for credit unions and mutual banks): Banks that follow these codes must promptly process a request to cancel a direct debit, and the card issuer can be asked to dispute card charges.",
+    "(via Gate D) [Recovery][Individual] Cancelling an online order under the Specified Commercial Transactions Act (Japan: Article 15-4, in force since June 2022): If the seller's final confirmation screen did not clearly show that the order is a recurring subscription, with its number of deliveries, total price and how to cancel, and you ordered because of that, you can cancel the order."
    ],
    "last_checked": "2026-12-16 20:30"
   },

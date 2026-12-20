@@ -2,6 +2,14 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (subscription_trap: from a Gemini review)
+
+- subscription_trap: the chain now runs to what the person protects, their savings: C (cancellation is obstructed and charges keep coming) → new final D (charges pile up until savings are drained or the card bill cannot be paid: personal bankruptcy). C is no longer final.
+- The lower card spending limit is now a shield at Gate D: it caps what can be taken, which breaks the chain to Gate D (it used to say only that it keeps the loss small). Instant card transaction alerts are at Gate D too. The single-use or limited virtual card stays at Gate C.
+- The worst-case remedies are now via Gate D, and Japan's right to cancel an online order under the Specified Commercial Transactions Act (Article 15-4) is added.
+- "If it is happening now" for individuals: cancel on the seller's page or by email and keep screenshots; ask the card issuer to stop the recurring payment and dispute charges not agreed to; ask for a new card number if charges continue.
+- The note's source check stays "correct": only its chain sentence changed.
+
 ## 2026-12-20 (product_recall: from a Gemini review)
 
 - product_recall: "If it is happening now" for individuals: stop using a recalled product, or one that overheats, swells, smokes or smells of burning; unplug it or take out the battery, keep it away from anything that burns, and contact the maker or the seller. Organizations get none.
