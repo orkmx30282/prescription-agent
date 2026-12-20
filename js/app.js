@@ -37,6 +37,7 @@ export class App {
     this.choice = null;
     this.askStart = true;
     this.askedStart = "";
+    this.askedAll = "";
     this.choiceShown = "";
     this.choiceBoxes = new Map();
     this.browsing = "";
@@ -50,6 +51,16 @@ export class App {
    * Readable names for the knowledge base's categories.
    */
   static NAMES = {
+    fake_remote_hire: "Fake remote worker (stolen or AI-made identity)",
+    ai_agent_hijack: "AI assistant hijacked by hidden instructions",
+    fake_ai_tool: "Fake AI app, extension or MCP server",
+    slopsquatting: "Malware under package names AI invents (slopsquatting)",
+    prepaid_supplier_failure: "Business you paid in advance goes bust",
+    vacant_house: "Empty house (arson, break-in, squatters)",
+    lost_pet: "Lost or stolen pet",
+    rental_deposit_dispute: "Rental deposit kept at move-out",
+    telecom_mis_selling: "Phone or internet contract pushed by a salesperson",
+    debt_spiral: "Debts you cannot repay, or a loan shark",
     phishing: "Phishing email",
     smishing: "Scam text message (smishing)",
     impersonation_combined: "Callback scam (email or text, then a call)",
@@ -244,7 +255,17 @@ export class App {
     const asked = this.askedStart.split(" ").filter((id) => id === choice?.category).length;
     if (this.askStart && points.length > 1 && (!named || broken) && asked < 2) {
       this.askedStart += ` ${choice.category}`;
-      return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}. Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
+      const harmIds = PrescriptionRules.harms(choice?.category, choice?.audience).map((harm) => harm.id);
+      const misplaced = sent.filter((item) => harmIds.includes(String(item).replace(/^Gate\s+/i, "").toUpperCase()));
+      const note = misplaced.length ? ` ${misplaced.join(", ")} is a harm, not a starting point: put the feared one in feared_harm.` : "";
+      return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}.${note} Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
+    }
+    // ["all"] draws every cause, so a worry that names one cause ("the summer heat") would also get
+    // the others. Show the causes once and let the agent confirm; a second ["all"] is drawn.
+    const allSent = sent.length > 0 && sent.every((item) => /^all$/i.test(item));
+    if (checkFit && this.askStart && allSent && points.length > 1 && asked === 0 && !this.askedAll.split(" ").includes(choice.category)) {
+      this.askedAll += ` ${choice.category}`;
+      return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Send ["all"] again only if they name none of them.` };
     }
     // A pet's worry drawn from a people's category gives a child's window or a bath for a cat.
     if (PrescriptionRules.animalOnly(choice)) {
@@ -253,9 +274,13 @@ export class App {
     // A worry is chosen for what the visitor fears, not for a word it shares with the cause: the
     // agent names the gate whose threat that is, and a worry without such a gate does not fit.
     const harms = PrescriptionRules.harms(choice?.category, choice?.audience);
-    const feared = /\b[A-Z][0-9]*\b/.exec(String(choice?.feared_harm || "").replace(/^Gate\s+/i, ""))?.[0];
+    const feared = /\b[A-Za-z][0-9]*\b/.exec(String(choice?.feared_harm || "").replace(/^\s*Gate\s+/i, ""))?.[0]?.toUpperCase();
     if (checkFit && harms.length && !harms.some((harm) => harm.id === feared)) {
-      return { ok: false, reason: `Nothing is drawn yet: feared_harm must name the gate of ${choice.category} whose threat is what the visitor fears: ${harms.map((harm) => `${harm.id} (${harm.kind}: ${harm.threat.slice(0, 110)})`).join("; ")}. If none of these is what the visitor fears, ${choice.category} is not the visitor's worry: compare others, or draw it as unregistered.` };
+      // Smaller models sometimes swap the two fields: a starting point in feared_harm, a harm in
+      // starting_points. Say so, so that the next call is right.
+      const entry = PrescriptionRules.startingPoints(choice?.category, choice?.audience).some((point) => point.id === feared);
+      const swapped = entry ? ` ${feared} is a starting point: put it in starting_points, not in feared_harm.` : "";
+      return { ok: false, reason: `Nothing is drawn yet: feared_harm must name the gate of ${choice.category} whose threat is what the visitor fears: ${harms.map((harm) => `${harm.id} (${harm.kind}: ${harm.threat.slice(0, 110)})`).join("; ")}.${swapped} If none of these is what the visitor fears, ${choice.category} is not the visitor's worry: compare others, or draw it as unregistered.` };
     }
     const built = PrescriptionRules.assemble(choice);
     if (!built.ok) {
@@ -351,6 +376,7 @@ export class App {
   draw(map) {
     this.refused = 0;
     this.askedStart = "";
+    this.askedAll = "";
     this.prescription = map;
     this.version += 1;
     this.renderMap();

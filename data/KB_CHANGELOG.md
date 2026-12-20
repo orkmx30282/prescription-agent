@@ -2,6 +2,15 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (complaint statistics, three new categories, definitions)
+
+- Checked the top categories of complaint and fraud-report statistics (FTC Consumer Sentinel 2025, PIO-NET 2025, UK) against the knowledge base (data/coverage/complaint_stats.csv). Four of PIO-NET's top ten were not covered; three new categories now cover them:
+  - rental_deposit_dispute (individual): at move-out the deposit is withheld or repairs beyond normal wear and tear are billed. Shields: the deposit held by a government-run or approved scheme (England and Wales TDP; NSW Rental Bonds Online); an independent decision on deductions (TDP dispute service; NCAT; Japan's small claims court).
+  - telecom_mis_selling (individual): a sales call or a salesperson at the door talks the person into a phone or internet contract. Shields: national do-not-call lists (US, UK TPS, Australia); the legal right to cancel (Japan's initial contract cancellation, 8 days; UK 14 days; Australia 10 business days). A2 (the door) stays empty.
+  - debt_spiral (individual): easy credit or an illegal lender leaves a person owing more than they can repay. Shields: Japan's lending self-restriction system (self-registration with the three credit bureaus) at A1; free debt advice and a formal debt solution at C1. England's Breathing Space alone is not a shield: it ends after 60 days and the debt can grow again.
+- animal_disease: a second starting point, A2 (an outbreak at a nearby farm, with vehicles, people and equipment moving between farms → B1 / B2), and a new final threat B4 (buyers shun the farm's products because of rumours, even though its birds are not infected), which stays empty. Gate A became A1 and Gate D became D1; the worst-case shields are for D1.
+- Every category now has a one-sentence definition (who is at risk, what happens, what is lost). list_categories gives each worry its keywords and definition (55,006 characters for 104 worries).
+
 ## 2026-12-20 (six new categories)
 
 - New categories for worries the knowledge base did not have, found when real worries were drawn in the wrong category or failed:

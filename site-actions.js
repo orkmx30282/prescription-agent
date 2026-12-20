@@ -33,7 +33,7 @@ class SiteActions {
   static listCategoriesAction() {
     return {
       name: "list_categories",
-      description: "List the worries in the knowledge base: each category id with its keywords, the threat it starts with (starts_with) and the final threats it ends in (ends_in). Call it first for every new worry, to pick the two or three whose threats are what the visitor fears, or to see that none does.",
+      description: "List the worries in the knowledge base: each category id with its keywords and a one-sentence definition (who is at risk, what happens, what is lost). Call it first for every new worry, to pick the two or three whose definitions match what the visitor fears, or to see that none does.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => PrescriptionRules.listCategories(),
@@ -83,7 +83,7 @@ class SiteActions {
           subject: { type: "string", maxLength: 200, description: "\"You\", \"Your mother\", \"Your company\". Never the threat." },
           protect: { type: "string", maxLength: 200, description: "What is at risk, in a few words: \"your savings\"." },
           feared_harm: { type: "string", maxLength: 4, description: "The gate id, from compare_worries harms, whose threat is what the visitor fears, such as \"C\". If none is, this worry does not fit." },
-          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only those this worry describes, such as [\"A2\"]. [\"all\"] when it names none." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Every starting point whose cause the worry names: [\"A1\"] for one cause, [\"A1\", \"A3\"] for two, [\"A1\", \"A2\", \"A4\"] for three, and so on. None it does not name. [\"all\"] only when it names no cause at all; a worry that names even one cause lists those instead." },
           other_worries: { type: "array", maxItems: 2, items: { type: "string" }, description: "The next closest ids, offered to the visitor." },
         },
       },

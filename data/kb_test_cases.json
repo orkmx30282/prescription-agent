@@ -721,7 +721,12 @@
    "expect": [
     "animal_disease"
    ],
-   "case_ja": "2025〜26年シーズンの鳥インフルエンザ、16道府県24事例・約576万羽を殺処分"
+   "case_ja": "2025〜26年シーズンの鳥インフルエンザ、16道府県24事例・約576万羽を殺処分",
+   "entries": {
+    "animal_disease": [
+     "*"
+    ]
+   }
   },
   {
    "id": "8-1",
@@ -4393,6 +4398,307 @@
     "vacant_house": [
      "A1",
      "A2"
+    ]
+   }
+  },
+  {
+   "id": "rental-deposit-1",
+   "audience": "individual",
+   "input": "When I moved out of my flat, the agent kept my whole deposit and billed me for repainting and new carpets after four years.",
+   "expect": [
+    "rental_deposit_dispute"
+   ],
+   "case_ja": "退去時に敷金を全額差し引かれ、壁紙・床の張り替え代を請求された(PIO-NET 2025年度 3位「賃貸アパート・マンション」)"
+  },
+  {
+   "id": "telecom-sale-1",
+   "audience": "individual",
+   "input": "A caller said my fibre internet would be cheaper and I agreed, but the new contract costs more and has a cancellation fee.",
+   "expect": [
+    "telecom_mis_selling"
+   ],
+   "case_ja": "電話勧誘で「光回線が安くなる」と言われて契約したが高く、解約料がかかる(PIO-NET 2025年度 7位)",
+   "entries": {
+    "telecom_mis_selling": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "debt-spiral-1",
+   "audience": "individual",
+   "input": "I keep taking out new loans to repay my credit cards, and I'm afraid I will never get out of debt.",
+   "expect": [
+    "debt_spiral"
+   ],
+   "case_ja": "返済のために借入を重ね、借金が膨らむ(PIO-NET 2025年度 9位「フリーローン・サラ金」)",
+   "entries": {
+    "debt_spiral": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "debt-spiral-2",
+   "audience": "individual",
+   "input": "I borrowed from an illegal lender after the banks turned me down, and now they call my family to threaten us.",
+   "expect": [
+    "debt_spiral"
+   ],
+   "case_ja": "ヤミ金から借り、家族に取り立ての脅しが来る",
+   "entries": {
+    "debt_spiral": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "bird-flu-neighbour-1",
+   "audience": "organization",
+   "input": "Bird flu broke out at a farm next to ours, and we are afraid trucks and people will bring it in, and that buyers will stop taking our eggs.",
+   "expect": [
+    "animal_disease"
+   ],
+   "case_ja": "隣の養鶏場で鳥インフルエンザが発生。人や車による持ち込みと風評被害が心配",
+   "entries": {
+    "animal_disease": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "multi-fire-1",
+   "audience": "individual",
+   "input": "I worry about a fire at home from the frying pan on the stove or from my e-bike battery charging overnight.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "揚げ物の鍋と、夜間充電中の電動自転車のバッテリーからの火災(原因2つ)",
+   "entries": {
+    "home_fire": [
+     "A2",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-ato-1",
+   "audience": "individual",
+   "input": "My password was in a data breach, and I also read about SIM swaps. I'm afraid someone will take over my email account.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "漏えいしたパスワードとSIMスワップの両方でメールを乗っ取られる(原因2つ)",
+   "entries": {
+    "account_takeover": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "multi-theft-1",
+   "audience": "individual",
+   "input": "On my trip I'm afraid a pickpocket on the train or a thief on a motorbike will take my phone.",
+   "expect": [
+    "belongings_theft"
+   ],
+   "case_ja": "電車のスリと、バイクのひったくりでスマホを盗られる(原因2つ)",
+   "entries": {
+    "belongings_theft": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "multi-malware-1",
+   "audience": "individual",
+   "input": "I worry that cracked software on my PC or a fake app on my phone will steal my bank login.",
+   "expect": [
+    "malware_infection"
+   ],
+   "case_ja": "PCの海賊版ソフトと、スマホの偽アプリによるマルウェア(原因2つ)",
+   "entries": {
+    "malware_infection": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "multi-car-1",
+   "audience": "individual",
+   "input": "Thieves near me use relay attacks on keyless cars and also cut off catalytic converters. I worry about my car.",
+   "expect": [
+    "car_theft"
+   ],
+   "case_ja": "リレーアタックと触媒コンバーターの切り取り(原因2つ)",
+   "entries": {
+    "car_theft": [
+     "A1",
+     "A4"
+    ]
+   }
+  },
+  {
+   "id": "multi-fire-3",
+   "audience": "individual",
+   "input": "Our house is old. I worry about a fire from the old wiring, from a frying pan left on the stove, or from my son's e-bike battery charging at night.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "古い配線、放置した揚げ物の鍋、夜間充電中の電動自転車のバッテリー(原因3つ)",
+   "entries": {
+    "home_fire": [
+     "A1",
+     "A2",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-ato-3",
+   "audience": "individual",
+   "input": "I'm afraid someone will take over my bank and email accounts: my password leaked, I read about SIM swaps, and an infostealer could take my signed-in sessions.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "パスワード漏えい、SIMスワップ、インフォスティーラーによるセッション窃取(原因3つ)",
+   "entries": {
+    "account_takeover": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-ransom-3",
+   "audience": "organization",
+   "input": "We worry ransomware will get in through our unpatched VPN appliance, through stolen passwords for remote desktop, or through a phishing email to staff.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "未修正のVPN機器、RDPの盗まれたパスワード、職員へのフィッシングメール(原因3つ・組織)",
+   "entries": {
+    "ransomware": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-care-3",
+   "audience": "organization",
+   "input": "In our care home we worry about residents being given the wrong medicine, falling when they get up alone at night, and choking on food they cannot swallow.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "誤薬、夜間の一人での起き上がりと転倒、嚥下できない食事での窒息(原因3つ・組織)",
+   "entries": {
+    "care_safety": [
+     "A1",
+     "A3",
+     "A5"
+    ]
+   }
+  },
+  {
+   "id": "multi-leak-4",
+   "audience": "organization",
+   "input": "We worry personal data will leak: an email sent to the wrong customer, a lost laptop, staff pasting data into ChatGPT, or a cloud storage bucket left public.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "メール誤送信、ノートPC紛失、ChatGPTへの貼り付け、公開状態のクラウドストレージ(原因4つ・組織)",
+   "entries": {
+    "data_leak_org": [
+     "A1",
+     "A2",
+     "A4",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-site-3",
+   "audience": "organization",
+   "input": "Our factory worries about falls from the mezzanine, workers caught in the press, and forklifts hitting people.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "中二階からの墜落、プレスへの巻き込まれ、フォークリフトとの接触(原因3つ・組織)",
+   "entries": {
+    "workplace_injury": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-home-3",
+   "audience": "individual",
+   "input": "With a toddler at home I worry about him getting into the bath alone, climbing onto the balcony railing, and swallowing a button battery.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "幼児が一人で浴室へ、ベランダの手すりによじ登る、ボタン電池の誤飲(原因3つ)",
+   "entries": {
+    "home_accident": [
+     "A2",
+     "A5",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-malware-3",
+   "audience": "individual",
+   "input": "I'm afraid of malware from cracked games on my PC, from a fake app on my Android phone, and from those fake 'verify you are human' pages that tell you to paste a command.",
+   "expect": [
+    "malware_infection"
+   ],
+   "case_ja": "PCの海賊版ゲーム、Androidの偽アプリ、コマンド貼り付けを促す偽認証ページ(原因3つ)",
+   "entries": {
+    "malware_infection": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-car-3",
+   "audience": "individual",
+   "input": "Car thieves near me use relay attacks, plug into the OBD port to bypass the immobilizer, and smash windows. I worry about my car.",
+   "expect": [
+    "car_theft"
+   ],
+   "case_ja": "リレーアタック、OBDポートからのイモビライザー解除、窓割り(原因3つ)",
+   "entries": {
+    "car_theft": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-water-3",
+   "audience": "individual",
+   "input": "I worry about water damage in my flat: the washing machine hose bursting, pipes freezing in winter, or a leak from the flat upstairs.",
+   "expect": [
+    "home_water_leak"
+   ],
+   "case_ja": "洗濯機ホースの破裂、冬の凍結破裂、上階からの漏水(原因3つ)",
+   "entries": {
+    "home_water_leak": [
+     "A1",
+     "A2",
+     "A3"
     ]
    }
   }

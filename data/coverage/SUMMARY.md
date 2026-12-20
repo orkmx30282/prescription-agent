@@ -67,12 +67,12 @@ The most reported categories in national complaint and fraud-report statistics, 
 
 | Source | Categories | Covered | Partly | Not covered | Out of scope | Coverage |
 |---|---|---|---|---|---|---|
-| FTC Consumer Sentinel | 9 | 6 | 2 | 0 | 1 | 87.5% |
-| PIO-NET | 10 | 6 | 0 | 4 | 0 | 60.0% |
+| FTC Consumer Sentinel | 9 | 7 | 1 | 0 | 1 | 93.8% |
+| PIO-NET | 10 | 10 | 0 | 0 | 0 | 100.0% |
 | Action Fraud(FOI) | 1 | 1 | 0 | 0 | 0 | 100.0% |
 | UK Finance(Which?) | 1 | 1 | 0 | 0 | 0 | 100.0% |
 | NAC Fraud Assessment | 1 | 1 | 0 | 0 | 0 | 100.0% |
-| **All** | 22 | 15 | 2 | 4 | 1 | 76.2% |
+| **All** | 22 | 20 | 1 | 0 | 1 | 97.6% |
 
 ## Test case records (`test_case_records.csv`)
 
