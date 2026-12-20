@@ -284,11 +284,22 @@ export class App {
       return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}.${note} Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
     }
     // ["all"] draws every cause, so a worry that names one cause ("the summer heat") would also get
-    // the others. Show the causes once and let the agent confirm; a second ["all"] is drawn.
+    // the others. Show the causes once; a second ["all"] is sent back once more with a short reminder
+    // to keep only the causes in the visitor's words. A third ["all"] is drawn from the worry's usual
+    // starting points, so the agent cannot go round in circles.
     const allSent = sent.length > 0 && sent.every((item) => /^all$/i.test(item));
-    if (checkFit && this.askStart && allSent && points.length > 1 && asked === 0 && !this.askedAll.split(" ").includes(choice.category)) {
+    const allAsked = this.askedAll.split(" ").filter((id) => id === choice?.category).length;
+    if (checkFit && this.askStart && allSent && points.length > 1 && asked === 0 && allAsked < 2) {
       this.askedAll += ` ${choice.category}`;
-      return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Leave out a starting point about a device, place or target the visitor's words do not mention (a phone, when they speak only of a PC). Send ["all"] again only if they name none of them.` };
+      if (allAsked === 0) {
+        return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Leave out a starting point about a device, place or target the visitor's words do not mention (a phone, when they speak only of a PC). Send ["all"] again only if they name none of them.` };
+      }
+      return { ok: false, reason: `Nothing is drawn yet: ["all"] came again for ${choice.category}. Read the visitor's words once more and send in starting_points only the ids from the list you were given whose cause those words describe; leave out every other one. If one cause is named, send that one alone.` };
+    }
+    if (checkFit && this.askStart && allSent && points.length > 1 && allAsked >= 2) {
+      const starts = PrescriptionRules.usualStarts(choice.category, choice.audience).map((point) => point.id);
+      const drawn = this.drawRegistered({ ...choice, starting_points: starts });
+      return drawn.ok ? { ...drawn, note: "[\"all\"] came three times, so the page drew this worry from its usual starting points. Tell the visitor they can change the starting points on the page." } : drawn;
     }
     // A pet's worry drawn from a people's category gives a child's window or a bath for a cat.
     if (PrescriptionRules.animalOnly(choice)) {
