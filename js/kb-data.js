@@ -7343,7 +7343,7 @@ export const KB = {
     "A2: attackers compromise a script, plug-in or ad network that the website loads from another company → B",
     "A3: attackers change the website's domain or DNS records, so its address leads to their server → B"
    ],
-   "note": "Multi type. [Subject] An organization that runs a public website or online shop. For a website knocked offline by traffic, use service_outage; for data stolen from the organization's servers, use ransomware or phishing; for storage or pages left open by mistake, use data_leak_org. STOP Rule: hacktivists and criminals who attack public websites and their domain names, and flaws in website software and in the scripts and ads that sites load (cannot be controlled). A1 (a flaw or a stolen administrator password), A2 (a compromised third-party script, plug-in or ad network) and A3 (a hijacked domain name or DNS record) converge on B (the website shows or runs what the attackers put there: starting threat) → C (visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page) → D (customers and trust are lost, and the organization faces card-scheme penalties, regulators and claims). The worst case is D; state '(via Gate D)'. Checking the site by eye and asking web staff to be careful depend on people and are not shields; automatic updates, a web application firewall, phishing-resistant sign-in, script controls, registry lock and change monitoring are. Draw A3 when the worry names the domain or DNS: the server itself is untouched, so restoring the page does not help. Reporting is not a shield. Gate C stays empty; its chain is broken at Gate B.",
+   "note": "Multi type. [Subject] An organization that runs a public website or online shop. For a website knocked offline by traffic, use service_outage; for data stolen from the organization's servers, use ransomware or phishing; for storage or pages left open by mistake, use data_leak_org. STOP Rule: hacktivists and criminals who attack public websites and their domain names, and flaws in website software and in the scripts and ads that sites load (cannot be controlled). A1 (a flaw or a stolen administrator password), A2 (a compromised third-party script, plug-in or ad network) and A3 (a hijacked domain name or DNS record) converge on B (the website shows or runs what the attackers put there: starting threat) → C (visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page) → D (customers and trust are lost, and the organization faces card-scheme penalties, regulators and claims). The worst case is D; state '(via Gate D)'. Checking the site by eye and asking web staff to be careful depend on people and are not shields; automatic updates, a web application firewall, phishing-resistant sign-in, script controls and registry lock are. Monitoring that finds a changed page, script or DNS record within minutes is not a shield: even when it works, the first visitors still see the page or have their cards stolen, so Gate C's threat can still happen. Draw A3 when the worry names the domain or DNS: the server itself is untouched, so restoring the page does not help. Reporting is not a shield. Gate C stays empty; its chain is broken at Gate B.",
    "structure": {
     "stop_rule": "Hacktivists and criminals who attack public websites and their domain names, and flaws in website software and in the scripts and ads that sites load (cannot be controlled)",
     "start_threat": "The website shows or runs what the attackers put there",
@@ -7361,16 +7361,7 @@ export const KB = {
      "A2": "Criminals who attack the scripts and ads that websites load from other companies",
      "A3": "Criminals who attack domain names"
     },
-    "only_for": {
-     "Monitoring of page content and scripts that raises an alert within minutes of a change and restores the last good version automatically (file integrity monitoring; payment-page script monitoring, which PCI DSS v4.0 requirement 11.6.1 asks of many card merchants from 31 March 2025)": [
-      "A1",
-      "A2"
-     ],
-     "DNS record monitoring that checks name servers and address records all the time and raises an alert when they change (e.g. UptimeRobot, Oh Dear)": [
-      "A3"
-     ]
-    },
-    "if_happening_now": "Put up a maintenance page, keep a copy of the site and its logs, change every administrator password from a clean device, and restore a version from before the break-in. If a payment page was changed, tell your payment processor at once."
+    "if_happening_now": "Put up a maintenance page and keep a copy of the site and its logs. Remove any script, plug-in or ad tag from another company that was changed, and tell its provider. Change every administrator password from a clean device, and restore a version from before the break-in. If the domain or DNS records were changed, ask the registrar to put them back. If a payment page was changed, tell your payment processor at once."
    },
    "key_shields": {
     "Gate A1: attackers exploit a flaw in the website's software (the content management system, plug-ins or web server) or log in with a stolen administrator password": [
@@ -7379,22 +7370,19 @@ export const KB = {
      "[Deterrence][Organization] Phishing-resistant sign-in (passkeys or security keys) required for every administrator account of the website and its hosting: a stolen password alone cannot get in, which breaks the chain to Gate B."
     ],
     "Gate A2: attackers compromise a script, plug-in or ad network that the website loads from another company": [
-     "[Deterrence][Organization] Content Security Policy and Subresource Integrity on every page, so visitors' browsers run only scripts from approved sources and only unchanged copies of them: an added or altered script is refused by the browser, which breaks the chain to Gate B. Limit: a script from an approved source that is not pinned with Subresource Integrity still runs if that source is compromised."
+     "[Deterrence][Organization] Content Security Policy and Subresource Integrity on every page, so visitors' browsers run only scripts from approved sources and only unchanged copies of them: the browser automatically refuses an added or altered script, which breaks the chain to Gate B. Limit: a script from an approved source that is not pinned with Subresource Integrity still runs if that source is compromised."
     ],
     "Gate A3: attackers change the website's domain or DNS records, so its address leads to their server": [
      "[Deterrence][Organization] Registry lock on the domain name, ordered through the registrar (e.g. Verisign Registry Lock for .com and .net): the registry refuses a change of name servers or a transfer until an authorised person at the registrar confirms it by phone with a security phrase, which breaks the chain to Gate B. Limit: not every domain ending or registrar offers it, and records changed inside the DNS provider's account are not covered.",
      "[Deterrence][Organization] Phishing-resistant sign-in (passkeys or security keys) required for the domain registrar and DNS provider accounts: a stolen password alone cannot change the records, which breaks the chain to Gate B. Limit: the registrar or DNS provider must support it, and a break-in at the provider itself is not covered."
     ],
-    "Gate B: the website shows or runs what the attackers put there (starting threat)": [
-     "[Detection][Organization] Monitoring of page content and scripts that raises an alert within minutes of a change and restores the last good version automatically (file integrity monitoring; payment-page script monitoring, which PCI DSS v4.0 requirement 11.6.1 asks of many card merchants from 31 March 2025): the altered page is replaced before many visitors are harmed, which breaks the chain to Gate C. Limit: where the restore is not automatic, the final decision rests with whoever receives the alert.",
-     "[Detection][Organization] DNS record monitoring that checks name servers and address records all the time and raises an alert when they change (e.g. UptimeRobot, Oh Dear): a hijacked address is found early so the records can be put back before many visitors are harmed, which breaks the chain to Gate C. The final decision rests with whoever receives the alert. Limit: visitors who arrive before the records are put back are not protected."
-    ],
+    "Gate B: the website shows or runs what the attackers put there (starting threat)": [],
     "Gate C: visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page": []
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered."
    ],
-   "last_checked": "2026-12-16 23:59"
+   "last_checked": "2026-12-20"
   },
   "card_skimming": {
    "keywords": [
