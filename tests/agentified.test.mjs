@@ -1020,6 +1020,28 @@ test("a registered worry is drawn only when the agent names the harm the visitor
   assert.equal(App.page.drawRegistered({ category: "lost_pet", audience: "individual", subject: "You", protect: "your dog", feared_harm: "C1", starting_points: ["A1"] }).ok, true);
 });
 
+test("a call that arrives as punctuation is told it is broken, and counts as refused after two", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  App.page.refused = 0;
+  const broken = { category: "child_safety", audience: "individual", subject: ":", protect: ":", feared_harm: ":", starting_points: [] };
+  for (const n of [1, 2]) {
+    const asked = App.page.drawRegistered(broken);
+    assert.equal(asked.ok, false);
+    assert.match(asked.reason, /arrived broken: its fields hold only punctuation \(feared_harm ":"\)/);
+    assert.match(asked.reason, /feared_harm "D", starting_points \["A2"\]/);
+    assert.equal(App.page.refused, 0, `call ${n} is not counted`);
+  }
+  assert.match(App.page.drawRegistered({ ...broken, feared_harm: "),],", subject: "Your child", protect: "your child" }).reason, /arrived broken/);
+  assert.equal(App.page.refused, 1);
+  // A plain call after that is drawn, and a later broken call starts counting again.
+  App.page.askedStart = "";
+  assert.equal(App.page.drawRegistered({ category: "child_safety", audience: "individual", subject: "Your child", protect: "your child", feared_harm: "D", starting_points: ["A2"] }).ok, true);
+  assert.equal(App.page.brokenCalls, 0);
+  // A word in feared_harm is not punctuation, so the usual checks answer it.
+  assert.doesNotMatch(App.page.drawRegistered({ ...broken, feared_harm: "D" }).reason || "", /arrived broken/);
+});
+
 test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
   const { App } = await import("../js/app.js");
   App.page.clearPrescription();

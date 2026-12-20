@@ -38,6 +38,7 @@ export class App {
     this.askStart = true;
     this.askedStart = "";
     this.askedAll = "";
+    this.brokenCalls = 0;
     this.choiceShown = "";
     this.choiceBoxes = new Map();
     this.browsing = "";
@@ -246,6 +247,15 @@ export class App {
    * :return: {ok: true, version, ...what the agent needs for its reply} or {ok: false, reason}.
    */
   drawRegistered(choice, { checkFit = true } = {}) {
+    // A call that arrives as scraps of punctuation (feared_harm ":" or "),],", no starting point) is
+    // not a choice to talk about: say it came through broken and show the plain form. After two
+    // such calls it counts as a refused draft, so the agent cannot go round in circles.
+    const scrap = (value) => !/[\p{L}\p{N}]/u.test(Array.isArray(value) ? value.join(" ") : String(value ?? ""));
+    if (checkFit && scrap(choice?.feared_harm) && (scrap(choice?.starting_points) || scrap(choice?.subject) || scrap(choice?.protect))) {
+      this.brokenCalls += 1;
+      const plain = `Your call to draw ${choice?.category || "the prescription"} arrived broken: its fields hold only punctuation (feared_harm ${JSON.stringify(String(choice?.feared_harm ?? ""))}). Send it again with plain values, for example feared_harm "D", starting_points ["A2"], subject "Your child", protect "your child", taking the gate ids from compare_worries.`;
+      return this.brokenCalls > 2 ? this.refuse({ ok: false, reason: plain }) : { ok: false, reason: `Nothing is drawn yet. ${plain}` };
+    }
     // Smaller models sometimes send an empty or garbled choice for a worry that names its start.
     // Ask, with the starting points to pick from, twice at most; it is not counted as a refused draft.
     const points = PrescriptionRules.startingPoints(choice?.category, choice?.audience);
@@ -377,6 +387,7 @@ export class App {
     this.refused = 0;
     this.askedStart = "";
     this.askedAll = "";
+    this.brokenCalls = 0;
     this.prescription = map;
     this.version += 1;
     this.renderMap();
@@ -457,6 +468,7 @@ export class App {
    * :return: The new state.
    */
   clearPrescription() {
+    this.brokenCalls = 0;
     if (this.prescription) {
       this.prescription = null;
       this.choice = null;
