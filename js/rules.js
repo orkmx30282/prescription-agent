@@ -14,6 +14,21 @@ export class PrescriptionRules {
   static GATE_ID = /^Gate ([A-Z])([0-9]*)$/;
 
   /**
+   * Review cycles (docs/SUSTAINABILITY.md): a category whose shields name a law, regulation,
+   * programme, product, app, service or subscription is reviewed every VOLATILE_DAYS days, because
+   * those can change, be renamed or end; other categories every STABLE_DAYS days.
+   * tools/check_kb.mjs uses the same rule.
+   */
+  static VOLATILE_DAYS = 90;
+  static STABLE_DAYS = 365;
+  static VOLATILE = new RegExp([
+    "\\bAct\\b", "Regulations?\\b", "\\bCode\\b", "\\blaw\\b", "\\bscheme\\b", "\\bprogramme\\b", "\\bprogram\\b",
+    "Framework", "reimbursement", "\\be\\.g\\.", "subscri", "Windows", "iPhone", "Android", "Gmail", "Outlook",
+    "Google", "Microsoft", "Apple", "OneDrive", "LINE\\b", "Instagram", "Facebook", "Revolut", "Privacy\\.com",
+    "\\bapp\\b", "\\(US\\b", "\\bUK\\b", "Australia",
+  ].join("|"));
+
+  /**
    * Wording that makes a shield depend on the person's attention or behaviour
    * (app.py, _PERSONAL_PATTERNS).
    */
@@ -432,6 +447,34 @@ export class PrescriptionRules {
    * :param audience: "individual" or "organization".
    * :return: The starting points, as startingPoints gives them.
    */
+  /**
+   * Whether a category's knowledge is older than its review cycle.
+   *
+   * :param data: A knowledge-base category.
+   * :param today: The date to measure from.
+   * :return: {checked, age, cycle, volatile, total, due}; checked is "" and due is true when no
+   *     date is recorded.
+   */
+  static reviewState(data, today = new Date()) {
+    const lines = Object.values(data?.key_shields || {}).flat().concat(data?.worst_case_shields || []);
+    const volatile = lines.filter((line) => PrescriptionRules.VOLATILE.test(line));
+    const checked = data?.last_checked ? String(data.last_checked).slice(0, 10) : "";
+    const age = checked ? Math.floor((today - new Date(checked)) / 86400000) : null;
+    const cycle = volatile.length ? PrescriptionRules.VOLATILE_DAYS : PrescriptionRules.STABLE_DAYS;
+    return { checked, age, cycle, volatile, total: lines.length, due: age === null || age > cycle };
+  }
+
+  /**
+   * The review state of a registered category (reviewState on its knowledge-base entry).
+   *
+   * :param id: The category ID.
+   * :param today: The date to measure from.
+   * :return: The state, or null for an unknown ID.
+   */
+  static categoryReviewState(id, today = new Date()) {
+    return KB.categories[id] ? PrescriptionRules.reviewState(KB.categories[id], today) : null;
+  }
+
   static usualStarts(id, audience) {
     const points = PrescriptionRules.startingPoints(id, audience);
     const usual = points.filter((point) => KB.categories[id]?.structure?.default_starts?.includes(point.id));

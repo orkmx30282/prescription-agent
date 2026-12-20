@@ -32,7 +32,7 @@ watching. Asking the author to be more careful is not a shield.
   `node tools/build_kb.mjs`, `node tools/check_kb.mjs`, and a check that the generated files
   (`js/kb-data.js`, `data/SOURCE_CHECKS.csv`, `data/SHIELD_PLACEMENT.csv`,
   `data/coverage/SUMMARY.md`) match what the tools build. A pull request that fails is not
-  merged. *Before the deadline.* Not done.
+  merged. *Before the deadline.* Done: `.github/workflows/checks.yml`.
 - **Deploy from `main`**: Netlify builds the site from the repository whenever `main` changes.
   No zip, no upload by hand, no old zip by mistake. This changes the deploy procedure, so it is
   the author's decision. *After the deadline.* Not done.
@@ -60,17 +60,18 @@ watching. Asking the author to be more careful is not a shield.
 
 - **A warning when the knowledge is old**: each prescription already shows "Knowledge base
   checked" with the category's date. When that date is older than its review period (90 days for
-  shields that name a law, a programme or a product; 365 days for others), the page will say so
-  above the prescription: the laws, programmes and products it names may have changed, and should
+  shields that name a law, a programme or a product; 365 days for others), the page says so
+  beside that date: the laws, programmes and products it names may have changed, and should
   be confirmed with official sources. If upkeep stops, visitors are told, without anyone having to
-  remember. *Before the deadline.* Not done.
+  remember. *Before the deadline.* Done: the note stands beside the date
+  (`PrescriptionRules.reviewState` in `js/rules.js`, which `tools/check_kb.mjs` also uses).
 
 ### 4. Easy to pick up again
 
 - **Handover in the repository**: the working rules, the definitions (already in
   `docs/WHERE_THINGS_ARE.md`), the open issues and the next steps are kept in `docs/`, so a new
   session or another person starts from the repository rather than from a note passed by hand.
-  *Before the deadline.* Not done.
+  *Before the deadline.* Done: `docs/HANDOVER.md`.
 - **Not one person**: the co-author of the method, or other people, can take part in judging
   meaning, with this page and `docs/WHERE_THINGS_ARE.md` as the rules and pull-request review as
   the way in. The knowledge base is CC BY 4.0, so anyone may build on it. *After the deadline.*

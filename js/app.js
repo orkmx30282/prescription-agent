@@ -639,12 +639,17 @@ export class App {
    * The facts above the gates, as [label, value] pairs. Empty ones are left out.
    *
    * :param map: The prescription map.
+   * :param today: The date the knowledge base's age is measured from.
    * :return: The pairs.
    */
-  static facts(map) {
+  static facts(map, today = new Date()) {
     const registered = map.category !== PrescriptionRules.UNREGISTERED;
     const audience = { individual: "An individual or family (shields you can set up yourself)", organization: "An organization (shields the organization sets up)" }[map.audience];
-    const checked = registered ? String(PrescriptionRules.getCategory(map.category).last_checked || "").slice(0, 10) || "date not recorded" : "";
+    // When the category is older than its review cycle, say so beside the date, without anyone
+    // having to remember: the laws, programmes and products may have changed (docs/SUSTAINABILITY.md).
+    const state = registered ? PrescriptionRules.categoryReviewState(map.category, today) : null;
+    const old = state?.due ? ` (more than ${state.cycle} days ago: the laws, programmes and products named below may have changed; confirm them with official sources before acting)` : "";
+    const checked = registered ? `${state.checked || "date not recorded"}${old}` : "";
     const now = registered ? PrescriptionRules.ifHappeningNow(map.category, map.audience, map.threats.map((gate) => gate.id.slice(5))) : "";
     return [["If it is happening now", now], ["For", audience], ["Who", map.subject], ["What to protect", map.protect],
       ["Root cause (STOP Rule)", map.stop_rule], ["The situation you face", map.start_threat],

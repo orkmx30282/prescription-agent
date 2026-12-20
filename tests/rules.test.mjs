@@ -1305,3 +1305,12 @@ test("a worst-case shield filed under two worst cases is shown under both", () =
   assert.ok(map.worst_cases.find((item) => item.description.includes("(via Gate G1)") && refund(item)));
   assert.ok(map.worst_cases.find((item) => item.description.includes("(via Gate G22)") && refund(item)));
 });
+
+test("a category is out of date once it is older than its review cycle", () => {
+  const state = PrescriptionRules.categoryReviewState("sns_investment_fraud", new Date("2026-12-20"));
+  assert.equal(state.cycle, PrescriptionRules.VOLATILE_DAYS);
+  assert.equal(state.due, false);
+  const later = new Date(new Date(state.checked).getTime() + (state.cycle + 1) * 86400000);
+  assert.equal(PrescriptionRules.categoryReviewState("sns_investment_fraud", later).due, true);
+  assert.equal(PrescriptionRules.categoryReviewState("unregistered"), null);
+});
