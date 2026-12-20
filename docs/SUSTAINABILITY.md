@@ -18,7 +18,7 @@ watching. Asking the author to be more careful is not a shield.
 | Who | Role |
 |---|---|
 | The author | **Field tests**: tries real worries on the live site and runs the real-model tests on his computer (`tools/run_kb_tests.mjs`, results in `C:\work\pa\tools\out`). **Outside reviews**: from time to time asks other AI systems to check the quality of the site and the knowledge base, and passes their findings to Claude. **Decisions**: what the rules do not settle (the shape of a chain or its worst case, new rules and definitions) and publishing; changes within the rules are reported to him after they are merged. |
-| Claude (in a working session) | Makes the changes, runs the tools, sorts outside reviews and field-test results into proposals, asks the author once per batch, and keeps `docs/HANDOVER.md` current. |
+| Claude (in a working session) | Makes the changes, runs the tools, sorts outside reviews and field-test results, makes the changes the rules settle and reports them afterwards, asks the author once per batch about the rest, and keeps `docs/HANDOVER.md` current. |
 | Machines | Checks on every pull request, the note on old knowledge, and (after the deadline) deploys and monthly real-model tests. |
 
 ### Outside reviews
