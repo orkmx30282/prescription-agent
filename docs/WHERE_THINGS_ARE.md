@@ -45,6 +45,7 @@ up to date. Read it before you change a record or make a new one.
 | How the AIID sample was judged | `data/AIID_COVERAGE.md` | by hand |
 | Review dates of categories | `data/kb_review.md` | `node tools/check_kb.mjs` |
 | Changes to the knowledge base | `data/KB_CHANGELOG.md` | by hand, with each change |
+| Plan for keeping the site going after the challenge | `docs/SUSTAINABILITY.md` | by hand, through pull requests; each step says whether it is done |
 
 ## Outside this repository
 
