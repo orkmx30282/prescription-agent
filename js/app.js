@@ -265,7 +265,7 @@ export class App {
     const allSent = sent.length > 0 && sent.every((item) => /^all$/i.test(item));
     if (checkFit && this.askStart && allSent && points.length > 1 && asked === 0 && !this.askedAll.split(" ").includes(choice.category)) {
       this.askedAll += ` ${choice.category}`;
-      return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Send ["all"] again only if they name none of them.` };
+      return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Leave out a starting point about a device, place or target the visitor's words do not mention (a phone, when they speak only of a PC). Send ["all"] again only if they name none of them.` };
     }
     // A pet's worry drawn from a people's category gives a child's window or a bath for a cat.
     if (PrescriptionRules.animalOnly(choice)) {
