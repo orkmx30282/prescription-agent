@@ -56,6 +56,7 @@
   `1-1,1-2,1-3,1-4,1-7,10-1,10-3,10-4,panama-drought,red-sea,change-hc,blackout,kojima-toyota,nagoya-port,yamato-outage,kyushu-rain,us-hurricane-flood,us-tornado,us-tornado-factory,us-key-bridge,vf-dealer,noaa-hail,geo-sanctions,geo-export-control,vcdb-defacement,flood-home-ruined-1,wind-power-cut-1,sns-vanish-1`
 
 ### Devpost
+- 12/20 夜:冒頭に「適合している open agentic website」の2行と、「How this meets the judging criteria」(4つの審査基準と同じ見出し)を入れ、本文の古い数字12か所と「all」の手順の文を直して保存した。審査ではルール上「AI による自動分析」を使うことがあるため。保存前の本文は内蔵ブラウザの localStorage(pfpm_description_backup_20261220、…b)に控えた。
 - 「How one prescription is made」の手順3の「"all starting points" … is shown that list once」は、#189 で動きが変わったので、1月5日に直す。
 - カバー率の節の「In short」の「four databases」は「新しい標本で」と分かる言葉を足すと読みやすい(冒頭の「six」と数え方が違うだけで、どちらも正しい)。
 
@@ -69,7 +70,7 @@
 ## 5. 残りの作業
 - 1月5日:
   - 全件の実モデルテストを行う。先に API キーの残高と上限を確かめる。壊れた呼び出しは「Model」「Refusal」の行で調べる。
-  - Devpost の数字を更新する(下書きを見せてから保存)。古い数字:94分類、テスト 161、事例 316、シールド 1,149、カタログ 72、「いま起きている場合」27分類、組み合わせ 3,578、始まり方 250超。手順3の「all」の文も直す。
+  - Devpost の数字を、その日の生成ファイルから取り直す(12/20 に一度更新済み:104分類、始点275、盾1,263、いま起きている場合39分類、組み合わせ3,622、台本テスト171、事例359。カタログ72は変わらず)。KB が変わっていなければ直す必要はない。下書きを見せてから保存する。
 - それ以降:
   - 未登録の下書きの構造の質(風力発電の NDT の位置)。
   - 未確認の出典 約718行。
