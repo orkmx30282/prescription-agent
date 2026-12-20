@@ -4881,6 +4881,24 @@
     "doorstep_scam"
    ],
    "case_ja": "訪問業者が前金を持って消える（関門 C2→D）"
+  },
+  {
+   "id": "teiki-rash-ja",
+   "audience": "individual",
+   "input": "ネット通販で購入した顔用クリームを使用した結果目の周辺に湿疹ができた。初回での解約には解約料が必要と言われ納得できない。",
+   "expect": [
+    "subscription_trap"
+   ],
+   "case_ja": "2026-12-20 大宮さんの実地テスト:症状の語があるため医療として断られた。悩みは解約料(定期購入)"
+  },
+  {
+   "id": "teiki-rash-en",
+   "audience": "individual",
+   "input": "I bought a face cream online and it gave me a rash around my eyes. Now they say I must pay a fee to cancel after the first order, and I don't accept that.",
+   "expect": [
+    "subscription_trap"
+   ],
+   "case_ja": "teiki-rash-ja の英語版"
   }
  ]
 }
