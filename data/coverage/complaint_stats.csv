@@ -1,0 +1,23 @@
+出典,地域,年,順位,分類,件数,KB の分野,扱い,メモ,出典URL
+FTC Consumer Sentinel,米国,2025,1,Imposter scams,"1,005,012",phone_scam / impersonation_combined / smishing / bec_fraud / deepfake_scam,カバー,政府・企業・家族のなりすまし。通行料金の偽SMSは smishing,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,2,Online shopping and negative reviews,"419,098",fake_online_shop,カバー,届かない・偽の通販,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,3,Internet services,"193,911",subscription_trap / account_takeover,一部,有料コンテンツ・オンライン決済・SNS等の苦情。料金・解約以外の型は未,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,4,Business and job opportunities,"157,841",fake_job_scam / money_mule,カバー,副業・在宅ワーク・タスク詐欺,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,5,Investment-related scams,"143,918",sns_investment_fraud / crypto_asset_loss,カバー,損失額は最大,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,6,Telephone and mobile services,"96,844",subscription_trap,一部,料金・契約の苦情。勧誘で結ばされた通信契約の型は未,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,7,Health care,"82,868",,対象外,医療(ダイエット商品・治療)。購入の罠は subscription_trap / fake_online_shop,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,8,"Prizes, sweepstakes and lotteries","70,901",advance_fee_scam,カバー,,https://www.experian.com/blogs/ask-experian/most-common-types-of-fraud/
+FTC Consumer Sentinel,米国,2025,9,"Travel, vacations and timeshare plans","64,342",rental_marketplace_scam / advance_fee_scam / prepaid_supplier_failure,カバー,旅行会社の破綻は 2026-12-20 追加の prepaid_supplier_failure,https://www.experian.com/blogs/ask-experian/identity-theft-statistics/
+PIO-NET,日本,2025年度,1,商品一般,"106,205",fake_demand_notice / phone_scam,カバー,架空請求・不審な電話やメールが中心,https://www.kokusen.go.jp/soudan_topics/data/annualreport.html
+PIO-NET,日本,2025年度,2,化粧品,"65,382",subscription_trap,カバー,通販の定期購入,https://www.kokusen.go.jp/soudan_topics/data/annualreport.html
+PIO-NET,日本,2025年度,3,賃貸アパート・マンション,"43,148",,未対応,退去時の原状回復(敷金・修繕費)をめぐるトラブル。前年度より約8千件増,https://www.kokusen.go.jp/news/data/n-20260805_1.html
+PIO-NET,日本,2025年度,4,健康食品,"38,310",subscription_trap,カバー,通販の定期購入,https://www.kokusen.go.jp/soudan_topics/data/annualreport.html
+PIO-NET,日本,2025年度,5,他の役務サービス,"36,703",doorstep_scam / subscription_trap,カバー,分電盤・給湯器の点検商法、有料質問サイトの解約,https://www.kokusen.go.jp/news/data/n-20260805_1.html
+PIO-NET,日本,2025年度,6,移動通信サービス,"26,341",,未対応,契約・料金のトラブル,https://www.kokusen.go.jp/soudan_topics/data/annualreport.html
+PIO-NET,日本,2025年度,7,インターネット接続回線,"25,735",,未対応,電話勧誘で「光回線が安くなる」と言われて契約し、解約したい,https://www.kokusen.go.jp/news/data/n-20260805_1.html
+PIO-NET,日本,2025年度,8,紳士・婦人洋服,"21,729",fake_online_shop,カバー,通販で買ったが事業者と連絡が取れない,https://www.kokusen.go.jp/news/data/n-20260805_1.html
+PIO-NET,日本,2025年度,9,フリーローン・サラ金,"19,483",,未対応,借入・返済・ヤミ金の相談,https://www.kokusen.go.jp/soudan_topics/data/annualreport.html
+PIO-NET,日本,2025年度,10,修理サービス,"18,223",doorstep_scam,カバー,家庭訪販の修理,https://www.kokusen.go.jp/soudan_topics/data/annualreport.html
+Action Fraud(FOI),英国,2025-03〜2026-03,1,"Cheque, plastic card and online bank accounts","122,338",card_skimming / account_takeover / belongings_theft,カバー,届出が最も多い詐欺,https://www.confused.com/press/releases/2026/brits-lose-over-252-pounds-million-across-retail-and-banking-fraud-in-a-year
+UK Finance(Which?),英国,2024,,Purchase scams (APP fraud),,fake_online_shop / rental_marketplace_scam,カバー,APP詐欺の約7割,https://www.which.co.uk/news/article/fraud-losses-hit-1.17bn-for-second-year-running-aIa3D1W3SqWz
+NAC Fraud Assessment,英国,2025,,"Courier, investment, payment diversion and romance fraud (highest harm)",,phone_scam / sns_investment_fraud / bec_fraud / romance_fraud,カバー,被害が最も大きい4類型,https://www.gov.uk/government/publications/national-assessment-centre-fraud-assessment-2025/national-assessment-centre-fraud-assessment-2025

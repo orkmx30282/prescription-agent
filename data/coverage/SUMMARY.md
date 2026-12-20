@@ -61,6 +61,19 @@ Notes:
 - `noaa_1`: only the judgment of each sample number survives, not the Event IDs.
 - Who judged: the samples were judged by AI (Claude) reading each record, with no second reviewer. The descriptions of each sample are in `samples/index.csv`.
 
+## Top categories in complaint and fraud-report statistics (`complaint_stats.csv`)
+
+The most reported categories in national complaint and fraud-report statistics, checked against the knowledge base. Coverage = (covered + half of partly) / (covered + partly + not covered); out of scope (medicine) is left out.
+
+| Source | Categories | Covered | Partly | Not covered | Out of scope | Coverage |
+|---|---|---|---|---|---|---|
+| FTC Consumer Sentinel | 9 | 6 | 2 | 0 | 1 | 87.5% |
+| PIO-NET | 10 | 6 | 0 | 4 | 0 | 60.0% |
+| Action Fraud(FOI) | 1 | 1 | 0 | 0 | 0 | 100.0% |
+| UK Finance(Which?) | 1 | 1 | 0 | 0 | 0 | 100.0% |
+| NAC Fraud Assessment | 1 | 1 | 0 | 0 | 0 | 100.0% |
+| **All** | 22 | 15 | 2 | 4 | 1 | 76.2% |
+
 ## Test case records (`test_case_records.csv`)
 
 252 records of test cases with their source incident and the result seen on the site. The cases the test runner uses are in `data/kb_test_cases.json`.
