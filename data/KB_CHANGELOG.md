@@ -2,6 +2,12 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (website_compromise: Gate C left empty)
+
+- website_compromise: removed the page and script monitoring shield and the DNS record monitoring shield. Even when they work, the first visitors still see the changed page or have their cards stolen, so Gate C's threat can still happen (the author's rule for judging a shield). Gate C stays empty, as the note already said; the note now says why.
+- The Content Security Policy and Subresource Integrity shield now says that the browser refuses an added or altered script automatically.
+- "If it is happening now" now also covers a changed script, plug-in or ad tag from another company (remove it and tell its provider) and a changed domain or DNS record (ask the registrar to put it back).
+
 ## 2026-12-20 (medium and low priority chains)
 
 - storm_flood: the home is ruined when the water reaches it, whether or not the residents got out, so that harm no longer waits for a failed evacuation. New chain: A (the river rises or heavy rain overwhelms drains) → B (the flood or landslide reaches the home) → C1 (residents are still at home) → D1 (trapped) → E (drown or injured); B → C2 (the home is ruined, final). Flood barriers, the sump pump, elevating the home and the self-closing barrier are written at Gate B; alerts and the water-level alarm at Gate C1; the utility priority register at Gate D1. Insurance and public assistance are the worst cases for C2.
