@@ -1020,6 +1020,35 @@ test("a registered worry is drawn only when the agent names the harm the visitor
   assert.equal(App.page.drawRegistered({ category: "lost_pet", audience: "individual", subject: "You", protect: "your dog", feared_harm: "C1", starting_points: ["A1"] }).ok, true);
 });
 
+test("a call that arrives as punctuation is told it is broken twice, then drawn from the usual starting points", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  App.page.refused = 0;
+  const broken = { category: "child_safety", audience: "individual", subject: ":", protect: ":", feared_harm: ":", starting_points: [] };
+  for (const n of [1, 2]) {
+    const asked = App.page.drawRegistered(broken);
+    assert.equal(asked.ok, false);
+    assert.match(asked.reason, /arrived broken: its fields hold only punctuation \(feared_harm ":"\)/);
+    assert.match(asked.reason, /feared_harm "D", starting_points \["A2"\]/);
+    assert.equal(App.page.refused, 0, `call ${n} is not counted`);
+  }
+  const third = App.page.drawRegistered(broken);
+  assert.equal(third.ok, true);
+  assert.match(third.note, /drew this worry from its usual starting points/);
+  assert.deepEqual(App.page.choice.starting_points, PrescriptionRules.usualStarts("child_safety", "individual").map((point) => point.id));
+  assert.equal(App.page.prescription.subject, "You");
+  assert.equal(App.page.refused, 0);
+  assert.equal(App.page.brokenCalls, 0);
+  // A broken call for a worry that is not registered is refused and counted.
+  for (let n = 0; n < 2; n += 1) App.page.drawRegistered({ ...broken, category: "};child_safety" });
+  assert.match(App.page.drawRegistered({ ...broken, category: "};child_safety" }).reason, /arrived broken/);
+  assert.equal(App.page.refused, 1);
+  App.page.refused = 0;
+  App.page.clearPrescription();
+  // A word in feared_harm is not punctuation, so the usual checks answer it.
+  assert.doesNotMatch(App.page.drawRegistered({ ...broken, feared_harm: "D" }).reason || "", /arrived broken/);
+});
+
 test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
   const { App } = await import("../js/app.js");
   App.page.clearPrescription();
