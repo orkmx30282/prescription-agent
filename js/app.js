@@ -326,10 +326,17 @@ export class App {
     this.draw(built.map);
     const names = (list) => (list || []).map((shield) => shield.name);
     const now = PrescriptionRules.ifHappeningNow(choice.category, choice.audience, built.starting_points);
+    // Tell the agent what the visitor can change on the page, so that it does not offer a choice of
+    // starting points for a worry that has only one (field test, 2026-12-20).
+    const changeable = [
+      PrescriptionRules.startingPoints(choice.category, choice.audience).length > 1 ? "the starting points" : "",
+      others.length ? "the worry" : "",
+    ].filter(Boolean).join(" or ");
     return {
       ok: true,
       version: this.version,
       ...(now ? { say_first_if_it_has_already_happened: now } : {}),
+      ...(changeable ? { can_change_on_the_page: changeable } : {}),
       root_cause: built.map.stop_rule,
       gates: built.map.threats.map((gate) => ({ id: gate.id, threat: gate.description, shields: names(gate.shields) })),
       worst_cases: built.map.worst_cases.map((item) => ({ threat: item.description, shields: names(item.shields) })),

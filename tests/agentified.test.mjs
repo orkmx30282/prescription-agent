@@ -1108,3 +1108,16 @@ test("a prescription says so beside its date when its knowledge is older than th
   assert.equal(checked(new Date(state.checked)), state.checked);
   assert.match(checked(later), /^\d{4}-\d{2}-\d{2} \(more than 90 days ago: the laws, programmes and products named below may have changed; confirm them with official sources before acting\)$/);
 });
+
+test("the draw result says what the visitor can change on the page, and nothing when there is no choice", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  App.page.askedStart = ""; App.page.askedAll = "";
+  const single = App.page.drawRegistered({ category: "subscription_trap", audience: "individual", subject: "You", protect: "Your savings", feared_harm: "D", starting_points: ["A"], other_worries: [] });
+  assert.equal(single.ok, true, single.reason);
+  assert.equal(PrescriptionRules.startingPoints("subscription_trap", "individual").length, 1);
+  assert.equal("can_change_on_the_page" in single, false);
+  const many = App.page.drawRegistered({ category: "business_disaster", audience: "organization", subject: "Your company", protect: "operations", feared_harm: "C2", starting_points: ["A4"], other_worries: ["it_vendor_risk"] });
+  assert.equal(many.ok, true, many.reason);
+  assert.equal(many.can_change_on_the_page, "the starting points or the worry");
+});
