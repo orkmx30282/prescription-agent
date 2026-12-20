@@ -1005,6 +1005,15 @@ test("a worry that names no cause gets its common causes, and each default exist
 test("what to do first keeps to the starting points it belongs to", () => {
   assert.match(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A6"]), /high ground/);
   assert.equal(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A4"]), "");
+  // A typhoon or flood does not get the advice for shaking, and an earthquake does not get the
+  // advice for a tornado.
+  const flood = PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A2"]);
+  assert.match(flood, /flood or storm-surge warning/);
+  assert.doesNotMatch(flood, /shaking/);
+  const quake = PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A1"]);
+  assert.match(quake, /shaking/);
+  assert.doesNotMatch(quake, /tornado/);
+  assert.match(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A1", "A2", "A3"]), /shaking.*tornado/s);
 });
 
 test("tidyDraft leaves every well-formed map as it is", () => {

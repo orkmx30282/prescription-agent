@@ -1851,7 +1851,7 @@
    "note": "Single type. A hurricane, cyclone or severe wind storm is the only starting point. A (the storm brings damaging wind to the area) → B1 (the wind damages the building) → C1 (residents are still in the damaged home or outdoors when debris flies) → D1 (debris or collapse injures people); B1 → C3 (the household cannot live in the damaged home or afford to repair it); A → B2 (the power is cut for a long time) → C2 (the home becomes dangerously cold, or a generator or heater used indoors poisons people with carbon monoxide). The building is damaged and the power cut whether or not residents are safe. Shields are what residents can install, sign up for or buy. Worst cases: C3 (home insurance, public disaster assistance); injury or serious harm to health (via D1 and D2: personal accident insurance).",
    "structure": {
     "stop_rule": "A hurricane, cyclone, tornado or severe storm (including hail) forms and makes landfall (cannot be controlled)",
-    "start_threat": "A major storm approaches and wind warnings are issued",
+    "start_threat": "A major storm brings damaging wind to the area",
     "vulnerability_chain": "STOP Rule → Gate A (the storm brings damaging wind) → Gate B1 (the wind damages the building) → Gate C1 (residents are still in the damaged home or outdoors) → Gate D1 (people are injured by debris or collapse); Gate B1 → Gate C3 (the home cannot be lived in); Gate A → Gate B2 (the power is cut for a long time) → Gate C2 (the home gets dangerously cold or people are poisoned by carbon monoxide)",
     "threat_chain": "A → B1 / B2; B1 → C1 / C3; C1 → D1; B2 → C2",
     "gates_without_shields": {
@@ -1913,7 +1913,7 @@
    "note": "Single type. Heavy rain, a storm surge or a river flood is the only starting point. A (the river rises or heavy rain overwhelms drains near the home) → B (the flood or landslide reaches the home) → C1 (residents are still at home: the warnings did not reach them, or they could not start evacuating) → D1 (people are trapped in flooded buildings) → E (people drown or are injured: final threat); B → C2 (the home is ruined and the household cannot afford to repair it: final threat), whether or not the residents got out. State '(via Gate E)' or '(via Gate C2)'; insurance and public assistance belong to C2. Situation: residents at home. Being stranded away from home is out of scope. For a slope above the home that may give way (a debris flow, a slope collapse or a landslide), use landslide.",
    "structure": {
     "stop_rule": "Heavy rain, a storm surge or a river flood occurs (cannot be controlled)",
-    "start_threat": "Rain intensifies and the risk of flooding and landslides rises sharply",
+    "start_threat": "The river rises or heavy rain overwhelms drains near the home",
     "vulnerability_chain": "STOP Rule → Gate A (the river rises or heavy rain overwhelms drains) → Gate B (the flood or landslide reaches the home) → Gate C1 (residents are still at home) → Gate D1 (people are trapped in flooded buildings) → Gate E (people drown or are injured); Gate B → Gate C2 (the home is ruined)",
     "threat_chain": "A → B → C1 → D1 → E; B → C2",
     "gates_without_shields": {
@@ -4211,7 +4211,13 @@
      "A2",
      "A6",
      "A7"
-    ]
+    ],
+    "if_happening_now_by_entry": {
+     "A1": "After strong or long shaking, keep away from shelves, machines and glass until it stops, then check for fire and gas. If the site is near the coast, move everyone to high ground or a safe upper floor at once without waiting for a tsunami warning, and stay there until the all-clear. Do not go back for equipment.",
+     "A2": "When a flood or storm-surge warning or an evacuation order comes, move everyone to high ground or a safe upper floor at once and stay there until the all-clear. When a tornado warning comes, move everyone to the storm shelter or an interior room on the lowest floor, away from windows. Do not go back for equipment.",
+     "A6": "When a tsunami warning comes, or after strong or long shaking near the coast, move everyone to high ground or a safe upper floor at once and stay there until the all-clear. Do not wait for a warning after strong shaking, and do not go back for equipment.",
+     "A7": "When a landslide warning comes, or the slope cracks, bulges, rumbles or springs muddy water, move everyone away from the slope at once, to a sturdy building away from it or a room on an upper floor on the side away from the slope, and stay there until the all-clear. Do not go back for equipment."
+    }
    },
    "key_shields": {
     "Gate A1: strong shaking from an earthquake hits the site": [
@@ -4229,8 +4235,7 @@
      "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate A4: a shipping route or port closes (a storm, a drought, a strike, an accident or a cyberattack), or a delivery company stops": [
      "[Deterrence][Organization] Contracts for a second shipping route and mode arranged in advance (a second forwarder using other ports, rail or air freight for urgent parts): When a sea route or port is closed or a port's systems are down, goods move another way, which breaks the chain to Gate C2.",
@@ -4238,8 +4243,7 @@
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
-     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
+     "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2."
     ],
     "Gate A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict": [
      "[Deterrence][Organization] Key parts and materials qualified from suppliers in more than one country or trading bloc, with the second source approved and under contract: when a war, sanctions or export controls cut off one country, deliveries continue from the other, which breaks the chain to Gate C2. Limit: a second source in another country usually costs more and must be kept qualified.",
@@ -4248,8 +4252,7 @@
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
      "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate A6: a tsunami hits the site": [
      "[Deterrence][Organization] Critical equipment raised above the expected tsunami depth (electrical rooms, generators, servers and key machines placed above the depth on the local hazard map): Water that enters the site does not reach what keeps the business running, which breaks the chain to Gate B."
@@ -4259,7 +4262,6 @@
      "[Deterrence][Organization] Slope stabilisation works on slopes the organization owns (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not give way onto the site, which breaks the chain to Gate B."
     ],
     "Gate A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide": [
-     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
@@ -4274,8 +4276,7 @@
      "[Defense][Organization] Storm shelter or safe room for everyone on shift, built to FEMA P-361 / ICC 500 (tornado and hurricane areas): People inside are protected even if the building fails, which breaks the chain to Gate C1.",
      "[Deterrence][Organization] Suppliers in different regions for key parts and materials, with safety stock held under contract: When one supplier's area is hit, another keeps delivering, which breaks the chain to Gate C2.",
      "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] For a key part or supplier, a long-term supply agreement with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate C2: operations stop": [
      "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D.",
