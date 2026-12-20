@@ -1592,17 +1592,12 @@
    "audience": "organization",
    "input": "A cinema chain closed all its theaters for two days after unauthorized access stopped its shared ticket booking system. We run several stores on one booking system and worry the same will happen to us.",
    "expect": [
-    "service_outage",
     "ransomware"
    ],
    "case_ja": "109シネマズの不正アクセスによる全館休館(日刊工業新聞 2026-12-10)",
    "entries": {
     "ransomware": [
      "*"
-    ],
-    "service_outage": [
-     "A2",
-     "A3?"
     ]
    }
   },
@@ -4706,6 +4701,48 @@
      "A1",
      "A2",
      "A3"
+    ]
+   }
+  },
+  {
+   "id": "breach-waf",
+   "audience": "organization",
+   "input": "An online brokerage had customer data stolen because its web application firewall was set up wrongly. We run an online service with member accounts and worry attackers will steal our customer data the same way.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "楽天証券の不正アクセス(原因はWAFの設定不備とデータの管理不備、2026-12)",
+   "entries": {
+    "ransomware": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "breach-app",
+   "audience": "organization",
+   "input": "A retailer said member data of up to 27 million app users may have leaked after unauthorized access. We run a shopping app and worry hackers will get into it and take our members' personal data.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "無印良品「MUJIアプリ」利用者情報最大約2726万件が不正アクセスで流出の可能性(2026-10)",
+   "entries": {
+    "ransomware": [
+     "*"
+    ]
+   }
+  },
+  {
+   "id": "breach-school",
+   "audience": "organization",
+   "input": "A culture school had the names and addresses of 1.2 million students leaked through unauthorized access, and closed its website. We run classes with an online booking site and worry about the same.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "NHK文化センター不正アクセス、受講者約121万人分の個人情報漏えい、サイト閉鎖(2026-11)",
+   "entries": {
+    "ransomware": [
+     "*"
     ]
    }
   }

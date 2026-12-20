@@ -1004,9 +1004,16 @@ export class PrescriptionRules {
           continue;
         }
         const match = worst.find((item) => viaOf(item) === via) || matches[0];
-        let target = (via && copy.worst_cases.find((item) => String(item?.description || "").includes(`(via ${via})`))) || copy.worst_cases[0];
+        let target = via && copy.worst_cases.find((item) => String(item?.description || "").includes(`(via ${via})`));
+        // A shield the knowledge base files under one drawn final gate belongs to that gate's own
+        // worst case, not to another one.
+        const viaGate = via && drawn.get(via);
+        const viaIsFinal = viaGate && (viaGate.is_final === true || !(viaGate.next_threats || []).length);
+        if (!target && !(viaIsFinal && copy.worst_cases.some((item) => /\(via Gate /.test(String(item?.description || ""))))) {
+          target = copy.worst_cases[0];
+        }
         if (!target) {
-          const final = (via && drawn.get(via)) || copy.threats.find((gate) => gate && (gate.is_final === true || !(gate.next_threats || []).length));
+          const final = (viaIsFinal && viaGate) || (via && drawn.get(via)) || copy.threats.find((gate) => gate && (gate.is_final === true || !(gate.next_threats || []).length));
           if (!final) {
             continue;
           }
