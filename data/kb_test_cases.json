@@ -4572,6 +4572,135 @@
      "A3"
     ]
    }
+  },
+  {
+   "id": "multi-ransom-3",
+   "audience": "organization",
+   "input": "We worry ransomware will get in through our unpatched VPN appliance, through stolen passwords for remote desktop, or through a phishing email to staff.",
+   "expect": [
+    "ransomware"
+   ],
+   "case_ja": "未修正のVPN機器、RDPの盗まれたパスワード、職員へのフィッシングメール(原因3つ・組織)",
+   "entries": {
+    "ransomware": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-care-3",
+   "audience": "organization",
+   "input": "In our care home we worry about residents being given the wrong medicine, falling when they get up alone at night, and choking on food they cannot swallow.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "誤薬、夜間の一人での起き上がりと転倒、嚥下できない食事での窒息(原因3つ・組織)",
+   "entries": {
+    "care_safety": [
+     "A1",
+     "A3",
+     "A5"
+    ]
+   }
+  },
+  {
+   "id": "multi-leak-4",
+   "audience": "organization",
+   "input": "We worry personal data will leak: an email sent to the wrong customer, a lost laptop, staff pasting data into ChatGPT, or a cloud storage bucket left public.",
+   "expect": [
+    "data_leak_org"
+   ],
+   "case_ja": "メール誤送信、ノートPC紛失、ChatGPTへの貼り付け、公開状態のクラウドストレージ(原因4つ・組織)",
+   "entries": {
+    "data_leak_org": [
+     "A1",
+     "A2",
+     "A4",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-site-3",
+   "audience": "organization",
+   "input": "Our factory worries about falls from the mezzanine, workers caught in the press, and forklifts hitting people.",
+   "expect": [
+    "workplace_injury"
+   ],
+   "case_ja": "中二階からの墜落、プレスへの巻き込まれ、フォークリフトとの接触(原因3つ・組織)",
+   "entries": {
+    "workplace_injury": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-home-3",
+   "audience": "individual",
+   "input": "With a toddler at home I worry about him getting into the bath alone, climbing onto the balcony railing, and swallowing a button battery.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "幼児が一人で浴室へ、ベランダの手すりによじ登る、ボタン電池の誤飲(原因3つ)",
+   "entries": {
+    "home_accident": [
+     "A2",
+     "A5",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-malware-3",
+   "audience": "individual",
+   "input": "I'm afraid of malware from cracked games on my PC, from a fake app on my Android phone, and from those fake 'verify you are human' pages that tell you to paste a command.",
+   "expect": [
+    "malware_infection"
+   ],
+   "case_ja": "PCの海賊版ゲーム、Androidの偽アプリ、コマンド貼り付けを促す偽認証ページ(原因3つ)",
+   "entries": {
+    "malware_infection": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-car-3",
+   "audience": "individual",
+   "input": "Car thieves near me use relay attacks, plug into the OBD port to bypass the immobilizer, and smash windows. I worry about my car.",
+   "expect": [
+    "car_theft"
+   ],
+   "case_ja": "リレーアタック、OBDポートからのイモビライザー解除、窓割り(原因3つ)",
+   "entries": {
+    "car_theft": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "multi-water-3",
+   "audience": "individual",
+   "input": "I worry about water damage in my flat: the washing machine hose bursting, pipes freezing in winter, or a leak from the flat upstairs.",
+   "expect": [
+    "home_water_leak"
+   ],
+   "case_ja": "洗濯機ホースの破裂、冬の凍結破裂、上階からの漏水(原因3つ)",
+   "entries": {
+    "home_water_leak": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
   }
  ]
 }
