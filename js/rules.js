@@ -77,11 +77,18 @@ export class PrescriptionRules {
       // Only what is needed to pick a category: get_category returns each starting point in full
       // with the gate it leads to. The runtime refuses any action result over 65,536 characters,
       // so the list keeps each starting point up to its arrow and leaves out the check date.
-      categories: Object.entries(KB.categories).map(([id, data]) => ({
-        id: id,
-        keywords: PrescriptionRules.shortKeywords(data.keywords || []),
-        startingPoints: (data.entry_routes || []).map((route) => String(route).split(" → ")[0]),
-      })),
+      // A worry is told apart by what happens and what is lost, not by a word it shares with the
+      // cause, so each entry says what it starts with and what it ends in. compare_worries gives
+      // the starting points in full.
+      categories: Object.entries(KB.categories).map(([id, data]) => {
+        const harms = PrescriptionRules.harms(id, PrescriptionRules.mainAudience(id));
+        return {
+          id: id,
+          keywords: PrescriptionRules.shortKeywords(data.keywords || []),
+          starts_with: harms.filter((harm) => harm.kind === "starting threat").map((harm) => harm.threat).join("; ") || data.structure?.start_threat || "",
+          ends_in: harms.filter((harm) => harm.kind === "final threat").map((harm) => harm.threat),
+        };
+      }),
     };
   }
 
@@ -451,7 +458,46 @@ export class PrescriptionRules {
       id,
       note: KB.categories[id].note || "",
       starting_points: Object.fromEntries(Object.keys(PrescriptionRules.AUDIENCES).map((audience) => [audience, PrescriptionRules.startingPoints(id, audience)])),
+      harms: Object.fromEntries(Object.keys(PrescriptionRules.AUDIENCES).map((audience) => [audience, PrescriptionRules.harms(id, audience)])),
     })) };
+  }
+
+  /**
+   * The audience a category's list entry is written for: its only audience, or individuals.
+   *
+   * :param id: The category ID.
+   * :return: "individual" or "organization".
+   */
+  static mainAudience(id) {
+    const data = KB.categories[id];
+    const only = data?.structure?.audiences;
+    if (Array.isArray(only) && only.length === 1) {
+      return only[0];
+    }
+    return data?.subject_type === "organization" ? "organization" : "individual";
+  }
+
+  /**
+   * What a registered worry protects against, for one audience: every threat after its starting
+   * points, with its gate id. The agent names the one the visitor fears, and a worry whose harms
+   * do not include it is not the visitor's worry.
+   *
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :return: [{id, threat, kind}], kind "starting threat", "threat" or "final threat"; [] for an
+   *     unknown ID.
+   */
+  static harms(id, audience) {
+    const data = KB.categories[id];
+    if (!data) {
+      return [];
+    }
+    const entries = PrescriptionRules.startingPoints(id, audience).map((point) => `Gate ${point.id}`);
+    const marked = new Set([...String(data.structure?.threat_chain || "").matchAll(/([A-Z][0-9]*)\s*\(starting threat\)/g)].map((found) => `Gate ${found[1]}`));
+    const kind = (gate) => (!gate.next.length ? "final threat" : marked.has(gate.id) ? "starting threat" : "threat");
+    return PrescriptionRules.route(id, audience, entries)
+      .filter((gate) => !entries.includes(gate.id))
+      .map((gate) => ({ id: gate.id.slice(5), threat: gate.words, kind: kind(gate) }));
   }
 
   /**
@@ -1461,7 +1507,7 @@ export class PrescriptionRules {
    * :return: true when the subject or what to protect is an animal and names no person or home.
    */
   static animalOnly(choice) {
-    if (choice?.category === "animal_disease") {
+    if (choice?.category === "animal_disease" || choice?.category === "lost_pet") {
       return false;
     }
     const words = `${choice?.subject || ""} ${choice?.protect || ""}`;

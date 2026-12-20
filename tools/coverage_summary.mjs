@@ -126,6 +126,22 @@ export function buildSummary() {
     "- `noaa_1`: only the judgment of each sample number survives, not the Event IDs.",
     "- Who judged: the samples were judged by AI (Claude) reading each record, with no second reviewer. The descriptions of each sample are in `samples/index.csv`.", "");
 
+  // Complaint and fraud-report statistics: the worries people actually bring, which incident
+  // databases leave out (deposits, contracts, loans).
+  const stats = read("complaint_stats.csv");
+  const kind2 = (rows, k) => rows.filter((r) => r["扱い"] === k).length;
+  const statLine = (label, rows) => {
+    const c = kind2(rows, "カバー"); const p = kind2(rows, "一部"); const n = kind2(rows, "未対応"); const x = kind2(rows, "対象外");
+    return `| ${label} | ${rows.length} | ${c} | ${p} | ${n} | ${x} | ${percent(c + p / 2, c + p + n)} |`;
+  };
+  lines.push("## Top categories in complaint and fraud-report statistics (`complaint_stats.csv`)", "",
+    "The most reported categories in national complaint and fraud-report statistics, checked against the knowledge base. Coverage = (covered + half of partly) / (covered + partly + not covered); out of scope (medicine) is left out.", "",
+    "| Source | Categories | Covered | Partly | Not covered | Out of scope | Coverage |", "|---|---|---|---|---|---|---|");
+  for (const source of [...new Set(stats.map((r) => r["出典"]))]) {
+    lines.push(statLine(source, stats.filter((r) => r["出典"] === source)));
+  }
+  lines.push(statLine("**All**", stats), "");
+
   // Test cases.
   const tests = read("test_case_records.csv");
   lines.push("## Test case records (`test_case_records.csv`)", "",

@@ -7564,7 +7564,7 @@
     "A1: a fake applicant with a stolen or AI-made identity applies for a remote job, using AI or a stand-in in the interview and technical test → B (starting threat)",
     "A2: a fake contractor takes work through a freelance or outsourcing platform under a stolen or borrowed identity → B"
    ],
-   "note": "Multi type. [Subject] An organization that hires remote staff or contractors. For a job seeker offered a fake job, or a developer sent malware in a fake job interview, use fake_job_scam or malware_infection; for an individual recruited to move money, use money_mule; for a staff member who leaks or posts data, use data_leak_org or sns_leakage. STOP Rule: fraudulent remote workers, including North Korean IT workers, who use stolen or fake identities, AI-written résumés, AI help in technical tests, stand-ins and laptop farms to get jobs and contracts (cannot be controlled). A1 (a remote job applicant) and A2 (a contractor through a freelance or outsourcing platform) converge on B (the fraudulent worker is hired and works on the organization's systems from a hidden location: starting threat) → C1 (the pay goes on to a sanctioned regime) → D1 (sanctions penalties; final threat) and B → C2 (source code, data or crypto assets are stolen, or malware is planted) → D2 (extortion or a leak and lost trust; final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Interviewers' judgment, HR training and checking references by hand depend on people and are not shields; automatic identity checks, device and sign-in controls, payment rules and access limits are. Reporting to the police or regulators is not a shield. Gates D1 and D2 stay empty. Draw A1 for employees, A2 for contractors and freelance platforms, both if the worry names neither.",
+   "note": "Multi type. [Subject] An organization that hires remote staff or contractors. For a job seeker offered a fake job, or a developer sent malware in a fake job interview, use fake_job_scam or malware_infection; for an individual recruited to move money, use money_mule; for a staff member who leaks or posts data, use data_leak_org or sns_leakage. STOP Rule: fraudulent remote workers, including North Korean IT workers, who use stolen or fake identities, AI-written résumés, AI help in technical tests, stand-ins and laptop farms to get jobs and contracts (cannot be controlled). A1 (a remote job applicant) and A2 (a contractor through a freelance or outsourcing platform) converge on B (the fraudulent worker is hired and works on the organization's systems from a hidden location: starting threat) → C1 (the pay goes on to a sanctioned regime) → D1 (sanctions penalties; final threat) and B → C2 (source code, data or crypto assets are stolen, or malware is planted) → D2 (extortion or a leak and lost trust; final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Interviewers' judgment, HR training and checking references by hand depend on people and are not shields; automatic identity checks, device and sign-in controls, payment rules, blocks on sending files out and automatic suspension on theft are. Least privilege is not a shield at C2: working as designed, it still leaves the worker the code and data the task needs, to steal or to plant malware in. Reporting to the police or regulators is not a shield. Gates D1 and D2 stay empty. Draw A1 for employees, A2 for contractors and freelance platforms, both if the worry names neither.",
    "structure": {
     "stop_rule": "Fraudulent remote workers, including North Korean IT workers, who use stolen or fake identities, AI-written résumés, AI help in technical tests, stand-ins and laptop farms to get jobs and contracts (cannot be controlled)",
     "start_threat": "The fraudulent worker is hired and works on the organization's systems from a hidden location",
@@ -7596,7 +7596,6 @@
     ],
     "Gate B: the fraudulent worker is hired and works on the organization's systems from a hidden location (starting threat)": [
      "[Deterrence][Organization] Pay sent only to an account in the worker's own name at a bank in the country of employment, checked by the bank's payee name check where it exists (UK: Confirmation of Payee), and never to crypto wallets or money-transfer services: the international transfers and crypto payments the scheme asks for are refused, which breaks the chain to Gate C1. Limit: a facilitator's local account in the stolen identity's name can still receive the pay.",
-     "[Deterrence][Organization] Least privilege and just-in-time access for new hires and contractors (no production credentials, secrets, crypto wallets or source code beyond the task; elevation only for approved, time-limited sessions, e.g. CyberArk, BeyondTrust): a fraudulent worker reaches only what the task needs, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] DLP that blocks uploads of source code and confidential files to personal cloud storage, personal code-hosting accounts and outside AI services (e.g. Microsoft Purview, Netskope): files cannot be sent out of the organization, which breaks the chain to Gate C2.",
      "[Detection][Organization] Insider risk detection that flags mass downloads, repository cloning and access outside the person's role and suspends the account automatically (e.g. Microsoft Purview Insider Risk Management, Code42 Incydr): theft in progress is stopped, which breaks the chain to Gate C2."
     ],
@@ -7608,7 +7607,366 @@
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Organization] Cyber insurance with data breach and cyber extortion cover: response costs, legal fees and damages after the theft are covered, so the organization does not fail financially. Limit: policies may exclude losses tied to sanctions breaches."
    ],
-   "last_checked": "2026-12-19 21:00"
+   "last_checked": "2026-12-20 08:30"
+  },
+  "ai_agent_hijack": {
+   "keywords": [
+    "my AI assistant reads my email and could be tricked",
+    "prompt injection",
+    "hidden instructions in an email for my AI",
+    "AI agent that pays my bills",
+    "AI browser agent",
+    "agent mode in an AI browser",
+    "my AI assistant could be hijacked",
+    "hidden text on a web page tricks my AI",
+    "AI assistant leaks my private data",
+    "AI assistant with access to my calendar and files"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: an attacker hides instructions in an email, document or calendar invite that the person's AI assistant reads → B (the AI assistant follows the hidden instructions: starting threat)",
+    "A2: an attacker hides instructions in a web page that the person's AI browser agent visits → B"
+   ],
+   "note": "Multi type. [Subject] An individual who lets an AI assistant or AI browser agent read their mail, files or web pages and act for them (send messages, buy, pay). For an organization's AI agents, use ai_loss_of_control; for a fake AI app, extension or MCP server, use fake_ai_tool; for a scam email aimed at the person, use phishing. STOP Rule: attackers who hide instructions for AI assistants in emails, documents, calendar invites and web pages (prompt injection) (cannot be controlled). Never use 'trusting the AI' or 'giving it too much access' as the STOP Rule. A1 (an email, document or calendar invite) and A2 (a web page) converge on B (the AI assistant follows the hidden instructions: starting threat) → C1 (private mail, files or details the assistant can reach are sent to the attacker: final threat); B → C2 (the assistant pays, buys or transfers money on the attacker's instructions) → D2 (the person loses the money: final threat). The worst cases are C1 and D2; state '(via Gate C1)' or '(via Gate D2)'. Gates A1 and A2 stay empty: screening content for hidden instructions is run by the AI provider, not set up by the person, and approving only some sites still leaves hidden instructions on the approved ones. Gate C1 stays empty: once the assistant can read private data, nothing the person sets up keeps a hijacked assistant from passing it on. Reading each request before approving it depends on the person's attention and is not a shield. Draw A1 for mail, documents or calendars, A2 for web pages, both if the worry names neither.",
+   "structure": {
+    "stop_rule": "Attackers who hide instructions for AI assistants in emails, documents, calendar invites and web pages (prompt injection) (cannot be controlled)",
+    "start_threat": "The AI assistant follows the hidden instructions",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2; C2 → D2",
+    "gates_without_shields": {
+     "C1": "private mail, files or details the assistant can reach are sent to the attacker",
+     "D2": "the person loses the money"
+    },
+    "final_gates": [
+     "C1",
+     "D2"
+    ],
+    "audiences": [
+     "individual"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Attackers who hide instructions for AI assistants in emails, documents and calendar invites",
+     "A2": "Attackers who hide instructions for AI browser agents in web pages"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Stop the assistant's task, sign it out of your mail and other accounts and remove its connections. If it paid or sent money, call your bank or card issuer at once on the number on your card. Change the passwords of the accounts it used."
+   },
+   "key_shields": {
+    "Gate A1: an attacker hides instructions in an email, document or calendar invite that the person's AI assistant reads": [],
+    "Gate A2: an attacker hides instructions in a web page that the person's AI browser agent visits": [],
+    "Gate B: the AI assistant follows the hidden instructions (starting threat)": [
+     "[Deterrence][Individual] AI browser agent run signed out of the person's accounts (ChatGPT Atlas logged-out mode): the agent works without the person's sign-ins, so a hijacked agent cannot open their mail, files or payment accounts, which breaks the chain to Gates C1 and C2.",
+     "[Deterrence][Individual] An AI browser agent that is barred from payments and banking (Claude in Chrome cannot make purchases or financial transactions and cannot open banking, investment or cryptocurrency sites, whatever its permissions): an instruction to pay or move money cannot be carried out, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] No payment card saved, and no online banking signed in, in the AI assistant, in the browser it controls or in the accounts it uses: a hijacked assistant has nothing to pay with, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: the assistant pays, buys or transfers money on the attacker's instructions": [
+     "[Defense][Individual] A virtual card with a spending limit for purchases the AI assistant makes (e.g. Privacy.com in the US, which declines charges over the limit and can lock a card to one merchant): the most the assistant can spend is capped, which breaks the chain to Gate D2.",
+     "[Defense][Individual] Low limits on transfers and card payments set in the bank or card app: Low limits keep each payment small, so balances cannot be emptied before the misuse is stopped, which breaks the chain to Gate D2.",
+     "[Detection][Individual] Alerts for every payment and transfer made with the cards and accounts the assistant can use: Each payment or transfer triggers an alert, so misuse is stopped before the balance is drained, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
+    ]
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-20 10:00"
+  },
+  "fake_ai_tool": {
+   "keywords": [
+    "fake ChatGPT app",
+    "fake AI app",
+    "fake AI browser extension",
+    "malicious Chrome extension posing as an AI tool",
+    "fake Claude or Gemini extension",
+    "malicious VS Code extension",
+    "fake MCP server",
+    "malicious MCP server steals keys",
+    "an extension for my AI coding tool stole my API keys",
+    "fake AI app from an ad"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "entry_routes": [
+    "A1: criminals offer a fake AI app or browser extension posing as a well-known AI tool, through ads, search results or app and extension stores → B (the fake or malicious tool is installed and runs with the person's access: starting threat)",
+    "A2: criminals publish a malicious extension for a code editor used with AI coding tools → B",
+    "A3: criminals publish a malicious MCP server that AI tools connect to → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For other malware, use malware_infection; for a genuine package or update that attackers took over, use it_vendor_risk; for package names that AI coding tools invent, use slopsquatting. STOP Rule: criminals who publish fake or malicious AI apps, browser extensions, code editor extensions and MCP servers posing as genuine AI tools (cannot be controlled). Never use 'installing carelessly' as the STOP Rule. A1 (a fake AI app or browser extension), A2 (a code editor extension) and A3 (an MCP server) converge on B (the fake or malicious tool is installed and runs with the person's access: starting threat). B → C1 (API keys and access tokens for AI and cloud services are stolen) → D1 (the stolen keys run up charges on the person's or organization's accounts: final threat). B → C2 (saved passwords, signed-in sessions and AI chats are stolen) → D2 (accounts are taken over and private information is exposed: final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Gate A3 stays empty: allow-lists for MCP servers match only the server's name, so a malicious server under an allowed name still runs. Gates B and C2 stay empty: a tool running with the person's access can read what they can. Reading reviews and checking the publisher depend on people and are not shields. Draw A1 for apps and browser extensions, A2 for code editor extensions, A3 for MCP servers; A1 and A2 if the worry names none.",
+   "structure": {
+    "stop_rule": "Criminals who publish fake or malicious AI apps, browser extensions, code editor extensions and MCP servers posing as genuine AI tools (cannot be controlled)",
+    "start_threat": "The fake or malicious tool is installed and runs with the person's access",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "the stolen keys run up charges on the person's or organization's accounts",
+     "D2": "accounts are taken over and private information is exposed"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Criminals who offer fake AI apps and browser extensions",
+     "A2": "Criminals who publish malicious code editor extensions",
+     "A3": "Criminals who publish malicious MCP servers"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Remove the app, extension or MCP server. From another device, revoke and replace your API keys and tokens, change your passwords and sign out of all sessions. At work, tell the IT team at once."
+   },
+   "key_shields": {
+    "Gate A1: criminals offer a fake AI app or browser extension posing as a well-known AI tool, through ads, search results or app and extension stores": [
+     "[Deterrence][Individual] Smart App Control on Windows 11, or Gatekeeper left at its default on a Mac (against fake AI desktop apps): only apps from known, signed developers can run, so a fake AI app downloaded from an ad or a look-alike site does not start, which breaks the chain to Gate B.",
+     "[Detection][Individual] Chrome Enhanced Safe Browsing (warning before an extension from an untrusted developer is installed): installing an extension whose developer Chrome does not trust shows a warning first, which breaks the chain to Gate B. The final decision rests with whoever sees the warning.",
+     "[Deterrence][Organization] Browser extension allow-list set through device management (Chrome Enterprise policies that block all extensions except those on ExtensionInstallAllowlist; Microsoft Edge has the same policies): only extensions the organization has approved can be installed, which breaks the chain to Gate B."
+    ],
+    "Gate A2: criminals publish a malicious extension for a code editor used with AI coding tools": [
+     "[Deterrence][Both] VS Code extension allow-list (the extensions.allowed setting in VS Code 1.96 and later, or the AllowedExtensions policy that organizations deploy through device management): extensions that are not on the list cannot be installed, and installed ones that are not allowed are disabled, which breaks the chain to Gate B."
+    ],
+    "Gate A3: criminals publish a malicious MCP server that AI tools connect to": [],
+    "Gate B: the fake or malicious tool is installed and runs with the person's access (starting threat)": [],
+    "Gate C1: API keys and access tokens for AI and cloud services are stolen": [
+     "[Defense][Both] A hard spending limit on AI and cloud API accounts (prepaid credits with automatic recharge turned off, or a monthly spend limit set in the provider's console where it offers one): stolen keys cannot run up charges beyond the limit, which breaks the chain to Gate D1."
+    ],
+    "Gate C2: saved passwords, signed-in sessions and AI chats are stolen": []
+   },
+   "worst_case_shields": [
+    "(via Gate D2) [Recovery][Organization] Cyber insurance with data breach cover: response costs, legal fees and damages after the breach are covered, so the organization does not fail financially."
+   ],
+   "last_checked": "2026-12-20 10:00"
+  },
+  "slopsquatting": {
+   "keywords": [
+    "slopsquatting",
+    "AI suggested a package that does not exist",
+    "hallucinated package name",
+    "AI coding assistant recommended a fake library",
+    "package hallucination",
+    "the AI told me to pip install a package that turned out to be malware",
+    "AI agent installed a malicious npm package",
+    "AI-invented dependency"
+   ],
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "entry_routes": [
+    "A: an AI coding assistant or agent suggests a software package that does not exist, and attackers have published malware under that name → B (the developer or the AI agent installs the package: starting threat)"
+   ],
+   "note": "Single type. [Subject] An organization that develops software, or an individual developer; keep their shields apart. For a genuine package or update that attackers took over, use it_vendor_risk; for an organization's AI agent acting outside its task, use ai_loss_of_control. STOP Rule: attackers who publish malware under package names that AI coding tools invent (slopsquatting) (cannot be controlled). Never use 'trusting the AI' as the STOP Rule. A (an AI coding tool suggests a package that does not exist, and attackers have published malware under that name) → B (the developer or the AI agent installs the package: starting threat) → C (the package's code runs and steals keys and passwords, or adds a backdoor to the software) → D (attackers use the stolen keys or the backdoor to get into accounts and systems: final threat). The worst case is D; state '(via Gate D)'. Gates B and C stay empty: once a malicious package is installed and its code runs, nothing set up in advance keeps it from stealing or planting. Checking each package name by hand and code review depend on people and are not shields.",
+   "structure": {
+    "stop_rule": "Attackers who publish malware under package names that AI coding tools invent (slopsquatting) (cannot be controlled)",
+    "start_threat": "The developer or the AI agent installs the package",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "attackers use the stolen keys or the backdoor to get into accounts and systems"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Remove the package, revoke and replace every key, token and password on the machine or build system that installed it, and check recent commits and builds for changes you did not make. At work, tell the security team at once."
+   },
+   "key_shields": {
+    "Gate A: an AI coding assistant or agent suggests a software package that does not exist, and attackers have published malware under that name": [
+     "[Deterrence][Organization] Package downloads only through a curated internal registry that allows approved packages (e.g. JFrog Artifactory with JFrog Curation and a policy that blocks packages not labelled as allowed): a package the organization has not approved cannot be downloaded, so an invented name is refused, which breaks the chain to Gate B.",
+     "[Deterrence][Both] A package firewall in front of the package manager (e.g. Socket Firewall, free for npm, yarn, pnpm, pip, uv and cargo): packages known to be malicious are blocked at install time, which breaks the chain to Gate B."
+    ],
+    "Gate B: the developer or the AI agent installs the package (starting threat)": [],
+    "Gate C: the package's code runs and steals keys and passwords, or adds a backdoor to the software": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Cyber insurance with data breach and incident response cover: response costs, legal fees and damages after the break-in are covered, so the organization does not fail financially."
+   ],
+   "last_checked": "2026-12-20 10:00"
+  },
+  "prepaid_supplier_failure": {
+   "keywords": [
+    "wedding venue may go bankrupt",
+    "paid a deposit and the company may go bust",
+    "travel company collapsed before my trip",
+    "gym closed after I paid for a year",
+    "language school went bankrupt",
+    "builder went bust after I paid a deposit",
+    "furniture shop went into administration before delivery",
+    "prepaid course and the salon closed",
+    "deposit lost when the business failed",
+    "airline went bust after I booked"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "C",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a business the person paid in advance (a wedding venue or supplier, a builder, a furniture maker, a gym, a school or salon course) runs out of money → B (the business stops trading before it provides what was paid for: starting threat)",
+    "A2: a travel company the person booked a trip with runs out of money → B"
+   ],
+   "note": "Multi type. [Subject] An individual or household that paid a business in advance. For a fake shop that never meant to deliver, use fake_online_shop; for an advance-fee scam, use advance_fee_scam; for the person's own employer going bankrupt, use job_loss; for a subscription that is hard to cancel, use subscription_trap. STOP Rule: businesses that take payment in advance and then run out of money and stop trading (cannot be controlled). Never use 'choosing a risky business' as the STOP Rule. A1 (a venue, builder, shop, gym, school or salon) and A2 (a travel company) converge on B (the business stops trading before it provides what was paid for: starting threat) → C (the money paid in advance is lost: final threat). The worst case is C; state '(via Gate C)'. Gates A1 and A2 stay empty: the person cannot keep a business from failing. Card protection, travel protection schemes and insurance pay the money back, so they are written at B. Asking about a business's finances and paying in stages depend on the person's judgment and are not shields. Draw A2 for trips and package holidays, A1 otherwise.",
+   "structure": {
+    "stop_rule": "Businesses that take payment in advance and then run out of money and stop trading (cannot be controlled)",
+    "start_threat": "The business stops trading before it provides what was paid for",
+    "threat_chain": "A1 / A2 → B (starting threat) → C",
+    "gates_without_shields": {
+     "C": "the money paid in advance is lost"
+    },
+    "final_gates": [
+     "C"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Businesses that take deposits or prepayments and then run out of money",
+     "A2": "Travel companies that collapse after taking bookings"
+    },
+    "only_for": {
+     "Package holidays booked with protection for the travel company's failure (UK: an ATOL-protected package that includes a flight, or a package without a flight from an ABTA member)": [
+      "A2"
+     ],
+     "Wedding or event insurance with supplier failure cover, bought when the first deposit is paid": [
+      "A1"
+     ]
+    },
+    "default_starts": [
+     "A1"
+    ],
+    "if_happening_now": "Contact your card issuer at once and the administrator or liquidator, keep the contract, receipts and card statements, and claim through any travel protection scheme or insurance that covers the booking."
+   },
+   "key_shields": {
+    "Gate A1: a business the person paid in advance (a wedding venue or supplier, a builder, a furniture maker, a gym, a school or salon course) runs out of money": [],
+    "Gate A2: a travel company the person booked a trip with runs out of money": [],
+    "Gate B: the business stops trading before it provides what was paid for (starting threat)": [
+     "[Recovery][Individual] Paying the deposit or prepayment by credit card (UK: section 75 of the Consumer Credit Act makes the card issuer jointly liable for purchases over £100 and up to £30,000, even when only the deposit went on the card; US and Australia: a chargeback for a service not provided, within the card scheme's time limits): the card issuer pays back what the failed business owed, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Package holidays booked with protection for the travel company's failure (UK: an ATOL-protected package that includes a flight, or a package without a flight from an ABTA member): the money paid for the trip is refunded if the travel company collapses before departure, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Wedding or event insurance with supplier failure cover, bought when the first deposit is paid: deposits lost when the venue or a supplier goes out of business are paid back within the policy, which breaks the chain to Gate C."
+    ]
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-20 10:00"
+  },
+  "vacant_house": {
+   "keywords": [
+    "empty house",
+    "vacant house",
+    "my late parents' house stands empty",
+    "inherited house nobody lives in",
+    "akiya",
+    "arson at an empty house",
+    "squatters in an empty property",
+    "second home left empty for months",
+    "house waiting to be sold stands empty",
+    "nobody lives in the family home any more"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: an arsonist picks out the empty house → B (someone gets onto the empty property unseen: starting threat)",
+    "A2: thieves, vandals or squatters pick out the empty house → B"
+   ],
+   "note": "Multi type. [Subject] An individual or family who owns a house that nobody lives in (an inherited home, a second home, a home waiting to be sold). For a home that is empty only while the family is away, use home_invasion; for leaks and burst pipes, use home_water_leak; for a fire caused by wiring or appliances, use home_fire. STOP Rule: arsonists, thieves, vandals and squatters who pick out houses that nobody lives in (cannot be controlled). Never use 'leaving the house empty' as the STOP Rule. A1 (an arsonist) and A2 (thieves, vandals or squatters) converge on B (someone gets onto the empty property unseen: starting threat) → C1 (a fire is set at the house) → D1 (the house burns down, and the fire may spread to neighbouring homes: final threat); B → C2 (they get into the house) → D2 (belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot: final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Keeping the garden tidy, clearing post and asking neighbours to keep an eye on the house depend on people and are not shields. Draw both A1 and A2 unless the worry names only one.",
+   "structure": {
+    "stop_rule": "Arsonists, thieves, vandals and squatters who pick out houses that nobody lives in (cannot be controlled)",
+    "start_threat": "Someone gets onto the empty property unseen",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2",
+    "gates_without_shields": {
+     "D1": "the house burns down, and the fire may spread to neighbouring homes",
+     "D2": "belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot"
+    },
+    "final_gates": [
+     "D1",
+     "D2"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Arsonists who pick out houses that nobody lives in",
+     "A2": "Thieves, vandals and squatters who pick out houses that nobody lives in"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "If someone is in the house or a fire has started, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire). Do not go in or confront them."
+   },
+   "key_shields": {
+    "Gate A1: an arsonist picks out the empty house": [
+     "[Deterrence][Individual] Motion-activated floodlights around the empty house: anyone who comes onto the property after dark is lit up at once, which deters arsonists and breaks the chain to Gate B."
+    ],
+    "Gate A2: thieves, vandals or squatters pick out the empty house": [
+     "[Deterrence][Individual] Visible security cameras that work without Wi-Fi at the empty house (cellular cameras on 4G LTE, e.g. Arlo Go 2): approaches are recorded even where the house has no internet connection, which deters thieves and squatters and breaks the chain to Gate B."
+    ],
+    "Gate B: someone gets onto the empty property unseen (starting threat)": [
+     "[Deterrence][Individual] Reinforced doors, locks and ground-floor windows on the empty house (US: ANSI/BHMA Grade 1 deadbolts; UK: PAS 24 doors and windows; Australia: AS 5039 security doors): forcing entry takes long enough that intruders give up, which breaks the chain to Gate C2."
+    ],
+    "Gate C1: a fire is set at the house": [
+     "[Detection][Individual] Smoke alarms linked to a monitored alarm system (US: UL-listed central station; UK: NSI or SSAIB-approved monitoring; Australia: AS 2201 monitoring): a fire in the empty house is reported to a monitoring centre that calls the fire service and the owner, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C2: they get into the house": [
+     "[Detection][Individual] Monitored intruder alarm at the empty house (US: UL-listed central station; UK: NSI or SSAIB-approved; Australia: AS 2201 monitoring): door and window sensors alert a monitoring centre that calls the owner and the police while the intruders are still inside, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Unoccupied property insurance (fire cover; standard home insurance often limits or ends cover once a home has been empty for 30 to 60 days): fire damage to the empty house is paid for within the policy.",
+    "(via Gate D2) [Recovery][Individual] Unoccupied property insurance (theft, vandalism and malicious damage cover): theft and damage at the empty house are paid for within the policy."
+   ],
+   "last_checked": "2026-12-20 10:00"
+  },
+  "lost_pet": {
+   "keywords": [
+    "my dog will run away during fireworks",
+    "dog ran away",
+    "cat escaped",
+    "lost pet",
+    "missing cat",
+    "my cat gets out of the window",
+    "pet stolen",
+    "dog theft",
+    "afraid my dog will never be found",
+    "the dog got out through the gate"
+   ],
+   "stop_rule_type": "multi",
+   "max_depth": "C",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: fireworks, thunder or another sudden loud noise panics the pet and it bolts → B (the pet is lost or taken, and the owner does not know where it is: starting threat)",
+    "A2: the pet slips out through a door, gate or window → B",
+    "A3: a thief takes the pet from the garden, a car or outside a shop → B"
+   ],
+   "note": "Multi type. [Subject] An individual or family with a pet dog or cat. For livestock or poultry disease, use animal_disease; a pet's own illness or treatment is not covered. STOP Rule: sudden loud noises that panic pets, a pet's own urge to roam, and thieves who take pets (cannot be controlled). Never use 'a careless owner' as the STOP Rule. A1 (a sudden noise panics the pet), A2 (it slips out through a door, gate or window) and A3 (a thief takes it) converge on B (the pet is lost or taken, and the owner does not know where it is: starting threat) → C1 (the pet is never found or returned: final threat); B → C2 (the pet is hit by a car or injured while loose: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Gate A3 stays empty: nothing the owner sets up stops a determined thief, and a tracker helps only after the pet is gone (it is written at B). Gate B has no shield for C2. Keeping the pet indoors during fireworks and holding the lead firmly depend on people and are not shields. Draw A1 for fireworks or storms, A2 for a door, gate or window, A3 for theft; A1 and A2 if the worry names no cause.",
+   "structure": {
+    "stop_rule": "Sudden loud noises that panic pets, a pet's own urge to roam, and thieves who take pets (cannot be controlled)",
+    "start_threat": "The pet is lost or taken, and the owner does not know where it is",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2",
+    "gates_without_shields": {
+     "C1": "the pet is never found or returned",
+     "C2": "the pet is hit by a car or injured while loose"
+    },
+    "final_gates": [
+     "C1",
+     "C2"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Fireworks, thunder and other sudden loud noises that panic pets",
+     "A2": "A pet's own urge to roam",
+     "A3": "Thieves who take pets"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Search nearby at once, call local vets, animal shelters and the council or city animal service, and report the pet as lost to the microchip database. If it was stolen, report it to the police."
+   },
+   "key_shields": {
+    "Gate A1: fireworks, thunder or another sudden loud noise panics the pet and it bolts": [
+     "[Defense][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): a frightened pet cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
+    ],
+    "Gate A2: the pet slips out through a door, gate or window": [
+     "[Defense][Individual] Cat-proof screens or netting fitted to windows and balconies: the pet cannot get out through an open window or over a balcony, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a thief takes the pet from the garden, a car or outside a shop": [],
+    "Gate B: the pet is lost or taken, and the owner does not know where it is (starting threat)": [
+     "[Recovery][Individual] A microchip registered with up-to-date contact details on a database (required for dogs and, since 10 June 2024, cats in England; in Japan, required for dogs and cats sold by breeders and pet shops since June 2022): a vet, shelter or warden who finds the pet scans it and contacts the owner, which breaks the chain to Gate C1.",
+     "[Detection][Individual] A GPS tracker on the collar with a virtual fence (e.g. Tractive, which sends an escape alert when the pet leaves the safe zone and shows its live location): the owner learns at once that the pet has left and can see where it is, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate C2) [Recovery][Individual] Pet insurance with accident cover: vet treatment after the pet is hit or injured is paid for within the policy."
+   ],
+   "last_checked": "2026-12-20 10:00"
   }
  }
 }

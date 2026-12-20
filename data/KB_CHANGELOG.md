@@ -2,6 +2,22 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (six new categories)
+
+- New categories for worries the knowledge base did not have, found when real worries were drawn in the wrong category or failed:
+  - ai_agent_hijack (individual): hidden instructions in mail, documents or web pages make a person's AI assistant or AI browser agent act for the attacker. Shields at B: an AI browser agent run signed out (ChatGPT Atlas logged-out mode), an agent barred from payments and banking (Claude in Chrome), no card or online banking in reach of the agent; at C2: a spending-limited virtual card (Privacy.com), low payment limits, payment alerts. A1, A2 and C1 stay empty.
+  - fake_ai_tool (individual and organization): fake AI apps and browser extensions, malicious code editor extensions and MCP servers. Shields: Smart App Control or Gatekeeper, Chrome Enhanced Safe Browsing's warning on untrusted extensions, an extension allow-list through device management, the VS Code extension allow-list (extensions.allowed, AllowedExtensions policy), a hard spending limit on API accounts. A3 (MCP servers) stays empty: MCP allow-lists match only the server's name.
+  - slopsquatting (individual and organization): malware published under package names that AI coding tools invent. Shields at A: a curated internal registry that allows only approved packages (JFrog Curation), a package firewall (Socket Firewall).
+  - prepaid_supplier_failure (individual): a business paid in advance stops trading. Shields at B: paying by credit card (UK section 75 for £100 to £30,000; chargeback), ATOL or ABTA package protection, wedding insurance with supplier failure cover.
+  - vacant_house (individual): arson, theft, vandalism and squatting at a house nobody lives in. Shields: floodlights, cellular cameras (Arlo Go 2), reinforced doors and windows, monitored smoke and intruder alarms; worst cases: unoccupied property insurance.
+  - lost_pet (individual): a pet panics and bolts, slips out, or is stolen. Shields: a secure fence with self-closing gates, cat-proof window netting, a registered microchip (England: cats since 10 June 2024), a GPS tracker with a virtual fence (Tractive); worst case: pet insurance with accident cover.
+- No existing note was changed. Worries had been drawn in the wrong category because they shared one word with its cause (a wedding deposit drawn as job_loss for "bankrupt", an empty house as home_invasion for "house", a fake VS Code extension as malware_infection for "fake") while sharing none with what that category protects. That is now handled by how a worry is chosen, not by notes: list_categories gives each worry the threat it starts with and the final threats it ends in (in place of its starting points, which compare_worries gives in full), compare_worries gives every threat with its gate id, and draw_prescription draws only when the agent names the gate whose threat the visitor fears (feared_harm).
+- The front agent's instructions say that a worry centred on animals fits only animal_disease or lost_pet.
+
+## 2026-12-20 (fake_remote_hire: least privilege removed)
+
+- fake_remote_hire: removed least privilege and just-in-time access from Gate C2. Working as designed, it still leaves the worker the code and data the task needs, to steal or to plant malware in, so it does not keep C2's threat from happening (the author's rule for judging a shield). Gate C2 keeps DLP and insider risk detection. The category note now says why.
+
 ## 2026-12-19 (placement wording in category notes)
 
 - phishing and ransomware notes now describe where a shield goes in the author's words (a shield is written at the gate whose threat it keeps from happening), with the gates the page shows: in ransomware, FIDO2 and MFA at C1, ITDR at D1, SOAR at D2, application and script control at B2, egress filtering at C2, PAM and Credential Guard at D1, segmentation and LAPS at D2, DLP, data minimization and egress allow-listing at E1, stopping encryption at E2. No shield moved.

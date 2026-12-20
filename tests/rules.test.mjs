@@ -32,9 +32,9 @@ function gate(map, id) {
   return map.threats.find((item) => item.id === id);
 }
 
-test("the list has the 95 non-medical worries and no medical ones", () => {
+test("the list has the 101 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 95);
+  assert.equal(list.count, 101);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
@@ -55,8 +55,15 @@ test("every knowledge-base read stays well under the runtime's 65,536-character 
   for (const entry of PrescriptionRules.listCategories().categories) {
     assert.ok(size(PrescriptionRules.getCategory(entry.id)) < limit, `${entry.id} is too large.`);
   }
-  const entry = PrescriptionRules.listCategories().categories.find((item) => item.id === "belongings_theft");
-  assert.ok(entry.startingPoints.every((point) => !point.includes("→")), "the list keeps starting points up to their arrow.");
+  // Each worry in the list says what it starts with and what it ends in, so a worry is told apart by
+  // its harms, not by a word it shares with the cause; the starting points are in compare_worries.
+  const entry = PrescriptionRules.listCategories().categories.find((item) => item.id === "job_loss");
+  assert.equal(entry.starts_with, "the person's income stops or falls sharply");
+  assert.deepEqual(entry.ends_in, ["the home is lost or debts become unmanageable: personal bankruptcy"]);
+  assert.equal(entry.startingPoints, undefined);
+  for (const item of PrescriptionRules.listCategories().categories) {
+    assert.ok(item.starts_with && item.ends_in.length, `${item.id} says what it starts with and ends in.`);
+  }
   assert.deepEqual(PrescriptionRules.shortKeywords(["car crash", "Account hacked", "my account hacked again"]), ["car crash", "my account hacked again"], "the list leaves out keywords repeated inside longer ones.");
   assert.ok(PrescriptionRules.getCategory("belongings_theft").entry_routes.some((route) => route.includes("→")), "get_category keeps the full routes.");
 });
@@ -140,7 +147,7 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 95);
+  assert.equal((await shared[0].execute({})).count, 101);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 

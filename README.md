@@ -21,7 +21,7 @@ low spending limit, then delete the saved setup and close the tab afterwards.
 
 | Agent | Job |
 | --- | --- |
-| `prescription_coordinator` (front) | Compares the closest worries and chooses the worry, the audience and the starting points; the page builds the prescription. For a worry that is not registered it drafts a map and asks the reviewer |
+| `prescription_coordinator` (front) | Compares the closest worries and chooses the worry, the audience, the harm the visitor fears and the starting points; the page builds the prescription. For a worry that is not registered it drafts a map and asks the reviewer |
 | `axiom_reviewer` | Checks the draft for an unregistered worry against the axioms, lists problems with fixes |
 
 Worries in the knowledge base use only its gates and shields. For other worries the prescription
@@ -35,13 +35,13 @@ catalogue. The page shows that such a prescription is not checked against the kn
 
 | Action | Effect | Wraps |
 | --- | --- | --- |
-| `list_categories` | read | `PrescriptionRules.listCategories` (js/rules.js) |
+| `list_categories` | read | `PrescriptionRules.listCategories` (js/rules.js): each worry's keywords, the threat it starts with and the final threats it ends in |
 | `get_category` | read | `PrescriptionRules.getCategory` |
 | `get_axioms` | read | `PrescriptionRules.getAxioms` |
 | `get_shield_catalogue` | read | `PrescriptionRules.getCatalogue`: the general shields for a worry outside the knowledge base |
 | `get_map` | read | `App.page.getState` (js/app.js) |
-| `compare_worries` | read | `PrescriptionRules.compareWorries`: the notes and starting points of up to three worries, to choose between them |
-| `draw_prescription` | write | `App.page.drawRegistered`: the agent only chooses the worry, the audience and the starting points; `PrescriptionRules.assemble` builds every gate, shield and worst case from the knowledge base. The visitor can change the starting points or the worry on the page, without a model |
+| `compare_worries` | read | `PrescriptionRules.compareWorries`: the notes, starting points and harms (every threat after the starting points, with its gate id) of up to three worries, to choose between them |
+| `draw_prescription` | write | `App.page.drawRegistered`: the agent only chooses the worry, the audience and the starting points, and names the gate whose threat the visitor fears (`feared_harm`); a worry without such a gate is not drawn, so a worry is not chosen for a word it only shares with the cause; `PrescriptionRules.assemble` builds every gate, shield and worst case from the knowledge base. The visitor can change the starting points or the worry on the page, without a model |
 | `show_prescription` | write | `App.page.showPrescription`: for a worry that is not registered, checks the map the agent drafted (`PrescriptionRules.check`), refuses with `ok: false`, else draws it, marked as an AI-generated draft not yet reviewed by a person |
 
 The bridge (`bridge/bridge-actions.js`) shares the three knowledge-base reads with every

@@ -21,7 +21,7 @@ const NETWORK_NAME = "prescription_map";
 const READ_ACTION = "get_map";
 // Draws a registered worry from the agent's choices; show_prescription draws a map the agent wrote.
 const WRITE_ACTION = "draw_prescription";
-const CHOICE = { category: "phone_scam", audience: "individual", subject: "You", protect: "Your savings", starting_points: ["A1", "A2"], other_worries: ["deepfake_scam"] };
+const CHOICE = { category: "phone_scam", audience: "individual", subject: "You", protect: "Your savings", feared_harm: "E", starting_points: ["A1", "A2"], other_worries: ["deepfake_scam"] };
 // The site has no irreversible action. This name stands for a partner site's action.
 const IRREVERSIBLE_ACTION = "submit_order";
 // The page's address in these tests. The DOM stand-in below uses it too: site.js gives
@@ -859,7 +859,7 @@ test("after three refused drafts the site tells the agent to stop", async () => 
 
 test("the visitor can change the starting points and the worry on the page, without a model", async () => {
   const { App } = await import("../js/app.js");
-  App.page.drawRegistered({ category: "home_fire", audience: "individual", subject: "You", protect: "Your home", starting_points: ["A2"], other_worries: ["vehicle_fire", "no_such_worry", "workplace_fire"] });
+  App.page.drawRegistered({ category: "home_fire", audience: "individual", subject: "You", protect: "Your home", feared_harm: "D1", starting_points: ["A2"], other_worries: ["vehicle_fire", "no_such_worry", "workplace_fire"] });
   const ids = () => App.page.prescription.threats.map((item) => item.id).filter((id) => id[5] === "A");
   assert.deepEqual(ids(), ["Gate A2"]);
   // A worry that does not exist or has no shields for this audience is not offered.
@@ -988,10 +988,33 @@ test("the starting-point panel is hidden for an unregistered worry and after cle
   assert.equal(App.page.getState().choice, null);
 });
 
+test("a registered worry is drawn only when the agent names the harm the visitor fears", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  const choice = (feared_harm) => ({ category: "job_loss", audience: "individual", subject: "You", protect: "Your deposit", ...(feared_harm === undefined ? {} : { feared_harm }), starting_points: ["A1"] });
+  // No harm named, or a starting point named instead: nothing is drawn, and the reason lists the
+  // worry's harms and says what to do when none of them is feared.
+  for (const feared of [undefined, "", "A1", "Z9"]) {
+    const asked = App.page.drawRegistered(choice(feared));
+    assert.equal(asked.ok, false, String(feared));
+    assert.match(asked.reason, /B \(starting threat: the person's income stops or falls sharply\)/);
+    assert.match(asked.reason, /D \(final threat: the home is lost/);
+    assert.match(asked.reason, /draw it as unregistered/);
+    assert.equal(App.page.prescription, null);
+  }
+  assert.equal(App.page.drawRegistered(choice("D")).ok, true);
+  assert.equal(App.page.choice.feared_harm, "D");
+  assert.equal(App.page.drawRegistered(choice("Gate B")).ok, true);
+  // compare_worries shows the harms for each audience, and a pet's worry is drawn as lost_pet.
+  const compared = PrescriptionRules.compareWorries(["lost_pet"]).worries[0];
+  assert.deepEqual(compared.harms.individual.map((harm) => `${harm.id} ${harm.kind}`), ["B starting threat", "C1 final threat", "C2 final threat"]);
+  assert.equal(App.page.drawRegistered({ category: "lost_pet", audience: "individual", subject: "You", protect: "your dog", feared_harm: "C1", starting_points: ["A1"] }).ok, true);
+});
+
 test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
   const { App } = await import("../js/app.js");
   App.page.clearPrescription();
-  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", starting_points });
+  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", feared_harm: "D", starting_points });
   const refused = App.page.refused;
   for (const empty of [[], ["C2"]]) {
     App.page.askedStart = "";
@@ -1014,11 +1037,11 @@ test("an empty choice of starting points is asked about once, with the points to
   assert.equal(App.page.drawRegistered(choice([])).ok, true);
   // A call that broke off in the middle is asked again, and its brackets never reach the page.
   App.page.askedStart = "";
-  const cut = { category: "vehicle_fire", audience: "individual", subject: "You」}],", protect: "your home and family", starting_points: ["all"] };
+  const cut = { category: "vehicle_fire", audience: "individual", subject: "You」}],", protect: "your home and family", feared_harm: "D1", starting_points: ["all"] };
   assert.equal(App.page.drawRegistered(cut).ok, false);
   assert.equal(App.page.drawRegistered(cut).ok, false);
   assert.equal(App.page.drawRegistered(cut).ok, true);
   assert.equal(App.page.prescription.subject, "You");
   // A worry with one start needs no question.
-  assert.equal(App.page.drawRegistered({ category: "building_equipment", audience: "organization", subject: "You", protect: "people", starting_points: [] }).ok, true);
+  assert.equal(App.page.drawRegistered({ category: "building_equipment", audience: "organization", subject: "You", protect: "people", feared_harm: "C1", starting_points: [] }).ok, true);
 });

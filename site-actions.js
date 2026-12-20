@@ -33,7 +33,7 @@ class SiteActions {
   static listCategoriesAction() {
     return {
       name: "list_categories",
-      description: "List the worries in the knowledge base: each category id with its keywords and starting points. Call it first for every new worry, to pick the two or three that could fit, or to see that none does.",
+      description: "List the worries in the knowledge base: each category id with its keywords, the threat it starts with (starts_with) and the final threats it ends in (ends_in). Call it first for every new worry, to pick the two or three whose threats are what the visitor fears, or to see that none does.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => PrescriptionRules.listCategories(),
@@ -48,7 +48,7 @@ class SiteActions {
   static compareWorriesAction() {
     return {
       name: "compare_worries",
-      description: "Compare up to three registered worries: when another one fits better (note) and how each can begin (starting_points). Call it before website_draw_prescription.",
+      description: "Compare up to three registered worries: when another one fits better (note), how each can begin (starting_points) and the threats it protects against, with their gate ids (harms). Call it before website_draw_prescription.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -76,12 +76,13 @@ class SiteActions {
       inputSchema: {
         type: "object",
         additionalProperties: false,
-        required: ["category", "audience", "subject", "protect", "starting_points"],
+        required: ["category", "audience", "subject", "protect", "feared_harm", "starting_points"],
         properties: {
           category: { type: "string", description: "The category id that fits best." },
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
           subject: { type: "string", maxLength: 200, description: "\"You\", \"Your mother\", \"Your company\". Never the threat." },
           protect: { type: "string", maxLength: 200, description: "What is at risk, in a few words: \"your savings\"." },
+          feared_harm: { type: "string", maxLength: 4, description: "The gate id, from compare_worries harms, whose threat is what the visitor fears, such as \"C\". If none is, this worry does not fit." },
           starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only those this worry describes, such as [\"A2\"]. [\"all\"] when it names none." },
           other_worries: { type: "array", maxItems: 2, items: { type: "string" }, description: "The next closest ids, offered to the visitor." },
         },
