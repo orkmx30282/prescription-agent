@@ -4540,6 +4540,38 @@
      "A4"
     ]
    }
+  },
+  {
+   "id": "multi-fire-3",
+   "audience": "individual",
+   "input": "Our house is old. I worry about a fire from the old wiring, from a frying pan left on the stove, or from my son's e-bike battery charging at night.",
+   "expect": [
+    "home_fire"
+   ],
+   "case_ja": "古い配線、放置した揚げ物の鍋、夜間充電中の電動自転車のバッテリー(原因3つ)",
+   "entries": {
+    "home_fire": [
+     "A1",
+     "A2",
+     "A6"
+    ]
+   }
+  },
+  {
+   "id": "multi-ato-3",
+   "audience": "individual",
+   "input": "I'm afraid someone will take over my bank and email accounts: my password leaked, I read about SIM swaps, and an infostealer could take my signed-in sessions.",
+   "expect": [
+    "account_takeover"
+   ],
+   "case_ja": "パスワード漏えい、SIMスワップ、インフォスティーラーによるセッション窃取(原因3つ)",
+   "entries": {
+    "account_takeover": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   }
   }
  ]
 }
