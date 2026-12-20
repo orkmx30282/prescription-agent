@@ -308,6 +308,16 @@ test("twin worst cases are merged and a shield never points back", () => {
   assert.match(PrescriptionRules.check(back).reason, /an earlier gate\. List each shield at the gate whose threat it keeps from happening/);
 });
 
+test("an unregistered worst case may use 'or' for the people it happens to, or as the knowledge base does", () => {
+  const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  for (const words of ["staff or visitors are killed", "the organization cannot recover: business bankruptcy or closure"]) {
+    map.worst_cases[0].description = words;
+    assert.doesNotMatch(PrescriptionRules.check(map).reason || "", /joins outcomes with "or"/, words);
+  }
+  map.worst_cases[0].description = "the person loses their savings or their home";
+  assert.match(PrescriptionRules.check(map).reason, /joins outcomes with "or"/);
+});
+
 test("a registered worst case may keep the knowledge base's 'or'", () => {
   const map = MapFixtures.phoneScam();
   map.worst_cases[0].description = "The person loses their savings or their home (via Gate E)";

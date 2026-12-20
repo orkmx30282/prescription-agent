@@ -1533,6 +1533,48 @@ export class PrescriptionRules {
   }
 
   /**
+   * Take out an "or" that does not join two outcomes: one the knowledge base's own final threats
+   * use, and one before the verb, which joins the people or things it happens to.
+   *
+   * :param text: A worst case's words.
+   * :return: The words with such an "or" replaced.
+   */
+  static withoutAllowedOr(text) {
+    let rest = String(text || "");
+    // The knowledge base's own final threats ("business bankruptcy or closure") set the standard:
+    // a pair of words joined by "or" there is one outcome, so a draft may use it too.
+    for (const pair of PrescriptionRules.knowledgeBaseOrPairs()) {
+      rest = rest.replace(new RegExp(`\\b${pair[0]}\\s+or\\s+${pair[1]}\\b`, "gi"), "PAIR");
+    }
+    // "Staff or visitors are killed": "or" before the verb joins the people it happens to, not two
+    // outcomes.
+    const verb = /\b(?:is|are|was|were|be|been|becomes?|gets?|got|loses?|lost|dies?|died|can|cannot|must|has|have|had|goes|go|went|falls?|fell|faces?|faced|suffers?|suffered|pays?|paid|stops?|stopped|closes?|closed|fails?|failed)\b/i.exec(rest);
+    if (verb) rest = rest.slice(0, verb.index).replace(/\bor\b/gi, "OR-SUBJECT") + rest.slice(verb.index);
+    return rest;
+  }
+
+  /**
+   * The pairs of words joined by "or" in the knowledge base's own final threats, such as
+   * ["bankruptcy", "closure"].
+   *
+   * :return: [[word, word]], worked out once.
+   */
+  static knowledgeBaseOrPairs() {
+    if (PrescriptionRules.orPairs) return PrescriptionRules.orPairs;
+    const seen = new Set();
+    for (const id of Object.keys(KB.categories)) {
+      for (const audience of ["individual", "organization"]) {
+        for (const harm of PrescriptionRules.harms(id, audience)) {
+          if (harm.kind !== "final threat") continue;
+          for (const found of String(harm.threat).toLowerCase().matchAll(/\b([a-z]{4,})\s+or\s+([a-z]{4,})\b/g)) seen.add(`${found[1]} ${found[2]}`);
+        }
+      }
+    }
+    PrescriptionRules.orPairs = [...seen].map((pair) => pair.split(" "));
+    return PrescriptionRules.orPairs;
+  }
+
+  /**
    * Take out lists of people or things joined by "or" ("staff, visitors, or nearby residents"),
    * so that only an "or" between outcomes is left to find.
    *
@@ -2008,7 +2050,7 @@ export class PrescriptionRules {
       }
     }
     (map?.category === PrescriptionRules.UNREGISTERED && Array.isArray(map?.worst_cases) ? map.worst_cases : []).forEach((item, index) => {
-      if (/\bor\b/i.test(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(item?.description)))) {
+      if (/\bor\b/i.test(PrescriptionRules.withoutAllowedOr(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(item?.description))))) {
         problems.push(`Worst case ${index + 1} ("${String(item.description).slice(0, 60)}") joins outcomes with "or". Give one realistic outcome per worst case; split it if both are real.`);
       }
     });
@@ -2254,3 +2296,5 @@ export class PrescriptionRules {
     return { ok: true };
   }
 }
+
+PrescriptionRules.orPairs = null;

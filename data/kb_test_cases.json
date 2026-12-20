@@ -911,9 +911,16 @@
    "audience": "individual",
    "input": "My ex-partner keeps following me and sending messages. I worry about stalking turning violent.",
    "expect": [
-    "stalker"
+    "stalker",
+    "domestic_abuse"
    ],
-   "case_ja": "2025年のストーカー相談22,881件、摘発3,717件・禁止命令3,037件はいずれも過去最多"
+   "case_ja": "2025年のストーカー相談22,881件、摘発3,717件・禁止命令3,037件はいずれも過去最多",
+   "entries": {
+    "domestic_abuse": [
+     "A1",
+     "A2?"
+    ]
+   }
   },
   {
    "id": "8-6",

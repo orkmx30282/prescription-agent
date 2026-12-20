@@ -1100,3 +1100,7 @@ Each entry says what changed, in which category, and why. The date of each check
 ## 2026-11-29
 
 - phishing: a map may draw only the route the worry describes (link → C1, attachment → C2, otherwise both). The page no longer requires shields that guard a route the map does not draw.
+
+## 2026-12-20 (draft check and test 8-6)
+- Draft check for unregistered worries: a worst case may use "or" before its verb ("staff or visitors are killed") or as the knowledge base's own final threats do ("business bankruptcy or closure"). Two outcomes joined by "or" are still sent back.
+- Test 8-6 (individual): stalking by an ex-partner passes as stalker or domestic_abuse; both categories fit.
