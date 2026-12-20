@@ -1067,14 +1067,22 @@ test("an empty choice of starting points is asked about once, with the points to
   assert.deepEqual(App.page.choice.starting_points, ["A4"]);
   assert.equal(App.page.prescription.subject, "Your organization");
   // "all" is shown the causes once, so that a worry naming one cause does not get them all; a
-  // second "all" is an answer. A model that sends nothing twice still gets a prescription.
+  // second "all" is sent back with a short reminder, and a third is drawn from the usual starting
+  // points. A model that sends nothing twice still gets a prescription.
   const all = App.page.drawRegistered(choice(["all"]));
   assert.equal(all.ok, false);
   assert.match(all.reason, /\["all"\] draws every starting point of school_safety: A1 \(/);
   assert.match(all.reason, /send only those/);
   assert.equal(App.page.refused, refused);
-  assert.equal(App.page.drawRegistered(choice(["all"])).ok, true);
-  assert.equal(App.page.choice.starting_points.length, 4);
+  const again = App.page.drawRegistered(choice(["all"]));
+  assert.equal(again.ok, false);
+  assert.match(again.reason, /\["all"\] came again for school_safety/);
+  assert.doesNotMatch(again.reason, /A1 \(/);
+  assert.equal(App.page.refused, refused);
+  const third = App.page.drawRegistered(choice(["all"]));
+  assert.equal(third.ok, true);
+  assert.match(third.note, /came three times/);
+  assert.deepEqual(App.page.choice.starting_points, PrescriptionRules.usualStarts("school_safety", "organization").map((point) => point.id));
   App.page.askedStart = "";
   assert.equal(App.page.drawRegistered(choice([])).ok, false);
   assert.equal(App.page.drawRegistered(choice([])).ok, false);
