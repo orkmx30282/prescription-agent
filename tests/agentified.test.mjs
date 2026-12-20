@@ -1002,6 +1002,15 @@ test("a registered worry is drawn only when the agent names the harm the visitor
     assert.match(asked.reason, /draw it as unregistered/);
     assert.equal(App.page.prescription, null);
   }
+  // A lower-case id or "Gate D" is read; a starting point sent as the harm is pointed out.
+  assert.equal(App.page.drawRegistered(choice("d")).ok, true);
+  assert.match(App.page.drawRegistered(choice("A1")).reason, /A1 is a starting point: put it in starting_points/);
+  App.page.askedStart = "";
+  assert.match(App.page.drawRegistered({ ...choice("D"), starting_points: ["C"] }).reason, /C is a harm, not a starting point/);
+  // Every registered worry has a readable name on the page.
+  for (const id of PrescriptionRules.categoryIds()) {
+    assert.ok(Object.hasOwn(App.NAMES, id), `${id} has a name in App.NAMES`);
+  }
   assert.equal(App.page.drawRegistered(choice("D")).ok, true);
   assert.equal(App.page.choice.feared_harm, "D");
   assert.equal(App.page.drawRegistered(choice("Gate B")).ok, true);
