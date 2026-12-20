@@ -529,6 +529,15 @@ export class PrescriptionRules {
     if (only && !entries.some((entry) => only.includes(entry))) {
       return "";
     }
+    // A worry with several hazards (an earthquake, a flood, a landslide) has a sentence for each
+    // starting point, so a typhoon does not get the advice for shaking.
+    const byEntry = structure?.if_happening_now_by_entry;
+    if (byEntry) {
+      const texts = [...new Set(entries.map((entry) => byEntry[entry]).filter(Boolean))];
+      if (texts.length) {
+        return texts.join(" ");
+      }
+    }
     const text = structure?.if_happening_now || "";
     return typeof text === "string" ? text : text[audience] || "";
   }

@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-20 (business_disaster and storm wording)
+
+- business_disaster: removed the shield "For a key part or supplier, a long-term supply agreement …". It said the same as "Long-term supply agreements for key parts …", and both were shown at Gate C2. The second one stays.
+- business_disaster: "If it is happening now" is now written for each starting point (structure.if_happening_now_by_entry): shaking for A1, flood, storm-surge and tornado warnings for A2, tsunami warnings for A6, and landslide signs for A7. A typhoon or a flood no longer gets the advice for shaking. When several starting points are drawn, their sentences are joined.
+- storm_wind: the starting situation is now "A major storm brings damaging wind to the area", in the words of Gate A (it was "A major storm approaches and wind warnings are issued").
+- storm_flood: the starting situation is now "The river rises or heavy rain overwhelms drains near the home", in the words of Gate A (it was "Rain intensifies and the risk of flooding and landslides rises sharply").
+
 ## 2026-12-20 (website_compromise: Gate C left empty)
 
 - website_compromise: removed the page and script monitoring shield and the DNS record monitoring shield. Even when they work, the first visitors still see the changed page or have their cards stolen, so Gate C's threat can still happen (the author's rule for judging a shield). Gate C stays empty, as the note already said; the note now says why.
