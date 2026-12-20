@@ -46,6 +46,7 @@ up to date. Read it before you change a record or make a new one.
 | Review dates of categories | `data/kb_review.md` | `node tools/check_kb.mjs` |
 | Changes to the knowledge base | `data/KB_CHANGELOG.md` | by hand, with each change |
 | Handover: working rules, open issues and next steps | `docs/HANDOVER.md` | by hand, through a pull request at the end of each working session |
+| Outside reviews by other AI systems and what came of them | `docs/EXTERNAL_REVIEWS.md` | by hand, after each review |
 | Plan for keeping the site going after the challenge | `docs/SUSTAINABILITY.md` | by hand, through pull requests; each step says whether it is done |
 
 ## Outside this repository

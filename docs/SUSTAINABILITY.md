@@ -13,6 +13,28 @@ stop**: every test, deploy, decision and handover now passes through one person,
 absence stops everything. A shield is something that, once set up, keeps working without anyone
 watching. Asking the author to be more careful is not a shield.
 
+## Who does what
+
+| Who | Role |
+|---|---|
+| The author | **Field tests**: tries real worries on the live site and runs the real-model tests on his computer (`tools/run_kb_tests.mjs`, results in `C:\work\pa\tools\out`). **Outside reviews**: from time to time asks other AI systems to check the quality of the site and the knowledge base, and passes their findings to Claude. **Decisions**: approves merges and publishing, and decides the words of gates, shields and definitions. |
+| Claude (in a working session) | Makes the changes, runs the tools, sorts outside reviews and field-test results into proposals, asks the author once per batch, and keeps `docs/HANDOVER.md` current. |
+| Machines | Checks on every pull request, the note on old knowledge, and (after the deadline) deploys and monthly real-model tests. |
+
+### Outside reviews
+
+A finding from another AI is a suggestion, not a fact. Claude sorts each one into:
+
+1. **Already covered**: the knowledge base already has it; say where.
+2. **Not taken**: it breaks the method's rules (for example, a measure that depends on people being
+   careful, or one that leaves the gate's threat possible even when it works), or it cannot be
+   confirmed with an official source; say why.
+3. **Proposed**: worth changing; Claude checks it against official sources and the knowledge base,
+   then puts it to the author with the others in one batch.
+
+Each review is logged in `docs/EXTERNAL_REVIEWS.md` (date, which AI, what was asked, how many
+findings fell into each group, and what changed), so the same suggestion is not judged twice.
+
 ## How upkeep breaks today
 
 | Step | Today | What goes wrong when the author stops |

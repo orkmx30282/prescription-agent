@@ -12,6 +12,7 @@
 - KB:104分類、テスト事例 357件。台本テスト(実モデルなし)169/169。
 
 ## 2. 作業の決まり(継続)
+- **役割(12/20 に決定):** 大宮さんは実地テスト(公開サイトでの実際の事例と、手元での実モデルテスト)と、他の AI への品質チェックの依頼を行い、その結果を Claude に渡す。Claude は結果を「すでにある/採らない/提案する」に仕分け、提案はまとめて1回で確認を取る。仕分けの記録は docs/EXTERNAL_REVIEWS.md に残す(詳しくは docs/SUSTAINABILITY.md)。
 - 回答は日本語で書く。
 - マージは大宮さんの明確な承認があってからにする。本番 zip `prescriptions-peace-of-mind-site.zip` は main から `git archive` で作る。Netlify へは大宮さんが Deploys の「Drop files to deploy」で上げる。
 - **実モデルテストの方法と結果の置き場所は変えない。**
