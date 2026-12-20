@@ -1037,7 +1037,13 @@ test("an empty choice of starting points is asked about once, with the points to
   assert.equal(App.page.drawRegistered(choice(["A4"])).ok, true);
   assert.deepEqual(App.page.choice.starting_points, ["A4"]);
   assert.equal(App.page.prescription.subject, "Your organization");
-  // "all" is an answer, and a model that sends nothing twice still gets a prescription.
+  // "all" is shown the causes once, so that a worry naming one cause does not get them all; a
+  // second "all" is an answer. A model that sends nothing twice still gets a prescription.
+  const all = App.page.drawRegistered(choice(["all"]));
+  assert.equal(all.ok, false);
+  assert.match(all.reason, /\["all"\] draws every starting point of school_safety: A1 \(/);
+  assert.match(all.reason, /send only those/);
+  assert.equal(App.page.refused, refused);
   assert.equal(App.page.drawRegistered(choice(["all"])).ok, true);
   assert.equal(App.page.choice.starting_points.length, 4);
   App.page.askedStart = "";

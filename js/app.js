@@ -37,6 +37,7 @@ export class App {
     this.choice = null;
     this.askStart = true;
     this.askedStart = "";
+    this.askedAll = "";
     this.choiceShown = "";
     this.choiceBoxes = new Map();
     this.browsing = "";
@@ -259,6 +260,13 @@ export class App {
       const note = misplaced.length ? ` ${misplaced.join(", ")} is a harm, not a starting point: put the feared one in feared_harm.` : "";
       return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}.${note} Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
     }
+    // ["all"] draws every cause, so a worry that names one cause ("the summer heat") would also get
+    // the others. Show the causes once and let the agent confirm; a second ["all"] is drawn.
+    const allSent = sent.length > 0 && sent.every((item) => /^all$/i.test(item));
+    if (checkFit && this.askStart && allSent && points.length > 1 && asked === 0 && !this.askedAll.split(" ").includes(choice.category)) {
+      this.askedAll += ` ${choice.category}`;
+      return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Send ["all"] again only if they name none of them.` };
+    }
     // A pet's worry drawn from a people's category gives a child's window or a bath for a cat.
     if (PrescriptionRules.animalOnly(choice)) {
       return this.refuse({ ok: false, reason: `Nothing is drawn: ${choice.category} is about people, but the visitor's worry is about an animal (${String(choice.protect || choice.subject || "").slice(0, 40)}). Draw a map with category "unregistered" with show_prescription: subject "You", and the animal in protect.` });
@@ -368,6 +376,7 @@ export class App {
   draw(map) {
     this.refused = 0;
     this.askedStart = "";
+    this.askedAll = "";
     this.prescription = map;
     this.version += 1;
     this.renderMap();
