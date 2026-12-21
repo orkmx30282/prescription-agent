@@ -2,14 +2,14 @@
 
 この文書が引き継ぎの正本です(docs/SUSTAINABILITY.md の手順4)。新しい作業の回は、ここから読み始めます。作業の終わりに、この文書を更新する PR を出します。
 
-最終更新:2026-12-20
+最終更新:2026-12-21
 
 ## 1. 基本情報
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
-- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を大宮さんが手で反映する。12/20 16:00 ごろに 2689f36 を反映済み)
+- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を大宮さんが手で反映する。12/20 夜に #198(36943d4)まで反映を確認済み。#199(bcf32db)の zip は渡したが、反映はまだ確かめていない)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
 - 締切:日本時間 2027-01-12 01:00。KB の凍結は 1月5日ごろ。
-- KB:104分類、テスト事例 357件。台本テスト(実モデルなし)169/169。
+- KB:104分類、テスト事例 363件。台本テスト(実モデルなし)172/172。
 
 ## 2. 作業の決まり(継続)
 - **役割(12/20 に決定):** 大宮さんは実地テスト(公開サイトでの実際の事例と、手元での実モデルテスト)と、他の AI への品質チェックの依頼を行い、その結果を Claude に渡す。Claude は結果を「すでにある/採らない/提案する」に仕分け、提案はまとめて1回で確認を取る。仕分けの記録は docs/EXTERNAL_REVIEWS.md に残す(詳しくは docs/SUSTAINABILITY.md)。
@@ -23,6 +23,8 @@
   - 一時フォルダやコミット番号でダウンロードする形は使わない。
   - **注意(12/20 に発生):** 同じ名前の zip がすでにあると、ブラウザが「…site (1).zip」で保存し、古い zip が展開される。展開の前に、次の1行でいちばん新しい zip を決まった名前に置き換え、版を確かめる(最後に True と出れば新しい版。確認する文字列は、その回の変更に合わせて変える):
     `$z = Get-ChildItem "$env:USERPROFILE\Downloads\prescriptions-peace-of-mind-site*.zip" | Sort-Object LastWriteTime | Select-Object -Last 1; if ($z.Name -ne "prescriptions-peace-of-mind-site.zip") { Move-Item -Force $z.FullName "$env:USERPROFILE\Downloads\prescriptions-peace-of-mind-site.zip" }; Expand-Archive -Force "$env:USERPROFILE\Downloads\prescriptions-peace-of-mind-site.zip" C:\work\pa; Select-String -Path C:\work\pa\js\app.js -Pattern "came again" -Quiet`
+  - 確かめる文字列とファイルは、その回の変更に合わせる。例:#199 なら `C:\work\pa\prescription_map.network.json` で `"can_change_on_the_page"`、#198 なら `C:\work\pa\js\kb-data.js` で `"consumer hotline 188"`。
+  - 公開サイトに入ったかは、Claude が内蔵ブラウザでサイトの js/kb-data.js などを読んで確かめられる。
 - 台本テストの合格数を、盾の位置や中身が正しい根拠として示さない。実モデルの合格も分類が合っているというだけ。
 - 盾の位置は定義の言葉だけで説明する:「関門は脅威。盾はその脅威の発現を防ぐ策なので、当該関門に書く」。
 - 盾の規則:
@@ -37,7 +39,7 @@
   - 大宮さんに先に聞くのは、規則で決まらないことだけ:連鎖の形や最悪の場合を変えること、新しい規則や定義、公開(Devpost・YouTube の保存)。
   - 公開サイトへの反映は大宮さんの手で行うので、そこが目を通す場になる。実地テストで問題が見つかったら、Claude が元に戻す。
 
-## 3. 直近の作業(12/20)
+## 3. 直近の作業(12/20〜12/21)
 ### マージした PR
 - #189 2回目の `["all"]`:1回目は一覧を返す(従来どおり)。2回目は一覧なしで「言葉にある原因の id だけを送る」よう差し戻す。3回目は通常の始点(default_starts)で描き、恐れる被害の点検は行う。
 - #190 KB:
@@ -46,6 +48,14 @@
   - storm_wind の「直面する状況」を「A major storm brings damaging wind to the area」に、storm_flood を「The river rises or heavy rain overwhelms drains near the home」に直した(関門 A の言葉に合わせた)。
 - #191 docs/SUSTAINABILITY.md(締切後も保つための計画)を追加した。
 - #192 その計画の「締切まで」の3つ:PR ごとの自動点検(.github/workflows/checks.yml)、KB の点検日が見直しの周期を過ぎたときの注意(処方箋の「Knowledge base checked」の横に出る)、この引き継ぎ資料をリポジトリに置くこと。
+- #193 product_recall(Gemini のレビューから):個人向けの「いま起きている場合」(使用中止・電源を抜く・燃えるものから離す・メーカーに連絡)と、関門 C1 にアーク故障保護(AFCI/AFDD、home_fire と同じ文)。
+- #194 subscription_trap(Gemini のレビューと、大宮さんの「最悪の状況は何か」という問いから):最終の関門 D「charges pile up until savings are drained or the card bill cannot be paid: personal bankruptcy」を加えた。C は最終でなくなった。利用上限の引き下げとカードの即時通知は D の盾。日本の特定商取引法の取消権(第15条の4)を最悪の場合に追加。個人向けの「いま起きている場合」を追加。注記の出典確認は「correct」のまま残した(変えたのは連鎖の文だけ)。
+- #195 docs:確認を「事前」から「事後の報告」へ(作業の決まりに記載)。
+- #196 実地テスト(顔用クリームで湿疹、解約料に納得できない)が医療として断られた件:エージェントの指示に「契約・支払い・販売者の悩みは、症状の語を含んでも医療ではない。その悩みを描き(解約料なら subscription_trap)、症状は医師に相談するよう1行添える」を追加。テスト事例 teiki-rash-ja / teiki-rash-en。
+- #197 docs:この引き継ぎ資料に Devpost の更新を記録。
+- #198 subscription_trap の「いま起きている場合」に、電話とメールの記録を(返答がないものも)残すことと、日本の消費者ホットライン188を追加。実地テスト2件(白髪染めシャンプー、ダイエットサプリ)をテスト事例 teiki-shampoo-ja / teiki-supplement-ja に。
+- #199 始点が1つで選べない分類(subscription_trap など)でも、返答が「開始地点はページで変えられます」と言っていた件:描画の結果に `can_change_on_the_page`(選べる始点が2つ以上なら "the starting points"、次に近い不安があれば "the worry")を付け、指示を「この項目があるときだけ、それを変えられると言う」に変えた。
+- #200 docs/EXTERNAL_REVIEWS.md に Gemini のレビュー(ドミノの段落)を記録。
 - 方針の決定:storm_flood の最悪の場合 E(盾なしで見出しだけ出る)はそのまま。storm_wind と home_lifeline_outage の重なりは両方正解のまま。
 
 ### 実モデルテスト(gemma-4-31b-it、12/20 16:07、新しい版で実行)
@@ -57,7 +67,21 @@
 
 ### Devpost
 - 12/20 夜:冒頭に「適合している open agentic website」の2行と、「How this meets the judging criteria」(4つの審査基準と同じ見出し)を入れ、本文の古い数字12か所と「all」の手順の文を直して保存した。審査ではルール上「AI による自動分析」を使うことがあるため。保存前の本文は内蔵ブラウザの localStorage(pfpm_description_backup_20261220、…b)に控えた。
-- 「How one prescription is made」の手順3の「"all starting points" … is shown that list once」は、#189 で動きが変わったので、1月5日に直す。
+- 12/20 夜〜12/21(すべて大宮さんの承認を得て保存。公開ページで確認済み):
+  - 「How one prescription is made」の手順3の「all」の文を、#189 の動きに合わせて直した。
+  - 「At a glance」の3つの段階に担い手を明記:1. KB の構築は Claude Opus 5.5(Anthropic)、作者が承認、自動テストは「code, not AI」。2. 回答は訪問者のモデル(Gemma 4 31B で検証)のコーディネーター・エージェント、約3〜7秒。3. 点検は同じモデルのレビュアー・エージェント、作者の実モデルテストと実地テスト、Claude がテストの処方箋を最後まで読む。
+  - カバー率の文:「92–100% on six of the seven, and 84% on the remaining one, US storm events (NOAA), because storms that hit people on the road or at the beach (trees falling on cars, trucks blown over, rip currents) are not yet covered.」
+  - キルチェーンの段落を外し、「Threat dominoes」の段落に替えた(大宮さんの「脅威のドミノ」の考え方)。要点:ドミノはいくつかの場所から倒れ始め、枝分かれ・合流し、いくつかの最悪の事態に行き着く。リスクは「ドミノを押すもの(攻撃者、嵐、リードが外れること)と防御者のせめぎあい」。盾はそのドミノを倒れさせないので、後ろへの連鎖が断たれる。審査基準の節(Quality of the Idea)の項目も同じ考えに合わせた。ページに「kill chain」の語は残っていない。
+  - 提出フォームの「Additional info」の「作った道具」の説明を、4つの道具(ブリッジ、KB の点検ツールと古さの注意、PR ごとの自動点検、SOURCE_CHECKS.csv と SHIELD_PLACEMENT.csv)に更新。URL はリポジトリの入口。
+  - タグラインは今のまま(大宮さんの判断)。
+  - 保存前の本文は内蔵ブラウザの localStorage に控えた(pfpm_description_backup_20261220〜…j、…20261221a、pfpm_additional_backup_20261220)。
+- 他の AI にレビューを頼むときは、Devpost の公開ページをその時点でコピーして渡す(12/20 の Gemini は、キルチェーンの段落を外す前の本文を読んでいた)。
+- 審査のルール:審査は 2027-01-11〜18(太平洋時間)、発表は 1/19 ごろ。審査には「AI による自動分析」を使うことがある。第1段階は適合の合否、第2段階は4つの基準(Technological Implementation、Design、Potential Impact、Quality of the Idea)を同じ重みで評価。審査員は作品を試さず、説明文・画像・動画だけで判断してよく、動画は2分を超えて見なくてよい。
+
+### 実地テスト(12/20、公開サイト)
+- 顔用クリームで湿疹+解約料:医療として断られた → #196 で修正。
+- 白髪染めシャンプー(お試しが定期購入、解約で違約金)と、ダイエットサプリ(初回500円、解約の電話がつながらずメールにも返答なし):どちらも subscription_trap に正しく振り分けられた → #198 で「いま起きている場合」を補強。
+- 返答が、選べる始点がないのに「開始地点を変更できます」と言った → #199 で修正。
 - カバー率の節の「In short」の「four databases」は「新しい標本で」と分かる言葉を足すと読みやすい(冒頭の「six」と数え方が違うだけで、どちらも正しい)。
 
 ## 4. 未対応の課題(12/20 は直さず、記録だけ残すと決めた)
@@ -66,11 +90,13 @@
 3. **change-hc**:請求代行会社のランサムウェア停止が payment_outage になる(期待は it_vendor_risk か business_disaster)。比較の段階で it_vendor_risk も候補に入っている。1月5日の全件テストで再び出るかを見て決める。
 4. **storm_flood の関門 A の言葉**:川と排水だけで、高潮(us-hurricane-flood)と土砂(関門 B にはある)を含まない。根本原因より狭い。関門の言葉の変更なので大宮さんが決める。
 5. business_disaster の新しい「いま起きている場合」の4つの文の出典確認。
+6. **道路や海辺にいる人を襲う嵐**(NOAA の2回目の標本で KB に当てはまらなかった7件:車への倒木・電線4件、強風でのトラック横転2件、離岸流1件)。KB を広げる候補。新しい連鎖を作ることになるので、連鎖の形は大宮さんが決める。
+7. **Devpost の数字が少し古くなった**:審査基準の節と本文は台本テスト171・事例359のまま。今は172・363(#196・#198・#199 で増えた)。1月5日にまとめて取り直す。
 
 ## 5. 残りの作業
 - 1月5日:
   - 全件の実モデルテストを行う。先に API キーの残高と上限を確かめる。壊れた呼び出しは「Model」「Refusal」の行で調べる。
-  - Devpost の数字を、その日の生成ファイルから取り直す(12/20 に一度更新済み:104分類、始点275、盾1,263、いま起きている場合39分類、組み合わせ3,622、台本テスト171、事例359。カタログ72は変わらず)。KB が変わっていなければ直す必要はない。下書きを見せてから保存する。
+  - Devpost の数字を、その日の生成ファイルから取り直す(12/20 に一度更新済み:104分類、始点275、盾1,263、いま起きている場合39分類、組み合わせ3,622、台本テスト171、事例359。カタログ72は変わらず)。12/21 の時点で台本テスト172・事例363になっているので、少なくともこの2つは直す。直す場所は、審査基準の節(Technological Implementation)、「Where AI works」の表、「Keeping current」、「How we tested」。下書きを見せてから保存する。
 - それ以降:
   - 未登録の下書きの構造の質(風力発電の NDT の位置)。
   - 未確認の出典 約718行。
