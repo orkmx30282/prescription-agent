@@ -9,7 +9,7 @@
 - サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を大宮さんが手で反映する。12/20 夜に #198(36943d4)まで反映を確認済み。#199(bcf32db)の zip は渡したが、反映はまだ確かめていない)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
 - 締切:日本時間 2027-01-12 01:00。KB の凍結は 1月5日ごろ。
-- KB:104分類、テスト事例 363件。台本テスト(実モデルなし)172/172。
+- KB:104分類、テスト事例 363件。台本テスト(実モデルなし)173/173。
 
 ## 2. 作業の決まり(継続)
 - **役割(12/20 に決定):** 大宮さんは実地テスト(公開サイトでの実際の事例と、手元での実モデルテスト)と、他の AI への品質チェックの依頼を行い、その結果を Claude に渡す。Claude は結果を「すでにある/採らない/提案する」に仕分け、提案はまとめて1回で確認を取る。仕分けの記録は docs/EXTERNAL_REVIEWS.md に残す(詳しくは docs/SUSTAINABILITY.md)。
@@ -58,6 +58,7 @@
 - #200 docs/EXTERNAL_REVIEWS.md に Gemini のレビュー(ドミノの段落)を記録。
 - #202 サイトの紹介文に、脅威のドミノと STOP ルールの説明を1段落加えた(12/21、文章は大宮さんが承認)。それまでは「the STOP Rule」という名前だけで説明がなかった。
 - STOP ルールの範囲(12/21、大宮さん):STOP ルールはドミノの最初の方に置かれ、1枚とは限らない。例:地震では「1. 地震発生、2. 強い揺れ」が自己で制御できない STOP ルールで、「3. 自宅が揺れる、4. 家具が倒れる」以降が自己で制御できる脅威。
+- #204 地震の4分類(揺れ・倒壊・火災・巨大地震)の先頭に、制御できない関門(地面が強く揺れる、津波が海岸に届く)を置き、今の関門を1段後ろへ送った(12/21、大宮さんが承認)。盾は防ぐ脅威の関門に移した(耐震補強は「建物が壊れる」、家具の固定は「家具が倒れる」)。earthquake_fire の STOP ルールは「地震の揺れ」に直した。Structure checks は 38 → 35(earthquake_shaking の重複3件を1つにした分)。始点の選択は、earthquake_shaking と earthquake_fire ではなくなり、mega_earthquake は揺れと津波の2つになった。実地テストはまだ。
 - 方針の決定:storm_flood の最悪の場合 E(盾なしで見出しだけ出る)はそのまま。storm_wind と home_lifeline_outage の重なりは両方正解のまま。
 
 ### 実モデルテスト(gemma-4-31b-it、12/20 16:07、新しい版で実行)
@@ -94,8 +95,7 @@
 5. business_disaster の新しい「いま起きている場合」の4つの文の出典確認。
 6. **道路や海辺にいる人を襲う嵐**(NOAA の2回目の標本で KB に当てはまらなかった7件:車への倒木・電線4件、強風でのトラック横転2件、離岸流1件)。KB を広げる候補。新しい連鎖を作ることになるので、連鎖の形は大宮さんが決める。
 7. **Devpost の数字が少し古くなった**:審査基準の節と本文は台本テスト171・事例359のまま。今は172・363(#196・#198・#199 で増えた)。1月5日にまとめて取り直す。
-8. **最初の関門が「制御できない」と表示される件(12/21 の点検で判明。連鎖の形なので大宮さんが決める)**:ページは、前に関門のない関門(最初の関門)すべてに「This comes straight from the root cause and is outside your control.」と出し、盾を載せない(js/app.js の gateNote)。詐欺メールの送信や嵐の接近なら正しいが、自己で制御できる脅威が最初の関門になっている分類では、12/21 の STOP ルールの範囲と食い違う。Claude が関門の言葉を読んで選んだ候補は21分類:earthquake_shaking、earthquake_collapse、earthquake_fire、mega_earthquake、home_fire、vehicle_fire、vehicle_flood、traffic_accident、fleet_accident、home_accident、belongings_theft、data_leak_org、sns_leakage、workplace_fire、care_safety、industrial_major_accident、service_outage、home_water_leak、building_equipment、lost_pet、child_social_media。案は、制御できない関門(例「地面が強く揺れる」)を先頭に足し、今の最初の関門を1段後ろへ送って、盾をその脅威の関門に書くこと。
-9. **earthquake_fire の STOP ルール**が「Fires break out because of an earthquake」で、制御できる火災を STOP ルールにしている。正しくは地震の揺れ。8 と一緒に直す。
+8. **最初の関門が「制御できない」と表示される件(12/21 の点検で判明。連鎖の形なので大宮さんが決める)**:ページは、前に関門のない関門(最初の関門)すべてに「This comes straight from the root cause and is outside your control.」と出し、盾を載せない(js/app.js の gateNote)。詐欺メールの送信や嵐の接近なら正しいが、自己で制御できる脅威が最初の関門になっている分類では、12/21 の STOP ルールの範囲と食い違う。Claude が関門の言葉を読んで選んだ候補は21分類。地震の4分類は #204 で直した。残りは17分類で、地震の実地テストの後に決める:home_fire、vehicle_fire、vehicle_flood、traffic_accident、fleet_accident、home_accident、belongings_theft、data_leak_org、sns_leakage、workplace_fire、care_safety、industrial_major_accident、service_outage、home_water_leak、building_equipment、lost_pet、child_social_media。案は、制御できない関門(例「地面が強く揺れる」)を先頭に足し、今の最初の関門を1段後ろへ送って、盾をその脅威の関門に書くこと。
 
 ## 5. 残りの作業
 - 1月5日:
@@ -112,7 +112,7 @@
 - KB の古さの判定(90日/365日、法令・制度・製品の語)は js/rules.js の PrescriptionRules.reviewState が正本。tools/check_kb.mjs もこれを使う。
 - KB を変えた後の手順:
   1. `node tools/build_kb.mjs`
-  2. `node tools/check_kb.mjs`(Structure checks は 38。減った・増えた場合は理由を確かめる)
+  2. `node tools/check_kb.mjs`(Structure checks は 35。減った・増えた場合は理由を確かめる)
   3. `git checkout -- data/kb_review.md`
   4. `node tools/list_source_checks.mjs`
   5. `node tools/list_shield_placement.mjs`

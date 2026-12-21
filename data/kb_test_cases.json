@@ -9,13 +9,7 @@
     "earthquake_shaking",
     "earthquake_collapse"
    ],
-   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き",
-   "entries": {
-    "earthquake_shaking": [
-     "A1",
-     "A2?"
-    ]
-   }
+   "case_ja": "令和8年熊本地震(2026-07-28、震度7、死者38、全壊2,249棟)。熊本市南区で液状化・家の傾き"
   },
   {
    "id": "1-1",
@@ -1080,9 +1074,6 @@
    ],
    "case_ja": "2026年熊本地震で熊本市内の電気・ガスが停止、最大約9千戸が断水(8月上旬までに復旧)",
    "entries": {
-    "earthquake_shaking": [
-     "A3"
-    ],
     "home_lifeline_outage": [
      "A1"
     ]
@@ -1957,13 +1948,7 @@
     "earthquake_collapse",
     "earthquake_shaking"
    ],
-   "case_ja": "能登半島地震(2024)",
-   "entries": {
-    "earthquake_shaking": [
-     "A1",
-     "A2?"
-    ]
-   }
+   "case_ja": "能登半島地震(2024)"
   },
   {
    "id": "atami",

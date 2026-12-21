@@ -2030,49 +2030,46 @@
    ],
    "definition": "A strong earthquake shakes the home, things fall and utilities stop, and life after the quake is threatened or the home cannot be lived in.",
    "stop_rule_type": "single",
-   "max_depth": "C",
-   "note": "Single type. Ground shaking is the only starting point. A1 (buildings are damaged) / A2 (furniture and objects fall) / A3 (utilities stop). A1, A2 → B (people inside are hurt) → C. A3 → C (life after the quake is threatened: final threat). A1 → C2 (the damaged home cannot be lived in and the household cannot afford to repair it: final threat). State '(via Gate C)' or '(via Gate C2)'; insurance and public assistance belong to C2.",
+   "max_depth": "D",
+   "note": "Single type. Ground shaking is the only starting point: the earthquake and Gate A (the ground shakes hard) cannot be controlled, so Gate A has no shields. From the home on, the gates can be shielded: A → B1 (buildings are damaged) / B2 (furniture and objects fall) / B3 (utilities stop). B1, B2 → C (people inside are hurt) → D. B3 → D (life after the quake is threatened: final threat). B1 → D2 (the damaged home cannot be lived in and the household cannot afford to repair it: final threat). State '(via Gate D)' or '(via Gate D2)'; insurance and public assistance belong to D2.",
    "structure": {
     "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "A strong earthquake causes widespread damage, falling objects and utility outages",
-    "vulnerability_chain": "STOP Rule → Gate A1 (building damage) / Gate A2 (falling furniture and objects) → Gate B; Gate A3 (utilities stop) → Gate C; Gate A1 → Gate C2 (the home cannot be lived in)",
-    "threat_chain": "A1 / A2 → B → C; A3 → C; A1 → C2",
+    "vulnerability_chain": "STOP Rule → Gate A (the ground shakes hard) → Gate B1 (building damage) / Gate B2 (falling furniture and objects) → Gate C; Gate A → Gate B3 (utilities stop) → Gate D; Gate B1 → Gate D2 (the home cannot be lived in)",
+    "threat_chain": "A → B1 / B2 / B3; B1 / B2 → C → D; B3 → D; B1 → D2",
     "gates_without_shields": {
-     "C2": "the damaged home cannot be lived in and the household cannot afford to repair it"
+     "D2": "the damaged home cannot be lived in and the household cannot afford to repair it"
     },
     "final_gates": [
-     "C",
-     "C2"
+     "D",
+     "D2"
     ],
     "always_draw": [
-     "C2"
+     "D2"
     ]
    },
    "key_shields": {
-    "Gate A1: shaking damages the building": [
-     "[Deterrence][Individual] Seismic retrofit (US: cripple-wall bracing and foundation bolting, with California's Earthquake Brace + Bolt grants; retrofit of soft-story buildings): The house stays on its foundation and is far less likely to collapse, which breaks the chain to Gates B and C2.",
-     "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Individual] Earthquake shelter or shelter bed fitted inside one room (Japan: devices on Tokyo's list of low-cost, reliable seismic retrofit methods, with installation grants in many municipalities): if the house partly collapses, the steel frame keeps a space around the bed or room, which breaks the chain to Gate B. Limit: it protects only the people inside it at the time."
+    "Gate A: the ground under the home shakes hard": [
+     "[Deterrence][Individual] Seismic retrofit (US: cripple-wall bracing and foundation bolting, with California's Earthquake Brace + Bolt grants; retrofit of soft-story buildings): The house stays on its foundation and is far less likely to collapse, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Anchoring tall furniture, TVs and water heaters with straps and brackets: Furniture and heavy items cannot topple, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Latches on cabinets and safety film on glass: Contents stay inside and glass does not shatter over people, which breaks the chain to Gate B2."
     ],
-    "Gate A2: furniture and objects fall on people": [
-     "[Deterrence][Individual] Anchoring tall furniture, TVs and water heaters with straps and brackets: Furniture and heavy items cannot topple, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Latches on cabinets and safety film on glass: Contents stay inside and glass does not shatter over people, which breaks the chain to Gate B."
+    "Gate B1: shaking damages the building": [
+     "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Individual] Earthquake shelter or shelter bed fitted inside one room (Japan: devices on Tokyo's list of low-cost, reliable seismic retrofit methods, with installation grants in many municipalities): if the house partly collapses, the steel frame keeps a space around the bed or room, which breaks the chain to Gate C. Limit: it protects only the people inside it at the time."
     ],
-    "Gate A3: power, water and gas stop": [
-     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically when strong shaking is detected, which prevents leaks and fire and breaks the chain to Gate C.",
-     "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Registering medical devices with your utility (e.g. US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate C. Limit: priority support is not a guarantee that power stays on."
+    "Gate B2: furniture and objects fall": [],
+    "Gate B3: power, water and gas stop": [
+     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically when strong shaking is detected, which prevents leaks and fire and breaks the chain to Gate D.",
+     "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate D.",
+     "[Deterrence][Individual] Registering medical devices with your utility (e.g. US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate D. Limit: priority support is not a guarantee that power stays on."
     ],
-    "Gate B: people inside are hurt by debris": [
-     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically when strong shaking is detected, which prevents leaks and fire and breaks the chain to Gate C.",
-     "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Registering medical devices with your utility (e.g. US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate C. Limit: priority support is not a guarantee that power stays on."
-    ],
-    "Gate C: life after the quake is threatened (shelters, outages, disaster-related deaths)": []
+    "Gate C: people inside are hurt by debris": [],
+    "Gate D: life after the quake is threatened (shelters, outages, disaster-related deaths)": []
    },
    "worst_case_shields": [
-    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Repairs and living costs are paid for within the policy.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate D2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Repairs and living costs are paid for within the policy.",
+    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 21:00"
   },
@@ -2088,45 +2085,47 @@
    ],
    "definition": "A strong earthquake brings down a building with weak earthquake resistance, and people are trapped or the home is lost.",
    "stop_rule_type": "single",
-   "max_depth": "D",
-   "note": "Single type. Ground shaking is the only starting point. A (a building with weak seismic resistance collapses) → B (people are trapped) → C1 (fire spreads to them) / C2 (rescue is too late) → D (the trapped people die or are left with lasting injury: final threat); A → B2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate D)' or '(via Gate B2)'; insurance and public assistance belong to B2.",
+   "max_depth": "E",
+   "note": "Single type. Ground shaking is the only starting point: the earthquake and Gate A (the ground shakes hard) cannot be controlled, so Gate A has no shields. A → B (a building with weak seismic resistance collapses) → C (people are trapped) → D1 (fire spreads to them) / D2 (rescue is too late) → E (the trapped people die or are left with lasting injury: final threat); B → C2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate E)' or '(via Gate C2)'; insurance and public assistance belong to C2.",
    "structure": {
     "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "A strong earthquake collapses buildings with weak seismic resistance",
-    "vulnerability_chain": "STOP Rule → Gate A (collapse) → Gate B (trapped) → Gate C1 (fire) / Gate C2 (rescue delayed) → Gate D; Gate A → Gate B2 (the home is lost)",
-    "threat_chain": "A → B → C1 / C2 → D; A → B2",
+    "vulnerability_chain": "STOP Rule → Gate A (the ground shakes hard) → Gate B (collapse) → Gate C (trapped) → Gate D1 (fire) / Gate D2 (rescue delayed) → Gate E; Gate B → Gate C2 (the home is lost)",
+    "threat_chain": "A → B → C → D1 / D2 → E; B → C2",
     "gates_without_shields": {
-     "D": "the trapped people die or are left with lasting injury",
-     "B2": "the household loses its home and cannot afford to rebuild"
+     "E": "the trapped people die or are left with lasting injury",
+     "C2": "the household loses its home and cannot afford to rebuild"
     },
     "final_gates": [
-     "B2",
-     "D"
+     "C2",
+     "E"
     ],
     "always_draw": [
-     "B2"
+     "C2"
     ]
    },
    "key_shields": {
-    "Gate A: a building with weak seismic resistance collapses": [
-     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; soft-story or unreinforced-masonry retrofit; California Earthquake Brace + Bolt grants): The building is far less likely to collapse, which breaks the chain to Gates B and B2.",
-     "[Deterrence][Individual] Choosing a home built to modern seismic codes when buying or renting: Newer code-compliant buildings rarely collapse, which breaks the chain to Gates B and B2.",
-     "[Defense][Individual] Earthquake shelter or shelter bed fitted inside one room (Japan: devices on Tokyo's list of low-cost, reliable seismic retrofit methods, with installation grants in many municipalities): if the house collapses, the steel frame keeps a space around the bed or room, which breaks the chain to Gate B. Limit: it protects only the people inside it at the time; the rest of the house can still collapse."
+    "Gate A: the ground under the building shakes hard": [
+     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; soft-story or unreinforced-masonry retrofit; California Earthquake Brace + Bolt grants): The building is far less likely to collapse, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Choosing a home built to modern seismic codes when buying or renting: Newer code-compliant buildings rarely collapse, which breaks the chain to Gate B."
     ],
-    "Gate B: people are trapped in the collapsed building": [
-     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, so fire does not start in the rubble, which breaks the chain to Gate C1.",
-     "[Detection][Individual] Location sharing with family set up in advance (Find My on iPhone, location sharing in Google Maps): Your family can tell rescuers where you are, so the search is shorter, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold the fire back, which breaks the chain to Gate C1.",
-     "[Detection][Individual] Personal safety alarm or phone with emergency SOS and location sharing: Your location can be sent to rescuers, which helps them find you and breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert."
+    "Gate B: a building with weak seismic resistance collapses": [
+     "[Defense][Individual] Earthquake shelter or shelter bed fitted inside one room (Japan: devices on Tokyo's list of low-cost, reliable seismic retrofit methods, with installation grants in many municipalities): if the house collapses, the steel frame keeps a space around the bed or room, which breaks the chain to Gate C. Limit: it protects only the people inside it at the time; the rest of the house can still collapse."
     ],
-    "Gate C1: fire spreads to the trapped people": [
-     "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
+    "Gate C: people are trapped in the collapsed building": [
+     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, so fire does not start in the rubble, which breaks the chain to Gate D1.",
+     "[Detection][Individual] Location sharing with family set up in advance (Find My on iPhone, location sharing in Google Maps): Your family can tell rescuers where you are, so the search is shorter, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold the fire back, which breaks the chain to Gate D1.",
+     "[Detection][Individual] Personal safety alarm or phone with emergency SOS and location sharing: Your location can be sent to rescuers, which helps them find you and breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C2: rescue is delayed beyond survival time": []
+    "Gate D1: fire spreads to the trapped people": [
+     "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate D2: rescue is delayed beyond survival time": []
    },
    "worst_case_shields": [
-    "(via Gate B2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies): Rebuilding and living costs are paid for within the policy.",
-    "(via Gate B2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-19 16:30"
   },
@@ -2141,45 +2140,45 @@
    ],
    "definition": "Fires break out after an earthquake, and people who cannot escape are killed or injured or the home burns.",
    "stop_rule_type": "single",
-   "max_depth": "C",
-   "note": "Single type. A fire caused by an earthquake is the starting point. A1 (gas leaks ignite) / A2 (electrical fires, including when power returns) / A3 (heaters tip over onto flammable items) converge on B (the fire spreads to the home and people) → C1 (people who cannot escape in time are killed or seriously injured: final threat) / C2 (the household loses its home and cannot afford to rebuild: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'.",
+   "max_depth": "D",
+   "note": "Single type. Ground shaking is the only starting point: the earthquake and Gate A (the ground shakes hard) cannot be controlled, so Gate A has no shields. The fires can be prevented, so they are gates, not the STOP Rule: A → B1 (gas leaks ignite) / B2 (electrical fires, including when power returns) / B3 (heaters tip over and set nearby items on fire), which converge on C (the fire spreads to the home and people) → D1 (people who cannot escape in time are killed or seriously injured: final threat) / D2 (the household loses its home and cannot afford to rebuild: final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'.",
    "structure": {
-    "stop_rule": "Fires break out because of an earthquake (cannot be controlled)",
+    "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "After an earthquake, fires break out from gas leaks, damaged wiring and heaters",
-    "vulnerability_chain": "STOP Rule → Gate A1 / A2 / A3 → Gate B (fire spreads) → Gate C1 (people cannot escape) / Gate C2 (the home is lost)",
-    "threat_chain": "A1 / A2 / A3 → B → C1 / C2",
+    "vulnerability_chain": "STOP Rule → Gate A (the ground shakes hard) → Gate B1 / B2 / B3 (a fire starts) → Gate C (fire spreads) → Gate D1 (people cannot escape) / Gate D2 (the home is lost)",
+    "threat_chain": "A → B1 / B2 / B3 → C → D1 / D2",
     "gates_without_shields": {
-     "C1": "people who cannot escape in time are killed or seriously injured",
-     "C2": "the household loses its home and cannot afford to rebuild"
+     "D1": "people who cannot escape in time are killed or seriously injured",
+     "D2": "the household loses its home and cannot afford to rebuild"
     },
     "final_gates": [
-     "C1",
-     "C2"
+     "D1",
+     "D2"
     ],
     "always_draw": [
-     "C2"
+     "D2"
     ]
    },
    "key_shields": {
-    "Gate A1: leaking gas ignites": [
-     "[Deterrence][Individual] Automatic seismic gas shutoff valve and excess-flow valves: Gas flow stops automatically in strong shaking or when a line breaks, which breaks the chain to Gate B."
+    "Gate A: the ground under the home shakes hard": [
+     "[Deterrence][Individual] Automatic seismic gas shutoff valve and excess-flow valves: Gas flow stops automatically in strong shaking or when a line breaks, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Arc-fault circuit interrupters (AFCI): Faulty circuits trip before they ignite, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Seismic circuit breaker (Japan: kanshin breaker, built into the distribution board or added as a retrofit unit): Strong shaking (around Japanese seismic intensity 5+) cuts the main power automatically, and it stays off until someone checks and resets it, so damaged wiring and toppled heaters cannot ignite when the power comes back, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Space heaters with automatic tip-over shutoff (check for a safety certification mark such as UL, UKCA or the Australian RCM): The heater switches off if it falls over, which breaks the chain to Gate B3.",
+     "[Deterrence][Individual] Anchoring furniture near heaters: Furniture cannot fall onto heaters, which breaks the chain to Gate B3."
     ],
-    "Gate A2: damaged wiring starts a fire, including when power comes back": [
-     "[Deterrence][Individual] Arc-fault circuit interrupters (AFCI): Faulty circuits trip before they ignite, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Seismic circuit breaker (Japan: kanshin breaker, built into the distribution board or added as a retrofit unit): Strong shaking (around Japanese seismic intensity 5+) cuts the main power automatically, and it stays off until someone checks and resets it, so damaged wiring and toppled heaters cannot ignite when the power comes back, which breaks the chain to Gate B."
+    "Gate B1: leaking gas ignites": [
+     "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold back the fire, which breaks the chain to Gate C. Limit: an earthquake can cut the water supply."
     ],
-    "Gate A3: a heater tips over onto flammable items": [
-     "[Deterrence][Individual] Space heaters with automatic tip-over shutoff (check for a safety certification mark such as UL, UKCA or the Australian RCM): The heater switches off if it falls over, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Anchoring furniture near heaters: Furniture cannot fall onto heaters, which breaks the chain to Gate B."
-    ],
-    "Gate B: the fire spreads to the home and people": [
-     "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold back the fire, which breaks the chain to Gates C1 and C2. Limit: an earthquake can cut the water supply.",
-     "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, which gives time to escape and breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once."
+    "Gate B2: damaged wiring starts a fire, including when power comes back": [],
+    "Gate B3: a heater tips over and sets nearby items on fire": [],
+    "Gate C: the fire spreads to the home and people": [
+     "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, which gives time to escape and breaks the chain to Gate D1. The final decision and action rest with whoever hears the alarm: get out at once."
     ]
    },
    "worst_case_shields": [
-    "(via Gate C2) [Recovery][Individual] Home insurance covering fire following an earthquake (check your policy): Rebuilding and living costs are paid for within the policy.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate D2) [Recovery][Individual] Home insurance covering fire following an earthquake (check your policy): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 20:30"
   },
@@ -2199,46 +2198,52 @@
    ],
    "definition": "A very large earthquake brings shaking, a tsunami and fires at once, and survivors' lives are threatened or homes are lost.",
    "stop_rule_type": "single",
-   "max_depth": "B",
-   "note": "Single type. A very large earthquake is the only starting point. Shaking (A1), tsunami (A2) and fire (A3) are parallel gates converging on B (disaster-related deaths and the collapse of daily life: final threat) and B2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate B)' or '(via Gate B2)'; insurance and public assistance belong to B2. Covers Cascadia, the San Andreas and other major quakes. Combines the main shields of earthquake_shaking, natural_disaster and earthquake_fire.",
+   "max_depth": "C",
+   "note": "Single type. A very large earthquake is the only starting point. The earthquake and its two first gates, A1 (the ground shakes hard) and A2 (a tsunami reaches the coast), cannot be controlled, so they have no shields. A1 → B1 (the home is damaged) / B2 (furniture falls on people) / B3 (utilities stop) / B4 (fires break out and spread to the home); A2 → B5 (the tsunami reaches the home). All converge on C (disaster-related deaths and the collapse of daily life: final threat); B1, B4, B5 → C2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate C)' or '(via Gate C2)'; insurance and public assistance belong to C2. Covers Cascadia, the San Andreas and other major quakes. Combines the main shields of earthquake_shaking, natural_disaster and earthquake_fire.",
    "structure": {
     "stop_rule": "A very large earthquake occurs (cannot be controlled)",
     "start_threat": "A very large earthquake causes strong shaking, a tsunami and fires at the same time",
-    "vulnerability_chain": "STOP Rule → Gate A1 (shaking) / Gate A2 (tsunami) / Gate A3 (fire) → Gate B (life after the quake is threatened) / Gate B2 (the home is lost)",
-    "threat_chain": "A1 / A2 / A3 → B / B2",
+    "vulnerability_chain": "STOP Rule → Gate A1 (the ground shakes hard) → Gate B1 (home damaged) / B2 (furniture falls) / B3 (utilities stop) / B4 (fire); Gate A2 (tsunami at the coast) → Gate B5 (tsunami reaches the home); Gates B1 to B5 → Gate C (life after the quake is threatened); Gates B1, B4 and B5 → Gate C2 (the home is lost)",
+    "threat_chain": "A1 → B1 / B2 / B3 / B4; A2 → B5; B1 / B2 / B3 / B4 / B5 → C; B1 / B4 / B5 → C2",
     "gates_without_shields": {
-     "B2": "the household loses its home and cannot afford to rebuild"
+     "C2": "the household loses its home and cannot afford to rebuild"
     },
     "final_gates": [
-     "B",
-     "B2"
+     "C",
+     "C2"
     ],
     "always_draw": [
-     "B2"
+     "C2"
     ]
    },
    "key_shields": {
-    "Gate A1: strong shaking damages buildings, utilities and people": [
-     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; California Earthquake Brace + Bolt grants): The house stays on its foundation, which breaks the chain to Gates B and B2.",
-     "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Anchoring furniture, TVs and water heaters: Heavy items cannot fall on people, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Backup power and stored water: Electricity and water are available for days during outages, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Registering medical devices with your utility (US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate B. Limit: priority support is not a guarantee that power stays on."
+    "Gate A1: the ground shakes hard over a wide area": [
+     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; California Earthquake Brace + Bolt grants): The house stays on its foundation, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Anchoring furniture, TVs and water heaters: Heavy items cannot fall on people, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, which breaks the chain to Gate B4.",
+     "[Deterrence][Individual] Home fire sprinkler system and interconnected smoke alarms: Fires are held back and everyone is warned at once, which breaks the chain to Gate B4.",
+     "[Deterrence][Individual] Space heaters with automatic tip-over shutoff: Heaters switch off if they fall, which breaks the chain to Gate B4."
     ],
-    "Gate A2: a tsunami reaches the coast and harms residents": [
-     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground: The water does not reach the home, which breaks the chain to Gates B and B2."
+    "Gate A2: a tsunami reaches the coast": [
+     "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground: The water does not reach the home, which breaks the chain to Gate B5."
     ],
-    "Gate A3: fires spread through the area": [
-     "[Deterrence][Individual] Home fire sprinkler system and interconnected smoke alarms: Fires are held back and everyone is warned at once, which breaks the chain to Gates B and B2.",
-     "[Deterrence][Individual] Space heaters with automatic tip-over shutoff: Heaters switch off if they fall, which breaks the chain to Gate B."
+    "Gate B1: shaking damages the home": [
+     "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: survivors' lives and health are threatened (disaster-related deaths)": []
+    "Gate B2: furniture and heavy items fall on people": [],
+    "Gate B3: power, water and gas stop": [
+     "[Deterrence][Individual] Backup power and stored water: Electricity and water are available for days during outages, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Registering medical devices with your utility (US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate C. Limit: priority support is not a guarantee that power stays on."
+    ],
+    "Gate B4: fires break out and spread to the home": [],
+    "Gate B5: the tsunami reaches the home": [
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C: survivors' lives and health are threatened (disaster-related deaths)": []
    },
    "worst_case_shields": [
-    "(via Gate B2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
-    "(via Gate B2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 23:55"
   },

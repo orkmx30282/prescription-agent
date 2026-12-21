@@ -1530,7 +1530,7 @@ export class PrescriptionRules {
 
   /**
    * The drawn gates one level after a gate: the nearest later level the map draws (a chain may
-   * skip a level, as earthquake_shaking's A3 → C does).
+   * skip a level, as earthquake_shaking's B3 → D does).
    *
    * :param id: The gate ID.
    * :param ids: The IDs of the map's gates.

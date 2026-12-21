@@ -36,11 +36,11 @@
 35,storm_flood,Gate D,Phone with Emergency SOS and location sharing (including iPhone Emergency SOS via satellite when there is no mobile signal) (Gate E)
 36,landslide,Gate A1,Push alerts for landslide danger at the home's address
 37,landslide,Gate C1,"Phone with Emergency SOS and location sharing, including SOS by satellite where there is no signal"
-38,earthquake_shaking,Gate A1,Earthquake early warning on your phone
-39,earthquake_collapse,Gate B,"Location sharing with family set up in advance (Gate C2) (Find My on iPhone, location sharing in Google Maps)"
-40,earthquake_collapse,Gate C2,Personal safety alarm or phone with emergency SOS and location sharing
-41,mega_earthquake,Gate A1,Earthquake early warning on your phone
-42,mega_earthquake,Gate A2,Signing up for official emergency alerts
+38,earthquake_shaking,Gate B1,Earthquake early warning on your phone
+39,earthquake_collapse,Gate C,"Location sharing with family set up in advance (Gate D2) (Find My on iPhone, location sharing in Google Maps)"
+40,earthquake_collapse,Gate D2,Personal safety alarm or phone with emergency SOS and location sharing
+41,mega_earthquake,Gate B1,Earthquake early warning on your phone
+42,mega_earthquake,Gate B5,Signing up for official emergency alerts
 43,stranded_away_from_home,Gate A1,Disruption alerts for a saved route in the official rail or transit app
 44,stranded_away_from_home,Gate A1,Official emergency alerts registered for both home and workplace
 45,stranded_away_from_home,Gate A1,"Transit and weather alerts linked to an automatic message to staff on the affected lines (e.g. Everbridge, or Japan's safety-confirmation services such as Safetylink24)"
