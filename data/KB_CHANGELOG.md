@@ -2,6 +2,15 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-21 (the four earthquake worries: the STOP Rule covers the first dominoes, and shields stand at the threats they prevent)
+
+- Why: the page says of every first gate that it is outside the person's control. For the earthquake worries the first gates were things a household can prevent (the building is damaged, furniture falls, gas ignites), and their shields were shown one gate too late. The author set the scope: the earthquake and the hard shaking cannot be controlled; from the home on, the threats can. The author approved the new chains.
+- earthquake_shaking: new Gate A (the ground under the home shakes hard); A1/A2/A3 became B1/B2/B3, B became C, C became D, C2 became D2. Seismic retrofit is now at B1 (the building is damaged), furniture anchoring and latches at B2 (furniture and objects fall).
+- earthquake_collapse: new Gate A; A became B, B became C, C1/C2 became D1/D2, D became E, B2 became C2. Seismic retrofit and a home built to modern codes are now at Gate B (the building collapses).
+- earthquake_fire: the STOP Rule was "fires break out", which can be prevented; it is now the ground shaking. New Gate A; A1/A2/A3 became B1/B2/B3, B became C, C1/C2 became D1/D2. The gas shutoff, circuit breakers and heaters are at the fires they prevent, and the sprinkler at Gate C (the fire spreads).
+- mega_earthquake: first gates A1 (the ground shakes hard) and A2 (a tsunami reaches the coast). The old gate that mixed buildings, utilities and people is split, one threat a gate: B1 (home damaged), B2 (furniture falls), B3 (utilities stop), B4 (fire), B5 (the tsunami reaches the home). Only B1, B4 and B5 lead to C2 (the home is lost).
+- Shields listed twice in earthquake_shaking are listed once (Structure checks 38 → 35). No shield was added or dropped. The four worries now start at the shaking, so earthquake_shaking and earthquake_fire no longer offer a choice of starting points.
+
 ## 2026-12-20 (subscription_trap: from the author's field tests)
 
 - subscription_trap: "If it is happening now" also says to keep a record of every call and email, even unanswered ones, and, in Japan, to call the consumer hotline 188. From two field tests on the live site (a trial shampoo that turned out to be a subscription with a cancellation penalty; a diet supplement whose seller answered neither calls nor emails), added as test worries teiki-shampoo-ja and teiki-supplement-ja.

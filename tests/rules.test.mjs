@@ -597,10 +597,11 @@ test("knowledge-base shields a model left out are added to their gate and to the
     category: "earthquake_collapse",
     audience: "individual",
     threats: [
-      { id: "Gate A", description: "a", next_threats: ["Gate B", "Gate B2"], shields: [] },
-      { id: "Gate B", description: "b", next_threats: ["Gate D"], shields: [] },
-      { id: "Gate B2", description: "The home is lost", next_threats: [], is_final: true, shields: [] },
-      { id: "Gate D", description: "Loss of life", next_threats: [], is_final: true, shields: [] },
+      { id: "Gate A", description: "a", next_threats: ["Gate B"], shields: [] },
+      { id: "Gate B", description: "b", next_threats: ["Gate C", "Gate C2"], shields: [] },
+      { id: "Gate C", description: "c", next_threats: ["Gate E"], shields: [] },
+      { id: "Gate C2", description: "The home is lost", next_threats: [], is_final: true, shields: [] },
+      { id: "Gate E", description: "Loss of life", next_threats: [], is_final: true, shields: [] },
     ],
   };
   const filled = PrescriptionRules.fillMissingShields(map);
@@ -719,10 +720,10 @@ test("a shield repeated at a second gate is kept only at the first", () => {
 
 test("without a chain, a gate links to the nearest later level the map draws", () => {
   const map = { category: "earthquake_shaking", threats: [
-    { id: "Gate A3", next_threats: [], shields: [] },
-    { id: "Gate C", next_threats: [], shields: [] },
+    { id: "Gate B3", next_threats: [], shields: [] },
+    { id: "Gate D", next_threats: [], shields: [] },
   ] };
-  assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate C"]);
+  assert.deepEqual(PrescriptionRules.linkFromKb(map).threats[0].next_threats, ["Gate D"]);
 });
 
 test("restoreKbNames gives a knowledge-base shield the knowledge base's type", () => {
@@ -940,11 +941,29 @@ test("the root cause and the situation keep to the chosen starting points", () =
   assert.doesNotMatch(draw("home_fire", "individual", []).stop_rule, /lightning|solar/i);
 });
 
+test("the first gates of the earthquake worries are outside anyone's control, and the shields stand at the threats they prevent", () => {
+  const at = (category, name) => {
+    const { map } = PrescriptionRules.assemble({ category, audience: "individual", starting_points: ["all"], other_worries: [] });
+    const shield = map.threats.flatMap((gate) => gate.shields || []).find((item) => item.name.startsWith(name));
+    return map.threats.find((gate) => gate.id === /breaks the chain to (Gate [A-Z][0-9]*)/.exec(shield.summary)[1]).description;
+  };
+  for (const id of ["earthquake_shaking", "earthquake_collapse", "earthquake_fire", "mega_earthquake"]) {
+    for (const point of Object.keys(KB.categories[id].key_shields).filter((gate) => gate.startsWith("Gate A"))) {
+      assert.match(point, /ground .*shakes hard|tsunami reaches the coast/);
+    }
+    assert.match(KB.categories[id].structure.stop_rule, /earthquake.* \(cannot be controlled\)/i);
+  }
+  assert.match(at("earthquake_shaking", "Seismic retrofit"), /damages the building/);
+  assert.match(at("earthquake_shaking", "Anchoring tall furniture"), /furniture and objects fall/);
+  assert.match(at("earthquake_fire", "Automatic seismic gas"), /gas ignites/);
+  assert.match(at("mega_earthquake", "Choosing a home"), /tsunami reaches the home/);
+});
+
 test("a route reaches every end the knowledge base gives it, for life and for the home", () => {
   const ends = (category, starting_points) => PrescriptionRules.assemble({ category, audience: "individual", starting_points }).map.threats.filter((item) => item.is_final).map((item) => item.id);
-  assert.deepEqual(ends("earthquake_collapse", ["A"]), ["Gate B2", "Gate D"]);
-  assert.deepEqual(ends("earthquake_shaking", ["A1"]), ["Gate C", "Gate C2"]);
-  assert.deepEqual(ends("mega_earthquake", ["A2"]), ["Gate B", "Gate B2"]);
+  assert.deepEqual(ends("earthquake_collapse", ["A"]), ["Gate C2", "Gate E"]);
+  assert.deepEqual(ends("earthquake_shaking", ["A"]), ["Gate D", "Gate D2"]);
+  assert.deepEqual(ends("mega_earthquake", ["A2"]), ["Gate C", "Gate C2"]);
   // Carbon monoxide in a buried car belongs to the car, not to a stopped train.
   assert.deepEqual(ends("stranded_away_from_home", ["A1"]), ["Gate C"]);
   assert.deepEqual(ends("stranded_away_from_home", ["A2"]), ["Gate C", "Gate C2"]);
@@ -1267,7 +1286,7 @@ test("shields whose words protect an earlier or later gate are shown under that 
   assert.equal(shownUnder("doorstep_scam", "individual", "Smart lock that family members"), "Gate B");
   assert.equal(shownUnder("doorstep_scam", "individual", "Low daily transfer limit"), "Gate C1");
   assert.equal(shownUnder("doorstep_scam", "individual", "Legal cooling-off rights"), "Gate E");
-  assert.equal(shownUnder("earthquake_collapse", "individual", "Home fire sprinkler system"), "Gate C1");
+  assert.equal(shownUnder("earthquake_collapse", "individual", "Home fire sprinkler system"), "Gate D1");
   assert.equal(shownUnder("sns_leakage", "organization", "Screenshot blocking"), "Gate B");
   assert.equal(shownUnder("stalker", "individual", "Address confidentiality"), "Gate B1");
   assert.equal(shownUnder("child_safety", "individual", "A child's phone or watch"), "Gate B");
