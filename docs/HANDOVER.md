@@ -56,6 +56,8 @@
 - #198 subscription_trap の「いま起きている場合」に、電話とメールの記録を(返答がないものも)残すことと、日本の消費者ホットライン188を追加。実地テスト2件(白髪染めシャンプー、ダイエットサプリ)をテスト事例 teiki-shampoo-ja / teiki-supplement-ja に。
 - #199 始点が1つで選べない分類(subscription_trap など)でも、返答が「開始地点はページで変えられます」と言っていた件:描画の結果に `can_change_on_the_page`(選べる始点が2つ以上なら "the starting points"、次に近い不安があれば "the worry")を付け、指示を「この項目があるときだけ、それを変えられると言う」に変えた。
 - #200 docs/EXTERNAL_REVIEWS.md に Gemini のレビュー(ドミノの段落)を記録。
+- #202 サイトの紹介文に、脅威のドミノと STOP ルールの説明を1段落加えた(12/21、文章は大宮さんが承認)。それまでは「the STOP Rule」という名前だけで説明がなかった。
+- STOP ルールの範囲(12/21、大宮さん):STOP ルールはドミノの最初の方に置かれ、1枚とは限らない。例:地震では「1. 地震発生、2. 強い揺れ」が自己で制御できない STOP ルールで、「3. 自宅が揺れる、4. 家具が倒れる」以降が自己で制御できる脅威。
 - 方針の決定:storm_flood の最悪の場合 E(盾なしで見出しだけ出る)はそのまま。storm_wind と home_lifeline_outage の重なりは両方正解のまま。
 
 ### 実モデルテスト(gemma-4-31b-it、12/20 16:07、新しい版で実行)
@@ -92,6 +94,8 @@
 5. business_disaster の新しい「いま起きている場合」の4つの文の出典確認。
 6. **道路や海辺にいる人を襲う嵐**(NOAA の2回目の標本で KB に当てはまらなかった7件:車への倒木・電線4件、強風でのトラック横転2件、離岸流1件)。KB を広げる候補。新しい連鎖を作ることになるので、連鎖の形は大宮さんが決める。
 7. **Devpost の数字が少し古くなった**:審査基準の節と本文は台本テスト171・事例359のまま。今は172・363(#196・#198・#199 で増えた)。1月5日にまとめて取り直す。
+8. **最初の関門が「制御できない」と表示される件(12/21 の点検で判明。連鎖の形なので大宮さんが決める)**:ページは、前に関門のない関門(最初の関門)すべてに「This comes straight from the root cause and is outside your control.」と出し、盾を載せない(js/app.js の gateNote)。詐欺メールの送信や嵐の接近なら正しいが、自己で制御できる脅威が最初の関門になっている分類では、12/21 の STOP ルールの範囲と食い違う。Claude が関門の言葉を読んで選んだ候補は21分類:earthquake_shaking、earthquake_collapse、earthquake_fire、mega_earthquake、home_fire、vehicle_fire、vehicle_flood、traffic_accident、fleet_accident、home_accident、belongings_theft、data_leak_org、sns_leakage、workplace_fire、care_safety、industrial_major_accident、service_outage、home_water_leak、building_equipment、lost_pet、child_social_media。案は、制御できない関門(例「地面が強く揺れる」)を先頭に足し、今の最初の関門を1段後ろへ送って、盾をその脅威の関門に書くこと。
+9. **earthquake_fire の STOP ルール**が「Fires break out because of an earthquake」で、制御できる火災を STOP ルールにしている。正しくは地震の揺れ。8 と一緒に直す。
 
 ## 5. 残りの作業
 - 1月5日:
