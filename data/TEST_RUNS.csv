@@ -1,0 +1,39 @@
+﻿when_jst,commit,categories,test_set_size,kind,cases_run,passed,not_judged,outside_kb_run,outside_kb_passed,failed_ids,source
+2026-12-10 21:33,,,,real model,73,10,62,1,0,3-3,pa/kb_test_results_prev.md
+2026-12-11 22:31,,,,real model,1,1,0,0,0,,pa/kb_test_results_full2.md
+2026-12-11 23:29,,,,real model,85,81,0,1,1,5-5 8-2b 8-2c 9-2,pa/kb_test_results_full3.md
+2026-12-12,,,,real model,124,121,0,,,,chat record (result file not found): full run
+2026-12-12,,,,real model,155,149,0,,,,chat record (result file not found): full run
+2026-12-12,,,,real model,164,159,0,,,,chat record (result file not found): full run
+2026-12-12,,,,real model,165,162,0,,,,chat record (result file not found): full run
+2026-12-12 09:18,,,,real model,119,114,0,1,1,10-3 13-3 2-4 5-5 8-2c,pa/kb_test_results_full4.md
+2026-12-13,,,,real model,270,267,0,,,,"chat record (result file not found): full run, earlier design, lenient judging"
+2026-12-17 or earlier,,,,real model,30,25,0,,,,chat record (result file not found): run 3
+2026-12-17 or earlier,,,,real model,34,33,0,,,,chat record (result file not found): run 4
+2026-12-17 or earlier,,,,real model,22,20,0,,,,"chat record (result file not found): run 5, worries not used before"
+2026-12-17 or earlier,,,,real model,11,11,0,,,,"chat record (result file not found): run 5, re-tested cases"
+2026-12-18 11:52,,94,316,real model,4,0,0,4,0,4-3 u-1 u-2 u-3,kb-run6/kb_test_results.md
+2026-12-18 11:59,,94,316,real model,11,8,0,11,8,4-3 u-2 u-7,kb-run7/kb_test_results.md
+2026-12-18 12:41,,94,316,real model,11,9,0,11,9,u-3 u-7,kb-run8/kb_test_results.md
+2026-12-18 12:56,7d86fc1,94,316,real model,12,12,0,11,11,,kb-run9/kb_test_results.md
+2026-12-19 13:30,e24b938,94,316,real model,11,11,0,10,10,,kb-run11/kb_test_results.md
+2026-12-19 13:49,b44dcf3,94,316,replay (no model),11,8,0,10,7,u-1 u-2 u-9,kb-run12/kb_test_results.md
+2026-12-19 13:56,b44dcf3,94,316,real model,11,10,0,10,9,u-2,kb-run13/kb_test_results.md
+2026-12-19 14:10,4fd4abe,94,316,real model,11,8,0,10,7,u-1 u-2 u-6,kb-run14/kb_test_results.md
+2026-12-19 14:20,d29db9e,94,316,real model,11,9,0,10,8,u-1 u-7,kb-run15/kb_test_results.md
+2026-12-19 15:02,565ca15,94,316,real model,13,13,0,0,0,,kb-run16/kb_test_results.md
+2026-12-19 16:17,d759191,94,316,real model,5,5,0,4,4,,kb-run17/kb_test_results.md
+2026-12-20 09:50,a6e0016,104,328,real model,31,30,0,2,2,8-1,pa-test-a6e0016/kb_test_results.md
+2026-12-20 10:00,a266eb4,104,333,real model,14,13,0,0,0,1-6,pa-test-a266eb4/kb_test_results.md
+2026-12-20 10:06,d3360c4,104,335,real model,28,28,0,2,2,,pa-test-d3360c4/kb_test_results.md
+2026-12-20 10:20,047b204,104,343,real model,23,22,0,1,1,1-6,pa-test-047b204/kb_test_results.md
+2026-12-20 10:45,2c799e2,104,343,real model,25,24,0,1,1,cinema-outage,pa-test-2c799e2/kb_test_results.md
+2026-12-20 11:08,14a070f,104,343,real model,62,60,0,1,0,4-3 8-6,pa-test-14a070f/kb_test_results.md
+2026-12-20 11:18,32feada,104,343,real model,3,3,0,1,1,,pa-test-32feada/kb_test_results.md
+2026-12-20 11:44,bad550f,104,346,real model,14,12,0,0,0,9-2 vcdb-defacement,pa-test-bad550f/kb_test_results.md
+2026-12-20 13:10,5f423d8,104,346,real model,3,2,0,0,0,vcdb-defacement,pa-test-5f423d8/kb_test_results.md
+2026-12-20 14:41,124aa30,104,352,real model,16,16,0,0,0,,pa-test-124aa30/kb_test_results.md
+2026-12-20 14:48,bc72885,104,352,real model,2,2,0,0,0,,pa-test-bc72885/kb_test_results.md
+2026-12-20 14:56,b3fb44b,104,352,real model,3,2,0,0,0,us-game-grooming,pa-test-b3fb44b/kb_test_results.md
+2026-12-20 15:02,9d54873,104,352,real model,2,2,0,0,0,,pa-test-9d54873/kb_test_results.md
+2026-12-20 16:09,,104,357,real model,35,33,0,0,0,10-3 change-hc,pa/kb_test_results.md
