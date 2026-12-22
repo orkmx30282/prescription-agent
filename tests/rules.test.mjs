@@ -962,8 +962,8 @@ test("the first gates of the earthquake worries are outside anyone's control, an
 test("a route reaches every end the knowledge base gives it, for life and for the home", () => {
   const ends = (category, starting_points) => PrescriptionRules.assemble({ category, audience: "individual", starting_points }).map.threats.filter((item) => item.is_final).map((item) => item.id);
   assert.deepEqual(ends("earthquake_collapse", ["A"]), ["Gate C2", "Gate E"]);
-  assert.deepEqual(ends("earthquake_shaking", ["A"]), ["Gate D", "Gate D2"]);
-  assert.deepEqual(ends("mega_earthquake", ["A2"]), ["Gate C", "Gate C2"]);
+  assert.deepEqual(ends("earthquake_shaking", ["A"]), ["Gate C", "Gate D", "Gate D2"]);
+  assert.deepEqual(ends("mega_earthquake", ["A2"]), ["Gate C", "Gate C2", "Gate C3"]);
   // Carbon monoxide in a buried car belongs to the car, not to a stopped train.
   assert.deepEqual(ends("stranded_away_from_home", ["A1"]), ["Gate C"]);
   assert.deepEqual(ends("stranded_away_from_home", ["A2"]), ["Gate C", "Gate C2"]);
