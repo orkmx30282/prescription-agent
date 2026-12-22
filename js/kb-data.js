@@ -1003,49 +1003,50 @@ export const KB = {
    ],
    "definition": "Work or personal information posted on social media is used by others to stalk, impersonate or extort the person, or to harm the organization.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
-   "note": "Multi type (organization). STOP Rule 1: attackers run account takeover, phishing and malware infrastructure. STOP Rule 2: information once posted on social media cannot be stopped from being collected and spread by others. STOP Rule 3: insiders (employees, part-timers, former staff) who intend to leak or post. Human-dependent measures (guidelines, double checks, training) are not used. Exposure equals loss of trust; no profiling step is needed. A2 (careless post or wrong setting) → B_spread → C1 (immediate loss of trust) / C2 (profiling). C1 → D1 (regulatory action and damages); C2 → D2 (stalking, impersonation, extortion). A3 converges on B_spread. Reporting to regulators (e.g. US state breach laws, the UK ICO, Australia's OAIC) is not a shield. Leaks by word of mouth cannot be prevented technically; social listening and automatic incident response are the only response. A4 (staff film pranks or bad behaviour and post them) → B → C1 only: nobody's details are profiled. Document watermarks, DRM and screenshot blocking belong to leaks (A2, A3), not to pranks.",
+   "max_depth": "E",
+   "note": "Multi type (organization). STOP Rule 1: attackers run account takeover, phishing and malware infrastructure. STOP Rule 2: information once posted on social media cannot be stopped from being collected and spread by others. STOP Rule 3: insiders (employees, part-timers, former staff) who intend to leak or post. Human-dependent measures (guidelines, double checks, training) are not used. Exposure equals loss of trust; no profiling step is needed. A2 (employees, family members or part-timers use personal devices and social media every day) → C_spread → D1 (immediate loss of trust) / D2 (profiling). D1 → E1 (regulatory action and damages); D2 → E2 (stalking, impersonation, extortion). A3 converges on C_spread. Reporting to regulators (e.g. US state breach laws, the UK ICO, Australia's OAIC) is not a shield. Leaks by word of mouth cannot be prevented technically; social listening and automatic incident response are the only response. A4 (some staff want to film pranks or bad behaviour at work) → C → D1 only: nobody's details are profiled. Document watermarks, DRM and screenshot blocking belong to leaks (A2, A3), not to pranks. Every A gate is outside anyone's control. A1 (attackers send phishing or try stolen passwords) → B1.",
    "entry_routes": [
-    "A1: attackers take over social-media accounts or distribute phishing and malware (STOP Rule 1)",
-    "A2: employees, family members or part-timers unintentionally publish work or personal data (STOP Rule 2)",
-    "A3: insiders deliberately leak information or post from the wrong account (STOP Rule 3)",
-    "A4: staff film pranks or bad behaviour at work and post the videos (STOP Rule 3)"
+    "A1: attackers send phishing or try stolen passwords (STOP Rule 1) → B1 (a social-media account is taken over)",
+    "A2: employees, family members or part-timers use personal devices and social media every day (STOP Rule 2)",
+    "A3: insiders mean to leak information, or mix up accounts when posting (STOP Rule 3)",
+    "A4: some staff want to film pranks or bad behaviour at work (STOP Rule 3)"
    ],
    "key_shields": {
-    "Gate A1: attackers take over accounts or distribute phishing and malware": [
-     "[Deterrence][Organization] SPF/DKIM/DMARC and a secure email gateway: Spoofed and malicious mail is rejected or quarantined before delivery, which breaks the chain to account takeover.",
-     "[Deterrence][Organization] FIDO2 security keys or passkeys on official social-media accounts (e.g. Meta Business, X, LinkedIn): Official accounts cannot be signed into with stolen passwords, which breaks the chain to account takeover."
+    "Gate A1: attackers send phishing or try stolen passwords": [
+     "[Deterrence][Organization] SPF/DKIM/DMARC and a secure email gateway: Spoofed and malicious mail is rejected or quarantined before delivery, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] FIDO2 security keys or passkeys on official social-media accounts (e.g. Meta Business, X, LinkedIn): Official accounts cannot be signed into with stolen passwords, which breaks the chain to Gate B1."
     ],
-    "Gate A2: work or personal data is published unintentionally from personal devices": [
-     "[Deterrence][Organization] CASB (cloud access security broker): Uploads of sensitive keywords and files to social media are detected and blocked in the cloud, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Zero-trust network access with no local storage of work data: Work data is reached only through authenticated sessions and is not stored on personal devices, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Work containers on personal phones (Microsoft Intune App Protection, Samsung Knox): Work data cannot be copied or shared outside the managed container, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] DLP (blocking sending of files to personal email, cloud storage and social media): Files with sensitive data are blocked from leaving work devices, which breaks the chain to Gate B."
+    "Gate B1: a social-media account is taken over": [],
+    "Gate A2: employees, family members or part-timers use personal devices and social media every day": [
+     "[Deterrence][Organization] CASB (cloud access security broker): Uploads of sensitive keywords and files to social media are detected and blocked in the cloud, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Zero-trust network access with no local storage of work data: Work data is reached only through authenticated sessions and is not stored on personal devices, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Work containers on personal phones (Microsoft Intune App Protection, Samsung Knox): Work data cannot be copied or shared outside the managed container, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] DLP (blocking sending of files to personal email, cloud storage and social media): Files with sensitive data are blocked from leaving work devices, which breaks the chain to Gate C."
     ],
-    "Gate A4: staff film pranks or bad behaviour at work and post the videos": [
-     "[Deterrence][Organization] Personal phones kept in lockers during shifts, with the locker area and the work area separated by a door: There is no camera at hand in the kitchen or on the shop floor, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate B. Limit: not in changing rooms, toilets or break rooms."
+    "Gate A4: some staff want to film pranks or bad behaviour at work": [
+     "[Deterrence][Organization] Personal phones kept in lockers during shifts, with the locker area and the work area separated by a door: There is no camera at hand in the kitchen or on the shop floor, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate C. Limit: not in changing rooms, toilets or break rooms."
     ],
-    "Gate B: work or personal information, photos or videos are posted": [
-     "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so they cannot collect and combine your details, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] Turning off location recording in the phone camera (iPhone: Settings > Privacy & Security > Location Services > Camera > Never; Android: the camera app's location setting): Photos are saved without location data, so a posted photo does not reveal where you live or go, which breaks the chain to Gate C2."
+    "Gate C: work or personal information, photos or videos are posted": [
+     "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so they cannot collect and combine your details, which breaks the chain to Gate D2.",
+     "[Deterrence][Individual] Turning off location recording in the phone camera (iPhone: Settings > Privacy & Security > Location Services > Camera > Never; Android: the camera app's location setting): Photos are saved without location data, so a posted photo does not reveal where you live or go, which breaks the chain to Gate D2."
     ],
-    "Gate C1: the post spreads and trust in the organization collapses": [
-     "[Detection][Organization] 24-hour social listening (e.g. Brandwatch, Meltwater): Mentions of the company and sensitive keywords are monitored and leaks trigger the incident response automatically, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Incident response plan with automated workflows: Detection starts notifications and legal steps automatically, which breaks the chain to Gate D1."
+    "Gate D1: the post spreads and trust in the organization collapses": [
+     "[Detection][Organization] 24-hour social listening (e.g. Brandwatch, Meltwater): Mentions of the company and sensitive keywords are monitored and leaks trigger the incident response automatically, which breaks the chain to Gate E1. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Incident response plan with automated workflows: Detection starts notifications and legal steps automatically, which breaks the chain to Gate E1."
     ],
-    "Gate C2: personal details are combined and profiled": [
-     "[Detection][Organization] Dark-web monitoring service: Sale of the leaked data is detected early, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
+    "Gate D2: personal details are combined and profiled": [
+     "[Detection][Organization] Dark-web monitoring service: Sale of the leaked data is detected early, which breaks the chain to Gate E2. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate A3: insiders deliberately leak information or post from the wrong account": [
-     "[Deterrence][Organization] Dedicated, MDM-managed devices for official accounts: Official accounts can be used only on dedicated devices where personal accounts cannot sign in, so posts from the wrong account do not happen, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Blocking social-media apps during shifts by MDM policy: Social-media apps cannot be opened on enrolled phones during work hours, which breaks the chain to Gate B.",
-     "[Detection][Organization] Access logging and anomaly detection (SIEM): Unusual access or mass downloads of sensitive data trigger alerts, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Automatic removal of access when staff leave (identity lifecycle management): All accounts and access are disabled when someone leaves, so former staff cannot take data, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Invisible watermarking of printed and digital documents: The source and time of a photographed document can be identified automatically, which deters leaks and breaks the chain to Gate B.",
-     "[Deterrence][Organization] Distributing documents as DRM-protected PDFs instead of paper: There is no paper copy to photograph and copying is restricted, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Phone-free secure areas enforced by lockers and access control: Phones cannot be brought into areas with confidential material, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Screenshot blocking in work apps (DRM or screen protection): Work apps disable screenshots on Android and iOS, which breaks the chain to Gate B."
+    "Gate A3: insiders mean to leak information, or mix up accounts when posting": [
+     "[Deterrence][Organization] Dedicated, MDM-managed devices for official accounts: Official accounts can be used only on dedicated devices where personal accounts cannot sign in, so posts from the wrong account do not happen, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Blocking social-media apps during shifts by MDM policy: Social-media apps cannot be opened on enrolled phones during work hours, which breaks the chain to Gate C.",
+     "[Detection][Organization] Access logging and anomaly detection (SIEM): Unusual access or mass downloads of sensitive data trigger alerts, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Organization] Automatic removal of access when staff leave (identity lifecycle management): All accounts and access are disabled when someone leaves, so former staff cannot take data, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Invisible watermarking of printed and digital documents: The source and time of a photographed document can be identified automatically, which deters leaks and breaks the chain to Gate C.",
+     "[Deterrence][Organization] Distributing documents as DRM-protected PDFs instead of paper: There is no paper copy to photograph and copying is restricted, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Phone-free secure areas enforced by lockers and access control: Phones cannot be brought into areas with confidential material, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Screenshot blocking in work apps (DRM or screen protection): Work apps disable screenshots on Android and iOS, which breaks the chain to Gate C."
     ]
    },
    "worst_case_shields": [
@@ -1055,13 +1056,13 @@ export const KB = {
    "last_checked": "2026-12-19 17:00",
    "structure": {
     "stop_rule": "Attackers who take over accounts, information on social media that others collect and spread, and insiders who intend to leak or post (cannot be controlled)",
-    "threat_chain": "A1 / A2 / A3 / A4 → B → C1 → D1 / C2 → D2",
+    "threat_chain": "A2 / A3 / A4 → C → D1 → E1 / D2 → E2; A1 → B1 → C",
     "start_threat": "Work or personal information appears on social media",
     "gates_without_shields": {
-     "D1": {
+     "E1": {
       "organization": "the organization faces regulatory action and damages"
      },
-     "D2": "stalking, impersonation or extortion follows"
+     "E2": "stalking, impersonation or extortion follows"
     },
     "stop_rule_by_entry": {
      "A1": "Attackers who take over accounts",
@@ -1070,7 +1071,7 @@ export const KB = {
      "A4": "Staff who film and post for attention"
     },
     "gates_only_for": {
-     "C2": [
+     "D2": [
       "A1",
       "A2",
       "A3"
@@ -1111,13 +1112,22 @@ export const KB = {
      },
      "A4": {
       "individual": null
+     },
+     "B1": {
+      "individual": null
      }
     },
     "default_starts": [
      "A1",
      "A2",
      "A3"
-    ]
+    ],
+    "starting_point_words": {
+     "A1": "attackers take over accounts or distribute phishing and malware",
+     "A2": "work or personal data is published unintentionally from personal devices",
+     "A3": "insiders deliberately leak information or post from the wrong account",
+     "A4": "staff film pranks or bad behaviour at work and post the videos"
+    }
    }
   },
   "car_theft": {
@@ -1429,24 +1439,24 @@ export const KB = {
    ],
    "definition": "A child uses social media and games for hours and late at night, so sleep and schoolwork break down or money is spent in apps.",
    "stop_rule_type": "single",
-   "max_depth": "C",
+   "max_depth": "D",
    "entry_routes": [
-    "A1: the child gets social media apps or accounts with no limits set → B (the child uses social media for hours and late at night: starting threat)",
-    "A2: endless feeds, notifications and streaks pull the child back day and night → B",
-    "A3: the child talks for hours with AI chatbots or AI companions that keep the conversation going → B"
+    "A1: social media apps are everywhere, and the child's friends use them → B1 (the child gets social media apps or accounts with no limits set) → C (the child uses social media or AI chatbots for hours and late at night: starting threat)",
+    "A2: endless feeds, notifications and streaks pull the child back day and night → C",
+    "A3: AI chatbots and AI companions are built to keep the conversation going → C"
    ],
-   "note": "Single type. [Subject] Parents (Individual) or a school (Organization); keep their shields apart. STOP Rule: apps built to keep people scrolling (endless feeds, notifications, streaks, recommendations), together with children's still-developing self-control (cannot be controlled). Never use 'the child is weak-willed' as the STOP Rule. A1, A2 and A3 (hours of conversation with AI chatbots or AI companions) converge on B (the child uses social media for hours and late at night: starting threat) → C1 (sleep, schoolwork and daily life break down: final threat) / C2 (the child spends money in apps and games: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Describe each worst case in the words of its final gate (sleep, schoolwork and daily life break down; the child spends money in apps and games); do not add a mental health crisis, illness or other harm the knowledge base does not name. Draw C2 only when the worry mentions spending or payments. For contact with strangers use child_safety, for bullying use bullying, for posting personal information use sns_leakage. Dependence as a diagnosis (gaming disorder) and its treatment are medical and are not covered; this covers how use is limited. House rules, talks with the child and taking the phone away by hand depend on people and are not shields; limits that the device, the app or the network enforce are. Australia: since 10 December 2025, age-restricted platforms must stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up. For A3, the app download approval at A1 and the time limits at B also apply. If the worry mentions self-harm, suicide or a crisis, the reply opens with the crisis line (US: call or text 988; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) before any map, and the map still names no mental health harm. For an AI chatbot or companion app that sends a child sexual or violent messages, use child_safety (A3).",
+   "note": "Single type. [Subject] Parents (Individual) or a school (Organization); keep their shields apart. STOP Rule: apps built to keep people scrolling (endless feeds, notifications, streaks, recommendations), together with children's still-developing self-control (cannot be controlled). Never use 'the child is weak-willed' as the STOP Rule. A1, A2 and A3 (AI chatbots and AI companions are built to keep the conversation going) converge on C (the child uses social media or AI chatbots for hours and late at night: starting threat) → D1 (sleep, schoolwork and daily life break down: final threat) / D2 (the child spends money in apps and games: final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Describe each worst case in the words of its final gate (sleep, schoolwork and daily life break down; the child spends money in apps and games); do not add a mental health crisis, illness or other harm the knowledge base does not name. Draw D2 only when the worry mentions spending or payments. For contact with strangers use child_safety, for bullying use bullying, for posting personal information use sns_leakage. Dependence as a diagnosis (gaming disorder) and its treatment are medical and are not covered; this covers how use is limited. House rules, talks with the child and taking the phone away by hand depend on people and are not shields; limits that the device, the app or the network enforce are. Australia: since 10 December 2025, age-restricted platforms must stop under-16s having accounts; this is a duty on platforms, not a shield the family sets up. For A3, the app download approval at B1 and the time limits at C also apply. If the worry mentions self-harm, suicide or a crisis, the reply opens with the crisis line (US: call or text 988; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) before any map, and the map still names no mental health harm. For an AI chatbot or companion app that sends a child sexual or violent messages, use child_safety (A3). Every A gate is outside anyone's control. A1 (social media apps are everywhere, and the child's friends use them) → B1.",
    "structure": {
     "stop_rule": "Apps built to keep people scrolling, together with children's still-developing self-control (cannot be controlled)",
-    "start_threat": "The child uses social media for hours and late at night",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2",
+    "start_threat": "The child uses social media or AI chatbots for hours and late at night",
+    "threat_chain": "A2 / A3 → C (starting threat) → D1 / D2; A1 → B1 → C",
     "gates_without_shields": {
-     "C1": "sleep, schoolwork and daily life break down",
-     "C2": "the child spends money in apps and games"
+     "D1": "sleep, schoolwork and daily life break down",
+     "D2": "the child spends money in apps and games"
     },
     "final_gates": [
-     "C1",
-     "C2"
+     "D1",
+     "D2"
     ],
     "only_for": {
      "Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only)": [
@@ -1458,31 +1468,36 @@ export const KB = {
     "default_starts": [
      "A1",
      "A2"
-    ]
+    ],
+    "starting_point_words": {
+     "A1": "the child gets social media apps or accounts with no limits set",
+     "A3": "the child talks for hours with AI chatbots or AI companions that keep the conversation going"
+    }
    },
    "key_shields": {
-    "Gate A1: the child gets social media apps or accounts with no limits set": [
-     "[Deterrence][Individual] Parental controls that need a parent's approval for every app download (Apple Ask to Buy, Google Family Link): New apps cannot be installed without the parent, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] School-issued devices managed centrally with app and time limits (mobile device management): Students cannot add social media apps or use them in lessons, which breaks the chain to Gate B."
+    "Gate A1: social media apps are everywhere, and the child's friends use them": [
+     "[Deterrence][Individual] Parental controls that need a parent's approval for every app download (Apple Ask to Buy, Google Family Link): New apps cannot be installed without the parent, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] School-issued devices managed centrally with app and time limits (mobile device management): Students cannot add social media apps or use them in lessons, which breaks the chain to Gate B1."
     ],
+    "Gate B1: the child gets social media apps or accounts with no limits set": [],
     "Gate A2: endless feeds, notifications and streaks pull the child back day and night": [
-     "[Deterrence][Individual] Teen account settings that apps turn on by default (Instagram Teen Accounts: sleep mode from 10 PM to 7 AM and a reminder after 60 minutes; under-16s need a parent to loosen them): Night notifications are muted, which breaks the chain to Gate B.",
-     "[Defense][Organization] Phones locked away during the school day (lockable pouches or lockers): Students cannot reach their phones in class or at break, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Teen account settings that apps turn on by default (Instagram Teen Accounts: sleep mode from 10 PM to 7 AM and a reminder after 60 minutes; under-16s need a parent to loosen them): Night notifications are muted, which breaks the chain to Gate C.",
+     "[Defense][Organization] Phones locked away during the school day (lockable pouches or lockers): Students cannot reach their phones in class or at break, which breaks the chain to Gate C."
     ],
-    "Gate A3: the child talks for hours with AI chatbots or AI companions that keep the conversation going": [
-     "[Deterrence][Individual] Parental controls on the AI chatbot, with the teen's account linked to a parent's (e.g. ChatGPT parental controls: quiet hours when the teen cannot use it, extra safeguards that reduce graphic, sexual, romantic or violent role-play, and safety notifications to the parent in limited situations): Night-time use stops at the set hours and the riskiest kinds of conversation are reduced, which breaks the chain to Gate B. Limit: it works only on the linked account, and the teen can use other chatbots."
+    "Gate A3: AI chatbots and AI companions are built to keep the conversation going": [
+     "[Deterrence][Individual] Parental controls on the AI chatbot, with the teen's account linked to a parent's (e.g. ChatGPT parental controls: quiet hours when the teen cannot use it, extra safeguards that reduce graphic, sexual, romantic or violent role-play, and safety notifications to the parent in limited situations): Night-time use stops at the set hours and the riskiest kinds of conversation are reduced, which breaks the chain to Gate C. Limit: it works only on the linked account, and the teen can use other chatbots."
     ],
-    "Gate B: the child uses social media for hours and late at night (starting threat)": [
-     "[Defense][Individual] Daily time limits and downtime that lock the apps (Apple Screen Time, Google Family Link): Apps stop at the limit and at night, which breaks the chain to Gate C1.",
-     "[Defense][Individual] A home Wi-Fi schedule that cuts the internet to the child's devices at night: Late-night use stops, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only): The child cannot pay in apps without the parent, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Filtering on the school network that blocks social media and AI companion apps and sites (UK: DfE filtering and monitoring standards; US: CIPA): Students cannot use social media on school Wi-Fi, which breaks the chain to Gate C1."
+    "Gate C: the child uses social media or AI chatbots for hours and late at night (starting threat)": [
+     "[Defense][Individual] Daily time limits and downtime that lock the apps (Apple Screen Time, Google Family Link): Apps stop at the limit and at night, which breaks the chain to Gate D1.",
+     "[Defense][Individual] A home Wi-Fi schedule that cuts the internet to the child's devices at night: Late-night use stops, which breaks the chain to Gate D1.",
+     "[Deterrence][Individual] Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only): The child cannot pay in apps without the parent, which breaks the chain to Gate D2.",
+     "[Deterrence][Organization] Filtering on the school network that blocks social media and AI companion apps and sites (UK: DfE filtering and monitoring standards; US: CIPA): Students cannot use social media on school Wi-Fi, which breaks the chain to Gate D1."
     ]
    },
    "worst_case_shields": [
-    "(via Gate C1) [Recovery][Individual] Local child and family support services (Japan: Children and Family Centers in each municipality; UK: Family Hubs): Families get free advice and support for the child's daily life.",
-    "(via Gate C2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered. Limit: purchases made on a parent's account, or where the child claimed to be an adult, are often not refunded.",
-    "(via Gate C1) [Recovery][Organization] School social workers and the local education office's support services (Japan: school social workers; UK: education welfare officers): The school gets outside help for students whose daily life has broken down."
+    "(via Gate D1) [Recovery][Individual] Local child and family support services (Japan: Children and Family Centers in each municipality; UK: Family Hubs): Families get free advice and support for the child's daily life.",
+    "(via Gate D2) [Recovery][Individual] A minor's right to cancel purchases made without a parent's consent, and app store refund requests (Japan: Civil Code Article 5 for under-18s): Money the child spent can be recovered. Limit: purchases made on a parent's account, or where the child claimed to be an adult, are often not refunded.",
+    "(via Gate D1) [Recovery][Organization] School social workers and the local education office's support services (Japan: school social workers; UK: education welfare officers): The school gets outside help for students whose daily life has broken down."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -2061,7 +2076,7 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
-    "(via Gate D2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Repairs and living costs are paid for within the policy.",
+    "(via Gate D2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake; Japan: earthquake insurance attached to fire insurance): Repairs and living costs are paid for within the policy.",
     "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 21:00"
@@ -2115,7 +2130,7 @@ export const KB = {
     "Gate D2: rescue is delayed beyond survival time": []
    },
    "worst_case_shields": [
-    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Japan: earthquake insurance attached to fire insurance): Rebuilding and living costs are paid for within the policy.",
     "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-19 16:30"
@@ -2168,7 +2183,7 @@ export const KB = {
     ]
    },
    "worst_case_shields": [
-    "(via Gate D2) [Recovery][Individual] Home insurance covering fire following an earthquake (check your policy): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate D2) [Recovery][Individual] Home insurance covering fire following an earthquake (check your policy; Japan: fire insurance does not pay for it, so earthquake insurance is needed): Rebuilding and living costs are paid for within the policy.",
     "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 20:30"
@@ -2216,6 +2231,12 @@ export const KB = {
     "only_for": {
      "Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users)": [
       "A1"
+     ],
+     "Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake; Japan: earthquake insurance attached to fire insurance)": [
+      "A1"
+     ],
+     "Insurance that covers tsunami damage (US: NFIP flood insurance, because earthquake insurance does not cover tsunami; Japan: earthquake insurance attached to fire insurance)": [
+      "A2"
      ]
     }
    },
@@ -2245,7 +2266,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
-    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake; Japan: earthquake insurance attached to fire insurance): Rebuilding and living costs are paid for within the policy.",
+    "(via Gate C2) [Recovery][Individual] Insurance that covers tsunami damage (US: NFIP flood insurance, because earthquake insurance does not cover tsunami; Japan: earthquake insurance attached to fire insurance): Rebuilding costs are paid for within the policy.",
     "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 23:55"
@@ -2754,34 +2776,34 @@ export const KB = {
    ],
    "definition": "Personal or confidential data held by an organization reaches people who should not have it, and the people in it are harmed and the organization faces penalties.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: an email, a file or a fax is sent to the wrong recipient → B (personal or confidential data reaches people who should not have it: starting threat)",
-    "A2: a laptop, phone, USB stick or papers are lost or stolen → B",
-    "A3: an insider copies data out on purpose → B",
-    "A4: staff paste confidential or personal data into a public generative AI service → B",
-    "A5: an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor → B",
-    "A6: storage, a database, a code repository or a web page is left open to the internet by a setting or publishing mistake → B",
-    "A7: letters, records, medicines or parcels go to the wrong address or person by post or courier → B",
-    "A8: staff look up records of people they do not serve (coworkers, neighbours, celebrities) → B",
-    "A9: papers, computers, drives or copiers are thrown away or sold without the data being destroyed → B",
-    "A10: information about one person is entered in another person's record → B",
-    "A11: a software defect shows one customer's data to another customer → B"
+    "A1: a staff member picks or types the wrong address or number → B1 (an email, a file or a fax is sent to the wrong recipient) → C (personal or confidential data reaches people who should not have it: starting threat)",
+    "A2: a laptop, phone, USB stick or papers are lost or stolen → C",
+    "A3: an insider means to take data out → C",
+    "A4: staff use public generative AI services for their work → C",
+    "A5: someone brings an AI notetaker to a meeting → C",
+    "A6: someone makes a setting or publishing mistake → B6 (storage, a database, a code repository or a web page is left open to the internet by a setting or publishing mistake) → C",
+    "A7: an address, envelope or label is mixed up → B7 (letters, records, medicines or parcels go to the wrong address or person by post or courier) → C",
+    "A8: staff are curious about people they do not serve → C",
+    "A9: papers, computers, drives or copiers reach the end of their use → C",
+    "A10: the records of two people look alike or are open at the same time → B10 (information about one person is entered in another person's record) → C",
+    "A11: the software of a shared service has a hidden defect → C"
    ],
-   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag, a wrong setting) and insiders who mean to take or look at data; defects hidden in software; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1 to A11 converge on B (personal or confidential data reaches people who should not have it: starting threat) → C (the data is read, used or published) → D (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is D; state '(via Gate D)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named. A5 (an AI notetaker records a meeting without everyone's consent): recording without consent can breach wiretap and data protection laws (a US court let wiretap claims proceed against Otter.ai in August 2026, as reported); draw it for meeting bots and AI transcription. A6 (left open by a setting or publishing mistake): cloud storage, databases, code repositories or web pages that anyone on the internet can read; for attackers who break in, use ransomware or phishing; for a defaced website, use website_compromise. A7 (misdelivered post or parcels, including medicines sent by post): for email and fax, use A1; when the worry is a patient harmed by the wrong medicine, use care_safety. A8 (staff look up records without a work reason): the person looks but does not copy; for copying data out, use A3. A9 (disposal): papers in a skip, unwiped computers and copiers sold or recycled. A10 (entered in another person's record): notes, results or forms saved in the wrong patient's or customer's record; for a wrong drug, dose or order, use care_safety. A11 (a software defect mixes up customers): draw the row-level security shield when the organization runs the service and the dedicated environment when it only uses the service; for attackers who come in through a vendor, use it_vendor_risk. Draw only the entry gates the worry describes. Shredding by hand and asking staff to check envelopes depend on people and are not shields; locked consoles with a contracted shredder, certified data sanitisation and machine matching of letters and envelopes are. Showing the patient's photo on the screen depends on someone noticing and is not a shield; a step the system will not skip (wristband scan, ID re-entry) is.",
+   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag, a wrong setting) and insiders who mean to take or look at data; defects hidden in software; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1 to A11 converge on C (personal or confidential data reaches people who should not have it: starting threat) → D (the data is read, used or published) → E (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is E; state '(via Gate E)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named. A5 (someone brings an AI notetaker to a meeting): recording without consent can breach wiretap and data protection laws (a US court let wiretap claims proceed against Otter.ai in August 2026, as reported); draw it for meeting bots and AI transcription. A6 → B6 (left open by a setting or publishing mistake): cloud storage, databases, code repositories or web pages that anyone on the internet can read; for attackers who break in, use ransomware or phishing; for a defaced website, use website_compromise. A7 → B7 (misdelivered post or parcels, including medicines sent by post): for email and fax, use A1; when the worry is a patient harmed by the wrong medicine, use care_safety. A8 (staff are curious about people they do not serve): the person looks but does not copy; for copying data out, use A3. A9 (papers, computers, drives or copiers reach the end of their use): papers in a skip, unwiped computers and copiers sold or recycled. A10 → B10 (entered in another person's record): notes, results or forms saved in the wrong patient's or customer's record; for a wrong drug, dose or order, use care_safety. A11 (the software of a shared service has a hidden defect): draw the row-level security shield when the organization runs the service and the dedicated environment when it only uses the service; for attackers who come in through a vendor, use it_vendor_risk. Draw only the entry gates the worry describes. Shredding by hand and asking staff to check envelopes depend on people and are not shields; locked consoles with a contracted shredder, certified data sanitisation and machine matching of letters and envelopes are. Showing the patient's photo on the screen depends on someone noticing and is not a shield; a step the system will not skip (wristband scan, ID re-entry) is. Every A gate is outside anyone's control. A1 (a staff member picks or types the wrong address or number) → B1; A6 (someone makes a setting or publishing mistake) → B6; A7 (an address, envelope or label is mixed up) → B7; A10 (the records of two people look alike or are open at the same time) → B10.",
    "structure": {
     "stop_rule": "The limits of any staff member (a mistyped address, a lost bag, a wrong setting), insiders who mean to take or look at data, defects hidden in software, and public generative AI services that may keep and reuse what is typed in (cannot be controlled)",
     "start_threat": "Personal or confidential data reaches people who should not have it",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 / A9 / A10 / A11 → B (starting threat) → C → D",
+    "threat_chain": "A2 / A3 / A4 / A5 / A8 / A9 / A11 → C (starting threat) → D → E; A1 → B1 → C; A6 → B6 → C; A7 → B7 → C; A10 → B10 → C",
     "gates_without_shields": {
-     "C": "the data is read, used or published",
-     "D": {
+     "D": "the data is read, used or published",
+     "E": {
       "organization": "the people in the data are harmed, and the organization faces regulators, damages and lost trust"
      }
     },
     "final_gates": [
-     "D"
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "The limits of any staff member, such as a mistyped address",
@@ -2824,66 +2846,85 @@ export const KB = {
      "A3",
      "A4",
      "A6"
-    ]
+    ],
+    "starting_point_words": {
+     "A1": "an email, a file or a fax is sent to the wrong recipient",
+     "A3": "an insider copies data out on purpose",
+     "A4": "staff paste confidential or personal data into a public generative AI service",
+     "A5": "an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor",
+     "A6": "storage, a database, a code repository or a web page is left open to the internet by a setting or publishing mistake",
+     "A7": "letters, records, medicines or parcels go to the wrong address or person by post or courier",
+     "A8": "staff look up records of people they do not serve (coworkers, neighbours, celebrities)",
+     "A9": "papers, computers, drives or copiers are thrown away or sold without the data being destroyed",
+     "A10": "information about one person is entered in another person's record",
+     "A11": "a software defect shows one customer's data to another customer"
+    }
    },
    "key_shields": {
-    "Gate A1: an email, a file or a fax is sent to the wrong recipient": [
-     "[Deterrence][Organization] Sending sensitive attachments outside only as encrypted messages or protected links that need the intended recipient's sign-in (e.g. Microsoft Purview Message Encryption): A wrong recipient cannot open the file, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] DLP rules that block outgoing email carrying personal data (lists of names, card or ID numbers) to outside addresses: The message is stopped before it leaves, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Fax service that sends only to numbers an administrator has registered (address book restrictions in a cloud fax service, e.g. Documo): a mistyped number cannot be dialled, which breaks the chain to Gate B. Limit: an out-of-date number in the address book, or the wrong entry picked from it, still goes out."
+    "Gate A1: a staff member picks or types the wrong address or number": [
+     "[Deterrence][Organization] DLP rules that block outgoing email carrying personal data (lists of names, card or ID numbers) to outside addresses: The message is stopped before it leaves, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] Fax service that sends only to numbers an administrator has registered (address book restrictions in a cloud fax service, e.g. Documo): a mistyped number cannot be dialled, which breaks the chain to Gate B1. Limit: an out-of-date number in the address book, or the wrong entry picked from it, still goes out."
+    ],
+    "Gate B1: an email, a file or a fax is sent to the wrong recipient": [
+     "[Deterrence][Organization] Sending sensitive attachments outside only as encrypted messages or protected links that need the intended recipient's sign-in (e.g. Microsoft Purview Message Encryption): A wrong recipient cannot open the file, which breaks the chain to Gate C."
     ],
     "Gate A2: a laptop, phone, USB stick or papers are lost or stolen": [
-     "[Deterrence][Organization] Full-disk encryption on every laptop and phone, enforced by device management (BitLocker, FileVault, built-in phone encryption): The data on a lost device cannot be read, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Blocking USB storage by device policy, or allowing only hardware-encrypted USB drives: Data cannot be carried on an unprotected stick, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Cloud-based work with no local copies (virtual desktops or managed cloud storage) instead of printed or downloaded files: Little or no data is on the device or paper that is lost, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Full-disk encryption on every laptop and phone, enforced by device management (BitLocker, FileVault, built-in phone encryption): The data on a lost device cannot be read, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Blocking USB storage by device policy, or allowing only hardware-encrypted USB drives: Data cannot be carried on an unprotected stick, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Cloud-based work with no local copies (virtual desktops or managed cloud storage) instead of printed or downloaded files: Little or no data is on the device or paper that is lost, which breaks the chain to Gate C."
     ],
-    "Gate A3: an insider copies data out on purpose": [
-     "[Deterrence][Organization] DLP on devices and cloud services that blocks copying personal data to USB, personal cloud storage or personal email: The copy is stopped, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Automatic removal of access when staff leave or change roles (identity lifecycle management): Former staff cannot reach the data, which breaks the chain to Gate B.",
-     "[Detection][Organization] Insider risk detection with automatic blocking of mass downloads (e.g. Microsoft Purview Insider Risk Management with adaptive protection): A large download is flagged and the account's downloads are blocked, which breaks the chain to Gate B."
+    "Gate A3: an insider means to take data out": [
+     "[Deterrence][Organization] DLP on devices and cloud services that blocks copying personal data to USB, personal cloud storage or personal email: The copy is stopped, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Automatic removal of access when staff leave or change roles (identity lifecycle management): Former staff cannot reach the data, which breaks the chain to Gate C.",
+     "[Detection][Organization] Insider risk detection with automatic blocking of mass downloads (e.g. Microsoft Purview Insider Risk Management with adaptive protection): A large download is flagged and the account's downloads are blocked, which breaks the chain to Gate C."
     ],
-    "Gate A4: staff paste confidential or personal data into a public generative AI service": [
-     "[Deterrence][Organization] Only business AI plans that do not train on company data are allowed, signed in with company accounts, and consumer AI sites are blocked at the web gateway (e.g. ChatGPT Enterprise, Microsoft 365 Copilot, Gemini for Google Workspace): What staff type stays inside the company's contract, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] DLP for AI prompts that blocks pasting or uploading personal or confidential data into AI sites (e.g. Microsoft Purview DLP for browsers, Netskope): The paste is stopped before it is sent, which breaks the chain to Gate B."
+    "Gate A4: staff use public generative AI services for their work": [
+     "[Deterrence][Organization] Only business AI plans that do not train on company data are allowed, signed in with company accounts, and consumer AI sites are blocked at the web gateway (e.g. ChatGPT Enterprise, Microsoft 365 Copilot, Gemini for Google Workspace): What staff type stays inside the company's contract, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] DLP for AI prompts that blocks pasting or uploading personal or confidential data into AI sites (e.g. Microsoft Purview DLP for browsers, Netskope): The paste is stopped before it is sent, which breaks the chain to Gate C."
     ],
-    "Gate A5: an AI notetaker joins a meeting and records it without everyone's consent, sending the content to its vendor": [
-     "[Deterrence][Organization] Meeting-platform settings that keep unapproved AI notetaker bots out (Zoom: only administrator-approved Marketplace apps, blocked notetaker domains and a CAPTCHA for guests; similar controls in Microsoft Teams): Bots that are not approved cannot join and record, which breaks the chain to Gate B. Limit: a bot that joins through a participant's own signed-in account, or an app on a phone in the room, is not stopped."
+    "Gate A5: someone brings an AI notetaker to a meeting": [
+     "[Deterrence][Organization] Meeting-platform settings that keep unapproved AI notetaker bots out (Zoom: only administrator-approved Marketplace apps, blocked notetaker domains and a CAPTCHA for guests; similar controls in Microsoft Teams): Bots that are not approved cannot join and record, which breaks the chain to Gate C. Limit: a bot that joins through a participant's own signed-in account, or an app on a phone in the room, is not stopped."
     ],
-    "Gate A6: storage, a database, a code repository or a web page is left open to the internet by a setting or publishing mistake": [
-     "[Deterrence][Organization] Account-wide blocking of public access to cloud storage (Amazon S3 Block Public Access, on by default for new buckets since April 2023; Google Cloud public access prevention; Azure Storage with anonymous blob access turned off): a bucket or container cannot be made public by a wrong setting, which breaks the chain to Gate B. Limit: databases and servers run outside these storage services are not covered.",
-     "[Detection][Organization] Cloud security posture management that scans all the time for storage, databases and servers open to the internet and closes them automatically (e.g. AWS Config rules with automatic remediation, Microsoft Defender for Cloud, Wiz): an exposure is found and closed before outsiders find it, which breaks the chain to Gate B. Limit: it closes the exposure only where automatic remediation is turned on; otherwise the final decision rests with whoever receives the alert.",
-     "[Deterrence][Organization] DLP that scans files and pages for personal data (ID numbers, lists of names and addresses) and blocks them from public websites and public sharing links (e.g. Microsoft Purview DLP for SharePoint and OneDrive): a document with personal data cannot be published by mistake, which breaks the chain to Gate B. Limit: data the scanner does not recognise, such as free-text notes, can still be published.",
-     "[Deterrence][Organization] Organization settings on the code hosting service that allow only private or internal repositories and stop members from changing a repository's visibility (e.g. GitHub organization settings): a repository cannot be made public by mistake, which breaks the chain to Gate B. Limit: code that staff copy to their personal accounts is not covered."
+    "Gate A6: someone makes a setting or publishing mistake": [
+     "[Deterrence][Organization] Account-wide blocking of public access to cloud storage (Amazon S3 Block Public Access, on by default for new buckets since April 2023; Google Cloud public access prevention; Azure Storage with anonymous blob access turned off): a bucket or container cannot be made public by a wrong setting, which breaks the chain to Gate B6. Limit: databases and servers run outside these storage services are not covered.",
+     "[Deterrence][Organization] DLP that scans files and pages for personal data (ID numbers, lists of names and addresses) and blocks them from public websites and public sharing links (e.g. Microsoft Purview DLP for SharePoint and OneDrive): a document with personal data cannot be published by mistake, which breaks the chain to Gate B6. Limit: data the scanner does not recognise, such as free-text notes, can still be published.",
+     "[Deterrence][Organization] Organization settings on the code hosting service that allow only private or internal repositories and stop members from changing a repository's visibility (e.g. GitHub organization settings): a repository cannot be made public by mistake, which breaks the chain to Gate B6. Limit: code that staff copy to their personal accounts is not covered."
     ],
-    "Gate A7: letters, records, medicines or parcels go to the wrong address or person by post or courier": [
-     "[Deterrence][Organization] Mail inserting machines that match a barcode on every page with its envelope and stop on any mismatch (insert integrity in Pitney Bowes or Quadient systems): one person's letter cannot go into another person's envelope, which breaks the chain to Gate B. Limit: it covers letters printed and enveloped by machine, not post packed by hand, and an address that is wrong in the records still goes out.",
-     "[Deterrence][Organization] Sending records through a secure portal or app that the recipient signs in to, instead of by post (e.g. a patient portal, a secure messaging service): the record reaches only the signed-in person, which breaks the chain to Gate B. Limit: it covers people who use the portal; others still get paper.",
-     "[Deterrence][Organization] Packing system that scans the barcodes on the medicine or item, its papers and the shipping bag, and stops when the order numbers do not match (automated prescription packaging in mail-order pharmacies): one person's parcel cannot leave under another person's label, which breaks the chain to Gate B. Limit: it does not cover parcels packed outside the system or a scan that staff are allowed to override.",
-     "[Deterrence][Organization] Letters whose name and address are filled in from the person's record by the system, with no retyping, after the list has passed address verification and change-of-address matching (e.g. CASS Certified software and NCOALink in the US): a letter does not go out with a mistyped or old address, which breaks the chain to Gate B. Limit: a wrong address in the record that is still a real address, and a move that was never reported, are not caught."
+    "Gate B6: storage, a database, a code repository or a web page is left open to the internet by a setting or publishing mistake": [
+     "[Detection][Organization] Cloud security posture management that scans all the time for storage, databases and servers open to the internet and closes them automatically (e.g. AWS Config rules with automatic remediation, Microsoft Defender for Cloud, Wiz): an exposure is found and closed before outsiders find it, which breaks the chain to Gate C. Limit: it closes the exposure only where automatic remediation is turned on; otherwise the final decision rests with whoever receives the alert."
     ],
-    "Gate A8: staff look up records of people they do not serve (coworkers, neighbours, celebrities)": [
-     "[Deterrence][Organization] Access that shows staff only the records of the people they serve (role-based access with a care-team or caseload check), with 'break-the-glass' access for emergencies that asks for a reason and is logged: a record outside the staff member's work cannot be opened quietly, which breaks the chain to Gate B. Limit: staff can still open records within their own role."
+    "Gate A7: an address, envelope or label is mixed up": [
+     "[Deterrence][Organization] Mail inserting machines that match a barcode on every page with its envelope and stop on any mismatch (insert integrity in Pitney Bowes or Quadient systems): one person's letter cannot go into another person's envelope, which breaks the chain to Gate B7. Limit: it covers letters printed and enveloped by machine, not post packed by hand, and an address that is wrong in the records still goes out.",
+     "[Deterrence][Organization] Packing system that scans the barcodes on the medicine or item, its papers and the shipping bag, and stops when the order numbers do not match (automated prescription packaging in mail-order pharmacies): one person's parcel cannot leave under another person's label, which breaks the chain to Gate B7. Limit: it does not cover parcels packed outside the system or a scan that staff are allowed to override.",
+     "[Deterrence][Organization] Letters whose name and address are filled in from the person's record by the system, with no retyping, after the list has passed address verification and change-of-address matching (e.g. CASS Certified software and NCOALink in the US): a letter does not go out with a mistyped or old address, which breaks the chain to Gate B7. Limit: a wrong address in the record that is still a real address, and a move that was never reported, are not caught."
     ],
-    "Gate A9: papers, computers, drives or copiers are thrown away or sold without the data being destroyed": [
-     "[Deterrence][Organization] Locked shredding consoles in every office, emptied by a contracted shredding company certified for secure destruction (NAID AAA certification, i-SIGMA) that issues a certificate of destruction: papers go into a locked box and are shredded, never into an open skip, which breaks the chain to Gate B. Limit: papers put in ordinary bins are not caught.",
-     "[Deterrence][Organization] Data sanitisation of every retired computer, drive, phone and copier to NIST SP 800-88 by IT asset disposal software or a certified contractor, with a certificate for each device, before it leaves the organization: the data cannot be recovered from a sold or recycled device, which breaks the chain to Gate B. Limit: devices that leave without going through the disposal process are not covered; full-disk encryption (Gate A2) also protects them."
+    "Gate B7: letters, records, medicines or parcels go to the wrong address or person by post or courier": [
+     "[Deterrence][Organization] Sending records through a secure portal or app that the recipient signs in to, instead of by post (e.g. a patient portal, a secure messaging service): the record reaches only the signed-in person, which breaks the chain to Gate C. Limit: it covers people who use the portal; others still get paper."
     ],
-    "Gate A10: information about one person is entered in another person's record": [
-     "[Deterrence][Organization] Scanning the barcode on the patient's wristband to open the record (barcode patient identification linked to the electronic health record): the record that opens is the one of the patient in front of the staff member, which breaks the chain to Gate B. Limit: work away from the patient, such as phone calls and letters, is not covered.",
-     "[Deterrence][Organization] Electronic record system that does not go on until the patient's identifiers are entered again and match (ID re-entry function): an entry cannot be saved while the wrong record is open unnoticed, which breaks the chain to Gate B. In a randomized trial on electronic orders, re-entry lowered the sign of wrong-patient orders from 1.5 to 0.9 per 1,000 order sessions. Limit: it lowers these errors but does not end them, and screens where the step is turned off are not covered."
+    "Gate A8: staff are curious about people they do not serve": [
+     "[Deterrence][Organization] Access that shows staff only the records of the people they serve (role-based access with a care-team or caseload check), with 'break-the-glass' access for emergencies that asks for a reason and is logged: a record outside the staff member's work cannot be opened quietly, which breaks the chain to Gate C. Limit: staff can still open records within their own role."
     ],
-    "Gate A11: a software defect shows one customer's data to another customer": [
-     "[Deterrence][Organization] Row-level security in the shared database (PostgreSQL row-level security, with a policy for each customer), set by the organization that runs the service: the database itself returns only the signed-in customer's rows even when the program forgets to filter them, which breaks the chain to Gate B. Limit: caches, file downloads and accounts that bypass the policy are not covered.",
-     "[Deterrence][Organization] Contract for a dedicated environment (single-tenant hosting with a separate database for each customer), chosen by the organization that uses the service: other customers' data and its own are not in the same database, which breaks the chain to Gate B. Limit: it costs more, and not every service offers it."
+    "Gate A9: papers, computers, drives or copiers reach the end of their use": [
+     "[Deterrence][Organization] Locked shredding consoles in every office, emptied by a contracted shredding company certified for secure destruction (NAID AAA certification, i-SIGMA) that issues a certificate of destruction: papers go into a locked box and are shredded, never into an open skip, which breaks the chain to Gate C. Limit: papers put in ordinary bins are not caught.",
+     "[Deterrence][Organization] Data sanitisation of every retired computer, drive, phone and copier to NIST SP 800-88 by IT asset disposal software or a certified contractor, with a certificate for each device, before it leaves the organization: the data cannot be recovered from a sold or recycled device, which breaks the chain to Gate C. Limit: devices that leave without going through the disposal process are not covered; full-disk encryption (Gate A2) also protects them."
     ],
-    "Gate B: personal or confidential data reaches people who should not have it (starting threat)": [
-     "[Defense][Organization] Sensitivity labels with encryption that travel with each file (information rights management): A file that reaches the wrong person cannot be opened, which breaks the chain to Gate C.",
-     "[Defense][Organization] Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf): A lost laptop or phone is locked or wiped when it next connects, which breaks the chain to Gate C.",
-     "[Detection][Organization] Automated monitoring of access logs that flags staff looking at records of coworkers, family, neighbours or famous people (e.g. Protenus, Imprivata FairWarning for health records): an improper look is flagged within hours so access can be cut before the data is passed on or used, which breaks the chain to Gate C. The final decision rests with whoever receives the alert. Limit: it finds looks after they happen; it does not stop the first look."
+    "Gate A10: the records of two people look alike or are open at the same time": [
+     "[Deterrence][Organization] Scanning the barcode on the patient's wristband to open the record (barcode patient identification linked to the electronic health record): the record that opens is the one of the patient in front of the staff member, which breaks the chain to Gate B10. Limit: work away from the patient, such as phone calls and letters, is not covered.",
+     "[Deterrence][Organization] Electronic record system that does not go on until the patient's identifiers are entered again and match (ID re-entry function): an entry cannot be saved while the wrong record is open unnoticed, which breaks the chain to Gate B10. In a randomized trial on electronic orders, re-entry lowered the sign of wrong-patient orders from 1.5 to 0.9 per 1,000 order sessions. Limit: it lowers these errors but does not end them, and screens where the step is turned off are not covered."
+    ],
+    "Gate B10: information about one person is entered in another person's record": [],
+    "Gate A11: the software of a shared service has a hidden defect": [
+     "[Deterrence][Organization] Row-level security in the shared database (PostgreSQL row-level security, with a policy for each customer), set by the organization that runs the service: the database itself returns only the signed-in customer's rows even when the program forgets to filter them, which breaks the chain to Gate C. Limit: caches, file downloads and accounts that bypass the policy are not covered.",
+     "[Deterrence][Organization] Contract for a dedicated environment (single-tenant hosting with a separate database for each customer), chosen by the organization that uses the service: other customers' data and its own are not in the same database, which breaks the chain to Gate C. Limit: it costs more, and not every service offers it."
+    ],
+    "Gate C: personal or confidential data reaches people who should not have it (starting threat)": [
+     "[Defense][Organization] Sensitivity labels with encryption that travel with each file (information rights management): A file that reaches the wrong person cannot be opened, which breaks the chain to Gate D.",
+     "[Defense][Organization] Remote lock and wipe through device management (e.g. Microsoft Intune, Jamf): A lost laptop or phone is locked or wiped when it next connects, which breaks the chain to Gate D.",
+     "[Detection][Organization] Automated monitoring of access logs that flags staff looking at records of coworkers, family, neighbours or famous people (e.g. Protenus, Imprivata FairWarning for health records): an improper look is flagged within hours so access can be cut before the data is passed on or used, which breaks the chain to Gate D. The final decision rests with whoever receives the alert. Limit: it finds looks after they happen; it does not stop the first look."
     ]
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
+    "(via Gate E) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -3197,25 +3238,25 @@ export const KB = {
    ],
    "definition": "A fire starts in a home from cooking, heaters, wiring or batteries and spreads, and people are killed or injured or the home is lost.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: wiring, a plug or an appliance develops a fault (arcing or overheating) → B (a fire starts and spreads in the home: starting threat)",
-    "A2: a pan of oil on the stove or a heater overheats next to something that burns → B",
-    "A3: a fire in a neighbouring home or building spreads toward the home → B",
-    "A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside → B",
-    "A5: lightning strikes the home or a nearby power or phone line → B",
-    "A6: a power bank, phone, e-bike or other small battery overheats, often while charging → B",
-    "A7: a home battery or a rooftop solar system develops a fault → B"
+    "A1: wiring, a plug or an appliance wears out or has a hidden defect → B1 (wiring, a plug or an appliance develops a fault (arcing or overheating)) → C (a fire starts and spreads in the home: starting threat)",
+    "A2: someone's attention lapses while a stove or heater is on → B2 (a pan of oil on the stove or a heater overheats next to something that burns) → C",
+    "A3: a fire in a neighbouring home or building spreads toward the home → C",
+    "A4: a gas pipe, hose or main breaks or comes loose → B4 (town gas or LP gas leaks and builds up indoors from a pipe, hose, appliance or a broken main outside) → C",
+    "A5: lightning strikes the home or a nearby power or phone line → C",
+    "A6: a cell inside a small battery has a hidden defect or is damaged → B6 (a power bank, phone, e-bike or other small battery overheats, often while charging) → C",
+    "A7: a home battery or a rooftop solar system develops a fault → C"
    ],
-   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 (a fault: arcing or overheating), A2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on B (a fire starts and spreads in the home: starting threat). B → C1 (people are trapped by smoke and flames) → D1 (death or serious injury). B → C2 (the home and belongings burn) → D2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: wiring or an appliance → A1; a power bank, e-bike or small battery → A6; a home battery or solar panels → A7; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, the page draws the common ones. An electric or hybrid car that catches fire or is charging at home is vehicle_fire (A2), not this category. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery].",
+   "note": "[Structure (must follow)] Everyday home fires, not caused by an earthquake (fires after an earthquake are earthquake_fire). STOP Rules: fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries; cooking and heating equipment that overheats; fires in neighbouring buildings; and gas that leaks from pipes, hoses, appliances or a broken gas main. A1 → B1 (a fault: arcing or overheating), A2 → B2 (a pan or heater overheats next to something that burns) A3 (a neighbour's fire spreads toward the home) A4 → B4 (gas leaks indoors) and A5 (lightning strikes the home or a nearby line) converge on C (a fire starts and spreads in the home: starting threat). C → D1 (people are trapped by smoke and flames) → E1 (death or serious injury). C → D2 (the home and belongings burn) → E2 (the household loses its home and cannot afford to rebuild). Draw only the routes the worry describes: wiring or an appliance → A1; a power bank, e-bike or small battery → A6; a home battery or solar panels → A7; cooking or a heater → A2; a neighbour's fire → A3; a gas leak, gas smell or gas explosion → A4; if it names none, the page draws the common ones. An electric or hybrid car that catches fire or is charging at home is vehicle_fire (A2), not this category. 'Never leave cooking unattended', 'keep heaters away from curtains' and 'check the alarms monthly' depend on the person's ongoing behavior and are not shields; equipment that turns itself off or puts the fire out is. Smoke alarms are [Detection]. Insurance is [Recovery]. Every A gate is outside anyone's control. A1 (wiring, a plug or an appliance wears out or has a hidden defect) → B1; A2 (someone's attention lapses while a stove or heater is on) → B2; A4 (a gas pipe, hose or main breaks or comes loose) → B4; A6 (a cell inside a small battery has a hidden defect or is damaged) → B6.",
    "structure": {
     "stop_rule": "Fire sources the household cannot fully control: faults in wiring, appliances and rechargeable batteries, cooking and heating equipment that overheats, fires in neighbouring buildings, gas that leaks from pipes, hoses, appliances or a broken gas main, and lightning",
     "start_threat": "A fire starts and spreads in the home",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A3 / A5 / A7 → C (starting threat) → D1 → E1 / D2 → E2; A1 → B1 → C; A2 → B2 → C; A4 → B4 → C; A6 → B6 → C",
     "gates_without_shields": {
-     "D1": "death or serious injury",
-     "D2": "the household loses its home and cannot afford to rebuild"
+     "E1": "death or serious injury",
+     "E2": "the household loses its home and cannot afford to rebuild"
     },
     "stop_rule_by_entry": {
      "A1": "Faults in wiring, plugs and appliances",
@@ -3237,53 +3278,66 @@ export const KB = {
      "A2",
      "A3",
      "A6"
-    ]
+    ],
+    "starting_point_words": {
+     "A1": "wiring, a plug or an appliance develops a fault (arcing or overheating)",
+     "A2": "a pan of oil on the stove or a heater overheats next to something that burns",
+     "A4": "town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside",
+     "A6": "a power bank, phone, e-bike or other small battery overheats, often while charging"
+    }
    },
    "key_shields": {
-    "Gate A1: wiring, a plug or an appliance develops a fault (arcing or overheating)": [
-     "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power before it can ignite anything, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Tracking-resistant plugs and outlets (insulated plug pins or outlet covers; plugs and power strips with a built-in thermal cut-off): Dust and moisture around a plug cannot form a conducting path, and the power cuts off if the plug overheats, so a plug left in behind furniture does not start a fire, which breaks the chain to Gate B."
+    "Gate A1: wiring, a plug or an appliance wears out or has a hidden defect": [
+     "[Deterrence][Individual] Tracking-resistant plugs and outlets (insulated plug pins or outlet covers; plugs and power strips with a built-in thermal cut-off): Dust and moisture around a plug cannot form a conducting path, and the power cuts off if the plug overheats, so a plug left in behind furniture does not start a fire, which breaks the chain to Gate B1."
     ],
-    "Gate A2: a pan of oil on the stove or a heater overheats next to something that burns": [
-     "[Deterrence][Individual] Cooktop that limits pan temperature (US: electric coil ranges certified to UL 858 since 2019; temperature-sensing burners; Japan: gas hobs with Si sensors on every burner): The burner turns itself down or off when the pan nears the temperature at which oil ignites, so a forgotten pan does not catch fire, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Space heater with tip-over and overheat shut-off: The heater switches itself off if it is knocked over or overheats, so it cannot set nearby things alight, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Flame-retardant curtains, rugs and bedding (Japan: products with the flame-retardant label; US: curtains tested to NFPA 701): The fabric does not catch easily and stops burning when the heat is taken away, so a heater or a stray flame next to it does not grow into a room fire, which breaks the chain to Gate B.",
-     "[Defense][Individual] Automatic cooktop fire suppressor under the range hood (e.g. StoveTop FireStop): Direct flame releases a powder onto the pan and puts out a cooking fire even when no one is in the kitchen, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Automatic stove shut-off for unattended cooking (e.g. iGuardStove, which cuts power or gas when no one is in the kitchen for five minutes; FireAvert, which cuts the stove when the smoke alarm sounds): a pan left on the stove is switched off before it catches fire, which breaks the chain to Gate B. Limit: fitted to one appliance, and a timer must be set for long simmering."
+    "Gate B1: wiring, a plug or an appliance develops a fault (arcing or overheating)": [
+     "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power before it can ignite anything, which breaks the chain to Gate C."
+    ],
+    "Gate A2: someone's attention lapses while a stove or heater is on": [
+     "[Deterrence][Individual] Cooktop that limits pan temperature (US: electric coil ranges certified to UL 858 since 2019; temperature-sensing burners; Japan: gas hobs with Si sensors on every burner): The burner turns itself down or off when the pan nears the temperature at which oil ignites, so a forgotten pan does not catch fire, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Space heater with tip-over and overheat shut-off: The heater switches itself off if it is knocked over or overheats, so it cannot set nearby things alight, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Automatic stove shut-off for unattended cooking (e.g. iGuardStove, which cuts power or gas when no one is in the kitchen for five minutes; FireAvert, which cuts the stove when the smoke alarm sounds): a pan left on the stove is switched off before it catches fire, which breaks the chain to Gate B2. Limit: fitted to one appliance, and a timer must be set for long simmering."
+    ],
+    "Gate B2: a pan of oil on the stove or a heater overheats next to something that burns": [
+     "[Deterrence][Individual] Flame-retardant curtains, rugs and bedding (Japan: products with the flame-retardant label; US: curtains tested to NFPA 701): The fabric does not catch easily and stops burning when the heat is taken away, so a heater or a stray flame next to it does not grow into a room fire, which breaks the chain to Gate C.",
+     "[Defense][Individual] Automatic cooktop fire suppressor under the range hood (e.g. StoveTop FireStop): Direct flame releases a powder onto the pan and puts out a cooking fire even when no one is in the kitchen, which breaks the chain to Gate C."
     ],
     "Gate A3: a fire in a neighbouring home or building spreads toward the home": [
-     "[Deterrence][Individual] Fire-resistant exterior when building or renovating (non-combustible cladding and roofing, ember-resistant vents, fire-rated windows): Flames and embers from a neighbour's fire cannot easily ignite the walls, roof or openings, which breaks the chain to Gate B.",
-     "[Defense][Individual] Exterior sprinklers on the roof and walls with their own water supply, switched on automatically or from a phone (e.g. Frontline Wildfire Defense): the walls and roof are kept wet so a neighbouring fire's heat and embers do not ignite them, which breaks the chain to Gate B. Limit: needs enough water for hours, and is used mainly in wildfire areas."
+     "[Deterrence][Individual] Fire-resistant exterior when building or renovating (non-combustible cladding and roofing, ember-resistant vents, fire-rated windows): Flames and embers from a neighbour's fire cannot easily ignite the walls, roof or openings, which breaks the chain to Gate C.",
+     "[Defense][Individual] Exterior sprinklers on the roof and walls with their own water supply, switched on automatically or from a phone (e.g. Frontline Wildfire Defense): the walls and roof are kept wet so a neighbouring fire's heat and embers do not ignite them, which breaks the chain to Gate C. Limit: needs enough water for hours, and is used mainly in wildfire areas."
     ],
-    "Gate A4: town gas or LP gas leaks indoors from a pipe, hose, appliance or a broken main outside": [
-     "[Detection][Individual] Gas leak alarm fitted at the right height for the gas (Japan: gas leak alarms, near the ceiling for town gas and near the floor for LP gas; US: natural gas or propane detectors listed to UL 1484): The alarm sounds while the gas is still far below an explosive level, so people get out and the supplier is called before anything ignites, which breaks the chain to Gate B. The final decision and action rest with whoever hears the alarm: get out at once.",
-     "[Deterrence][Individual] Gas supply that shuts itself off (Japan: microcomputer gas meters and fuse gas taps that stop the flow on an unusual flow, a long flow or strong shaking; US: an excess flow valve on the service line, which utilities must fit on request): Gas stops flowing when a hose comes off or a pipe breaks, which breaks the chain to Gate B."
+    "Gate A4: a gas pipe, hose or main breaks or comes loose": [
+     "[Deterrence][Individual] Gas supply that shuts itself off (Japan: microcomputer gas meters and fuse gas taps that stop the flow on an unusual flow, a long flow or strong shaking; US: an excess flow valve on the service line, which utilities must fit on request): Gas stops flowing when a hose comes off or a pipe breaks, which breaks the chain to Gate B4."
+    ],
+    "Gate B4: town gas or LP gas leaks and builds up indoors from a pipe, hose, appliance or a broken main outside": [
+     "[Detection][Individual] Gas leak alarm fitted at the right height for the gas (Japan: gas leak alarms, near the ceiling for town gas and near the floor for LP gas; US: natural gas or propane detectors listed to UL 1484): The alarm sounds while the gas is still far below an explosive level, so people get out and the supplier is called before anything ignites, which breaks the chain to Gate C. The final decision and action rest with whoever hears the alarm: get out at once."
     ],
     "Gate A5: lightning strikes the home or a nearby power or phone line": [
-     "[Defense][Individual] Lightning protection system installed to a standard (US: NFPA 780 with UL 96A certification; international: IEC 62305; Japan: JIS A 4201), with air terminals, down conductors and grounding: A direct strike is carried to the ground outside the structure, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Whole-house surge protective device at the main electrical panel (US: UL 1449 Type 1 or Type 2), plus surge protection on phone and cable lines: A surge from a nearby strike is diverted to ground before it can overheat wiring and appliances, which breaks the chain to Gate B."
+     "[Defense][Individual] Lightning protection system installed to a standard (US: NFPA 780 with UL 96A certification; international: IEC 62305; Japan: JIS A 4201), with air terminals, down conductors and grounding: A direct strike is carried to the ground outside the structure, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Whole-house surge protective device at the main electrical panel (US: UL 1449 Type 1 or Type 2), plus surge protection on phone and cable lines: A surge from a nearby strike is diverted to ground before it can overheat wiring and appliances, which breaks the chain to Gate C."
     ],
-    "Gate A6: a power bank, phone, e-bike or other small battery overheats, often while charging": [
-     "[Deterrence][Individual] Power banks and portable power stations with recognised safety certification and built-in battery protection (US: UL 2056 for power banks, UL 2743 for portable power stations; Japan: the PSE mark), with the product registered for recall notices: The battery management cuts charging and discharging when cells overheat or are overcharged, so a device left in the car is far less likely to catch fire, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B."
+    "Gate A6: a cell inside a small battery has a hidden defect or is damaged": [
+     "[Deterrence][Individual] Power banks and portable power stations with recognised safety certification and built-in battery protection (US: UL 2056 for power banks, UL 2743 for portable power stations; Japan: the PSE mark), with the product registered for recall notices: The battery management cuts charging and discharging when cells overheat or are overcharged, so a device left in the car is far less likely to catch fire, which breaks the chain to Gate B6.",
+     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is far less likely to start a fire, which breaks the chain to Gate B6."
     ],
+    "Gate B6: a power bank, phone, e-bike or other small battery overheats, often while charging": [],
     "Gate A7: a home battery or a rooftop solar system develops a fault": [
-     "[Deterrence][Individual] Home battery storage certified to a safety standard and installed away from the living space (US: listed to UL 9540, tested to UL 9540A, installed to NFPA 855 and the International Residential Code; international: cells to IEC 62619; Japan: systems to JIS C 4412, cells to JIS C 8715-2): if a cell overheats, the system is built to stop it spreading to the other cells, and the installation rules keep the battery out of bedrooms and living rooms and limit its size in a garage, so a fire cannot reach where people sleep, which breaks the chain to Gate B. Limit: an older or uncertified battery, or one fitted indoors against the rules, does not have this protection.",
-     "[Deterrence][Individual] DC arc-fault protection on a rooftop solar system (US: required by the National Electrical Code, section 690.11, with devices listed to UL 1699B; inverters and module-level electronics with built-in arc detection): an arc in the panel wiring or connectors is detected and the circuit is shut down before it can set the roof alight, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Home battery storage certified to a safety standard and installed away from the living space (US: listed to UL 9540, tested to UL 9540A, installed to NFPA 855 and the International Residential Code; international: cells to IEC 62619; Japan: systems to JIS C 4412, cells to JIS C 8715-2): if a cell overheats, the system is built to stop it spreading to the other cells, and the installation rules keep the battery out of bedrooms and living rooms and limit its size in a garage, so a fire cannot reach where people sleep, which breaks the chain to Gate C. Limit: an older or uncertified battery, or one fitted indoors against the rules, does not have this protection.",
+     "[Deterrence][Individual] DC arc-fault protection on a rooftop solar system (US: required by the National Electrical Code, section 690.11, with devices listed to UL 1699B; inverters and module-level electronics with built-in arc detection): an arc in the panel wiring or connectors is detected and the circuit is shut down before it can set the roof alight, which breaks the chain to Gate C."
     ],
-    "Gate B: a fire starts and spreads in the home (starting threat)": [
-     "[Detection][Individual] Interconnected smoke alarms in every bedroom and on every level (wireless or hard-wired, with sealed 10-year batteries): When one alarm detects smoke, every alarm sounds, so people anywhere in the home are woken early enough to get out, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once.",
-     "[Detection][Individual] Professionally monitored smoke and heat detection (e.g. ADT, Ring Alarm Smoke & CO Pro Monitoring, SimpliSafe; Japan: home security from ALSOK or SECOM): When a detector senses smoke or heat, a monitoring center is alerted at once and requests the fire department or sends a responder even if no one is home or awake, which breaks the chain to Gates C1 and C2. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Individual] Home fire sprinkler system: Heat opens the sprinkler over the fire, which holds the fire back so people have time to escape and it does not spread through the home, which breaks the chain to Gates C1 and C2.",
-     "[Detection][Individual] Heat alarm next to a home battery in a garage or utility room, interconnected with the smoke alarms in the house: A battery that overheats away from the living space sounds every alarm in the house, so people are woken in time, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once."
+    "Gate C: a fire starts and spreads in the home (starting threat)": [
+     "[Detection][Individual] Interconnected smoke alarms in every bedroom and on every level (wireless or hard-wired, with sealed 10-year batteries): When one alarm detects smoke, every alarm sounds, so people anywhere in the home are woken early enough to get out, which breaks the chain to Gate D1. The final decision and action rest with whoever hears the alarm: get out at once.",
+     "[Detection][Individual] Professionally monitored smoke and heat detection (e.g. ADT, Ring Alarm Smoke & CO Pro Monitoring, SimpliSafe; Japan: home security from ALSOK or SECOM): When a detector senses smoke or heat, a monitoring center is alerted at once and requests the fire department or sends a responder even if no one is home or awake, which breaks the chain to Gates D1 and D2. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Individual] Home fire sprinkler system: Heat opens the sprinkler over the fire, which holds the fire back so people have time to escape and it does not spread through the home, which breaks the chain to Gates D1 and D2.",
+     "[Detection][Individual] Heat alarm next to a home battery in a garage or utility room, interconnected with the smoke alarms in the house: A battery that overheats away from the living space sounds every alarm in the house, so people are woken in time, which breaks the chain to Gate D1. The final decision and action rest with whoever hears the alarm: get out at once."
     ],
-    "Gate C1: people are trapped by smoke and flames": [
-     "[Defense][Individual] Escape ladder kept in upper-floor bedrooms: The ladder gives a second way out through the window when the stairs are blocked, which breaks the chain to Gate D1."
+    "Gate D1: people are trapped by smoke and flames": [
+     "[Defense][Individual] Escape ladder kept in upper-floor bedrooms: The ladder gives a second way out through the window when the stairs are blocked, which breaks the chain to Gate E1."
     ],
-    "Gate C2: the home and belongings burn": []
+    "Gate D2: the home and belongings burn": []
    },
    "worst_case_shields": [
-    "(via Gate D2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
+    "(via Gate E2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, so the household is not left without a home."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -3310,27 +3364,27 @@ export const KB = {
    ],
    "definition": "A car, electric vehicle or company vehicle catches fire, and people are hurt or the vehicle and operations are lost.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "entry_routes": [
-    "A1: a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle → B (the vehicle is on fire: starting threat)",
-    "A2: the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding) → B",
-    "A3: fire spreads from another vehicle in a car park or on a ship, or someone sets the vehicle alight → B"
+    "A1: a part of the fuel or electrical system has a fault or a recalled defect, or a battery device carried in the vehicle is defective → C (the vehicle is on fire: starting threat)",
+    "A2: the battery of an electric or hybrid vehicle, or its charging equipment, has a hidden defect or is damaged → B2 (the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding)) → C",
+    "A3: another vehicle in the car park or on the ship catches fire, or someone means to set the vehicle alight → C"
    ],
-   "note": "Multi type. [Subject] An individual who owns or uses a vehicle, or an organization that runs vehicles or a car park (a bus or fleet operator, a car park or building owner, a ferry operator); keep their shields apart. For a vehicle damaged by floodwater, use vehicle_flood (and A2 here when a flooded electric or hybrid vehicle may catch fire). For an e-bike or e-scooter battery, or a power bank, at home, use home_fire; a power bank or power station kept in a car is A1 here (leaving it in a hot car, out of the sun, is advice for the reply); for a collision, use traffic_accident or fleet_accident; for a maker's recall of its own product, use product_recall. STOP Rules: faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled). Never use 'poor maintenance' as the STOP Rule. A1 (a fault, a recalled defect or a power bank or power station carried in the vehicle starts a fire), A2 (a vehicle battery or its charger overheats) and A3 (fire spreads from another vehicle, or arson) converge on B (the vehicle is on fire: starting threat). B → C1 (people in or near the vehicle are burned or overcome by smoke) → D1 (death or lasting injury). B → C2 (the vehicle, the building it is parked in or its cargo is destroyed) → D2 (for a household, the loss is not paid for; for an organization, operations stop: business bankruptcy or closure). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for faults and recalls, A2 for electric vehicles and charging, A3 for car parks, ships and arson; draw all three when no cause is named. Gates C1 and C2 stay empty. Carrying an extinguisher, getting out at once and parking away from other cars depend on the person acting at the time and are not shields: the reply mentions getting everyone out and calling the fire service in words. A battery in thermal runaway is hard to put out, so detection and sprinklers hold the fire to one vehicle rather than save it.",
+   "note": "Multi type. [Subject] An individual who owns or uses a vehicle, or an organization that runs vehicles or a car park (a bus or fleet operator, a car park or building owner, a ferry operator); keep their shields apart. For a vehicle damaged by floodwater, use vehicle_flood (and A2 here when a flooded electric or hybrid vehicle may catch fire). For an e-bike or e-scooter battery, or a power bank, at home, use home_fire; a power bank or power station kept in a car is A1 here (leaving it in a hot car, out of the sun, is advice for the reply); for a collision, use traffic_accident or fleet_accident; for a maker's recall of its own product, use product_recall. STOP Rules: faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled). Never use 'poor maintenance' as the STOP Rule. A1 (a part of the fuel or electrical system has a fault or a recalled defect, or a battery device carried in the vehicle is defective), A2 → B2 (a vehicle battery or its charger overheats) and A3 (another vehicle in the car park or on the ship catches fire, or someone means to set the vehicle alight) converge on C (the vehicle is on fire: starting threat). C → D1 (people in or near the vehicle are burned or overcome by smoke) → E1 (death or lasting injury). C → D2 (the vehicle, the building it is parked in or its cargo is destroyed) → E2 (for a household, the loss is not paid for; for an organization, operations stop: business bankruptcy or closure). The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Draw A1 for faults and recalls, A2 for electric vehicles and charging, A3 for car parks, ships and arson; draw all three when no cause is named. Gates D1 and D2 stay empty. Carrying an extinguisher, getting out at once and parking away from other cars depend on the person acting at the time and are not shields: the reply mentions getting everyone out and calling the fire service in words. A battery in thermal runaway is hard to put out, so detection and sprinklers hold the fire to one vehicle rather than save it. Every A gate is outside anyone's control. A2 (the battery of an electric or hybrid vehicle, or its charging equipment, has a hidden defect or is damaged) → B2.",
    "structure": {
     "stop_rule": "Faults in fuel and electrical systems and defects that a maker recalls, battery thermal runaway, fire that spreads from other vehicles, and arson (cannot be controlled)",
     "start_threat": "The vehicle is on fire",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 / A3 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C",
     "gates_without_shields": {
-     "D1": "death or lasting injury",
-     "D2": {
+     "E1": "death or lasting injury",
+     "E2": {
       "individual": "the loss of the vehicle is not paid for",
       "organization": "operations stop: business bankruptcy or closure"
      }
     },
     "final_gates": [
-     "D1",
-     "D2"
+     "E1",
+     "E2"
     ],
     "stop_rule_by_entry": {
      "A1": "Faults in fuel and electrical systems, defects that a maker recalls, and faults inside batteries",
@@ -3362,38 +3416,45 @@ export const KB = {
      "A1",
      "A2"
     ],
-    "if_happening_now": "If a vehicle smokes, hisses or burns, stop, get everyone out and well away, and call the fire service (US 911, UK 999, Australia 000, Japan 119). Say that it is electric if it is. Do not open the bonnet or go back for belongings; a battery can catch fire again hours later."
+    "if_happening_now": "If a vehicle smokes, hisses or burns, stop, get everyone out and well away, and call the fire service (US 911, UK 999, Australia 000, Japan 119). Say that it is electric if it is. Do not open the bonnet or go back for belongings; a battery can catch fire again hours later.",
+    "starting_point_words": {
+     "A1": "a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle",
+     "A2": "the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding)",
+     "A3": "fire spreads from another vehicle in a car park or on a ship, or someone sets the vehicle alight"
+    }
    },
    "key_shields": {
-    "Gate A1: a fault in the fuel or electrical system, a defect covered by a recall, or a battery device carried in the vehicle (a power bank or portable power station) starts a fire in the vehicle": [
-     "[Detection][Both] Recall alerts registered for each vehicle, with automatic over-the-air updates turned on where the vehicle supports them (US: NHTSA recall alerts by email; UK: the DVSA vehicle recall check; Japan: makers notify the registered owner): Fire-risk defects are reported to the owner as soon as a recall is issued and software fixes install themselves, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Automatic fire detection and suppression in the engine compartment of buses and coaches (systems approved to UN Regulation No. 107): A fire that starts in the engine bay is found and put out within seconds, before it reaches the passenger area, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Power banks and portable power stations with recognised safety certification and built-in battery protection (US: UL 2056 for power banks, UL 2743 for portable power stations; Japan: the PSE mark), with the product registered for recall notices: The battery management cuts charging and discharging when cells overheat or are overcharged, so a device left in the car is far less likely to catch fire, which breaks the chain to Gate B."
+    "Gate A1: a part of the fuel or electrical system has a fault or a recalled defect, or a battery device carried in the vehicle is defective": [
+     "[Detection][Both] Recall alerts registered for each vehicle, with automatic over-the-air updates turned on where the vehicle supports them (US: NHTSA recall alerts by email; UK: the DVSA vehicle recall check; Japan: makers notify the registered owner): Fire-risk defects are reported to the owner as soon as a recall is issued and software fixes install themselves, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Automatic fire detection and suppression in the engine compartment of buses and coaches (systems approved to UN Regulation No. 107): A fire that starts in the engine bay is found and put out within seconds, before it reaches the passenger area, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Power banks and portable power stations with recognised safety certification and built-in battery protection (US: UL 2056 for power banks, UL 2743 for portable power stations; Japan: the PSE mark), with the product registered for recall notices: The battery management cuts charging and discharging when cells overheat or are overcharged, so a device left in the car is far less likely to catch fire, which breaks the chain to Gate C."
     ],
-    "Gate A2: the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding)": [
-     "[Detection][Both] Recall alerts for the car's battery, registered by VIN, with automatic over-the-air updates turned on (US: the NHTSA SaferCar app; Japan: the maker's recall notices and the transport ministry's recall search): A battery defect and its repair reach the owner as soon as they are announced, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Charge limit set once in the car or its app (often 80%): The battery is not held at full charge; makers have told owners to set such a limit in recalls for battery fire risk, which breaks the chain to Gate B. Limit: it lowers the risk and does not repair a faulty battery; a recall notice may also say to park outside.",
-     "[Deterrence][Individual] Home charger installed by a qualified electrician on its own circuit with residual-current protection (UK: to the Wiring Regulations; US: to NEC Article 625; Japan: a dedicated EV outlet or charger fitted by an electrician): The charger and wiring are rated for hours of high current and cut off on a fault, so they do not overheat, which breaks the chain to Gate B. Limit: it does not stop a fault inside the battery itself.",
-     "[Detection][Organization] Heat detection or thermal-imaging cameras over EV charging bays, linked to an alarm and to the chargers' power: A battery that starts to heat up is found and charging is cut automatically, often before flames appear, which breaks the chain to Gate B.",
-     "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up is found early and charging stops, which breaks the chain to Gate B. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert."
+    "Gate A2: the battery of an electric or hybrid vehicle, or its charging equipment, has a hidden defect or is damaged": [
+     "[Detection][Both] Recall alerts for the car's battery, registered by VIN, with automatic over-the-air updates turned on (US: the NHTSA SaferCar app; Japan: the maker's recall notices and the transport ministry's recall search): A battery defect and its repair reach the owner as soon as they are announced, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Charge limit set once in the car or its app (often 80%): The battery is not held at full charge; makers have told owners to set such a limit in recalls for battery fire risk, which breaks the chain to Gate B2. Limit: it lowers the risk and does not repair a faulty battery; a recall notice may also say to park outside.",
+     "[Deterrence][Individual] Home charger installed by a qualified electrician on its own circuit with residual-current protection (UK: to the Wiring Regulations; US: to NEC Article 625; Japan: a dedicated EV outlet or charger fitted by an electrician): The charger and wiring are rated for hours of high current and cut off on a fault, so they do not overheat, which breaks the chain to Gate B2. Limit: it does not stop a fault inside the battery itself."
     ],
-    "Gate A3: fire spreads from another vehicle in a car park or on a ship, or someone sets the vehicle alight": [
-     "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate B.",
-     "[Defense][Organization] Sprinklers or a deluge system sized for vehicle fires in car parks and on vehicle decks: A burning vehicle is soaked and the fire is held to one bay, so it does not spread to the next vehicle, which breaks the chain to Gate B."
+    "Gate B2: the battery of an electric or hybrid vehicle, or its charging equipment, overheats (while charging, or after damage or flooding)": [
+     "[Detection][Organization] Heat detection or thermal-imaging cameras over EV charging bays, linked to an alarm and to the chargers' power: A battery that starts to heat up is found and charging is cut automatically, often before flames appear, which breaks the chain to Gate C.",
+     "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up is found early and charging stops, which breaks the chain to Gate C. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: the vehicle is on fire (starting threat)": [
-     "[Defense][Organization] Fire-separated charging bays with smoke ventilation (charging placed on open decks or in bays with fire-resistant walls and smoke extraction): Fire and smoke from one vehicle are kept away from people and the rest of the building, which breaks the chain to Gates C1 and C2.",
-     "[Detection][Individual] Heat alarm in the garage or carport at home, interconnected with the smoke alarms in the house: A fire in a parked or charging car sounds every alarm in the house, so people asleep are woken in time, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once.",
-     "[Defense][Individual] Fire-resistant wall, ceiling and self-closing door between an attached garage and the house: A burning car is kept apart from the living space for long enough to get out, which breaks the chain to Gate C1. Limit: it slows the fire and does not put it out."
+    "Gate A3: another vehicle in the car park or on the ship catches fire, or someone means to set the vehicle alight": [
+     "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate C.",
+     "[Defense][Organization] Sprinklers or a deluge system sized for vehicle fires in car parks and on vehicle decks: A burning vehicle is soaked and the fire is held to one bay, so it does not spread to the next vehicle, which breaks the chain to Gate C."
     ],
-    "Gate C1: people in or near the vehicle are burned or overcome by smoke": [],
-    "Gate C2: the vehicle, the building it is parked in or its cargo is destroyed": []
+    "Gate C: the vehicle is on fire (starting threat)": [
+     "[Defense][Organization] Fire-separated charging bays with smoke ventilation (charging placed on open decks or in bays with fire-resistant walls and smoke extraction): Fire and smoke from one vehicle are kept away from people and the rest of the building, which breaks the chain to Gates D1 and D2.",
+     "[Detection][Individual] Heat alarm in the garage or carport at home, interconnected with the smoke alarms in the house: A fire in a parked or charging car sounds every alarm in the house, so people asleep are woken in time, which breaks the chain to Gate D1. The final decision and action rest with whoever hears the alarm: get out at once.",
+     "[Defense][Individual] Fire-resistant wall, ceiling and self-closing door between an attached garage and the house: A burning car is kept apart from the living space for long enough to get out, which breaks the chain to Gate D1. Limit: it slows the fire and does not put it out."
+    ],
+    "Gate D1: people in or near the vehicle are burned or overcome by smoke": [],
+    "Gate D2: the vehicle, the building it is parked in or its cargo is destroyed": []
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Individual] Personal accident insurance and the passenger cover in motor insurance: Treatment and compensation are paid if someone is badly burned.",
-    "(via Gate D1) [Recovery][Organization] Employer's liability and workers' compensation insurance, and passenger liability insurance for bus and coach operators: Treatment and compensation for staff and passengers hurt in a vehicle fire are paid within the policy.",
-    "(via Gate D2) [Recovery][Individual] Motor insurance that covers fire (Japan: vehicle insurance; UK: comprehensive, or third party, fire and theft; US: comprehensive coverage): The burned vehicle is repaired or its value is paid within the policy.",
-    "(via Gate D2) [Recovery][Organization] Fleet motor insurance with fire cover, and property and business interruption insurance for the car park, depot or building: Lost vehicles, damage to the building and lost income are paid within the policy."
+    "(via Gate E1) [Recovery][Individual] Personal accident insurance and the passenger cover in motor insurance: Treatment and compensation are paid if someone is badly burned.",
+    "(via Gate E1) [Recovery][Organization] Employer's liability and workers' compensation insurance, and passenger liability insurance for bus and coach operators: Treatment and compensation for staff and passengers hurt in a vehicle fire are paid within the policy.",
+    "(via Gate E2) [Recovery][Individual] Motor insurance that covers fire (Japan: vehicle insurance; UK: comprehensive, or third party, fire and theft; US: comprehensive coverage): The burned vehicle is repaired or its value is paid within the policy.",
+    "(via Gate E2) [Recovery][Organization] Fleet motor insurance with fire cover, and property and business interruption insurance for the car park, depot or building: Lost vehicles, damage to the building and lost income are paid within the policy."
    ],
    "last_checked": "2026-12-19 17:00"
   },
@@ -3414,46 +3475,52 @@ export const KB = {
    ],
    "definition": "A car is caught in flood water, and the people inside are in danger or the vehicle is lost.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "entry_routes": [
-    "A1: floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot) → B (the vehicle is flooded: starting threat)",
-    "A2: the vehicle is driven into, or stops in, a flooded road or underpass → B"
+    "A1: heavy rain, a river or a storm surge floods the area → B1 (floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot)) → C (the vehicle is flooded: starting threat)",
+    "A2: a road or underpass on the way floods → B2 (the vehicle is driven into, or stops in, a flooded road or underpass) → C"
    ],
-   "note": "Multi type. [Subject] An individual who owns a car, or an organization with vehicles (company cars, delivery vans, a rental fleet, a dealer's stock); keep their shields apart. For flooding of the home itself, use storm_flood; for a flooded organization site, use business_disaster; for a flooded electric or hybrid vehicle that later catches fire, also draw vehicle_fire (A2). STOP Rule: heavy rain, river floods, storm surges and typhoons or hurricanes (cannot be controlled). Never use 'parking in a low place' or 'driving into water' as the STOP Rule. A1 (floodwater reaches where the vehicle is parked) and A2 (the vehicle is driven into or stops in a flooded road or underpass) converge on B (the vehicle is flooded: water enters the engine, the electrics or the cabin: starting threat). B → C1 (people inside are trapped as the water rises) → D1 (death or lasting injury). B → C2 (the vehicle is written off) → D2 (for a household, the cost of replacing the vehicle; for an organization, lost vehicles and stock and stopped operations: business bankruptcy or closure in the worst case). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for a parked vehicle and A2 for driving; draw both when the worry does not say. Gates B, C1 and C2 stay empty. Not driving into water ('turn around, don't drown'), moving the car to high ground before a storm and keeping a window breaker within reach depend on the person acting at the time and are not shields: the reply mentions them in words, with the advice to leave the car at once if water rises around it.",
+   "note": "Multi type. [Subject] An individual who owns a car, or an organization with vehicles (company cars, delivery vans, a rental fleet, a dealer's stock); keep their shields apart. For flooding of the home itself, use storm_flood; for a flooded organization site, use business_disaster; for a flooded electric or hybrid vehicle that later catches fire, also draw vehicle_fire (A2). STOP Rule: heavy rain, river floods, storm surges and typhoons or hurricanes (cannot be controlled). Never use 'parking in a low place' or 'driving into water' as the STOP Rule. A1 → B1 (floodwater reaches where the vehicle is parked) and A2 → B2 (the vehicle is driven into or stops in a flooded road or underpass) converge on C (the vehicle is flooded: water enters the engine, the electrics or the cabin: starting threat). C → D1 (people inside are trapped as the water rises) → E1 (death or lasting injury). C → D2 (the vehicle is written off) → E2 (for a household, the cost of replacing the vehicle; for an organization, lost vehicles and stock and stopped operations: business bankruptcy or closure in the worst case). The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Draw A1 for a parked vehicle and A2 for driving; draw both when the worry does not say. Gates C, D1 and D2 stay empty. Not driving into water ('turn around, don't drown'), moving the car to high ground before a storm and keeping a window breaker within reach depend on the person acting at the time and are not shields: the reply mentions them in words, with the advice to leave the car at once if water rises around it. Every A gate is outside anyone's control. A1 (heavy rain, a river or a storm surge floods the area) → B1; A2 (a road or underpass on the way floods) → B2.",
    "structure": {
     "stop_rule": "Heavy rain, river floods, storm surges and typhoons or hurricanes (cannot be controlled)",
     "start_threat": "The vehicle is flooded",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 → B1 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C",
     "gates_without_shields": {
-     "D1": "death or lasting injury",
-     "D2": {
+     "E1": "death or lasting injury",
+     "E2": {
       "individual": "the household must bear the cost of replacing the vehicle",
       "organization": "vehicles and stock are lost and operations stop: business bankruptcy or closure"
      }
     },
     "final_gates": [
-     "D1",
-     "D2"
-    ]
+     "E1",
+     "E2"
+    ],
+    "starting_point_words": {
+     "A1": "floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot)",
+     "A2": "the vehicle is driven into, or stops in, a flooded road or underpass"
+    }
    },
    "key_shields": {
-    "Gate A1: floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot)": [
-     "[Defense][Both] Passive automatic flood barrier at the garage or car park entrance (a barrier that floats up on rising water with no power or person, e.g. FloodBreak; Japan: self-raising flood barriers): Water is kept out of the garage or car park even when no one is there, which breaks the chain to Gate B. It fails if the water rises above the barrier.",
-     "[Deterrence][Both] Parking contracted above the expected flood depth (an upper floor of a multi-storey car park, or a space or depot outside the flood zone on the hazard map): The vehicle is kept where the floodwater does not reach, which breaks the chain to Gate B."
+    "Gate A1: heavy rain, a river or a storm surge floods the area": [
+     "[Defense][Both] Passive automatic flood barrier at the garage or car park entrance (a barrier that floats up on rising water with no power or person, e.g. FloodBreak; Japan: self-raising flood barriers): Water is kept out of the garage or car park even when no one is there, which breaks the chain to Gate B1. It fails if the water rises above the barrier.",
+     "[Deterrence][Both] Parking contracted above the expected flood depth (an upper floor of a multi-storey car park, or a space or depot outside the flood zone on the hazard map): The vehicle is kept where the floodwater does not reach, which breaks the chain to Gate B1."
     ],
-    "Gate A2: the vehicle is driven into, or stops in, a flooded road or underpass": [
-     "[Detection][Individual] Push alerts for flood danger where the person is (Japan: KiKiKuru notification services; US: Wireless Emergency Alerts for flash flood warnings; UK: Environment Agency flood warnings; Australia: your state's emergency app): The driver is warned that roads nearby are flooding before reaching them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Organization] Fleet dispatch and telematics that receive flood warnings and road closures and hold or reroute trips: Vehicles are kept off flooded roads without each driver having to judge, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    "Gate B1: floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot)": [],
+    "Gate A2: a road or underpass on the way floods": [
+     "[Detection][Individual] Push alerts for flood danger where the person is (Japan: KiKiKuru notification services; US: Wireless Emergency Alerts for flash flood warnings; UK: Environment Agency flood warnings; Australia: your state's emergency app): The driver is warned that roads nearby are flooding before reaching them, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Fleet dispatch and telematics that receive flood warnings and road closures and hold or reroute trips: Vehicles are kept off flooded roads without each driver having to judge, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: the vehicle is flooded (starting threat)": [],
-    "Gate C1: people inside are trapped as the water rises": [],
-    "Gate C2: the vehicle is written off": []
+    "Gate B2: the vehicle is driven into, or stops in, a flooded road or underpass": [],
+    "Gate C: the vehicle is flooded (starting threat)": [],
+    "Gate D1: people inside are trapped as the water rises": [],
+    "Gate D2: the vehicle is written off": []
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Individual] Life insurance and personal accident insurance: The household is paid if someone dies or is badly hurt.",
-    "(via Gate D1) [Recovery][Organization] Employer's liability and workers' compensation insurance: Treatment and compensation for staff hurt or killed while driving for work in a flood are paid within the policy.",
-    "(via Gate D2) [Recovery][Individual] Motor insurance that covers flood (Japan: vehicle insurance, in both the general and the economy type, pays for flooding from typhoons, floods and storm surges, but not for earthquakes or tsunamis without a special rider; US and UK: comprehensive cover): The flooded vehicle is repaired or its value is paid within the policy.",
-    "(via Gate D2) [Recovery][Organization] Fleet motor insurance with own-damage cover, and stock insurance for vehicles held for sale or rent (US: dealer open lot cover): Flooded vehicles and stock are paid for within the policy, so operations can restart."
+    "(via Gate E1) [Recovery][Individual] Life insurance and personal accident insurance: The household is paid if someone dies or is badly hurt.",
+    "(via Gate E1) [Recovery][Organization] Employer's liability and workers' compensation insurance: Treatment and compensation for staff hurt or killed while driving for work in a flood are paid within the policy.",
+    "(via Gate E2) [Recovery][Individual] Motor insurance that covers flood (Japan: vehicle insurance, in both the general and the economy type, pays for flooding from typhoons, floods and storm surges, but not for earthquakes or tsunamis without a special rider; US and UK: comprehensive cover): The flooded vehicle is repaired or its value is paid within the policy.",
+    "(via Gate E2) [Recovery][Organization] Fleet motor insurance with own-damage cover, and stock insurance for vehicles held for sale or rent (US: dealer open lot cover): Flooded vehicles and stock are paid for within the policy, so operations can restart."
    ],
    "last_checked": "2026-12-13 11:30"
   },
@@ -3486,25 +3553,25 @@ export const KB = {
    ],
    "definition": "A person is in a road collision as a driver, cyclist or pedestrian, and someone is killed or disabled or the household faces large claims.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: another vehicle enters the person's path (a driver who is distracted, drunk or speeding, or runs a red light) → B (a collision happens: starting threat)",
-    "A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed (fatigue, a lapse, a slippery road, or a fault in the vehicle or its driver-assistance software) → B",
-    "A3: a driver or an automated car does not see the person walking (at night, at a crossing or turning) (at night, at a crossing or junction) → B",
-    "A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend (a sudden stop, a slippery road) → B",
-    "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → B",
-    "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → B",
-    "A7: a vehicle approaches the person's bicycle where the driver cannot easily see it (at night, at a junction) → B"
+    "A1: another vehicle enters the person's path (a driver who is distracted, drunk or speeding, or runs a red light) → C (a collision happens: starting threat)",
+    "A2: the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault → B2 (the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed) → C",
+    "A3: a driver or an automated car does not see the person walking (at night, at a crossing or turning) (at night, at a crossing or junction) → C",
+    "A4: the road is slippery, or the rider has to brake suddenly → B4 (the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend) → C",
+    "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → C",
+    "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → C",
+    "A7: a vehicle approaches the person's bicycle at night or at a junction → B7 (the driver does not see the cyclist in time) → C"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on B (a collision happens: starting threat). B → C1 (the person is seriously injured) → D1 (death or lasting disability). B → C2 (the person is held liable for injury or damage to others) → D2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate B by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1 and A2. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority.",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 → B2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 → B4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on C (a collision happens: starting threat). C → D1 (the person is seriously injured) → E1 (death or lasting disability). C → D2 (the person is held liable for injury or damage to others) → E2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate C by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help); if it names none, draw A1 and A2. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority. Every A gate is outside anyone's control. A2 (the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault) → B2; A4 (the road is slippery, or the rider has to brake suddenly) → B4; A7 (a vehicle approaches the person's bicycle at night or at a junction) → B7.",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 / A3 / A5 / A6 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C; A4 → B4 → C; A7 → B7 → C",
     "gates_without_shields": {
-     "D1": "death or lasting disability",
-     "D2": "the household is ruined by compensation claims"
+     "E1": "death or lasting disability",
+     "E2": "the household is ruined by compensation claims"
     },
     "stop_rule_by_entry": {
      "A1": "Other road users' dangerous or careless driving",
@@ -3555,7 +3622,7 @@ export const KB = {
      ]
     },
     "gates_only_for": {
-     "C2": [
+     "D2": [
       "A1",
       "A2",
       "A4",
@@ -3567,49 +3634,58 @@ export const KB = {
     "default_starts": [
      "A1",
      "A2"
-    ]
+    ],
+    "starting_point_words": {
+     "A2": "the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed",
+     "A4": "the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend",
+     "A7": "a vehicle approaches the person's bicycle where the driver cannot easily see it"
+    }
    },
    "key_shields": {
     "Gate A1: another vehicle enters the person's path": [
-     "[Deterrence][Individual] Car with automatic emergency braking (AEB), including junction and crossing-traffic braking where offered (check Euro NCAP, IIHS or ANCAP ratings): The car brakes by itself when a vehicle crosses or stops in its path, so a collision is avoided or made much milder, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Car with automatic emergency braking (AEB), including junction and crossing-traffic braking where offered (check Euro NCAP, IIHS or ANCAP ratings): The car brakes by itself when a vehicle crosses or stops in its path, so a collision is avoided or made much milder, which breaks the chain to Gate C."
     ],
-    "Gate A2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed": [
-     "[Deterrence][Individual] Car with forward automatic emergency braking and lane keeping assist: The car brakes for a vehicle ahead and steers back when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Acceleration suppression for pedal misapplication (e.g. the pedal-misapplication function of Japan's Safety Support Car vehicles, or a retrofit device for some older models): When the accelerator is pressed hard with an obstacle ahead or from a standstill, the car limits engine power, so pressing the wrong pedal does not cause a surge into people or walls, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Automatic over-the-air software updates turned on (for cars that support them): Fixes for faults in driver-assistance and other vehicle software are installed without a visit to the dealer, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Automatic emergency braking for pedestrians and cyclists, for a car the person drives: The car brakes by itself for people walking or cycling in its path, which breaks the chain to Gate B."
+    "Gate A2: the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault": [
+     "[Deterrence][Individual] Car with forward automatic emergency braking and lane keeping assist: The car brakes for a vehicle ahead and steers back when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Acceleration suppression for pedal misapplication (e.g. the pedal-misapplication function of Japan's Safety Support Car vehicles, or a retrofit device for some older models): When the accelerator is pressed hard with an obstacle ahead or from a standstill, the car limits engine power, so pressing the wrong pedal does not cause a surge into people or walls, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Automatic over-the-air software updates turned on (for cars that support them): Fixes for faults in driver-assistance and other vehicle software are installed without a visit to the dealer, which breaks the chain to Gate B2."
+    ],
+    "Gate B2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed": [
+     "[Deterrence][Individual] Automatic emergency braking for pedestrians and cyclists, for a car the person drives: The car brakes by itself for people walking or cycling in its path, which breaks the chain to Gate C."
     ],
     "Gate A3: a driver or an automated car does not see the person walking (at night, at a crossing or turning)": [],
-    "Gate A4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend": [
-     "[Deterrence][Individual] Motorcycle or scooter with ABS or a combined braking system, and cornering ABS or traction control where offered (Japan: required on new models over 50 cc, ABS above 125 cc and ABS or CBS from 51 to 125 cc, for all new bikes since October 2021; EU: ABS on new motorcycles over 125 cc and ABS or CBS on smaller ones since 2016; mopeds of 50 cc or less are not covered): The brakes keep the wheels from locking and share braking between the wheels, so a hard stop does not throw the rider down, which breaks the chain to Gate B."
+    "Gate A4: the road is slippery, or the rider has to brake suddenly": [
+     "[Deterrence][Individual] Motorcycle or scooter with ABS or a combined braking system, and cornering ABS or traction control where offered (Japan: required on new models over 50 cc, ABS above 125 cc and ABS or CBS from 51 to 125 cc, for all new bikes since October 2021; EU: ABS on new motorcycles over 125 cc and ABS or CBS on smaller ones since 2016; mopeds of 50 cc or less are not covered): The brakes keep the wheels from locking and share braking between the wheels, so a hard stop does not throw the rider down, which breaks the chain to Gate B4."
     ],
+    "Gate B4: the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend": [],
     "Gate A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road": [
-     "[Detection][Individual] Official high-wind and severe thunderstorm warnings sent to the phone for where the person is (US: Wireless Emergency Alerts and National Weather Service warnings; UK: Met Office warnings in its app; Japan: JMA storm warnings by app or email): The person learns before setting out that dangerous winds are due, which breaks the chain to Gate B. Limit: it works only before the trip, not once a tree falls on the road ahead; warnings for thunderstorm gusts often come only tens of minutes ahead; and some phones receive only the most severe warnings unless a weather app's notifications are turned on. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Official high-wind and severe thunderstorm warnings sent to the phone for where the person is (US: Wireless Emergency Alerts and National Weather Service warnings; UK: Met Office warnings in its app; Japan: JMA storm warnings by app or email): The person learns before setting out that dangerous winds are due, which breaks the chain to Gate C. Limit: it works only before the trip, not once a tree falls on the road ahead; warnings for thunderstorm gusts often come only tens of minutes ahead; and some phones receive only the most severe warnings unless a weather app's notifications are turned on. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see": [
-     "[Deterrence][Individual] Car with rear automatic emergency braking, rear parking sensors and a rearview camera (check the IIHS rear crash prevention rating: superior, advanced or basic): the car warns and brakes by itself when something is behind it while reversing; IIHS found the three together cut police-reported backing crashes by about 78%, and rear cross-traffic alert alone by about 20%, which breaks the chain to Gate B. Limit: a small child right at the bumper or someone moving quickly may not be detected, and the braking works only at low speed.",
-     "[Detection][Individual] Rear visibility required by law on new cars (Japan: a rear camera or detection system covering 0.3 to 3.5 m behind the car and an object 0.8 m high, such as a child, on new models from May 2022 and all new cars from November 2024; US: rearview cameras on new vehicles since May 2018; EU: reversing detection under the General Safety Regulation): the driver sees a child or an object directly behind the car on the screen or hears a warning before reversing into it, which breaks the chain to Gate B. Limit: older cars need a rear camera or sensors fitted afterwards. The final decision rests with the driver."
+     "[Deterrence][Individual] Car with rear automatic emergency braking, rear parking sensors and a rearview camera (check the IIHS rear crash prevention rating: superior, advanced or basic): the car warns and brakes by itself when something is behind it while reversing; IIHS found the three together cut police-reported backing crashes by about 78%, and rear cross-traffic alert alone by about 20%, which breaks the chain to Gate C. Limit: a small child right at the bumper or someone moving quickly may not be detected, and the braking works only at low speed.",
+     "[Detection][Individual] Rear visibility required by law on new cars (Japan: a rear camera or detection system covering 0.3 to 3.5 m behind the car and an object 0.8 m high, such as a child, on new models from May 2022 and all new cars from November 2024; US: rearview cameras on new vehicles since May 2018; EU: reversing detection under the General Safety Regulation): the driver sees a child or an object directly behind the car on the screen or hears a warning before reversing into it, which breaks the chain to Gate C. Limit: older cars need a rear camera or sensors fitted afterwards. The final decision rests with the driver."
     ],
-    "Gate A7: a vehicle approaches the person's bicycle where the driver cannot easily see it": [
-     "[Deterrence][Individual] Bicycle lights that switch on by themselves (hub-dynamo lights or lights with a light sensor): The bicycle is lit at night and in poor light without the rider having to remember, so drivers see it in time, which breaks the chain to Gate B."
+    "Gate A7: a vehicle approaches the person's bicycle at night or at a junction": [
+     "[Deterrence][Individual] Bicycle lights that switch on by themselves (hub-dynamo lights or lights with a light sensor): The bicycle is lit at night and in poor light without the rider having to remember, so drivers see it in time, which breaks the chain to Gate B7."
     ],
-    "Gate B: a collision happens (starting threat)": [
-     "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate C1.",
-     "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, phased in from 2013 to 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate C1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good.",
-     "[Defense][Individual] Electronic airbag vest for motorcycle and scooter riders (e.g. Alpinestars Tech-Air, Dainese Smart Jacket, In&Motion): Sensors detect a crash and inflate the airbag before the rider hits the ground or another vehicle, protecting the chest, back and neck, which breaks the chain to Gate C1. Limit: it protects the upper body only and must be worn and charged."
+    "Gate B7: the driver does not see the cyclist in time": [],
+    "Gate C: a collision happens (starting threat)": [
+     "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate D1.",
+     "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, phased in from 2013 to 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate D1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good.",
+     "[Defense][Individual] Electronic airbag vest for motorcycle and scooter riders (e.g. Alpinestars Tech-Air, Dainese Smart Jacket, In&Motion): Sensors detect a crash and inflate the airbag before the rider hits the ground or another vehicle, protecting the chest, back and neck, which breaks the chain to Gate D1. Limit: it protects the upper body only and must be worn and charged."
     ],
-    "Gate C1: the person is seriously injured": [
-     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response): A serious crash automatically calls the emergency services with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Individual] Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection): After a hard fall with no response, the emergency number is called with the location, so treatment starts sooner, which breaks the chain to Gate D1. Limit: not every impact is recognised, and the watch must be worn. The final decision and action rest with whoever receives the call."
+    "Gate D1: the person is seriously injured": [
+     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response): A serious crash automatically calls the emergency services with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate E1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection): After a hard fall with no response, the emergency number is called with the location, so treatment starts sooner, which breaks the chain to Gate E1. Limit: not every impact is recognised, and the watch must be worn. The final decision and action rest with whoever receives the call."
     ],
-    "Gate C2: the person is held liable for injury or damage to others": [
-     "[Defense][Individual] Dashcam that records continuously: The video shows what really happened, so the person is not wrongly held liable for a crash they did not cause, which breaks the chain to Gate D2."
+    "Gate D2: the person is held liable for injury or damage to others": [
+     "[Defense][Individual] Dashcam that records continuously: The video shows what really happened, so the person is not wrongly held liable for a crash they did not cause, which breaks the chain to Gate E2."
     ]
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
-    "(via Gate D2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim.",
-    "(via Gate D1) [Recovery][Individual] Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car): Treatment and lost income are paid even when the driver flees or has no insurance. Limit: policies and states differ, so ask the insurer whether walking and cycling are covered."
+    "(via Gate E1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
+    "(via Gate E2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer, so the household is not ruined by the claim.",
+    "(via Gate E1) [Recovery][Individual] Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car): Treatment and lost income are paid even when the driver flees or has no insurance. Limit: policies and states differ, so ask the insurer whether walking and cycling are covered."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -3710,33 +3786,33 @@ export const KB = {
    ],
    "definition": "An accident at home, such as drowning in the bath, a fall from a window or swallowing a button battery, harms a child or an older person.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: the changing room and bathroom are cold and the bath is deep and hot → B1 (a person goes under the water in the bath: starting threat)",
-    "A2: a small child gets into the bathroom alone → B1",
-    "A3: stairs, steps, wet floors, a dark hallway at night, or climbing a ladder, stepladder or stool → B2 (a person falls at home)",
-    "A4: a small child opens a window or screen, or sits on a window sill → B3 (the child falls from a window or balcony)",
-    "A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step → B3",
-    "A6: a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine) → B4 (the person swallows something harmful)",
-    "A7: an older person with dementia swallows something that is not food (a detergent pod, a battery, medicine) → B4"
+    "A1: cold weather chills the home, and a person takes a bath → B1 (the changing room and bathroom are cold and the bath is deep and hot) → C1 (a person goes under the water in the bath: starting threat)",
+    "A2: a small child moves around the home out of an adult's sight → B2 (a small child gets into the bathroom alone) → C1",
+    "A3: stairs, steps, wet floors, a dark hallway at night, or climbing a ladder, stepladder or stool → C2 (a person falls at home)",
+    "A4: a small child is near a window, out of an adult's sight → B4 (a small child opens a window or screen, or sits on a window sill) → C3 (the child falls from a window or balcony)",
+    "A5: a small child is near the balcony door, out of an adult's sight → B5 (a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step) → C3",
+    "A6: a small child puts anything within reach in the mouth → C4 (the person swallows something harmful)",
+    "A7: an older person with dementia may take things that are not food for food → C4"
    ],
-   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on B1 (a person goes under the water in the bath) → C1 (no one notices in time) → D1 (drowning: death or lasting injury). A3 (including falls from ladders, stepladders and stools) → B2 (a fall at home) → C2 (the person lies injured and cannot call for help) → D2 (serious injury or lasting disability). A4 (windows) and A5 (balconies) converge on B3 (a child falls from a window or balcony: final threat). A6 → B4 (a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are D1, D2, B3 and B4; state '(via Gate D1)', '(via Gate D2)', '(via Gate B3)' or '(via Gate B4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields. A6 is a small child, A7 an older person with dementia; never mix their shields.",
+   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: hazards built into an ordinary home (deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be removed entirely. A1 and A2 converge on C1 (a person goes under the water in the bath) → D1 (no one notices in time) → E1 (drowning: death or lasting injury). A3 (including falls from ladders, stepladders and stools) → C2 (a fall at home) → D2 (the person lies injured and cannot call for help) → E2 (serious injury or lasting disability). A4 → B4 (windows) and A5 → B5 (balconies) converge on C3 (a child falls from a window or balcony: final threat). A6 → C4 (a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are E1, E2, C3 and C4; state '(via Gate E1)', '(via Gate E2)', '(via Gate C3)' or '(via Gate C4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields. A6 is a small child, A7 an older person with dementia; never mix their shields. Every A gate is outside anyone's control. A1 (cold weather chills the home, and a person takes a bath) → B1; A2 (a small child moves around the home out of an adult's sight) → B2; A4 (a small child is near a window, out of an adult's sight) → B4; A5 (a small child is near the balcony door, out of an adult's sight) → B5.",
    "structure": {
     "stop_rule": "Hazards built into an ordinary home: deep, hot bath water in a cold bathroom, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be removed entirely)",
     "start_threat": "A person goes under the water in the bath",
-    "threat_chain": "A1 / A2 → B1 (starting threat) → C1 → D1 / A3 → B2 → C2 → D2 / A4 / A5 → B3 / A6 / A7 → B4",
+    "threat_chain": "A1 → B1 → C1 (starting threat) → D1 → E1; A2 → B2 → C1; A3 → C2 → D2 → E2; A4 → B4 → C3; A5 → B5 → C3; A6 / A7 → C4",
     "gates_without_shields": {
-     "B3": "a child falls from a window or balcony",
-     "B4": "a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent",
-     "D1": "drowning: death or lasting injury",
-     "D2": "serious injury or lasting disability"
+     "C3": "a child falls from a window or balcony",
+     "C4": "a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent",
+     "E1": "drowning: death or lasting injury",
+     "E2": "serious injury or lasting disability"
     },
     "final_gates": [
-     "B3",
-     "B4",
-     "D1",
-     "D2"
+     "C3",
+     "C4",
+     "E1",
+     "E2"
     ],
     "stop_rule_by_entry": {
      "A1": "Deep, hot bath water in a cold bathroom",
@@ -3763,55 +3839,70 @@ export const KB = {
      "A1",
      "A3"
     ],
-    "if_happening_now": "If someone has swallowed a battery, magnet, detergent or medicine, do not make them vomit; call now: US Poison Help 1-800-222-1222, Australia 13 11 26, UK 111, Japan 119. For a bad fall or someone found in the bath, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance)."
+    "if_happening_now": "If someone has swallowed a battery, magnet, detergent or medicine, do not make them vomit; call now: US Poison Help 1-800-222-1222, Australia 13 11 26, UK 111, Japan 119. For a bad fall or someone found in the bath, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance).",
+    "starting_point_words": {
+     "A1": "the changing room and bathroom are cold and the bath is deep and hot",
+     "A2": "a small child gets into the bathroom alone",
+     "A4": "a small child opens a window or screen, or sits on a window sill",
+     "A5": "a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step",
+     "A6": "a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)",
+     "A7": "an older person with dementia swallows something that is not food (a detergent pod, a battery, medicine)"
+    }
    },
    "key_shields": {
-    "Gate A1: the changing room and bathroom are cold and the bath is deep and hot": [
+    "Gate A1: cold weather chills the home, and a person takes a bath": [
      "[Deterrence][Individual] Bathroom heater and a heater in the changing room set on a timer before the usual bath time (Japan: a bathroom heater-dryer, or a wall heater in the changing room): The rooms are already warm, so there is no sudden step from cold air into hot water, which breaks the chain to Gate B1.",
-     "[Deterrence][Individual] Automatic bath filling with the temperature fixed at 41°C or lower on the water heater's remote (Japan: the Consumer Affairs Agency's guide is 41°C or lower): The bath is never filled hotter than the set temperature, which breaks the chain to Gate B1.",
-     "[Defense][Individual] Grab bars beside the bath and a non-slip bathroom floor: There is something to hold when stepping in and out, so a slip does not end in the water, which breaks the chain to Gate B1."
+     "[Deterrence][Individual] Automatic bath filling with the temperature fixed at 41°C or lower on the water heater's remote (Japan: the Consumer Affairs Agency's guide is 41°C or lower): The bath is never filled hotter than the set temperature, which breaks the chain to Gate B1."
     ],
-    "Gate A2: a small child gets into the bathroom alone": [
-     "[Deterrence][Individual] Baby gate or a door lock fitted out of a child's reach on the bathroom and changing-room door: A small child cannot get to the bath on their own, which breaks the chain to Gate B1.",
-     "[Detection][Individual] Door alarm on the bathroom and a child's wristband that sets off an alarm the moment it gets wet (e.g. Safety Turtle): adults are alerted when the child goes in or touches water, which breaks the chain to Gate B1. Limit: the band must be worn and locked on. The final decision and action rest with whoever receives the alert."
+    "Gate B1: the changing room and bathroom are cold and the bath is deep and hot": [
+     "[Defense][Individual] Grab bars beside the bath and a non-slip bathroom floor: There is something to hold when stepping in and out, so a slip does not end in the water, which breaks the chain to Gate C1."
     ],
-    "Gate B1: a person goes under the water in the bath (starting threat)": [
-     "[Detection][Individual] Water heater with bath monitoring (Japan: models from Noritz, Rinnai and others with a door or motion sensor and a water-level sensor): The remote shows that someone is in the bath, sounds an alarm when the set bathing time passes and, on connected models, alerts family members' phones, so someone checks at once, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
+    "Gate A2: a small child moves around the home out of an adult's sight": [
+     "[Deterrence][Individual] Baby gate or a door lock fitted out of a child's reach on the bathroom and changing-room door: A small child cannot get to the bath on their own, which breaks the chain to Gate B2."
+    ],
+    "Gate B2: a small child gets into the bathroom alone": [
+     "[Detection][Individual] Door alarm on the bathroom and a child's wristband that sets off an alarm the moment it gets wet (e.g. Safety Turtle): adults are alerted when the child goes in or touches water, which breaks the chain to Gate C1. Limit: the band must be worn and locked on. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C1: a person goes under the water in the bath (starting threat)": [
+     "[Detection][Individual] Water heater with bath monitoring (Japan: models from Noritz, Rinnai and others with a door or motion sensor and a water-level sensor): The remote shows that someone is in the bath, sounds an alarm when the set bathing time passes and, on connected models, alerts family members' phones, so someone checks at once, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: stairs, steps, wet floors, a dark hallway at night, or climbing a ladder, stepladder or stool": [
-     "[Defense][Individual] Handrails on stairs and in hallways, the toilet and the bathroom, and removing steps between rooms (Japan: long-term care insurance helps pay for these changes for people certified as needing care): There is always something to hold and nothing to trip on, which breaks the chain to Gate B2.",
-     "[Deterrence][Individual] Motion-sensor night lights in hallways and on stairs, and non-slip stair treads: The way is lit as soon as someone gets up at night and feet do not slip, which breaks the chain to Gate B2.",
-     "[Defense][Individual] A stepladder with a top platform, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate B2."
+     "[Defense][Individual] Handrails on stairs and in hallways, the toilet and the bathroom, and removing steps between rooms (Japan: long-term care insurance helps pay for these changes for people certified as needing care): There is always something to hold and nothing to trip on, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Motion-sensor night lights in hallways and on stairs, and non-slip stair treads: The way is lit as soon as someone gets up at night and feet do not slip, which breaks the chain to Gate C2.",
+     "[Defense][Individual] A stepladder with a top platform, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate C2."
     ],
-    "Gate B2: a person falls at home": [
-     "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A fall is detected and help is called even if the person cannot reach a phone, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert."
+    "Gate C2: a person falls at home": [
+     "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A fall is detected and help is called even if the person cannot reach a phone, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate A4: a small child opens a window or screen, or sits on a window sill": [
-     "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B3.",
-     "[Defense][Individual] Fall-prevention rails on low windows: A rail across a low window keeps a child who climbs onto the sill from falling out, which breaks the chain to Gate B3."
+    "Gate A4: a small child is near a window, out of an adult's sight": [
+     "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B4."
     ],
-    "Gate A5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step": [
-     "[Deterrence][Individual] Extra lock fitted high on the balcony door: A small child cannot go out onto the balcony alone, which breaks the chain to Gate B3.",
-     "[Deterrence][Individual] Air-conditioner outdoor unit placed at least 60 cm from the balcony railing, or fenced off where it cannot be moved (Japanese government guidance): The unit cannot be used as a step to climb over the railing, which breaks the chain to Gate B3.",
-     "[Defense][Individual] Climb-resistant panels or mesh fitted over railings with horizontal bars or gaps: A child has no foothold to climb the railing, which breaks the chain to Gate B3."
+    "Gate B4: a small child opens a window or screen, or sits on a window sill": [
+     "[Defense][Individual] Fall-prevention rails on low windows: A rail across a low window keeps a child who climbs onto the sill from falling out, which breaks the chain to Gate C3."
     ],
-    "Gate C1: no one notices in time": [],
-    "Gate C2: the person lies injured and cannot call for help": [],
-    "Gate A6: a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)": [
-     "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263): A child cannot get the battery out, which breaks the chain to Gate B4.",
-     "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child cannot open them, which breaks the chain to Gate B4."
+    "Gate A5: a small child is near the balcony door, out of an adult's sight": [
+     "[Deterrence][Individual] Extra lock fitted high on the balcony door: A small child cannot go out onto the balcony alone, which breaks the chain to Gate B5.",
+     "[Deterrence][Individual] Air-conditioner outdoor unit placed at least 60 cm from the balcony railing, or fenced off where it cannot be moved (Japanese government guidance): The unit cannot be used as a step to climb over the railing, which breaks the chain to Gate B5.",
+     "[Defense][Individual] Climb-resistant panels or mesh fitted over railings with horizontal bars or gaps: A child has no foothold to climb the railing, which breaks the chain to Gate B5."
     ],
-    "Gate A7: an older person with dementia swallows something that is not food (a detergent pod, a battery, medicine)": [
-     "[Deterrence][Individual] Locks fitted on the cabinets and drawers that hold detergent, medicines, batteries and tobacco (magnetic or key locks): The person cannot open them, which breaks the chain to Gate B4.",
-     "[Deterrence][Individual] Locked automatic pill dispenser that opens only the dose that is due (e.g. Pivotell): The rest of the medicines stay locked away, which breaks the chain to Gate B4."
+    "Gate B5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step": [],
+    "Gate D1: no one notices in time": [],
+    "Gate D2: the person lies injured and cannot call for help": [],
+    "Gate A6: a small child puts anything within reach in the mouth": [
+     "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263): A child cannot get the battery out, which breaks the chain to Gate C4.",
+     "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child cannot open them, which breaks the chain to Gate C4."
+    ],
+    "Gate A7: an older person with dementia may take things that are not food for food": [
+     "[Deterrence][Individual] Locks fitted on the cabinets and drawers that hold detergent, medicines, batteries and tobacco (magnetic or key locks): The person cannot open them, which breaks the chain to Gate C4.",
+     "[Deterrence][Individual] Locked automatic pill dispenser that opens only the dose that is due (e.g. Pivotell): The rest of the medicines stay locked away, which breaks the chain to Gate C4."
     ]
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Individual] Life insurance and personal accident insurance: A death or lasting injury benefit is paid, so the family is not left without money.",
-    "(via Gate D2) [Recovery][Individual] Personal accident insurance and public long-term care (Japan: long-term care insurance services; UK: council adult social care; Australia: My Aged Care): Treatment costs, care and home help after a serious injury are paid for or provided.",
-    "(via Gate B3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy.",
-    "(via Gate B4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy.",
-    "(via Gate B4) [Recovery][Individual] Personal accident insurance that accepts an older person with dementia and covers accidental swallowing: Part of the treatment costs is paid within the policy. Limit: many policies set an age limit or exclude dementia, so check the terms."
+    "(via Gate E1) [Recovery][Individual] Life insurance and personal accident insurance: A death or lasting injury benefit is paid, so the family is not left without money.",
+    "(via Gate E2) [Recovery][Individual] Personal accident insurance and public long-term care (Japan: long-term care insurance services; UK: council adult social care; Australia: My Aged Care): Treatment costs, care and home help after a serious injury are paid for or provided.",
+    "(via Gate C3) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy.",
+    "(via Gate C4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy.",
+    "(via Gate C4) [Recovery][Individual] Personal accident insurance that accepts an older person with dementia and covers accidental swallowing: Part of the treatment costs is paid within the policy. Limit: many policies set an age limit or exclude dementia, so check the terms."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -3843,12 +3934,12 @@ export const KB = {
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket → B (the phone, wallet or bag is in someone else's hands: starting threat)",
-    "A2: a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat → B",
-    "A3: a phone or wallet is dropped or left behind and someone keeps it → B",
-    "A4: someone at a bar, club or party secretly drugs a drink, and while the person is confused or unconscious their phone, wallet or cards are taken, or they are made to pay or withdraw cash → B"
+    "A1: a thief on a motorbike, a bicycle or on foot targets a bag or phone in the street → B (the phone, wallet or bag is in someone else's hands: starting threat)",
+    "A2: a pickpocket or bag thief is at work in a crowd, on a train or near the seat → B",
+    "A3: a phone or wallet is dropped or left behind → B",
+    "A4: someone at a bar, club or party secretly drugs a drink → B"
    ],
-   "note": "Multi type. [Subject] An individual. STOP Rule: thieves who snatch bags and phones, pick pockets, take unattended belongings or drug drinks to rob people (cannot be controlled); a phone or wallet can also be dropped or left behind. A1, A2, A3 and A4 (a drink is secretly drugged and the person is robbed or made to pay while confused) converge on B (the phone, wallet or bag is in someone else's hands: starting threat). B → C1 (the phone is unlocked or its SIM is used to get into accounts and payment apps) → D1 (money is taken and accounts are lost; the full route is account_takeover); B → C2 (cards in the wallet are used) → D2 (the money is spent); B → C3 (the phone is wiped and resold, and photos and data kept only on it are gone: final threat). The worst cases are D1, D2 and C3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate C3)'. Holding the bag on the side away from the road, wearing it across the body, not walking while looking at the phone and not leaving bags on seats depend on the person's attention and are not shields. Reporting to the police is not a shield. Gate A4 stays empty on purpose: a drugged drink cannot be stopped by a system the person sets up. Never use the victim's drinking, the bar or the area as the STOP Rule, and do not list avoiding them as shields; drink covers and test strips must be used each time and are not shields. For a sexual offence after a drink is spiked, use sexual_offence. Draw A4 when the worry names a spiked or drugged drink; draw C2 for it, and C1 when the phone is taken.",
+   "note": "Multi type. [Subject] An individual. STOP Rule: thieves who snatch bags and phones, pick pockets, take unattended belongings or drug drinks to rob people (cannot be controlled); a phone or wallet can also be dropped or left behind. A1, A2, A3 and A4 (someone at a bar, club or party secretly drugs a drink) converge on B (the phone, wallet or bag is in someone else's hands: starting threat). B → C1 (the phone is unlocked or its SIM is used to get into accounts and payment apps) → D1 (money is taken and accounts are lost; the full route is account_takeover); B → C2 (cards in the wallet are used) → D2 (the money is spent); B → C3 (the phone is wiped and resold, and photos and data kept only on it are gone: final threat). The worst cases are D1, D2 and C3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate C3)'. Holding the bag on the side away from the road, wearing it across the body, not walking while looking at the phone and not leaving bags on seats depend on the person's attention and are not shields. Reporting to the police is not a shield. Gate A4 stays empty on purpose: a drugged drink cannot be stopped by a system the person sets up. Never use the victim's drinking, the bar or the area as the STOP Rule, and do not list avoiding them as shields; drink covers and test strips must be used each time and are not shields. For a sexual offence after a drink is spiked, use sexual_offence. Draw A4 when the worry names a spiked or drugged drink; draw C2 for it, and C1 when the phone is taken.",
    "structure": {
     "stop_rule": "Thieves who snatch bags and phones, pick pockets, take unattended belongings or drug drinks to rob people (cannot be controlled); a phone or wallet can also be dropped or left behind",
     "start_threat": "The phone, wallet or bag is in someone else's hands",
@@ -3873,20 +3964,26 @@ export const KB = {
      "A1",
      "A2",
      "A3"
-    ]
+    ],
+    "starting_point_words": {
+     "A1": "a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket",
+     "A2": "a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat",
+     "A3": "a phone or wallet is dropped or left behind and someone keeps it",
+     "A4": "someone at a bar, club or party secretly drugs a drink, and while the person is confused or unconscious their phone, wallet or cards are taken, or they are made to pay or withdraw cash"
+    }
    },
    "key_shields": {
-    "Gate A1: a thief on a motorbike, a bicycle or on foot snatches a bag or phone in the street, including from a bicycle basket": [
+    "Gate A1: a thief on a motorbike, a bicycle or on foot targets a bag or phone in the street": [
      "[Defense][Individual] Anti-snatch cover fitted over the bicycle's front basket (recommended by Japanese police): A bag in the basket cannot be grabbed in passing, which breaks the chain to Gate B.",
      "[Defense][Individual] Anti-theft bag with a cut-resistant strap and body (e.g. Pacsafe and similar bags with steel-reinforced straps): The strap cannot be cut through in a quick grab, so the bag stays with you, which breaks the chain to Gate B."
     ],
-    "Gate A2: a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat": [
+    "Gate A2: a pickpocket or bag thief is at work in a crowd, on a train or near the seat": [
      "[Deterrence][Individual] Bag with locking or hidden zips and pockets that sit against the body: A wallet or phone cannot be lifted out without unfastening a lock, which breaks the chain to Gate B."
     ],
-    "Gate A3: a phone or wallet is dropped or left behind and someone keeps it": [
+    "Gate A3: a phone or wallet is dropped or left behind": [
      "[Detection][Individual] Left-behind alerts (e.g. Apple Find My's Notify When Left Behind with an AirTag in the wallet, Samsung SmartTag, Tile): Your phone or watch alerts you as soon as you walk away from the item, so you go back for it at once, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate A4: someone at a bar, club or party secretly drugs a drink, and while the person is confused or unconscious their phone, wallet or cards are taken, or they are made to pay or withdraw cash": [],
+    "Gate A4: someone at a bar, club or party secretly drugs a drink": [],
     "Gate B: the phone, wallet or bag is in someone else's hands (starting threat)": [
      "[Defense][Individual] Phone theft protection turned on (Android: Theft Detection Lock and Offline Device Lock; iPhone: Stolen Device Protection) with a six-digit or longer passcode and biometrics: A phone snatched while unlocked locks itself, and changing the passcode or account settings away from familiar places needs your face or fingerprint, which breaks the chain to Gate C1.",
      "[Defense][Individual] SIM PIN on the phone's SIM or eSIM: The SIM cannot be put in another phone to receive your text-message codes, which breaks the chain to Gate C1.",
@@ -4140,28 +4237,28 @@ export const KB = {
    ],
    "definition": "A company vehicle crashes or overturns, and people are killed or injured and the organization is held liable.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: other road users, road works or weather put a company vehicle in danger → B (a company vehicle is in a collision or overturns: starting threat)",
-    "A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking → B",
-    "A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load → B",
-    "A4: high winds tip over or push off the road a high-sided truck, trailer, van or bus → B"
+    "A1: other road users, road works or weather put a company vehicle in danger → C (a company vehicle is in a collision or overturns: starting threat)",
+    "A2: any driver can become drowsy, tired or unwell, or may have been drinking → B2 (a driver who is not fit to drive is at the wheel) → C",
+    "A3: brakes, tyres and lights wear, and loads can shift → B3 (the vehicle is on the road with a defect or an unsecured or overweight load) → C",
+    "A4: high winds blow across the route of a high-sided truck, trailer, van or bus → C"
    ],
-   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars, vans or delivery motorcycles and scooters, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2, A3 and A4 (high winds tip over or push off the road a high-sided vehicle) converge on B (a company vehicle is in a collision or overturns: starting threat). B → C1 (people are killed or seriously injured, staff or others: final threat); B → C2 (the organization is held liable: damages, and for licensed operators a suspension order) → D (contracts and licences are lost: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield.",
+   "note": "Multi type. [Subject] An organization that runs vehicles: a company with company cars, vans or delivery motorcycles and scooters, a delivery or transport operator, a bus or taxi operator, a school or care home with its own vehicles. For a household's own car, use traffic_accident. STOP Rule: hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction). Never use 'careless drivers' or 'poor safety awareness' as the STOP Rule. A1, A2, A3 and A4 (high winds blow across the route of a high-sided truck, trailer, van or bus) converge on C (a company vehicle is in a collision or overturns: starting threat). C → D1 (people are killed or seriously injured, staff or others: final threat); C → D2 (the organization is held liable: damages, and for licensed operators a suspension order) → E (contracts and licences are lost: business bankruptcy or closure). The worst cases are D1 and E; state '(via Gate D1)' or '(via Gate E)'. Safe-driving training, roll calls and reminders depend on people and are not shields; a breath test only counts when the vehicle or the dispatch system will not let the trip start without a pass. Reporting accidents is not a shield. Every A gate is outside anyone's control. A2 (any driver can become drowsy, tired or unwell, or may have been drinking) → B2; A3 (brakes, tyres and lights wear, and loads can shift) → B3.",
    "structure": {
     "stop_rule": "Hazards on the road that the organization cannot control (other road users, road and weather conditions) and the human limits of any driver (drowsiness, fatigue, a moment's distraction)",
     "start_threat": "A company vehicle is in a collision or overturns",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 / A4 → C (starting threat) → D1 / D2 → E; A2 → B2 → C; A3 → B3 → C",
     "gates_without_shields": {
-     "C1": "people are killed or seriously injured, staff or others",
-     "D": {
+     "D1": "people are killed or seriously injured, staff or others",
+     "E": {
       "organization": "contracts and licences are lost: business bankruptcy or closure"
      }
     },
     "final_gates": [
-     "C1",
-     "D"
+     "D1",
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "Other road users, and road and weather conditions",
@@ -4173,37 +4270,45 @@ export const KB = {
      "A1",
      "A2",
      "A3"
-    ]
+    ],
+    "starting_point_words": {
+     "A2": "a driver becomes drowsy, tired or unwell at the wheel, or has been drinking",
+     "A3": "a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load",
+     "A4": "high winds tip over or push off the road a high-sided truck, trailer, van or bus"
+    }
    },
    "key_shields": {
     "Gate A1: other road users, road works or weather put a company vehicle in danger": [
-     "[Deterrence][Organization] Fleet vehicles bought or leased only with automatic emergency braking for vehicles, pedestrians and cyclists, lane keeping and blind-spot monitoring (and, on trucks and buses, side and rear cameras or sensors): The vehicle brakes or warns by itself before a collision, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Speed limiters or intelligent speed assistance set on every vehicle (EU: intelligent speed assistance on new vehicles since 2024; Japan and UK: speed limiters on large trucks): The vehicle cannot exceed the set speed, so there is time to stop, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Delivery motorcycles and scooters bought or leased only with ABS or a combined braking system (Japan: required on new models over 50 cc since October 2021; EU: required since 2016): The wheels do not lock under hard braking on a wet or slippery road, so the rider stays upright, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Fleet vehicles bought or leased only with automatic emergency braking for vehicles, pedestrians and cyclists, lane keeping and blind-spot monitoring (and, on trucks and buses, side and rear cameras or sensors): The vehicle brakes or warns by itself before a collision, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Speed limiters or intelligent speed assistance set on every vehicle (EU: intelligent speed assistance on new vehicles since 2024; Japan and UK: speed limiters on large trucks): The vehicle cannot exceed the set speed, so there is time to stop, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Delivery motorcycles and scooters bought or leased only with ABS or a combined braking system (Japan: required on new models over 50 cc since October 2021; EU: required since 2016): The wheels do not lock under hard braking on a wet or slippery road, so the rider stays upright, which breaks the chain to Gate C."
     ],
-    "Gate A2: a driver becomes drowsy, tired or unwell at the wheel, or has been drinking": [
-     "[Detection][Organization] In-cab driver monitoring camera that detects drowsiness and distraction and alerts the driver and the operations office at once (e.g. Seeing Machines Guardian, Lytx, Samsara): A nodding or distracted driver is woken and the office can stop the trip, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Alcohol interlock fitted to the vehicle, or a connected breath tester that the dispatch system requires before a trip can start: The vehicle or the trip will not start after drinking, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Digital tachograph and dispatch software that block shifts over the legal driving-hours limits (Japan: digital tachographs and the 2024 limits on truck drivers' hours; EU and UK: tachograph driving-time rules): No driver is scheduled into the hours when fatigue builds, which breaks the chain to Gate B."
+    "Gate A2: any driver can become drowsy, tired or unwell, or may have been drinking": [
+     "[Deterrence][Organization] Alcohol interlock fitted to the vehicle, or a connected breath tester that the dispatch system requires before a trip can start: The vehicle or the trip will not start after drinking, which breaks the chain to Gate B2.",
+     "[Deterrence][Organization] Digital tachograph and dispatch software that block shifts over the legal driving-hours limits (Japan: digital tachographs and the 2024 limits on truck drivers' hours; EU and UK: tachograph driving-time rules): No driver is scheduled into the hours when fatigue builds, which breaks the chain to Gate B2."
     ],
-    "Gate A3: a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load": [
-     "[Deterrence][Organization] Maintenance contract or lease with scheduled inspections, and tyre pressure monitoring on every vehicle: Brakes, tyres and lights are serviced on a fixed schedule and a soft tyre is shown at once, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] On-board load weighing and fixed load-restraint fittings (anchor rails, straps or nets fitted to the vehicle): An overloaded or unsecured load is shown before departure and cannot shift in transit, which breaks the chain to Gate B."
+    "Gate B2: a driver who is not fit to drive is at the wheel": [
+     "[Detection][Organization] In-cab driver monitoring camera that detects drowsiness and distraction and alerts the driver and the operations office at once (e.g. Seeing Machines Guardian, Lytx, Samsara): A nodding or distracted driver is woken and the office can stop the trip, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate A4: high winds tip over or push off the road a high-sided truck, trailer, van or bus": [
-     "[Deterrence][Organization] Weather-aware routing built into the dispatch procedure (e.g. WeatherOptics RightRoute, Trimble PC*Miler Weather, Platform Science weather apps): the software takes forecast and live wind data, scores each trip's tipping risk from the vehicle's height, weight and the wind's direction, and offers only routes and start times within the safe range, including a hold, and the dispatcher chooses among them. Empty or lightly loaded high-sided vehicles are then not sent onto exposed roads when gusts can tip them over, which breaks the chain to Gate B. Limit: the final choice stays with the dispatcher, so a choice outside the offered range should need a manager's approval.",
-     "[Deterrence][Organization] Electronic stability control with roll stability on trucks and tractors (US: required on most new heavy truck tractors under FMVSS No. 136; EU: required on new heavy vehicles): The system brakes and cuts power when the vehicle starts to slide or tip, which breaks the chain to Gate B. Limit: it cannot hold a high-sided vehicle against a very strong side gust."
+    "Gate A3: brakes, tyres and lights wear, and loads can shift": [
+     "[Deterrence][Organization] Maintenance contract or lease with scheduled inspections, and tyre pressure monitoring on every vehicle: Brakes, tyres and lights are serviced on a fixed schedule and a soft tyre is shown at once, which breaks the chain to Gate B3.",
+     "[Deterrence][Organization] On-board load weighing and fixed load-restraint fittings (anchor rails, straps or nets fitted to the vehicle): An overloaded or unsecured load is shown before departure and cannot shift in transit, which breaks the chain to Gate B3."
     ],
-    "Gate B: a company vehicle is in a collision or overturns (starting threat)": [
-     "[Detection][Organization] Telematics with automatic crash notification (eCall in the EU and UK; fleet telematics that call the office and emergency services): Help is sent at once to the place of the crash, even if the driver cannot call, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Fleet vehicles chosen for top crash-test ratings (Euro NCAP, IIHS, ANCAP or JNCAP five stars): The vehicle's structure and airbags protect the people inside, which breaks the chain to Gate C1.",
-     "[Defense][Organization] Forward- and driver-facing dashcams that upload each event automatically: An exact record of what happened shows who was at fault, so the organization is not held liable for a crash it did not cause, which breaks the chain to Gate C2."
+    "Gate B3: the vehicle is on the road with a defect or an unsecured or overweight load": [],
+    "Gate A4: high winds blow across the route of a high-sided truck, trailer, van or bus": [
+     "[Deterrence][Organization] Weather-aware routing built into the dispatch procedure (e.g. WeatherOptics RightRoute, Trimble PC*Miler Weather, Platform Science weather apps): the software takes forecast and live wind data, scores each trip's tipping risk from the vehicle's height, weight and the wind's direction, and offers only routes and start times within the safe range, including a hold, and the dispatcher chooses among them. Empty or lightly loaded high-sided vehicles are then not sent onto exposed roads when gusts can tip them over, which breaks the chain to Gate C. Limit: the final choice stays with the dispatcher, so a choice outside the offered range should need a manager's approval.",
+     "[Deterrence][Organization] Electronic stability control with roll stability on trucks and tractors (US: required on most new heavy truck tractors under FMVSS No. 136; EU: required on new heavy vehicles): The system brakes and cuts power when the vehicle starts to slide or tip, which breaks the chain to Gate C. Limit: it cannot hold a high-sided vehicle against a very strong side gust."
     ],
-    "Gate C2: the organization is held liable (damages, and for licensed operators a suspension order)": []
+    "Gate C: a company vehicle is in a collision or overturns (starting threat)": [
+     "[Detection][Organization] Telematics with automatic crash notification (eCall in the EU and UK; fleet telematics that call the office and emergency services): Help is sent at once to the place of the crash, even if the driver cannot call, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Fleet vehicles chosen for top crash-test ratings (Euro NCAP, IIHS, ANCAP or JNCAP five stars): The vehicle's structure and airbags protect the people inside, which breaks the chain to Gate D1.",
+     "[Defense][Organization] Forward- and driver-facing dashcams that upload each event automatically: An exact record of what happened shows who was at fault, so the organization is not held liable for a crash it did not cause, which breaks the chain to Gate D2."
+    ],
+    "Gate D2: the organization is held liable (damages, and for licensed operators a suspension order)": []
    },
    "worst_case_shields": [
-    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
-    "(via Gate D) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
+    "(via Gate D1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt while driving for work are paid.",
+    "(via Gate E) [Recovery][Organization] Fleet motor insurance with unlimited third-party bodily injury and property cover (Japan: fleet contracts of voluntary motor insurance with unlimited bodily injury and property cover; US and UK: commercial auto or fleet insurance with high liability limits): Damages owed to people and property are paid within the policy, so the organization is not ruined by one crash."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -4224,27 +4329,27 @@ export const KB = {
    ],
    "definition": "A fire starts in an organization's building, and people are trapped or the building and stock burn and operations stop.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery → B (a fire starts and grows in the building: starting threat)",
-    "A2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust → B",
-    "A3: arson, or a fire spreading from a neighbouring building or yard → B"
+    "A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery → C (a fire starts and grows in the building: starting threat)",
+    "A2: work such as welding, cutting or grinding, or an oven, gives off sparks or heat → B2 (sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust) → C",
+    "A3: arson, or a fire spreading from a neighbouring building or yard → C"
    ],
-   "note": "Multi type. [Subject] An organization's premises: a factory, warehouse, shop, office, school, hospital or care home. For a household's home, use home_fire; for a fire caused by an earthquake, use earthquake_fire or business_disaster. STOP Rule: fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled). Never use 'careless staff' or 'poor housekeeping' as the STOP Rule. A1, A2 and A3 converge on B (a fire starts and grows in the building: starting threat). B → C1 (staff, customers, patients or pupils are trapped by smoke and flames: final threat); B → C2 (the building, equipment and stock burn) → D (operations stop and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hot-work permits, fire drills, patrols and tidying depend on people and are not shields; automatic detection, suppression, compartments and the equipment that a plan installs are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization's premises: a factory, warehouse, shop, office, school, hospital or care home. For a household's home, use home_fire; for a fire caused by an earthquake, use earthquake_fire or business_disaster. STOP Rule: fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled). Never use 'careless staff' or 'poor housekeeping' as the STOP Rule. A1, A2 and A3 converge on C (a fire starts and grows in the building: starting threat). C → D1 (staff, customers, patients or pupils are trapped by smoke and flames: final threat); C → D2 (the building, equipment and stock burn) → E (operations stop and the organization cannot recover: business bankruptcy or closure). The worst cases are D1 and E; state '(via Gate D1)' or '(via Gate E)'. Hot-work permits, fire drills, patrols and tidying depend on people and are not shields; automatic detection, suppression, compartments and the equipment that a plan installs are. Reporting is not a shield. Every A gate is outside anyone's control. A2 (work such as welding, cutting or grinding, or an oven, gives off sparks or heat) → B2.",
    "structure": {
     "stop_rule": "Fire sources that the organization cannot remove entirely (electrical faults, heat and sparks from machines and work, flammable materials, dust and lithium-ion batteries) and fires set or started by others (cannot be controlled)",
     "start_threat": "A fire starts and grows in the building",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 / A3 → C (starting threat) → D1 / D2 → E; A2 → B2 → C",
     "gates_without_shields": {
-     "C1": "staff, customers, patients or pupils are trapped by smoke and flames",
-     "D": {
+     "D1": "staff, customers, patients or pupils are trapped by smoke and flames",
+     "E": {
       "organization": "operations stop and the organization cannot recover: business bankruptcy or closure"
      }
     },
     "final_gates": [
-     "C1",
-     "D"
+     "D1",
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "Electrical faults, machines that overheat and lithium-ion batteries",
@@ -4257,36 +4362,41 @@ export const KB = {
       "A2",
       "A3"
      ]
+    },
+    "starting_point_words": {
+     "A2": "sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust"
     }
    },
    "key_shields": {
     "Gate A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery": [
-     "[Detection][Organization] Infrared thermography of switchboards and machines under a yearly maintenance contract, or permanent temperature sensors on switchgear: Hot connections and overheating parts are found and fixed before they ignite, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Fire-rated battery storage and charging cabinets with automatic power cut-off and built-in suppression, for forklift, tool and stock batteries: A battery that overheats is cut off and contained, so the fire does not spread to the building, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Arc-fault detection devices on final circuits (AFDD to IEC 62606): a dangerous arc in damaged cables, loose connections or worn plugs is detected and the circuit is cut before it starts a fire, which breaks the chain to Gate B. Limit: it does not cover battery faults or overheating machines on circuits without it."
+     "[Detection][Organization] Infrared thermography of switchboards and machines under a yearly maintenance contract, or permanent temperature sensors on switchgear: Hot connections and overheating parts are found and fixed before they ignite, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Organization] Fire-rated battery storage and charging cabinets with automatic power cut-off and built-in suppression, for forklift, tool and stock batteries: A battery that overheats is cut off and contained, so the fire does not spread to the building, which breaks the chain to Gate C.",
+     "[Deterrence][Organization] Arc-fault detection devices on final circuits (AFDD to IEC 62606): a dangerous arc in damaged cables, loose connections or worn plugs is detected and the circuit is cut before it starts a fire, which breaks the chain to Gate C. Limit: it does not cover battery faults or overheating machines on circuits without it."
     ],
-    "Gate A2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust": [
-     "[Detection][Organization] Spark detection and extinguishing systems in ducts and dust collectors (e.g. Firefly, GreCon): A spark carried into the duct is detected and quenched with a water mist in milliseconds, before it reaches the collected dust, which breaks the chain to Gate B.",
-     "[Defense][Organization] Machines with built-in fire detection and extinguishing (e.g. laser cutters and CNC machines with an automatic CO2 or clean-agent system in the enclosure): A fire inside the machine is put out at once, which breaks the chain to Gate B.",
-     "[Defense][Organization] Explosion venting or suppression on dust collectors and silos: A dust ignition is vented or suppressed before it bursts the collector and spreads, which breaks the chain to Gate B."
+    "Gate A2: work such as welding, cutting or grinding, or an oven, gives off sparks or heat": [
+     "[Detection][Organization] Spark detection and extinguishing systems in ducts and dust collectors (e.g. Firefly, GreCon): A spark carried into the duct is detected and quenched with a water mist in milliseconds, before it reaches the collected dust, which breaks the chain to Gate B2."
+    ],
+    "Gate B2: sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust": [
+     "[Defense][Organization] Machines with built-in fire detection and extinguishing (e.g. laser cutters and CNC machines with an automatic CO2 or clean-agent system in the enclosure): A fire inside the machine is put out at once, which breaks the chain to Gate C.",
+     "[Defense][Organization] Explosion venting or suppression on dust collectors and silos: A dust ignition is vented or suppressed before it bursts the collector and spreads, which breaks the chain to Gate C."
     ],
     "Gate A3: arson, or a fire spreading from a neighbouring building or yard": [
-     "[Deterrence][Organization] Pallets, waste and combustible stock kept in a fenced area away from the building walls, with perimeter lighting and monitored cameras: There is nothing for an arsonist or a neighbour's fire to set alight against the building, which breaks the chain to Gate B.",
-     "[Defense][Organization] Fire-resistant external walls and fire walls between buildings: Flames from outside cannot easily pass into the building, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Pallets, waste and combustible stock kept in a fenced area away from the building walls, with perimeter lighting and monitored cameras: There is nothing for an arsonist or a neighbour's fire to set alight against the building, which breaks the chain to Gate C.",
+     "[Defense][Organization] Fire-resistant external walls and fire walls between buildings: Flames from outside cannot easily pass into the building, which breaks the chain to Gate C."
     ],
-    "Gate B: a fire starts and grows in the building (starting threat)": [
-     "[Detection][Organization] Automatic fire alarm system linked to the fire service (Japan: automatic fire alarm equipment with direct notification to the fire department where required; US and UK: monitored fire alarm systems): Smoke or heat sets off alarms throughout the building and calls the fire service at once, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once.",
-     "[Defense][Organization] Automatic sprinklers suited to the hazard (e.g. ESFR sprinklers in high-rack warehouses): The fire is held back or put out where it starts, which breaks the chain to Gates C1 and C2.",
-     "[Defense][Organization] Fire compartments with automatic fire doors and shutters, and smoke vents: Fire and smoke are held in one section while people get out and the rest of the building is saved, which breaks the chain to Gates C1 and C2.",
-     "[Defense][Organization] Inert-gas or clean-agent suppression in server rooms and electrical rooms: A fire there is put out without water damage, which breaks the chain to Gate C2."
+    "Gate C: a fire starts and grows in the building (starting threat)": [
+     "[Detection][Organization] Automatic fire alarm system linked to the fire service (Japan: automatic fire alarm equipment with direct notification to the fire department where required; US and UK: monitored fire alarm systems): Smoke or heat sets off alarms throughout the building and calls the fire service at once, which breaks the chain to Gate D1. The final decision and action rest with whoever hears the alarm: get out at once.",
+     "[Defense][Organization] Automatic sprinklers suited to the hazard (e.g. ESFR sprinklers in high-rack warehouses): The fire is held back or put out where it starts, which breaks the chain to Gates D1 and D2.",
+     "[Defense][Organization] Fire compartments with automatic fire doors and shutters, and smoke vents: Fire and smoke are held in one section while people get out and the rest of the building is saved, which breaks the chain to Gates D1 and D2.",
+     "[Defense][Organization] Inert-gas or clean-agent suppression in server rooms and electrical rooms: A fire there is put out without water damage, which breaks the chain to Gate D2."
     ],
-    "Gate C2: the building, equipment and stock burn": [
-     "[Recovery][Organization] Off-site or cloud backups and an alternate site arranged in advance: Data and work move elsewhere while the building is rebuilt, which breaks the chain to Gate D."
+    "Gate D2: the building, equipment and stock burn": [
+     "[Recovery][Organization] Off-site or cloud backups and an alternate site arranged in advance: Data and work move elsewhere while the building is rebuilt, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
-    "(via Gate C1) [Recovery][Organization] Workers' compensation, employer's liability and public liability insurance (Japan: workers' accident compensation insurance and facility liability insurance; US: workers' compensation and general liability; UK: employers' and public liability insurance): Treatment and compensation for staff and visitors hurt in the fire are paid.",
-    "(via Gate D) [Recovery][Organization] Property and business interruption insurance (Japan: corporate fire insurance with business interruption cover; US and UK: commercial property and business interruption insurance): Rebuilding and lost income are paid, so the organization can reopen."
+    "(via Gate D1) [Recovery][Organization] Workers' compensation, employer's liability and public liability insurance (Japan: workers' accident compensation insurance and facility liability insurance; US: workers' compensation and general liability; UK: employers' and public liability insurance): Treatment and compensation for staff and visitors hurt in the fire are paid.",
+    "(via Gate E) [Recovery][Organization] Property and business interruption insurance (Japan: corporate fire insurance with business interruption cover; US and UK: commercial property and business interruption insurance): Rebuilding and lost income are paid, so the organization can reopen."
    ],
    "last_checked": "2026-12-16 23:50"
   },
@@ -4307,30 +4417,30 @@ export const KB = {
    ],
    "definition": "A fire, explosion or toxic release breaks out of a plant or storage site, and workers and neighbours are killed or injured.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "both",
    "entry_routes": [
-    "A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination) → B (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat)",
-    "A2: a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose → B",
-    "A3: a large battery energy storage system (BESS) goes into thermal runaway → B"
+    "A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination) → C (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat)",
+    "A2: a tank, pipe, valve or hose corrodes, cracks or breaks → B2 (a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose) → C",
+    "A3: a cell in a large battery energy storage system goes into thermal runaway → C"
    ],
-   "note": "Multi type. [Subject] An organization that runs a chemical plant, refinery, tank farm or large battery storage site, or an individual, household or organization near one; keep their shields apart. For an ordinary fire in a factory, warehouse or office, use workplace_fire; for workers exposed to chemicals in everyday work, use workplace_injury; for slow pollution of water, air or soil, use environmental_pollution; for nuclear plants, use nuclear_accident; for a home battery, use home_fire. Health effects and treatment are medical and are not covered. STOP Rule: hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely). Never use 'careless operators' or 'poor safety culture' as the STOP Rule. A1 (a reaction runs away), A2 (a gas or liquid escapes) and A3 (a battery storage system goes into thermal runaway) converge on B (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat). B → C1 (workers and people nearby are killed or injured: final threat); B → C2 (the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop) → D (lasting losses: for the operator, business bankruptcy or closure; for a household, the cost of repairing or leaving the home). Gates C1 and C2 stay empty, and their chains are broken at Gate B. The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Gates A1, A2 and A3 are the operator's; a resident cannot shield them, so for an individual the shields start at Gate B. Operator rounds, checklists, training and watching the news depend on people and are not shields; automatic trips, relief devices, gas detection with automatic isolation, tested battery systems, explosion control, fixed suppression and official alerts are. For an individual, use the household wording of Gate D and never write bankruptcy.",
+   "note": "Multi type. [Subject] An organization that runs a chemical plant, refinery, tank farm or large battery storage site, or an individual, household or organization near one; keep their shields apart. For an ordinary fire in a factory, warehouse or office, use workplace_fire; for workers exposed to chemicals in everyday work, use workplace_injury; for slow pollution of water, air or soil, use environmental_pollution; for nuclear plants, use nuclear_accident; for a home battery, use home_fire. Health effects and treatment are medical and are not covered. STOP Rule: hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely). Never use 'careless operators' or 'poor safety culture' as the STOP Rule. A1 (a reaction runs away), A2 → B2 (a gas or liquid escapes) and A3 (a cell in a large battery energy storage system goes into thermal runaway) converge on C (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat). C → D1 (workers and people nearby are killed or injured: final threat); C → D2 (the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop) → E (lasting losses: for the operator, business bankruptcy or closure; for a household, the cost of repairing or leaving the home). Gates D1 and D2 stay empty, and their chains are broken at Gate C. The worst cases are D1 and E; state '(via Gate D1)' or '(via Gate E)'. Gates A1, A2 and A3 are the operator's; a resident cannot shield them, so for an individual the shields start at Gate C. Operator rounds, checklists, training and watching the news depend on people and are not shields; automatic trips, relief devices, gas detection with automatic isolation, tested battery systems, explosion control, fixed suppression and official alerts are. For an individual, use the household wording of Gate E and never write bankruptcy. Every A gate is outside anyone's control. A2 (a tank, pipe, valve or hose corrodes, cracks or breaks) → B2.",
    "structure": {
     "stop_rule": "Hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely)",
     "start_threat": "A fire, explosion or toxic cloud breaks out of the plant or storage site",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 / A3 → C (starting threat) → D1 / D2 → E; A2 → B2 → C",
     "gates_without_shields": {
-     "D": {
+     "E": {
       "individual": "the household bears the cost of repairing or leaving the home",
       "organization": "lasting losses: business bankruptcy or closure"
      }
     },
     "final_gates": [
-     "C1",
-     "D"
+     "D1",
+     "E"
     ],
     "words_by_audience": {
-     "C2": {
+     "D2": {
       "individual": "nearby homes and shops are damaged"
      }
     },
@@ -4344,33 +4454,39 @@ export const KB = {
       "A1",
       "A2"
      ]
+    },
+    "starting_point_words": {
+     "A2": "a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose",
+     "A3": "a large battery energy storage system (BESS) goes into thermal runaway"
     }
    },
    "key_shields": {
     "Gate A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination)": [
-     "[Defense][Organization] Safety instrumented system designed to IEC 61511 that trips the reaction by itself (high temperature or pressure stops the feed and heating, starts emergency cooling or dumps the batch): the runaway is stopped before the vessel fails, which breaks the chain to Gate B. Limit: it works only if it is designed for the right scenario, tested on schedule and never left bypassed.",
-     "[Defense][Organization] Pressure relief valves and rupture discs sized for the runaway case, venting to a catch tank, scrubber or flare: the vessel does not burst, and its contents are caught instead of released, which breaks the chain to Gate B. Limit: sizing for a runaway is hard, and a relief that vents straight to air can still release a toxic or flammable cloud."
+     "[Defense][Organization] Safety instrumented system designed to IEC 61511 that trips the reaction by itself (high temperature or pressure stops the feed and heating, starts emergency cooling or dumps the batch): the runaway is stopped before the vessel fails, which breaks the chain to Gate C. Limit: it works only if it is designed for the right scenario, tested on schedule and never left bypassed.",
+     "[Defense][Organization] Pressure relief valves and rupture discs sized for the runaway case, venting to a catch tank, scrubber or flare: the vessel does not burst, and its contents are caught instead of released, which breaks the chain to Gate C. Limit: sizing for a runaway is hard, and a relief that vents straight to air can still release a toxic or flammable cloud."
     ],
-    "Gate A2: a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose": [
-     "[Defense][Organization] Fixed gas detectors linked to remotely operated shut-off valves that close by themselves (emergency isolation, ESD): a leak is cut off within seconds, so only a small amount escapes, which breaks the chain to Gate B. Limit: a break on the wrong side of the valve, such as at a tank car's own valve, is not isolated.",
-     "[Deterrence][Organization] Excess-flow valves and double-walled or jacketed pipes for toxic and flammable gases (e.g. on chlorine and ammonia lines): a ruptured line shuts itself or is held by the outer wall, which breaks the chain to Gate B. Limit: an excess-flow valve does not close on a small leak."
+    "Gate A2: a tank, pipe, valve or hose corrodes, cracks or breaks": [
+     "[Deterrence][Organization] Excess-flow valves and double-walled or jacketed pipes for toxic and flammable gases (e.g. on chlorine and ammonia lines): a ruptured line shuts itself or is held by the outer wall, which breaks the chain to Gate B2. Limit: an excess-flow valve does not close on a small leak."
     ],
-    "Gate A3: a large battery energy storage system (BESS) goes into thermal runaway": [
-     "[Deterrence][Organization] Battery storage system tested to UL 9540A and installed to NFPA 855 or the International Fire Code, with the spacing between units set from the test: a cell's thermal runaway stays within its module or unit and does not spread to the rest, which breaks the chain to Gate B. Limit: the result holds only for the design tested, and older sites built before these codes may not meet them.",
-     "[Defense][Organization] Explosion control for battery enclosures: gas detection that cuts power and starts exhaust ventilation, and deflagration vent panels (NFPA 68 and NFPA 69): flammable gas from failing cells is removed or vented safely, so the enclosure does not explode, which breaks the chain to Gate B. Limit: it does not stop the cells burning; it keeps a fire from becoming an explosion."
+    "Gate B2: a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose": [
+     "[Defense][Organization] Fixed gas detectors linked to remotely operated shut-off valves that close by themselves (emergency isolation, ESD): a leak is cut off within seconds, so only a small amount escapes, which breaks the chain to Gate C. Limit: a break on the wrong side of the valve, such as at a tank car's own valve, is not isolated."
     ],
-    "Gate B: a fire, explosion or toxic cloud breaks out of the plant or storage site (starting threat)": [
-     "[Detection][Both] Official emergency alerts and sirens around the site (Japan: municipal disaster radio and emergency area mail; US: Wireless Emergency Alerts and plant sirens; UK: Emergency Alerts): orders to shelter indoors or leave reach nearby people at once, which breaks the chain to Gate C1. Limit: the alert can come only after the release has been detected. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Fixed water deluge, foam and water curtains on tanks and process units, and blast-resistant control rooms placed away from the hazard: a fire is kept from spreading, a toxic cloud is knocked down, and people inside are shielded from the blast, which breaks the chain to Gates C1 and C2. Limit: a very large vapour cloud explosion can exceed what they were designed for."
+    "Gate A3: a cell in a large battery energy storage system goes into thermal runaway": [
+     "[Deterrence][Organization] Battery storage system tested to UL 9540A and installed to NFPA 855 or the International Fire Code, with the spacing between units set from the test: a cell's thermal runaway stays within its module or unit and does not spread to the rest, which breaks the chain to Gate C. Limit: the result holds only for the design tested, and older sites built before these codes may not meet them.",
+     "[Defense][Organization] Explosion control for battery enclosures: gas detection that cuts power and starts exhaust ventilation, and deflagration vent panels (NFPA 68 and NFPA 69): flammable gas from failing cells is removed or vented safely, so the enclosure does not explode, which breaks the chain to Gate C. Limit: it does not stop the cells burning; it keeps a fire from becoming an explosion."
     ],
-    "Gate C1: workers and people nearby are killed or injured": [],
-    "Gate C2: the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop": []
+    "Gate C: a fire, explosion or toxic cloud breaks out of the plant or storage site (starting threat)": [
+     "[Detection][Both] Official emergency alerts and sirens around the site (Japan: municipal disaster radio and emergency area mail; US: Wireless Emergency Alerts and plant sirens; UK: Emergency Alerts): orders to shelter indoors or leave reach nearby people at once, which breaks the chain to Gate D1. Limit: the alert can come only after the release has been detected. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Fixed water deluge, foam and water curtains on tanks and process units, and blast-resistant control rooms placed away from the hazard: a fire is kept from spreading, a toxic cloud is knocked down, and people inside are shielded from the blast, which breaks the chain to Gates D1 and D2. Limit: a very large vapour cloud explosion can exceed what they were designed for."
+    ],
+    "Gate D1: workers and people nearby are killed or injured": [],
+    "Gate D2: the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop": []
    },
    "worst_case_shields": [
-    "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance: compensation for workers killed or injured is paid within the scheme and the policy.",
-    "(via Gate D) [Recovery][Organization] Property and business interruption insurance, and third-party and environmental liability insurance (US: pollution legal liability): rebuilding, lost income and claims from neighbours are paid within the policies.",
-    "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: a death or injury is paid out to the family.",
-    "(via Gate D) [Recovery][Individual] Home insurance that covers explosion and fire (Japan: fire insurance, which usually covers rupture and explosion, 破裂・爆発; US: homeowners policies), and compensation claimed from the operator: repairs to the home are paid within the policy, and the operator is liable for the rest."
+    "(via Gate D1) [Recovery][Organization] Workers' compensation and employer's liability insurance: compensation for workers killed or injured is paid within the scheme and the policy.",
+    "(via Gate E) [Recovery][Organization] Property and business interruption insurance, and third-party and environmental liability insurance (US: pollution legal liability): rebuilding, lost income and claims from neighbours are paid within the policies.",
+    "(via Gate D1) [Recovery][Individual] Life and personal accident insurance: a death or injury is paid out to the family.",
+    "(via Gate E) [Recovery][Individual] Home insurance that covers explosion and fire (Japan: fire insurance, which usually covers rupture and explosion, 破裂・爆発; US: homeowners policies), and compensation claimed from the operator: repairs to the home are paid within the policy, and the operator is liable for the rest."
    ],
    "last_checked": "2026-12-16 23:50"
   },
@@ -4544,29 +4660,29 @@ export const KB = {
    ],
    "definition": "A patient or resident is harmed in a hospital, clinic, pharmacy or care home, by medication errors, falls or device failures, and the organization is held liable.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: the wrong drug, dose or patient at the moment medication is prescribed or given → B (a patient is harmed in care: starting threat)",
-    "A2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors) → B",
-    "A3: a frail patient or resident gets up alone, falls or wanders off → B",
-    "A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery → B",
-    "A5: a frail patient or resident is served food in a form they cannot swallow safely → B"
+    "A1: look-alike drugs, hand-offs and interruptions make a mix-up possible → B1 (the wrong drug, dose or patient at the moment medication is prescribed or given) → C (a patient is harmed in care: starting threat)",
+    "A2: medical devices are complex to set, and their parts wear → B2 (a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)) → C",
+    "A3: a frail or confused patient tries to get up or leave alone → B3 (the patient falls or wanders off) → C",
+    "A4: patients, specimens and items are many and alike in surgery or tests → B4 (the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery) → C",
+    "A5: a frail patient or resident has trouble swallowing → B5 (a frail patient or resident is served food in a form they cannot swallow safely) → C"
    ],
-   "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A5 converge on B (a patient is harmed in care: starting threat). B → C1 (the patient dies or is left with lasting harm: final threat); B → C2 (the organization is held liable and loses trust) → D (the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. A5 covers how meals are served, not a person's swallowing problem. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning or ID re-entry that the system enforces, hard limits in devices and sensors are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A5 converge on C (a patient is harmed in care: starting threat). C → D1 (the patient dies or is left with lasting harm: final threat); C → D2 (the organization is held liable and loses trust) → E (the organization cannot recover: closure). The worst cases are D1 and E; state '(via Gate D1)' or '(via Gate E)'. A5 covers how meals are served, not a person's swallowing problem. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning or ID re-entry that the system enforces, hard limits in devices and sensors are. Reporting is not a shield. Every A gate is outside anyone's control. A1 (look-alike drugs, hand-offs and interruptions make a mix-up possible) → B1; A2 (medical devices are complex to set, and their parts wear) → B2; A3 (a frail or confused patient tries to get up or leave alone) → B3; A4 (patients, specimens and items are many and alike in surgery or tests) → B4; A5 (a frail patient or resident has trouble swallowing) → B5.",
    "structure": {
     "stop_rule": "The hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely",
     "start_threat": "A patient is harmed in care",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 → B1 → C (starting threat) → D1 / D2 → E; A2 → B2 → C; A3 → B3 → C; A4 → B4 → C; A5 → B5 → C",
     "gates_without_shields": {
-     "C1": "the patient dies or is left with lasting harm",
-     "D": {
+     "D1": "the patient dies or is left with lasting harm",
+     "E": {
       "organization": "the organization cannot recover: closure"
      }
     },
     "final_gates": [
-     "C1",
-     "D"
+     "D1",
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "Look-alike drugs and many hand-offs, and the human limits of busy staff, such as fatigue, interruptions or a moment's slip",
@@ -4583,37 +4699,51 @@ export const KB = {
       "A4",
       "A5"
      ]
+    },
+    "starting_point_words": {
+     "A1": "the wrong drug, dose or patient at the moment medication is prescribed or given",
+     "A2": "a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)",
+     "A3": "a frail patient or resident gets up alone, falls or wanders off",
+     "A4": "the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery",
+     "A5": "a frail patient or resident is served food in a form they cannot swallow safely"
     }
    },
    "key_shields": {
-    "Gate A1: the wrong drug, dose or patient at the moment medication is prescribed or given": [
-     "[Deterrence][Organization] Barcode medication administration (the patient's wristband and the drug are scanned, and the record cannot be completed without a match): A wrong patient, drug or dose is stopped at the bedside, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Electronic prescribing with dose-range, allergy and interaction checks, and automated dispensing cabinets: An out-of-range dose or a drug the patient is allergic to is blocked when prescribed, and only the ordered drug is released, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Electronic ordering system that does not accept an order until the patient's identifiers are entered again and match (ID re-entry function): an order or prescription meant for one patient is stopped before it is placed for another, which breaks the chain to Gate B. In a randomized trial, re-entry lowered the sign of wrong-patient orders from 1.5 to 0.9 per 1,000 order sessions. Limit: it lowers these errors but does not end them; the barcode check at the bedside still stands behind it."
+    "Gate A1: look-alike drugs, hand-offs and interruptions make a mix-up possible": [
+     "[Deterrence][Organization] Barcode medication administration (the patient's wristband and the drug are scanned, and the record cannot be completed without a match): A wrong patient, drug or dose is stopped at the bedside, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] Electronic prescribing with dose-range, allergy and interaction checks, and automated dispensing cabinets: An out-of-range dose or a drug the patient is allergic to is blocked when prescribed, and only the ordered drug is released, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] Electronic ordering system that does not accept an order until the patient's identifiers are entered again and match (ID re-entry function): an order or prescription meant for one patient is stopped before it is placed for another, which breaks the chain to Gate B1. In a randomized trial, re-entry lowered the sign of wrong-patient orders from 1.5 to 0.9 per 1,000 order sessions. Limit: it lowers these errors but does not end them; the barcode check at the bedside still stands behind it."
     ],
-    "Gate A2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)": [
-     "[Deterrence][Organization] Smart infusion pumps with a drug library and hard dose limits, preferably linked to the electronic record: A rate or dose outside the safe range cannot be started, which breaks the chain to Gate B.",
-     "[Detection][Organization] Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered, and preventive maintenance under contract: A device fault or a patient's alarm reaches someone at once, and devices are serviced before they fail, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    "Gate B1: the wrong drug, dose or patient at the moment medication is prescribed or given": [],
+    "Gate A2: medical devices are complex to set, and their parts wear": [
+     "[Deterrence][Organization] Smart infusion pumps with a drug library and hard dose limits, preferably linked to the electronic record: A rate or dose outside the safe range cannot be started, which breaks the chain to Gate B2."
     ],
-    "Gate A3: a frail patient or resident gets up alone, falls or wanders off": [
-     "[Detection][Organization] Bed- and chair-exit sensors or monitoring cameras that alert staff, and door sensors for residents who may wander: Staff are called as soon as a patient starts to get up or leaves, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Low beds, floor mats beside beds, handrails and slip-resistant floors: A fall from bed or on the floor causes far less harm, which breaks the chain to Gate B."
+    "Gate B2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)": [
+     "[Detection][Organization] Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered, and preventive maintenance under contract: A device fault or a patient's alarm reaches someone at once, and devices are serviced before they fail, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate A4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery": [
-     "[Deterrence][Organization] Barcode labels printed at the bedside for specimens, and patient identity scanned before tests and procedures: A specimen or procedure cannot be matched to the wrong patient, which breaks the chain to Gate B.",
-     "[Detection][Organization] RFID- or barcode-tagged surgical sponges with an automated count: A sponge left in the patient is detected before the wound is closed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    "Gate A3: a frail or confused patient tries to get up or leave alone": [
+     "[Detection][Organization] Bed- and chair-exit sensors or monitoring cameras that alert staff, and door sensors for residents who may wander: Staff are called as soon as a patient starts to get up or leaves, which breaks the chain to Gate B3. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate A5: a frail patient or resident is served food in a form they cannot swallow safely": [
-     "[Deterrence][Organization] Meal texture ordered in the electronic record from the swallowing assessment and printed on each tray label (IDDSI levels; Japan: the Japanese Society of Dysphagia Rehabilitation's food classification): The kitchen can only serve the ordered texture to that resident, which breaks the chain to Gate B."
+    "Gate B3: the patient falls or wanders off": [
+     "[Defense][Organization] Low beds, floor mats beside beds, handrails and slip-resistant floors: A fall from bed or on the floor causes far less harm, which breaks the chain to Gate C."
     ],
-    "Gate B: a patient is harmed in care (starting threat)": [
-     "[Detection][Organization] Early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
+    "Gate A4: patients, specimens and items are many and alike in surgery or tests": [
+     "[Deterrence][Organization] Barcode labels printed at the bedside for specimens, and patient identity scanned before tests and procedures: A specimen or procedure cannot be matched to the wrong patient, which breaks the chain to Gate B4.",
+     "[Detection][Organization] RFID- or barcode-tagged surgical sponges with an automated count: A sponge left in the patient is detected before the wound is closed, which breaks the chain to Gate B4. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C2: the organization is held liable and loses trust": []
+    "Gate B4: the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery": [],
+    "Gate A5: a frail patient or resident has trouble swallowing": [
+     "[Deterrence][Organization] Meal texture ordered in the electronic record from the swallowing assessment and printed on each tray label (IDDSI levels; Japan: the Japanese Society of Dysphagia Rehabilitation's food classification): The kitchen can only serve the ordered texture to that resident, which breaks the chain to Gate B5."
+    ],
+    "Gate B5: a frail patient or resident is served food in a form they cannot swallow safely": [],
+    "Gate C: a patient is harmed in care (starting threat)": [
+     "[Detection][Organization] Early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate D2: the organization is held liable and loses trust": []
    },
    "worst_case_shields": [
-    "(via Gate C1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid.",
-    "(via Gate D) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
+    "(via Gate D1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid.",
+    "(via Gate E) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
    ],
    "last_checked": "2026-12-16 23:50"
   },
@@ -7038,25 +7168,25 @@ export const KB = {
    ],
    "definition": "Water escapes from pipes or appliances or comes in from above, and the home or premises is damaged or neighbours claim compensation.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "both",
    "entry_routes": [
-    "A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes) → B (water escapes inside the home or building and keeps flowing: starting threat)",
-    "A2: pipes in an unheated or exposed place freeze and burst in cold weather → B",
-    "A3: water leaks in from the flat or unit above, or from the building's shared pipes → C1"
+    "A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes) → C (water escapes inside the home or building and keeps flowing: starting threat)",
+    "A2: cold weather chills pipes in an unheated or exposed place → B2 (pipes in an unheated or exposed place freeze and burst in cold weather) → C",
+    "A3: water leaks in from the flat or unit above, or from the building's shared pipes → D1"
    ],
-   "note": "Multi type. [Subject] An individual (a house, flat or rented home) or an organization (offices, shops, server and plant rooms); keep their shields apart. Leaks from plumbing and appliances inside the building. For floods and heavy rain from outside, use storm_flood; for the water supply stopping, use home_lifeline_outage. STOP Rules: pipes, hoses, fittings and water heaters wear out and fail, and cold weather freezes pipes (cannot be controlled). A1 (a hose, pipe or fitting bursts or leaks) and A2 (pipes freeze and burst) converge on B (water escapes and keeps flowing: starting threat). B → C1 (floors, walls, belongings or equipment are soaked, and mould grows) → D1 (repair costs and losing the use of the home or premises); B → C2 (the water reaches the flat below or a neighbour, and the person or organization is held liable) → D2 (compensation claims). A3 (water from the unit above or shared pipes) goes straight to C1; Gate A3 stays empty, since the person cannot fix someone else's pipes, and its harm is met by insurance. Gates C1 and C2 stay empty, and their chains are broken at Gate B. The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Turning off the washing machine taps after each wash, letting taps drip in a frost and checking under sinks depend on people each time and are not shields; automatic shut-off valves, heating cable with a thermostat, leak detection that closes the main valve and drain trays are. The reply may add that in a Japanese condominium the cause decides whose insurance pays (pipes inside the unit or the building's shared pipes), so the management company should be told at once.",
+   "note": "Multi type. [Subject] An individual (a house, flat or rented home) or an organization (offices, shops, server and plant rooms); keep their shields apart. Leaks from plumbing and appliances inside the building. For floods and heavy rain from outside, use storm_flood; for the water supply stopping, use home_lifeline_outage. STOP Rules: pipes, hoses, fittings and water heaters wear out and fail, and cold weather freezes pipes (cannot be controlled). A1 (a hose, pipe or fitting bursts or leaks) and A2 → B2 (pipes freeze and burst) converge on C (water escapes and keeps flowing: starting threat). C → D1 (floors, walls, belongings or equipment are soaked, and mould grows) → E1 (repair costs and losing the use of the home or premises); C → D2 (the water reaches the flat below or a neighbour, and the person or organization is held liable) → E2 (compensation claims). A3 (water from the unit above or shared pipes) goes straight to D1; Gate A3 stays empty, since the person cannot fix someone else's pipes, and its harm is met by insurance. Gates D1 and D2 stay empty, and their chains are broken at Gate C. The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Turning off the washing machine taps after each wash, letting taps drip in a frost and checking under sinks depend on people each time and are not shields; automatic shut-off valves, heating cable with a thermostat, leak detection that closes the main valve and drain trays are. The reply may add that in a Japanese condominium the cause decides whose insurance pays (pipes inside the unit or the building's shared pipes), so the management company should be told at once. Every A gate is outside anyone's control. A2 (cold weather chills pipes in an unheated or exposed place) → B2.",
    "structure": {
     "stop_rule": "Pipes, hoses, fittings and water heaters wear out and fail, and cold weather freezes pipes (cannot be controlled)",
     "start_threat": "Water escapes inside the home or building and keeps flowing",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C1",
+    "threat_chain": "A1 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C; A3 → D1",
     "gates_without_shields": {
-     "D1": "repair costs and losing the use of the home or premises",
-     "D2": "compensation claims"
+     "E1": "repair costs and losing the use of the home or premises",
+     "E2": "compensation claims"
     },
     "final_gates": [
-     "D1",
-     "D2"
+     "E1",
+     "E2"
     ],
     "stop_rule_by_entry": {
      "A1": "Pipes, hoses, fittings and water heaters that wear out and fail",
@@ -7067,36 +7197,40 @@ export const KB = {
      "Drain tray under the washing machine and water heater, piped to a drain (Japan: the waterproof pan that most flats have under the washing machine)": [
       "A1"
      ]
+    },
+    "starting_point_words": {
+     "A2": "pipes in an unheated or exposed place freeze and burst in cold weather"
     }
    },
    "key_shields": {
     "Gate A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes)": [
-     "[Deterrence][Individual] Automatic shut-off valve for the washing machine (e.g. Watts IntelliFlow, which lets water into the hoses only while the machine is running and closes the supply when its floor sensor gets wet; FloodStop): a burst hose cannot keep pouring water, which breaks the chain to Gate B. Limit: it protects only the appliance it is fitted to.",
-     "[Deterrence][Individual] Leak detector with automatic shut-off for the water heater (e.g. LeakSmart or FloodStop water heater kits): the heater's water supply is closed within seconds of a leak, which breaks the chain to Gate B. Limit: it covers the heater only."
+     "[Deterrence][Individual] Automatic shut-off valve for the washing machine (e.g. Watts IntelliFlow, which lets water into the hoses only while the machine is running and closes the supply when its floor sensor gets wet; FloodStop): a burst hose cannot keep pouring water, which breaks the chain to Gate C. Limit: it protects only the appliance it is fitted to.",
+     "[Deterrence][Individual] Leak detector with automatic shut-off for the water heater (e.g. LeakSmart or FloodStop water heater kits): the heater's water supply is closed within seconds of a leak, which breaks the chain to Gate C. Limit: it covers the heater only."
     ],
-    "Gate A2: pipes in an unheated or exposed place freeze and burst in cold weather": [
-     "[Deterrence][Both] Self-regulating pipe heating cable with a thermostat on exposed or unheated pipes (UL-listed or CSA-listed cable, e.g. nVent Raychem Frostex): the cable heats the pipe by itself as the temperature falls, so water in it does not freeze, which breaks the chain to Gate B. Limit: it needs power, so a power cut during a hard frost can still let pipes freeze.",
-     "[Detection][Individual] Smart thermostat or temperature sensors with low-temperature alerts in cold rooms where pipes run (e.g. ecobee or Nest with room sensors): a room falling toward freezing is reported to the phone before pipes burst, which breaks the chain to Gate B. Limit: needs power and internet. The final decision and action rest with whoever receives the alert."
+    "Gate A2: cold weather chills pipes in an unheated or exposed place": [
+     "[Deterrence][Both] Self-regulating pipe heating cable with a thermostat on exposed or unheated pipes (UL-listed or CSA-listed cable, e.g. nVent Raychem Frostex): the cable heats the pipe by itself as the temperature falls, so water in it does not freeze, which breaks the chain to Gate B2. Limit: it needs power, so a power cut during a hard frost can still let pipes freeze.",
+     "[Detection][Individual] Smart thermostat or temperature sensors with low-temperature alerts in cold rooms where pipes run (e.g. ecobee or Nest with room sensors): a room falling toward freezing is reported to the phone before pipes burst, which breaks the chain to Gate B2. Limit: needs power and internet. The final decision and action rest with whoever receives the alert."
     ],
+    "Gate B2: pipes in an unheated or exposed place freeze and burst in cold weather": [],
     "Gate A3: water leaks in from the flat or unit above, or from the building's shared pipes": [
-     "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the supply can be closed before the rooms are soaked, which breaks the chain to Gate C1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Organization] Leak detection cables above ceilings and along shared pipes, linked to the building management system and to valves that close that line: Water coming from above is found and cut off before it reaches floors and equipment, which breaks the chain to Gate C1. Limit: covers only where the cables are laid.",
-     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates C1 and C2. Limit: covers only where the cables are laid."
+     "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the supply can be closed before the rooms are soaked, which breaks the chain to Gate D1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Leak detection cables above ceilings and along shared pipes, linked to the building management system and to valves that close that line: Water coming from above is found and cut off before it reaches floors and equipment, which breaks the chain to Gate D1. Limit: covers only where the cables are laid.",
+     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates D1 and D2. Limit: covers only where the cables are laid."
     ],
-    "Gate B: water escapes inside the home or building and keeps flowing (starting threat)": [
-     "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Plus): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gates C1 and C2. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized.",
-     "[Defense][Individual] Drain tray under the washing machine and water heater, piped to a drain (Japan: the waterproof pan that most flats have under the washing machine): water from a leak is caught and drained instead of spreading across the floor, which breaks the chain to Gate C2. Limit: it holds only small or slow leaks; a burst hose can overflow it.",
-     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates C1 and C2. Limit: covers only where the cables are laid.",
-     "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the supply can be closed before the rooms are soaked, which breaks the chain to Gate C1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert."
+    "Gate C: water escapes inside the home or building and keeps flowing (starting threat)": [
+     "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Plus): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gates D1 and D2. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized.",
+     "[Defense][Individual] Drain tray under the washing machine and water heater, piped to a drain (Japan: the waterproof pan that most flats have under the washing machine): water from a leak is caught and drained instead of spreading across the floor, which breaks the chain to Gate D2. Limit: it holds only small or slow leaks; a burst hose can overflow it.",
+     "[Defense][Organization] Leak detection cables under raised floors and around equipment in server and plant rooms, linked to the building management system and to valves that close the water to that zone: a leak near equipment is found and stopped at once, which breaks the chain to Gates D1 and D2. Limit: covers only where the cables are laid.",
+     "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the supply can be closed before the rooms are soaked, which breaks the chain to Gate D1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C1: floors, walls, ceilings, belongings or equipment are soaked, and mould grows": [],
-    "Gate C2: the water reaches the flat below or a neighbour, and the person or organization is held liable": []
+    "Gate D1: floors, walls, ceilings, belongings or equipment are soaked, and mould grows": [],
+    "Gate D2: the water reaches the flat below or a neighbour, and the person or organization is held liable": []
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Individual] Home or contents insurance that covers sudden leaks (Japan: fire insurance with water damage cover, 水濡れ; US and UK: homeowners or buildings and contents policies cover sudden escape of water, not long, slow leaks or floods from outside): repair and replacement costs are paid within the policy.",
-    "(via Gate D2) [Recovery][Individual] Personal liability insurance (Japan: 個人賠償責任保険, often added to fire or car insurance, and the condominium association's policy with a personal liability rider; US: the liability part of a homeowners or renters policy): damage to the flat below or a neighbour is paid by the insurer.",
-    "(via Gate D1) [Recovery][Organization] Commercial property insurance with escape-of-water cover and business interruption cover: repairs and income lost while the premises cannot be used are paid within the policy.",
-    "(via Gate D2) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance): damage to neighbouring units or tenants is paid by the insurer."
+    "(via Gate E1) [Recovery][Individual] Home or contents insurance that covers sudden leaks (Japan: fire insurance with water damage cover, 水濡れ; US and UK: homeowners or buildings and contents policies cover sudden escape of water, not long, slow leaks or floods from outside): repair and replacement costs are paid within the policy.",
+    "(via Gate E2) [Recovery][Individual] Personal liability insurance (Japan: 個人賠償責任保険, often added to fire or car insurance, and the condominium association's policy with a personal liability rider; US: the liability part of a homeowners or renters policy): damage to the flat below or a neighbour is paid by the insurer.",
+    "(via Gate E1) [Recovery][Organization] Commercial property insurance with escape-of-water cover and business interruption cover: repairs and income lost while the premises cannot be used are paid within the policy.",
+    "(via Gate E2) [Recovery][Organization] Public liability insurance (Japan: facility liability insurance): damage to neighbouring units or tenants is paid by the insurer."
    ],
    "last_checked": "2026-12-16 23:50"
   },
@@ -7924,11 +8058,11 @@ export const KB = {
    "max_depth": "C",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: fireworks, thunder or another sudden loud noise panics the pet and it bolts → B (the pet is lost or taken, and the owner does not know where it is: starting threat)",
-    "A2: the pet slips out through a door, gate or window → B",
-    "A3: a thief takes the pet from the garden, a car or outside a shop → B"
+    "A1: fireworks, thunder or another sudden loud noise panics the pet → B (the pet is lost or taken, and the owner does not know where it is: starting threat)",
+    "A2: the pet tries to get out through a door, gate or window → B",
+    "A3: a thief looks for a pet in a garden, a car or outside a shop → B"
    ],
-   "note": "Multi type. [Subject] An individual or family with a pet dog or cat. For livestock or poultry disease, use animal_disease; a pet's own illness or treatment is not covered. STOP Rule: sudden loud noises that panic pets, a pet's own urge to roam, and thieves who take pets (cannot be controlled). Never use 'a careless owner' as the STOP Rule. A1 (a sudden noise panics the pet), A2 (it slips out through a door, gate or window) and A3 (a thief takes it) converge on B (the pet is lost or taken, and the owner does not know where it is: starting threat) → C1 (the pet is never found or returned: final threat); B → C2 (the pet is hit by a car or injured while loose: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Gate A3 stays empty: nothing the owner sets up stops a determined thief, and a tracker helps only after the pet is gone (it is written at B). Gate B has no shield for C2. Keeping the pet indoors during fireworks and holding the lead firmly depend on people and are not shields. Draw A1 for fireworks or storms, A2 for a door, gate or window, A3 for theft; A1 and A2 if the worry names no cause.",
+   "note": "Multi type. [Subject] An individual or family with a pet dog or cat. For livestock or poultry disease, use animal_disease; a pet's own illness or treatment is not covered. STOP Rule: sudden loud noises that panic pets, a pet's own urge to roam, and thieves who take pets (cannot be controlled). Never use 'a careless owner' as the STOP Rule. A1 (fireworks, thunder or another sudden loud noise panics the pet), A2 (the pet tries to get out through a door, gate or window) and A3 (a thief looks for a pet in a garden, a car or outside a shop) converge on B (the pet is lost or taken, and the owner does not know where it is: starting threat) → C1 (the pet is never found or returned: final threat); B → C2 (the pet is hit by a car or injured while loose: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Gate A3 stays empty: nothing the owner sets up stops a determined thief, and a tracker helps only after the pet is gone (it is written at B). Gate B has no shield for C2. Keeping the pet indoors during fireworks and holding the lead firmly depend on people and are not shields. Draw A1 for fireworks or storms, A2 for a door, gate or window, A3 for theft; A1 and A2 if the worry names no cause.",
    "structure": {
     "stop_rule": "Sudden loud noises that panic pets, a pet's own urge to roam, and thieves who take pets (cannot be controlled)",
     "start_threat": "The pet is lost or taken, and the owner does not know where it is",
@@ -7950,16 +8084,21 @@ export const KB = {
      "A1",
      "A2"
     ],
-    "if_happening_now": "Search nearby at once, call local vets, animal shelters and the council or city animal service, and report the pet as lost to the microchip database. If it was stolen, report it to the police."
+    "if_happening_now": "Search nearby at once, call local vets, animal shelters and the council or city animal service, and report the pet as lost to the microchip database. If it was stolen, report it to the police.",
+    "starting_point_words": {
+     "A1": "fireworks, thunder or another sudden loud noise panics the pet and it bolts",
+     "A2": "the pet slips out through a door, gate or window",
+     "A3": "a thief takes the pet from the garden, a car or outside a shop"
+    }
    },
    "key_shields": {
-    "Gate A1: fireworks, thunder or another sudden loud noise panics the pet and it bolts": [
+    "Gate A1: fireworks, thunder or another sudden loud noise panics the pet": [
      "[Defense][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): a frightened pet cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
     ],
-    "Gate A2: the pet slips out through a door, gate or window": [
+    "Gate A2: the pet tries to get out through a door, gate or window": [
      "[Defense][Individual] Cat-proof screens or netting fitted to windows and balconies: the pet cannot get out through an open window or over a balcony, which breaks the chain to Gate B."
     ],
-    "Gate A3: a thief takes the pet from the garden, a car or outside a shop": [],
+    "Gate A3: a thief looks for a pet in a garden, a car or outside a shop": [],
     "Gate B: the pet is lost or taken, and the owner does not know where it is (starting threat)": [
      "[Recovery][Individual] A microchip registered with up-to-date contact details on a database (required for dogs and, since 10 June 2024, cats in England; in Japan, required for dogs and cats sold by breeders and pet shops since June 2022): a vet, shelter or warden who finds the pet scans it and contacts the owner, which breaks the chain to Gate C1.",
      "[Detection][Individual] A GPS tracker on the collar with a virtual fence (e.g. Tractive, which sends an escape alert when the pet leaves the safe zone and shows its live location): the owner learns at once that the pet has left and can see where it is, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."

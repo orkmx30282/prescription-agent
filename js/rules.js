@@ -418,13 +418,28 @@ export class PrescriptionRules {
   }
 
   /**
-   * The starting points of a registered worry that can happen to one audience.
+   * The starting points of a registered worry that can happen to one audience, in the words an agent
+   * and a visitor choose by. A first gate may name only what nobody can control ("someone's
+   * attention lapses"); structure.starting_point_words then keeps the words that tell the starting
+   * points apart ("a pan of oil overheats").
    *
    * :param id: The category ID.
    * :param audience: "individual" or "organization".
    * :return: A list of {id, words}, such as {id: "A1", words: "a caller poses as a bank"}.
    */
   static startingPoints(id, audience) {
+    const chosenBy = KB.categories[id]?.structure?.starting_point_words || {};
+    return PrescriptionRules.firstGates(id, audience).map((point) => ({ id: point.id, words: chosenBy[point.id] || point.words }));
+  }
+
+  /**
+   * The first gates of a registered worry, in the words the prescription shows.
+   *
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :return: A list of {id, words}.
+   */
+  static firstGates(id, audience) {
     const data = KB.categories[id];
     const chain = data ? PrescriptionRules.chainLinks(id) : null;
     const routes = new Map((data?.entry_routes || []).map((route) => {
@@ -600,12 +615,19 @@ export class PrescriptionRules {
     if (special.length && special.every(Boolean)) {
       return special.join("; or ");
     }
+    // Where the first gate names only what nobody can control (A2 → B2 → C), the situation is still
+    // the threat after the visitor's own words for the starting point.
+    const beyond = (gate) => {
+      const short = gate.id.slice(5);
+      const own = structure.starting_point_words?.[short] && map.threats.find((item) => item.id === `Gate B${short.slice(1)}` && gate.next_threats.includes(item.id));
+      return own ? own.next_threats : gate.next_threats;
+    };
     const marked = [...String(structure.threat_chain).matchAll(/([A-Z][0-9]*)\s*\(starting threat\)/g)].map((found) => `Gate ${found[1]}`);
     const drawn = marked.filter((gate) => map.threats.some((item) => item.id === gate));
-    if (!marked.length || special.some(Boolean) || (drawn.length === marked.length && entries.every((gate) => gate.next_threats.some((id) => drawn.includes(id))))) {
+    if (!marked.length || special.some(Boolean) || (drawn.length === marked.length && entries.every((gate) => beyond(gate).some((id) => drawn.includes(id))))) {
       return usual;
     }
-    const first = [...new Set(entries.flatMap((gate) => gate.next_threats))];
+    const first = [...new Set(entries.flatMap(beyond))];
     const words = first.map((id) => map.threats.find((gate) => gate.id === id)?.description).filter(Boolean).map((text) => text.replace(/\s*\((?:starting|final) threat\)\s*$/i, ""));
     const text = words.join("; or ");
     return text ? text.charAt(0).toUpperCase() + text.slice(1) : usual;
@@ -624,7 +646,7 @@ export class PrescriptionRules {
   static route(id, audience, entries) {
     const chain = PrescriptionRules.chainLinks(id);
     const limits = KB.categories[id].structure.gates_only_for || {};
-    const points = new Map(PrescriptionRules.startingPoints(id, audience).map((point) => [`Gate ${point.id}`, point.words]));
+    const points = new Map(PrescriptionRules.firstGates(id, audience).map((point) => [`Gate ${point.id}`, point.words]));
     const words = (gate) => points.get(gate) || PrescriptionRules.gateWords(id, gate, audience);
     const open = (gate) => words(gate) && (!limits[gate.slice(5)] || limits[gate.slice(5)].some((entry) => entries.includes(`Gate ${entry}`)));
     const found = new Map();
