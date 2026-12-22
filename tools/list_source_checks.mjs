@@ -137,10 +137,12 @@ export function buildChecks(categories, earlier) {
     if (typeof data.note === "string") targets.push({ category: id, place: "Note", line: data.note });
   }
   const listed = targets.map((t) => ({ ...t, kinds: kindsOf(t.line), text: stripVia(t.line) })).filter((t) => t.kinds);
-  const exact = new Map(earlier.map((r) => [`${r.category}\u0000${stripVia(r.text_checked)}`, r]));
+  // A gate's letter is not a fact to check: a shield that only moved with its chain keeps its result.
+  const plain = (text) => stripVia(text).replace(/\b(Gates?) [A-Z]\d*(?:(?:, | and | or )[A-Z]\d*\b)*/g, "Gate");
+  const exact = new Map(earlier.map((r) => [`${r.category}\u0000${plain(r.text_checked)}`, r]));
   const used = new Set();
   const rows = listed.map((t) => {
-    const before = exact.get(`${t.category}\u0000${t.text}`);
+    const before = exact.get(`${t.category}\u0000${plain(t.text)}`);
     if (before) used.add(before);
     return { category: t.category, place: t.place, kinds: t.kinds, text_checked: t.text,
       result: before ? before.result : "not checked", evidence: before?.evidence || "",

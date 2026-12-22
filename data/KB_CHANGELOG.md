@@ -2,6 +2,16 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-22 (first gates: only what nobody can control; tsunami and earthquake insurance)
+
+- Why: the page says of every first gate that it is outside the person's control. In 17 worries some first gates were threats a shield can prevent, or repeated the threat after them. The author approved the chains.
+- Fifteen worries changed. 30 starting points got a new first gate, and the old one moved one level down (A2 → B2 → C), with the shields that prevent it; the gates after it moved one letter. 23 first gates now name only the part nobody can control. 20 starting points stay as they were, among them all of service_outage and building_equipment.
+- structure.starting_point_words keeps the earlier words of the changed starting points: the agent and the visitor still choose by them, so the choice of starting points is the same as before. js/rules.js reads it (startingPoints, firstGates, startingSituation).
+- child_social_media: the starting threat is now "uses social media or AI chatbots for hours and late at night".
+- mega_earthquake: earthquake insurance is shown for the shaking (A1) only; new insurance for tsunami damage (A2), because earthquake insurance in the US does not cover a tsunami.
+- earthquake_shaking, earthquake_collapse, mega_earthquake: earthquake insurance also names Japan. earthquake_fire: Japan's fire insurance does not pay for a fire caused by an earthquake.
+- No shield was dropped; one was added. tools/list_source_checks.mjs no longer asks for a new source check when only a gate's letter changed.
+
 ## 2026-12-22 (from the author's field tests of the earthquake worries: missing harms, and shields at the threats they prevent)
 
 - Why: the author tried six earthquake worries on the live site. The first gates were right, but some chains left out the harm people fear most, and some shields stood at a threat they do not prevent. The author approved every change below.
