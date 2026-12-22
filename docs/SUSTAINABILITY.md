@@ -17,8 +17,8 @@ watching. Asking the author to be more careful is not a shield.
 
 | Who | Role |
 |---|---|
-| The author | **Field tests**: tries real worries on the live site and runs the real-model tests on his computer (`tools/run_kb_tests.mjs`, results in `C:\work\pa\tools\out`). **Outside reviews**: from time to time asks other AI systems to check the quality of the site and the knowledge base, and passes their findings to Claude. **Decisions**: what the rules do not settle (the shape of a chain or its worst case, new rules and definitions) and publishing; changes within the rules are reported to him after they are merged. |
-| Claude (in a working session) | Makes the changes, runs the tools, sorts outside reviews and field-test results, makes the changes the rules settle and reports them afterwards, asks the author once per batch about the rest, and keeps `docs/HANDOVER.md` current. |
+| The author | **Field tests**: tries real worries on the live site and runs the real-model tests on his computer (`tools/run_kb_tests.mjs`, results in `C:\work\pa\tools\out`). **Outside reviews**: from time to time asks other AI systems to check the quality of the site and the knowledge base, and passes their findings to Claude. **Approval**: approves every change before it is merged or published. |
+| Claude (in a working session) | Prepares the changes, runs the tools, sorts outside reviews and field-test results, puts all proposed changes to the author for approval in one batch, merges only what he has approved, and keeps `docs/HANDOVER.md` current. |
 | Machines | Checks on every pull request, the note on old knowledge, and (after the deadline) deploys and monthly real-model tests. |
 
 ### Outside reviews
@@ -30,8 +30,8 @@ A finding from another AI is a suggestion, not a fact. Claude sorts each one int
    careful, or one that leaves the gate's threat possible even when it works), or it cannot be
    confirmed with an official source; say why.
 3. **Proposed**: worth changing; Claude checks it against official sources and the knowledge base.
-   If the rules settle it, Claude makes the change and reports it afterwards; if not, Claude puts it
-   to the author with the others in one batch.
+   Claude prepares the correction and puts it to the author for approval, with the others in one
+   batch, whether or not the rules settle it.
 
 Each review is logged in `docs/EXTERNAL_REVIEWS.md` (date, which AI, what was asked, how many
 findings fell into each group, and what changed), so the same suggestion is not judged twice.
@@ -71,16 +71,22 @@ findings fell into each group, and what changed), so the same suggestion is not 
 - **A size limit**: after the deadline, no new categories are added unless one replaces another
   or covers a gap found in real cases. Every new category and shield adds to what must be checked,
   so growth without a limit cannot be kept up. *After the deadline.*
-- **Only meaning comes to the author**: the machine checks structure and source dates; the author
-  sees only changes to a shield's words, a gate's words or a definition, because only a person can
-  judge whether a shield keeps its gate's threat from happening. Pull requests say in their first
-  line whether they change meaning. *Before the deadline.*
-- **Reports after the fact, not questions before**: a change whose answer follows from the
-  existing rules (the shield rules, the definitions, mechanisms not vigilance) is made by Claude,
-  merged once the checks pass, and reported to the author in one summary with the new zip. Claude
-  asks first only about what the rules do not settle: the shape of a chain or its worst case, a new
-  rule or definition, and publishing. The author's own deploy to Netlify is where he sees each
-  change, and a field test that finds a problem gets the change undone. *In place since 2026-12-20.*
+- **The author approves every change before it is merged or published**
+
+  Human approval of all changes
+
+  Every proposed change to the knowledge base, the website, the repository or the Devpost page
+  requires the author's approval before it is merged or published, whether the change follows an
+  established rule or involves a judgment not determined by the rules.
+
+  AI agents may identify problems, prepare corrections, run automated tests and propose changes.
+  However, they must not merge or publish changes without the author's prior approval.
+
+  This applies equally to straightforward corrections, such as removing duplicate shields, and
+  substantive changes, such as modifying threat chains, worst cases or category definitions.
+
+  The machine checks structure and source dates; the author judges meaning. *In place since
+  2026-12-21.*
 
 ### 3. No harm when upkeep stops
 
