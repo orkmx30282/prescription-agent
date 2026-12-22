@@ -2,6 +2,18 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-22 (from the author's field tests of the earthquake worries: missing harms, and shields at the threats they prevent)
+
+- Why: the author tried six earthquake worries on the live site. The first gates were right, but some chains left out the harm people fear most, and some shields stood at a threat they do not prevent. The author approved every change below.
+- mega_earthquake: new final Gate C3 (people who have not escaped are caught by the tsunami and are killed or injured), after B5; the official emergency alerts moved there from Gate C. New final Gate C4 (people are killed or injured when the home is damaged or furniture falls), after B1 and B2; the phone earthquake early warning moved there from Gate C. "If it is happening now" added for the tsunami.
+- earthquake_shaking: Gate C (people inside are killed or injured by falling furniture, objects and debris) is now a final threat; the link C → D is gone, and D follows B3.
+- home_lifeline_outage: new final Gate C3 (people are poisoned by carbon monoxide from a generator, heater or stove used during the power cut), after B1; the carbon monoxide alarm moved there from Gate C1.
+- earthquake_collapse: interconnected smoke alarms removed from Gate E: people who are trapped cannot leave when the alarm sounds. Gate E stays empty.
+- earthquake_shaking: the seismic gas shutoff valve removed from Gate D: it prevents fire, which this chain does not have. It stays in earthquake_fire, earthquake_collapse and mega_earthquake.
+- earthquake_shaking and mega_earthquake: registering medical devices with the power company is now a worst-case Recovery, in the words of home_lifeline_outage. In mega_earthquake it is shown for the shaking (A1) only.
+- business_disaster: parametric insurance moved from Gate D (customers and contracts are lost) to Gate E (bankruptcy or closure).
+- The definitions of mega_earthquake, earthquake_shaking and home_lifeline_outage name the added harms.
+
 ## 2026-12-21 (the four earthquake worries: the STOP Rule covers the first dominoes, and shields stand at the threats they prevent)
 
 - Why: the page says of every first gate that it is outside the person's control. For the earthquake worries the first gates were things a household can prevent (the building is damaged, furniture falls, gas ignites), and their shields were shown one gate too late. The author set the scope: the earthquake and the hard shaking cannot be controlled; from the home on, the threats can. The author approved the new chains.

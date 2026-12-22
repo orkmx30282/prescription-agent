@@ -2020,23 +2020,25 @@ export const KB = {
     "earthquake preparedness",
     "utilities down after a quake"
    ],
-   "definition": "A strong earthquake shakes the home, things fall and utilities stop, and life after the quake is threatened or the home cannot be lived in.",
+   "definition": "A strong earthquake shakes the home, things fall and utilities stop, and people are killed or injured, life after the quake is threatened or the home cannot be lived in.",
    "stop_rule_type": "single",
    "max_depth": "D",
-   "note": "Single type. Ground shaking is the only starting point: the earthquake and Gate A (the ground shakes hard) cannot be controlled, so Gate A has no shields. From the home on, the gates can be shielded: A → B1 (buildings are damaged) / B2 (furniture and objects fall) / B3 (utilities stop). B1, B2 → C (people inside are hurt) → D. B3 → D (life after the quake is threatened: final threat). B1 → D2 (the damaged home cannot be lived in and the household cannot afford to repair it: final threat). State '(via Gate D)' or '(via Gate D2)'; insurance and public assistance belong to D2.",
+   "note": "Single type. Ground shaking is the only starting point: the earthquake and Gate A (the ground shakes hard) cannot be controlled, so Gate A has no shields. From the home on, the gates can be shielded: A → B1 (buildings are damaged) / B2 (furniture and objects fall) / B3 (utilities stop). B1, B2 → C (people inside are killed or injured: final threat). B3 → D (life after the quake is threatened: final threat). B1 → D2 (the damaged home cannot be lived in and the household cannot afford to repair it: final threat). State '(via Gate C)', '(via Gate D)' or '(via Gate D2)'; insurance and public assistance belong to D2.",
    "structure": {
     "stop_rule": "Earthquake ground shaking occurs (cannot be controlled)",
     "start_threat": "A strong earthquake causes widespread damage, falling objects and utility outages",
-    "vulnerability_chain": "STOP Rule → Gate A (the ground shakes hard) → Gate B1 (building damage) / Gate B2 (falling furniture and objects) → Gate C; Gate A → Gate B3 (utilities stop) → Gate D; Gate B1 → Gate D2 (the home cannot be lived in)",
-    "threat_chain": "A → B1 / B2 / B3; B1 / B2 → C → D; B3 → D; B1 → D2",
+    "vulnerability_chain": "STOP Rule → Gate A (the ground shakes hard) → Gate B1 (building damage) / Gate B2 (falling furniture and objects) → Gate C (people are killed or injured); Gate A → Gate B3 (utilities stop) → Gate D; Gate B1 → Gate D2 (the home cannot be lived in)",
+    "threat_chain": "A → B1 / B2 / B3; B1 / B2 → C; B3 → D; B1 → D2",
     "gates_without_shields": {
      "D2": "the damaged home cannot be lived in and the household cannot afford to repair it"
     },
     "final_gates": [
+     "C",
      "D",
      "D2"
     ],
     "always_draw": [
+     "C",
      "D2"
     ]
    },
@@ -2052,14 +2054,13 @@ export const KB = {
     ],
     "Gate B2: furniture and objects fall": [],
     "Gate B3: power, water and gas stop": [
-     "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically when strong shaking is detected, which prevents leaks and fire and breaks the chain to Gate D.",
-     "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate D.",
-     "[Deterrence][Individual] Registering medical devices with your utility (e.g. US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate D. Limit: priority support is not a guarantee that power stays on."
+     "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate D."
     ],
-    "Gate C: people inside are hurt by debris": [],
+    "Gate C: people inside are killed or injured by falling furniture, objects and debris": [],
     "Gate D: life after the quake is threatened (shelters, outages, disaster-related deaths)": []
    },
    "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
     "(via Gate D2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Repairs and living costs are paid for within the policy.",
     "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
@@ -2110,9 +2111,7 @@ export const KB = {
      "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold the fire back, which breaks the chain to Gate D1.",
      "[Detection][Individual] Personal safety alarm or phone with emergency SOS and location sharing: Your location can be sent to rescuers, which helps them find you and breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate D1: fire spreads to the trapped people": [
-     "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
-    ],
+    "Gate D1: fire spreads to the trapped people": [],
     "Gate D2: rescue is delayed beyond survival time": []
    },
    "worst_case_shields": [
@@ -2188,25 +2187,37 @@ export const KB = {
     "afraid of earthquakes",
     "prepare for an earthquake"
    ],
-   "definition": "A very large earthquake brings shaking, a tsunami and fires at once, and survivors' lives are threatened or homes are lost.",
+   "definition": "A very large earthquake brings shaking, a tsunami and fires at once, and people are caught by the tsunami, survivors' lives are threatened or homes are lost.",
    "stop_rule_type": "single",
    "max_depth": "C",
-   "note": "Single type. A very large earthquake is the only starting point. The earthquake and its two first gates, A1 (the ground shakes hard) and A2 (a tsunami reaches the coast), cannot be controlled, so they have no shields. A1 → B1 (the home is damaged) / B2 (furniture falls on people) / B3 (utilities stop) / B4 (fires break out and spread to the home); A2 → B5 (the tsunami reaches the home). All converge on C (disaster-related deaths and the collapse of daily life: final threat); B1, B4, B5 → C2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate C)' or '(via Gate C2)'; insurance and public assistance belong to C2. Covers Cascadia, the San Andreas and other major quakes. Combines the main shields of earthquake_shaking, natural_disaster and earthquake_fire.",
+   "note": "Single type. A very large earthquake is the only starting point. The earthquake and its two first gates, A1 (the ground shakes hard) and A2 (a tsunami reaches the coast), cannot be controlled, so they have no shields. A1 → B1 (the home is damaged) / B2 (furniture falls on people) / B3 (utilities stop) / B4 (fires break out and spread to the home); A2 → B5 (the tsunami reaches the home). All converge on C (disaster-related deaths and the collapse of daily life: final threat); B5 → C3 (people who have not escaped are caught by the tsunami and killed or injured: final threat); B1, B2 → C4 (people are killed or injured when the home is damaged or furniture falls: final threat); B1, B4, B5 → C2 (the household loses its home and cannot afford to rebuild: final threat). State '(via Gate C)', '(via Gate C2)', '(via Gate C3)' or '(via Gate C4)'; insurance and public assistance belong to C2. Covers Cascadia, the San Andreas and other major quakes. Combines the main shields of earthquake_shaking, natural_disaster and earthquake_fire.",
    "structure": {
     "stop_rule": "A very large earthquake occurs (cannot be controlled)",
     "start_threat": "A very large earthquake causes strong shaking, a tsunami and fires at the same time",
-    "vulnerability_chain": "STOP Rule → Gate A1 (the ground shakes hard) → Gate B1 (home damaged) / B2 (furniture falls) / B3 (utilities stop) / B4 (fire); Gate A2 (tsunami at the coast) → Gate B5 (tsunami reaches the home); Gates B1 to B5 → Gate C (life after the quake is threatened); Gates B1, B4 and B5 → Gate C2 (the home is lost)",
-    "threat_chain": "A1 → B1 / B2 / B3 / B4; A2 → B5; B1 / B2 / B3 / B4 / B5 → C; B1 / B4 / B5 → C2",
+    "vulnerability_chain": "STOP Rule → Gate A1 (the ground shakes hard) → Gate B1 (home damaged) / B2 (furniture falls) / B3 (utilities stop) / B4 (fire); Gate A2 (tsunami at the coast) → Gate B5 (tsunami reaches the home); Gates B1 to B5 → Gate C (life after the quake is threatened); Gate B5 → Gate C3 (people are caught by the tsunami); Gates B1 and B2 → Gate C4 (people are killed or injured by the shaking); Gates B1, B4 and B5 → Gate C2 (the home is lost)",
+    "threat_chain": "A1 → B1 / B2 / B3 / B4; A2 → B5; B1 / B2 / B3 / B4 / B5 → C; B1 / B4 / B5 → C2; B5 → C3; B1 / B2 → C4",
     "gates_without_shields": {
-     "C2": "the household loses its home and cannot afford to rebuild"
+     "C2": "the household loses its home and cannot afford to rebuild",
+     "C3": "people who have not escaped are caught by the tsunami and are killed or injured",
+     "C4": "people are killed or injured when the home is damaged or furniture falls"
     },
     "final_gates": [
      "C",
-     "C2"
+     "C2",
+     "C3",
+     "C4"
     ],
     "always_draw": [
-     "C2"
-    ]
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "if_happening_now": "When a tsunami warning comes, or after strong or long shaking near the coast, go to high ground or a tsunami evacuation building at once and stay there until the all-clear. Do not wait for a warning after strong shaking, and do not go back for belongings.",
+    "only_for": {
+     "Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users)": [
+      "A1"
+     ]
+    }
    },
    "key_shields": {
     "Gate A1: the ground shakes hard over a wide area": [
@@ -2220,20 +2231,20 @@ export const KB = {
      "[Deterrence][Individual] Choosing a home outside the tsunami hazard zone or on high ground: The water does not reach the home, which breaks the chain to Gate B5."
     ],
     "Gate B1: shaking damages the home": [
-     "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Earthquake early warning on your phone (US West Coast: ShakeAlert through the MyShake app and Android Earthquake Alerts): An alert can arrive seconds before strong shaking so you can drop, cover and hold on, which breaks the chain to Gate C4. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B2: furniture and heavy items fall on people": [],
     "Gate B3: power, water and gas stop": [
-     "[Deterrence][Individual] Backup power and stored water: Electricity and water are available for days during outages, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Registering medical devices with your utility (US medical baseline programs; UK Priority Services Register): Households with medical equipment are prioritized for support during outages, which breaks the chain to Gate C. Limit: priority support is not a guarantee that power stays on."
+     "[Deterrence][Individual] Backup power and stored water: Electricity and water are available for days during outages, which breaks the chain to Gate C."
     ],
     "Gate B4: fires break out and spread to the home": [],
     "Gate B5: the tsunami reaches the home": [
-     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your address arrive automatically by phone, text or radio without having to look for them, which gives time to evacuate before the water arrives and breaks the chain to Gate C3. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: survivors' lives and health are threatened (disaster-related deaths)": []
    },
    "worst_case_shields": [
+    "(via Gate C) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts and gives priority help, though power cannot always be restored at once.",
     "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake): Rebuilding and living costs are paid for within the policy.",
     "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
@@ -4090,10 +4101,11 @@ export const KB = {
      "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
     "Gate C2: operations stop": [
-     "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D.",
-     "[Recovery][Organization] Parametric insurance that pays a fixed sum as soon as a measured index is passed, with no loss adjustment (Japan: Swiss Re's earthquake business continuity expense insurance, paid by seismic intensity; Munich Re One Quake): cash arrives within days to pay wages, rent and suppliers while operations are stopped, which breaks the chain to Gate D. Limit: the payout is set in advance and may be more or less than the actual loss."
+     "[Recovery][Organization] Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance): The organization is not penalized for a disaster delay, and repairs start at once rather than waiting in line, which breaks the chain to Gate D."
     ],
-    "Gate D: customers and contracts are lost to competitors": []
+    "Gate D: customers and contracts are lost to competitors": [
+     "[Recovery][Organization] Parametric insurance that pays a fixed sum as soon as a measured index is passed, with no loss adjustment (Japan: Swiss Re's earthquake business continuity expense insurance, paid by seismic intensity; Munich Re One Quake): cash arrives within days to pay wages, rent and suppliers while operations are stopped, so the organization does not run out of cash, which breaks the chain to Gate E. Limit: the payout is set in advance and may be more or less than the actual loss."
+    ]
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Employer's liability and workers' compensation insurance (Japan: workers' accident compensation insurance plus voluntary employer's liability cover; US: workers' compensation; UK: employers' liability insurance): Treatment and compensation for staff hurt at work are paid.",
@@ -6526,7 +6538,7 @@ export const KB = {
     "my home medical device needs power",
     "heat or cold during a blackout"
    ],
-   "definition": "A home loses power or water for hours or days, and heating, cooling, medical devices or hygiene fail and health is put at risk.",
+   "definition": "A home loses power or water for hours or days, and heating, cooling, medical devices or hygiene fail, or generator or heater fumes build up, and health is put at risk.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "individual",
@@ -6534,18 +6546,20 @@ export const KB = {
     "A1: the power supply to the home stops (a grid failure, a storm, an earthquake or an accident at a substation) → B1 (the home is without power for hours or days: starting threat)",
     "A2: the water supply to the home stops (a broken main, a power cut at a pumping station or a disaster) → B2 (the home is without running water)"
    ],
-   "note": "Multi type. [Subject] An individual household. For an organization, use business_disaster; for damage to the home itself in an earthquake or storm, use earthquake_shaking, storm_wind or storm_flood (this category covers the outage, whatever its cause). STOP Rule: failures of the power grid and the water supply, from disasters, accidents and equipment faults (cannot be controlled). A1 (the power supply stops) → B1 (the home is without power for hours or days: starting threat) → C1 (heating, cooling, medical devices or the fridge stop, and health is put at risk). A2 (the water supply stops) → B2 (the home is without running water) → C2 (no water for drinking, cooking or the toilet, and health and hygiene suffer). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Draw A1 for power, A2 for water, and both when a power cut stops the water. Stockpiles that someone must remember to rotate, and 'charge your phone' or 'fill the bath', depend on people and are not shields; equipment that switches over or refills itself is.",
+   "note": "Multi type. [Subject] An individual household. For an organization, use business_disaster; for damage to the home itself in an earthquake or storm, use earthquake_shaking, storm_wind or storm_flood (this category covers the outage, whatever its cause). STOP Rule: failures of the power grid and the water supply, from disasters, accidents and equipment faults (cannot be controlled). A1 (the power supply stops) → B1 (the home is without power for hours or days: starting threat) → C1 (heating, cooling, medical devices or the fridge stop, and health is put at risk) / C3 (people are poisoned by carbon monoxide from a generator, heater or stove used during the power cut). A2 (the water supply stops) → B2 (the home is without running water) → C2 (no water for drinking, cooking or the toilet, and health and hygiene suffer). The worst cases are C1, C2 and C3; state '(via Gate C1)', '(via Gate C2)' or '(via Gate C3)'. Draw A1 for power, A2 for water, and both when a power cut stops the water. Stockpiles that someone must remember to rotate, and 'charge your phone' or 'fill the bath', depend on people and are not shields; equipment that switches over or refills itself is.",
    "structure": {
     "stop_rule": "Failures of the power grid and the water supply, from disasters, accidents and equipment faults (cannot be controlled)",
     "start_threat": "The home is without power for hours or days",
-    "threat_chain": "A1 → B1 (starting threat) → C1 / A2 → B2 → C2",
+    "threat_chain": "A1 → B1 (starting threat) → C1 / C3; A2 → B2 → C2",
     "gates_without_shields": {
      "C1": "heating, cooling, medical devices or the fridge stop, and health is put at risk",
-     "C2": "no water for drinking, cooking or the toilet, and health and hygiene suffer"
+     "C2": "no water for drinking, cooking or the toilet, and health and hygiene suffer",
+     "C3": "people are poisoned by carbon monoxide from a generator, heater or stove used during the power cut"
     },
     "final_gates": [
      "C1",
-     "C2"
+     "C2",
+     "C3"
     ],
     "stop_rule_by_entry": {
      "A1": "Failures of the power grid, from disasters, accidents and equipment faults",
@@ -6560,7 +6574,7 @@ export const KB = {
     ],
     "Gate B1: the home is without power for hours or days (starting threat)": [
      "[Defense][Individual] Uninterruptible power supply or portable power station kept plugged in for medical devices and the internet router (e.g. APC Back-UPS; Jackery, EcoFlow, Anker SOLIX with pass-through charging): Devices switch to the battery without a break when the power fails, which breaks the chain to Gate C1.",
-     "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the power cut set off the alarm before they harm anyone, which breaks the chain to Gate C1. The final decision and action rest with whoever hears the alarm: get out at once."
+     "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the power cut set off the alarm before they harm anyone, which breaks the chain to Gate C3. The final decision and action rest with whoever hears the alarm: get out at once."
     ],
     "Gate A2: the water supply to the home stops (a broken main, a power cut at a pumping station or a disaster)": [
      "[Defense][Individual] Water storage tank fitted in line with the home's supply pipe (Japan: household in-line water storage tanks): Tap water flows through the tank all the time, so it stays fresh with no one replacing it, and the stored water can still be drawn when the supply stops, which breaks the chain to Gate B2."
