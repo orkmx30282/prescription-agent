@@ -1259,7 +1259,7 @@
     "Gate A: the person's location is tracked": [
      "[Detection][Individual] Unknown-tracker alerts on iPhone and Android: The phone detects an unknown AirTag or other Bluetooth tracker moving with you and alerts you, which breaks the chain to Gate B1; it does not detect GPS trackers that report over the mobile network, and a tag that stays at home may not move with the phone. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] iPhone Safety Check / Android privacy checkup (review and stop location sharing and device access): Location sharing and app access that someone else set up are switched off in one pass, which breaks the chain to Gate B1.",
-     "[Detection][Individual] Mobile security app that detects stalkerware: Monitoring apps hidden on the phone are detected so they can be removed, which breaks the chain to Gate B1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Mobile security app that detects stalkerware: Many known monitoring apps can be detected, though not all, so they can be removed once a safety plan is in place (removing them can alert the abuser and deletes evidence), which breaks the chain to Gate B1. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Filtering messages from strangers (iPhone Messages: Filter Unknown Senders; Instagram and Facebook message controls; LINE: reject messages from people who are not friends): Messages from unknown people do not reach your main inbox or are refused, so contact and threats do not get through, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Address confidentiality programs (US: state programs such as California's Safe at Home; UK: anonymous electoral registration; Australia: silent electoral enrolment): Your address is kept off public records, so it cannot be found through them, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] Stripping location data from photos before posting (camera and social-media settings): Photos are shared without GPS data, which breaks the chain to Gate B1.",
@@ -1955,10 +1955,10 @@
      "[Detection][Individual] Water-level sensor or flood alarm at home: Rising water in the basement or yard triggers an alarm on your phone, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C1: residents are still at home: the warnings did not reach them, or they could not start evacuating": [
-     "[Deterrence][Individual] Registering with your utility's or council's priority or vulnerable-persons register (e.g. UK Priority Services Register): People who need help are known to the services that check on them in emergencies, so help comes before they are trapped, which breaks the chain to Gate D1."
+     "[Deterrence][Individual] Registering with your utility's or council's priority or vulnerable-persons register (e.g. UK Priority Services Register): People who need help are known to the company or council, which can give them priority support in an emergency, which breaks the chain to Gate D1."
     ],
     "Gate D1: people are trapped in a flooded building": [
-     "[Detection][Individual] Phone with Emergency SOS and location sharing (including iPhone Emergency SOS via satellite when there is no mobile signal): Your location reaches emergency services and family so rescuers can find you, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Phone with Emergency SOS and location sharing (iPhone 14 or later can also send it by satellite where there is no mobile signal, but only outdoors with a clear view of the sky): Your location reaches emergency services and family so rescuers can find you, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
@@ -2021,7 +2021,7 @@
      "[Defense][Individual] Reinforced-concrete wall or ground floor on the slope side of the home (Japan: required for new homes with living rooms in sediment disaster special warning areas, and subsidised for existing homes there in some cities): The wall takes the impact of the falling earth up to its design height, so the rooms behind it are not crushed, which breaks the chain to Gates C1 and C2."
     ],
     "Gate C1: people at home are buried or hurt": [
-     "[Detection][Individual] Phone with Emergency SOS and location sharing, including SOS by satellite where there is no signal (e.g. Emergency SOS via satellite on recent iPhone and Google Pixel models): A person trapped under debris can reach rescuers with their location, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Phone with Emergency SOS and location sharing, including SOS by satellite where there is no signal (e.g. Emergency SOS via satellite on recent iPhone and Google Pixel models): A person who can still use the phone can call for help and send their location, which breaks the chain to Gate D1. Limit: SOS by satellite works only outdoors with a clear view of the sky, so it cannot be counted on under debris. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: the home is crushed or swept away": []
    },
@@ -4073,7 +4073,7 @@
      "[Defense][Individual] A stepladder with a top platform, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate C2."
     ],
     "Gate C2: a person falls at home": [
-     "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A fall is detected and help is called even if the person cannot reach a phone, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A hard fall can be detected and help called when the person does not move or answer, even if they cannot reach a phone, which breaks the chain to Gate D2. Limit: not every fall is detected. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A4: a small child is near a window, out of an adult's sight": [
      "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B4."
@@ -5421,7 +5421,7 @@
     ],
     "Gate B: mobile phones or the internet stop working (starting threat)": [
      "[Recovery][Individual] Emergency roaming between carriers (Japan: JAPAN Roaming since April 2026, free and with no sign-up, giving calls, SMS and slow data on another carrier's network, or emergency calls only; elsewhere, emergency calls on any available network): You can still call for help on another network, which breaks the chain to Gate C1.",
-     "[Recovery][Individual] A phone with satellite emergency messaging (e.g. Emergency SOS via satellite on recent iPhones, or satellite messaging on supported Android phones and carriers): You can reach emergency services where no network works, which breaks the chain to Gate C1.",
+     "[Recovery][Individual] A phone with satellite emergency messaging (e.g. Emergency SOS via satellite on recent iPhones, or satellite messaging on supported Android phones and carriers): You can reach emergency services from outdoors, with a clear view of the sky, where no network works, which breaks the chain to Gate C1.",
      "[Defense][Organization] Card terminals and POS with an offline mode that stores transactions and sends them later: Sales go on during the outage, which breaks the chain to Gate C2."
     ],
     "Gate C2: work, payments and sales that depend on the connection stop": []
@@ -5621,7 +5621,7 @@
      "[Defense][Both] Ember-resistant construction: a Class A roof, ember-resistant vents, non-combustible siding and double-pane tempered windows (US: California Chapter 7A; Australia: AS 3959 bushfire construction): Embers cannot get in or set the building alight, which breaks the chain to Gate C2.",
      "[Defense][Both] A non-combustible zone around the building (gravel, paving and no plants or wood within about 1.5 m, US: Zone 0): Embers landing next to the walls find nothing to burn, which breaks the chain to Gate C2.",
      "[Defense][Both] Exterior sprinklers on the roof and walls with their own water supply and pump: Roof and walls are kept wet as the fire passes, even without mains water or power, which breaks the chain to Gate C2.",
-     "[Defense][Organization] A bushfire refuge or fire-rated shelter room on remote sites (Australia: private bushfire shelters to AS 5414 or equivalent): Staff and guests who cannot leave in time have a protected place to wait, which breaks the chain to Gate C1."
+     "[Defense][Organization] A bushfire refuge or fire-rated shelter room on remote sites (designed for the site by a specialist): Staff and guests who cannot leave in time have a protected place to wait, which breaks the chain to Gate C1. Limit: it is a last resort and does not replace leaving early; Australia's ABCB standard for private bushfire shelters covers only a shelter for one home."
     ],
     "Gate C2: buildings and contents burn": []
    },
@@ -5877,7 +5877,7 @@
      "[Detection][Organization] Hidden-camera detection sweeps and tamper-evident fittings in toilets and changing rooms, under a contract with a security firm: Hidden cameras are found and removed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: offenders who target people walking alone or who spike drinks": [
-     "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): The emergency call starts without dialling and your contacts are sent your location, which breaks the chain to Gate C. Limit: on iPhone the contacts are told after the call ends, and if you cannot speak, texting the emergency number works only in some countries. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Automatic arrival check (iPhone: Check In; Pixel: Safety Check): if the person does not arrive on time and does not respond, the phone sends their location to chosen family or friends by itself, which breaks the chain to Gate C. Limit: it must be started before setting off, and help comes only as fast as those contacts can act. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Lighting and recorded cameras on the paths, car parks and entrances the organization controls: Someone who looks for a person alone in the dark is lit up and recorded, so fewer try, which breaks the chain to Gate B."
     ],
@@ -5887,7 +5887,7 @@
     ],
     "Gate B: a sexual offence happens (starting threat)": [
      "[Recovery][Individual] One-stop support services for victims of sexual violence (Japan: one-stop support centres; UK: sexual assault referral centres; US: rape crisis centres; Australia: sexual assault services): Medical care, evidence collection, counselling and legal help are arranged in one place, which breaks the chain to Gate C.",
-     "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): Help and your contacts are alerted at once even if you cannot speak, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): The emergency call starts without dialling and your contacts are sent your location, which breaks the chain to Gate C. Limit: on iPhone the contacts are told after the call ends, and if you cannot speak, texting the emergency number works only in some countries. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: the person is harmed and the harm lasts": []
    },
@@ -6904,7 +6904,7 @@
      "[Defense][Individual] Standby generator with an automatic transfer switch (e.g. Generac, Kohler home standby generators): The generator starts by itself within seconds of a power cut and runs the home's main circuits, which breaks the chain to Gate B1. Limit: it is installed outdoors by a professional, away from doors and windows, because its exhaust is deadly."
     ],
     "Gate B1: the home is without power for hours or days (starting threat)": [
-     "[Defense][Individual] Uninterruptible power supply or portable power station kept plugged in for medical devices and the internet router (e.g. APC Back-UPS; Jackery, EcoFlow, Anker SOLIX with pass-through charging): Devices switch to the battery without a break when the power fails, which breaks the chain to Gate C1.",
+     "[Defense][Individual] External backup battery made for the medical device by its maker, kept charged, with a portable power station to recharge it in a long outage: The device keeps running on the battery when the power fails, which breaks the chain to Gate C1. Limit: the battery lasts only for a set time and wears out; ask the device's maker or your medical provider which power source is safe, because some UPS makers, such as APC, say their products must not be used with life support.",
      "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the power cut set off the alarm before they harm anyone, which breaks the chain to Gate C3. The final decision and action rest with whoever hears the alarm: get out at once."
     ],
     "Gate A2: the water supply to the home stops (a broken main, a power cut at a pumping station or a disaster)": [
@@ -7608,7 +7608,7 @@
    "key_shields": {
     "Gate A1: a partner, ex-partner or family member uses violence, threats or coercive control": [],
     "Gate A2: the abuser controls the person's money, phone, accounts or location": [
-     "[Deterrence][Individual] Emergency reset of location and account sharing on the phone (iPhone: Safety Check and Emergency Reset; Android: safety checkup and Find Hub sharing settings): in one step all location sharing, shared accounts and access from other devices are stopped and the passcode is changed, so the abuser can no longer watch the phone or follow its location, which breaks the chain to Gate B. Limit: a separate tracker or a family plan in the abuser's name can still give the location away."
+     "[Deterrence][Individual] Emergency reset of location and account sharing on the phone (iPhone: Safety Check and Emergency Reset; Android: Location Sharing settings and Security Checkup): location sharing, shared accounts and access from other devices are stopped and the passcode is changed, in one step on iPhone and one by one, on each device, on Android, so the abuser loses the access that was shared through the phone, which breaks the chain to Gate B. Limit: social media, accounts outside Apple or Google and other devices must be checked separately, and a separate tracker or a family plan in the abuser's name can still give the location away. Before using it, consider whether the other person will notice and whether that raises the danger."
     ],
     "Gate B: the abuse is repeated and grows worse (starting threat)": [
      "[Defense][Individual] Court protection order that bans contact and can make the abuser leave the home (Japan: protection orders under the Act on the Prevention of Spousal Violence; US: civil protective or restraining orders; England and Wales: Domestic Abuse Protection Orders and non-molestation orders; Australia: apprehended violence orders or intervention orders): the abuser is ordered to stay away and to stop contact, and a breach is a crime the police act on, which breaks the chain to Gates C1 and C2. In Japan the approach ban was lengthened to one year and penalties for breaches raised in April 2024; in England and Wales, Domestic Abuse Protection Orders became available nationwide on 25 November 2026. Limit: an order is only as strong as its enforcement, and the period after it is served can be dangerous.",
@@ -7616,7 +7616,7 @@
      "[Deterrence][Individual] Address protection for victims (Japan: the DV support measures that stop the abuser from getting the victim's residence record and family register attachments; US: state address confidentiality programs that give a substitute address; UK: anonymous registration on the electoral register): official records no longer reveal the new address, which breaks the chain to Gate C2. Limit: the address can still be found through friends, social media or a tracker, and clerical errors at city offices have handed protected addresses to abusers (in Japan, Saitama City in August 2026 and Sapporo's Chuo Ward in November 2026)."
     ],
     "Gate C1: the person cannot get away safely": [
-     "[Detection][Individual] Phone emergency SOS set up in advance, with emergency contacts (pressing the side button several times calls the emergency number and sends the location to chosen contacts; iPhone and Android): help is called and the location shared in seconds, even when the person cannot speak, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Phone emergency SOS set up in advance, with emergency contacts (pressing the side button several times calls the emergency number and sends the location to chosen contacts; iPhone and Android): the emergency call starts without dialling and your contacts are sent your location, which breaks the chain to Gate D. Limit: on iPhone the contacts are told after the call ends, and if you cannot speak, texting the emergency number works only in some countries. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: after separating, the abuser finds the person's new address or keeps coming after them": [
      "[Detection][Individual] Court-ordered GPS monitoring of the abuser with a victim alert (e.g. SCRAM Ally, state victim notification programs in the US): the victim's phone is warned when the abuser comes within a set distance, and the monitoring center calls the police, which breaks the chain to Gate D. Limit: only where a court orders it. The final decision and action rest with whoever receives the alert."
