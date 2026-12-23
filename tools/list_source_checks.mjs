@@ -17,7 +17,7 @@ export const HEADER = ["no", "category", "place", "kinds", "text_checked", "resu
 export const RESULTS = ["correct", "corrected", "removed", "partly checked", "nothing to check", "needs recheck", "not checked"];
 
 const KINDS = {
-  name: /\bAct\b|Regulations?\b|\bCode\b|\blaw\b|\bscheme\b|\bprogramme\b|\bprogram\b|Framework|reimbursement|\be\.g\.|subscri|Windows|iPhone|Android|Gmail|Outlook|Google|Microsoft|Apple|OneDrive|LINE\b|Instagram|Facebook|Revolut|Privacy\.com|\bapp\b|\(US\b|\bUK\b|Australia/,
+  name: /\bAct\b|Regulations?\b|\bCode\b|\blaw\b|\bscheme\b|\bprogramme\b|\bprogram\b|Framework|reimbursement|\be\.g\.|subscri|Windows|iPhone|Android|Gmail|Outlook|Google|Microsoft|Apple|OneDrive|LINE\b|Instagram|Facebook|Revolut|Privacy\.com|\bAPC\b|\bapp\b|\(US\b|\bUK\b|Australia/,
   number: /\d/,
   standard: /\b(UL|ISO|IEC|EN|NSF|ANSI|ASME|NFPA|JIS|BS|FEMA|ASTM)\s?[A-Z]?\d/,
   country: /\b(Japan|US|UK|EU|Australia|Canada|Korea)\s?:/,
