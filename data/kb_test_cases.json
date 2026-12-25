@@ -4917,6 +4917,20 @@
      "A5"
     ]
    }
+  },
+  {
+   "id": "field-club-way-home",
+   "audience": "organization",
+   "input": "I run an after-school club. When children walk home from our club in the evening, I am afraid that one of them will be taken by a stranger or hit by a car.",
+   "expect": [
+    "school_safety"
+   ],
+   "case_ja": "2026-12-25 大宮さんの実地テスト:放課後クラブからの帰り道(連れ去り・交通事故)",
+   "entries": {
+    "school_safety": [
+     "A6"
+    ]
+   }
   }
  ]
 }
