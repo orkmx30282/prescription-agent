@@ -1267,7 +1267,7 @@ export const KB = {
      "[Detection][Individual] Unknown-tracker alerts on iPhone and Android: The phone detects an unknown AirTag or other Bluetooth tracker moving with you and alerts you, which breaks the chain to Gate B1; it does not detect GPS trackers that report over the mobile network, and a tag that stays at home may not move with the phone. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Mobile security app that detects stalkerware: Many known monitoring apps can be detected, though not all, so they can be removed once a safety plan is in place (removing them can alert the abuser and deletes evidence), which breaks the chain to Gate B1. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Filtering messages from strangers (iPhone Messages: Screen Unknown Senders, called Filter Unknown Senders before iOS 26; Instagram and Facebook message controls; LINE: reject messages from people who are not friends): Messages from unknown people do not reach your main inbox or are refused, so fewer contacts and threats get through, which breaks the chain to Gate B2.",
-     "[Deterrence][Individual] Address confidentiality programs (US: state programs such as California's Safe at Home; UK: anonymous electoral registration; Australia: silent electoral enrolment): Your address is kept off the public records these programs cover, so it is harder to find, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Address confidentiality programs (US: state programs such as California's Safe at Home; UK: anonymous electoral registration; Australia: silent electoral enrolment; Japan: the support measures that stop the stalker from getting your residence record and family register attachment): Your address is kept off the public records these programs cover, so it is harder to find, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] Stripping location data from photos before posting (camera and social-media settings): Photos are shared without GPS data, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] One-step reset of location and account sharing (iPhone: Safety Check and Emergency Reset; Android: Location Sharing settings and Security Checkup): on iPhone all location sharing, shared albums and app access for other people are stopped at once, and on Android they are stopped one by one, on each device, which breaks the chain to Gate B1. Limit: the person must run it once, and it does not find hidden trackers or stalkerware. Before using it, consider whether the other person will notice and whether that raises the danger."
     ],
@@ -1276,7 +1276,7 @@ export const KB = {
      "[Deterrence][Individual] Video doorbell and cameras with cloud recording: Visible cameras put a stalker off, and anyone approaching the home is recorded automatically and the footage is kept off-site as evidence, which breaks the chain to Gate C."
     ],
     "Gate C: routines are learned": [
-     "[Recovery][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order): A court order bans contact and approach, and breaching it can be punished, in many places as a crime, which breaks the chain to Gate D.",
+     "[Recovery][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order; Japan: a prohibition order under the Anti-Stalking Act, requested through the police): An official order bans contact and approach, and breaching it can be punished, in many places as a crime, which breaks the chain to Gate D.",
      "[Deterrence][Individual] Monitored personal safety alarm with GPS: One press sends your location to a monitoring center or family, so help comes quickly, which breaks the chain to Gate D.",
      "[Detection][Individual] Court-ordered GPS monitoring of the offender with a victim alert app (e.g. SCRAM Ally, Washington State's victim notification program): the victim's phone and the monitoring center are alerted when the offender comes within a set distance, so that they or the victim can call the police, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Smart lock with auto-lock and rekeyed locks: Doors lock automatically and old or copied keys stop working, which breaks the chain to Gate D."
@@ -1284,7 +1284,7 @@ export const KB = {
     "Gate D: physical or psychological harm": []
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Victim support and compensation schemes (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime financial assistance): Financial help can be paid after violent crime to victims who meet the conditions.",
+    "[Recovery][Individual] Victim support and compensation schemes (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): Financial help can be paid after violent crime to victims who meet the conditions.",
     "[Recovery][Individual] A lawyer or legal aid for further court orders: Legal steps strengthen and enforce protection."
    ],
    "last_checked": "2026-12-19 16:30"
@@ -1950,7 +1950,8 @@ export const KB = {
     ],
     "always_draw": [
      "C2"
-    ]
+    ],
+    "if_happening_now": "If floodwater is rising or an evacuation order has come, leave for a safe place while it is still safe to go. Do not walk or drive through floodwater. If you cannot leave safely, go to the highest floor, but not into a closed attic, and call for help (US 911, UK 999, Australia 000, Japan 119)."
    },
    "key_shields": {
     "Gate A: the river rises or heavy rain overwhelms drains near the home": [
@@ -1971,8 +1972,8 @@ export const KB = {
     ]
    },
    "worst_case_shields": [
-    "(via Gate C2) [Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover; Japan: fire insurance that includes flood cover, within its conditions): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-20"
   },
@@ -3339,7 +3340,7 @@ export const KB = {
     ],
     "Gate A6: a cell inside a small battery has a hidden defect or is damaged": [
      "[Deterrence][Individual] Power banks and portable power stations with recognised safety certification and built-in battery protection (US: UL 2056 for power banks, UL 2743 for portable power stations; Japan: the PSE mark for power banks), with the product registered for recall notices: The battery management cuts charging and discharging when cells overheat or are overcharged, so a device left in the car is less likely to catch fire, which breaks the chain to Gate B6.",
-     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is less likely to start a fire, which breaks the chain to Gate B6."
+     "[Deterrence][Individual] E-bikes, e-scooters and their batteries certified to safety standards (US and Canada: UL 2849 for e-bikes, UL 2272 for other e-mobility devices, UL 2271 for their batteries; Japan: the PSE mark on e-bike batteries, replacement ones included): Certified battery systems are tested against overheating and thermal runaway, so a charging battery is less likely to start a fire, which breaks the chain to Gate B6."
     ],
     "Gate B6: a power bank, phone, e-bike or other small battery overheats, often while charging": [],
     "Gate A7: a home battery or a rooftop solar system develops a fault": [
@@ -3358,7 +3359,7 @@ export const KB = {
     "Gate D2: the home and belongings burn": []
    },
    "worst_case_shields": [
-    "(via Gate E2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance): Rebuilding, replacing belongings and temporary housing are paid for within the policy, which helps the household to find and rebuild a home."
+    "(via Gate E2) [Recovery][Individual] Home or renters insurance with fire cover (US: homeowners or renters insurance; UK: buildings and contents insurance; Australia: home and contents insurance; Japan: fire insurance, taken out separately for the building and the contents): Rebuilding, replacing belongings and temporary housing are paid for within the policy, which helps the household to find and rebuild a home."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -4382,7 +4383,8 @@ export const KB = {
     },
     "starting_point_words": {
      "A2": "sparks or heat from work (welding, cutting, grinding, laser cutting, ovens) reach combustible material or dust"
-    }
+    },
+    "if_happening_now": "If there is a fire now, sound the alarm, get everyone out at once and call the fire service from a safe place outside (US 911, UK 999, Australia 000, Japan 119). Do not go back in."
    },
    "key_shields": {
     "Gate A1: an electrical fault, an overheating machine or a charging or stored lithium-ion battery": [
@@ -4827,7 +4829,8 @@ export const KB = {
     "Gate A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms)": [
      "[Detection][Organization] Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones (part of a HACCP-based system): Food that drifts out of the safe temperature is flagged at once, before bacteria multiply, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Blast chillers, and buying only from suppliers certified under a food-safety standard (e.g. FSSC 22000, or HACCP in Japan) with that written into the purchase contract: Cooked food cools quickly through the danger zone, and contaminated or toxic ingredients are less likely to come in, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Water treatment and backflow prevention on the site's water supply: Contaminated water cannot enter taps, ice machines or cooking water, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Water treatment and backflow prevention on the site's water supply: Contaminated water cannot enter taps, ice machines or cooking water, which breaks the chain to Gate B.",
+     "[Defense][Organization] Kitchen laid out so that raw and cooked food never share a space (separate work areas and stores, and separate sinks for food to be cooked, food served raw, and utensils; Japan: the health ministry's manual for large kitchens, for 300 or more meals of one menu at a time or 750 a day): Germs on raw food are less likely to reach food that is ready to eat, which breaks the chain to Gate B."
     ],
     "Gate B: an outbreak among staff, residents or customers (starting threat)": [
      "[Defense][Organization] Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency: Work goes on while sick staff stay home, which breaks the chain to Gate C2."
