@@ -435,7 +435,8 @@ export const KB = {
    "worst_case_shields": [
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
-    "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
+    "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Card charges that qualify, and transfers that someone else made without permission, can be disputed and refunded. A transfer the person sent, even when tricked, is often not covered.",
+    "[Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
    ],
    "last_checked": "2026-12-19 16:30",
    "structure": {
@@ -1161,14 +1162,16 @@ export const KB = {
      "[Deterrence][Individual] Signal-blocking (Faraday) pouch or box for the key fob: The fob's signal cannot leave the pouch, so there is nothing for thieves to relay, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Fob sleep mode or turning off keyless entry (where the manufacturer offers it): The fob stops transmitting when not in use, so a relay attack has no signal to capture, which breaks the chain to Gate B.",
      "[Deterrence][Individual] When choosing a car, one that will not start without the owner's fingerprint (e.g. the fingerprint start switch on the Toyota Land Cruiser 300 and Lexus LX sold in Japan; not on the US Lexus LX): Once a fingerprint is registered and the system is on, a relayed keyless signal alone does not start the engine, because a registered finger or the key itself must touch the start switch, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Maker's add-on start lock that arms itself each time the driver gets out (Japan: Toyota's Smart Upgrade Switch Security System, for some Alphard, Vellfire and Land Cruiser models): Once it is set to stay on, the engine starts only with both the smart key and approval in the owner's phone app, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Maker's add-on start lock that arms itself each time the driver gets out (Japan: Toyota's Smart Upgrade Switch Security System, for some Alphard, Vellfire and Land Cruiser models): Once it is set to stay on, the engine starts only with both the smart key and approval in the owner's phone app, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Maker's start lock set to arm by itself when the doors are locked (Japan: Toyota's My Car Start Lock with the automatic setting, for cars with the T-Connect (25) plan, from December 2025): The engine does not start until the lock is released in the owner's phone app or with a PIN on the car's screen, which breaks the chain to Gate B."
     ],
     "Gate A2: CAN injection or OBD-port access bypasses the immobilizer": [
      "[Deterrence][Individual] OBD port lock: A physical lock covers the diagnostic port, so it cannot be used without a special tool, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Aftermarket immobilizer needing a PIN or key tag (UK: e.g. Autowatch Ghost, which is TASSA verified): The engine will not start without a PIN code or tag even if the car's own system is bypassed, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Steering-wheel lock that spans the spokes (e.g. Disklok, The Club): Removing it takes time and noisy cutting, which raises the risk of being seen so thieves are more likely to move on, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Maker's add-on start lock that arms itself each time the driver gets out (Japan: Toyota's Smart Upgrade Switch Security System, for some Alphard, Vellfire and Land Cruiser models): Once it is set to stay on, the engine starts only with both the smart key and approval in the owner's phone app, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Maker's add-on part that blocks false signals sent into the car's network from outside (Japan: Toyota's Security System, for some models): Once it is fitted, it works against CAN injection that would unlock the doors or start the engine, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Maker's add-on part that blocks false signals sent into the car's network from outside (Japan: Toyota's Security System, for some models): Once it is fitted, it works against CAN injection that would unlock the doors or start the engine, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Maker's start lock set to arm by itself when the doors are locked (Japan: Toyota's My Car Start Lock with the automatic setting, for cars with the T-Connect (25) plan, from December 2025): The engine does not start until the lock is released in the owner's phone app or with a PIN on the car's screen, which breaks the chain to Gate B."
     ],
     "Gate A3: forced entry by breaking glass or forcing the lock": [
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
@@ -1182,7 +1185,8 @@ export const KB = {
      "[Deterrence][Individual] Maker's add-on start lock that arms itself each time the driver gets out (Japan: Toyota's Smart Upgrade Switch Security System, for some Alphard, Vellfire and Land Cruiser models): Once it is set to stay on, the engine starts only with both the smart key and approval in the owner's phone app, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Aftermarket immobilizer needing a PIN or key tag (UK: e.g. Autowatch Ghost, which is TASSA verified): The engine will not start without a PIN code or tag even if the car's own system is bypassed, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B."
+     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B.",
+     "[Deterrence][Individual] Maker's start lock set to arm by itself when the doors are locked (Japan: Toyota's My Car Start Lock with the automatic setting, for cars with the T-Connect (25) plan, from December 2025): The engine does not start until the lock is released in the owner's phone app or with a PIN on the car's screen, which breaks the chain to Gate B."
     ],
     "Gate B: the car is driven or carried away": [
      "[Detection][Individual] Hidden GPS tracker with its own battery that alerts the owner's phone the moment the car moves (UK: Thatcham-approved trackers; US/Australia: a GPS tracker with its own battery and a monitoring subscription): The owner learns of the theft at once and can tell the police where the car is before it is broken up or shipped, which breaks the chain to Gate C. Limit: theft gangs often take the car into a walled yard and break it up within a day, and may block the signal or find and remove the tracker, so only an immediate alert gives time to act. The final decision and action rest with whoever receives the alert.",
@@ -1535,8 +1539,8 @@ export const KB = {
      "[Deterrence][Individual] Parcel locker or delivery box and smart lights on timers: Parcels do not pile up and lights come on as usual, so the house does not look empty, which breaks the chain to Gate B."
     ],
     "Gate B: the home is chosen and the intruders prepare to break in": [
-     "[Deterrence][Individual] Reinforced doors and locks (US: ANSI/BHMA Grade 1 deadbolts and strike plates; UK: PAS 24 or Secured by Design doors and windows; Australia: AS 5039 security doors): Forcing entry takes longer, so thieves are more likely to give up, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Security film on ground-floor windows: Glass holds together when struck, which delays entry and breaks the chain to Gate C."
+     "[Deterrence][Individual] Reinforced doors and locks (US: ANSI/BHMA Grade 1 deadbolts and strike plates; UK: PAS 24 or Secured by Design doors and windows; Australia: AS 5039 security doors; Japan: doors and locks with the CP mark): Forcing entry takes longer, so thieves are more likely to give up, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Security film, laminated security glass, shutters or grilles on ground-floor windows (Japan: products with the CP mark, which resist a break-in for five minutes or more in tests): The window is harder to break through, which delays entry and breaks the chain to Gate C."
     ],
     "Gate C: the intruders get in (starting threat)": [
      "[Defense][Individual] Safe room with a solid-core door, a strong lock and a charged phone: Family members can lock themselves in and call for help, which keeps the intruders away from them and breaks the chain to Gate D1. Limit: it protects only those who can reach the room in time.",
@@ -1551,7 +1555,7 @@ export const KB = {
     "Gate E2: the family is left with financial loss and lasting fear": []
    },
    "worst_case_shields": [
-    "(via Gate E1) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime financial assistance): Public schemes can pay for injury and related costs when the conditions are met.",
+    "(via Gate E1) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): Public schemes can pay for injury and related costs when the conditions are met.",
     "(via Gate E2) [Recovery][Individual] Home and contents insurance: Stolen property and damage are paid for within the policy, which limits the financial loss.",
     "(via Gate E2) [Recovery][Individual] Trauma-focused treatment (covered by health insurance, the NHS or Medicare) and victim support services: Psychological injury is treated and support is arranged."
    ],
@@ -3216,7 +3220,8 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate E) [Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
-    "(via Gate E) [Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Charges and transfers that qualify can be disputed and refunded."
+    "(via Gate E) [Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Card charges that qualify, and transfers that someone else made without permission, can be disputed and refunded. A transfer the person sent, even when tricked, is often not covered.",
+    "(via Gate E) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
    ],
    "last_checked": "2026-12-19 17:30"
   },
@@ -3622,12 +3627,8 @@ export const KB = {
      ],
      "Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection)": [
       "A3",
-      "A7",
-      "A1",
-      "A2",
       "A4",
-      "A5",
-      "A6"
+      "A7"
      ],
      "Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car)": [
       "A3",
@@ -3662,7 +3663,7 @@ export const KB = {
      "[Deterrence][Individual] Car with forward automatic emergency braking and lane keeping assist: The car brakes for a vehicle ahead and steers back when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Acceleration suppression for pedal misapplication (e.g. the pedal-misapplication function of Japan's Safety Support Car vehicles, or a retrofit device for some older models): When the accelerator is pressed hard with an obstacle ahead or from a standstill, the car limits engine power, so pressing the wrong pedal is less likely to cause a surge into people or walls, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Automatic over-the-air software updates turned on (for cars that support them): Fixes for faults in driver-assistance and other vehicle software are installed without a visit to the dealer, which breaks the chain to Gate B2.",
-     "[Detection][Individual] Car with a driver drowsiness and attention warning (EU: required on all new cars since 7 July 2024): Above 70 km/h the system switches on by itself, judges from the steering and the car's position in the lane that the driver may be drowsy, and warns the driver before the car drifts, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Car with a driver drowsiness and attention warning (EU: required on all new cars since 7 July 2024): Above 70 km/h the system switches on by itself, judges that the driver may be drowsy from signs such as the steering and the car's position in the lane, or on some cars from a camera facing the driver, and warns the driver, so falling asleep at the wheel is less likely, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B2: the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed": [
      "[Deterrence][Individual] Automatic emergency braking for pedestrians and cyclists, for a car the person drives: The car brakes by itself for people walking or cycling in its path, which breaks the chain to Gate C."
@@ -4644,7 +4645,7 @@ export const KB = {
      "[Deterrence][Organization] Commercial fryers with built-in oil filtration and draining and automatic basket lifts: Hot oil is filtered and drained inside the fryer instead of being carried or poured by hand, which breaks the chain to Gate B."
     ],
     "Gate B: a worker, customer or visitor falls, is caught, struck, shocked or exposed (starting threat)": [
-     "[Detection][Organization] Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically): A worker who is hurt and cannot call is found at once, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically): A worker who is hurt and cannot call can be found sooner, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
      "[Defense][Organization] Pull-cord emergency stops along conveyors: A pull on the cord, by the worker or by someone nearby, stops the conveyor, so a worker who is caught is less likely to be killed or permanently disabled, which breaks the chain to Gate C1."
     ],
     "Gate C2: the organization is held liable, and inspectors stop the work": []
@@ -6095,7 +6096,7 @@ export const KB = {
     ]
    },
    "worst_case_shields": [
-    "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries): Treatment and compensation for injured children are paid within the scheme.",
+    "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries; an after-school club run separately from a school is not covered and needs its own accident insurance): Treatment and compensation for injured children are paid within the scheme.",
     "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy.",
     "(via Gate C2) [Recovery][Organization] Property and business interruption insurance with a denial-of-access or threat extension: Extra costs and lost income are paid when the authorities close the site after a threat. Limit: the extension is optional, and the threat must usually lead to an official order."
    ],
