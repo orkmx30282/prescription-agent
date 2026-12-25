@@ -23,6 +23,7 @@ import {
 import { effectiveModel, isPlaceholderModel, normalizeModelName } from "./model.js";
 import { normalizePresentation } from "./cruse.js";
 import { PRESENTATION_CSS, renderMarkdown, renderRichComponent } from "./cruse-render.js";
+import { dropOutsideLinks } from "./links.js";
 import { createTurnStatusController } from "./turn-status.js";
 import { reviewActions, setActionWindowPrompt } from "./action-transport.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
@@ -667,7 +668,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       // Always show the cleaned text — never the raw answer or retained streamed text
       // (which could be an AAOSA envelope / cruse-ui JSON). Empty is fine: widgets carry the turn.
       if (!currentBot) currentBot = addBubble(msgs, "bot", clean);
-      renderMarkdown(currentBot, clean);
+      renderMarkdown(currentBot, dropOutsideLinks(clean, location.origin));
       if (!clean) currentBot.remove();
       renderPresentation(msgs, result.presentation, runUserTurn, result.turnId);
       requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; });
