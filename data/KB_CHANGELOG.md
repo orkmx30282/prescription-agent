@@ -1913,6 +1913,12 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-25 (field test on the live site: what to do when a child is missing)
+
+- Approved by the author on 2026-12-25 (21:52), after he tried six worries on the live site.
+- child_safety: "If it is happening now" added for the starting point A1 (call the police at once; do not wait). Sources: Tokyo Metropolitan Police Department (call 110 or go to a police station at once when a family member is missing), https://www.keishicho.metro.tokyo.lg.jp/sodan/madoguchi/missing/info.html ; National Center for Missing & Exploited Children (US: no waiting period), https://us.missingkids.org/theissues/cmfc . The advice for the UK and Australia was not checked with an official page; the emergency numbers are those used elsewhere in the knowledge base.
+- child_safety: Japan's crime victims benefit system added to the worst-case shield.
+
 ## 2026-12-25 (second check from real worries: six worries, checked by a second AI)
 
 - Approved by the author on 2026-12-25 (21:39). A second AI (Gemini) checked the prescriptions for six worries; Claude opened the official pages and sorted the findings.

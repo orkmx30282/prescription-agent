@@ -1349,7 +1349,7 @@
     "Gate D: the child is harmed": []
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Australia: state victims of crime assistance): Financial and counseling support can be given to victims who meet the conditions."
+    "[Recovery][Individual] Victim support and compensation schemes for children and families (US: state crime victim compensation; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime assistance): Financial and counseling support can be given to victims who meet the conditions."
    ],
    "last_checked": "2026-12-20",
    "structure": {
@@ -1386,6 +1386,9 @@
      "C2": {
       "individual": "the child is pressured online into sending sexual images or doing what the person demands, without ever meeting them"
      }
+    },
+    "if_happening_now_by_entry": {
+     "A1": "If your child is missing or has been taken, call the police at once (US 911, UK 999, Australia 000, Japan 110). Do not wait to see whether the child comes back."
     }
    }
   },
