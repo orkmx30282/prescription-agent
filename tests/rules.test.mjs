@@ -751,7 +751,7 @@ test("dropOrgOnlyGates leaves organization-only harms out of an individual's map
 
 test("fixSubject fills an empty root cause from the knowledge base for a registered worry", () => {
   const out = PrescriptionRules.fixSubject({ category: "home_accident", audience: "individual", subject: "You", stop_rule: "", start_threat: "Your father goes under the water" });
-  assert.match(out.stop_rule, /^Hazards built into an ordinary home/);
+  assert.match(out.stop_rule, /^Cold weather that chills the home, and hazards built into an ordinary home/);
   assert.equal(out.start_threat, "Your father goes under the water");
   assert.equal(PrescriptionRules.fixSubject({ category: "unregistered", subject: "You", stop_rule: "" }).stop_rule, "");
 });
@@ -833,8 +833,9 @@ test("every registered worry reaches its final gates and keeps its worst-case sh
 test("a map with only its entry gates is carried on to the end", () => {
   const car = tidyLikeThePage(stoppedMap("car_theft", "individual", 1));
   assert.deepEqual(car.check, { ok: true });
-  assert.deepEqual(car.map.threats.map((gate) => gate.id), ["Gate A1", "Gate A2", "Gate A3", "Gate A4", "Gate B", "Gate C"]);
-  assert.ok(car.map.threats.filter((gate) => gate.id !== "Gate C").every((gate) => gate.shields.length));
+  assert.deepEqual(car.map.threats.map((gate) => gate.id), ["Gate A1", "Gate A2", "Gate A3", "Gate A4", "Gate A5", "Gate B", "Gate C"]);
+  // Gate A5 leads to the same four shields as A1 to A3, and a shield is kept once, so it holds none here.
+  assert.ok(car.map.threats.filter((gate) => !["Gate A5", "Gate C"].includes(gate.id)).every((gate) => gate.shields.length));
   const volcano = tidyLikeThePage(stoppedMap("volcanic_eruption", "organization", 1));
   assert.deepEqual(volcano.check, { ok: true });
   assert.ok(volcano.map.threats.some((gate) => gate.id === "Gate D"), "the branch to Gate D is drawn too");

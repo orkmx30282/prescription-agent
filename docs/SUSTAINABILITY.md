@@ -1,7 +1,7 @@
 # Keeping the site going
 
-This page is the plan for keeping Prescriptions for Peace of Mind working after the Open Agentic
-Web Challenge. It is a plan, not a record of what is in place: each step says whether it is done.
+This page is the plan for keeping Prescriptions for Peace of Mind accurate and working for the
+people who use it. It is a plan, not a record of what is in place: each step says whether it is done.
 
 ## The goal
 
@@ -18,8 +18,8 @@ watching. Asking the author to be more careful is not a shield.
 | Who | Role |
 |---|---|
 | The author | **Field tests**: tries real worries on the live site and runs the real-model tests on his computer (`tools/run_kb_tests.mjs`, results in `C:\work\pa\tools\out`). **Outside reviews**: from time to time asks other AI systems to check the quality of the site and the knowledge base, and passes their findings to Claude. **Approval**: approves every change before it is merged or published. |
-| Claude (in a working session) | Prepares the changes, runs the tools, sorts outside reviews and field-test results, puts all proposed changes to the author for approval in one batch, merges only what he has approved, and keeps `docs/HANDOVER.md` current. |
-| Machines | Checks on every pull request, the note on old knowledge, and (after the deadline) deploys and monthly real-model tests. |
+| Claude (in a working session) | Prepares the changes, runs the tools, sorts outside reviews and field-test results, puts all proposed changes to the author for approval in one batch, opens pull requests only for what he has approved (the author merges them), and keeps `docs/HANDOVER.md` current. |
+| Machines | Checks on every pull request and the note on old knowledge. Deploys from `main` are planned. |
 
 ### Outside reviews
 
@@ -43,7 +43,7 @@ findings fell into each group, and what changed), so the same suggestion is not 
 | Checks on a change | The author runs the scripted tests and the knowledge-base tools by hand, or Claude does in a session | A change can be merged without them |
 | Deploy | A zip is built from `main` and dropped on Netlify by hand | The site falls behind `main`, or an old zip is uploaded (it happened on 2026-12-20) |
 | Real-model tests | The author runs `tools/run_kb_tests.mjs` on his computer and attaches the results | No one notices when a model or a change makes the agents choose worse |
-| Sources | A monthly scheduled agent checks shields that name laws, programmes and products | Shields go out of date, and the page still shows them as current |
+| Sources | The author and Claude check them in working sessions; from February 2027, four categories a month are planned | Shields go out of date, and the page still shows them as current |
 | Meaning | The author judges whether each shield keeps its gate's threat from happening | Nothing else can judge this |
 | Handover | A note is uploaded at the start of each session | Knowledge of the work lives outside the repository |
 
@@ -55,22 +55,19 @@ findings fell into each group, and what changed), so the same suggestion is not 
   `node tools/build_kb.mjs`, `node tools/check_kb.mjs`, and a check that the generated files
   (`js/kb-data.js`, `data/SOURCE_CHECKS.csv`, `data/SHIELD_PLACEMENT.csv`,
   `data/coverage/SUMMARY.md`) match what the tools build. A pull request that fails is not
-  merged. *Before the deadline.* Done: `.github/workflows/checks.yml`.
+  merged. *Done*: `.github/workflows/checks.yml`.
 - **Deploy from `main`**: Netlify builds the site from the repository whenever `main` changes.
   No zip, no upload by hand, no old zip by mistake. This changes the deploy procedure, so it is
-  the author's decision. *After the deadline.* Not done.
-- **Real-model tests once a month** (GitHub Actions): all test cases through
-  `tools/run_kb_tests.mjs`, with the OpenRouter key kept as a repository secret and a spending
-  limit set on the key at OpenRouter. An issue is opened only when a case fails, with the failing
-  rows of the results. Estimated cost: about US$5 a run, from the earlier design's 1.5 US cents
-  per prescription; the new design's cost over a full run has not been measured. The way the
-  author runs the tests on his own computer does not change. *After the deadline.* Not done.
+  the author's decision. *Not done yet.*
+- **Real-model tests when the model or the agents' instructions change**: the author decides
+  whether to run them, with `tools/run_kb_tests.mjs` on his own computer. A pass shows that a worry
+  reached the expected category; it does not show that the shields are right.
 
 ### 2. Keep the author's share small
 
-- **A size limit**: after the deadline, no new categories are added unless one replaces another
-  or covers a gap found in real cases. Every new category and shield adds to what must be checked,
-  so growth without a limit cannot be kept up. *After the deadline.*
+- **A size limit**: no new categories are added unless one replaces another or covers a gap found
+  in real cases. Every new category and shield adds to what must be checked, so growth without a
+  limit cannot be kept up.
 - **The author approves every change before it is merged or published**
 
   Human approval of all changes
@@ -95,7 +92,7 @@ findings fell into each group, and what changed), so the same suggestion is not 
   shields that name a law, a programme or a product; 365 days for others), the page says so
   beside that date: the laws, programmes and products it names may have changed, and should
   be confirmed with official sources. If upkeep stops, visitors are told, without anyone having to
-  remember. *Before the deadline.* Done: the note stands beside the date
+  remember. *Done*: the note stands beside the date
   (`PrescriptionRules.reviewState` in `js/rules.js`, which `tools/check_kb.mjs` also uses).
 
 ### 4. Easy to pick up again
@@ -103,10 +100,10 @@ findings fell into each group, and what changed), so the same suggestion is not 
 - **Handover in the repository**: the working rules, the definitions (already in
   `docs/WHERE_THINGS_ARE.md`), the open issues and the next steps are kept in `docs/`, so a new
   session or another person starts from the repository rather than from a note passed by hand.
-  *Before the deadline.* Done: `docs/HANDOVER.md`.
+  *Done*: `docs/HANDOVER.md`.
 - **Not one person**: the co-author of the method, or other people, can take part in judging
   meaning, with this page and `docs/WHERE_THINGS_ARE.md` as the rules and pull-request review as
-  the way in. The knowledge base is CC BY 4.0, so anyone may build on it. *After the deadline.*
+  the way in. The knowledge base is CC BY 4.0, so anyone may build on it. *Not done yet.*
 
 ## What cannot be automated
 

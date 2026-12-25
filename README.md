@@ -53,7 +53,7 @@ agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page
 - `data/knowledge_base_en.json`: the knowledge base. After changing it, run `node tools/build_kb.mjs`
 - `data/shield_catalogue.json`: the shield catalogue (72 general shields)
 - `tools/check_kb.mjs`: lists what in the knowledge base is due for review and structure problems such as shield names over the 400-character limit of the map (writes `data/kb_review.md`)
-- `data/kb_test_cases.json`: 306 test worries, each with the category it should reach; `tools/run_kb_tests.mjs` runs them through the agent network on a real model (your OpenRouter key in the environment variable `OPENROUTER_API_KEY`) and writes `tools/out/kb_test_results.md`, with every tool call of a failed case in `kb_test_details.txt`
+- `data/kb_test_cases.json`: 362 test worries, each with the category it should reach; `tools/run_kb_tests.mjs` runs them through the agent network on a real model (your OpenRouter key in the environment variable `OPENROUTER_API_KEY`) and writes `tools/out/kb_test_results.md`, with every tool call of a failed case in `kb_test_details.txt`
 - `prescription_map.hocon`: source of the network. Build: `node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json`
 - Generated, do not edit: `prescription_map.network.json`, `agent-mcp.json`, `.well-known/` (copied to `well-known/`, which `_redirects` serves at `/.well-known/` because Netlify leaves dot folders out of a manual deploy; a test checks the copies match), `bridge/action-bridge.html`, `bridge/agent-manifest.json`
 - `runtime/`: the agentify-website skill's browser runtime, unchanged
@@ -62,17 +62,23 @@ agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page
 ## Keeping the knowledge base current
 
 Shields that name a law, programme, product or service are reviewed every 90 days, others
-every 365 days. Each month a scheduled agent runs `node tools/check_kb.mjs`, checks the
-due categories against official sources and opens a pull request with a table of changes
-and sources. A person reviews and merges it. Changes are logged in `data/KB_CHANGELOG.md`.
+every 365 days. `node tools/check_kb.mjs` lists the categories that are due. From
+February 2027, the plan is to check four categories a month, starting with those where lives
+are at stake: Claude compares each prescription with its sources and, as a rule, a second AI
+looks for what was missed. A month without the second check is recorded as such. The author
+approves every change before it is published. Changes are logged in `data/KB_CHANGELOG.md`.
 Shields are also checked one by one against official sources. The list is
 `data/SOURCE_CHECKS.csv`, built from the knowledge base by `node tools/list_source_checks.mjs`:
 every shield that names a law, programme, product, app or service, gives a number (a date,
 an amount, a limit, a rating), names a standard or gives an example for one country, and
-every category note. So far 70 of 762 are checked, each with its source URL, check date and
-grade of evidence: 63 were correct and 7 were corrected (a date, a limit or the area a scheme
-covers). Two notes are partly checked, three notes hold no fact to check, and the other 687
-are not checked yet. When a checked shield's text
+every category note. Of 843 entries, 103 name no
+product, law or figure to compare with a source. Of the other 740, 571 have no open point on
+record, and more than 500 were corrected. For 169, sources
+confirm the main point, but some details, such as a country, a product or one of several facts
+in a note, are not checked yet ("main point checked"). The note of each says what is left. Most of the reading was done in
+December 2026 with an AI assistant (Claude). Official pages are used where they could be
+read, and news or trade sites otherwise. Some shields appear in more than one category, so
+60 entries repeat the text of another. When a checked shield's text
 changes, the tool sets it back to "needs recheck", and a test fails if the list falls behind
 the knowledge base.
 
@@ -88,7 +94,7 @@ and which copy is the master, is listed in `docs/WHERE_THINGS_ARE.md`.
     node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json --check
     node --test "tests/*.test.mjs"
 
-End-to-end, on a real model (about 4.6 US dollars for all 306 cases on Gemma 4 31B):
+End-to-end, on a real model (a run of 306 cases cost about 4.6 US dollars on Gemma 4 31B):
 
     node tools/run_kb_tests.mjs                  # all cases
     node tools/run_kb_tests.mjs --only 9-2,ai-1  # chosen cases

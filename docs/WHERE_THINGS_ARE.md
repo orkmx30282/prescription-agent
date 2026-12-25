@@ -48,7 +48,7 @@ up to date. Read it before you change a record or make a new one.
 | Changes to the knowledge base | `data/KB_CHANGELOG.md` | by hand, with each change |
 | Handover: working rules, open issues and next steps | `docs/HANDOVER.md` | by hand, through a pull request at the end of each working session |
 | Outside reviews by other AI systems and what came of them | `docs/EXTERNAL_REVIEWS.md` | by hand, after each review |
-| Plan for keeping the site going after the challenge | `docs/SUSTAINABILITY.md` | by hand, through pull requests; each step says whether it is done |
+| Plan for keeping the site going | `docs/SUSTAINABILITY.md` | by hand, through pull requests; each step says whether it is done |
 
 ## Outside this repository
 
@@ -59,7 +59,8 @@ up to date. Read it before you change a record or make a new one.
 | Demo video | YouTube, https://youtu.be/ZkGRWN66tUQ (the earlier NpuNjOjZlVU is private) | Yes, for the video |
 | Video script (draft) | Claude Docs in the author's account | Yes, for the script; not data |
 | Coverage sheet ("処方箋 KB カバー率管理表") | Claude Sheets in the author's account | No: frozen on 2026-12-18 and moved here (`data/coverage/`, `data/SOURCE_CHECKS.csv`) |
+| All records in one view ("処方箋 KB 記録一覧(閲覧用)") | Claude Sheets in the author's account | No: for reading only, built from this repository with tools/build_kb_records_view.py |
 | Coverage write-up for Devpost (2026-12-12) | Claude Docs in the author's account | No: old; the numbers are in `data/coverage/SUMMARY.md` |
-| Monthly knowledge-base check | Scheduled task in the author's Claude account (1st of each month) | Opens pull requests here |
+| Monthly knowledge-base check | Scheduled task in the author's Claude account (paused on 2026-12-25) | No: it opened pull requests here; checks are now done in working sessions |
 | App version of the method (Japanese, English, Korean) | Hugging Face Spaces `orkmx30282/prescription-jp`, `-en`, `-kr` | A separate system with its own knowledge base |
 | Author's working folder | `C:\work\pa` on the author's computer | No: a copy of this repository |

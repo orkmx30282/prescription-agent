@@ -14,7 +14,11 @@ import { fileURLToPath } from "node:url";
 
 export const MEDICAL = new Set(["prostate_cancer", "cancer_general", "knee_osteoarthritis", "overseas_health"]);
 export const HEADER = ["no", "category", "place", "kinds", "text_checked", "result", "evidence", "source_url", "checked_on", "note"];
-export const RESULTS = ["correct", "corrected", "removed", "partly checked", "nothing to check", "needs recheck", "not checked"];
+// "main point checked": sources confirm what the shield does; some examples (a country, a product) are still open.
+// "partly checked": something in what the shield does is still open.
+// "no product, law or figure": the text names none to compare with a source (a general measure, or a note with structure rules).
+// "source not found": a search found no page that could be opened. What is open is in the note, after "Not yet checked:".
+export const RESULTS = ["correct", "corrected", "removed", "main point checked", "partly checked", "source not found", "no product, law or figure", "needs recheck", "not checked"];
 
 const KINDS = {
   name: /\bAct\b|Regulations?\b|\bCode\b|\blaw\b|\bscheme\b|\bprogramme\b|\bprogram\b|Framework|reimbursement|\be\.g\.|subscri|Windows|iPhone|Android|Gmail|Outlook|Google|Microsoft|Apple|OneDrive|LINE\b|Instagram|Facebook|Revolut|Privacy\.com|\bAPC\b|\bapp\b|\(US\b|\bUK\b|Australia/,
@@ -173,7 +177,7 @@ if (isMain) {
   const after = writeCsv(rows);
   const count = (res) => rows.filter((r) => r.result === res).length;
   const done = count("correct") + count("corrected") + count("removed");
-  console.log(`Shields and notes to check: ${rows.length}. Checked: ${done}. Partly checked: ${count("partly checked")}. Nothing to check: ${count("nothing to check")}. Needs recheck: ${count("needs recheck")}. Not checked: ${count("not checked")}.`);
+  console.log(`Shields and notes to check: ${rows.length}. Checked: ${done}. Main point checked: ${count("main point checked")}. Partly checked: ${count("partly checked")}. Source not found: ${count("source not found")}. No product, law or figure: ${count("no product, law or figure")}. Needs recheck: ${count("needs recheck")}. Not checked: ${count("not checked")}.`);
   if (process.argv.includes("--check")) {
     if (after !== before) { console.error("data/SOURCE_CHECKS.csv is out of date: run node tools/list_source_checks.mjs"); process.exit(1); }
   } else writeFileSync(file, after);
