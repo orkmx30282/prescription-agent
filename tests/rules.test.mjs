@@ -444,7 +444,7 @@ test("placeholder shields such as \"[]\" are taken out, real ones stay", () => {
 });
 
 test("a worst-case shield put at a gate is moved to the worst case after that gate", () => {
-  const insurance = PrescriptionRules.knownShields("earthquake_collapse").get("Public disaster assistance (US: FEMA Individual Assistance)")[0];
+  const insurance = PrescriptionRules.knownShields("earthquake_collapse").get("Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims)")[0];
   const shield = { name: insurance.name, summary: insurance.summary, type: insurance.type };
   const map = {
     category: "earthquake_collapse",
@@ -457,7 +457,7 @@ test("a worst-case shield put at a gate is moved to the worst case after that ga
 });
 
 test("with no worst case drawn, one is made for the gate the shield was at", () => {
-  const insurance = PrescriptionRules.knownShields("earthquake_collapse").get("Public disaster assistance (US: FEMA Individual Assistance)")[0];
+  const insurance = PrescriptionRules.knownShields("earthquake_collapse").get("Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims)")[0];
   const map = { category: "earthquake_collapse", threats: [{ id: "Gate D", description: "Loss of life", shields: [{ name: insurance.name, summary: insurance.summary }] }] };
   const placed = PrescriptionRules.placeShieldsFromKb(map);
   assert.equal(placed.worst_cases.length, 1);

@@ -1913,6 +1913,13 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-25 (second field test: the items that waited for their pages, and Japanese examples for earthquakes)
+
+- Approved by the author on 2026-12-25 (22:16 and 22:21). The pages behind these items were opened by Claude before they were added.
+- "If it is happening now" added: storm_wind, earthquake_fire, nuclear_accident, sexual_offence, workplace_injury and industrial_major_accident. Sources: https://www.weather.gov/media/owlie/HurricaneSafety-OnePager-07-03-18.pdf ; https://www.cdc.gov/disasters/electrical.html ; https://www.croydon.gov.uk/housing/information-council-tenants/housing-maintenance-and-safety/housing-maintenance-and-safety/home-safety-services/if-you-smell-gas ; https://www.cdc.gov/radiation-emergencies/response/ ; https://pwcva.gov/department/office-emergency-management/radiation-emergencies ; https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/ ; https://www.rainn.org/articles/steps-you-can-take-after-sexual-assault ; https://1800respect.org.au/calling-1800respect ; https://www.gender.go.jp/policy/sokushin/ouen/safe/victim/ ; https://www.gender.go.jp/policy/no_violence/seibouryoku/index.html ; https://www.mhlw.go.jp/topics/2003/06/tp0626-3a7.html ; https://ready.gov/hazmat ; https://chicago.gov/city/en/sites/gearupgetready/home/hazardous-materials-incidents.html .
+- school_safety: a third shield for the way home, a pickup system that releases a child only to a registered adult; Sports Safety Insurance (Japan) named as an example of a club's own accident insurance.
+- Japanese examples added after a second AI (Gemini) wrote its own prescription for an old wooden house: seismic assessment and retrofit subsidies (earthquake_collapse, earthquake_shaking, mega_earthquake) and support money for badly damaged homes (these three and earthquake_fire).
+
 ## 2026-12-25 (second field test: the way home from a club, closed spaces, what to do now)
 
 - Approved by the author on 2026-12-25 (22:16). The author put six new worries into the live site and Claude checked the prescriptions; a second AI (Gemini) wrote its own prescriptions for two more worries, and Claude compared them with the knowledge base. Only items whose pages Claude could open are included; the others wait.
