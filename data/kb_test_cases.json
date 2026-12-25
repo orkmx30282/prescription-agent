@@ -2939,7 +2939,8 @@
     "car_theft": [
      "A1?",
      "A2?",
-     "A3?"
+     "A3?",
+     "A5?"
     ]
    }
   },
@@ -4902,6 +4903,20 @@
     "subscription_trap"
    ],
    "case_ja": "2026-12-20 大宮さんの実地テスト:解約の電話がつながらずメールにも返答がない(体に合わないの語を含む)"
+  },
+  {
+   "id": "car-key-emulator",
+   "audience": "individual",
+   "input": "I read that thieves use a device that copies my smart key's signal by pulling the door handle, so they never need my key. I worry about my Alphard parked at home.",
+   "expect": [
+    "car_theft"
+   ],
+   "case_ja": "キーエミュレーター(通称ゲームボーイ)による車の盗難(2026-12、大宮さんの資料と JAF の記事から)",
+   "entries": {
+    "car_theft": [
+     "A5"
+    ]
+   }
   }
  ]
 }
