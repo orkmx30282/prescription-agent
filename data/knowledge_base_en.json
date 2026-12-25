@@ -1907,7 +1907,8 @@
     ],
     "always_draw": [
      "C3"
-    ]
+    ],
+    "if_happening_now": "If damaging winds are here now, stay indoors in a small inner room, away from windows and outside walls, on the lowest floor that will not flood. Do not go out if it suddenly turns calm: the wind can come back from the other direction. Keep away from fallen power lines."
    },
    "key_shields": {
     "Gate A: the storm brings damaging wind to the area": [
@@ -2096,7 +2097,7 @@
    },
    "key_shields": {
     "Gate A: the ground under the home shakes hard": [
-     "[Deterrence][Individual] Seismic retrofit (US: cripple-wall bracing and foundation bolting, with California's Earthquake Brace + Bolt grants; retrofit of soft-story buildings): The house is more likely to stay on its foundation and is less likely to be damaged or collapse, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Seismic retrofit (US: cripple-wall bracing and foundation bolting, with California's Earthquake Brace + Bolt grants; retrofit of soft-story buildings; Japan: assessment and retrofit of homes built before June 1981, with subsidies from many municipalities): The house is more likely to stay on its foundation and is less likely to be damaged or collapse, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] Anchoring tall furniture, TVs and water heaters with straps and brackets: Furniture and heavy items cannot topple, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Latches on cabinets and safety film on glass: Contents stay inside and glass does not shatter over people, which breaks the chain to Gate B2."
     ],
@@ -2114,7 +2115,7 @@
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts where it can, and some companies give priority help, though power cannot always be restored at once; many US certificates only stop a shutoff for unpaid bills.",
     "(via Gate D2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake; Japan: earthquake insurance attached to fire insurance): Part of the repair cost is paid within the policy, and living costs only if the policy includes them.",
-    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 21:00"
   },
@@ -2152,7 +2153,7 @@
    },
    "key_shields": {
     "Gate A: the ground under the building shakes hard": [
-     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; soft-story or unreinforced-masonry retrofit; California Earthquake Brace + Bolt grants): The building is far less likely to collapse, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; soft-story or unreinforced-masonry retrofit; California Earthquake Brace + Bolt grants; Japan: assessment and retrofit of homes built before June 1981, with subsidies from many municipalities): The building is far less likely to collapse, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Choosing a home built to modern seismic codes when buying or renting: Newer code-compliant buildings rarely collapse, which breaks the chain to Gate B."
     ],
     "Gate B: a building with weak seismic resistance collapses": [
@@ -2169,7 +2170,7 @@
    },
    "worst_case_shields": [
     "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Japan: earthquake insurance attached to fire insurance): Part of the rebuilding cost is paid within the policy, and living costs only if the policy includes them.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-19 16:30"
   },
@@ -2201,7 +2202,8 @@
     ],
     "always_draw": [
      "D2"
-    ]
+    ],
+    "if_happening_now": "When the shaking stops, if you smell gas, use no flames or switches, get everyone out and call from outside. If a fire has started and is spreading, leave at once and call the fire service from a safe place (US 911, UK 999, Australia 000, Japan 119). Do not go back in."
    },
    "key_shields": {
     "Gate A: the ground under the home shakes hard": [
@@ -2222,7 +2224,7 @@
    },
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home insurance covering fire following an earthquake (check your policy; Japan: fire insurance does not pay for it, so earthquake insurance is needed): Rebuilding costs are paid for within the policy (in Japan only part of them, because earthquake insurance is limited to 30 to 50 percent of the fire cover), and living costs where the policy includes them.",
-    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 20:30"
   },
@@ -2280,7 +2282,7 @@
    },
    "key_shields": {
     "Gate A1: the ground shakes hard over a wide area": [
-     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; California Earthquake Brace + Bolt grants): The house stays on its foundation, which breaks the chain to Gate B1.",
+     "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; California Earthquake Brace + Bolt grants; Japan: assessment and retrofit of homes built before June 1981, with subsidies from many municipalities): The house stays on its foundation, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] Anchoring furniture, TVs and water heaters: Heavy items cannot fall on people, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, which breaks the chain to Gate B4.",
      "[Deterrence][Individual] Home fire sprinkler system: A fire that starts is held back before it spreads through the home, which breaks the chain to Gate B4.",
@@ -2308,7 +2310,7 @@
     "(via Gate C) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts where it can, and some companies give priority help, though power cannot always be restored at once; many US certificates only stop a shutoff for unpaid bills.",
     "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake; Japan: earthquake insurance attached to fire insurance): Part of the rebuilding cost is paid within the policy, and living costs only if the policy includes them.",
     "(via Gate C2) [Recovery][Individual] Insurance that covers tsunami damage (US: NFIP flood insurance, because earthquake insurance does not cover tsunami; Japan: earthquake insurance attached to fire insurance): Rebuilding costs are paid for within the policy.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
    ],
    "last_checked": "2026-12-16 23:55"
   },
@@ -4694,7 +4696,8 @@
     "starting_point_words": {
      "A2": "a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose",
      "A3": "a large battery energy storage system (BESS) goes into thermal runaway"
-    }
+    },
+    "if_happening_now": "If there is a fire, an explosion or a toxic cloud now, sound the alarm, get everyone away from it, upwind and uphill, and call the fire service (US 911, UK 999, Australia 000, Japan 119). If leaving would take people through the cloud, stay inside, close the doors and windows and turn off the ventilation. Follow the instructions of the authorities, and do not go back."
    },
    "key_shields": {
     "Gate A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination)": [
@@ -4832,7 +4835,8 @@
      "Tripod and winch over the opening, with the worker's harness attached to it by a lifeline": [
       "A5"
      ]
-    }
+    },
+    "if_happening_now": "If someone is hurt now, stop the machine or cut the power first, then call for an ambulance (US 911, UK 999, Australia 000, Japan 119). Do not touch a person who is still in contact with electricity. Do not go in after someone who has collapsed in a tank, pit or other closed space: the air may be deadly, so call the fire service and wait for people with breathing equipment."
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
@@ -5788,7 +5792,8 @@
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "if_happening_now": "If an accident has been announced nearby, get inside a sturdy building, close the doors, windows and vents, and turn off fans and air conditioning that bring in outside air. Stay near the middle of the building and follow the instructions of the local authorities. Leave when they tell you to."
    },
    "key_shields": {
     "Gate B: radioactive material spreads over the area (starting threat)": [
@@ -5914,7 +5919,8 @@
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "if_happening_now": "If it has just happened, get to a safe place and call the emergency number if you are in danger (US 911, UK 999, Australia 000, Japan 110). Free help: US 1-800-656-4673; England and Wales 0808 500 2222; Australia 1800 737 732; Japan #8891. Whether you tell the police is up to you. If you may want to, try not to wash or change, and keep the clothes unwashed: they can hold evidence. It was not your fault."
    },
    "key_shields": {
     "Gate A1: offenders in crowded trains and public places (groping, hidden cameras, upskirting)": [
@@ -6328,14 +6334,15 @@
      "[Defense][Organization] Remote lessons and an off-site meeting place arranged in advance (learning platform and devices for every pupil, an agreement with a nearby hall or school): Lessons and care go on when the building is closed, which breaks the chain to Gate C2."
     ],
     "Gate A6: an offender or a car comes near a child who is walking home from the school or club": [
-     "[Deterrence][Organization] Contracted ride home to each child's door (a minibus or taxi company under contract; Japan: a city's after-school club transport support, where the city runs it): Children do not walk the route in the evening, which breaks the chain to Gate B3."
+     "[Deterrence][Organization] Contracted ride home to each child's door (a minibus or taxi company under contract; Japan: a city's after-school club transport support, where the city runs it): Children do not walk the route in the evening, which breaks the chain to Gate B3.",
+     "[Deterrence][Organization] Pickup system that releases a child only to an adult the parents have registered (e.g. Pikmykid, which checks each person's identity and permission at pickup), set so that no child leaves alone: A child does not set off alone or with a stranger, which breaks the chain to Gate B3."
     ],
     "Gate B3: a child is taken, or hit by a car, on the way home": [
      "[Detection][Organization] GPS tag or watch issued to every child, with alerts to the parents and the club when the child leaves and arrives home: A child who is late can be noticed sooner and the last known location given to the police, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
-    "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries; an after-school club run separately from a school is not covered and needs its own accident insurance): Treatment and compensation for injured children are paid within the scheme.",
+    "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries; an after-school club run separately from a school is not covered and needs its own accident insurance, such as Sports Safety Insurance, which also covers the way to and from the club): Treatment and compensation for injured children are paid within the scheme.",
     "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy.",
     "(via Gate C2) [Recovery][Organization] Property and business interruption insurance with a denial-of-access or threat extension: Extra costs and lost income are paid when the authorities close the site after a threat. Limit: the extension is optional, and the threat must usually lead to an official order."
    ],
