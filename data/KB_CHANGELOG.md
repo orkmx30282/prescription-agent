@@ -1913,6 +1913,16 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (after the third field test and the full run)
+
+- Approved by the author on 2026-12-26 (08:41). The pages behind the new items were read by Claude (AI).
+- impersonation_combined: a low transfer limit with a waiting period to raise it, and Japan's damage recovery payments. The texts are the ones already used in phone_scam.
+- earthquake_fire: flame-retardant curtains, rugs and bedding. The text is the one already used in home_fire.
+- school_safety: the GPS watch or tag for the way home has an SOS button; the photo platform is described as one where the school sets who can view and download; "If it is happening now" has its own words when the worry is abuse by an adult the children trust or sexual images of a pupil, real or AI-made.
+- outbreak_business: corrected. The words said that viruses grow in food; bacteria do, and norovirus multiplies in people. Food poisoning and food touched by a worker who carries norovirus are now named in A2, and A1 is limited to norovirus passed from person to person. Two new shields for food workers: touch-free hand-washing units, and a contract for regular stool tests.
+- phone_scam: when a fake support call and another scam call both apply, both sets of advice are shown. Before, only the first was. The words did not change.
+- Sources: https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf ; https://www.mhlw.go.jp/content/001761327.pdf ; https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html?id=12 ; https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people/sharing-nudes-and-semi-nudes-how-to-respond-to-an-incident-overview ; https://pixevety.com/?p=23944703 .
+
 ## 2026-12-25 (second field test: the items that waited for their pages, and Japanese examples for earthquakes)
 
 - Approved by the author on 2026-12-25 (22:16 and 22:21). The pages behind these items were opened by Claude before they were added.

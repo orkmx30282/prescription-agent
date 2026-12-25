@@ -352,7 +352,8 @@ export const KB = {
     "Gate C: follows the attacker's instructions (gives credentials or codes, or makes a transfer)": [
      "[Deterrence][Both] FIDO2 / passkeys (no one-time codes to read out): Sign-in uses passkeys bound to the genuine site, so where only passkeys are accepted, there is no password or code for the caller to learn, which breaks the chain to Gate D.",
      "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks the payee's name against the account and warns or delays first-time payments, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
-     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the customer can have the limit lifted, or decline it, at some banks online."
+     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the customer can have the limit lifted, or decline it, at some banks online.",
+     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D."
     ],
     "Gate D: fraudulent transfer or withdrawal": [
      "[Defense][Both] Lower daily transfer and withdrawal limits: The bank enforces a low daily limit, so a single scam cannot empty the account, which breaks the chain to losing savings (Gate E).",
@@ -363,7 +364,8 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate E) [Recovery][Individual] UK APP fraud reimbursement (Payment Systems Regulator, up to £85,000 per claim): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and the Australian Financial Complaints Authority (AFCA): Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
-    "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time, apart from a small amount the holder may have to bear."
+    "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time, apart from a small amount the holder may have to bear.",
+    "(via Gate E) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
    ],
    "last_checked": "2026-12-16 23:55"
   },
@@ -467,6 +469,8 @@ export const KB = {
     },
     "if_happening_now": "Hang up, and call the bank, agency or relative back on a number you already have. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
     "if_happening_now_by_entry": {
+     "A1": "Hang up, and call the bank, agency or relative back on a number you already have. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
+     "A2": "Hang up, and call the bank, agency or relative back on a number you already have. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
      "A3": "Hang up. Do not call a number shown on the screen, and do not let the caller control your computer. Hold down the Esc key for about 3 seconds and close the window; if it will not close, press Ctrl+Alt+Delete and restart. If the caller already has control, take the computer off the internet, then remove the remote-access software. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110)."
     }
    }
@@ -2209,7 +2213,9 @@ export const KB = {
      "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold back the fire, which breaks the chain to Gate C. Limit: an earthquake can cut the water supply."
     ],
     "Gate B2: damaged wiring starts a fire, including when power comes back": [],
-    "Gate B3: a heater tips over and sets nearby items on fire": [],
+    "Gate B3: a heater tips over and sets nearby items on fire": [
+     "[Deterrence][Individual] Flame-retardant curtains, rugs and bedding (Japan: products with the flame-retardant label; US: curtains tested to NFPA 701): The fabric does not catch easily and stops burning when the heat is taken away, so a heater or a stray flame next to it does not grow into a room fire, which breaks the chain to Gate C."
+    ],
     "Gate C: the fire spreads to the home and people": [
      "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, which gives time to escape and breaks the chain to Gate D1. The final decision and action rest with whoever hears the alarm: get out at once."
     ]
@@ -4814,8 +4820,8 @@ export const KB = {
    "max_depth": "D",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors → B (an outbreak among staff, residents or customers: starting threat)",
-    "A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms) → B"
+    "A1: an infectious disease spreading in the community (influenza, a new infection, norovirus passed from person to person) is brought in by staff, residents or visitors → B (an outbreak among staff, residents or customers: starting threat)",
+    "A2: food poisoning: food touched by a worker who carries norovirus, contaminated ingredients or water, or bacteria that grow in food held at the wrong temperature (including natural toxins in fish, plants and mushrooms) → B"
    ],
    "note": "Multi type. [Subject] An organization: a restaurant, school or company kitchen, food maker, hotel, care home, hospital ward, factory or office, as an organization managing hygiene and business continuity. A person's own illness, symptoms or treatment are medical and are not covered (suggest a doctor or pharmacist). STOP Rule: germs and toxins carried in by people, food and water (cannot be controlled). Never use 'poor hygiene awareness' as the STOP Rule. A1 and A2 converge on B (an outbreak among staff, residents or customers: starting threat). B → C1 (people fall seriously ill, and vulnerable residents or patients may die: final threat); B → C2 (operations stop: staff are absent, or a food business is ordered to suspend) → D (customers and trust are lost and the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hand-washing reminders, masks, temperature checks at the door and training depend on people and are not shields; ventilation, temperature-controlled storage with alarms, touch-free fittings and systems that let work go on are. Reporting to the health authority is not a shield.",
    "structure": {
@@ -4846,16 +4852,18 @@ export const KB = {
     }
    },
    "key_shields": {
-    "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus) is brought in by staff, residents or visitors": [
+    "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus passed from person to person) is brought in by staff, residents or visitors": [
      "[Deterrence][Organization] Mechanical ventilation sized for the room, with CO2 monitors and HEPA air cleaners in shared rooms: Airborne germs are diluted and removed, so one infected person is less likely to infect many, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Touch-free fittings (automatic doors, sensor taps and soap dispensers, foot-operated bins) in toilets, kitchens and entrances: Hands do not pick up germs from shared surfaces, which breaks the chain to Gate B.",
      "[Defense][Organization] CO2 monitors that show when ventilation is too low, with HEPA air cleaners in shared rooms (US CDC and German DGUV workplace guidance): stale air is noticed and filtered, so the risk of infection is lower, which breaks the chain to Gate B. Limit: helps with airborne infections only."
     ],
-    "Gate A2: contaminated ingredients or water, or bacteria and viruses that grow in food that is held at the wrong temperature (including natural toxins in fish, plants and mushrooms)": [
+    "Gate A2: food poisoning: food touched by a worker who carries norovirus, contaminated ingredients or water, or bacteria that grow in food held at the wrong temperature (including natural toxins in fish, plants and mushrooms)": [
      "[Detection][Organization] Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones (part of a HACCP-based system): Food that drifts out of the safe temperature is flagged at once, before bacteria multiply, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Blast chillers, and buying only from suppliers certified under a food-safety standard (e.g. FSSC 22000, or HACCP in Japan) with that written into the purchase contract: Cooked food cools quickly through the danger zone, and contaminated or toxic ingredients are less likely to come in, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Water treatment and backflow prevention on the site's water supply: Contaminated water cannot enter taps, ice machines or cooking water, which breaks the chain to Gate B.",
-     "[Defense][Organization] Kitchen laid out so that raw and cooked food never share a space (separate work areas and stores, and separate sinks for food to be cooked, food served raw, and utensils; Japan: the health ministry's manual for large kitchens, for 300 or more meals of one menu at a time or 750 a day): Germs on raw food are less likely to reach food that is ready to eat, which breaks the chain to Gate B."
+     "[Defense][Organization] Kitchen laid out so that raw and cooked food never share a space (separate work areas and stores, and separate sinks for food to be cooked, food served raw, and utensils; Japan: the health ministry's manual for large kitchens, for 300 or more meals of one menu at a time or 750 a day): Germs on raw food are less likely to reach food that is ready to eat, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Touch-free hand-washing units for food workers (sensor taps and soap dispensers in the kitchen and staff toilets; Japan: recommended in the health ministry's manual for large kitchens): Washed hands do not pick the virus up again from a tap, so less of it reaches the food, which breaks the chain to Gate B.",
+     "[Detection][Organization] Contract for regular stool tests of food workers that include norovirus (Japan: the health ministry's manual for large kitchens calls for a stool test at least once a month, and asks kitchens to try to include norovirus from October to March): A worker who carries the virus without symptoms can be found and kept away from food, which breaks the chain to Gate B. The final decision and action rest with whoever receives the result."
     ],
     "Gate B: an outbreak among staff, residents or customers (starting threat)": [
      "[Defense][Organization] Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency: Work goes on while sick staff stay home, which breaks the chain to Gate C2."
@@ -6101,6 +6109,14 @@ export const KB = {
      "Impact-absorbing surfacing under and around play equipment and in play areas (rubber tiles, poured rubber or loose fill tested for impact, e.g. to EN 1177 or ASTM F1292, in place of concrete or packed earth)": [
       "A4"
      ]
+    },
+    "if_happening_now_by_entry": {
+     "A1": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
+     "A2": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
+     "A3": "If a child has been abused, or sexual images of a pupil exist, real or AI-made: keep the child safe and away from the adult, and call the police at once (US 911, UK 999, Australia 000, Japan 110). Do not copy, share, save or delete the images. NCMEC's Take It Down is free and helps get images of under-18s off the platforms that take part.",
+     "A4": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
+     "A5": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
+     "A6": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real."
     }
    },
    "key_shields": {
@@ -6114,7 +6130,7 @@ export const KB = {
     "Gate A3: a staff member or volunteer abuses a child, or makes sexual images of pupils": [
      "[Deterrence][Organization] Criminal record checks before hiring anyone who works with children (Japan: the Japanese DBS system, from 25 December 2026, required of schools and licensed nurseries, and of clubs and cram schools only if they are certified; UK: enhanced DBS checks; US: state background checks): People with records of offences against children can be found and kept away from them, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Rooms designed so no adult is alone with a child out of sight (glass panels in doors, open-plan spaces, cameras in corridors): The private spaces where abuse happens are removed, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Photos of pupils taken and stored only on school-managed devices and one school photo platform, with device management that blocks copying to personal cloud storage and USB: Staff have no pupils' photos on their own phones or accounts, which breaks the chain to Gate B. Limit: photos already public on the school website or social media can still be copied, so publish few and none that show a face close up.",
+     "[Deterrence][Organization] Photos of pupils taken and stored only on school-managed devices and one photo platform where the school sets who can view and download (e.g. Pixevety), with device management that blocks copying to personal cloud storage and USB: Staff have no pupils' photos on their own phones or accounts, which breaks the chain to Gate B. Limit: photos already public on the school website or social media can still be copied, so publish few and none that show a face close up.",
      "[Deterrence][Organization] Web filter on the school network and on every school device that blocks AI 'nudify' and adult sites and reports attempts to the safeguarding lead (UK: the DfE filtering and monitoring standards): Attempts to make such images with the school's network or devices can be blocked and reported, which breaks the chain to Gate B. Limit: it does not reach a personal phone on mobile data. The final decision rests with the safeguarding lead who receives the report."
     ],
     "Gate A4: a child falls or is hurt while playing on equipment, hard surfaces or in the yard": [
@@ -6137,7 +6153,7 @@ export const KB = {
      "[Deterrence][Organization] Pickup system that releases a child only to an adult the parents have registered (e.g. Pikmykid, which checks each person's identity and permission at pickup), set so that no child leaves alone: A child does not set off alone or with a stranger, which breaks the chain to Gate B3."
     ],
     "Gate B3: a child is taken, or hit by a car, on the way home": [
-     "[Detection][Organization] GPS tag or watch issued to every child, with alerts to the parents and the club when the child leaves and arrives home: A child who is late can be noticed sooner and the last known location given to the police, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] GPS watch or tag with an SOS button issued to every child, with alerts to the parents and the club when the child leaves and arrives home: The child can call for help with one button, a child who is late can be noticed sooner, and the last known location can be given to the police, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
