@@ -1913,6 +1913,15 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-25 (second field test: the way home from a club, closed spaces, what to do now)
+
+- Approved by the author on 2026-12-25 (22:16). The author put six new worries into the live site and Claude checked the prescriptions; a second AI (Gemini) wrote its own prescriptions for two more worries, and Claude compared them with the knowledge base. Only items whose pages Claude could open are included; the others wait.
+- school_safety: a new starting point, A6 (an offender or a car comes near a child who is walking home) -> B3 (a child is taken, or hit by a car, on the way home) -> C / D, with a contracted ride home and GPS tags issued to every child. The prescription for "children walk home from our club" had answered with intruders and buses only.
+- workplace_injury: two new shields for tanks, pits and other closed spaces: a portable multi-gas detector worn by each worker, and a tripod and winch that pull a worker out from outside. Source for the second: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146 ((k)(3)).
+- "If it is happening now" added: landslide, vehicle_flood (A2 only), earthquake_shaking, earthquake_collapse, traffic_accident, bear_damage, bec_fraud, and a separate text for fake support calls in phone_scam (A3). Sources: https://usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs ; https://www.mlit.go.jp/river/sabo/pdf/hinan-kangaekata.pdf ; https://www.mlit.go.jp/report/press/content/001410818.pdf ; https://howardcountymd.gov/emergency-management/resource/flood-preparedness ; https://www.ready.gov/earthquakes ; https://www.police.pref.kanagawa.jp/assets/entry/f0836_10.pdf ; https://www.nps.gov/subjects/bears/safety.htm ; https://www.rinya.maff.go.jp/j/kokusei/kuma_tyuui.pdf ; https://www.ic3.gov/CrimeInfo/BEC ; https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/notes/business_mail.html ; https://www.ipa.go.jp/security/anshin/attention/2024/mgdayori20241119.html . The examples of landslide signs were seen only in search extracts.
+- sns_investment_fraud, romance_fraud and bec_fraud: damage recovery payments from a frozen account (Japan) added to the worst cases.
+- child_safety: location alerts no longer say that a change of route "is noticed at once"; a child who is late "can be noticed sooner".
+
 ## 2026-12-25 (field test: prescriptions made by a second AI from the worry alone)
 
 - Approved by the author on 2026-12-25 (21:56). A second AI (Gemini) wrote its own prescriptions for six worries without seeing the knowledge base; Claude compared them with it.
