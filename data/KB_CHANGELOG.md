@@ -1913,6 +1913,16 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-25 (second check from real worries: six worries, checked by a second AI)
+
+- Approved by the author on 2026-12-25 (21:39). A second AI (Gemini) checked the prescriptions for six worries; Claude opened the official pages and sorted the findings.
+- Two new shields: car_theft, Gate B, a maker's start lock set to arm by itself when the doors are locked; phone_scam and deepfake_scam, worst case, damage recovery payments from a frozen account (Japan).
+- traffic_accident: the drowsiness warning no longer says that it comes before the car drifts; cameras are named as another way to judge drowsiness. Fall detection on a watch is shown only for walking, cycling and riding a motorcycle (A3, A7, A4).
+- workplace_injury: a worker who is hurt "can be found sooner" (before: "is found at once").
+- phone_scam and deepfake_scam: US dispute rights now say that a transfer the person sent, even when tricked, is often not covered.
+- home_invasion: laminated glass, shutters and grilles added beside window film; Japanese examples added for doors and locks, windows and crime victim compensation.
+- school_safety: after-school clubs run separately from a school are not covered by the Japan Sport Council's benefit.
+
 ## 2026-12-25 (shields moved to the gate whose threat they keep from happening)
 
 - Approved by the author on 2026-12-24 and 2026-12-25.
