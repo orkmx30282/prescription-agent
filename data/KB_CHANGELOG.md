@@ -1913,6 +1913,13 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-25 (field test: prescriptions made by a second AI from the worry alone)
+
+- Approved by the author on 2026-12-25 (21:56). A second AI (Gemini) wrote its own prescriptions for six worries without seeing the knowledge base; Claude compared them with it.
+- "If it is happening now" added: storm_flood (leave while it is safe, keep out of floodwater, go to the highest floor if you cannot leave) and workplace_fire (sound the alarm, get everyone out, call from outside, do not go back in). Sources: https://www.ready.gov/floods ; https://www.gov.uk/government/publications/flash-flooding ; https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/poster.pdf ; https://www.fdma.go.jp/publication/ugoki/items/rei_0611_25.pdf . "Sound the alarm" and "do not go back in" were not checked with an official page.
+- outbreak_business: a new shield at Gate B, a kitchen laid out so that raw and cooked food never share a space.
+- Japanese examples added: home_fire (PSE mark on e-bike batteries, fire insurance), storm_flood (flood cover in fire insurance, support money for badly damaged homes), stalker (address support measures, prohibition orders, crime victims benefit).
+
 ## 2026-12-25 (field test on the live site: what to do when a child is missing)
 
 - Approved by the author on 2026-12-25 (21:52), after he tried six worries on the live site.
