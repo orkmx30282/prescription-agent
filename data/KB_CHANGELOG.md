@@ -1913,6 +1913,12 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (a record of worries that were not in the knowledge base)
+
+- data/CANDIDATE_WORRIES.csv is new. It keeps the drafts for worries that had no category: the root cause, the chain, the shields and their gates, the problems found, and what became of them. The author asked for it and approved it.
+- It is not part of the knowledge base, and the agents do not read it. A draft goes into the knowledge base only after a comparison with a second AI, a check of the sources and the author's approval.
+- Personal details are left out. The first entry is the avalanche draft, which became a category in #232.
+
 ## 2026-12-26 (twenty-first comparison with a second AI: snow on the roof, no-shows, a tractor, a road)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
