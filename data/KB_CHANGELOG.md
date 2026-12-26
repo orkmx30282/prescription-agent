@@ -1913,6 +1913,13 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (twenty-second comparison with a second AI, worries 2 to 4: ransomware at a small clinic, a child's online games, a hand caught in a machine)
+
+- ransomware: a managed security package for a small organization without IT staff is added at Gate C2, because the shields there were mostly for large organizations. "If it is happening now" for an organization names where to call in Japan, the UK and Australia.
+- child_safety: "If it is happening now" is written for the online start (A2), which had none. A parent's approval for every new app is added at Gate B, and Nintendo Switch is named among the family settings.
+- workplace_injury: "If it is happening now" says what not to do when a hand is caught in a machine. Product examples are named for interlocked doors and light curtains.
+- The second AI's advice to save screenshots of what was sent is narrowed: messages and account names are kept, and sexual images of a child are not forwarded.
+
 ## 2026-12-26 (twenty-second comparison with a second AI, worry 1: an older parent who may press the wrong pedal)
 
 - traffic_accident: the dashcam is no longer shown for A2 (the person's own driving). It shows that a crash was not the person's fault, so it does not stop liability for a crash that the person caused. It stays for the other starting points.

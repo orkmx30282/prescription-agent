@@ -606,6 +606,7 @@ export const KB = {
      "[Deterrence][Organization] Removing unnecessary internet exposure (replacing VPN appliances with ZTNA such as Zscaler Private Access, Cloudflare Access or Palo Alto Prisma Access; hiding admin interfaces): Devices and admin pages that need not be public are not exposed, so there is no publicly reachable appliance to exploit, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Automatic security updates for servers (e.g. ManageEngine Patch Manager Plus, AWS Systems Manager Patch Manager, unattended-upgrades on Linux) plus the vendor's automatic firmware updates for VPN and firewall appliances that support them: Fixes for the OS, middleware such as PHP and appliance firmware are applied automatically once vendors release them, so known vulnerabilities are closed sooner, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Web application firewall (e.g. Cloudflare WAF, AWS WAF): Requests matching known exploit patterns are blocked in front of the web server, which breaks the chain to Gate C2.",
+     "[Detection][Organization] Managed security package for a small organization without IT staff (Japan: the services on IPA's Cybersecurity Otasuketai list): The provider watches the network, the PCs or both from outside, finds suspicious behavior and helps to deal with it, so an attack is noticed early even if nobody in the office knows about security, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] EDR with tamper protection (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint): Malicious behavior, command-and-control beaconing, process injection and fileless payloads can be detected in real time, and the process stopped and the host isolated (automatically where that is turned on), and tamper protection makes it harder for EDR-killer tools to switch the agent off, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Egress restriction and DNS filtering (next-generation firewall allow-list, Cisco Umbrella, etc.): Traffic to unapproved destinations and lookups of malicious domains are blocked, so the malware cannot reach a command-and-control server, which breaks the chain to Gate C2."
     ],
@@ -635,6 +636,7 @@ export const KB = {
     ],
     "Gate B2: the attachment runs and malware starts": [
      "[Deterrence][Organization] Egress restriction and DNS filtering (next-generation firewall allow-list, Cisco Umbrella, etc.): Traffic to unapproved destinations and lookups of malicious domains are blocked, so the malware cannot reach a command-and-control server, which breaks the chain to Gate C2.",
+     "[Detection][Organization] Managed security package for a small organization without IT staff (Japan: the services on IPA's Cybersecurity Otasuketai list): The provider watches the network, the PCs or both from outside, finds suspicious behavior and helps to deal with it, so an attack is noticed early even if nobody in the office knows about security, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] EDR with tamper protection (e.g. CrowdStrike Falcon, Microsoft Defender for Endpoint): Malicious behavior, command-and-control beaconing, process injection and fileless payloads can be detected in real time, and the process stopped and the host isolated (automatically where that is turned on), and tamper protection makes it harder for EDR-killer tools to switch the agent off, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] Using a standard (non-administrator) account for daily use: Malware started from your everyday account runs without administrator rights, so it cannot take over the whole PC without an extra approval, which breaks the chain to Gate D1.",
      "[Deterrence][Organization] Not exposing RDP to the internet (block TCP 3389 at the firewall): Remote Desktop is not reachable from the internet, so there is nothing to brute-force, which breaks the chain to Gate C1.",
@@ -742,7 +744,10 @@ export const KB = {
       "individual": "files are encrypted"
      }
     },
-    "if_happening_now": "Cut the affected machines off the network (cable and Wi-Fi) without wiping them, keep the backups disconnected, and call your incident-response firm or insurer and the police."
+    "if_happening_now": {
+     "organization": "Cut the affected machines off the network (cable and Wi-Fi) without wiping them, keep the backups disconnected, and call your incident-response firm or insurer and the police. Where to call for advice: Japan: the IPA advice line 03-5978-7509 (weekdays, 10:00 to 17:00); a clinic or hospital also tells the health ministry at once, 03-6812-7837, and one run by an A1 member of the Japan Medical Association can call its free help line, 0120-179-066 (every day, 6:00 to 21:00). UK: Report Fraud 0300 123 2040. Australia: 1300 292 371 (24 hours).",
+     "individual": "Cut the affected machines off the network (cable and Wi-Fi) without wiping them, keep the backups disconnected, and call your incident-response firm or insurer and the police."
+    }
    }
   },
   "bec_fraud": {
@@ -1340,8 +1345,9 @@ export const KB = {
     ],
     "Gate A2: someone contacts the child online": [
      "[Deterrence][Individual] Parental controls (Apple Screen Time with Communication Limits, Google Family Link): On the child's device, the parent decides who can call or message the child through the phone and message apps these controls cover, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Apple Communication Safety and in-app parental controls (e.g. Roblox, Xbox, PlayStation and Discord family settings): Nudity is blurred for child accounts and chat with strangers is turned off or limited, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] A child's phone or watch that can contact only parent-approved people (e.g. Gabb, TickTalk; Apple Communication Limits, where parents approve new contacts): strangers cannot call or message the child through the phone and message apps these controls cover, which breaks the chain to Gate B. Limit: it does not cover other devices or games the child uses, and a Gabb phone must first be switched to parent-managed contacts."
+     "[Deterrence][Individual] Apple Communication Safety and in-app parental controls (e.g. Nintendo Switch, Roblox, Xbox, PlayStation and Discord family settings): Nudity is blurred for child accounts and chat with strangers is turned off or limited, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] A child's phone or watch that can contact only parent-approved people (e.g. Gabb, TickTalk; Apple Communication Limits, where parents approve new contacts): strangers cannot call or message the child through the phone and message apps these controls cover, which breaks the chain to Gate B. Limit: it does not cover other devices or games the child uses, and a Gabb phone must first be switched to parent-managed contacts.",
+     "[Deterrence][Individual] A parent's approval for every new app (Google Family Link; Apple Ask to Buy): The child cannot install the messaging app that a stranger in a game asks them to move to, which breaks the chain to Gate B."
     ],
     "Gate A3: an AI chatbot or AI companion app sends the child sexual or violent messages": [
      "[Deterrence][Individual] Parental controls that block apps above the child's age rating and need a parent's approval for new apps (Apple Screen Time content restrictions and Ask to Buy; Google Family Link): Companion apps rated for older users cannot be installed, which breaks the chain to Gate D. Limit: the ratings come from app makers and stores, and chatbots used in a web browser need web filters as well.",
@@ -1396,7 +1402,8 @@ export const KB = {
      }
     },
     "if_happening_now_by_entry": {
-     "A1": "If your child is missing or has been taken, call the police at once (US 911, UK 999, Australia 000, Japan 110). Do not wait to see whether the child comes back."
+     "A1": "If your child is missing or has been taken, call the police at once (US 911, UK 999, Australia 000, Japan 110). Do not wait to see whether the child comes back.",
+     "A2": "If your child has already sent photos or an address, or is being threatened: tell the child that it is not their fault, do not pay, and stop answering. Keep the messages and the other person's account name, and do not forward any sexual image to anyone. If someone may come to your home or meet the child, call the police at once (US 911, UK 999, Australia 000, Japan 110). If not, report it today: Japan #9110, US NCMEC CyberTipline 1-800-843-5678, UK CEOP, Australia the ACCCE (the police-led centre against child exploitation). NCMEC's Take It Down is free and helps get sexual images of under-18s off the platforms that take part."
     }
    }
   },
@@ -4750,7 +4757,7 @@ export const KB = {
       "A1"
      ]
     },
-    "if_happening_now": "If someone is hurt now, stop the machine or cut the power first, then call for an ambulance (US 911, UK 999, Australia 000, Japan 119). If someone has fallen from a height, do not move them unless they are in danger where they lie, and tell them to keep their head still. Do not touch a person who is still in contact with electricity. Do not go in after someone who has collapsed in a tank, pit or other closed space: the air may be deadly, so call the fire service and wait for people with breathing equipment."
+    "if_happening_now": "If someone is hurt now, stop the machine or cut the power first, then call for an ambulance (US 911, UK 999, Australia 000, Japan 119). If a hand or an arm is caught in a machine, say so on the phone, do not pull it out by force and do not run the machine backwards: wait for the rescuers. If someone has fallen from a height, do not move them unless they are in danger where they lie, and tell them to keep their head still. Do not touch a person who is still in contact with electricity. Do not go in after someone who has collapsed in a tank, pit or other closed space: the air may be deadly, so call the fire service and wait for people with breathing equipment."
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
@@ -4758,7 +4765,7 @@ export const KB = {
      "[Deterrence][Organization] Mobile elevated work platforms or fixed work stands in place of ladders for routine work at height: Workers stand inside a guarded platform instead of on a ladder, which breaks the chain to Gate B."
     ],
     "Gate A2: moving machinery (presses, conveyors, rollers, robots, cutting machines)": [
-     "[Defense][Organization] Fixed guards and interlocked doors on machines, and light curtains or safety laser scanners at the danger zone (e.g. to ISO 13849 or IEC 62061 safety levels): The machine stops before a hand or body reaches the danger zone, as long as it can stop fast enough and the light curtain or scanner is set at the right distance, which breaks the chain to Gate B.",
+     "[Defense][Organization] Fixed guards and interlocked doors on machines, and light curtains or safety laser scanners at the danger zone (e.g. to ISO 13849 or IEC 62061 safety levels; e.g. Omron door switches that keep the door locked, Keyence GL-R light curtains): The machine stops before a hand or body reaches the danger zone, as long as it can stop fast enough and the light curtain or scanner is set at the right distance, which breaks the chain to Gate B.",
      "[Defense][Organization] Two-hand controls on presses: The press cannot cycle while a hand is in the tool, which breaks the chain to Gate B."
     ],
     "Gate A3: loads, tools or stock that can fall, and moving forklifts and cranes": [
