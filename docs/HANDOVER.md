@@ -8,7 +8,7 @@
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
 - サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。今の版は、公開サイトのファイルを main と比べて確かめる。手順は「7. 公開の手順」)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
-- KB:109分類、テスト事例 360件以上。台本テスト(実モデルなし)170件以上。
+- KB:112分類、テスト事例 360件以上。台本テスト(実モデルなし)170件以上。
 
 ## 2. 作業の決まり(継続)
 - **役割(12/20 に決定):** 大宮さんは実地テスト(公開サイトでの実際の事例と、手元での実モデルテスト)と、他の AI への品質チェックの依頼を行い、その結果を Claude に渡す。Claude は結果を「すでにある/採らない/提案する」に仕分け、提案はまとめて1回で確認を取る。仕分けの記録は docs/EXTERNAL_REVIEWS.md に残す(詳しくは docs/SUSTAINABILITY.md)。

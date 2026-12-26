@@ -5146,6 +5146,64 @@
      "A"
     ]
    }
+  },
+  {
+   "id": "school-lunch-allergy",
+   "audience": "organization",
+   "input": "We cook lunches for an elementary school. I am afraid that we will serve a child with a food allergy the wrong meal and that the child's life will be in danger.",
+   "expect": [
+    "school_safety"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:給食で食物アレルギーの子に誤って出す",
+   "entries": {
+    "school_safety": [
+     "A7"
+    ]
+   }
+  },
+  {
+   "id": "golf-lightning",
+   "audience": "individual",
+   "input": "I play golf and hike with friends in summer. I am afraid that a thunderstorm will come suddenly and that I will be struck by lightning with nowhere to hide.",
+   "expect": [
+    "lightning_strike"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:ゴルフや登山の時の落雷",
+   "entries": {
+    "lightning_strike": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "zipline-trampoline",
+   "audience": "organization",
+   "input": "We run an outdoor park with zip lines and trampolines. I worry that a guest will fall from the equipment and be badly hurt.",
+   "expect": [
+    "attraction_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:ジップラインやトランポリンからの落下",
+   "entries": {
+    "attraction_accident": [
+     "A1",
+     "A3",
+     "A2?"
+    ]
+   }
+  },
+  {
+   "id": "hornet-nest-garden",
+   "audience": "individual",
+   "input": "There is a big hornet nest high in a tree in our garden. I am afraid that my child will be stung many times while playing.",
+   "expect": [
+    "wasp_nest"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:庭のスズメバチの巣",
+   "entries": {
+    "wasp_nest": [
+     "A"
+    ]
+   }
   }
  ]
 }

@@ -1913,6 +1913,18 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (seventeenth comparison with a second AI: school-lunch allergies, lightning, attractions, a hornet nest)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
+- lightning_strike (new category, the 110th): a thundercloud builds up (A) → B → C → D, with a portable lightning detector.
+- attraction_accident (new category, the 111th, for organizations): a zip line (A1), a high course (A2) or a trampoline (A3) → B → C1 / C2.
+- wasp_nest (new category, the 112th): a nest near the home (A) → B → C → D, with removal by a company or poison bait.
+- school_safety: a new route, A7 (a child with a food allergy eats meals made for many children) → B7 → C / D, with a system that checks the menu against each child's allergies, and what to do now.
+- avalanche: Montbell's mountain insurance added as an example for Japan.
+- drone_accident: the note now says to draw A1 whenever the fear is that the drone falls. In the real-model test of 14:32 the map had only A2.
+- Not confirmed: the text of the two trampoline standards.
+- Four test worries added, and the real-model test of 14:32 (8 of 10 passed) added to TEST_RUNS.csv.
+
 ## 2026-12-26 (sixteenth comparison with a second AI: a crowd crush, a falling drone, an avalanche, collapsing alone at home)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. An avalanche prescription drafted on the public site, and the second AI's comments on it, were used as well. The author approved every change.
