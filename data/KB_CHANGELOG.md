@@ -1913,6 +1913,10 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (the "Copy as text" button is back)
+
+- The page has two copy buttons: "Copy the prescription" keeps the boxes and colors, and "Copy as text" copies the plain text alone, as before.
+
 ## 2026-12-26 (copy a prescription with its boxes and colors)
 
 - The page's "Copy as text" button is now "Copy the prescription". Pasted into Word, Google Docs or an email, the prescription keeps its boxes and colors; pasted into a chat or a text file, it is the same plain text as before. The knowledge base is not changed.
