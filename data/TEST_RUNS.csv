@@ -40,3 +40,5 @@
 2026-12-25 23:05,4e0884c,104,362,real model,362,354,0,9,8,2-2 7-2 10-3 snowflake aiid-agent-traffic leak-server-room vcdb2-letter-address u-6,pa/kb_test_results.md
 2026-12-26 09:58,1828041,104,363,real model,2,2,0,0,0,,pa/kb_test_results.md
 2026-12-26 10:30,300b22d,104,363,real model,363,352,0,9,7,2-2 4-3 8-1 10-3 11-4 snowflake aiid-invoice-unicode aiid-agent-traffic leak-server-room vcdb2-letter-address u-6,pa/kb_test_results.md
+2026-12-26 11:18,6631eae,104,363,real model,55,51,0,9,7,2-2 docomo-account u-5 u-7,pa/kb_test_results.md
+2026-12-26 11:33,fb8f40c,104,364,real model,51,48,0,9,8,2-2 ind-chem-near-home u-3,pa/kb_test_results.md

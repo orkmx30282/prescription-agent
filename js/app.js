@@ -713,6 +713,25 @@ export class App {
   }
 
   /**
+   * Two worst cases can have exactly the same recovery measures. They are written out once; the
+   * later worst case gets a line that points back to them.
+   *
+   * :param worstCases: The map's worst cases.
+   * :return: For each worst case, that line, or "" when its own measures are to be shown.
+   */
+  static sameRecovery(worstCases) {
+    const first = new Map();
+    return worstCases.map((item) => {
+      const shields = item.shields || [];
+      const key = JSON.stringify(shields.map((shield) => [shield.name, shield.summary]));
+      if (!shields.length) return "";
+      if (first.has(key)) return `The same ${shields.length === 1 ? "measure" : `${shields.length} measures`} as above, under "${first.get(key)}"`;
+      first.set(key, item.description);
+      return "";
+    });
+  }
+
+  /**
    * Write a prescription as plain text, for pasting into a message or a document. It holds what
    * the panel shows and nothing from the chat or the model settings.
    *
@@ -720,6 +739,7 @@ export class App {
    * :return: The text.
    */
   static asText(map) {
+    const same = App.sameRecovery(map.worst_cases);
     const line = (shield) => `- ${shield.type ? `[${App.label(shield.type)}${shield.inferred ? ", inferred" : ""}]` : "[Type not given]"} ${shield.name}: ${shield.summary}`
       + (shield.catalogue === true ? " (from the shield catalogue, added for this worry)" : "")
       + (shield.new === true ? " (not in the shield catalogue: check it before you rely on it)" : "");
@@ -738,9 +758,9 @@ export class App {
       parts.push(lines.join("\n"));
     }
     parts.push("Worst cases");
-    for (const item of map.worst_cases) {
-      parts.push([item.description, ...(item.shields || []).map(line)].join("\n"));
-    }
+    map.worst_cases.forEach((item, index) => {
+      parts.push([item.description, ...(same[index] ? [`- ${same[index]}`] : (item.shields || []).map(line))].join("\n"));
+    });
     parts.push("Made with Prescriptions for Peace of Mind: https://prescriptions-peace-of-mind.netlify.app");
     return parts.join("\n\n");
   }
@@ -839,13 +859,20 @@ export class App {
     }
     this.mapGates.replaceChildren(...rows);
     const worst = [];
-    for (const item of map.worst_cases) {
+    const same = App.sameRecovery(map.worst_cases);
+    for (const [at, item] of map.worst_cases.entries()) {
       const card = document.createElement("article");
       card.className = "worst";
       const text = document.createElement("p");
       text.textContent = item.description;
       const list = document.createElement("ul");
-      (item.shields || []).forEach((shield, index) => list.append(App.shieldItem(shield, index + 1)));
+      if (same[at]) {
+        const note = document.createElement("li");
+        note.textContent = same[at];
+        list.append(note);
+      } else {
+        (item.shields || []).forEach((shield, index) => list.append(App.shieldItem(shield, index + 1)));
+      }
       card.append(text, list);
       worst.push(card);
     }

@@ -1147,3 +1147,15 @@ test("a worry the knowledge base does not have is not forced into a registered o
   assert.match(PrescriptionRules.assemble({ category: "business_disaster", audience: "individual", starting_points: [] }).reason, /points to earthquake_shaking/);
   App.page.clearPrescription();
 });
+
+test("recovery measures that two worst cases share are written out once", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  const { map } = PrescriptionRules.assemble({ category: "sns_investment_fraud", audience: "individual", starting_points: ["A1", "A2"] });
+  assert.equal(map.worst_cases.length, 2);
+  const text = App.asText(map);
+  assert.equal(text.split("Petition for remission of seized money").length - 1, 1);
+  assert.match(text, /\(via Gate E\)\n- The same 6 measures as above, under ".*\(via Gate D2\)"/);
+  const other = PrescriptionRules.assemble({ category: "workplace_violence", audience: "organization", starting_points: ["A4"] }).map;
+  assert.doesNotMatch(App.asText(other), /The same/);
+});
