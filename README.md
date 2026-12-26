@@ -71,14 +71,14 @@ Shields are also checked one by one against official sources. The list is
 `data/SOURCE_CHECKS.csv`, built from the knowledge base by `node tools/list_source_checks.mjs`:
 every shield that names a law, programme, product, app or service, gives a number (a date,
 an amount, a limit, a rating), names a standard or gives an example for one country, and
-every category note. Of 864 entries, 103 name no
-product, law or figure to compare with a source. Of the other 761, 590 have no open point on
-record, and more than 500 were corrected. For 171, sources
+every category note. Of 870 entries, 103 name no
+product, law or figure to compare with a source. Of the other 767, 595 have no open point on
+record, and more than 500 were corrected. For 172, sources
 confirm the main point, but some details, such as a country, a product or one of several facts
 in a note, are not checked yet ("main point checked"). The note of each says what is left. Most of the reading was done in
 December 2026 with an AI assistant (Claude). Official pages are used where they could be
 read, and news or trade sites otherwise. Some shields appear in more than one category, so
-68 entries repeat the text of another. When a checked shield's text
+70 entries repeat the text of another. When a checked shield's text
 changes, the tool sets it back to "needs recheck", and a test fails if the list falls behind
 the knowledge base.
 
