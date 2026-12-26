@@ -58,7 +58,7 @@ export class App {
     fake_ai_tool: "Fake AI app, extension or MCP server",
     slopsquatting: "Malware under package names AI invents (slopsquatting)",
     prepaid_supplier_failure: "Business you paid in advance goes bust",
-    vacant_house: "Empty house (arson, break-in, squatters)",
+    vacant_house: "Empty house (arson, break-in, falling roof)",
     lost_pet: "Lost or stolen pet",
     rental_deposit_dispute: "Rental deposit kept at move-out",
     telecom_mis_selling: "Phone or internet contract pushed by a salesperson",

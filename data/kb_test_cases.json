@@ -4945,6 +4945,21 @@
      "A4"
     ]
    }
+  },
+  {
+   "id": "vacant-house-roof",
+   "audience": "individual",
+   "input": "My father died and his house now stands empty. I am afraid that someone will set fire to it, or that the roof will fall apart and hurt a person walking past.",
+   "expect": [
+    "vacant_house"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較(型2の11回目):空き家の放火と屋根の崩落",
+   "entries": {
+    "vacant_house": [
+     "A1",
+     "A3"
+    ]
+   }
   }
  ]
 }
