@@ -719,6 +719,15 @@ class PageTest {
     for (const worst of App.page.prescription.worst_cases) {
       assert.ok(text.includes(worst.description));
     }
+    // The copy with boxes and colors holds the same words, and nothing in them becomes markup.
+    const words = (value) => value.replace(/<[^>]*>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/[\s•-]+/g, " ");
+    const html = words(App.asHtml(App.page.prescription));
+    for (const line of text.split("\n").map((item) => words(item).trim()).filter(Boolean)) {
+      for (const part of line.split(/: |\] /)) {
+        assert.ok(html.includes(words(part).trim()), part);
+      }
+    }
+    assert.doesNotMatch(App.asHtml({ ...App.page.prescription, subject: "<img src=x>" }), /<img/);
     const version = App.page.getState().version;
     document.getElementById("clear-map").dispatch("click");
     assert.equal(App.page.getState().prescription, null);
