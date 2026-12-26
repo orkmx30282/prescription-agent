@@ -1913,6 +1913,12 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (after the full run: worries sent to the wrong category)
+
+- Approved by the author on 2026-12-26. No gate or shield changed.
+- service_outage: the keyword "AI agents are hammering our website" moved here from ai_loss_of_control, whose note now sends other people's AI agents and crawlers to service_outage.
+- js/app.js, js/rules.js, site-actions.js: an agent that reads the shield catalogue and then falls back on a registered worry is asked once whether it fits; a second ["all"] says to draw the worry as unregistered when no cause fits; a refusal for the wrong audience names the categories the note points to. Not yet tried on a real model.
+
 ## 2026-12-26 (three shields for lives)
 
 - Approved by the author on 2026-12-26. The pages behind the items were read by Claude (AI).

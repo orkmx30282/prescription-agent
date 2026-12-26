@@ -663,6 +663,23 @@ export class PrescriptionRules {
   }
 
   /**
+   * Where else to look when a category does not serve an audience: the other registered worries that
+   * its own note names and that have shields for that audience.
+   *
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :return: A sentence for the agent, or "" when the note names none.
+   */
+  static elsewhere(id, audience) {
+    const fits = PrescriptionRules.AUDIENCES[audience] || [];
+    const serves = (data) => (data.structure?.audiences || [audience]).includes(audience)
+      && Object.values(data.key_shields || {}).flat().some((line) => fits.includes(PrescriptionRules.parseShield(line).actor || audience));
+    const words = new Set(String(KB.categories[id]?.note || "").match(/[a-z]+(?:_[a-z]+)*/g) || []);
+    const named = [...words].filter((word) => word !== id && Object.hasOwn(KB.categories, word) && serves(KB.categories[word]));
+    return named.length ? ` For an ${audience}, the note of ${id} points to ${named.join(", ")}: compare the closest with compare_worries first.` : "";
+  }
+
+  /**
    * Build a registered worry's prescription from the knowledge base alone. The agent only chooses;
    * every gate, link, shield and worst case comes from here, so the same choice always gives the
    * same prescription and all of them can be checked without a model.
@@ -682,7 +699,7 @@ export class PrescriptionRules {
       return { ok: false, reason: 'audience must be "individual" or "organization".' };
     }
     if (data.structure.audiences && !data.structure.audiences.includes(audience)) {
-      return { ok: false, reason: `${id} is for ${data.structure.audiences.join(" and ")} only. Check the audience; if it is right, use another category that fits, or "unregistered".` };
+      return { ok: false, reason: `${id} is for ${data.structure.audiences.join(" and ")} only. Check the audience; if it is right, use another category that fits, or "unregistered".${PrescriptionRules.elsewhere(id, audience)}` };
     }
     const points = PrescriptionRules.startingPoints(id, audience);
     const asked = [...new Set((choice.starting_points || []).map((item) => /\bA[0-9]*\b/.exec(String(item))?.[0]).filter(Boolean))];
@@ -2239,7 +2256,7 @@ export class PrescriptionRules {
       ? Object.values(KB.categories[map.category].key_shields || {}).flat().filter((line) => fits.includes(PrescriptionRules.parseShield(line).actor || map.audience))
       : null;
     if (ownShields && !ownShields.length) {
-      problems.unshift(`${map.category} has no shields for an ${map.audience}. Check the audience; if it is right, use another category that fits, or "${PrescriptionRules.UNREGISTERED}".`);
+      problems.unshift(`${map.category} has no shields for an ${map.audience}. Check the audience; if it is right, use another category that fits, or "${PrescriptionRules.UNREGISTERED}".${PrescriptionRules.elsewhere(map.category, map.audience)}`);
     }
     for (const gap of PrescriptionRules.unfinished(map)) {
       // First in the list: the reason shows only the first problems, and this one matters most.

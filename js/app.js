@@ -39,6 +39,7 @@ export class App {
     this.askedStart = "";
     this.askedAll = "";
     this.brokenCalls = 0;
+    this.readCatalogue = false;
     this.choiceShown = "";
     this.choiceBoxes = new Map();
     this.browsing = "";
@@ -283,6 +284,12 @@ export class App {
       const note = misplaced.length ? ` ${misplaced.join(", ")} is a harm, not a starting point: put the feared one in feared_harm.` : "";
       return { ok: false, reason: `Nothing is drawn yet: starting_points names no starting point of ${choice.category}.${note} Pick only those the visitor's words describe: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the words name no cause at all, send ["all"]. Call it again with every field filled in.` };
     }
+    // The shield catalogue is only for a worry that is not registered. An agent that read it and then
+    // falls back on a registered worry had seen that none fits: ask once, with the definition.
+    if (checkFit && this.askStart && this.readCatalogue && PrescriptionRules.categoryIds().includes(choice?.category)) {
+      this.readCatalogue = false;
+      return { ok: false, reason: `Nothing is drawn yet: you read the shield catalogue, which is only for a worry that is not registered, and then chose ${choice.category}: "${PrescriptionRules.getCategory(choice.category).definition}" If that is not the danger the visitor fears, draw it as unregistered: draft the map and call show_prescription. If it is, send this call again.` };
+    }
     // ["all"] draws every cause, so a worry that names one cause ("the summer heat") would also get
     // the others. Show the causes once; a second ["all"] is sent back once more with a short reminder
     // to keep only the causes in the visitor's words. A third ["all"] is drawn from the worry's usual
@@ -294,7 +301,7 @@ export class App {
       if (allAsked === 0) {
         return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Leave out a starting point about a device, place or target the visitor's words do not mention (a phone, when they speak only of a PC). Send ["all"] again only if they name none of them.` };
       }
-      return { ok: false, reason: `Nothing is drawn yet: ["all"] came again for ${choice.category}. Read the visitor's words once more and send in starting_points only the ids from the list you were given whose cause those words describe; leave out every other one. If one cause is named, send that one alone.` };
+      return { ok: false, reason: `Nothing is drawn yet: ["all"] came again for ${choice.category}. Read the visitor's words once more and send in starting_points only the ids from the list you were given whose cause those words describe; leave out every other one. If one cause is named, send that one alone. If none of those causes could bring about what the visitor fears, ${choice.category} is not the visitor's worry: draw it as unregistered.` };
     }
     if (checkFit && this.askStart && allSent && points.length > 1 && allAsked >= 2) {
       const starts = PrescriptionRules.usualStarts(choice.category, choice.audience).map((point) => point.id);
@@ -419,6 +426,7 @@ export class App {
     this.askedStart = "";
     this.askedAll = "";
     this.brokenCalls = 0;
+    this.readCatalogue = false;
     this.prescription = map;
     this.version += 1;
     this.renderMap();
@@ -500,6 +508,7 @@ export class App {
    */
   clearPrescription() {
     this.brokenCalls = 0;
+    this.readCatalogue = false;
     if (this.prescription) {
       this.prescription = null;
       this.choice = null;

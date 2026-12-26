@@ -56,7 +56,7 @@ agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page
 - `data/kb_test_cases.json`: 363 test worries, each with the category it should reach; `tools/run_kb_tests.mjs` runs them through the agent network on a real model (your OpenRouter key in the environment variable `OPENROUTER_API_KEY`) and writes `tools/out/kb_test_results.md`, with every tool call of a failed case in `kb_test_details.txt`
 - `prescription_map.hocon`: source of the network. Build: `node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json`
 - Generated, do not edit: `prescription_map.network.json`, `agent-mcp.json`, `.well-known/` (copied to `well-known/`, which `_redirects` serves at `/.well-known/` because Netlify leaves dot folders out of a manual deploy; a test checks the copies match), `bridge/action-bridge.html`, `bridge/agent-manifest.json`
-- `runtime/`: the agentify-website skill's browser runtime, unchanged
+- `runtime/`: the agentify-website skill's browser runtime, with small changes for this site (for example `runtime/links.js`, which takes outside web links out of replies)
 - `_headers`: headers for Netlify (CORS on the public files, CSP on the sandbox worker)
 
 ## Keeping the knowledge base current
@@ -94,7 +94,7 @@ and which copy is the master, is listed in `docs/WHERE_THINGS_ARE.md`.
     node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json --check
     node --test "tests/*.test.mjs"
 
-End-to-end, on a real model (a run of 306 cases cost about 4.6 US dollars on Gemma 4 31B):
+End-to-end, on a real model (a run of 362 cases cost about 2 US dollars on Gemma 4 31B, on 2026-12-25):
 
     node tools/run_kb_tests.mjs                  # all cases
     node tools/run_kb_tests.mjs --only 9-2,ai-1  # chosen cases
