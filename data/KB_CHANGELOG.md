@@ -1913,6 +1913,10 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (a gate is breached, it does not happen)
+
+- The line between two rows of gates now says "If Gate A2 is breached, the chain moves on to Gate B2" (before: "If Gate A2 happens"). A threat happens; a gate is breached. With several gates above, one of them is enough, so the verb is singular.
+
 ## 2026-12-26 (the "Copy as text" button is back)
 
 - The page has two copy buttons: "Copy the prescription" keeps the boxes and colors, and "Copy as text" copies the plain text alone, as before.
