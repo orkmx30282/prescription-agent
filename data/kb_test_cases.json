@@ -5318,6 +5318,63 @@
      "A"
     ]
    }
+  },
+  {
+   "id": "care-home-staff",
+   "audience": "organization",
+   "input": "We run a care home with 20 beds. We are short of staff, they keep quitting one after another, and I worry that we will no longer be able to look after our residents.",
+   "expect": [
+    "staff_shortage"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:有料老人ホームの人手不足",
+   "entries": {
+    "staff_shortage": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "stroller-station",
+   "audience": "individual",
+   "input": "I often take my one-year-old through the station in a stroller. I am afraid of falling down the escalator, the stairs or the slope of the platform together with the stroller.",
+   "expect": [
+    "stroller_fall"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:駅でベビーカーごと落ちる",
+   "entries": {
+    "stroller_fall": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "museum-loan-works",
+   "audience": "organization",
+   "input": "We are a small museum. I worry that precious works we have borrowed will be broken in an earthquake or when a visitor bumps into them.",
+   "expect": [
+    "artwork_damage"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:借りている作品の破損",
+   "entries": {
+    "artwork_damage": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "new-house-defects",
+   "audience": "individual",
+   "input": "I bought a newly built house. I am afraid that after moving in we will find defects such as a leaking roof or a tilting floor and that we will not be able to pay for the repairs.",
+   "expect": [
+    "home_defect"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:新築の家の欠陥",
+   "entries": {
+    "home_defect": [
+     "A"
+    ]
+   }
   }
  ]
 }
