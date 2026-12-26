@@ -18,7 +18,7 @@ watching. Asking the author to be more careful is not a shield.
 | Who | Role |
 |---|---|
 | The author | **Field tests**: tries real worries on the live site and runs the real-model tests on his computer (`tools/run_kb_tests.mjs`, results in `C:\work\pa\tools\out`). **Outside reviews**: from time to time asks other AI systems to check the quality of the site and the knowledge base, and passes their findings to Claude. **Approval**: approves every change before it is merged or published. |
-| Claude (in a working session) | Prepares the changes, runs the tools, sorts outside reviews and field-test results, puts all proposed changes to the author for approval in one batch, opens pull requests only for what he has approved (the author merges them), and keeps `docs/HANDOVER.md` current. |
+| Claude (in a working session) | Prepares the changes, runs the tools, sorts outside reviews and field-test results, puts all proposed changes to the author for approval in one batch, opens pull requests only for what he has approved and merges them after the checks pass, and keeps `docs/HANDOVER.md` current. |
 | Machines | Checks on every pull request and the note on old knowledge. Deploys from `main` are planned. |
 
 ### Outside reviews

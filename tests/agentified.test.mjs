@@ -1121,3 +1121,29 @@ test("the draw result says what the visitor can change on the page, and nothing 
   assert.equal(many.ok, true, many.reason);
   assert.equal(many.can_change_on_the_page, "the starting points or the worry");
 });
+
+test("a worry the knowledge base does not have is not forced into a registered one", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  App.page.clearPrescription();
+  App.page.askedStart = ""; App.page.askedAll = "";
+  // The agent reads the catalogue (only for unregistered worries), then falls back on a registered one.
+  const wind = { category: "business_disaster", audience: "organization", subject: "Your company", protect: "your wind farm", feared_harm: "E", starting_points: ["A3"] };
+  App.page.readCatalogue = true;
+  const asked = App.page.drawRegistered(wind);
+  assert.equal(asked.ok, false);
+  assert.match(asked.reason, /only for a worry that is not registered/);
+  assert.match(asked.reason, /A natural disaster damages an organization's buildings/);
+  assert.equal(App.page.drawRegistered(wind).ok, true);
+  assert.equal(App.page.drawRegistered(wind).ok, true);
+  // A second ["all"] also says what to do when no cause fits.
+  const zoo = { category: "workplace_injury", audience: "organization", subject: "Your zoo", protect: "your visitors", feared_harm: "C1", starting_points: ["all"] };
+  assert.doesNotMatch(App.page.drawRegistered(zoo).reason, /unregistered/);
+  assert.match(App.page.drawRegistered(zoo).reason, /workplace_injury is not the visitor's worry: draw it as unregistered/);
+  // The wrong audience: the reply names the worry the notes give for the right one.
+  const hijack = PrescriptionRules.assemble({ category: "ai_agent_hijack", audience: "organization", starting_points: ["A1"] });
+  assert.equal(hijack.ok, false);
+  assert.match(hijack.reason, /the note of ai_agent_hijack points to ai_loss_of_control/);
+  assert.match(PrescriptionRules.assemble({ category: "business_disaster", audience: "individual", starting_points: [] }).reason, /points to earthquake_shaking/);
+  App.page.clearPrescription();
+});

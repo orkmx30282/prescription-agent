@@ -160,7 +160,10 @@ class SiteActions {
           domain: { type: "string", enum: PrescriptionRules.getCatalogue().domains, description: "Optional: one domain. Leave it out to list every shield." },
         },
       },
-      execute: (args) => PrescriptionRules.getCatalogue(args?.domain),
+      execute: (args) => {
+        App.page.readCatalogue = true;
+        return PrescriptionRules.getCatalogue(args?.domain);
+      },
     };
   }
 
