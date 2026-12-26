@@ -1913,6 +1913,13 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (three shields for lives)
+
+- Approved by the author on 2026-12-26. The pages behind the items were read by Claude (AI).
+- traffic_accident, fleet_accident: a car, bus or truck that stops by itself when the driver does not respond.
+- storm_flood, landslide, natural_disaster, mega_earthquake: an indoor receiver for the municipality's disaster radio (Japan).
+- storm_flood: the shield on raising the home or a buyout now also names moving to a home outside the flood zone, with Japan's group relocation programme.
+
 ## 2026-12-26 (after the third field test and the full run)
 
 - Approved by the author on 2026-12-26 (08:41). The pages behind the new items were read by Claude (AI).

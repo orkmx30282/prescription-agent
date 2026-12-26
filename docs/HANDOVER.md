@@ -2,18 +2,18 @@
 
 この文書が引き継ぎの正本です(docs/SUSTAINABILITY.md の手順4)。新しい作業の回は、ここから読み始めます。作業の終わりに、この文書を更新する PR を出します。
 
-最終更新:2026-12-22
+最終更新:2026-12-26
 
 ## 1. 基本情報
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
-- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を大宮さんが手で反映する。12/22 に公開サイトのファイルを読んで確かめたところ、#203(64e6d62)の版。#204 の地震の修正(ea546b1)はまだ入っていない)
+- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を大宮さんが手で反映する。12/26 に公開サイトのファイルを読んで確かめたところ、#217 の版)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
-- KB:104分類、テスト事例 361件。台本テスト(実モデルなし)173/173。
+- KB:104分類、テスト事例 363件。台本テスト(実モデルなし)178件。
 
 ## 2. 作業の決まり(継続)
 - **役割(12/20 に決定):** 大宮さんは実地テスト(公開サイトでの実際の事例と、手元での実モデルテスト)と、他の AI への品質チェックの依頼を行い、その結果を Claude に渡す。Claude は結果を「すでにある/採らない/提案する」に仕分け、提案はまとめて1回で確認を取る。仕分けの記録は docs/EXTERNAL_REVIEWS.md に残す(詳しくは docs/SUSTAINABILITY.md)。
 - 回答は日本語で書く。
-- PR は、大宮さんの承認を得た後に Claude が作る。マージは、自動点検に合格した後に大宮さんが行う。規則で決まる変更も同じ。本番 zip `prescriptions-peace-of-mind-site.zip` は main から `git archive` で作る。Netlify へは大宮さんが Deploys の「Drop files to deploy」で上げる。
+- PR は、大宮さんの承認を得た後に Claude が作る。マージは、大宮さんの承認があり、自動点検に合格した後に、Claude が行う。規則で決まる変更も同じ。本番 zip `prescriptions-peace-of-mind-site.zip` は main から `git archive` で作る。Netlify へは大宮さんが Deploys の「Drop files to deploy」で上げる。
 - **実モデルテストの方法と結果の置き場所は変えない。**
   1. 最新の zip を「ダウンロード」フォルダに保存する。
   2. PowerShell でキーを設定する:`$env:OPENROUTER_API_KEY = Read-Host "OpenRouter key"`
@@ -82,6 +82,13 @@
 - 白髪染めシャンプー(お試しが定期購入、解約で違約金)と、ダイエットサプリ(初回500円、解約の電話がつながらずメールにも返答なし):どちらも subscription_trap に正しく振り分けられた → #198 で「いま起きている場合」を補強。
 - 返答が、選べる始点がないのに「開始地点を変更できます」と言った → #199 で修正。
 
+### 12/23〜12/26 に決めたこと
+- KB の直しは1月4日ごろまでに終える。その後は、危険な誤りが見つかった時だけ直す。
+- 毎月1日の自動の点検は止めている。2月から、作業の回で月に4分類を点検する予定。
+- 点検の期限をすべて365日にする案は、1月の後半に決める。それまでは90日/365日のまま。
+- 毎回の操作が要る盾(ハンドルロック、電波を遮るケース、銀行アプリの通話確認など)は残す。いじめの「重大事態」の申立ては足さない。学校への書面の申立てと、教育当局への申立ての2つは残す。
+- 動画は 12/26 に差し替えた。URL は docs/WHERE_THINGS_ARE.md にある。
+
 ## 4. 未対応の課題(12/20 は直さず、記録だけ残すと決めた)
 1. **vcdb-defacement の始点の入れすぎ**:#189 の後も A1+A2+A3 になる。案は (1) website_compromise の default_starts を A1 にする、(2) 2回目の差し戻しの文を変える、(3) このまま(ページで外せる)。12/20 は (3)。
 2. **10-3 個人**:「停電で水道が止まった」に A1+A2 が選ばれる。正しくは A2 だけ(A2 の文に「ポンプ場の停電」がある)。次に実モデルのテストをした時に、再び出るかを見て決める。
@@ -89,7 +96,7 @@
 4. **storm_flood の関門 A の言葉**:川と排水だけで、高潮(us-hurricane-flood)と土砂(関門 B にはある)を含まない。根本原因より狭い。関門の言葉の変更なので大宮さんが決める。
 5. business_disaster の新しい「いま起きている場合」の4つの文の出典確認。
 6. **道路や海辺にいる人を襲う嵐**(NOAA の2回目の標本で KB に当てはまらなかった7件:車への倒木・電線4件、強風でのトラック横転2件、離岸流1件)。KB を広げる候補。新しい連鎖を作ることになるので、連鎖の形は大宮さんが決める。
-7. **最初の関門が「制御できない」と表示される件(12/21 の点検で判明。連鎖の形なので大宮さんが決める)**:ページは、前に関門のない関門(最初の関門)すべてに「This comes straight from the root cause and is outside your control.」と出し、盾を載せない(js/app.js の gateNote)。詐欺メールの送信や嵐の接近なら正しいが、自己で制御できる脅威が最初の関門になっている分類では、12/21 の STOP ルールの範囲と食い違う。Claude が関門の言葉を読んで選んだ候補は21分類。地震の4分類は #204 で直した。残りは17分類で、地震の実地テストの後に決める:home_fire、vehicle_fire、vehicle_flood、traffic_accident、fleet_accident、home_accident、belongings_theft、data_leak_org、sns_leakage、workplace_fire、care_safety、industrial_major_accident、service_outage、home_water_leak、building_equipment、lost_pet、child_social_media。案は、制御できない関門(例「地面が強く揺れる」)を先頭に足し、今の最初の関門を1段後ろへ送って、盾をその脅威の関門に書くこと。
+7. **最初の関門が「制御できない」と表示される件**:12/22 に17分類を見直し、15分類を直して済んだ(data/KB_CHANGELOG.md の 2026-12-22「first gates」)。
 
 ## 5. 残りの作業
 - 未登録の下書きの構造の質(風力発電の NDT の位置)。
@@ -102,7 +109,7 @@
 - KB の古さの判定(90日/365日、法令・制度・製品の語)は js/rules.js の PrescriptionRules.reviewState が正本。tools/check_kb.mjs もこれを使う。
 - KB を変えた後の手順:
   1. `node tools/build_kb.mjs`
-  2. `node tools/check_kb.mjs`(Structure checks は 35。減った・増えた場合は理由を確かめる)
+  2. `node tools/check_kb.mjs`(Structure checks は 12/26 の時点で 46。減った・増えた場合は理由を確かめる)
   3. `git checkout -- data/kb_review.md`
   4. `node tools/list_source_checks.mjs`
   5. `node tools/list_shield_placement.mjs`
