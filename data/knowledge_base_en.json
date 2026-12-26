@@ -8885,7 +8885,7 @@
      "A1",
      "A2"
     ],
-    "if_happening_now": "Stop letting people in and stop the show at once. Open every exit and side gate, and use loudspeakers to ask the people at the back to step back. Call the emergency number (US 911, UK 999, Australia 000, Japan 119). When someone is out of the crowd and not breathing normally, start CPR and use an AED if there is one."
+    "if_happening_now": "Stop letting people in and stop the show at once. Open every exit and side gate. Split the people waiting behind into groups and hold them back, so that they stop pushing from behind, and tell them by loudspeaker what is happening. Call the emergency number (US 911, UK 999, Australia 000, Japan 119). When someone is out of the crowd and not breathing normally, start CPR and use an AED if there is one."
    },
    "key_shields": {
     "Gate A1: a very large number of people reach an entrance, a gate or a stairway at the same moment": [
@@ -9147,6 +9147,193 @@
     "(via Gate D) [Recovery][Individual] Personal accident insurance that covers insect stings: Treatment and an injury benefit are paid within the policy."
    ],
    "last_checked": "2026-12-26 15:00"
+  },
+  "child_support_unpaid": {
+   "keywords": [
+    "my ex stopped paying child support",
+    "child support not paid",
+    "unpaid child maintenance",
+    "ex-husband will not pay for our child",
+    "single mother without child support"
+   ],
+   "definition": "The other parent stops paying child support, and a parent who raises a child alone can no longer pay for daily life.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: the other parent's income falls, or that parent no longer wants to pay → B (child support stops or comes late: starting threat) → C (rent, food and school costs can no longer be paid) → D (daily life breaks down and the home is lost)"
+   ],
+   "note": "Single type. [Subject] A parent who raises a child alone. For violence or control by a partner or ex-partner, use domestic_abuse first; for a lost job, use job_loss; for debts, use debt_spiral. STOP Rule: another person's income and will to pay (cannot be controlled). Never use 'an irresponsible father' as the STOP Rule. A (the other parent's income falls, or that parent no longer wants to pay) → B (child support stops or comes late: starting threat) → C (rent, food and school costs can no longer be paid) → D (daily life breaks down and the home is lost: final threat). The worst case is D; state '(via Gate D)'. Reminding or persuading the other parent depends on people and is not a shield; payment taken from wages, a guarantee contract and a right to seize wages are. The reply says that a guarantee must be arranged while payments are still being made.",
+   "structure": {
+    "stop_rule": "Another person's income and will to pay (cannot be controlled)",
+    "start_threat": "Child support stops or comes late",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "daily life breaks down and the home is lost"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Do not argue with the other parent alone, above all if you have been hurt or threatened before. Write down each missed payment and keep the agreement and bank records. Ask the public child support service for help at once, because it can explain or start collection (US: your state's child support office; UK: Child Maintenance Service; Australia: Services Australia; Japan: 0120-965-419, and Houterasu, 0570-078374, for legal aid)."
+   },
+   "key_shields": {
+    "Gate A: the other parent's income falls, or that parent no longer wants to pay": [
+     "[Deterrence][Individual] Child support taken from the other parent's wages by the employer and passed on by a public agency (Australia: employer withholding under Child Support Collect; US: income withholding orders): The money is taken before the wages are paid out, so it does not depend on the other parent's will, which breaks the chain to Gate B."
+    ],
+    "Gate B: child support stops or comes late (starting threat)": [
+     "[Recovery][Individual] Child support guarantee contract, made while payments are still up to date (Japan: e.g. Casa's Yoikuhi Hosho PLUS, up to 36 months of payments advanced): The guarantor pays when the other parent does not and asks that parent for the money, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Written child support agreement that allows wages to be seized without a court judgment (Japan: since 1 April 2026, up to 80,000 yen a month for each child, for support due from that date): The parent can ask the court for seizure with the agreement alone, so payments can start again sooner, which breaks the chain to Gate C."
+    ],
+    "Gate C: rent, food and school costs can no longer be paid": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Public benefits for single parents: Part of the cost of daily life is paid every month, so the family can start again."
+   ],
+   "last_checked": "2026-12-26 15:10"
+  },
+  "business_succession": {
+   "keywords": [
+    "no one to take over my company",
+    "I am old and have no successor",
+    "our company will close if the owner dies",
+    "the owner falls ill and no one can run the business",
+    "succession of a family business"
+   ],
+   "definition": "The owner who runs a small company falls ill or dies with no one to take over, and the company closes and the staff lose their jobs.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: the owner grows older and may fall ill or die at any time → B (the owner can no longer run the company, and no one can take over: starting threat) → C (decisions, payments and loans stop) → D (the company closes and the staff lose their jobs)"
+   ],
+   "note": "Single type. [Subject] A small company or shop run by its owner. For a disaster that stops the business, use business_disaster; for a worker's own lost job, use job_loss. The owner's illness and treatment are medical and are not covered. STOP Rule: age, illness and death, which come to everyone (cannot be controlled). Never use 'an owner who put it off' as the STOP Rule. A (the owner grows older and may fall ill or die at any time) → B (the owner can no longer run the company, and no one can take over: starting threat) → C (decisions, payments and loans stop) → D (the company closes and the staff lose their jobs: final threat). The worst case is D; state '(via Gate D)'. Talking about succession one day and writing a plan that no one has signed are not shields; a signed handover, a second person with legal power to sign and insurance are.",
+   "structure": {
+    "stop_rule": "Age, illness and death, which come to everyone (cannot be controlled)",
+    "start_threat": "The owner can no longer run the company, and no one can take over",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the company closes and the staff lose their jobs"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Find out today who can legally sign for the company and use its bank account. Tell the bank, the main customers and the staff who is in charge for now. Pay wages first. Ask a public business succession service for help at once (Japan: the Business Succession and Transfer Support Center in each prefecture), and a lawyer or tax accountant about the shares."
+   },
+   "key_shields": {
+    "Gate A: the owner grows older and may fall ill or die at any time": [
+     "[Deterrence][Organization] Successor found and signed while the owner is well, through a public matching service when there is none in the family or the company (Japan: the Business Succession and Transfer Support Centers in all 47 prefectures and their successor bank): Someone is ready to take over, which breaks the chain to Gate B."
+    ],
+    "Gate B: the owner can no longer run the company, and no one can take over (starting threat)": [
+     "[Defense][Organization] A second person with legal power to sign for the company, registered in advance: Contracts, wages and loans go on when the owner cannot act, which breaks the chain to Gate C."
+    ],
+    "Gate C: decisions, payments and loans stop": [
+     "[Recovery][Organization] Insurance on the owner's life and health with the company as beneficiary (Japan: e.g. the corporate plan of AIG and Daido Life for members of hojinkai associations, renewable up to age 80): Cash for running costs and loan payments comes in while a successor is found, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Sale of the business or its parts to another company through a public or licensed adviser: Staff, customers and skills can move to the buyer, so not everything is lost."
+   ],
+   "last_checked": "2026-12-26 15:10"
+  },
+  "neighbor_dispute": {
+   "keywords": [
+    "noise from the upstairs neighbor",
+    "neighbor got angry when I complained",
+    "footsteps above every night",
+    "trouble with my neighbor",
+    "afraid of my neighbor",
+    "neighbor harasses me over noise"
+   ],
+   "definition": "Noise or another nuisance between neighbors turns into a quarrel, and a person is threatened, hurt or forced to move.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: noise or another nuisance comes from a neighbor's home day after day → B (the neighbors quarrel face to face, and one turns hostile: starting threat) → C (the hostile neighbor comes to the door, threatens or harasses the person) → D (the person is hurt or has to move away)"
+   ],
+   "note": "Single type. [Subject] An individual or household. For someone who follows or watches the person, use stalker; for water that leaks from the flat above, use home_water_leak; for violence inside the family, use domestic_abuse. STOP Rule: how other people live and how they take a complaint (cannot be controlled). Never use 'complaining in the wrong way' as the STOP Rule. A (noise or another nuisance comes from a neighbor's home day after day) → B (the neighbors quarrel face to face, and one turns hostile: starting threat) → C (the hostile neighbor comes to the door, threatens or harasses the person) → D (the person is hurt or has to move away: final threat). The worst case is D; state '(via Gate D)'. Gate A stays empty: nothing the person sets up stops the noise in another home. Staying calm and asking politely depend on people and are not shields. The reply says to let the building manager speak to the neighbor.",
+   "structure": {
+    "stop_rule": "How other people live and how they take a complaint (cannot be controlled)",
+    "start_threat": "The neighbors quarrel face to face, and one turns hostile",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the person is hurt or has to move away"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "If the neighbor is at your door shouting or threatening, do not open it, and call the police (US 911, UK 999, Australia 000, Japan 110). Do not go to the neighbor's home again. Write down the dates, times and kind of noise, and ask the landlord, the managing company or the owners' association to speak to the neighbor. If you are afraid but it is not an emergency, ask the police for advice (Japan: #9110)."
+   },
+   "key_shields": {
+    "Gate A: noise or another nuisance comes from a neighbor's home day after day": [],
+    "Gate B: the neighbors quarrel face to face, and one turns hostile (starting threat)": [
+     "[Deterrence][Individual] Video door phone that records everyone who rings (Japan: e.g. Panasonic's video door phones, which save about 30 seconds for each visitor): The person can answer from behind a locked door, and a neighbor who knows of the recording has a reason to hold back, which breaks the chain to Gate C."
+    ],
+    "Gate C: the hostile neighbor comes to the door, threatens or harasses the person": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Legal expenses insurance taken out before the trouble starts (Japan: e.g. Bengoshi Hoken Mikata, which gives a neighbor's noise as an example): Part of a lawyer's advice and fees is paid within the policy."
+   ],
+   "last_checked": "2026-12-26 15:10"
+  },
+  "carbon_monoxide": {
+   "keywords": [
+    "carbon monoxide in a tent",
+    "heater in the tent while we sleep",
+    "barbecue inside the tent",
+    "carbon monoxide poisoning at home",
+    "gas boiler leaks carbon monoxide",
+    "charcoal brazier indoors",
+    "sleeping in a camper van with a heater"
+   ],
+   "definition": "Carbon monoxide from a heater, a stove, a barbecue or a boiler fills a tent, a vehicle or a room, and people are poisoned, often while they sleep.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: on a cold night, people want to heat a tent, a camper van or a small room → B1 (a heater, a stove or a barbecue burns inside the closed space) → C (carbon monoxide builds up, and no one notices: starting threat)",
+    "A2: a boiler, a gas heater or its flue develops a hidden fault at home → C"
+   ],
+   "note": "Multi type. [Subject] An individual or household. For a generator or a heater during a power cut, use home_lifeline_outage; for a car stuck in snow, use stranded_away_from_home; for staff who work in tanks and pits, use workplace_injury; for a fire, use home_fire. STOP Rule: cold nights, hidden faults, and a gas that no one can see or smell (cannot be controlled). Never use 'careless campers' as the STOP Rule. A1 (on a cold night, people want to heat a tent, a camper van or a small room) → B1 (a heater, a stove or a barbecue burns inside the closed space); B1 and A2 (a boiler, a gas heater or its flue develops a hidden fault at home) → C (carbon monoxide builds up, and no one notices: starting threat) → D (people are poisoned and die or are left with a lasting injury: final threat). The worst case is D; state '(via Gate D)'. Opening the tent a little and waking up to check depend on people and are not shields. The reply says first: never burn anything inside a tent, even with the flaps open, and an alarm does not make it safe. Draw A1 for a tent, a vehicle or a brazier, A2 for a boiler or a fixed heater; both if the worry names no source.",
+   "structure": {
+    "stop_rule": "Cold nights, hidden faults, and a gas that no one can see or smell (cannot be controlled)",
+    "start_threat": "Carbon monoxide builds up, and no one notices",
+    "threat_chain": "A1 → B1 → C (starting threat) → D; A2 → C",
+    "gates_without_shields": {
+     "D": "people are poisoned and die or are left with a lasting injury"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Cold nights, and a gas that no one can see or smell",
+     "A2": "Hidden faults in any appliance, and a gas that no one can see or smell"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "starting_point_words": {
+     "A1": "a heater, a stove or a barbecue burns inside a tent, a vehicle or a small room"
+    },
+    "if_happening_now": "If an alarm sounds, or several people have a headache, feel sick or dizzy, open the tent or the windows, put out the fire if you can do it at once, and get everyone into fresh air. Call an ambulance (US 911, UK 999, Australia 000, Japan 119) if anyone is drowsy, confused or does not respond, and start CPR if someone is not breathing normally. Keep them warm. See a doctor even if you feel better, and do not go back in."
+   },
+   "key_shields": {
+    "Gate A1: on a cold night, people want to heat a tent, a camper van or a small room": [
+     "[Deterrence][Individual] Electric blanket run from a portable power station, or a campsite pitch with mains power, in place of any heater that burns fuel: Nothing burns inside the tent, so no carbon monoxide is made, which breaks the chain to Gate B1."
+    ],
+    "Gate B1: a heater, a stove or a barbecue burns inside the closed space": [],
+    "Gate A2: a boiler, a gas heater or its flue develops a hidden fault at home": [],
+    "Gate C: carbon monoxide builds up, and no one notices (starting threat)": [
+     "[Detection][Individual] Carbon monoxide alarm that sounds by itself, in the tent, the vehicle and any room with a fuel-burning appliance (Japan: e.g. New Cosmos COALAN CL-725, which sounds at once at 100 ppm and works from -10°C): The alarm wakes people before they are too weak to get out, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Life and personal accident insurance: Treatment and a death or lasting injury benefit are paid within the policy."
+   ],
+   "last_checked": "2026-12-26 15:10"
   }
  }
 }

@@ -1913,6 +1913,17 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (eighteenth comparison with a second AI: unpaid child support, no successor, a quarrel with a neighbor, carbon monoxide)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. None of the four had a category that fits. The author approved every change.
+- child_support_unpaid (new category, the 113th): A → B → C → D, with support taken from wages, a guarantee contract and an agreement that allows seizure.
+- business_succession (new category, the 114th, for organizations): A → B → C → D, with a successor found through a public service, a second person who can sign, and insurance on the owner.
+- neighbor_dispute (new category, the 115th): A → B → C → D, with a video door phone. No shield was found for the noise itself.
+- carbon_monoxide (new category, the 116th): a tent, a vehicle or a small room (A1 → B1) or a faulty boiler or heater (A2) → C → D, with an electric blanket and an alarm.
+- crowd_crush: the advice for people already pressed together now says to split the people waiting behind into groups. Sources: Aichi Prefecture, quoting the Hyogo police crowd-control handbook, and the HSE page on show stops. The shield on fixed entry times has new sources and the same words.
+- Test worries: four added. For 2-2 (organization), A3 is now accepted: the worry names no cause, so the site draws every usual starting point. The real-model test of 14:39 (5 of 5) added to TEST_RUNS.csv.
+- Not confirmed: the pages on wage withholding and the Ministry of Justice leaflet were read only in search results; the waiting period of the legal expenses insurance.
+
 ## 2026-12-26 (seventeenth comparison with a second AI: school-lunch allergies, lightning, attractions, a hornet nest)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
