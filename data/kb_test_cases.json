@@ -266,7 +266,8 @@
    "entries": {
     "fleet_accident": [
      "A1",
-     "A2?"
+     "A2?",
+     "A3?"
     ]
    }
   },
@@ -5202,6 +5203,62 @@
    "entries": {
     "wasp_nest": [
      "A"
+    ]
+   }
+  },
+  {
+   "id": "child-support-stops",
+   "audience": "individual",
+   "input": "I am divorced and live with my five-year-old daughter. I am afraid that my ex-husband will stop paying child support and that we will no longer be able to get by.",
+   "expect": [
+    "child_support_unpaid"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:養育費が払われなくなる",
+   "entries": {
+    "child_support_unpaid": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "no-successor",
+   "audience": "organization",
+   "input": "I run a company with 12 employees. I am 72 and have no one to take over. If I collapse, the company will disappear and my staff will lose their jobs.",
+   "expect": [
+    "business_succession"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:72歳の経営者に後継ぎがいない",
+   "entries": {
+    "business_succession": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "upstairs-noise",
+   "audience": "individual",
+   "input": "The footsteps of the person upstairs go on late every night. When I complained, he got angry at me. I am afraid that it will turn into bigger trouble.",
+   "expect": [
+    "neighbor_dispute"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:上の階の足音の注意から大きなもめ事に",
+   "entries": {
+    "neighbor_dispute": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "tent-heater-co",
+   "audience": "individual",
+   "input": "We go camping in winter as a family. I am afraid that we will use a heater in the tent and all die of carbon monoxide poisoning in our sleep.",
+   "expect": [
+    "carbon_monoxide"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:冬のテントでの一酸化炭素中毒",
+   "entries": {
+    "carbon_monoxide": [
+     "A1"
     ]
    }
   }
