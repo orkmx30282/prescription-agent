@@ -250,7 +250,8 @@
    "case_ja": "2026年4月から自転車に青切符、1か月で2,147件(一時不停止・ながらスマホ)",
    "entries": {
     "traffic_accident": [
-     "A7"
+     "A7",
+     "A8"
     ]
    }
   },
@@ -5029,6 +5030,63 @@
    "entries": {
     "crypto_asset_loss": [
      "A5"
+    ]
+   }
+  },
+  {
+   "id": "game-spending-card",
+   "audience": "individual",
+   "input": "My son is in junior high school and plays games on his phone until late every night. I am afraid that he will run up a huge bill on my credit card.",
+   "expect": [
+    "child_social_media"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:中学生の息子がゲームで親のカードに高額課金",
+   "entries": {
+    "child_social_media": [
+     "A1?",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "sole-supplier-bankrupt",
+   "audience": "organization",
+   "input": "We are a small manufacturer and buy a key part from only one supplier. I worry that it will go bankrupt and that we will no longer be able to make our product.",
+   "expect": [
+    "business_disaster"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:唯一の仕入先が倒産して製品を作れなくなる",
+   "entries": {
+    "business_disaster": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "dog-bites-child",
+   "audience": "individual",
+   "input": "I am afraid that my dog will slip its lead on a walk and bite a child in the neighbourhood badly.",
+   "expect": [
+    "dog_bite"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:散歩中にリードが外れ、近所の子どもをかむ",
+   "entries": {
+    "dog_bite": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "bike-hits-pedestrian",
+   "audience": "individual",
+   "input": "I ride a bicycle to work. I am afraid of hitting someone on foot, hurting them badly and having to pay huge compensation.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:自転車で歩行者に大けがをさせ、賠償する",
+   "entries": {
+    "traffic_accident": [
+     "A8"
     ]
    }
   }

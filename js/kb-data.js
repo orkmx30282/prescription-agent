@@ -1506,7 +1506,8 @@ export const KB = {
     "starting_point_words": {
      "A1": "the child gets social media apps or accounts with no limits set",
      "A3": "the child talks for hours with AI chatbots or AI companions that keep the conversation going"
-    }
+    },
+    "if_happening_now": "If money has already been spent, take the card off the account and turn on purchase approval today. Then ask the app store or the game company for a refund at once, because some accept a request only for a short time after the purchase. If they refuse, ask a consumer advice service (UK: Citizens Advice; Japan: 188)."
    },
    "key_shields": {
     "Gate A1: social media apps are everywhere, and the child's friends use them": [
@@ -1525,7 +1526,8 @@ export const KB = {
      "[Defense][Individual] Daily time limits and downtime that lock the apps (Apple Screen Time, Google Family Link): Apps stop at the limit and at night, which breaks the chain to Gate D1.",
      "[Defense][Individual] A home Wi-Fi schedule that cuts the internet to the child's devices at night: Late-night use over the home Wi-Fi stops, but a device with its own mobile data stays online, which breaks the chain to Gate D1.",
      "[Deterrence][Individual] Purchase approval or no payment card on the child's account (Ask to Buy, Family Link, prepaid cards only): The child cannot pay in apps without the parent, which breaks the chain to Gate D2.",
-     "[Deterrence][Organization] Filtering on the school network that blocks social media and AI companion apps and sites (UK: the school's own choice, since the DfE filtering and monitoring standards do not say social media must be blocked; US: also the school's own choice, since CIPA requires blocking only obscene or harmful images): Students cannot use social media on school Wi-Fi, which breaks the chain to Gate D1."
+     "[Deterrence][Organization] Filtering on the school network that blocks social media and AI companion apps and sites (UK: the school's own choice, since the DfE filtering and monitoring standards do not say social media must be blocked; US: also the school's own choice, since CIPA requires blocking only obscene or harmful images): Students cannot use social media on school Wi-Fi, which breaks the chain to Gate D1.",
+     "[Defense][Individual] The parent's payment card kept locked by the issuer's app and opened only for a short time when the parent pays (Japan: SMBC Card's auto-lock service, which opens the card for 30 minutes at a time): A purchase the child starts with the card saved on a phone is declined while the card is locked, which breaks the chain to Gate D2."
     ]
    },
    "worst_case_shields": [
@@ -3628,7 +3630,9 @@ export const KB = {
     "parking lot accident",
     "hit someone while reversing",
     "backing into a child I could not see",
-    "nervous about parking after years of not driving"
+    "nervous about parking after years of not driving",
+    "I might hit a pedestrian on my bicycle",
+    "my bike hits someone walking"
    ],
    "definition": "A person is in a road collision as a driver, cyclist or pedestrian, and someone is killed or disabled or the household faces large claims.",
    "stop_rule_type": "multi",
@@ -3641,13 +3645,14 @@ export const KB = {
     "A4: the road is slippery, or the rider has to brake suddenly → B4 (the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend) → C",
     "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → C",
     "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → C",
-    "A7: a vehicle approaches the person's bicycle at night or at a junction → B7 (the driver does not see the cyclist in time) → C"
+    "A7: a vehicle approaches the person's bicycle at night or at a junction → B7 (the driver does not see the cyclist in time) → C",
+    "A8: a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark → B8 (the cyclist sees the pedestrian too late, or the bicycle skids under hard braking) → C"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 → B2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 → B4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on C (a collision happens: starting threat). C → D1 (the person is seriously injured) → E1 (death or lasting disability). C → D2 (the person is held liable for injury or damage to others) → E2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate C by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help, and only if the car catches fire should jump clear with both feet together, without touching the car and the ground at the same time, and shuffle away); if it names none, draw A1 and A2. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority. Every A gate is outside anyone's control. A2 (the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault) → B2; A4 (the road is slippery, or the rider has to brake suddenly) → B4; A7 (a vehicle approaches the person's bicycle at night or at a junction) → B7.",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 → B2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 → B4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on C (a collision happens: starting threat). C → D1 (the person is seriously injured) → E1 (death or lasting disability). C → D2 (the person is held liable for injury or damage to others) → E2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7, and A8 when the person fears hitting someone on foot with the bicycle; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate C by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help, and only if the car catches fire should jump clear with both feet together, without touching the car and the ground at the same time, and shuffle away); if it names none, draw A1 and A2. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority. Every A gate is outside anyone's control. A2 (the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault) → B2; A4 (the road is slippery, or the rider has to brake suddenly) → B4; A7 (a vehicle approaches the person's bicycle at night or at a junction) → B7. A8 (a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark) → B8 (the cyclist sees the pedestrian too late, or the bicycle skids under hard braking) → C.",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A3 / A5 / A6 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C; A4 → B4 → C; A7 → B7 → C",
+    "threat_chain": "A1 / A3 / A5 / A6 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C; A4 → B4 → C; A7 → B7 → C; A8 → B8 → C",
     "gates_without_shields": {
      "E1": "death or lasting disability",
      "E2": "the household is ruined by compensation claims"
@@ -3659,7 +3664,8 @@ export const KB = {
      "A4": "Road and weather conditions, such as a wet or uneven surface",
      "A5": "Storms that bring down trees and power lines or push vehicles off the road",
      "A6": "Blind spots around any vehicle, and people who move into them",
-     "A7": "Drivers and automated vehicles that fail to see people cycling"
+     "A7": "Drivers and automated vehicles that fail to see people cycling",
+     "A8": "People who step out without warning, and places where it is hard to see"
     },
     "only_for": {
      "Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars)": [
@@ -3689,7 +3695,8 @@ export const KB = {
      "Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection)": [
       "A3",
       "A4",
-      "A7"
+      "A7",
+      "A8"
      ],
      "Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car)": [
       "A3",
@@ -3703,7 +3710,8 @@ export const KB = {
       "A4",
       "A5",
       "A6",
-      "A7"
+      "A7",
+      "A8"
      ]
     },
     "default_starts": [
@@ -3713,7 +3721,8 @@ export const KB = {
     "starting_point_words": {
      "A2": "the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed",
      "A4": "the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend",
-     "A7": "a vehicle approaches the person's bicycle where the driver cannot easily see it"
+     "A7": "a vehicle approaches the person's bicycle where the driver cannot easily see it",
+     "A8": "a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark"
     },
     "if_happening_now": "If a crash has just happened, stop, check whether anyone is hurt, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). Warn other traffic and wait in a safe place away from it. Do not drive away, even if the injury looks small."
    },
@@ -3747,6 +3756,12 @@ export const KB = {
      "[Deterrence][Individual] Bicycle lights that switch on by themselves (hub-dynamo lights or lights with a light sensor): The bicycle is lit at night and in poor light without the rider having to remember, so drivers see it in time, which breaks the chain to Gate B7."
     ],
     "Gate B7: the driver does not see the cyclist in time": [],
+    "Gate A8: a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark": [
+     "[Deterrence][Individual] A bicycle headlight that switches on by itself (a hub-dynamo light or one with a light sensor): The road ahead is lit without the rider having to remember, so the rider and the pedestrian see each other sooner, which breaks the chain to Gate B8."
+    ],
+    "Gate B8: the cyclist sees the pedestrian too late, or the bicycle skids under hard braking": [
+     "[Deterrence][Individual] Electric bicycle with an anti-lock braking system (e.g. Bosch eBike ABS): The front wheel is less likely to lock under hard braking, so the rider can brake firmly and still steer around the person, which breaks the chain to Gate C."
+    ],
     "Gate C: a collision happens (starting threat)": [
      "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate D1.",
      "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, or 1.5 times for vehicles rated over 6,000 lb, phased in by 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate D1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good.",
@@ -4108,7 +4123,9 @@ export const KB = {
     "export controls stop a key part we import",
     "our overseas plant is in a conflict zone",
     "geopolitical risk to our supply chain",
-    "a trade embargo stops our exports"
+    "a trade embargo stops our exports",
+    "our only supplier goes bankrupt",
+    "our key supplier went out of business"
    ],
    "definition": "A natural disaster damages an organization's buildings, equipment, stock or IT, and staff are hurt or the organization cannot recover.",
    "stop_rule_type": "multi",
@@ -4122,13 +4139,14 @@ export const KB = {
     "A5: a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict, with no disaster at the site or its suppliers → C2 (operations stop)",
     "A6: a tsunami hits the site → B",
     "A7: a slope above or below the site gives way → B",
-    "A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide → C2 (operations stop)"
+    "A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide → C2 (operations stop)",
+    "A9: a key supplier runs out of money and goes bankrupt → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). A6 (a tsunami) and A7 (a landslide) → B; A8 (a key supplier or part) → C2. Choose only what the worry names: A1 earthquakes; A2 floods, storm surges, typhoons, hurricanes and tornadoes; A3 a disaster elsewhere that stops suppliers, power or water; A4 shipping routes, ports and delivery companies, whatever closed them; A5 wars, sanctions, export controls and embargoes; A6 tsunamis; A7 landslides; A8 a key supplier stopped by a cyberattack or system failure, or a part short worldwide. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). A6 (a tsunami) and A7 (a landslide) → B; A8 (a key supplier or part) → C2; A9 (a key supplier runs out of money and goes bankrupt) → C2. Choose only what the worry names: A1 earthquakes; A2 floods, storm surges, typhoons, hurricanes and tornadoes; A3 a disaster elsewhere that stops suppliers, power or water; A4 shipping routes, ports and delivery companies, whatever closed them; A5 wars, sanctions, export controls and embargoes; A6 tsunamis; A7 landslides; A8 a key supplier stopped by a cyberattack or system failure, or a part short worldwide; A9 a supplier's bankruptcy. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
    "structure": {
-    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports, key suppliers and delivery companies stopped by strikes, cyberattacks or system failures, worldwide shortages of parts, and wars, sanctions and export controls between countries (cannot be controlled)",
+    "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports, key suppliers and delivery companies stopped by strikes, cyberattacks or system failures, worldwide shortages of parts, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
-    "threat_chain": "A1 / A2 / A6 / A7 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 / A8 → C2",
+    "threat_chain": "A1 / A2 / A6 / A7 → B (starting threat) → C1 / C2 → D → E; A3 / A4 / A5 / A8 / A9 → C2",
     "gates_without_shields": {
      "C1": "staff or visitors are hurt",
      "E": {
@@ -4183,6 +4201,19 @@ export const KB = {
       "A2",
       "A6",
       "A7"
+     ],
+     "Public emergency finance for firms whose business has worsened (Japan: Japan Finance Corporation safety-net loans; US: loans from lenders, mostly guaranteed by the SBA; UK: British Business Bank schemes through lenders)": [
+      "A9"
+     ],
+     "Contracts with force majeure clauses and disaster-recovery service contracts (equipment restoration, emergency repair and temporary premises arranged in advance)": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8"
      ]
     },
     "stop_rule_by_entry": {
@@ -4193,7 +4224,8 @@ export const KB = {
      "A5": "Wars, sanctions and export controls between countries",
      "A6": "Tsunamis that strike the coast",
      "A7": "Heavy rain and earthquakes that bring down slopes",
-     "A8": "Cyberattacks and system failures at key suppliers, and worldwide shortages of parts"
+     "A8": "Cyberattacks and system failures at key suppliers, and worldwide shortages of parts",
+     "A9": "The finances of another company"
     },
     "default_starts": [
      "A1",
@@ -4266,6 +4298,10 @@ export const KB = {
      "[Defense][Organization] On-site backup power and water (generators with a fuel supply contract, UPS for IT, water storage tanks): The site keeps running through a power cut or water outage, which breaks the chain to Gate C2.",
      "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2."
     ],
+    "Gate A9: a key supplier runs out of money and goes bankrupt": [
+     "[Deterrence][Organization] Long-term supply agreements for key parts with a second approved part and supplier designed in (e.g. two qualified semiconductor makers for the same function): When one part runs short or its supplier is stopped, the other can be fitted without redesign, which breaks the chain to Gate C2.",
+     "[Detection][Organization] Credit monitoring of key suppliers that sends an alert by itself when their finances worsen (Japan: Alarmbox Monitoring): The company learns of late payments, unpaid wages or a high risk of bankruptcy before the supplier stops, so another source can be arranged in time, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert."
+    ],
     "Gate B: buildings, equipment, stock or IT are damaged (starting threat)": [
      "[Recovery][Organization] Off-site or cloud backups and a standby IT site that takes over automatically: Data and systems run from another region when the site's servers are damaged, which breaks the chain to Gate C2.",
      "[Defense][Organization] An alternate site arranged in advance (a second plant or office, or a mutual-support agreement with another company or organization to share facilities): Work moves to the other site while the damaged one is repaired, which breaks the chain to Gate C2.",
@@ -4289,7 +4325,8 @@ export const KB = {
     "(via Gate E) [Recovery][Organization] Public disaster recovery loans (Japan: Japan Finance Corporation's disaster recovery loans; US: SBA disaster loans; Australia: disaster recovery grants and loans in declared areas): Low-interest funds for rebuilding are available after a declared disaster; they depend on a declaration and are not guaranteed.",
     "(via Gate E) [Recovery][Organization] Political risk and trade insurance (Japan: NEXI overseas investment insurance and trade insurance; US: DFC political risk insurance; World Bank Group: MIGA guarantees): losses are paid when an overseas site is destroyed by war or confiscated, or when an export cannot be delivered or paid for because of war or an import ban, so the organization can keep going. Limit: cover depends on the country, the contract and the policy, and a war already under way may be excluded.",
     "(via Gate E) [Recovery][Organization] Contingent (dependent) business interruption insurance that names key suppliers and carriers: Lost income is paid when a supplier or carrier the organization depends on stops. Limit: many policies pay only after physical damage at the supplier, or only for a security failure, so check that a system failure is covered too.",
-    "(via Gate C1) [Recovery][Organization] Premises liability insurance and accident insurance for guests, customers and visitors: Treatment and compensation are paid if a visitor is hurt on the site. Limit: many liability policies pay only where the organization was at fault, and tsunami and earthquake may need an extension."
+    "(via Gate C1) [Recovery][Organization] Premises liability insurance and accident insurance for guests, customers and visitors: Treatment and compensation are paid if a visitor is hurt on the site. Limit: many liability policies pay only where the organization was at fault, and tsunami and earthquake may need an extension.",
+    "(via Gate E) [Recovery][Organization] Public emergency finance for firms whose business has worsened (Japan: Japan Finance Corporation safety-net loans; US: loans from lenders, mostly guaranteed by the SBA; UK: British Business Bank schemes through lenders): Funds are lent or guaranteed on public terms, so the business can keep going while a new source is found."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -8539,6 +8576,59 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Facility liability insurance and accident insurance for guests, pupils or participants: Treatment and compensation are paid if someone is hurt or dies during the activity."
    ],
    "last_checked": "2026-12-26 13:30"
+  },
+  "dog_bite": {
+   "keywords": [
+    "my dog will bite someone",
+    "my dog bit a child",
+    "dog slips its leash and attacks",
+    "my dog knocked someone over",
+    "my dog bit the delivery driver",
+    "sued over a dog bite"
+   ],
+   "definition": "The person's own dog bites someone or knocks them down, and that person is hurt and claims compensation.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: on a walk, something startles or excites the dog, and it pulls or backs away hard → B (the dog is loose or within reach of someone, and nothing holds it back: starting threat)",
+    "A2: the dog gets out of the house or the garden, or runs up to someone at the gate → B"
+   ],
+   "note": "Multi type. [Subject] An individual or family that keeps a dog. For the person's own pet running away or being stolen, use lost_pet; for a bear, use bear_damage. The treatment of the wound is medical and is not covered. STOP Rule: a dog's instinct to chase, guard or defend itself (cannot be controlled). Never use 'a careless owner' or 'a bad breed' as the STOP Rule. A1 (on a walk, something startles or excites the dog, and it pulls or backs away hard) and A2 (the dog gets out of the house or the garden, or runs up to someone at the gate) converge on B (the dog is loose or within reach of someone, and nothing holds it back: starting threat) → C (the dog bites the person or knocks them down) → D (the person is badly hurt, and the owner must pay: final threat). The worst case is D; state '(via Gate D)'. Training, putting the dog in another room when visitors come, holding the lead firmly and putting on a muzzle for each walk depend on people and are not shields; a harness the dog cannot back out of and a fence with gates that close by themselves are. Draw A1 for a walk, A2 for a dog that gets out or for someone at the gate or the door; A1 and A2 if the worry names no cause.",
+   "structure": {
+    "stop_rule": "A dog's instinct to chase, guard or defend itself (cannot be controlled)",
+    "start_threat": "The dog is loose or within reach of someone, and nothing holds it back",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the person is badly hurt, and the owner must pay"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "A dog's instinct to chase, or to flee or bite when startled",
+     "A2": "A dog's urge to roam, chase and guard its home"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Get the dog away from the person and tie or shut it in. If the bleeding is heavy, press a clean cloth on the wound and call for an ambulance (US 911, UK 999, Australia 000, Japan 119). Otherwise wash the wound under warm running water, and have the person see a doctor straight away if the skin is broken, even if the wound looks small. Exchange contact details, and report the bite where the law asks for it (Japan: the local health center or animal center; in Aichi, within 48 hours, with a rabies check of the dog by a vet). Tell your insurer before you agree to pay anything."
+   },
+   "key_shields": {
+    "Gate A1: on a walk, something startles or excites the dog, and it pulls or backs away hard": [
+     "[Defense][Individual] A harness with a third strap around the belly (e.g. Ruffwear Web Master): A dog that backs away or twists is much less likely to slip out, so it stays on the lead, which breaks the chain to Gate B."
+    ],
+    "Gate A2: the dog gets out of the house or the garden, or runs up to someone at the gate": [
+     "[Defense][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): the dog cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
+    ],
+    "Gate B: the dog is loose or within reach of someone, and nothing holds it back (starting threat)": [],
+    "Gate C: the dog bites the person or knocks them down": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Liability insurance that covers injury by the person's own dog (US: the liability part of a homeowner's or renter's policy, though some insurers leave out certain breeds or dogs that have bitten before; Japan: a pet liability rider such as Anicom's, up to 10 million yen per accident): Compensation owed to the injured person is paid within the policy."
+   ],
+   "last_checked": "2026-12-26 14:40"
   }
  }
 };

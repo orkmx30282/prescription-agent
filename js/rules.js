@@ -1601,7 +1601,7 @@ export class PrescriptionRules {
    * :return: true when the subject or what to protect is an animal and names no person or home.
    */
   static animalOnly(choice) {
-    if (choice?.category === "animal_disease" || choice?.category === "lost_pet") {
+    if (["animal_disease", "lost_pet", "dog_bite"].includes(choice?.category)) {
       return false;
     }
     const words = `${choice?.subject || ""} ${choice?.protect || ""}`;
