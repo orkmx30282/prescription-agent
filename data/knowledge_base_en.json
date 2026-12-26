@@ -9384,8 +9384,8 @@
     "Gate C: the wall hits someone who is walking past": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Individual] Personal liability insurance for the home: Compensation owed to the injured person is paid within the policy.",
-    "(via Gate D) [Recovery][Organization] Facility liability insurance: Compensation owed to the injured person is paid within the policy."
+    "(via Gate D) [Recovery][Individual] Personal liability insurance for the home: Compensation owed to the injured person is paid within the policy. Limit: in Japan these policies generally do not pay when an earthquake brought the wall down, so ask your insurer.",
+    "(via Gate D) [Recovery][Organization] Facility liability insurance: Compensation owed to the injured person is paid within the policy. Limit: in Japan these policies generally do not pay when an earthquake brought the wall down, so ask your insurer."
    ],
    "last_checked": "2026-12-26 15:30"
   },

@@ -1913,6 +1913,12 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (wall_collapse: insurance and earthquakes)
+
+- Why: the two liability insurance shields could be read as paying after an earthquake too. This settles the first open point of the entry below.
+- Both shields now say that in Japan these policies generally do not pay when an earthquake brought the wall down. The author approved the change.
+- Sources: General Insurance Association of Japan, question 80 (https://soudanguide.sonpo.or.jp/body/q080.html). For facility liability insurance, the pages of Tokio Marine & Nichido (https://www.tokiomarine-nichido.co.jp/hojin/baiseki/shisetsu/) and Mitsui Sumitomo Insurance (https://www.ms-ins.com/pdf/business/indemnity/shisetsu.pdf), read in search results only.
+
 ## 2026-12-26 (nineteenth comparison with a second AI: an old wall, a shop's name, an inheritance, a tent in the wind)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. None of the four had a category that fits (an unsafe wall was covered only for an empty house). The author approved every change.
