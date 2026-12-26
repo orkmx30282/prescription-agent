@@ -97,7 +97,8 @@ export class PrescriptionRules {
       // gives the starting points and every threat in full.
       categories: Object.entries(KB.categories).map(([id, data]) => ({
         id: id,
-        keywords: PrescriptionRules.shortKeywords(data.keywords || []),
+        // One string, not an array: the same words in fewer characters, so new categories still fit.
+        keywords: PrescriptionRules.shortKeywords(data.keywords || []).join(";"),
         definition: data.definition || "",
       })),
     };

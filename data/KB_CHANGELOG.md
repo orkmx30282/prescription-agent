@@ -1913,6 +1913,17 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (twentieth comparison with a second AI: too few staff, a stroller, a work on loan, a new home)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. None of the four had a category that fits. The author approved every change.
+- staff_shortage (new category, the 121st, for organizations): A → B → C → D, with sensors that make night work lighter and a service that sends qualified staff for single shifts.
+- stroller_fall (new category, the 122nd): A → B → C → D, with a stroller whose wheels lock by themselves. A wrist strap is left out: it must be put on each time, and its maker calls it an aid that does not prevent accidents.
+- artwork_damage (new category, the 123rd, for organizations): an earthquake (A1) or visitors close to the works (A2) → B → C → D, with isolation plates, fixed cases and a laser sensor.
+- home_defect (new category, the 124th): A → B → C → D, with an independent inspection and defect liability insurance.
+- list_categories gives the keywords of each worry as one string instead of an array. No word is left out; the list stays under its limit of 62,500 characters.
+- Not confirmed: which strollers on sale today have such a brake, the share of offered shifts that were actually worked, and whether the sensors alone make fewer staff leave.
+- Four test worries added, and the real-model test of 15:05 (4 of 4) added to TEST_RUNS.csv.
+
 ## 2026-12-26 (wall_collapse: insurance and earthquakes)
 
 - Why: the two liability insurance shields could be read as paying after an earthquake too. This settles the first open point of the entry below.

@@ -9328,6 +9328,187 @@ export const KB = {
     "(via Gate D) [Recovery][Organization] Contractor's liability insurance, with product liability insurance for accidents after the handover (Japan: e.g. Tokio Marine & Nichido): Compensation and legal costs are paid within the policies."
    ],
    "last_checked": "2026-12-26 15:30"
+  },
+  "staff_shortage": {
+   "keywords": [
+    "our staff keep quitting and we cannot replace them",
+    "care home has too few staff",
+    "nobody applies for our jobs",
+    "night shifts cannot be filled",
+    "staff shortage at our nursing home",
+    "we may have to close for lack of staff"
+   ],
+   "definition": "An organization that looks after people, such as a care home, cannot find or keep enough staff, and the people in its care no longer get the care they need.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: few people apply for work, because the number of people of working age keeps falling → B (the staff who remain carry more work and more night shifts: starting threat) → C (staff leave one after another, and shifts have gaps) → D (the people in its care no longer get the care they need, and the home has to close)"
+   ],
+   "note": "Single type. [Subject] An organization that looks after people, such as a care home, a clinic or a nursery. For a patient or resident harmed by a mistake, use care_safety; for many staff ill at once, use outbreak_business; for an owner with nobody to take over, use business_succession. STOP Rule: the falling number of people of working age, and illness and personal reasons that make staff leave (cannot be controlled). Never use 'staff who give up easily' as the STOP Rule. A (few people apply for work, because the number of people of working age keeps falling) → B (the staff who remain carry more work and more night shifts: starting threat) → C (staff leave one after another, and shifts have gaps) → D (the people in its care no longer get the care they need, and the home has to close: final threat). The worst case is D; state '(via Gate D)'. Asking the staff to hold on depends on people and is not a shield. The reply says that a sensor does not replace the staff that the rules require.",
+   "structure": {
+    "stop_rule": "The falling number of people of working age, and staff who leave for reasons of their own (cannot be controlled)",
+    "start_threat": "The staff who remain carry more work and more night shifts",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {},
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "If a shift cannot be filled today, first make sure that someone is with the residents who need help to eat, drink, move or take medicine. Ask your other sites, nearby homes and a staffing service for help today, stop taking new residents, and tell the residents' families. Contact the city or prefecture office in charge of care homes early, before care has to stop: it can advise you and help to find places for the residents."
+   },
+   "key_shields": {
+    "Gate A: few people apply for work, because the number of people of working age keeps falling": [
+     "[Detection][Organization] Sensors under the mattresses that show who is asleep, awake or getting up, and alert the staff by themselves (Japan: e.g. Paramount Bed's Nemuri SCAN): Staff go to a room when they are needed instead of checking every room at fixed times, so the night work grows less, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B: the staff who remain carry more work and more night shifts (starting threat)": [],
+    "Gate C: staff leave one after another, and shifts have gaps": [
+     "[Defense][Organization] Account opened in advance with a service that sends qualified care and nursing staff for single shifts (Japan: e.g. Caitech, with no fixed fee): When a qualified person takes the open shift, the gap is filled and the residents still get their care, which breaks the chain to Gate D."
+    ],
+    "Gate D: the people in its care no longer get the care they need, and the home has to close": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Resident guarantee scheme joined through the association of care homes (Japan: the guarantee scheme of the Japanese Association of Retirement Housing): If the operator fails, residents are paid the advance payment that the home could not return, up to 5 million yen."
+   ],
+   "last_checked": "2026-12-26 15:30"
+  },
+  "stroller_fall": {
+   "keywords": [
+    "my stroller rolls off the platform",
+    "pram falls down the escalator",
+    "pushchair rolls away on a slope",
+    "baby falls from the stroller at the station",
+    "buggy tips over on the stairs",
+    "stroller falls onto the railway track"
+   ],
+   "definition": "A stroller with a small child in it rolls away or tips over at a station or on a slope, and the child falls and is killed or badly hurt.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: a station has slopes, steps, escalators and moving crowds → B (the stroller rolls away or tips over: starting threat) → C (the child falls down the steps or onto the track with the stroller) → D (the child is killed or badly hurt)"
+   ],
+   "note": "Single type. [Subject] An individual: a parent or another person who pushes a stroller. For a fall at home, use home_accident; for a train accident, or a person who falls from a platform without a stroller, use public_transport_accident; for a car that hits the stroller, use traffic_accident. STOP Rule: the slopes, steps and crowds of stations and streets (cannot be controlled). Never use 'a parent who let go' as the STOP Rule. A (a station has slopes, steps, escalators and moving crowds) → B (the stroller rolls away or tips over: starting threat) → C (the child falls down the steps or onto the track with the stroller) → D (the child is killed or badly hurt: final threat). The worst case is D; state '(via Gate D)'. Holding the handle, setting the brake by hand, fastening the belt and a wrist strap depend on the person each time and are not shields. The reply says that no brake makes an escalator safe: with a child in the stroller, use the elevator, or ask the station staff for help.",
+   "structure": {
+    "stop_rule": "Slopes, steps and crowds in stations and streets (cannot be controlled)",
+    "start_threat": "The stroller rolls away or tips over",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the child is killed or badly hurt"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "If the stroller has fallen onto the track, press the emergency stop button on the platform and call the station staff. Do not climb down yourself. If it has fallen on an escalator, press the emergency stop button at the end of the escalator. If the child hit the head, is drowsy, vomits or does not respond, call an ambulance (US 911, UK 999, Australia 000, Japan 119) and do not shake or lift the child unless there is danger. With a child in the stroller, do not use escalators or stairs: use the elevator, or ask the staff."
+   },
+   "key_shields": {
+    "Gate A: a station has slopes, steps, escalators and moving crowds": [
+     "[Defense][Individual] Stroller whose wheels lock by themselves when the hand leaves the handle (few models have this; in Japan, Aprica's Smooove Smart Brake had it and is no longer sold new): The stroller stops when it is let go, so it does not roll down a slope, which breaks the chain to Gate B."
+    ],
+    "Gate B: the stroller rolls away or tips over (starting threat)": [],
+    "Gate C: the child falls down the steps or onto the track with the stroller": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Personal accident insurance covering children: Treatment and care costs after a fall are paid within the policy."
+   ],
+   "last_checked": "2026-12-26 15:30"
+  },
+  "artwork_damage": {
+   "keywords": [
+    "a borrowed painting is damaged in our museum",
+    "visitor bumps into a sculpture",
+    "artwork falls over in an earthquake",
+    "our gallery breaks a work on loan",
+    "vase on display knocked over by a visitor",
+    "exhibit damaged during an exhibition"
+   ],
+   "definition": "A work of art on show, often on loan, falls or is hit and is broken, and the museum or gallery must pay the owner and loses the trust of lenders.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: an earthquake shakes the exhibition room → B (a work falls over or is hit: starting threat)",
+    "A2: visitors with bags walk close to the works → B"
+   ],
+   "note": "Multi type. [Subject] An organization that shows works of art or other valuable objects, such as a museum, a gallery, a temple or a shop. For theft, use business_theft; for a fire, use workplace_fire; for damage to the building itself, use business_disaster. STOP Rule: earthquakes, and visitors who may trip or turn at any time (cannot be controlled). Never use 'careless visitors' as the STOP Rule. A1 (an earthquake shakes the exhibition room) and A2 (visitors with bags walk close to the works) converge on B (a work falls over or is hit: starting threat) → C (the borrowed work is broken) → D (the museum must pay the owner, and nobody lends it works any more: final threat). The worst case is D; state '(via Gate D)'. A sign that says 'do not touch' and a guard who watches depend on people and are not shields.",
+   "structure": {
+    "stop_rule": "Earthquakes, and visitors who may trip or turn at any time (cannot be controlled)",
+    "start_threat": "A work falls over or is hit",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the museum must pay the owner, and nobody lends it works any more"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Earthquakes",
+     "A2": "Visitors who may trip or turn at any time"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "If a work has been hit or has fallen, keep visitors away and do not pick up the pieces or put the work back. Take photos of the work, the pieces and the floor, and note the time. Call the owner and the insurer at once, and move or repair nothing until they agree. If someone is hurt, call an ambulance (US 911, UK 999, Australia 000, Japan 119) first. After an earthquake, people leave first: do not stay to hold up a work."
+   },
+   "key_shields": {
+    "Gate A1: an earthquake shakes the exhibition room": [
+     "[Defense][Organization] Seismic isolation plate under the display stand or case (Japan: e.g. Ideal Brain's mu-Solator): The floor slides under the stand in a strong earthquake, so less shaking reaches the work and it is less likely to fall, which breaks the chain to Gate B."
+    ],
+    "Gate A2: visitors with bags walk close to the works": [
+     "[Defense][Organization] Closed display case fixed in place around the work: Bags and elbows hit the case and not the work, which breaks the chain to Gate B.",
+     "[Detection][Organization] Laser sensor that watches the space in front of the work and sounds an alarm by itself when someone comes too close (e.g. OPTEX REDSCAN): The visitor is stopped before touching the work, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B: a work falls over or is hit (starting threat)": [],
+    "Gate C: the borrowed work is broken": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Art insurance for works on loan, from the time a work leaves the owner's wall until it is back there, with earthquakes included in writing: Repair and the loss in value are paid within the policy, so the owner is compensated."
+   ],
+   "last_checked": "2026-12-26 15:30"
+  },
+  "home_defect": {
+   "keywords": [
+    "our new house has a leaking roof",
+    "floor of our new home is tilting",
+    "builder refuses to fix defects",
+    "defects found after moving into a new house",
+    "the builder of our house went bankrupt",
+    "cracks in our newly built home"
+   ],
+   "definition": "A newly built home turns out to have a serious defect, such as a leaking roof or a tilting floor, the builder does not repair it, and the owner cannot pay for the repair.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: mistakes in design or building work stay hidden behind walls and under floors → B (the house is handed over with a hidden defect: starting threat) → C (the roof leaks or the floor tilts, and the builder refuses to repair it or has gone bankrupt) → D (the owner has to pay for the repair and cannot)"
+   ],
+   "note": "Single type. [Subject] An individual who buys or builds a home. For a builder who goes bankrupt before the house is finished, use prepaid_supplier_failure; for a leak from pipes or appliances, use home_water_leak; for a deposit on a rented home, use rental_deposit_dispute. This is not legal advice. STOP Rule: human error in the building work, and the ups and downs of the builder's business (cannot be controlled). Never use 'a buyer who did not check' as the STOP Rule. A (mistakes in design or building work stay hidden behind walls and under floors) → B (the house is handed over with a hidden defect: starting threat) → C (the roof leaks or the floor tilts, and the builder refuses to repair it or has gone bankrupt) → D (the owner has to pay for the repair and cannot: final threat). The worst case is D; state '(via Gate D)'. Looking around the house oneself depends on the person and is not a shield. In Japan, whoever sells or builds a new home must hold insurance or a deposit for ten years, for the parts that carry the building and the parts that keep rain out; other defects are outside it.",
+   "structure": {
+    "stop_rule": "Human error in the building work, and the ups and downs of the builder's business (cannot be controlled)",
+    "start_threat": "The house is handed over with a hidden defect",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {},
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Take photos and videos of the leak, the cracks or the tilt, with the date, and ask the builder or seller in writing to repair it. Do not pay another company for a big repair before the cause is recorded. Look for the insurance or warranty certificate that came with the house: if the builder is bankrupt or does not act, contact the insurer named on it. Ask a public housing advice line how to go on (Japan: Sumairu Dial, 03-3556-5147, weekdays 10:00 to 17:00)."
+   },
+   "key_shields": {
+    "Gate A: mistakes in design or building work stay hidden behind walls and under floors": [
+     "[Detection][Individual] Inspection by an independent architect during the building work and before the handover, ordered once in the contract stage: Defects are found while the builder still has to correct them, so the house is not handed over with them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B: the house is handed over with a hidden defect (starting threat)": [],
+    "Gate C: the roof leaks or the floor tilts, and the builder refuses to repair it or has gone bankrupt": [
+     "[Defense][Individual] New home bought or built with defect liability insurance, with the certificate kept (Japan: housing defect liability insurance, e.g. Mamori Sumai Hoken, for ten years after the handover): If the builder is bankrupt, the insurer pays the owner directly for repairs to the parts that carry the building or keep rain out, less 100,000 yen, which breaks the chain to Gate D."
+    ],
+    "Gate D: the owner has to pay for the repair and cannot": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Settlement by a housing dispute board of lawyers and architects (Japan: the housing dispute boards of the bar associations, normally for a fee of 10,000 yen, for homes with defect insurance or a housing performance certificate): Who repairs and who pays can be settled without the cost of a trial."
+   ],
+   "last_checked": "2026-12-26 15:30"
   }
  }
 };
