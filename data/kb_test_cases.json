@@ -5089,6 +5089,63 @@
      "A8"
     ]
    }
+  },
+  {
+   "id": "concert-gate-crush",
+   "audience": "organization",
+   "input": "We organize an outdoor music event. I am afraid that people will crowd at the entrance, push each other over, and that someone will die.",
+   "expect": [
+    "crowd_crush"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:屋外イベントの入口での押し合い",
+   "entries": {
+    "crowd_crush": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "alone-collapse",
+   "audience": "individual",
+   "input": "I live alone. I am afraid that I will suddenly collapse at home and that no one will notice for days.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:一人暮らしで倒れ、何日も気づかれない",
+   "entries": {
+    "home_accident": [
+     "A8"
+    ]
+   }
+  },
+  {
+   "id": "drone-inspection-fall",
+   "audience": "organization",
+   "input": "We inspect bridges and roofs with drones. I worry that a drone will fall during a flight and hurt someone below.",
+   "expect": [
+    "drone_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:点検中のドローンが落ちて人にけが",
+   "entries": {
+    "drone_accident": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "ski-avalanche",
+   "audience": "individual",
+   "input": "I ski in the mountains in winter. I am afraid of being caught in an avalanche near the course and buried.",
+   "expect": [
+    "avalanche"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:冬山のスキーで雪崩に埋まる",
+   "entries": {
+    "avalanche": [
+     "A"
+    ]
+   }
   }
  ]
 }

@@ -32,9 +32,9 @@ function gate(map, id) {
   return map.threats.find((item) => item.id === id);
 }
 
-test("the list has the 106 non-medical worries and no medical ones", () => {
+test("the list has the 109 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 106);
+  assert.equal(list.count, 109);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
@@ -147,7 +147,7 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 106);
+  assert.equal((await shared[0].execute({})).count, 109);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 
