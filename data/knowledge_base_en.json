@@ -9334,6 +9334,201 @@
     "(via Gate D) [Recovery][Individual] Life and personal accident insurance: Treatment and a death or lasting injury benefit are paid within the policy."
    ],
    "last_checked": "2026-12-26 15:10"
+  },
+  "wall_collapse": {
+   "keywords": [
+    "our old block wall is leaning",
+    "garden wall falls on a child",
+    "block wall collapses in an earthquake",
+    "wall falls onto the street",
+    "retaining wall by the road is cracked",
+    "brick wall falls on a passer-by"
+   ],
+   "definition": "An old block, brick or stone wall beside a street falls on someone, and that person is killed or badly hurt and the owner must pay.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "both",
+   "entry_routes": [
+    "A1: an earthquake shakes an old block, brick or stone wall → B (the wall falls toward the street: starting threat)",
+    "A2: rain, rust and years of age weaken the wall and the ground under it → B"
+   ],
+   "note": "Multi type. [Subject] The owner of a wall: an individual, or an organization such as a shop, a school or an apartment owner; keep their shields apart. For a house that nobody lives in, use vacant_house; for a slope, use landslide; for a building that collapses, use earthquake_collapse. STOP Rule: earthquakes, rain and the aging of every wall (cannot be controlled). Never use 'an owner who did not check' as the STOP Rule. A1 (an earthquake shakes an old block, brick or stone wall) and A2 (rain, rust and years of age weaken the wall and the ground under it) converge on B (the wall falls toward the street: starting threat) → C (the wall hits someone who is walking past) → D (that person is killed or badly hurt, and the owner must pay: final threat). The worst case is D; state '(via Gate D)'. A warning sign and looking at the wall now and then depend on people and are not shields; the reply says to put up a sign at once all the same while the wall still stands, and to ask the insurer whether the policy covers harm caused by an earthquake. Draw A1 for an earthquake, A2 for rain, cracks or a lean; both if the worry names both or no cause.",
+   "structure": {
+    "stop_rule": "Earthquakes, rain and the aging of every wall (cannot be controlled)",
+    "start_threat": "The wall falls toward the street",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "that person is killed or badly hurt, and the owner must pay"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Earthquakes that shake the ground",
+     "A2": "Rain, and the aging of every wall"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "If the wall has fallen on someone, call now (US 911, UK 999, Australia 000, Japan 119) and keep away from the part that still stands: it may fall too. If the wall leans or is cracked but still stands, keep people away from it and put up a warning for people who walk past today, then ask a builder to repair it or take it down. Ask your city or town whether it pays part of the cost."
+   },
+   "key_shields": {
+    "Gate A1: an earthquake shakes an old block, brick or stone wall": [
+     "[Defense][Both] Old wall taken down and replaced with a light fence (Japan: e.g. an aluminum fence; some cities and towns pay part of the cost of removing a dangerous block wall): There is no heavy wall left to fall, which breaks the chain to Gate B."
+    ],
+    "Gate A2: rain, rust and years of age weaken the wall and the ground under it": [
+     "[Defense][Both] Old wall taken down and replaced with a light fence (Japan: e.g. an aluminum fence; some cities and towns pay part of the cost of removing a dangerous block wall): There is no heavy wall left to fall, which breaks the chain to Gate B."
+    ],
+    "Gate B: the wall falls toward the street (starting threat)": [],
+    "Gate C: the wall hits someone who is walking past": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Personal liability insurance for the home: Compensation owed to the injured person is paid within the policy.",
+    "(via Gate D) [Recovery][Organization] Facility liability insurance: Compensation owed to the injured person is paid within the policy."
+   ],
+   "last_checked": "2026-12-26 15:30"
+  },
+  "trademark_conflict": {
+   "keywords": [
+    "another company registered our shop name",
+    "we cannot use our own brand name",
+    "trademark squatting",
+    "someone else has our trademark",
+    "warning letter about our shop's name",
+    "our product name was registered by others"
+   ],
+   "definition": "Another company registers a name like the organization's own as a trademark, and the organization can no longer use the name it is known by.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: another company applies to register a name like the organization's own → B (the other company's trademark is registered: starting threat) → C (that company demands that the name is no longer used) → D (the shop loses its name, and signs, packages and customers with it)"
+   ],
+   "note": "Single type. [Subject] An organization, from a small shop to a manufacturer. For a letter that asks for a false renewal fee, use fake_demand_notice; for lies about the business online, use online_defamation. This is not legal advice. STOP Rule: other companies that may apply for any name at any time (cannot be controlled). Never use 'not registering in time' as the STOP Rule. A (another company applies to register a name like the organization's own) → B (the other company's trademark is registered: starting threat) → C (that company demands that the name is no longer used) → D (the shop loses its name, and signs, packages and customers with it: final threat). The worst case is D; state '(via Gate D)'. Searching the register by hand now and then depends on people and is not a shield; a registration of one's own and a watching service are. In Japan the first to apply is registered, even if another used the name earlier.",
+   "structure": {
+    "stop_rule": "Other companies that may apply for any name at any time (cannot be controlled)",
+    "start_threat": "The other company's trademark is registered",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the shop loses its name, and signs, packages and customers with it"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "If a letter tells you to stop using your name, do not answer it alone and do not change the name yet. Note the date, because the time to object is short (Japan: two months from the day the registration is published). Gather proof that you used the name earlier, such as old packages, leaflets, invoices and newspaper articles. Ask a trademark attorney or a public service for help at once (Japan: INPIT's free advice desks in all 47 prefectures, 0570-082100)."
+   },
+   "key_shields": {
+    "Gate A: another company applies to register a name like the organization's own": [
+     "[Deterrence][Organization] The organization's own name registered as a trademark first, for its goods and services (Japan: at the Japan Patent Office, for 10 years at a time, renewable without limit): A later application for the same or a similar name for the same goods can be refused, which breaks the chain to Gate B."
+    ],
+    "Gate B: the other company's trademark is registered (starting threat)": [
+     "[Detection][Organization] Trademark watching service under contract (Japan: e.g. MarkEye's watching service, which looks for new applications every day and reports the date by which to object): An objection can be filed in time, so the other registration may be cancelled before it is used against the shop, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C: that company demands that the name is no longer used": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Request to the patent office to cancel or invalidate the other registration, handled by a trademark attorney: If it is granted, the name can be used again."
+   ],
+   "last_checked": "2026-12-26 15:30"
+  },
+  "inheritance_dispute": {
+   "keywords": [
+    "my siblings and I fight over the inheritance",
+    "dispute over my late father's house",
+    "family quarrel over a will",
+    "my children will fight over my estate",
+    "brothers cannot agree on the inheritance",
+    "court case over the inheritance"
+   ],
+   "definition": "After a death, the family cannot agree on how to divide the home and the savings, and the quarrel ends in court and breaks the family.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A1: a parent grows old with no clear record of who receives what → B (after the death, the heirs cannot agree on how to divide the estate: starting threat)",
+    "A2: a parent has died, and each heir sees what is fair in a different way → B"
+   ],
+   "note": "Multi type. [Subject] An individual: a person who will leave property, or an heir. For online accounts after a death, use digital_legacy; for an empty family home, use vacant_house. This is not legal or tax advice. STOP Rule: death, and what other people feel is fair (cannot be controlled). Never use 'greedy relatives' as the STOP Rule. A1 (a parent grows old with no clear record of who receives what) and A2 (a parent has died, and each heir sees what is fair in a different way) converge on B (after the death, the heirs cannot agree on how to divide the estate: starting threat) → C (the heirs stop talking, and the anger grows) → D (a judge decides, and the family ties are broken: final threat). The worst case is D; state '(via Gate D)'. Asking the family to stay calm depends on people and is not a shield. Gate A2 stays empty: after the death a will can no longer be made. Draw A1 when the person who will leave property is alive, A2 when that person has died; A1 if the worry does not say.",
+   "structure": {
+    "stop_rule": "Death, and what other people feel is fair (cannot be controlled)",
+    "start_threat": "After the death, the heirs cannot agree on how to divide the estate",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "a judge decides, and the family ties are broken"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Death, which comes to everyone",
+     "A2": "What other people feel is fair"
+    },
+    "default_starts": [
+     "A1"
+    ],
+    "if_happening_now": "Do not sign anything and do not take money out of the estate alone. Look for a will first (Japan: the notary office and the Legal Affairs Bureau). List the home, the accounts and the debts, with papers that everyone can check. If talking ends in anger, stop meeting face to face and ask a public legal service how to use mediation (Japan: Houterasu, 0570-078374)."
+   },
+   "key_shields": {
+    "Gate A1: a parent grows old with no clear record of who receives what": [
+     "[Deterrence][Individual] A will made and kept by a public office while the person is well (Japan: a will made by a notary, or one written by hand and kept at the Legal Affairs Bureau, which checks its form): Who receives what is written down and cannot be lost or changed by others, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a parent has died, and each heir sees what is fair in a different way": [],
+    "Gate B: after the death, the heirs cannot agree on how to divide the estate (starting threat)": [
+     "[Defense][Individual] Mediation by a neutral third party, applied for once (Japan: estate division mediation at the family court): The mediator hears each side and works toward an agreement, so the heirs do not have to argue with each other alone, which breaks the chain to Gate C."
+    ],
+    "Gate C: the heirs stop talking, and the anger grows": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Legal aid that advances a lawyer's fees for people with a low income: The case can be handled without giving up a fair share for lack of money."
+   ],
+   "last_checked": "2026-12-26 15:30"
+  },
+  "wind_blown_structure": {
+   "keywords": [
+    "our event tent blows away",
+    "marquee lifted by the wind",
+    "signboard falls on a customer",
+    "gust knocks over our stall",
+    "inflatable blown away at an event",
+    "temporary stage collapses in the wind"
+   ],
+   "definition": "A gust lifts or knocks over a tent, a sign or another temporary structure at an event or a shop, and it hits someone.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: a sudden gust hits a tent, a sign or another temporary structure → B (the structure lifts, slides or falls: starting threat) → C (it hits a visitor or a passer-by) → D (that person is killed or badly hurt, and the organization must pay)"
+   ],
+   "note": "Single type. [Subject] An organization that sets up or uses tents, signs, stalls or stages. For a crowd that is pressed together, use crowd_crush; for scaffolds and staff who fall, use workplace_injury; for a home in a storm, use storm_wind. STOP Rule: sudden gusts (cannot be controlled). Never use 'staff who did not fix it well' as the STOP Rule. A (a sudden gust hits a tent, a sign or another temporary structure) → B (the structure lifts, slides or falls: starting threat) → C (it hits a visitor or a passer-by) → D (that person is killed or badly hurt, and the organization must pay: final threat). The worst case is D; state '(via Gate D)'. Watching the sky and holding the tent by hand depend on people and are not shields; weights, anchors and a wind alarm are. The reply says that weights do not make a tent safe in a strong wind: it must be taken down.",
+   "structure": {
+    "stop_rule": "Sudden gusts (cannot be controlled)",
+    "start_threat": "The structure lifts, slides or falls",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "that person is killed or badly hurt, and the organization must pay"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "When the wind grows strong, move visitors away from tents and signs first, then take off the side walls, lower the tent or take it down. Do not try to hold it by hand. If someone is hurt, call an ambulance (US 911, UK 999, Australia 000, Japan 119). Tell your insurer before you agree to pay anything."
+   },
+   "key_shields": {
+    "Gate A: a sudden gust hits a tent, a sign or another temporary structure": [
+     "[Defense][Organization] Weights fixed to every leg for the whole event, with ground pegs and ropes as well on grass or soil: The structure is held down, so a gust is less likely to lift or slide it, which breaks the chain to Gate B.",
+     "[Detection][Organization] Wind sensor on the site that sounds or lights an alarm by itself at a speed set in advance (Japan: e.g. Weathernews Soratena Pro, which measures every minute): The tent can be cleared and taken down before the wind is too strong for it, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B: the structure lifts, slides or falls (starting threat)": [],
+    "Gate C: it hits a visitor or a passer-by": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Contractor's liability insurance, with product liability insurance for accidents after the handover (Japan: e.g. Tokio Marine & Nichido): Compensation and legal costs are paid within the policies."
+   ],
+   "last_checked": "2026-12-26 15:30"
   }
  }
 }
