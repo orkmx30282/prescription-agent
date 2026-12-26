@@ -1913,6 +1913,17 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (nineteenth comparison with a second AI: an old wall, a shop's name, an inheritance, a tent in the wind)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. None of the four had a category that fits (an unsafe wall was covered only for an empty house). The author approved every change.
+- wall_collapse (new category, the 117th): an earthquake (A1) or rain and age (A2) → B → C → D, with the old wall replaced by a light fence.
+- trademark_conflict (new category, the 118th, for organizations): A → B → C → D, with the organization's own registration and a watching service.
+- inheritance_dispute (new category, the 119th): no clear record (A1) or different views of what is fair (A2) → B → C → D, with a will kept by a public office and mediation.
+- wind_blown_structure (new category, the 120th, for organizations): A → B → C → D, with weights and anchors and a wind alarm.
+- neighbor_dispute: the source record of the legal expenses insurance now states its waiting period. The shield keeps its words.
+- Not confirmed: whether liability insurance pays when an earthquake brings the wall down, and whether the contractor's insurance covers setting up event tents.
+- Four test worries added, and the real-model test of 14:49 (6 of 6) added to TEST_RUNS.csv.
+
 ## 2026-12-26 (eighteenth comparison with a second AI: unpaid child support, no successor, a quarrel with a neighbor, carbon monoxide)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. None of the four had a category that fits. The author approved every change.

@@ -5261,6 +5261,63 @@
      "A1"
     ]
    }
+  },
+  {
+   "id": "leaning-block-wall",
+   "audience": "individual",
+   "input": "The old block wall in our garden is leaning. I am afraid that it will fall toward the street in an earthquake or heavy rain and crush a child on the way to school.",
+   "expect": [
+    "wall_collapse"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:傾いたブロック塀が通学中の子どもに倒れる",
+   "entries": {
+    "wall_collapse": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "shop-name-trademark",
+   "audience": "organization",
+   "input": "We are an old Japanese sweets shop. I worry that another company will register a name very similar to ours as a trademark first and that we will no longer be able to use our name.",
+   "expect": [
+    "trademark_conflict"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:店の名前を他社に先に商標登録される",
+   "entries": {
+    "trademark_conflict": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "siblings-inheritance",
+   "audience": "individual",
+   "input": "Since our father died, my siblings and I have been fighting over how to divide his house and savings. I am afraid that our family ties will break and that we will end up in court.",
+   "expect": [
+    "inheritance_dispute"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:兄弟の相続争い",
+   "entries": {
+    "inheritance_dispute": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "event-tent-gust",
+   "audience": "organization",
+   "input": "Our company sets up large tents and signs for events. I worry that a gust will blow them away and that they will hit a visitor.",
+   "expect": [
+    "wind_blown_structure"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:イベントのテントや看板が突風で飛ぶ",
+   "entries": {
+    "wind_blown_structure": [
+     "A"
+    ]
+   }
   }
  ]
 }
