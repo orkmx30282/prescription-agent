@@ -3874,7 +3874,9 @@ export const KB = {
     "fell off a stepladder",
     "fell from a ladder cleaning the gutters",
     "my father climbs on a stool to reach shelves",
-    "my mother with dementia swallowed a detergent pod"
+    "my mother with dementia swallowed a detergent pod",
+    "I live alone and might collapse with no one knowing",
+    "found days later after collapsing at home"
    ],
    "definition": "An accident at home, such as drowning in the bath, a fall from a window or swallowing a button battery, harms a child or an older person.",
    "stop_rule_type": "multi",
@@ -3887,13 +3889,14 @@ export const KB = {
     "A4: a small child is near a window, out of an adult's sight → B4 (a small child opens a window or screen, or sits on a window sill) → C3 (the child falls from a window or balcony)",
     "A5: a small child is near the balcony door, out of an adult's sight → B5 (a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step) → C3",
     "A6: a small child puts anything within reach in the mouth → C4 (the person swallows something harmful)",
-    "A7: an older person with dementia may take things that are not food for food → C4"
+    "A7: an older person with dementia may take things that are not food for food → C4",
+    "A8: a person who lives alone collapses suddenly, with no one near → C2"
    ],
-   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: cold weather that chills the home, and hazards built into an ordinary home (bath water within a small child's reach, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be controlled or removed entirely. A1 and A2 converge on C1 (a person goes under the water in the bath) → D1 (no one notices in time) → E1 (drowning: death or lasting injury). A3 (including falls from ladders, stepladders and stools) → C2 (a fall at home) → D2 (the person lies injured and cannot call for help) → E2 (serious injury or lasting disability). A4 → B4 (windows) and A5 → B5 (balconies) converge on C3 (a child falls from a window or balcony: final threat). A6 → C4 (a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are E1, E2, C3 and C4; state '(via Gate E1)', '(via Gate E2)', '(via Gate C3)' or '(via Gate C4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields. A6 is a small child, A7 an older person with dementia; never mix their shields. Every A gate is outside anyone's control. A1 (cold weather chills the home, and a person takes a bath) → B1; A2 (a small child moves around the home out of an adult's sight) → B2; A4 (a small child is near a window, out of an adult's sight) → B4; A5 (a small child is near the balcony door, out of an adult's sight) → B5.",
+   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: cold weather that chills the home, and hazards built into an ordinary home (bath water within a small child's reach, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be controlled or removed entirely. A1 and A2 converge on C1 (a person goes under the water in the bath) → D1 (no one notices in time) → E1 (drowning: death or lasting injury). A3 (including falls from ladders, stepladders and stools) → C2 (a fall at home) → D2 (the person lies injured and cannot call for help) → E2 (serious injury or lasting disability). A4 → B4 (windows) and A5 → B5 (balconies) converge on C3 (a child falls from a window or balcony: final threat). A6 → C4 (a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are E1, E2, C3 and C4; state '(via Gate E1)', '(via Gate E2)', '(via Gate C3)' or '(via Gate C4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields. A6 is a small child, A7 an older person with dementia; never mix their shields. Every A gate is outside anyone's control. A1 (cold weather chills the home, and a person takes a bath) → B1; A2 (a small child moves around the home out of an adult's sight) → B2; A4 (a small child is near a window, out of an adult's sight) → B4; A5 (a small child is near the balcony door, out of an adult's sight) → B5. A8 (a person who lives alone collapses suddenly, with no one near) → C2. Gate A8 stays empty: the causes of a collapse are medical. Draw A8 when the fear is to collapse alone and not be noticed; it is about being found in time, not about the illness.",
    "structure": {
     "stop_rule": "Cold weather that chills the home, and hazards built into an ordinary home: bath water within a small child's reach, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be controlled or removed entirely)",
     "start_threat": "A person goes under the water in the bath",
-    "threat_chain": "A1 → B1 → C1 (starting threat) → D1 → E1; A2 → B2 → C1; A3 → C2 → D2 → E2; A4 → B4 → C3; A5 → B5 → C3; A6 / A7 → C4",
+    "threat_chain": "A1 → B1 → C1 (starting threat) → D1 → E1; A2 → B2 → C1; A3 / A8 → C2 → D2 → E2; A4 → B4 → C3; A5 → B5 → C3; A6 / A7 → C4",
     "gates_without_shields": {
      "C3": "a child falls from a window or balcony",
      "C4": "a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent",
@@ -3913,7 +3916,8 @@ export const KB = {
      "A4": "Windows a small child can reach, and a child's urge to explore",
      "A5": "Balconies a small child can reach, and a child's urge to explore",
      "A6": "Small dangerous objects found in any home, and a small child's urge to put them in the mouth",
-     "A7": "Harmful objects found in any home, and dementia, which makes it hard to tell them from food"
+     "A7": "Harmful objects found in any home, and dementia, which makes it hard to tell them from food",
+     "A8": "A sudden collapse, which can happen to anyone"
     },
     "start_by_entry": {
      "A6": "A small child swallows something harmful",
@@ -3938,7 +3942,8 @@ export const KB = {
      "A4": "a small child opens a window or screen, or sits on a window sill",
      "A5": "a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step",
      "A6": "a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)",
-     "A7": "an older person with dementia swallows something that is not food (a detergent pod, a battery, medicine)"
+     "A7": "an older person with dementia swallows something that is not food (a detergent pod, a battery, medicine)",
+     "A8": "a person who lives alone collapses suddenly, with no one near"
     }
    },
    "key_shields": {
@@ -3963,8 +3968,9 @@ export const KB = {
      "[Deterrence][Individual] Motion-sensor night lights in hallways and on stairs, and non-slip stair treads: The way is lit as soon as someone gets up at night and feet do not slip, which breaks the chain to Gate C2.",
      "[Defense][Individual] A stepladder with a top platform made to stand on, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate C2."
     ],
+    "Gate A8: a person who lives alone collapses suddenly, with no one near": [],
     "Gate C2: a person falls at home": [
-     "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that alerts family when there is no movement for hours): A hard fall can be detected and help called when the person does not move or answer, even if they cannot reach a phone, which breaks the chain to Gate D2. Limit: not every fall is detected. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that sends an alert when there is no movement for hours; Japan: SECOM's Anpi Mimamori, whose guards come to the home, and the HelloLight bulb, which emails the family when a light has not been switched for a day): A hard fall can be detected and help called when the person does not move or answer, even if they cannot reach a phone, which breaks the chain to Gate D2. Limit: not every fall is detected. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A4: a small child is near a window, out of an adult's sight": [
      "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B4."
@@ -8627,6 +8633,160 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Liability insurance that covers injury by the person's own dog (US: the liability part of a homeowner's or renter's policy, though some insurers leave out certain breeds or dogs that have bitten before; Japan: a pet liability rider such as Anicom's, up to 10 million yen per accident): Compensation owed to the injured person is paid within the policy."
+   ],
+   "last_checked": "2026-12-26 14:40"
+  },
+  "crowd_crush": {
+   "keywords": [
+    "crowd crush at our event",
+    "people pushed over at the entrance",
+    "stampede at a concert",
+    "too many people at the gate",
+    "crowd surge toward the stage",
+    "overcrowding at our festival",
+    "people crushed on the stairs"
+   ],
+   "definition": "At an event or a busy place, so many people press together that some fall or cannot breathe, and they are killed or hurt.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: a very large number of people reach an entrance, a gate or a stairway at the same moment → B (people pack into a narrow place faster than they can get through: starting threat)",
+    "A2: people already inside surge together toward the stage or an exit → B"
+   ],
+   "note": "Multi type. [Subject] An organization that runs an event, a venue, a shop sale or a busy place. For a fall from a station platform, use public_transport_accident; for a fire at the site, use workplace_fire. STOP Rule: large numbers of people who move at the same moment (cannot be controlled). Never use 'visitors who push' or 'too few guards' as the STOP Rule. A1 (a very large number of people reach an entrance, a gate or a stairway at the same moment) and A2 (people already inside surge together toward the stage or an exit) converge on B (people pack into a narrow place faster than they can get through: starting threat) → C (people are pressed together and fall) → D (someone is crushed to death or badly hurt: final threat). The worst case is D; state '(via Gate D)'. Briefings, announcements, asking people not to push and guards who watch the crowd by eye depend on people and are not shields; tickets with fixed entry times, a cap on numbers, barriers and an automatic crowd alert are. Draw A1 for an entrance, a gate or a stairway; A2 for the stage or an exit; both if the worry names no place.",
+   "structure": {
+    "stop_rule": "Large numbers of people who move at the same moment (cannot be controlled)",
+    "start_threat": "People pack into a narrow place faster than they can get through",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "someone is crushed to death or badly hurt"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Large numbers of people who arrive at the same moment",
+     "A2": "Large numbers of people who move together inside"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Stop letting people in and stop the show at once. Open every exit and side gate, and use loudspeakers to ask the people at the back to step back. Call the emergency number (US 911, UK 999, Australia 000, Japan 119). When someone is out of the crowd and not breathing normally, start CPR and use an AED if there is one."
+   },
+   "key_shields": {
+    "Gate A1: a very large number of people reach an entrance, a gate or a stairway at the same moment": [
+     "[Deterrence][Organization] Tickets that fix an entry time for each group, with doors opening in stages: Arrivals are spread out, so the whole crowd does not reach the gate at once, which breaks the chain to Gate B."
+    ],
+    "Gate A2: people already inside surge together toward the stage or an exit": [
+     "[Deterrence][Organization] Ticket numbers capped at what the venue can hold safely, with everyone counted at the gates (turnstiles, chip tickets or people-counting sensors): The number of people inside stays under the limit, so there is room to move, which breaks the chain to Gate B."
+    ],
+    "Gate B: people pack into a narrow place faster than they can get through (starting threat)": [
+     "[Defense][Organization] Queue barriers that split the crowd into lanes, with overflow space beside the entrance: The push from behind is broken up and extra people have somewhere to go, which breaks the chain to Gate C.",
+     "[Detection][Organization] Cameras with AI that measure how dense the crowd is and alert the guards by themselves (Japan: Future Standard, which can send an email, a radio message or a signal to a warning light or siren): Entry can be stopped before the crowd is packed too tightly to move, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C: people are pressed together and fall": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Facility liability insurance and accident insurance for spectators (Japan: e.g. Tokio Marine & Nichido's event insurance): Compensation is paid when the organizer is liable, and visitors who are hurt receive death, injury and treatment benefits within the policy."
+   ],
+   "last_checked": "2026-12-26 14:40"
+  },
+  "drone_accident": {
+   "keywords": [
+    "our drone falls on someone",
+    "drone crash injures a passer-by",
+    "inspection drone hits a bridge",
+    "drone loses control",
+    "liability for a drone accident"
+   ],
+   "definition": "A drone that the person or the organization flies goes out of control or hits something, falls, and hurts someone below.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "both",
+   "entry_routes": [
+    "A1: a gust, radio interference or a part that fails makes the drone hard to control → B (the drone can no longer stay in the air: starting threat)",
+    "A2: the drone comes too close to a bridge, a wire, a roof or a tree → B"
+   ],
+   "note": "Multi type. [Subject] An organization that uses drones for work, or an individual who flies one. For GPS jamming or a solar storm that hits many vehicles and drones, use gnss_space_disruption. STOP Rule: sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled). Never use 'a poor pilot' as the STOP Rule. A1 (a gust, radio interference or a part that fails makes the drone hard to control) and A2 (the drone comes too close to a bridge, a wire, a roof or a tree) converge on B (the drone can no longer stay in the air: starting threat) → C (the drone falls fast onto a person below) → D (the person is badly hurt, and the operator must pay: final threat). The worst case is D; state '(via Gate D)'. Gate A1 stays empty: a parachute works after control is lost, so it is written at B. Pilot training, checks before the flight, a person who watches the area and cones on the ground depend on people and are not shields. Reporting to the aviation authority is a duty, not a shield. Draw A1 for wind, radio or a fault, A2 for work close to a structure; both if the worry names no cause.",
+   "structure": {
+    "stop_rule": "Sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled)",
+    "start_threat": "The drone can no longer stay in the air",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the person is badly hurt, and the operator must pay"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Sudden wind, radio interference and parts that can fail",
+     "A2": "Structures close to the flight path"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Stop flying at once and help anyone who is hurt. Call an ambulance (US 911, UK 999, Australia 000, Japan 119). Do not touch the drone while its propellers may still turn, and keep away from its battery: it can catch fire some time after the impact. Report the accident to the aviation authority where the law asks for it (Japan: at once, through the DIPS 2.0 system). Tell your insurer before you agree to pay anything."
+   },
+   "key_shields": {
+    "Gate A1: a gust, radio interference or a part that fails makes the drone hard to control": [],
+    "Gate A2: the drone comes too close to a bridge, a wire, a roof or a tree": [
+     "[Defense][Both] Drone with obstacle sensing in all six directions (e.g. DJI Matrice 350 RTK): The drone senses large surfaces around it, so it is less likely to hit the structure, which breaks the chain to Gate B."
+    ],
+    "Gate B: the drone can no longer stay in the air (starting threat)": [
+     "[Defense][Both] Parachute fitted to the drone that opens by itself or by remote control when it starts to fall (e.g. Nippon Kayaku PARASAFE, for drones of up to 15 kg or 25 kg): The drone comes down at about 6 to 7 meters a second instead of dropping freely, which breaks the chain to Gate C."
+    ],
+    "Gate C: the drone falls fast onto a person below": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Drone liability insurance for business use (Japan: e.g. the policy underwritten by Tokio Marine & Nichido, for companies and sole traders): Compensation for injury and damage to others is paid within the policy.",
+    "(via Gate D) [Recovery][Individual] Liability insurance that names drone flying: Compensation for injury and damage to others is paid within the policy."
+   ],
+   "last_checked": "2026-12-26 14:40"
+  },
+  "avalanche": {
+   "keywords": [
+    "caught in an avalanche while skiing",
+    "buried by an avalanche",
+    "backcountry skiing avalanche",
+    "avalanche near the ski run",
+    "snowboarding off the marked runs",
+    "avalanche on a winter climb"
+   ],
+   "definition": "An avalanche catches someone who is skiing, snowboarding or walking on a snowy mountain, and the person is buried and dies or is badly hurt.",
+   "stop_rule_type": "single",
+   "max_depth": "E",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: snow on a steep slope breaks loose above or beside the person → B (the avalanche catches the person and carries them down: starting threat) → C (the person is buried under the snow) → D (no one finds the person in time) → E (the person dies or is left with a lasting injury)"
+   ],
+   "note": "Single type. [Subject] An individual on a snowy mountain: skiing, snowboarding, climbing or walking. For a slope that threatens a home, use landslide; for a car stuck in heavy snow, use extreme_weather. STOP Rule: steep slopes and layers of snow that can break loose without warning (cannot be controlled). Never use 'skiing off the runs' as the STOP Rule. A (snow on a steep slope breaks loose above or beside the person) → B (the avalanche catches the person and carries them down: starting threat) → C (the person is buried under the snow) → D (no one finds the person in time) → E (the person dies or is left with a lasting injury: final threat). The worst case is E; state '(via Gate E)'. Gate A stays empty: nothing the person sets up stops the snow. An airbag keeps the person from being buried, so it belongs to Gate C; a transceiver does not stop the burial but lets others find the person, so it belongs to Gate D. Staying on open runs, reading the avalanche forecast and training depend on people and are not shields. A shovel and a probe are tools that companions use by hand and are not shields; the reply may say that companions need them, and a transceiver of their own, to dig the person out.",
+   "structure": {
+    "stop_rule": "Steep slopes and layers of snow that can break loose without warning (cannot be controlled)",
+    "start_threat": "The avalanche catches the person and carries them down",
+    "threat_chain": "A → B (starting threat) → C → D → E",
+    "gates_without_shields": {
+     "E": "the person dies or is left with a lasting injury"
+    },
+    "final_gates": [
+     "E"
+    ],
+    "if_happening_now": "If the snow catches you, move toward the edge of the slide, drop your load and swim to stay on top. As it slows, make a space in front of your mouth with your hands. If it catches someone else, keep your eyes on them, mark where they were caught and where you last saw them, post a lookout, then search at once with a transceiver and dig. Call for rescue (US 911, UK 999, Australia 000, Japan 119, or 110 for the police) and tell the ski patrol."
+   },
+   "key_shields": {
+    "Gate A: snow on a steep slope breaks loose above or beside the person": [],
+    "Gate B: the avalanche catches the person and carries them down (starting threat)": [
+     "[Defense][Individual] Avalanche airbag backpack: The inflated airbag helps keep the person near the surface of the moving snow, so a full burial is less likely, which breaks the chain to Gate C."
+    ],
+    "Gate C: the person is buried under the snow": [
+     "[Detection][Individual] Avalanche transceiver worn and switched on (e.g. Mammut Barryvox 2): It keeps sending a signal from under the snow and checks itself, so companions and rescuers with a receiver can find the person quickly, which breaks the chain to Gate D."
+    ],
+    "Gate D: no one finds the person in time": []
+   },
+   "worst_case_shields": [
+    "(via Gate E) [Recovery][Individual] Accident insurance whose terms include skiing off the marked runs and pay search and rescue costs: The cost of the search, treatment, and a death or lasting injury benefit are paid within the policy."
    ],
    "last_checked": "2026-12-26 14:40"
   }

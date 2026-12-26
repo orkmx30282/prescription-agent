@@ -1913,6 +1913,16 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (sixteenth comparison with a second AI: a crowd crush, a falling drone, an avalanche, collapsing alone at home)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. An avalanche prescription drafted on the public site, and the second AI's comments on it, were used as well. The author approved every change.
+- crowd_crush (new category, the 107th, for organizations): many people reach an entrance at once (A1) or surge inside (A2) → B → C → D.
+- drone_accident (new category, the 108th): wind, radio or a fault (A1) or a structure too close (A2) → B → C → D.
+- avalanche (new category, the 109th): A → B → C → D → E. An airbag keeps the person from being buried (Gate C); a transceiver keeps the person from not being found (Gate D).
+- home_accident: a new route, A8 (a person who lives alone collapses suddenly) → C2; two services in Japan added as examples to the monitoring shield.
+- Not confirmed on an official page: the words of the advice for a crowd crush, tickets with fixed entry times by name, and the conditions under which the drone's parachute opens by itself.
+- Four test worries added.
+
 ## 2026-12-26 (fifteenth comparison with a second AI: the person's own dog bites someone, a supplier's bankruptcy, a cyclist who hits a pedestrian, a child's game spending)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
