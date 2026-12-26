@@ -23,6 +23,7 @@ export class App {
     this.mapWorstHeading = document.getElementById("map-worst-heading");
     this.clearButton = document.getElementById("clear-map");
     this.copyButton = document.getElementById("copy-map");
+    this.copyTextButton = document.getElementById("copy-map-text");
     this.copyStatus = document.getElementById("copy-status");
     this.prescription = null;
     this.version = 0;
@@ -841,18 +842,19 @@ export class App {
   /**
    * Copy the prescription on the page and say whether it worked. The clipboard holds it twice:
    * with its boxes and colors for Word or an email, and as plain text for a chat or a text file.
-   * The program it is pasted into picks one.
+   * The program it is pasted into picks one. "Copy as text" leaves out the boxes and colors.
    *
+   * :param textOnly: Whether to copy the plain text alone.
    * :return: Whether the prescription reached the clipboard.
    */
-  async copyPrescription() {
+  async copyPrescription(textOnly = false) {
     if (!this.prescription) {
       return false;
     }
     let copied = true;
     try {
       const text = App.asText(this.prescription);
-      if (typeof ClipboardItem === "function" && navigator.clipboard.write) {
+      if (!textOnly && typeof ClipboardItem === "function" && navigator.clipboard.write) {
         const as = (type, content) => ({ [type]: new Blob([content], { type }) });
         await navigator.clipboard.write([new ClipboardItem({ ...as("text/html", App.asHtml(this.prescription)), ...as("text/plain", text) })]);
       } else {
@@ -876,6 +878,9 @@ export class App {
     this.clearButton.hidden = !map;
     if (this.copyButton) {
       this.copyButton.hidden = !map;
+    }
+    if (this.copyTextButton) {
+      this.copyTextButton.hidden = !map;
     }
     if (this.copyStatus) {
       this.copyStatus.textContent = "";
@@ -967,6 +972,7 @@ export class App {
     this.select.addEventListener("change", () => this.browseCategory(this.select.value));
     this.clearButton.addEventListener("click", () => this.clearPrescription());
     this.copyButton?.addEventListener("click", () => this.copyPrescription());
+    this.copyTextButton?.addEventListener("click", () => this.copyPrescription(true));
   }
 }
 
