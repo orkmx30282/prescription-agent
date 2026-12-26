@@ -1913,6 +1913,12 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (a child who gives photos or an address to a stranger in a game)
+
+- child_safety now covers a child who gives photos or the home address to a stranger online: the definition says so, and two keywords moved here from sns_leakage. In a field test this worry was drawn as sns_leakage, whose shields are about public posts.
+- child_social_media, sns_leakage: the notes point to child_safety for this worry. Test game-photo-address is new; us-game-doxx expects child_safety only. u-7 (a neighbour's loud music) expects neighbor_dispute, which was added today.
+- workplace_injury: "If it is happening now" is split by starting point, so a hand caught in a machine does not come with advice about falls, electricity and tanks.
+
 ## 2026-12-26 (the list of worries, one line each)
 
 - list_categories gives each worry as one line, "id | keywords | definition", instead of a record with three field names. No word is left out. The list is about 4,000 characters shorter, so new categories fit under its limit of 62,500 characters.
