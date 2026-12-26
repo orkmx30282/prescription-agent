@@ -5,7 +5,7 @@ Peace of Mind" method of Omiya and Mizota (Risk Management Today, 2026). A visit
 describes an everyday worry; the assistant traces the chain from the root cause (STOP
 Rule) to the worst case and draws a prescription with shields at each gate. Every shield is
 a system, a public program or a setting, never "be careful". It runs in the visitor's
-browser on the visitor's own LLM key. The knowledge base covers 104 categories of worries from
+browser on the visitor's own LLM key. The knowledge base covers 100+ categories of worries from
 individuals and organizations. A person's own medical and health worries are not covered,
 but an organization's safety management, including a hospital's, is.
 
@@ -53,7 +53,7 @@ agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page
 - `data/knowledge_base_en.json`: the knowledge base. After changing it, run `node tools/build_kb.mjs`
 - `data/shield_catalogue.json`: the shield catalogue (72 general shields)
 - `tools/check_kb.mjs`: lists what in the knowledge base is due for review and structure problems such as shield names over the 400-character limit of the map (writes `data/kb_review.md`)
-- `data/kb_test_cases.json`: 363 test worries, each with the category it should reach; `tools/run_kb_tests.mjs` runs them through the agent network on a real model (your OpenRouter key in the environment variable `OPENROUTER_API_KEY`) and writes `tools/out/kb_test_results.md`, with every tool call of a failed case in `kb_test_details.txt`
+- `data/kb_test_cases.json`: 360+ test worries, each with the category it should reach; `tools/run_kb_tests.mjs` runs them through the agent network on a real model (your OpenRouter key in the environment variable `OPENROUTER_API_KEY`) and writes `tools/out/kb_test_results.md`, with every tool call of a failed case in `kb_test_details.txt`
 - `prescription_map.hocon`: source of the network. Build: `node <SKILL_DIR>/scripts/build_network.mjs prescription_map.hocon --manifest agent-manifest.json`
 - Generated, do not edit: `prescription_map.network.json`, `agent-mcp.json`, `.well-known/` (copied to `well-known/`, which `_redirects` serves at `/.well-known/` because Netlify leaves dot folders out of a manual deploy; a test checks the copies match), `bridge/action-bridge.html`, `bridge/agent-manifest.json`
 - `runtime/`: the agentify-website skill's browser runtime, with small changes for this site (for example `runtime/links.js`, which takes outside web links out of replies)
@@ -71,14 +71,14 @@ Shields are also checked one by one against official sources. The list is
 `data/SOURCE_CHECKS.csv`, built from the knowledge base by `node tools/list_source_checks.mjs`:
 every shield that names a law, programme, product, app or service, gives a number (a date,
 an amount, a limit, a rating), names a standard or gives an example for one country, and
-every category note. Of 870 entries, 103 name no
-product, law or figure to compare with a source. Of the other 767, 595 have no open point on
-record, and more than 500 were corrected. For 172, sources
+every category note. Of nearly 900 entries, about 100 name no
+product, law or figure to compare with a source. Of the others, about 600 have no open point on
+record, and more than 500 were corrected. For about 170, sources
 confirm the main point, but some details, such as a country, a product or one of several facts
 in a note, are not checked yet ("main point checked"). The note of each says what is left. Most of the reading was done in
 December 2026 with an AI assistant (Claude). Official pages are used where they could be
 read, and news or trade sites otherwise. Some shields appear in more than one category, so
-70 entries repeat the text of another. When a checked shield's text
+about 70 entries repeat the text of another. When a checked shield's text
 changes, the tool sets it back to "needs recheck", and a test fails if the list falls behind
 the knowledge base.
 

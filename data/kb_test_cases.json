@@ -4931,6 +4931,20 @@
      "A6"
     ]
    }
+  },
+  {
+   "id": "visiting-nurse-alone",
+   "audience": "organization",
+   "input": "We run a home-visit nursing service. I am afraid that a patient or a family member will attack one of our nurses while she is alone in their home.",
+   "expect": [
+    "workplace_violence"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較(型2の3回目):訪問看護師が利用者の家で受ける暴力",
+   "entries": {
+    "workplace_violence": [
+     "A4"
+    ]
+   }
   }
  ]
 }

@@ -687,7 +687,8 @@ export const KB = {
     "(via Gate F2) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered.",
     "(via Gate G1) [Recovery][Organization] Cyber insurance (data breach and liability cover): Damages and response costs (legal fees, notifications, reputation recovery) after a data breach are covered, so the business does not fail financially.",
     "(via Gate G2) [Recovery][Organization] Cyber insurance (business interruption and restoration cover): Lost income and restoration costs while systems are down are covered, providing funds to recover without paying a ransom.",
-    "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off."
+    "(via Gate G2) [Recovery][Organization] A standby way of working that does not depend on the main desktop or network service (spare laptops ready to issue, or a second virtual desktop service from another provider): Staff keep working while the main service is shut off.",
+    "(via Gate G2) [Recovery][Organization] Support scheme of a professional body (Japan: the Japan Medical Association's cybersecurity support scheme, for clinics, hospitals and care services that its A1 members open and manage): A lump sum is paid after a cyberattack, with more when the attack closes the clinic for a day or longer, and forensic firms and lawyers are introduced."
    ],
    "last_checked": "2026-12-20",
    "structure": {
@@ -1272,7 +1273,7 @@ export const KB = {
     "stop_rule": "The perpetrator starts stalking (cannot be controlled)",
     "start_threat": "Being followed repeatedly",
     "threat_chain": "A → B1 / B2 → C → D",
-    "if_happening_now": "If you are in danger now, go where there are other people and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Keep the messages and tell the police (Japan: #9110)."
+    "if_happening_now": "If you are in danger now, go where there are other people and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Keep the messages and tell the police (Japan: #9110). If you find a tracking tag, do not take it home; take it to the nearest police station."
    },
    "key_shields": {
     "Gate A: the person's location is tracked": [
@@ -1291,7 +1292,8 @@ export const KB = {
      "[Recovery][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order; Japan: a prohibition order under the Anti-Stalking Act, requested through the police): An official order bans contact and approach, and breaching it can be punished, in many places as a crime, which breaks the chain to Gate D.",
      "[Deterrence][Individual] Monitored personal safety alarm with GPS: One press sends your location to a monitoring center or family, so help comes quickly, which breaks the chain to Gate D.",
      "[Detection][Individual] Court-ordered GPS monitoring of the offender with a victim alert app (e.g. SCRAM Ally, Washington State's victim notification program): the victim's phone and the monitoring center are alerted when the offender comes within a set distance, so that they or the victim can call the police, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Smart lock with auto-lock and rekeyed locks: Doors lock automatically and old or copied keys stop working, which breaks the chain to Gate D."
+     "[Deterrence][Individual] Smart lock with auto-lock and rekeyed locks: Doors lock automatically and old or copied keys stop working, which breaks the chain to Gate D.",
+     "[Defense][Individual] Phone number registered with the police in advance (Japan: the 110 emergency call registration system, for victims of stalking or partner violence; ask the local police station): When a call comes from that number, the police know at once who is calling and what has happened before, so officers can act quickly without a long explanation, which breaks the chain to Gate D."
     ],
     "Gate D: physical or psychological harm": []
    },
@@ -3924,7 +3926,7 @@ export const KB = {
      "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B4."
     ],
     "Gate B4: a small child opens a window or screen, or sits on a window sill": [
-     "[Defense][Individual] Fall-prevention rails on low windows: A rail across a low window keeps a child who climbs onto the sill from falling out, which breaks the chain to Gate C3."
+     "[Defense][Individual] Fall-prevention rails on low windows, or a window guard fitted into the window track without building work (Japan: e.g. Otto Safe, for sliding windows that do not reach the floor): The rail or guard keeps a child who climbs onto the sill from falling out, even with the window open, which breaks the chain to Gate C3."
     ],
     "Gate A5: a small child is near the balcony door, out of an adult's sight": [
      "[Deterrence][Individual] Extra lock fitted high on the balcony door: A small child cannot go out onto the balcony alone, which breaks the chain to Gate B5.",
@@ -5923,7 +5925,10 @@ export const KB = {
     "violence against train staff",
     "angry passengers after a cancelled flight",
     "abuse of airport ground staff",
-    "angry passengers at the check-in counter"
+    "angry passengers at the check-in counter",
+    "violence against visiting nurses",
+    "home carer attacked by a client",
+    "staff alone in a client's home"
    ],
    "definition": "Staff are threatened or attacked by customers, patients or intruders, and are injured or services cannot be kept up.",
    "stop_rule_type": "single",
@@ -5932,13 +5937,14 @@ export const KB = {
    "entry_routes": [
     "A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff → B (staff are threatened or attacked: starting threat)",
     "A2: a passenger on a plane, train, bus or ship becomes abusive or violent toward crew, often when a trip is delayed, diverted or cancelled → B (staff are threatened or attacked: starting threat)",
-    "A3: customers at an airport, station or port turn on ground staff because a trip is delayed, diverted or cancelled → B (staff are threatened or attacked: starting threat)"
+    "A3: customers at an airport, station or port turn on ground staff because a trip is delayed, diverted or cancelled → B (staff are threatened or attacked: starting threat)",
+    "A4: a client or a family member becomes abusive or violent while a staff member is alone with them in their home (visiting nurses, home carers) → B (staff are threatened or attacked: starting threat)"
    ],
-   "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, school, local government office or call centre, or a transport operator such as an airline or railway. For harassment by bosses or colleagues, use workplace_harassment; for sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A1 (customers, patients or visitors at a site), A2 (passengers on a plane, train, bus or ship) or A3 (customers at an airport, station or port angry about a disrupted trip) → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: a site closes or a route stops). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are. In Japan, employers must take measures against customer harassment from 1 October 2026 (policies and consultation desks, which are not shields). Draw only the routes the worry describes: A2 for crew on board; A1 and A3 together for ground staff at an airport, station or port facing anger over a delayed, diverted or cancelled trip; A1 otherwise.",
+   "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, home-visit nursing or care service, school, local government office or call centre, or a transport operator such as an airline or railway. For harassment by bosses or colleagues, use workplace_harassment; for sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A1 (customers, patients or visitors at a site), A2 (passengers on a plane, train, bus or ship), A3 (customers at an airport, station or port angry about a disrupted trip) or A4 (clients or family members, while a staff member is alone in their home) → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: a site closes or a route stops). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are. In Japan, employers must take measures against customer harassment from 1 October 2026 (policies and consultation desks, which are not shields). Draw only the routes the worry describes: A2 for crew on board; A1 and A3 together for ground staff at an airport, station or port facing anger over a delayed, diverted or cancelled trip; A4 for staff who visit clients' homes; A1 otherwise.",
    "structure": {
     "stop_rule": "People who abuse or attack staff (cannot be controlled)",
     "start_threat": "Staff are threatened or attacked",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D",
     "gates_without_shields": {
      "B": "staff are threatened or attacked",
      "C1": "staff are injured or traumatized",
@@ -5951,8 +5957,10 @@ export const KB = {
     "stop_rule_by_entry": {
      "A1": "Customers, visitors and intruders who abuse or attack staff",
      "A2": "Passengers who abuse or attack crew",
-     "A3": "Customers who abuse or attack ground staff"
-    }
+     "A3": "Customers who abuse or attack ground staff",
+     "A4": "Clients and family members who abuse or attack staff who visit them"
+    },
+    "if_happening_now": "If someone is being attacked or threatened now, leave the room or the home if you can, leaving equipment behind, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance). Do not go back in alone."
    },
    "key_shields": {
     "Gate A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff": [
@@ -5970,6 +5978,10 @@ export const KB = {
     "Gate A3: customers at an airport, station or port turn on ground staff because a trip is delayed, diverted or cancelled": [
      "[Deterrence][Organization] Automatic rebooking and notices sent to every customer's phone when a trip is delayed, diverted or cancelled: Customers get a new plan without queuing at the counter, which removes a main trigger of anger and breaks the chain to Gate B.",
      "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police: Help is called at once, without anyone having to make a phone call, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate A4: a client or a family member becomes abusive or violent while a staff member is alone with them in their home (visiting nurses, home carers)": [
+     "[Deterrence][Organization] Two-person visits fixed in the visiting schedule for homes with a record of violence or serious nuisance (Japan: long-term care insurance pays extra for a visit by two staff in such cases, with the consent of the client or family): Nobody is alone with the client, which breaks the chain to Gate B.",
+     "[Detection][Organization] Lone-worker alarm linked to a 24-hour monitoring centre (e.g. SoloProtect in the UK; Coco-Secom for staff in Japan): At a press of the button, or when a periodic check call set up in advance goes unanswered, the centre is alerted, sees where the staff member is and gets help on the way, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: staff leave and the organization is held liable": []
    },
@@ -7514,7 +7526,8 @@ export const KB = {
      "[Deterrence][Individual] Address protection for victims (Japan: the DV support measures that stop the abuser from getting the victim's residence record and family register attachments; US: state address confidentiality programs that give a substitute address; UK: anonymous registration on the electoral register): the records these measures cover are not to show the abuser the new address, which breaks the chain to Gate C2. Limit: the address can still be found through friends, social media or a tracker, and clerical errors at city offices have handed protected addresses to abusers (in Japan, announced by Saitama City in August 2026 and Sapporo's Chuo Ward in November 2026)."
     ],
     "Gate C1: the person cannot get away safely": [
-     "[Detection][Individual] Phone emergency SOS set up in advance, with emergency contacts (pressing the side button several times calls the emergency number and sends the location to chosen contacts; iPhone and Android): the emergency call starts without dialling and your contacts are sent your location, which breaks the chain to Gate D. Limit: on iPhone the contacts are told after the call ends, and if you cannot speak, texting the emergency number works only in some countries. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Phone emergency SOS set up in advance, with emergency contacts (pressing the side button several times calls the emergency number and sends the location to chosen contacts; iPhone and Android): the emergency call starts without dialling and your contacts are sent your location, which breaks the chain to Gate D. Limit: on iPhone the contacts are told after the call ends, and if you cannot speak, texting the emergency number works only in some countries. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Individual] Phone number registered with the police in advance (Japan: the 110 emergency call registration system, for victims of stalking or partner violence; ask the local police station): When a call comes from that number, the police know at once who is calling and what has happened before, so officers can act quickly without a long explanation, which breaks the chain to Gate D."
     ],
     "Gate C2: after separating, the abuser finds the person's new address or keeps coming after them": [
      "[Detection][Individual] Court-ordered GPS monitoring of the abuser with a victim alert (e.g. SCRAM Ally, state victim notification programs in the US): the victim's phone is warned when the abuser comes within a set distance, and the supervising authorities are promptly notified as well, so that they or the victim can call the police, which breaks the chain to Gate D. Limit: only where a court orders it. The final decision and action rest with whoever receives the alert."

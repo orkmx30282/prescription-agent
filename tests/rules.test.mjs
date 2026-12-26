@@ -855,7 +855,7 @@ test("a worst case the model wrote twice in different words is shown once", () =
   const { map: tidy, check } = tidyLikeThePage(map);
   assert.deepEqual(check, { ok: true });
   assert.deepEqual(tidy.worst_cases.map((worst) => worst.description.match(/Gate [FG][12]/)[0]), ["Gate G1", "Gate G2", "Gate F2"]);
-  assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 2, 1]);
+  assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 3, 1]);
 });
 
 /**
