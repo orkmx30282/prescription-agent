@@ -1913,6 +1913,13 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (fourth comparison with a second AI: what to do now, and insurance moved to the worst case)
+
+- Approved by the author on 2026-12-26. A second AI (Gemini) wrote prescriptions from four worries alone; Claude (AI) compared them with the knowledge base and read the pages behind the items.
+- "If it is happening now" added for a relative with dementia who is missing (family_care A2), choking (care_safety A5), heat (extreme_weather A1) and a fall onto the track (public_transport_accident A1).
+- family_care: the door-sensor shield also names bed and floor sensors that wake the family.
+- public_transport_accident: insurance and compensation moved from Gate C1 to the worst case, because they do not prevent the harm; workers' compensation for commuting accidents (Japan) added there; new shield, a commuter pass for a route with platform doors. A passenger has no shield against a plane or ship accident, so those gates stay empty (tools/map_quality.mjs allows this).
+
 ## 2026-12-26 (third comparison with a second AI, and a side effect of #221)
 
 - Approved by the author on 2026-12-26. A second AI (Gemini) wrote prescriptions from four worries alone; Claude (AI) compared them with the knowledge base and read the pages behind the items.

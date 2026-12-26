@@ -6,14 +6,14 @@
 
 ## 1. 基本情報
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
-- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を大宮さんが手で反映する。12/26 に公開サイトのファイルを読んで確かめたところ、#217 の版)
+- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。12/26 に公開サイトのファイルを読んで確かめたところ、#223 の版)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
 - KB:104分類、テスト事例 360件以上。台本テスト(実モデルなし)170件以上。
 
 ## 2. 作業の決まり(継続)
 - **役割(12/20 に決定):** 大宮さんは実地テスト(公開サイトでの実際の事例と、手元での実モデルテスト)と、他の AI への品質チェックの依頼を行い、その結果を Claude に渡す。Claude は結果を「すでにある/採らない/提案する」に仕分け、提案はまとめて1回で確認を取る。仕分けの記録は docs/EXTERNAL_REVIEWS.md に残す(詳しくは docs/SUSTAINABILITY.md)。
 - 回答は日本語で書く。
-- PR は、大宮さんの承認を得た後に Claude が作る。マージは、大宮さんの承認があり、自動点検に合格した後に、Claude が行う。規則で決まる変更も同じ。本番 zip `prescriptions-peace-of-mind-site.zip` は main から `git archive` で作る。Netlify へは大宮さんが Deploys の「Drop files to deploy」で上げる。
+- PR は、大宮さんの承認を得た後に Claude が作る。マージは、大宮さんの承認があり、自動点検に合格した後に、Claude が行う。規則で決まる変更も同じ。本番 zip `prescriptions-peace-of-mind-site.zip` は main から `git archive` で作る。Netlify へは、大宮さんの承認の後に、Claude が Chrome で Deploys の「Drop files to deploy」から上げ、公開サイトのファイルを読んで確かめる。
 - **実モデルテストの方法と結果の置き場所は変えない。**
   1. 最新の zip を「ダウンロード」フォルダに保存する。
   2. PowerShell でキーを設定する:`$env:OPENROUTER_API_KEY = Read-Host "OpenRouter key"`

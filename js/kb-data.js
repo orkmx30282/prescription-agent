@@ -4767,6 +4767,9 @@ export const KB = {
      "A3": "a frail patient or resident gets up alone, falls or wanders off",
      "A4": "the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery",
      "A5": "a frail patient or resident is served food in a form they cannot swallow safely"
+    },
+    "if_happening_now_by_entry": {
+     "A5": "If someone is choking and cannot cough, speak or breathe, have someone call the emergency number (US 911, UK 999, Australia 000, Japan 119) and start first aid at once: back blows first, then abdominal thrusts if the blockage does not clear (no abdominal thrusts for babies under 1 or pregnant women). If the person stops responding, start CPR."
     }
    },
    "key_shields": {
@@ -5414,6 +5417,9 @@ export const KB = {
       "A1",
       "A2"
      ]
+    },
+    "if_happening_now_by_entry": {
+     "A1": "If someone in the heat does not answer, answers strangely or cannot drink by themselves, call an ambulance at once (US 911, UK 999, Australia 000, Japan 119). Until it comes, move them to a cool place, loosen their clothes and cool the neck, armpits and groin. Do not make them drink."
     }
    },
    "key_shields": {
@@ -5526,7 +5532,7 @@ export const KB = {
     "A2: aircraft: collision risk, terrain, weather or a technical fault → B",
     "A3: ships and ferries: collision, grounding, bad weather or overloading → B"
    ],
-   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so their shields are mostly recovery. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
+   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
@@ -5550,13 +5556,17 @@ export const KB = {
      "A1": "The hazards of trains moving many people at speed, such as obstacles, weather and technical faults, and the human limits of any crew",
      "A2": "The hazards of flight, such as weather, terrain and technical faults, and the human limits of any crew",
      "A3": "The hazards of the sea, such as weather, obstacles and technical faults, and the human limits of any crew"
+    },
+    "if_happening_now_by_entry": {
+     "A1": "If someone has fallen onto the track, press the emergency stop button on the platform or tell the station staff at once, and do not go down to the track yourself. If you have fallen, get off the track at once: some stations have a space under the platform or steps up to it."
     }
    },
    "key_shields": {
     "Gate A1: trains: a person or vehicle on the track or at a level crossing, a fall from the platform, or a signal passed at danger": [
      "[Defense][Organization] Platform screen doors or platform gates: No one can fall or be pushed onto the track, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Automatic train protection that brakes a train that passes a red signal or goes too fast (Japan: ATS and ATC; US: Positive Train Control; UK and EU: TPWS and ETCS): The train brakes by itself when the driver misses a signal or goes too fast, so a driver's error is less likely to cause a collision or derailment, which breaks the chain to Gate B.",
-     "[Detection][Organization] Obstacle detection at level crossings that sets signals to red and brakes approaching trains: A vehicle stuck on the crossing is detected and the train is braked, so it can stop short of the crossing if it is still far enough away, which breaks the chain to Gate B."
+     "[Detection][Organization] Obstacle detection at level crossings that sets signals to red and brakes approaching trains: A vehicle stuck on the crossing is detected and the train is braked, so it can stop short of the crossing if it is still far enough away, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Commuter pass bought for a route whose platforms have doors or gates (Japan: the transport ministry publishes data on the platforms that have them): Every day there is a barrier between the person and the track, so a push or a dizzy spell is less likely to end in a fall, which breaks the chain to Gate B."
     ],
     "Gate A2: aircraft: collision risk, terrain, weather or a technical fault": [
      "[Detection][Organization] Collision avoidance and terrain warning systems on aircraft (TCAS and EGPWS, required by aviation authorities): The crew is told to climb or descend before a collision with another aircraft or the ground, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
@@ -5564,13 +5574,13 @@ export const KB = {
     "Gate A3: ships and ferries: collision, grounding, bad weather or overloading": [
      "[Detection][Organization] AIS, radar with collision alarms and electronic chart systems (ECDIS) with grounding alarms on ships: Other vessels and shallow water are shown with alarms in time to steer clear, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [
-     "[Recovery][Individual] Travel accident insurance and compensation set by law or treaty (air: the Montreal Convention's carrier liability; Japan: carriers' liability under passenger transport rules; EU: passenger rights regulations for rail, air and sea): Passengers and families can claim treatment costs and compensation, which breaks the chain to Gate C1's financial harm."
-    ],
+    "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [],
     "Gate C2: the operator is held liable and services stop": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
+    "(via Gate C1) [Recovery][Individual] Travel accident insurance and compensation set by law or treaty (air: the Montreal Convention's carrier liability; Japan: carriers' liability under passenger transport rules; EU: passenger rights regulations for rail, air and sea): Passengers and families can claim treatment costs and compensation.",
+    "(via Gate C1) [Recovery][Individual] Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work): Treatment and part of the lost wages are paid, and the family receives benefits after a death.",
     "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident."
    ],
    "last_checked": "2026-12-16 23:30"
@@ -6530,11 +6540,14 @@ export const KB = {
     "stop_rule_by_entry": {
      "A1": "Ageing, illness and dementia in a family member",
      "A2": "Dementia in a family member"
+    },
+    "if_happening_now_by_entry": {
+     "A2": "If your relative is missing now, call the police at once (US 911, UK 999, Australia 000, Japan 110) and do not search with the family alone: the longer you wait, the wider the area to search. If they are hurt or cannot move when found, call an ambulance (Japan 119)."
     }
    },
    "key_shields": {
     "Gate A2: a relative with dementia leaves home alone and wanders": [
-     "[Detection][Individual] Door sensors that alert the family's phones when the relative goes out: The family can follow at once, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Bed, floor and door sensors that sound an alarm on the family's receiver or phone when the relative gets up at night or opens the door (Japan: wandering-detection devices can be rented under long-term care insurance, as a rule from care level 2): The family is woken and can reach the relative before they are out of sight, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: the family carer cannot keep up the care alone (starting threat)": [
      "[Recovery][Individual] Public long-term care services arranged through an assessment (Japan: long-term care insurance with a care manager, day services and short stays; UK: a council care needs and carer's assessment; Australia: My Aged Care; US: Medicaid home and community-based services where eligible): Professional care and respite take part of the load, which breaks the chain to Gate C.",
