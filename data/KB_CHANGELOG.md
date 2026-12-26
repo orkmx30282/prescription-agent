@@ -1913,6 +1913,16 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (fifteenth comparison with a second AI: the person's own dog bites someone, a supplier's bankruptcy, a cyclist who hits a pedestrian, a child's game spending)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
+- dog_bite (new category, the 106th): on a walk (A1) or out of the house or garden (A2) → B → C → D, with shields at Gates A1 and A2, liability insurance as the worst-case help, and what to do now. No route was made for a visitor inside the home, because no shield was found for it.
+- business_disaster: a new route, A9 (a key supplier goes bankrupt) → C2, with a second approved supplier and credit monitoring at Gate A9, and public emergency finance as the worst-case help. The contracts for equipment repair at Gate C2 are not drawn for A9.
+- traffic_accident: a new route, A8 (a pedestrian steps out in front of the person's bicycle) → B8 → C, with a headlight that switches on by itself and an electric bicycle with ABS.
+- child_social_media: the parent's payment card kept locked by the issuer's app (new, Gate C, for D2); what to do now (new).
+- The site no longer refuses a worry about the person's own dog biting someone as a worry about an animal only.
+- Four test worries added, and one changed (2-2, individual: A8 is now expected as well). The real-model test of 14:11 was added to TEST_RUNS.csv.
+
 ## 2026-12-26 (thirteenth and fourteenth comparisons with a second AI: water accidents, a fake site that empties a crypto wallet, and what to do now for seven worries)
 
 - Why: eight worries written by Claude, and one prescription made on the public site, were compared with the answers of a second AI. Drowning in a river, the sea or a pool had no category. The author approved every change.

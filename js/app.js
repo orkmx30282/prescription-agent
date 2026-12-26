@@ -60,6 +60,7 @@ export class App {
     prepaid_supplier_failure: "Business you paid in advance goes bust",
     water_accident: "Drowning or a water accident (river, sea, pool)",
     vacant_house: "Empty house (arson, break-in, falling roof)",
+    dog_bite: "Own dog bites someone",
     lost_pet: "Lost or stolen pet",
     rental_deposit_dispute: "Rental deposit kept at move-out",
     telecom_mis_selling: "Phone or internet contract pushed by a salesperson",
