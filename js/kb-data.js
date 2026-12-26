@@ -6167,7 +6167,10 @@ export const KB = {
     "children hurt while playing in the schoolyard",
     "swatting",
     "a child is taken or hit by a car on the way home from our club",
-    "children walk home from our after-school club"
+    "children walk home from our after-school club",
+    "a child with a food allergy is given the wrong school lunch",
+    "allergen in a school meal",
+    "food allergy at our nursery"
    ],
    "definition": "A child is harmed or goes missing, or a threat is made, while in a school's, nursery's or club's care.",
    "stop_rule_type": "multi",
@@ -6179,13 +6182,14 @@ export const KB = {
     "A3: a staff member or volunteer abuses a child, or makes sexual images of pupils (including fake images made with AI from their photos) → B",
     "A4: a child falls or is hurt while playing on equipment, hard surfaces or in the yard → B",
     "A5: a bomb threat or hoax emergency call reaches the school → B2 (staff cannot tell whether the threat is real, and pupils are evacuated or sent home) → C2 (threats keep coming, and lessons, meals and a safe place for pupils are lost)",
-    "A6: an offender or a car comes near a child who is walking home from the school or club → B3 (a child is taken, or hit by a car, on the way home) → C / D"
+    "A6: an offender or a car comes near a child who is walking home from the school or club → B3 (a child is taken, or hit by a car, on the way home) → C / D",
+    "A7: a child with a food allergy eats meals made for many children at the school or nursery → B7 (a meal that contains the allergen is planned for or served to the child) → C / D"
    ],
-   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2, A3 and A4 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3). A4 covers injuries in play (falls from equipment, hard ground, collisions); choosing games and watching children depend on staff and are not shields, while the surfaces and equipment are. A5 (bomb threats and hoax calls, swatting) → B2 → C2 stands apart from A1 to A4: no child has been harmed. The reply says first: treat every threat as real, keep the caller on the line, call the police (US: 911) and follow their decision; CISA's bomb threat checklist and K-12 anonymized threat guidance help to plan. A6 (the way home) → B3 (a child is taken, or hit by a car, on the way home) → C / D stands apart from A1 to A4: the child has already left the site. Draw it only when the worry is about the way home. Watching the route and walking with the children depend on staff and are not shields.",
+   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2, A3 and A4 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3). A4 covers injuries in play (falls from equipment, hard ground, collisions); choosing games and watching children depend on staff and are not shields, while the surfaces and equipment are. A5 (bomb threats and hoax calls, swatting) → B2 → C2 stands apart from A1 to A4: no child has been harmed. The reply says first: treat every threat as real, keep the caller on the line, call the police (US: 911) and follow their decision; CISA's bomb threat checklist and K-12 anonymized threat guidance help to plan. A6 (the way home) → B3 (a child is taken, or hit by a car, on the way home) → C / D stands apart from A1 to A4: the child has already left the site. Draw it only when the worry is about the way home. Watching the route and walking with the children depend on staff and are not shields. A7 (a child with a food allergy eats meals made for many children at the school or nursery) → B7 (a meal that contains the allergen is planned for or served to the child) → C / D stands apart from A1 to A4. Draw it only for food allergies in the organization's meals; a parent's question about a child's allergy or its treatment is medical. Gate B7 stays empty: checking the tray by eye and marking the dishes depend on staff and are not shields.",
    "structure": {
     "stop_rule": "Intruders and offenders, road traffic outside the site, and the limits of any staff team in watching many children at once (cannot be controlled)",
     "start_threat": "A child is harmed or goes missing in the organization's care",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D; A5 → B2 → C2; A6 → B3 → C / D",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D; A5 → B2 → C2; A6 → B3 → C / D; A7 → B7 → C / D",
     "gates_without_shields": {
      "C": "the child is seriously harmed",
      "D": {
@@ -6205,11 +6209,13 @@ export const KB = {
      "A3": "People who abuse children from a position of trust",
      "A4": "Children's active play, and the limits of any staff team in watching many children at once",
      "A5": "People who make anonymous threats from anywhere",
-     "A6": "People who seek to harm children in public places, and road traffic outside the site"
+     "A6": "People who seek to harm children in public places, and road traffic outside the site",
+     "A7": "Food allergies among the children, and ingredients that change from one delivery to the next"
     },
     "start_by_entry": {
      "A5": "A bomb threat or hoax call reaches the school",
-     "A6": "A child is taken, or hit by a car, on the way home from the school or club"
+     "A6": "A child is taken, or hit by a car, on the way home from the school or club",
+     "A7": "A meal that contains the allergen is planned for or served to the child"
     },
     "default_starts": [
      "A1",
@@ -6235,7 +6241,8 @@ export const KB = {
      "A3": "If a child has been abused, or sexual images of a pupil exist, real or AI-made: keep the child safe and away from the adult, and call the police at once (US 911, UK 999, Australia 000, Japan 110). Do not copy, share, save or delete the images. NCMEC's Take It Down is free and helps get images of under-18s off the platforms that take part.",
      "A4": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
      "A5": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
-     "A6": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real."
+     "A6": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
+     "A7": "If a child may have eaten the allergen, stay with the child and call for help. If the child is limp, has trouble breathing, keeps vomiting or has strong stomach pain, use the child's own adrenaline auto-injector at once and call an ambulance (US 911, UK 999, Australia 000, Japan 119). Keep the child lying still: do not let the child stand or walk. If there is no response and no normal breathing, start CPR and use an AED."
     }
    },
    "key_shields": {
@@ -6274,7 +6281,11 @@ export const KB = {
     ],
     "Gate B3: a child is taken, or hit by a car, on the way home": [
      "[Detection][Organization] GPS watch or tag with an SOS button issued to every child, with alerts to the parents and the club when the child leaves and arrives home: The child can call for help with one button, a child who is late can be noticed sooner, and the last known location can be given to the police, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
-    ]
+    ],
+    "Gate A7: a child with a food allergy eats meals made for many children at the school or nursery": [
+     "[Detection][Organization] School-meal system that checks every menu and its ingredients against each child's registered allergies and shows an alert by itself when they match (Japan: e.g. eBASE's Anshin Kyushoku ebisu, JSM's school-lunch allergy system): The meal can be changed for the child before it is cooked, which breaks the chain to Gate B7. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B7: a meal that contains the allergen is planned for or served to the child": []
    },
    "worst_case_shields": [
     "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries; an after-school club run separately from a school is not covered and needs its own accident insurance, such as Sports Safety Insurance, which also covers the way to and from the club): Treatment and compensation for injured children are paid within the scheme.",
@@ -8709,7 +8720,7 @@ export const KB = {
     "A1: a gust, radio interference or a part that fails makes the drone hard to control → B (the drone can no longer stay in the air: starting threat)",
     "A2: the drone comes too close to a bridge, a wire, a roof or a tree → B"
    ],
-   "note": "Multi type. [Subject] An organization that uses drones for work, or an individual who flies one. For GPS jamming or a solar storm that hits many vehicles and drones, use gnss_space_disruption. STOP Rule: sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled). Never use 'a poor pilot' as the STOP Rule. A1 (a gust, radio interference or a part that fails makes the drone hard to control) and A2 (the drone comes too close to a bridge, a wire, a roof or a tree) converge on B (the drone can no longer stay in the air: starting threat) → C (the drone falls fast onto a person below) → D (the person is badly hurt, and the operator must pay: final threat). The worst case is D; state '(via Gate D)'. Gate A1 stays empty: a parachute works after control is lost, so it is written at B. Pilot training, checks before the flight, a person who watches the area and cones on the ground depend on people and are not shields. Reporting to the aviation authority is a duty, not a shield. Draw A1 for wind, radio or a fault, A2 for work close to a structure; both if the worry names no cause.",
+   "note": "Multi type. [Subject] An organization that uses drones for work, or an individual who flies one. For GPS jamming or a solar storm that hits many vehicles and drones, use gnss_space_disruption. STOP Rule: sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled). Never use 'a poor pilot' as the STOP Rule. A1 (a gust, radio interference or a part that fails makes the drone hard to control) and A2 (the drone comes too close to a bridge, a wire, a roof or a tree) converge on B (the drone can no longer stay in the air: starting threat) → C (the drone falls fast onto a person below) → D (the person is badly hurt, and the operator must pay: final threat). The worst case is D; state '(via Gate D)'. Gate A1 stays empty: a parachute works after control is lost, so it is written at B. Pilot training, checks before the flight, a person who watches the area and cones on the ground depend on people and are not shields. Reporting to the aviation authority is a duty, not a shield. Draw A1 whenever the fear is that the drone falls or goes out of control, and add A2 for work close to a structure, such as inspecting a bridge or a roof; both if the worry names no cause.",
    "structure": {
     "stop_rule": "Sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled)",
     "start_threat": "The drone can no longer stay in the air",
@@ -8786,9 +8797,155 @@ export const KB = {
     "Gate D: no one finds the person in time": []
    },
    "worst_case_shields": [
-    "(via Gate E) [Recovery][Individual] Accident insurance whose terms include skiing off the marked runs and pay search and rescue costs: The cost of the search, treatment, and a death or lasting injury benefit are paid within the policy."
+    "(via Gate E) [Recovery][Individual] Accident insurance whose terms include skiing off the marked runs and pay search and rescue costs (Japan: e.g. Montbell's mountain insurance, for ski mountaineering that needs climbing gear): The cost of the search, treatment, and a death or lasting injury benefit are paid within the policy."
    ],
    "last_checked": "2026-12-26 14:40"
+  },
+  "lightning_strike": {
+   "keywords": [
+    "struck by lightning",
+    "lightning on a golf course",
+    "thunderstorm while hiking",
+    "caught in the open in a thunderstorm",
+    "lightning at a sports game",
+    "afraid of lightning outdoors"
+   ],
+   "definition": "Lightning strikes someone who is outdoors, such as on a golf course, a mountain, a beach or a sports field, and the person is killed or badly hurt.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: a thundercloud builds up quickly → B (the storm comes close before the person knows: starting threat) → C (the person is in the open, with no safe place near, when lightning strikes) → D (the person is killed or badly hurt)"
+   ],
+   "note": "Single type. [Subject] An individual who is outdoors. For lightning that sets a house on fire, use home_fire; for wind and rain that damage a home, use storm_wind or storm_flood. STOP Rule: thunderclouds that build up quickly (cannot be controlled). Never use 'staying outdoors too long' as the STOP Rule. A (a thundercloud builds up quickly) → B (the storm comes close before the person knows: starting threat) → C (the person is in the open, with no safe place near, when lightning strikes) → D (the person is killed or badly hurt: final threat). The worst case is D; state '(via Gate D)'. Gate C has no shield of its own: going to a building or a car in time depends on the person. Watching the sky, listening for thunder and looking at a forecast depend on people and are not shields; a detector that sounds by itself is.",
+   "structure": {
+    "stop_rule": "Thunderclouds that build up quickly (cannot be controlled)",
+    "start_threat": "The storm comes close before the person knows",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the person is killed or badly hurt"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "When you hear thunder, go at once into a solid building, or a car, bus or train with a closed metal roof. Keep at least 2 meters away from trees. If nothing is near, crouch low, with nothing held higher than your body, at least 4 meters from a tall pole or building. Stay in the safe place until 20 minutes after the last thunder. If someone has been struck, call an ambulance (US 911, UK 999, Australia 000, Japan 119), and start CPR if the person is not breathing normally."
+   },
+   "key_shields": {
+    "Gate A: a thundercloud builds up quickly": [
+     "[Detection][Individual] Portable lightning detector that is carried switched on (Japan: e.g. Nisshin Electric's Rai-tan-kun, NTD-P01): It picks up lightning within about 40 km and sounds in three levels by itself, so the person can reach shelter before the storm arrives, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B: the storm comes close before the person knows (starting threat)": [],
+    "Gate C: the person is in the open, with no safe place near, when lightning strikes": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Life and personal accident insurance that covers outdoor sports: Treatment and a death or lasting injury benefit are paid within the policy."
+   ],
+   "last_checked": "2026-12-26 15:00"
+  },
+  "attraction_accident": {
+   "keywords": [
+    "guest falls from our zip line",
+    "accident at our adventure park",
+    "trampoline park injury",
+    "guest falls from a high ropes course",
+    "our climbing attraction",
+    "visitor hurt on our attraction"
+   ],
+   "definition": "At an attraction such as a zip line, a high ropes course or a trampoline park, a guest falls or hits something and is badly hurt.",
+   "stop_rule_type": "multi",
+   "max_depth": "C",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: a guest comes down a zip line fast, whatever the weather and the guest's weight → B (the guest hits something or falls: starting threat)",
+    "A2: a guest has to move the safety line from one cable to the next on a high course → B",
+    "A3: a guest jumps high on a trampoline → B"
+   ],
+   "note": "Multi type. [Subject] An organization that runs an attraction. For play equipment at a school or nursery, use school_safety; for an elevator or an automatic door, use building_equipment; for staff who are hurt, use workplace_injury; for a pool, use water_accident. STOP Rule: height, speed and guests who move in unexpected ways (cannot be controlled). Never use 'careless guests' as the STOP Rule. A1 (a guest comes down a zip line fast, whatever the weather and the guest's weight), A2 (a guest has to move the safety line from one cable to the next on a high course) and A3 (a guest jumps high on a trampoline) converge on B (the guest hits something or falls: starting threat) → C1 (the guest is badly hurt: final threat) / C2 (the organization is held liable and may have to close: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Briefings, rules for guests and staff who watch depend on people and are not shields; brakes, belay systems and padded courts built to a standard are. Draw A1 for a zip line, A2 for a high course, A3 for trampolines; all three if the worry names no attraction.",
+   "structure": {
+    "stop_rule": "Height, speed and guests who move in unexpected ways (cannot be controlled)",
+    "start_threat": "The guest hits something or falls",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2",
+    "gates_without_shields": {
+     "C1": "the guest is badly hurt",
+     "C2": {
+      "organization": "the organization is held liable and may have to close"
+     }
+    },
+    "final_gates": [
+     "C1",
+     "C2"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "The speed of a rider on a cable",
+     "A2": "Height, and hands that can slip or forget",
+     "A3": "The force of a jump, and guests who move in unexpected ways"
+    },
+    "default_starts": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "if_happening_now": "Stop the attraction at once and keep other guests away. Do not pull or move the person: support the body, keep them still and call an ambulance (US 911, UK 999, Australia 000, Japan 119). Leave the equipment as it is for the investigation, and tell your insurer."
+   },
+   "key_shields": {
+    "Gate A1: a guest comes down a zip line fast, whatever the weather and the guest's weight": [
+     "[Defense][Organization] Magnetic zip line brake that works by itself (e.g. Head Rush zipSTOP): It adjusts to the rider's weight, works when wet and stops the rider without any action by the rider, which breaks the chain to Gate B."
+    ],
+    "Gate A2: a guest has to move the safety line from one cable to the next on a high course": [
+     "[Defense][Organization] Continuous belay system (e.g. Saferoller, Speedrunner): The guest stays attached to the safety cable from the start to the end of the course and never has to unclip, which breaks the chain to Gate B."
+    ],
+    "Gate A3: a guest jumps high on a trampoline": [
+     "[Defense][Organization] Trampoline court built and inspected to a safety standard (ISO 23659 for indoor trampoline parks; US: ASTM F2970), with padding over the frames: A guest who lands off the bed lands on padding, which breaks the chain to Gate B."
+    ],
+    "Gate B: the guest hits something or falls (starting threat)": []
+   },
+   "worst_case_shields": [
+    "(via Gate C1) [Recovery][Organization] Accident insurance for guests: Treatment and an injury benefit are paid within the policy, whoever is at fault.",
+    "(via Gate C2) [Recovery][Organization] Facility liability insurance (Japan: e.g. Tokio Marine & Nichido's facility liability insurance): Compensation and legal costs are paid within the policy when the organization is liable."
+   ],
+   "last_checked": "2026-12-26 15:00"
+  },
+  "wasp_nest": {
+   "keywords": [
+    "hornet nest in our garden",
+    "wasp nest near where my child plays",
+    "stung by hornets",
+    "big hornet nest in a tree",
+    "wasps under the roof",
+    "bees attack my child"
+   ],
+   "definition": "Wasps or hornets that nest near a home attack a person, often a child, who is stung many times and is badly hurt or dies.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: wasps or hornets build a nest in the garden or on the house → B (the nest grows close to where people play or walk: starting threat) → C (the wasps attack and sting a person many times) → D (the person is badly hurt or dies)"
+   ],
+   "note": "Single type. [Subject] An individual or household. For bears, use bear_damage. The treatment of stings and allergies is medical and is not covered. STOP Rule: wasps and hornets that nest near homes and defend the nest (cannot be controlled). Never use 'a child who went too close' as the STOP Rule. A (wasps or hornets build a nest in the garden or on the house) → B (the nest grows close to where people play or walk: starting threat) → C (the wasps attack and sting a person many times) → D (the person is badly hurt or dies: final threat). The worst case is D; state '(via Gate D)'. Telling children to keep away and spraying the nest by hand depend on people and are not shields, and spraying a large nest by hand is dangerous; the reply says so and names the city or town office, which may help or pay part of the cost.",
+   "structure": {
+    "stop_rule": "Wasps and hornets that nest near homes and defend the nest (cannot be controlled)",
+    "start_threat": "The nest grows close to where people play or walk",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the person is badly hurt or dies"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Get low and move away from the nest as fast as you can. Press around the sting while washing it under running water, and cool it; do not suck it. Call an ambulance (US 911, UK 999, Australia 000, Japan 119) if the person has trouble breathing, a rash all over, vomiting or fading consciousness, or has been stung many times or on the head or neck. Do not go near the nest again."
+   },
+   "key_shields": {
+    "Gate A: wasps or hornets build a nest in the garden or on the house": [],
+    "Gate B: the nest grows close to where people play or walk (starting threat)": [
+     "[Defense][Individual] Nest removed by a pest control company under contract (Japan: e.g. Duskin's hornet removal service, which sets a trap for wasps that come back and visits again a week later): The nest and the wasps are gone, so there is nothing left to defend, which breaks the chain to Gate C.",
+     "[Defense][Individual] Poison bait for hornets placed about 10 meters from the nest, out of the reach of children and pets (Japan: e.g. Earth Corporation's Hachi no Su Korori): The hornets carry the bait back and the nest dies without anyone going near it, which breaks the chain to Gate C."
+    ],
+    "Gate C: the wasps attack and sting a person many times": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Personal accident insurance that covers insect stings: Treatment and an injury benefit are paid within the policy."
+   ],
+   "last_checked": "2026-12-26 15:00"
   }
  }
 };
