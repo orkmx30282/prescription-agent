@@ -56,7 +56,7 @@ up to date. Read it before you change a record or make a new one.
 |---|---|---|
 | The live site | Netlify, https://prescriptions-peace-of-mind.netlify.app | No: a zip made from `main` with `git archive` and uploaded by the author |
 | Project page and its text | Devpost, Open Agentic Web Challenge | Yes, for the submission text |
-| Demo video | YouTube, https://youtu.be/ZkGRWN66tUQ (the earlier NpuNjOjZlVU is private) | Yes, for the video |
+| Demo video | YouTube, https://youtu.be/cQEXbL7QeBY (replaced ZkGRWN66tUQ on 2026-12-26; the first one, NpuNjOjZlVU, is private) | Yes, for the video |
 | Video script (draft) | Claude Docs in the author's account | Yes, for the script; not data |
 | Coverage sheet ("処方箋 KB カバー率管理表") | Claude Sheets in the author's account | No: frozen on 2026-12-18 and moved here (`data/coverage/`, `data/SOURCE_CHECKS.csv`) |
 | All records in one view ("処方箋 KB 記録一覧(閲覧用)") | Claude Sheets in the author's account | No: for reading only, built from this repository with tools/build_kb_records_view.py |
