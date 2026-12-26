@@ -301,7 +301,7 @@ export class App {
       if (allAsked === 0) {
         return { ok: false, reason: `Nothing is drawn yet: ["all"] draws every starting point of ${choice.category}: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. If the visitor's words name any of these causes, send only those. Leave out a starting point about a device, place or target the visitor's words do not mention (a phone, when they speak only of a PC). Send ["all"] again only if they name none of them.` };
       }
-      return { ok: false, reason: `Nothing is drawn yet: ["all"] came again for ${choice.category}. Read the visitor's words once more and send in starting_points only the ids from the list you were given whose cause those words describe; leave out every other one. If one cause is named, send that one alone. If none of those causes could bring about what the visitor fears, ${choice.category} is not the visitor's worry: draw it as unregistered.` };
+      return { ok: false, reason: `Nothing is drawn yet: ["all"] came again for ${choice.category}. Read the visitor's words once more and send in starting_points only the ids from the list you were given whose cause those words describe; leave out every other one. If one cause is named, send that one alone. If the danger the visitor fears is not the one in this definition, draw it as unregistered: "${PrescriptionRules.getCategory(choice.category).definition}" If it is, and only the cause is missing from the list, keep ${choice.category} and send ["all"].` };
     }
     if (checkFit && this.askStart && allSent && points.length > 1 && allAsked >= 2) {
       const starts = PrescriptionRules.usualStarts(choice.category, choice.audience).map((point) => point.id);

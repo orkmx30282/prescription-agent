@@ -1139,7 +1139,7 @@ test("a worry the knowledge base does not have is not forced into a registered o
   // A second ["all"] also says what to do when no cause fits.
   const zoo = { category: "workplace_injury", audience: "organization", subject: "Your zoo", protect: "your visitors", feared_harm: "C1", starting_points: ["all"] };
   assert.doesNotMatch(App.page.drawRegistered(zoo).reason, /unregistered/);
-  assert.match(App.page.drawRegistered(zoo).reason, /workplace_injury is not the visitor's worry: draw it as unregistered/);
+  assert.match(App.page.drawRegistered(zoo).reason, /not the one in this definition, draw it as unregistered: "A worker, customer or visitor falls/);
   // The wrong audience: the reply names the worry the notes give for the right one.
   const hijack = PrescriptionRules.assemble({ category: "ai_agent_hijack", audience: "organization", starting_points: ["A1"] });
   assert.equal(hijack.ok, false);

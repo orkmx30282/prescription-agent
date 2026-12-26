@@ -1913,6 +1913,15 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (third comparison with a second AI, and a side effect of #221)
+
+- Approved by the author on 2026-12-26. A second AI (Gemini) wrote prescriptions from four worries alone; Claude (AI) compared them with the knowledge base and read the pages behind the items.
+- workplace_violence: new starting point A4 (staff alone in a client's home) with two shields, and "If it is happening now". New test worry visiting-nurse-alone.
+- stalker, domestic_abuse: a phone number registered with the police in advance (Japan). stalker: what to do with a tracking tag that is found.
+- home_accident: the fall-prevention shield also names a window guard fitted without building work.
+- ransomware: the Japan Medical Association's support scheme, after the worst case.
+- js/app.js: the reply to a second ["all"] now shows the category's definition, because a worry the knowledge base has (docomo-account) was drawn as unregistered. site-actions.js: a shield never names an A gate. Not yet tried on a real model.
+
 ## 2026-12-26 (after the full run: worries sent to the wrong category)
 
 - Approved by the author on 2026-12-26. No gate or shield changed.
