@@ -24,12 +24,12 @@ class BridgeActions {
   static registerActions(actions) {
     actions.register({
       name: "list_categories",
-      description: "List the worries in the knowledge base: each category id with its keywords and starting points. Call it first for every new worry, to pick the category that fits, or to see that none fits.",
+      description: "List the worries in the knowledge base, one line each: the category id, its keywords and a one-sentence definition. Call it first for every new worry, to pick the category that fits, or to see that none fits.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
-      execute: () => PrescriptionRules.listCategories(),
+      execute: () => PrescriptionRules.listForAgents(),
     });
     actions.register({
       name: "get_category",

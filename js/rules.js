@@ -105,6 +105,23 @@ export class PrescriptionRules {
   }
 
   /**
+   * The same list as the agents read it: one line per worry. The field names, written once in
+   * "format" and not 127 times, took about 4,000 of the characters the runtime allows, so new
+   * categories still fit. No word is left out.
+   *
+   * :return: The count, what is not covered, how to read a line, and the lines.
+   */
+  static listForAgents() {
+    const { count, notCovered, categories } = PrescriptionRules.listCategories();
+    return {
+      count,
+      notCovered,
+      format: "id | keywords | definition",
+      categories: categories.map((entry) => `${entry.id} | ${entry.keywords} | ${entry.definition}`),
+    };
+  }
+
+  /**
    * Leave out keywords whose words already stand inside a longer keyword of the same category
    * ("wrong attachment" inside "sent the wrong attachment"), so the list stays under its limit.
    * get_category still returns every keyword.

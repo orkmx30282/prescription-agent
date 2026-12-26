@@ -33,10 +33,10 @@ class SiteActions {
   static listCategoriesAction() {
     return {
       name: "list_categories",
-      description: "List the worries in the knowledge base: each category id with its keywords and a one-sentence definition (who is at risk, what happens, what is lost). Call it first for every new worry, to pick the two or three whose definitions match what the visitor fears, or to see that none does.",
+      description: "List the worries in the knowledge base, one line each: the category id, its keywords and a one-sentence definition (who is at risk, what happens, what is lost). Call it first for every new worry, to pick the two or three whose definitions match what the visitor fears, or to see that none does.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
-      execute: () => PrescriptionRules.listCategories(),
+      execute: () => PrescriptionRules.listForAgents(),
     };
   }
 

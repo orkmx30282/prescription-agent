@@ -49,7 +49,14 @@ test("every knowledge-base read stays well under the runtime's 65,536-character 
   // of about 5,000 characters so that adding a category is caught here, not on the live site.
   const limit = 62500;
   const size = (value) => JSON.stringify(value).length;
-  assert.ok(size(PrescriptionRules.listCategories()) < limit, `list_categories has ${size(PrescriptionRules.listCategories())} characters.`);
+  const read = PrescriptionRules.listForAgents();
+  assert.ok(size(read) < limit, `list_categories has ${size(read)} characters.`);
+  // One line per worry holds the same id, keywords and definition, in that order.
+  assert.deepEqual(read.categories.map((line) => line.split(" | ")), PrescriptionRules.listCategories().categories.map((entry) => [entry.id, entry.keywords, entry.definition]));
+  // No column is empty, so a line never reads "id |  | definition".
+  assert.ok(read.categories.every((line) => line.split("|").length === 3 && line.split("|").every((part) => part.trim())), "every worry has an id, keywords and a definition, and none of them holds the separator |.");
+  // Keywords are joined with ";", so a keyword must not hold one.
+  assert.ok(PrescriptionRules.categoryIds().every((id) => PrescriptionRules.getCategory(id).keywords.every((word) => !word.includes(";"))), "no keyword holds the separator ;.");
   assert.ok(size(PrescriptionRules.getAxioms()) < limit);
   assert.ok(size(PrescriptionRules.getCatalogue()) < limit);
   for (const entry of PrescriptionRules.listCategories().categories) {
