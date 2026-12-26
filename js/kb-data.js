@@ -4347,7 +4347,8 @@ export const KB = {
      "A2": "a driver becomes drowsy, tired or unwell at the wheel, or has been drinking",
      "A3": "a vehicle defect (brakes, tyres, lights) or an unsecured or overweight load",
      "A4": "high winds tip over or push off the road a high-sided truck, trailer, van or bus"
-    }
+    },
+    "if_happening_now": "If a company vehicle has just crashed or stopped on a fast road, switch on the hazard lights, get everyone who can move out on the side away from traffic if it is safe, and wait behind the guardrail or barrier: do not walk on the road or wait in the vehicle. If you cannot get out safely, stay in with seat belts and hazard lights on. Then call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance); on an expressway in Japan, a roadside emergency phone or #9910 also works."
    },
    "key_shields": {
     "Gate A1: other road users, road works or weather put a company vehicle in danger": [
@@ -4552,7 +4553,8 @@ export const KB = {
     ],
     "Gate C: a fire, explosion or toxic cloud breaks out of the plant or storage site (starting threat)": [
      "[Detection][Both] Official emergency alerts and sirens around the site (Japan: municipal disaster radio and emergency area mail; US: Wireless Emergency Alerts and plant sirens; UK: Emergency Alerts): orders to shelter indoors or leave can reach nearby people without their having to look for them, which breaks the chain to Gate D1. Limit: the alert can come only after the release has been detected. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Fixed water deluge, foam and water curtains on tanks and process units, and blast-resistant control rooms placed away from the hazard: a fire is controlled, a cloud of a gas that dissolves in water, such as ammonia, is thinned, and people inside are shielded from the blast, which breaks the chain to Gates D1 and D2. Limit: a very large vapour cloud explosion can exceed what they were designed for."
+     "[Defense][Organization] Fixed water deluge, foam and water curtains on tanks and process units, and blast-resistant control rooms placed away from the hazard: a fire is controlled, a cloud of a gas that dissolves in water, such as ammonia, is thinned, and people inside are shielded from the blast, which breaks the chain to Gates D1 and D2. Limit: a very large vapour cloud explosion can exceed what they were designed for.",
+     "[Defense][Individual] Shatter-resistant film on the inside of the home's windows: When a blast breaks a window, the film holds the pieces together and slows them, so people inside are less likely to be hurt by flying glass, which breaks the chain to Gate D1."
     ],
     "Gate D1: workers and people nearby are killed or injured": [],
     "Gate D2: the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop": []
@@ -6506,7 +6508,8 @@ export const KB = {
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "if_happening_now": "If someone is caught by an elevator or badly hurt, call the emergency number (US 911, UK 999, Australia 000, Japan 119) and the maintenance company at once, and keep everyone else away from the doors. Do not try to move the car yourself: it can move suddenly even with the power off. If people are only shut inside, talk to them through the intercom, call the maintenance company, and do not force the doors or let anyone climb out."
    },
    "key_shields": {
     "Gate A: wear, a fault or a failed part in an elevator, escalator, automatic door or mechanical car park": [
@@ -6514,7 +6517,7 @@ export const KB = {
      "[Detection][Organization] Remote monitoring of elevators by the maintenance company, with automatic fault alerts: A developing fault is seen and fixed before anyone is hurt, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: the equipment moves when it should not, stops suddenly or traps someone (starting threat)": [
-     "[Defense][Organization] Protection against unintended car movement and earthquake-controlled landing (Japan: required for new elevators since 2009; EU: EN 81-20), and door safety edges and light curtains on elevators and automatic doors: The car is stopped if it starts to move with the doors open, stops at a floor in an earthquake, and doors reopen when they touch a person, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Protection against unintended car movement and earthquake-controlled landing (Japan: required for new elevators since 2009, and the land ministry asks owners to add it to older ones, with subsidies in some municipalities; EU: EN 81-20), and door safety edges and light curtains on elevators and automatic doors: The car is stopped if it starts to move with the doors open, stops at a floor in an earthquake, and doors reopen when they touch a person, which breaks the chain to Gate C1.",
      "[Detection][Organization] An emergency phone in the car connected to a 24-hour monitoring centre: A trapped passenger reaches help at once, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: the owner is held liable and the building cannot be used": []
