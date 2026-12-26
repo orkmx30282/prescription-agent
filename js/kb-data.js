@@ -3876,7 +3876,8 @@ export const KB = {
     "my father climbs on a stool to reach shelves",
     "my mother with dementia swallowed a detergent pod",
     "I live alone and might collapse with no one knowing",
-    "found days later after collapsing at home"
+    "found days later after collapsing at home",
+    "fall off the roof clearing snow"
    ],
    "definition": "An accident at home, such as drowning in the bath, a fall from a window or swallowing a button battery, harms a child or an older person.",
    "stop_rule_type": "multi",
@@ -3890,13 +3891,14 @@ export const KB = {
     "A5: a small child is near the balcony door, out of an adult's sight → B5 (a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step) → C3",
     "A6: a small child puts anything within reach in the mouth → C4 (the person swallows something harmful)",
     "A7: an older person with dementia may take things that are not food for food → C4",
-    "A8: a person who lives alone collapses suddenly, with no one near → C2"
+    "A8: a person who lives alone collapses suddenly, with no one near → C2",
+    "A9: heavy snow piles up on the roof → B9 (a person climbs onto the roof to clear the snow) → C2"
    ],
-   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: cold weather that chills the home, and hazards built into an ordinary home (bath water within a small child's reach, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be controlled or removed entirely. A1 and A2 converge on C1 (a person goes under the water in the bath) → D1 (no one notices in time) → E1 (drowning: death or lasting injury). A3 (including falls from ladders, stepladders and stools) → C2 (a fall at home) → D2 (the person lies injured and cannot call for help) → E2 (serious injury or lasting disability). A4 → B4 (windows) and A5 → B5 (balconies) converge on C3 (a child falls from a window or balcony: final threat). A6 → C4 (a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are E1, E2, C3 and C4; state '(via Gate E1)', '(via Gate E2)', '(via Gate C3)' or '(via Gate C4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields. A6 is a small child, A7 an older person with dementia; never mix their shields. Every A gate is outside anyone's control. A1 (cold weather chills the home, and a person takes a bath) → B1; A2 (a small child moves around the home out of an adult's sight) → B2; A4 (a small child is near a window, out of an adult's sight) → B4; A5 (a small child is near the balcony door, out of an adult's sight) → B5. A8 (a person who lives alone collapses suddenly, with no one near) → C2. Gate A8 stays empty: the causes of a collapse are medical. Draw A8 when the fear is to collapse alone and not be noticed; it is about being found in time, not about the illness.",
+   "note": "Multi type. [Subject] An individual or household, often an older parent or a small child. This is a home-safety category, not a medical one: build it. Decline only questions about an illness, symptoms, medicines or treatment (for example blood pressure or swallowing problems) and suggest a doctor. STOP Rule: cold weather that chills the home, and hazards built into an ordinary home (bath water within a small child's reach, stairs, steps and wet floors, and windows and balconies a child can reach), which cannot be controlled or removed entirely. A1 and A2 converge on C1 (a person goes under the water in the bath) → D1 (no one notices in time) → E1 (drowning: death or lasting injury). A3 (including falls from ladders, stepladders and stools) → C2 (a fall at home) → D2 (the person lies injured and cannot call for help) → E2 (serious injury or lasting disability). A4 → B4 (windows) and A5 → B5 (balconies) converge on C3 (a child falls from a window or balcony: final threat). A6 → C4 (a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent: final threat). Children of three to four fall most often, and falls from the second floor still often need a hospital stay. The worst cases are E1, E2, C3 and C4; state '(via Gate E1)', '(via Gate E2)', '(via Gate C3)' or '(via Gate C4)'. Choking on food is left out: it depends on eating and swallowing, a health matter, and on supervision. A child swallowing a small object (A6) is covered; name the poison information line (Japan: Japan Poison Information Center; US: Poison Help) in the reply only. Draining the bath after use, bathing for less than ten minutes, not bathing after drinking, watching children and not leaving them alone near open windows, and keeping small things out of reach depend on the person's attention and are not shields. A6 is a small child, A7 an older person with dementia; never mix their shields. Every A gate is outside anyone's control. A1 (cold weather chills the home, and a person takes a bath) → B1; A2 (a small child moves around the home out of an adult's sight) → B2; A4 (a small child is near a window, out of an adult's sight) → B4; A5 (a small child is near the balcony door, out of an adult's sight) → B5. A8 (a person who lives alone collapses suddenly, with no one near) → C2. Gate A8 stays empty: the causes of a collapse are medical. A9 (heavy snow piles up on the roof) → B9 (a person climbs onto the roof to clear the snow) → C2. Tying oneself to a rope each time, working in pairs and choosing the day depend on the person and are not shields. Draw A8 when the fear is to collapse alone and not be noticed; it is about being found in time, not about the illness.",
    "structure": {
     "stop_rule": "Cold weather that chills the home, and hazards built into an ordinary home: bath water within a small child's reach, stairs, steps and wet floors, and windows and balconies a child can reach (cannot be controlled or removed entirely)",
     "start_threat": "A person goes under the water in the bath",
-    "threat_chain": "A1 → B1 → C1 (starting threat) → D1 → E1; A2 → B2 → C1; A3 / A8 → C2 → D2 → E2; A4 → B4 → C3; A5 → B5 → C3; A6 / A7 → C4",
+    "threat_chain": "A1 → B1 → C1 (starting threat) → D1 → E1; A2 → B2 → C1; A3 / A8 → C2 → D2 → E2; A9 → B9 → C2; A4 → B4 → C3; A5 → B5 → C3; A6 / A7 → C4",
     "gates_without_shields": {
      "C3": "a child falls from a window or balcony",
      "C4": "a small child, or an older person with dementia, swallows something harmful, such as a button battery, magnet, tobacco or detergent",
@@ -3917,7 +3919,8 @@ export const KB = {
      "A5": "Balconies a small child can reach, and a child's urge to explore",
      "A6": "Small dangerous objects found in any home, and a small child's urge to put them in the mouth",
      "A7": "Harmful objects found in any home, and dementia, which makes it hard to tell them from food",
-     "A8": "A sudden collapse, which can happen to anyone"
+     "A8": "A sudden collapse, which can happen to anyone",
+     "A9": "Heavy snow that falls on the roof"
     },
     "start_by_entry": {
      "A6": "A small child swallows something harmful",
@@ -3943,7 +3946,11 @@ export const KB = {
      "A5": "a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step",
      "A6": "a small child finds and puts a small dangerous object in the mouth (a button battery, magnet, cigarette or heated tobacco stick, detergent or medicine)",
      "A7": "an older person with dementia swallows something that is not food (a detergent pod, a battery, medicine)",
-     "A8": "a person who lives alone collapses suddenly, with no one near"
+     "A8": "a person who lives alone collapses suddenly, with no one near",
+     "A9": "snow piles up on the roof and has to be cleared"
+    },
+    "if_happening_now_by_entry": {
+     "A9": "If someone has fallen from the roof or is buried in snow, call the emergency number at once (US 911, UK 999, Australia 000, Japan 119) and do not move an injured person unless there is danger. Do not climb onto the roof alone. If the snow has to come off now, ask your city or town office or a snow-clearing company: many snowy towns help older people and people who live alone."
     }
    },
    "key_shields": {
@@ -3969,6 +3976,12 @@ export const KB = {
      "[Defense][Individual] A stepladder with a top platform made to stand on, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate C2."
     ],
     "Gate A8: a person who lives alone collapses suddenly, with no one near": [],
+    "Gate A9: heavy snow piles up on the roof": [
+     "[Defense][Individual] Roof heating that melts the snow by itself, fitted once (Japan: e.g. Mitsubishi Electric's MELSNOW heat pump for warm-water snow melting, roofs included): The snow melts slowly as it falls, so there is less need to climb up and clear it, which breaks the chain to Gate B9."
+    ],
+    "Gate B9: a person climbs onto the roof to clear the snow": [
+     "[Defense][Individual] Guard fence fitted along the edge of the roof (Japan: some snowy cities pay part of the cost, e.g. Joetsu in Niigata, 50 percent, or 90 percent for households that need support): The fence stops a person who slips before the edge, which breaks the chain to Gate C2."
+    ],
     "Gate C2: a person falls at home": [
      "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that sends an alert when there is no movement for hours; Japan: SECOM's Anpi Mimamori, whose guards come to the home, and the HelloLight bulb, which emails the family when a light has not been switched for a day): A hard fall can be detected and help called when the person does not move or answer, even if they cannot reach a phone, which breaks the chain to Gate D2. Limit: not every fall is detected. The final decision and action rest with whoever receives the alert."
     ],
@@ -4003,7 +4016,7 @@ export const KB = {
     "(via Gate C4) [Recovery][Individual] Child accident insurance that covers swallowing injuries: Treatment costs after a child swallows something harmful are paid within the policy.",
     "(via Gate C4) [Recovery][Individual] Personal accident insurance that accepts an older person with dementia and covers accidental swallowing: Part of the treatment costs is paid within the policy. Limit: many policies set an age limit or exclude dementia, so check the terms."
    ],
-   "last_checked": "2026-12-16 23:59"
+   "last_checked": "2026-12-26 18:00"
   },
   "belongings_theft": {
    "keywords": [
@@ -9509,6 +9522,134 @@ export const KB = {
     "(via Gate D) [Recovery][Individual] Settlement by a housing dispute board of lawyers and architects (Japan: the housing dispute boards of the bar associations, normally for a fee of 10,000 yen, for homes with defect insurance or a housing performance certificate): Who repairs and who pays can be settled without the cost of a trial."
    ],
    "last_checked": "2026-12-26 15:30"
+  },
+  "booking_no_show": {
+   "keywords": [
+    "customers book and never show up",
+    "no-shows at our restaurant",
+    "a big group did not come",
+    "guests cancel at the last minute"
+   ],
+   "definition": "Customers who booked a table, a room or a service do not come and do not call, and the business loses the food, the sales and in the end its shop.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: customers forget a booking or change their plans → B (a large group does not come and does not call: starting threat) → C (the food is wasted, the seats stay empty and nobody pays) → D (the money runs out and the restaurant has to close)"
+   ],
+   "note": "Single type. [Subject] A business that takes bookings, such as a restaurant, an inn or a beauty salon. For staff who are abused by customers, use workplace_violence; for a supplier who stops, use business_disaster. STOP Rule: other people's plans, which change at any time (cannot be controlled). Never use 'rude customers' as the STOP Rule. A (customers forget a booking or change their plans) → B (a large group does not come and does not call: starting threat) → C (the food is wasted, the seats stay empty and nobody pays) → D (the money runs out and the restaurant has to close: final threat). The worst case is D; state '(via Gate D)'. Calling every customer the day before depends on the staff and is not a shield; reminders that the booking system sends by itself are part of one.",
+   "structure": {
+    "stop_rule": "Other people's plans, which change at any time (cannot be controlled)",
+    "start_threat": "A large group does not come and does not call",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the money runs out and the restaurant has to close"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Call the customer once, note the time, and offer the seats to walk-in guests and people on the waiting list. Keep the booking record, the cancellation terms that the customer accepted and the receipts for the food: you need them to ask for the fee. Ask for no more than your terms say. If the same person makes false bookings again and again, talk to the police (Japan: the advice line #9110)."
+   },
+   "key_shields": {
+    "Gate A: customers forget a booking or change their plans": [
+     "[Deterrence][Organization] Booking system that takes a card or a deposit for large groups and sends reminders by itself (Japan: e.g. TableCheck's cancel protection): A customer who will be charged and is reminded calls to cancel or comes, so fewer tables are left without a word, which breaks the chain to Gate B."
+    ],
+    "Gate B: a large group does not come and does not call (starting threat)": [
+     "[Recovery][Organization] Service linked to the booking system that sends the cancellation bill and takes the payment by itself (Japan: e.g. Payn): The customer pays the fee online, so part of the loss comes back, which breaks the chain to Gate C."
+    ],
+    "Gate C: the food is wasted, the seats stay empty and nobody pays": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Loan from a public lender for a business whose sales have fallen (Japan: the safety net loans of the Japan Finance Corporation): Money for rent, wages and food is lent while the business recovers."
+   ],
+   "last_checked": "2026-12-26 18:00"
+  },
+  "tractor_rollover": {
+   "keywords": [
+    "my tractor could tip over on a slope",
+    "tractor rolls over in the rice field",
+    "trapped under a farm machine",
+    "farm accident while working alone"
+   ],
+   "definition": "A tractor or another farm vehicle tips over in a field or on a farm road, and the driver is trapped under it and killed or badly hurt.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: a field has slopes, soft edges and steps → B (the tractor tips over: starting threat) → C (the driver is thrown out or trapped under the tractor) → D (nobody comes in time, and the driver dies or is left with lasting harm)"
+   ],
+   "note": "Single type. [Subject] An individual who farms, often alone, or the family. For the employees of a farm company, use workplace_injury; for a crash with a car on the road, use traffic_accident. STOP Rule: the slopes, soft edges and steps of fields (cannot be controlled). Never use 'careless driving' as the STOP Rule. A (a field has slopes, soft edges and steps) → B (the tractor tips over: starting threat) → C (the driver is thrown out or trapped under the tractor) → D (nobody comes in time, and the driver dies or is left with lasting harm: final threat). The worst case is D; state '(via Gate D)'. Driving slowly, joining the brakes and not working alone depend on the driver and are not shields. The reply says that a safety frame protects the driver only when it is up and the seat belt is fastened.",
+   "structure": {
+    "stop_rule": "The slopes, soft edges and steps of fields (cannot be controlled)",
+    "start_threat": "The tractor tips over",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "nobody comes in time, and the driver dies or is left with lasting harm"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "If someone is under a tractor, call the emergency number at once (US 911, UK 999, Australia 000, Japan 119) and say that a person is trapped. Stop the engine if you can reach it safely. Do not try to lift or pull the tractor alone: it can move again and crush you both. Stay in sight, keep talking to the person and send someone to the road to guide the rescuers."
+   },
+   "key_shields": {
+    "Gate A: a field has slopes, soft edges and steps": [],
+    "Gate B: the tractor tips over (starting threat)": [
+     "[Defense][Individual] Tractor with a safety cab or frame and a seat belt that gives a warning when it is not fastened (Japan: the 2027 safety inspection standard asks for this warning): The frame keeps a space around the seat and the belt keeps the driver in it, which breaks the chain to Gate C."
+    ],
+    "Gate C: the driver is thrown out or trapped under the tractor": [
+     "[Detection][Individual] Device fitted to the tractor that notices when it tips over and sends the place to the family's phones (Japan: e.g. UNIARK's Mamosense): Someone knows at once and can call an ambulance, even when the driver works alone, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Fall detection on a smartwatch that calls the emergency number by itself (e.g. Apple Watch, while it is worn): When a hard fall is detected and the driver does not move for about a minute, a call goes out with the place, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Workers' accident insurance that farmers can join by choice (Japan: special enrolment in workers' compensation, through a farmers' group such as JA): Treatment and lost income are paid, and the family receives a pension or a lump sum after a death."
+   ],
+   "last_checked": "2026-12-26 18:00"
+  },
+  "road_collapse": {
+   "keywords": [
+    "sinkhole in our town's road",
+    "an old sewer pipe breaks and the road caves in",
+    "car falls into a hole in the road",
+    "aging water pipes under our streets"
+   ],
+   "definition": "An old sewer or water pipe breaks under a road, the road caves in, a vehicle falls into the hole, and the town or road owner is held liable.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: old sewer pipes under the road corrode and crack → B (soil washes into the pipe and a hollow grows under the road: starting threat) → C (the road caves in) → D (a vehicle falls in, people are killed, and the town is held liable)"
+   ],
+   "note": "Single type. [Subject] An organization that looks after roads, sewers or water pipes, such as a city, a town or a water company. For a slope that gives way, use landslide; for a pipe that leaks inside a building, use home_water_leak. STOP Rule: the aging of buried pipes, and ground water that moves the soil (cannot be controlled). Never use 'a poor inspection' as the STOP Rule. A (old sewer pipes under the road corrode and crack) → B (soil washes into the pipe and a hollow grows under the road: starting threat) → C (the road caves in) → D (a vehicle falls in, people are killed, and the town is held liable: final threat). The worst case is D; state '(via Gate D)'. Patrols that look for dents in the road depend on people and are not shields.",
+   "structure": {
+    "stop_rule": "The aging of buried pipes, and ground water that moves the soil (cannot be controlled)",
+    "start_threat": "Soil washes into the pipe and a hollow grows under the road",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "a vehicle falls in, people are killed, and the town is held liable"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Close the road well beyond the hole at once: the edge can fall in later. Call the emergency number if a vehicle or a person is in the hole (US 911, UK 999, Australia 000, Japan 119, police in Japan 110), and let no one climb down. Tell the gas, water, power and phone companies, whose pipes and cables may be in the hole. If a sewer is broken, ask the homes upstream to use less water. If you only see a dent or a crack, close that lane and check under it before you open it again."
+   },
+   "key_shields": {
+    "Gate A: old sewer pipes under the road corrode and crack": [
+     "[Defense][Organization] Lining built inside the old pipe without digging up the road (Japan: e.g. the SPR method): The pipe is as strong as a new one again, so soil cannot wash into it, which breaks the chain to Gate B."
+    ],
+    "Gate B: soil washes into the pipe and a hollow grows under the road (starting threat)": [
+     "[Detection][Organization] Pressure sensors buried near a damaged pipe, as a stopgap until it is repaired, that send a warning by themselves when a hollow reaches them (Japan: the system of Nissuicon and Campbell Scientific Japan, announced in September 2026): When a hollow is noticed in time, the road can be closed and the hollow filled before the surface gives way, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C: the road caves in": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Liability insurance for towns and villages (Japan: the general liability scheme of the National Association of Towns and Villages): Compensation that the town owes for a defect in a road or a sewer is paid within the policy."
+   ],
+   "last_checked": "2026-12-26 18:00"
   }
  }
 };

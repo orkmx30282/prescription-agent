@@ -5375,6 +5375,62 @@
      "A"
     ]
    }
+  },
+  {
+   "id": "snow-roof-alone",
+   "audience": "individual",
+   "input": "I live alone in a town with a lot of snow. I am afraid of falling while I clear the snow from my roof and lying there unable to move without anyone noticing.",
+   "expect": [
+    "home_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:雪下ろし中の転落",
+   "entries": {
+    "home_accident": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "restaurant-no-show",
+   "audience": "organization",
+   "input": "We run a small restaurant. Large groups keep failing to turn up without telling us, we lose the food and the sales, and I worry that we will not be able to stay open.",
+   "expect": [
+    "booking_no_show"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:無断の予約取り消し",
+   "entries": {
+    "booking_no_show": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "tractor-slope",
+   "audience": "individual",
+   "input": "I grow rice. I am afraid that my tractor will roll over sideways in a sloping paddy field and trap me underneath.",
+   "expect": [
+    "tractor_rollover"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:トラクターの横転",
+   "entries": {
+    "tractor_rollover": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "town-sewer-road",
+   "audience": "organization",
+   "input": "We manage our town's roads and water services. I worry that an old sewer pipe will break, a big hole will open in the road and a car will fall into it.",
+   "expect": [
+    "road_collapse"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:古い下水管と道路の陥没",
+   "entries": {
+    "road_collapse": [
+     "A"
+    ]
+   }
   }
  ]
 }

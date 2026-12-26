@@ -1913,6 +1913,16 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (twenty-first comparison with a second AI: snow on the roof, no-shows, a tractor, a road)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
+- home_accident: a new starting point A9 (heavy snow piles up on the roof) → B9 (a person climbs up to clear it) → C2, with roof heating and a guard fence. A rope anchor is left out: the rope must be tied on each time.
+- booking_no_show (new category, the 125th, for organizations): A → B → C → D, with a card or deposit at booking and automatic billing of the cancellation fee.
+- tractor_rollover (new category, the 126th): A → B → C → D, with a safety cab or frame and belt warning, and devices that call for help.
+- road_collapse (new category, the 127th, for organizations): A → B → C → D, with a lining inside the old pipe and pressure sensors as a stopgap.
+- Not confirmed: whether the rollover device is already on sale, whether the snow-melting system keeps up with heavy snow on a roof, and results of the pressure sensors on a real road.
+- Four test worries added, and the real-model test of 16:56 (12 of 12) added to TEST_RUNS.csv.
+
 ## 2026-12-26 (twentieth comparison with a second AI: too few staff, a stroller, a work on loan, a new home)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. None of the four had a category that fits. The author approved every change.
