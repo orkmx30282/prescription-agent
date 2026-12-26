@@ -6,7 +6,7 @@
 
 ## 1. 基本情報
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
-- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。12/26 に公開サイトのファイルを読んで確かめたところ、#223 の版)
+- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。12/26 に公開サイトのファイルを読んで確かめたところ、#224 の版。手順は「7. 公開の手順」)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
 - KB:104分類、テスト事例 360件以上。台本テスト(実モデルなし)170件以上。
 
@@ -126,3 +126,40 @@
 - テスト事例の entries:始点が2つ以上ある分類には必須。「?」は、あってもなくてもよい始点。
 - 「all」の回数は app.js の `askedAll`(分類ごとに数える)。描画(draw)で 0 に戻る。
 - 「いま起きている場合」は、`if_happening_now_by_entry` があれば描いた始点の文をつなげて出し、なければ `if_happening_now` を使う(`if_happening_now_for` の絞り込みは先に働く)。
+
+## 7. 公開の手順(GitHub と Netlify。2026-12-26 から)
+
+**分担**:大宮さんは承認とサインインだけ。PR、マージ、zip、サイトへの反映、反映の確認は、すべて Claude が行う。
+
+### 1. 承認
+1. Claude は main の写し(別の worktree)で案を試し、今の文と案と日本語の意味を並べて見せる。
+2. 承認の質問は返事の最後に1つだけ置く。承認と数えるのは「OK」「はい」だけ。
+3. サイトへの反映も、承認の質問に含める。
+
+### 2. GitHub
+1. 新しいチャットでは、最初に add_repo(owner `orkmx30282`、repo `prescription-agent`、access `push`)で書き込みの許可を得る。許可の前は、gh の API が 403 になる。
+2. `git fetch` の後、`git checkout -B <名前> origin/main` で枝を作り、編集スクリプトを当てる。
+3. `build_kb`・`list_source_checks`・`list_shield_placement` の `--check` と、`node --test tests/*.test.mjs` を実行する。data/KB_CHANGELOG.md に記録を足す。
+4. commit(作者は Claude <noreply@anthropic.com>)→ push → `gh api` で PR を作る → checks の合格を待つ → squash でマージする。
+5. `git archive --format=zip -o prescriptions-peace-of-mind-site.zip origin/main` で zip を作る。
+
+### 3. Netlify(Claude in Chrome で行う)
+1. 新しいタブで https://app.netlify.com/projects/prescriptions-peace-of-mind/deploys を開く。
+2. ログインの画面が出たら、大宮さんに「Continue with Google」でのサインインを頼む。Claude は提供元のボタンを押さず、パスワードも入れない。サインインできたかは Claude が画面を見て確かめる。
+3. ファイルの入力欄「Choose files for a new version」に file_upload で zip を入れる(find で探す。ボタンは押さない)。
+4. 確認の画面で、zip の名前と「ウェブサイトが見つかりました」を確かめ、「新バージョンを公開」を押す。
+5. 「Published just now」と出るのを確かめ、タブを閉じる。
+- **使わないもの**:左の入力欄(Claude Code の agent run。AI がサイトを書き換え、クレジットを使う)と、チーム画面の「Drop files to deploy」(新しいサイトができる)。
+- **クレジット**:1回の反映で約15。直しはまとめて反映する。命に関わる誤りは、すぐに承認を求める。
+- **戻す時**:Netlify の Activity の画面から、前の版に戻せる。戻す前に大宮さんの承認を得る。
+
+### 4. 反映の確認
+1. 内蔵ブラウザで公開サイトを開き、js/kb-data.js、js/app.js、js/rules.js、data/、docs/ など約27ファイルを `cache: "no-store"` で読み、SHA-256 を main と比べる。
+2. index.html と bridge/action-bridge.html は、Netlify が hud の1行を足すので値が合わない。その行を除いて比べる。
+3. 変えた所を1つ、公開サイトの部品で実際に描いて確かめる。
+
+### 5. サイトの反映が要らない時
+文書と記録(docs/、README、data/TEST_RUNS.csv)だけの変更は、次の反映にまとめる。
+
+### 6. 実モデルテストが要る時
+案内役への指示、差し戻しの文、分類の定義・注記・検索の言葉を変えた時は、マージの後、サイトに反映する前に、関係する不安だけを大宮さんがテストする。結果は、Claude が `C:\work\pa\tools\out` を読んで、終わったかどうかも含めて確かめる。「終わりました」の連絡は求めない。
