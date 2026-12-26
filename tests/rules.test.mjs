@@ -1040,6 +1040,10 @@ test("a worry that names no cause gets its common causes, and each default exist
 });
 
 test("what to do first keeps to the starting points it belongs to", () => {
+  for (const start of ["A1", "A2", "A3", "A4", "A5", "A8", "A9"]) {
+    assert.doesNotMatch(PrescriptionRules.ifHappeningNow("home_accident", "individual", [start]), /battery/, start);
+  }
+  assert.match(PrescriptionRules.ifHappeningNow("home_accident", "individual", ["A6", "A9"]), /battery.*roof/s);
   assert.match(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A6"]), /high ground/);
   assert.equal(PrescriptionRules.ifHappeningNow("business_disaster", "organization", ["A4"]), "");
   // A typhoon or flood does not get the advice for shaking, and an earthquake does not get the

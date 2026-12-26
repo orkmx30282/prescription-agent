@@ -1913,6 +1913,12 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (accidents at home: what to do now, for each starting point)
+
+- home_accident: "If it is happening now" is now written for each starting point (structure.if_happening_now_by_entry): the bath (A1, A2), a fall (A3), a child's fall from a window or balcony (A4, A5), swallowing by a child (A6) or an older person (A7), and a collapse alone (A8). Before, every start except A9 began with a child's button battery, and a prescription that drew A9 with another start lost that other start's advice.
+- Sources: NHS, Falls, and Head injury and concussion (pages opened); Kagoshima Prefecture's page of the Consumer Affairs Agency's notice on bath accidents (page read; the agency's own page is no longer there).
+- data/TEST_RUNS.csv: the real-model run of 19:20 (6 of 6) is added.
+
 ## 2026-12-26 (a record of worries that were not in the knowledge base)
 
 - data/CANDIDATE_WORRIES.csv is new. It keeps the drafts for worries that had no category: the root cause, the chain, the shields and their gates, the problems found, and what became of them. The author asked for it and approved it.
