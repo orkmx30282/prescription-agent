@@ -3863,7 +3863,7 @@
       "A2",
       "A5"
      ],
-     "Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response)": [
+     "Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response; Japan: HELPNET in cars that support it, where an operator passes the call to the fire service or the police)": [
       "A1",
       "A2",
       "A5"
@@ -3950,7 +3950,7 @@
      "[Defense][Individual] Dashcam that records continuously: The video shows what really happened, so the person is not wrongly held liable for a crash they did not cause, which breaks the chain to Gate D2."
     ],
     "Gate D1: the person is seriously injured": [
-     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response): When a serious crash is detected, the emergency services are called automatically with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate E1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response; Japan: HELPNET in cars that support it, where an operator passes the call to the fire service or the police): When a serious crash is detected, the emergency services are called automatically with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate E1. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection): After a hard fall with no response, the emergency number is called with the location, so treatment starts sooner, which breaks the chain to Gate E1. Limit: not every impact is recognised, and the watch must be worn. The final decision and action rest with whoever receives the call."
     ],
     "Gate D2: the person is held liable for injury or damage to others": []
@@ -4874,9 +4874,12 @@
      ],
      "Tripod and winch over the opening, with the worker's harness attached to it by a lifeline": [
       "A5"
+     ],
+     "Safety nets rigged close under the work, installed and inspected by trained people": [
+      "A1"
      ]
     },
-    "if_happening_now": "If someone is hurt now, stop the machine or cut the power first, then call for an ambulance (US 911, UK 999, Australia 000, Japan 119). Do not touch a person who is still in contact with electricity. Do not go in after someone who has collapsed in a tank, pit or other closed space: the air may be deadly, so call the fire service and wait for people with breathing equipment."
+    "if_happening_now": "If someone is hurt now, stop the machine or cut the power first, then call for an ambulance (US 911, UK 999, Australia 000, Japan 119). If someone has fallen from a height, do not move them unless they are in danger where they lie, and tell them to keep their head still. Do not touch a person who is still in contact with electricity. Do not go in after someone who has collapsed in a tank, pit or other closed space: the air may be deadly, so call the fire service and wait for people with breathing equipment."
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
@@ -4917,7 +4920,8 @@
     "Gate B: a worker, customer or visitor falls, is caught, struck, shocked or exposed (starting threat)": [
      "[Detection][Organization] Lone-worker and man-down alarms (wearables that detect a fall or lack of movement and call for help automatically): A worker who is hurt and cannot call can be found sooner, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
      "[Defense][Organization] Pull-cord emergency stops along conveyors: A pull on the cord, by the worker or by someone nearby, stops the conveyor, so a worker who is caught is less likely to be killed or permanently disabled, which breaks the chain to Gate C1.",
-     "[Defense][Organization] Tripod and winch over the opening, with the worker's harness attached to it by a lifeline: A worker who collapses in a tank or pit can be pulled out from outside, so no one has to go in after them, which breaks the chain to Gate C1."
+     "[Defense][Organization] Tripod and winch over the opening, with the worker's harness attached to it by a lifeline: A worker who collapses in a tank or pit can be pulled out from outside, so no one has to go in after them, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Safety nets rigged close under the work, installed and inspected by trained people: The net catches a person who falls from a roof, a scaffold or an opening before they hit the ground, which breaks the chain to Gate C1."
     ],
     "Gate C2: the organization is held liable, and inspectors stop the work": []
    },
@@ -7705,7 +7709,8 @@
       "organization": "the fighting, the attack or the disaster reaches staff where they are, or staff are detained"
      }
     },
-    "start_threat_organization": "Staff are in a dangerous area without reliable information or a way to reach help"
+    "start_threat_organization": "Staff are in a dangerous area without reliable information or a way to reach help",
+    "if_happening_now": "Get away from the danger or take shelter, and follow the instructions of the local authorities. In immediate danger, call the local emergency number. Then telephone the nearest embassy or consulate, or the foreign ministry at home (from abroad: US +1 202-501-4444, UK +44 20 7008 5000, Australia +61 2 6261 3305, Japan +81 3-3580-3311), and tell your family and your travel insurer where you are."
    },
    "key_shields": {
     "Gate A1: an armed conflict, a coup or civil unrest breaks out or spreads in the country the person is visiting or working in": [],
@@ -7892,7 +7897,8 @@
     "Gate A1: attackers exploit a flaw in the website's software (the content management system, plug-ins or web server) or log in with a stolen administrator password": [
      "[Deterrence][Organization] Automatic security updates for the content management system and its plug-ins (WordPress automatic background updates, or managed hosting that patches the site): known flaws are closed without anyone having to remember, which breaks the chain to Gate B. Limit: flaws that are not yet known or fixed (zero-days) stay open.",
      "[Deterrence][Organization] Web application firewall with managed rules in front of the site (e.g. Cloudflare WAF, AWS WAF managed rules, Akamai App and API Protector): attacks on known flaws are blocked before they reach the site, which breaks the chain to Gate B. Limit: new kinds of attack can pass until the rules are updated.",
-     "[Deterrence][Organization] Phishing-resistant sign-in (passkeys or security keys) required for every administrator account of the website and its hosting: a stolen password alone cannot get in, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Phishing-resistant sign-in (passkeys or security keys) required for every administrator account of the website and its hosting: a stolen password alone cannot get in, which breaks the chain to Gate B.",
+     "[Defense][Organization] Tamper protection that puts changed files back by itself (e.g. WebARGUS in Japan): A page or program file that attackers change on the server is restored within moments, before visitors load it, which breaks the chain to Gate B."
     ],
     "Gate A2: attackers compromise a script, plug-in or ad network that the website loads from another company": [
      "[Deterrence][Organization] Content Security Policy and Subresource Integrity on every page, so visitors' browsers run only scripts from approved sources and only unchanged copies of them: the browser automatically refuses an added or altered script, which breaks the chain to Gate B. Limit: a script from an approved source that is not pinned with Subresource Integrity still runs if that source is compromised."
@@ -7901,7 +7907,9 @@
      "[Deterrence][Organization] Registry lock on the domain name, ordered through the registrar (e.g. Verisign Registry Lock for .com and .net): the registry refuses a change of name servers or a transfer until an authorised person at the registrar confirms it by phone with a security phrase, which breaks the chain to Gate B. Limit: not every domain ending or registrar offers it, and records changed inside the DNS provider's account are not covered.",
      "[Deterrence][Organization] Phishing-resistant sign-in (passkeys or security keys) required for the domain registrar and DNS provider accounts: a stolen password alone cannot change the records, which breaks the chain to Gate B. Limit: the registrar or DNS provider must support it, and a break-in at the provider itself is not covered."
     ],
-    "Gate B: the website shows or runs what the attackers put there (starting threat)": [],
+    "Gate B: the website shows or runs what the attackers put there (starting threat)": [
+     "[Defense][Organization] Payment page hosted by the payment company, to which buyers are sent at checkout (e.g. Stripe Checkout's Stripe-hosted page; Japan: GMO Payment Gateway's link type): Card numbers are typed on the payment company's page and never on the shop's own site, so a script planted in the shop's pages cannot read them, which breaks the chain to Gate C."
+    ],
     "Gate C: visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page": []
    },
    "worst_case_shields": [
