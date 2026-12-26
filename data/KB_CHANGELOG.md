@@ -1913,6 +1913,16 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (eighth and ninth comparisons with a second AI: what to do now for four worries, and examples for Japan)
+
+- Why: eight worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
+- money_mule: what to do now (new); the duty lawyer system in Japan (added to an existing shield).
+- phone_scam: what to do now says what real police never do; a call-blocking app for Japan (added to an existing shield).
+- online_extortion: the police line for sexual offences in Japan (#8103), and Safe Line, which asks sites to remove images (added to an existing shield).
+- home_water_leak: what to do now (new); a valve controller sold in Japan (added to an existing shield).
+- outbreak_business: what to do now after food poisoning (new, Gate A2).
+- child_safety, home_invasion: services in Japan (added to existing shields).
+
 ## 2026-12-26 (seventh comparison with a second AI: what to do now after a company vehicle crash or an elevator accident)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
