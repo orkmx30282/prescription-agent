@@ -5091,12 +5091,13 @@
      "A5": "a frail patient or resident is served food in a form they cannot swallow safely"
     },
     "if_happening_now_by_entry": {
-     "A5": "If someone is choking and cannot cough, speak or breathe, have someone call the emergency number (US 911, UK 999, Australia 000, Japan 119) and start first aid at once: back blows first, then abdominal thrusts if the blockage does not clear (no abdominal thrusts for babies under 1 or pregnant women). If the person stops responding, start CPR."
+     "A5": "If someone is choking and cannot cough, speak or breathe, have someone call the emergency number (US 911, UK 999, Australia 000, Japan 119) and start first aid at once: back blows first, then abdominal thrusts if the blockage does not clear (no abdominal thrusts for babies under 1 or pregnant women). If the person stops responding, start CPR.",
+     "A1": "If a patient has been given the wrong drug or another patient's drug, stop it at once and call a doctor or the emergency team. Keep the IV access for treatment, but change the tubing, so that the drug left in it does not run or get flushed into the patient. Check the breathing, blood pressure and consciousness again and again. Keep the bag, the syringe, the old tubing and the labels. Check too on the patient the drug was meant for: that patient has missed a dose, or may be given the wrong one next."
     }
    },
    "key_shields": {
     "Gate A1: look-alike drugs, hand-offs and interruptions make a mix-up possible": [
-     "[Deterrence][Organization] Barcode medication administration (the patient's wristband and the drug are scanned, and the record cannot be completed without a match): A wrong patient, drug or dose is stopped at the bedside, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] Barcode medication administration (the patient's wristband and the drug are scanned by barcode or RFID, and the record cannot be completed without a match; Japan: e.g. SATO's RFID wristband, which can be read through the bedding): A wrong patient, drug or dose is stopped at the bedside, which breaks the chain to Gate B1.",
      "[Deterrence][Organization] Electronic prescribing with dose-range, allergy and interaction checks, and automated dispensing cabinets: An out-of-range dose or a drug the patient is allergic to is blocked when prescribed, and only the ordered drug is released, which breaks the chain to Gate B1.",
      "[Deterrence][Organization] Electronic ordering system that does not accept an order until the patient's identifiers are entered again and match (ID re-entry function): an order or prescription meant for one patient is stopped before it is placed for another, which breaks the chain to Gate B1. In a randomized trial, re-entry lowered the sign of wrong-patient orders from 1.5 to 0.9 per 1,000 order sessions. Limit: it lowers these errors but does not end them; the barcode check at the bedside still stands behind it."
     ],
@@ -5409,12 +5410,17 @@
      "A1": "People who post false or abusive claims and spread rumours online",
      "A2": "People who impersonate others online",
      "A3": "People who make fake images, video and audio with AI"
+    },
+    "if_happening_now": {
+     "individual": "Save the evidence before anything is deleted: a screenshot, the URL, the date and time, and the name of the account. Then report the post to the site. If you may take legal action, ask a lawyer before you have the post removed, because the record of who wrote it can disappear with it. Do not answer the post. If you are threatened, call the police. For help with removal: Japan: the Ministry of Justice's human rights line 0570-003-110 (weekdays) and the Safer Internet Association's slander hotline (free, by web form); Australia: for serious abuse, the eSafety Commissioner, if the site does not act.",
+     "organization": "Save the evidence before anything is deleted: a screenshot, the URL, the date and time, and the name of the account. Then report the post to the site. If you may take legal action, ask a lawyer before you have the post removed, because the record of who wrote it can disappear with it."
     }
    },
    "key_shields": {
     "Gate A1: someone posts false or abusive claims about the person or organization on social media, review sites or forums": [
      "[Deterrence][Individual] Who-can-reply and who-can-mention limits and hidden-word filters for your accounts (e.g. X reply settings, Instagram Hidden Words and Limits, TikTok comment filters): Less abuse appears under your posts, and more of it is hidden from you and others, which breaks the chain to Gate B.",
-     "[Detection][Organization] Brand and name monitoring service with alerts (social listening tools, or a reputation-management firm under contract): A damaging post is found within hours, while it is still small, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] Brand and name monitoring service with alerts (social listening tools, or a reputation-management firm under contract): A damaging post is found within hours, while it is still small, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Google Alerts set once for your own name and your workplace: An email arrives when a new page with those words is found in Google Search, so a false post can be found while it is still small, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: someone creates an account that impersonates the person or organization, using its name and photos": [
      "[Deterrence][Both] Verified official accounts on the main platforms, and the platforms' brand and impersonation protection programs (e.g. Meta Brand Rights Protection): People can tell the real account from a fake, and copies can be reported and removed, which breaks the chain to Gate B.",
@@ -5741,13 +5747,14 @@
       "A1",
       "A2"
      ],
-     "Backup power for cooling and heating (a generator or a home or site battery)": [
+     "Backup power for cooling and heating (a generator, or a home or site battery; Japan: e.g. Nichicon's ESS-U4X home battery, which takes over by itself when the power fails)": [
       "A1",
       "A2"
      ]
     },
     "if_happening_now_by_entry": {
-     "A1": "If someone in the heat does not answer, answers strangely or cannot drink by themselves, call an ambulance at once (US 911, UK 999, Australia 000, Japan 119). Until it comes, move them to a cool place, loosen their clothes and cool the neck, armpits and groin. Do not make them drink."
+     "A1": "If someone in the heat does not answer, answers strangely or cannot drink by themselves, call an ambulance at once (US 911, UK 999, Australia 000, Japan 119). Until it comes, move them to a cool place, loosen their clothes and cool the neck, armpits and groin. Do not make them drink.",
+     "A2": "If someone is very cold and is shivering, confused, slurring their words or hard to wake, call an ambulance at once (US 911, UK 999, Australia 000, Japan 119). Until it comes, move them indoors, take off wet clothes and wrap them in blankets, with the head covered. If they are fully awake, give them a warm drink without alcohol. Do not use a hot bath, a hot water bottle or a heat lamp, and do not rub their arms or legs."
     }
    },
    "key_shields": {
@@ -5756,7 +5763,8 @@
     ],
     "Gate A2: a cold snap or heavy snow (freezing pipes, snow loads on roofs, roads closed)": [
      "[Deterrence][Both] Freeze protection on water pipes (heat tracing, insulation, automatic drain or frost-protection valves) and a heating system with a frost setting: Pipes do not freeze and burst while it is cold or the building is empty, which breaks the chain to Gate B.",
-     "[Defense][Both] Roof snow-melting systems or snow-sliding roofs, snow guards over doors and walkways, and roof snow-load sensors on large buildings: Snow melts or slides off the roof, so less weight builds up; the guards hold snow back over doors and walkways, and the sensors warn when the load gets heavy, so there is less need to climb up to clear it, which breaks the chain to Gate B."
+     "[Defense][Both] Roof snow-melting systems or snow-sliding roofs, snow guards over doors and walkways, and roof snow-load sensors on large buildings: Snow melts or slides off the roof, so less weight builds up; the guards hold snow back over doors and walkways, and the sensors warn when the load gets heavy, so there is less need to climb up to clear it, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Heating that switches on by itself below a set room temperature, with insulation and inner windows: While the power is on, the heating starts by itself even if no one remembers to turn it on, and the heat stays in, so the room is less likely to reach a dangerous temperature, which breaks the chain to Gate B."
     ],
     "Gate A3: a drought and water restrictions": [
      "[Defense][Both] Rainwater tanks and, for organizations, water recycling and a contract for delivered water: Water for the home, crops or production lasts through restrictions, which breaks the chain to Gate B.",
@@ -5764,7 +5772,7 @@
     ],
     "Gate B: the home or site cannot be kept at a safe temperature, or cannot keep running (starting threat)": [
      "[Detection][Individual] Room temperature sensors that alert family members' phones when an older relative's room gets too hot or cold (smart home sensors or a monitoring service): Someone is told at once and can act, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Both] Backup power for cooling and heating (a generator or a home or site battery): Cooling and heating keep running through a power cut in a heat wave or cold snap, which breaks the chain to Gates C1 and C2."
+     "[Defense][Both] Backup power for cooling and heating (a generator, or a home or site battery; Japan: e.g. Nichicon's ESS-U4X home battery, which takes over by itself when the power fails): Cooling and heating keep running through a power cut in a heat wave or cold snap, which breaks the chain to Gates C1 and C2."
     ],
     "Gate C2: property is damaged or work stops": []
    },
@@ -6013,12 +6021,17 @@
      "A1": "Pollutants in water from old pipes and other people's emissions",
      "A2": "Pollutants in the air from other people's emissions, smoke and natural radon",
      "A3": "Leaks of chemicals, oil or waste, which can happen at any site"
+    },
+    "if_happening_now_by_entry": {
+     "A1": "If your water may be contaminated, do not drink it or cook with it: use bottled water or another safe source. Boiling does not take out chemicals. Ask the health department (Japan: the public health center or your city office) how to have the water tested, and use it again only when the results show that it is safe.",
+     "A3": "If your water may be contaminated, do not drink it or cook with it: use bottled water or another safe source. Boiling does not take out chemicals. Ask the health department (Japan: the public health center or your city office) how to have the water tested, and use it again only when the results show that it is safe."
     }
    },
    "key_shields": {
     "Gate A1: drinking water is contaminated (lead pipes, PFAS, bacteria, chemicals)": [
      "[Defense][Both] A certified point-of-use or whole-house water filter for the pollutant concerned (US and elsewhere: NSF/ANSI 53 for lead, NSF/ANSI 53 or 58 for PFAS), with replacement cartridges on subscription: Water at the tap is filtered before anyone drinks it, which breaks the chain to Gate B. Limit: PFAS certifications mainly cover PFOA and PFOS, and EPA says that a certificate does not yet show that a filter meets its drinking water limits.",
-     "[Deterrence][Both] Replacing lead service lines and lead plumbing (US: lead service line replacement programs under the Lead and Copper Rule): The biggest source of lead in drinking water is taken away, which breaks the chain to Gate B."
+     "[Deterrence][Both] Replacing lead service lines and lead plumbing (US: lead service line replacement programs under the Lead and Copper Rule): The biggest source of lead in drinking water is taken away, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Switching the home from a private well to the public water supply (Japan: some cities pay part of the cost, e.g. Mito in Ibaraki): The home no longer depends on groundwater that a polluted site can reach, which breaks the chain to Gate B."
     ],
     "Gate A2: outdoor air is polluted (traffic, industry, wildfire smoke) or radon builds up indoors": [
      "[Defense][Both] Mechanical ventilation with high-grade filters (MERV 13 or HEPA) and air purifiers that switch on by an air-quality sensor: Particles in the indoor air are filtered out automatically when outdoor pollution rises, which breaks the chain to Gate B.",
@@ -6033,6 +6046,7 @@
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Public compensation schemes for pollution-related health damage where they exist (Japan: the Pollution-Related Health Damage Compensation Act): Recognized victims receive compensation, though in Japan new recognition for air-pollution illness ended in 1988.",
+    "(via Gate C1) [Recovery][Individual] Public dispute settlement for pollution (Japan: the Environmental Dispute Coordination Commission and the prefectural pollution review boards): Compensation and measures can be sought from the polluter without a full court case.",
     "(via Gate D) [Recovery][Organization] Environmental impairment liability insurance: Clean-up costs and third-party claims from pollution are paid within the policy."
    ],
    "last_checked": "2026-12-16 23:30"
