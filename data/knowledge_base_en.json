@@ -411,7 +411,7 @@
    "key_shields": {
     "Gate A1: a scam call posing as a bank, the police or a government agency": [
      "[Deterrence][Individual] Silencing calls from unknown numbers (iPhone: Screen Unknown Callers set to Silence, or Silence Unknown Callers on older versions; Android: Call Screen): Calls from numbers not in contacts go to voicemail or are screened before the phone rings, so a scammer is less likely to reach you live, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Carrier scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK: e.g. BT Call Protect; Australia: your carrier's scam-call filter): Known scam numbers are labeled (e.g. 'Scam Likely'), or blocked once blocking is turned on, before the phone rings, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Carrier scam-call blocking (US: AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield; UK: e.g. BT Call Protect; Australia: your carrier's scam-call filter; Japan: apps such as Tobila Phone Mobile, which some carrier plans include): Known scam numbers are labeled (e.g. 'Scam Likely'), or blocked once blocking is turned on, before the phone rings, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Call-blocker device or a landline service that screens unknown callers (e.g. trueCall in the UK): Unknown callers must state their name before the phone rings and nuisance numbers are blocked, so fewer scam calls get through to an older person, which breaks the chain to Gate B.",
      "[Defense][Individual] Blocking international calls on a landline you only use at home (Japan: a free request to the International Call Non-handling Center blocks incoming international calls on fixed and optical-fibre lines, and outgoing ones on KDDI and SoftBank lines; mobile and 050 numbers are not covered): Scam calls from numbers starting with + (such as +1 or +44) no longer ring, which breaks the chain to Gate B."
     ],
@@ -475,10 +475,10 @@
       "A2"
      ]
     },
-    "if_happening_now": "Hang up, and call the bank, agency or relative back on a number you already have. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
+    "if_happening_now": "Hang up, and call the bank, agency or relative back on a number you already have. Real police do not show a badge or an arrest warrant on a video call or in a message app, and never ask you to move or send money. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
     "if_happening_now_by_entry": {
-     "A1": "Hang up, and call the bank, agency or relative back on a number you already have. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
-     "A2": "Hang up, and call the bank, agency or relative back on a number you already have. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
+     "A1": "Hang up, and call the bank, agency or relative back on a number you already have. Real police do not show a badge or an arrest warrant on a video call or in a message app, and never ask you to move or send money. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
+     "A2": "Hang up, and call the bank, agency or relative back on a number you already have. Real police do not show a badge or an arrest warrant on a video call or in a message app, and never ask you to move or send money. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
      "A3": "Hang up. Do not call a number shown on the screen, and do not let the caller control your computer. Hold down the Esc key for about 3 seconds and close the window; if it will not close, press Ctrl+Alt+Delete and restart. If the caller already has control, take the computer off the internet, then remove the remote-access software. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110)."
     }
    }
@@ -986,7 +986,7 @@
      "[Detection][Individual] Account alerts for incoming and outgoing payments on a young person's account, shared with a parent where the bank allows: Unusual money moving through the account is seen at once, which breaks the chain to Gates D1 and D2. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D1: threatened into committing crimes": [
-     "[Recovery][Individual] Criminal defense lawyer or legal aid (US public defender; UK duty solicitor and legal aid; Australia Legal Aid): Early legal help gives access to protection and to options that limit criminal liability, which breaks the chain to Gate E."
+     "[Recovery][Individual] Criminal defense lawyer or legal aid (US public defender; UK duty solicitor and legal aid; Australia Legal Aid; Japan: a duty lawyer from the bar association visits an arrested person once free of charge, and the family can ask for the visit): Early legal help gives access to protection and to options that limit criminal liability, which breaks the chain to Gate E."
     ],
     "Gate E: escalation to serious crime and physical danger": []
    },
@@ -1006,7 +1006,8 @@
      "D2": {
       "individual": "the bank closes the account, the person is reported to fraud databases, and they may be arrested and prosecuted"
      }
-    }
+    },
+    "if_happening_now": "Stop now, even if they have your ID or threaten your family: do not collect or pass on any package or money. Go to the nearest police station or call the police (Japan: #9110; the police there protect people who come forward and their families). If someone is outside your home or you are in danger, call the emergency number (US 911, UK 999, Australia 000, Japan 110). Keep the messages. If you gave out bank details, tell your bank."
    }
   },
   "sns_leakage": {
@@ -1358,7 +1359,7 @@
      "[Detection][Individual] Location alerts for set places (arrival and departure notifications): Parents are notified when the child leaves school or arrives home, so a child who is late can be noticed sooner, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C1: the child is taken away or meets the person": [
-     "[Detection][Individual] GPS smartwatch or phone location sharing with SOS: The child's location helps police find them quickly, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] GPS smartwatch or phone location sharing with SOS (Japan: Coco-Secom, which also sends a guard to the child when the family asks): The child's location helps police find them quickly, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D: the child is harmed": []
    },
@@ -1572,7 +1573,7 @@
      "[Detection][Individual] Loud alarm siren and a panic button (wall unit or wearable): The siren sounds and the monitoring center is alerted even if you cannot speak, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
      "[Defense][Individual] Security fog generator linked to the alarm (to EN 50131-8): after a break-in the room fills with dense fog, so intruders can hardly see what to take, which breaks the chain to Gate D2. Limit: it protects only the rooms where it is fitted and must not trap people inside.",
      "[Defense][Individual] Keeping passports and key documents in a bank safe deposit box or a secure off-site service where available: The most important items are not in the house to be taken, which breaks the chain to Gate D2. Limit: it protects only what is kept there.",
-     "[Detection][Individual] Monitored alarm system (US: UL-listed central station; UK: NSI or SSAIB-approved; Australia: AS 2201 monitoring): Door and window sensors alert a monitoring center that can call you or the police, which breaks the chain to Gates D1 and D2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Monitored alarm system (US: UL-listed central station; UK: NSI or SSAIB-approved; Australia: AS 2201 monitoring; Japan: home security from SECOM, with glass sensors that signal when a window is cracked): Door and window sensors alert a monitoring center that can call you or the police, which breaks the chain to Gates D1 and D2. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D1: the intruders turn violent toward the family": [],
     "Gate D2: money and valuables are taken and the home is damaged": [],
@@ -5086,6 +5087,9 @@
      "Product liability and facility liability insurance covering food poisoning (Japan: product liability insurance and food business liability cover; US and UK: general and product liability insurance)": [
       "A2"
      ]
+    },
+    "if_happening_now_by_entry": {
+     "A2": "If a customer is seriously ill, call an ambulance (US 911, UK 999, Australia 000, Japan 119). If you hear that customers who ate your food are ill, tell the local health authority at once (Japan: the public health center) and follow its instructions. Stop serving the food that may be the cause, keep the leftovers and the purchase and temperature records, and do not disinfect the kitchen before the health authority has taken its samples."
     }
    },
    "key_shields": {
@@ -6975,7 +6979,7 @@
       "A2"
      ]
     },
-    "if_happening_now": "Do not pay and do not send more images. Keep the messages, block the sender, and tell the police (US: ic3.gov; Japan: #9110). If you are under 18, tell an adult you trust; Take It Down (takeitdown.ncmec.org) helps to get images removed.",
+    "if_happening_now": "Do not pay and do not send more images. Keep the messages, block the sender, and tell the police (US: ic3.gov; Japan: #9110, or #8103 for sexual images). If you are under 18, tell an adult you trust; Take It Down (takeitdown.ncmec.org) helps to get images removed.",
     "default_starts": [
      "A1",
      "A2"
@@ -7004,7 +7008,7 @@
     ]
    },
    "worst_case_shields": [
-    "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18): Specialists ask platforms to remove the images and support the person, so the harm is limited."
+    "(via Gate D2) [Recovery][Individual] Helplines that get intimate images taken down from platforms (UK: the Revenge Porn Helpline for adults; US: NCMEC's CyberTipline for anyone under 18; Japan: Safe Line, free of charge): Specialists ask platforms to remove the images and support the person, so the harm is limited."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -7552,20 +7556,21 @@
     },
     "starting_point_words": {
      "A2": "pipes in an unheated or exposed place freeze and burst in cold weather"
-    }
+    },
+    "if_happening_now": "Close the main water valve now (Japan: the valve in the water meter box; in a flat, it is often in the pipe space by the front door), then call a plumber approved by the water utility. If the water does not stop, call the water utility. Keep away from wet sockets and appliances. In a flat, tell the building manager and the people below at once."
    },
    "key_shields": {
     "Gate A1: a supply hose, pipe or fitting bursts or leaks (a washing machine hose, a water heater, an under-sink connection, or ageing supply or drain pipes)": [
      "[Deterrence][Individual] Automatic shut-off valve for the washing machine (e.g. Watts IntelliFlow, which lets water into the hoses only while the machine is running and closes the supply when its floor sensor gets wet): a burst hose cannot keep pouring water, which breaks the chain to Gate C. Limit: it protects only the appliance it is fitted to.",
      "[Deterrence][Individual] Leak detector with automatic shut-off for the water heater (e.g. FloodStop water heater kits): the heater's water supply is closed when its sensor detects a leak, which breaks the chain to Gate C. Limit: it covers the heater only.",
-     "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Protect): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gate C. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized."
+     "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Protect; Japan: Aqara Valve Controller T1, which turns a lever or butterfly valve when a linked leak sensor gets wet): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gate C. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized."
     ],
     "Gate A2: cold weather chills pipes in an unheated or exposed place": [
      "[Deterrence][Both] Self-regulating pipe heating cable with a thermostat on exposed or unheated pipes (UL-listed or CSA-listed cable, e.g. nVent Raychem Frostex): the cable heats the pipe by itself as the temperature falls, so water in it is less likely to freeze, which breaks the chain to Gate B2. Limit: it needs power, so a power cut during a hard frost can still let pipes freeze.",
      "[Detection][Individual] Smart thermostat or temperature sensors with low-temperature alerts in cold rooms where pipes run (e.g. ecobee or Nest with room sensors): a room falling toward freezing is reported to the phone, so pipes are less likely to burst, which breaks the chain to Gate B2. Limit: needs power and internet. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B2: pipes in an unheated or exposed place freeze and burst in cold weather": [
-     "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Protect): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gate C. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized."
+     "[Defense][Both] Whole-home leak detection that closes the main water valve by itself (e.g. Moen Flo, Phyn Protect; Japan: Aqara Valve Controller T1, which turns a lever or butterfly valve when a linked leak sensor gets wet): unusual flow or a burst is detected on the main pipe and the water is shut off, even when no one is home, which breaks the chain to Gate C. Limit: needs power or a battery backup, and a very slow drip can take time to be recognized."
     ],
     "Gate A3: water leaks in from the flat or unit above, or from the building's shared pipes": [
      "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the flat above or the building manager can be called to close the supply before more water comes in, which breaks the chain to Gate D1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert.",
