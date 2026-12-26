@@ -1913,6 +1913,14 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (twenty-second comparison with a second AI, worry 1: an older parent who may press the wrong pedal)
+
+- traffic_accident: the dashcam is no longer shown for A2 (the person's own driving). It shows that a crash was not the person's fault, so it does not stop liability for a crash that the person caused. It stays for the other starting points.
+- traffic_accident: "If it is happening now" for A2 also says where a family can ask for advice before any crash (Japan: #8080; UK: DVLA; US and Australia: the state licensing office), and that a Japanese licence can be limited to cars with maker-fitted safety equipment. The limit is not a shield: what stops the car is the equipment, which is already at Gate B2 and Gate C, and keeping to the limit depends on the driver.
+- traffic_accident: a retrofit example (Data System's SAG297) is named in the pedal-misapplication shield.
+- traffic_accident: automatic crash notification also names an insurer's dashcam that reports a crash by itself, for a car without HELPNET.
+- Sources: National Police Agency (two pages opened), Data System and Tokio Marine & Nichido (pages opened); Age UK, California DMV and Transport for NSW (search results).
+
 ## 2026-12-26 (a gate is breached, it does not happen)
 
 - The line between two rows of gates now says "If Gate A2 is breached, the chain moves on to Gate B2" (before: "If Gate A2 happens"). A threat happens; a gate is breached. With several gates above, one of them is enough, so the verb is singular.

@@ -3874,7 +3874,7 @@
       "A2",
       "A5"
      ],
-     "Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response; Japan: HELPNET in cars that support it, where an operator passes the call to the fire service or the police)": [
+     "Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response; Japan: HELPNET in cars that support it, where an operator passes the call to the fire service or the police, or for any other car an insurer's dashcam that reports a crash by itself, e.g. Tokio Marine & Nichido's Drive Agent Personal)": [
       "A1",
       "A2",
       "A5"
@@ -3887,7 +3887,6 @@
      ],
      "Dashcam that records continuously": [
       "A1",
-      "A2",
       "A6",
       "A4",
       "A5",
@@ -3925,7 +3924,10 @@
      "A7": "a vehicle approaches the person's bicycle where the driver cannot easily see it",
      "A8": "a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark"
     },
-    "if_happening_now": "If a crash has just happened, stop, check whether anyone is hurt, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). Warn other traffic and wait in a safe place away from it. Do not drive away, even if the injury looks small."
+    "if_happening_now": "If a crash has just happened, stop, check whether anyone is hurt, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). Warn other traffic and wait in a safe place away from it. Do not drive away, even if the injury looks small.",
+    "if_happening_now_by_entry": {
+     "A2": "If a crash has just happened, stop, check whether anyone is hurt, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). Warn other traffic and wait in a safe place away from it. Do not drive away, even if the injury looks small. If there has been no crash yet but an older relative's driving worries you, ask for advice now: in Japan call the police driving-safety line #8080 (weekdays; families can call too), in the UK write in confidence to the DVLA, and in the US or Australia ask the state licensing office how to have a driver checked. In Japan the driver can also apply to limit the licence to cars whose maker has fitted automatic braking and pedal-error control."
+    }
    },
    "key_shields": {
     "Gate A1: another vehicle enters the person's path": [
@@ -3933,7 +3935,7 @@
     ],
     "Gate A2: the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault": [
      "[Deterrence][Individual] Car with forward automatic emergency braking and lane keeping assist: The car brakes for a vehicle ahead and steers back when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash, which breaks the chain to Gate B2.",
-     "[Deterrence][Individual] Acceleration suppression for pedal misapplication (e.g. the pedal-misapplication function of Japan's Safety Support Car vehicles, or a retrofit device for some older models): When the accelerator is pressed hard with an obstacle ahead or from a standstill, the car limits engine power, so pressing the wrong pedal is less likely to cause a surge into people or walls, which breaks the chain to Gate B2.",
+     "[Deterrence][Individual] Acceleration suppression for pedal misapplication (e.g. the pedal-misapplication function of Japan's Safety Support Car vehicles, or a retrofit device for some older models, such as Data System's SAG297 in Japan): When the accelerator is pressed hard with an obstacle ahead or from a standstill, the car limits engine power, so pressing the wrong pedal is less likely to cause a surge into people or walls, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Automatic over-the-air software updates turned on (for cars that support them): Fixes for faults in driver-assistance and other vehicle software are installed without a visit to the dealer, which breaks the chain to Gate B2.",
      "[Detection][Individual] Car with a driver drowsiness and attention warning (EU: required on all new cars since 7 July 2024): Above 70 km/h the system switches on by itself, judges that the driver may be drowsy from signs such as the steering and the car's position in the lane, or on some cars from a camera facing the driver, and warns the driver, so falling asleep at the wheel is less likely, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
     ],
@@ -3970,7 +3972,7 @@
      "[Defense][Individual] Dashcam that records continuously: The video shows what really happened, so the person is not wrongly held liable for a crash they did not cause, which breaks the chain to Gate D2."
     ],
     "Gate D1: the person is seriously injured": [
-     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response; Japan: HELPNET in cars that support it, where an operator passes the call to the fire service or the police): When a serious crash is detected, the emergency services are called automatically with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate E1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response; Japan: HELPNET in cars that support it, where an operator passes the call to the fire service or the police, or for any other car an insurer's dashcam that reports a crash by itself, e.g. Tokio Marine & Nichido's Drive Agent Personal): When a serious crash is detected, the emergency services are called automatically with the location, even if the person cannot call, so help arrives sooner, which breaks the chain to Gate E1. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Fall detection or crash detection on a watch or phone that calls for help by itself (e.g. Apple Watch Fall Detection and Crash Detection, Google Pixel Watch Fall Detection): After a hard fall with no response, the emergency number is called with the location, so treatment starts sooner, which breaks the chain to Gate E1. Limit: not every impact is recognised, and the watch must be worn. The final decision and action rest with whoever receives the call."
     ],
     "Gate D2: the person is held liable for injury or damage to others": []
