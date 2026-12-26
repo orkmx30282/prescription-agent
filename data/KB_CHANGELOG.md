@@ -1913,6 +1913,14 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (seventh comparison with a second AI: what to do now after a company vehicle crash or an elevator accident)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
+- fleet_accident: what to do now after a crash or a stop on a fast road (new).
+- building_equipment: what to do now when someone is caught by an elevator or shut inside (new). Gate B: protection against unintended car movement can be added to older elevators in Japan (added to an existing shield).
+- industrial_major_accident: shatter-resistant film on the windows of a home near the site (new, Gate C, individual).
+- docs/HANDOVER.md: how to check the version of the site, in place of a number.
+
 ## 2026-12-26 (fifth and sixth comparisons with a second AI: a car stuck in snow, a swallowed button battery, public payments after a disaster)
 
 - Why: eight worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. Each point below was checked against official pages by Claude. The author approved every change.

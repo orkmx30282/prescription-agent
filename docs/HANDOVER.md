@@ -6,7 +6,7 @@
 
 ## 1. 基本情報
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
-- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。12/26 に公開サイトのファイルを読んで確かめたところ、#224 の版。手順は「7. 公開の手順」)
+- サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。今の版は、公開サイトのファイルを main と比べて確かめる。手順は「7. 公開の手順」)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
 - KB:104分類、テスト事例 360件以上。台本テスト(実モデルなし)170件以上。
 
