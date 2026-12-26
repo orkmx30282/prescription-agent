@@ -1913,6 +1913,15 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (eleventh and twelfth comparisons with a second AI: an empty house that falls apart, and what to do now for four worries)
+
+- Why: eight worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
+- vacant_house: a new route, A3 (storms, rain and age wear out the empty house) → C3 (parts of it fall) → D3 (someone is hurt, and the owner must pay), with two shields at Gate A3 and liability insurance as the worst-case help; SECOM's plan for empty homes in Japan (added to two shields). One test worry added.
+- bullying: what to do now (new), and the 24-hour line for children in Japan.
+- romance_fraud: messaging settings that block strangers (new, Gate A; the shield was already in fake_job_scam).
+- school_safety: first aid for a child found in a hot bus (added, Gate A2); an attendance system that reports a missing check-in (new, Gate B, only for Gate A2).
+- belongings_theft, data_leak_org: what to do now (new).
+
 ## 2026-12-26 (tenth comparison with a second AI: falls from a height, tampered shop websites, a crisis abroad)
 
 - Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.

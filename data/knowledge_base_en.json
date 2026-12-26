@@ -844,7 +844,8 @@
    "key_shields": {
     "Gate A: contact from a fake profile": [
      "[Deterrence][Individual] Using dating apps' verified-profile features where available (photo or ID verification): Profiles that passed the app's photo or ID check are marked, and some apps let you limit matches to verified profiles, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Choosing dating apps that require every new user to pass a face check (e.g. Tinder Face Check, being made mandatory for new users in the US, state by state, since October 2025): fake profiles made with stolen photos are harder to create, which breaks the chain to Gate B. Limit: a real person can still run a scam, and the requirement differs by country."
+     "[Deterrence][Individual] Choosing dating apps that require every new user to pass a face check (e.g. Tinder Face Check, being made mandatory for new users in the US, state by state, since October 2025): fake profiles made with stolen photos are harder to create, which breaks the chain to Gate B. Limit: a real person can still run a scam, and the requirement differs by country.",
+     "[Deterrence][Individual] Messaging privacy settings that block messages from people not in your contacts (LINE: refuse messages from non-friends; WhatsApp: silence unknown callers and restrict who can add you to groups; Telegram: only Premium users can restrict who can message them): A stranger with a fake profile is less likely to reach you, which breaks the chain to Gate B."
     ],
     "Gate B: an emotional relationship is built": [],
     "Gate C: a request for money or an 'investment'": [
@@ -1443,7 +1444,7 @@
     "Gate E: depression, PTSD or refusal to attend school": []
    },
    "worst_case_shields": [
-    "[Recovery][Individual] Crisis support for self-harm or suicidal thoughts (US: 988 Suicide & Crisis Lifeline; UK: Samaritans 116 123; Australia: Lifeline 13 11 14) and urgent mental-health services: Parents or others can call on the child's behalf and help starts immediately.",
+    "[Recovery][Individual] Crisis support for self-harm or suicidal thoughts (US: 988 Suicide & Crisis Lifeline; UK: Samaritans 116 123; Australia: Lifeline 13 11 14; Japan: 24-hour SOS line for children, 0120-0-78310) and urgent mental-health services: Parents or others can call on the child's behalf and help starts immediately.",
     "(via Gate E) [Recovery][Individual] A lawyer for civil claims against the bullies' families or the school: Claims for damages and the school's failure in its duty of care are pursued.",
     "(via Gate E) [Recovery][Individual] Treatment by a child psychiatrist or psychologist (covered by health insurance, the NHS or Medicare): Professional treatment of trauma and depression supports recovery.",
     "(via Gate E) [Recovery][Individual] Alternative education routes (online school, high-school equivalency, home education): Education continues even if the child cannot attend school, which prevents lasting isolation."
@@ -1457,7 +1458,8 @@
      "D2": {
       "individual": "the child is shut out, mocked and left alone day after day"
      }
-    }
+    },
+    "if_happening_now": "If the child talks about dying or is in danger, stay with them and call for help now (US 988, UK 116 123, Australia 13 11 14, Japan 0120-0-78310, a free line open 24 hours for children and parents; in immediate danger US 911, UK 999, Australia 000, Japan 119 or 110). Tell the child it is not their fault. A parent keeps screenshots of the messages and tells the school in writing. For violence, threats or shared sexual images, tell the police (Japan: #9110)."
    }
   },
   "child_social_media": {
@@ -3130,7 +3132,8 @@
      "A9": "papers, computers, drives or copiers are thrown away or sold without the data being destroyed",
      "A10": "information about one person is entered in another person's record",
      "A11": "a software defect shows one customer's data to another customer"
-    }
+    },
+    "if_happening_now": "Stop the leak first: close the account, the link or the device that the data is leaving by. Keep the access logs, messages and devices as they are, and write down what left, when and how many people it concerns. Ask a lawyer or the data protection authority at once which reports the law requires (Japan: when more than 1,000 people are affected, you must report to the Personal Information Protection Commission and tell the people affected). If someone took the data on purpose, tell the police (US: ic3.gov; Japan: #9110)."
    },
    "key_shields": {
     "Gate A1: a staff member picks or types the wrong address or number": [
@@ -4244,7 +4247,8 @@
      "A2": "a pickpocket in a crowd or on a train, or a thief who takes a bag left on a seat",
      "A3": "a phone or wallet is dropped or left behind and someone keeps it",
      "A4": "someone at a bar, club or party secretly drugs a drink, and while the person is confused or unconscious their phone, wallet or cards are taken, or they are made to pay or withdraw cash"
-    }
+    },
+    "if_happening_now": "If you are hurt or in danger, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). If a drink may have been drugged, do not leave the person alone, and call an ambulance if they are hard to wake or breathe badly. For a lost or stolen phone, lock it from another device at once (iPhone: Find My; Android: Find Hub), and ask your mobile carrier to stop the line. Then ask your bank, card issuers and payment apps to stop your accounts and cards, and report the loss to the police: many refunds need a police report. Do not go alone to a place shown on the map."
    },
    "key_shields": {
     "Gate A1: a thief on a motorbike, a bicycle or on foot targets a bag or phone in the street": [
@@ -6373,11 +6377,14 @@
      ],
      "Impact-absorbing surfacing under and around play equipment and in play areas (rubber tiles, poured rubber or loose fill tested for impact, e.g. to EN 1177 or ASTM F1292, in place of concrete or packed earth)": [
       "A4"
+     ],
+     "Attendance system that tells the staff and the parents by itself when a child who is expected has not been checked in (Japan: e.g. CoDMON)": [
+      "A2"
      ]
     },
     "if_happening_now_by_entry": {
      "A1": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
-     "A2": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
+     "A2": "If a child is found in a hot bus or car, call an ambulance at once (US 911, UK 999, Australia 000, Japan 119), move the child to a cool place, loosen the clothes and cool the neck, armpits and groin until it comes. Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
      "A3": "If a child has been abused, or sexual images of a pupil exist, real or AI-made: keep the child safe and away from the adult, and call the police at once (US 911, UK 999, Australia 000, Japan 110). Do not copy, share, save or delete the images. NCMEC's Take It Down is free and helps get images of under-18s off the platforms that take part.",
      "A4": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
      "A5": "Intruder, threat or missing child now: call the police at once (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance) and follow their decision. Treat every threat as real.",
@@ -6403,7 +6410,8 @@
     ],
     "Gate B: a child is harmed or goes missing in the organization's care (starting threat)": [
      "[Detection][Organization] IC tags in school bags that send arrival and departure times to parents' phones as children pass the gate (Japan: e.g. Mimamorume): parents can notice sooner that a child has not arrived or has left unexpectedly, which breaks the chain to Gate C. Limit: the tag must be carried. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Impact-absorbing surfacing under and around play equipment and in play areas (rubber tiles, poured rubber or loose fill tested for impact, e.g. to EN 1177 or ASTM F1292, in place of concrete or packed earth): A fall lands on a surface that absorbs the impact, so a life-threatening head injury is less likely, which breaks the chain to Gate C. Limit: broken bones can still happen."
+     "[Defense][Organization] Impact-absorbing surfacing under and around play equipment and in play areas (rubber tiles, poured rubber or loose fill tested for impact, e.g. to EN 1177 or ASTM F1292, in place of concrete or packed earth): A fall lands on a surface that absorbs the impact, so a life-threatening head injury is less likely, which breaks the chain to Gate C. Limit: broken bones can still happen.",
+     "[Detection][Organization] Attendance system that tells the staff and the parents by itself when a child who is expected has not been checked in (Japan: e.g. CoDMON): A child who was left on the bus or never arrived is looked for sooner, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A5: a bomb threat or hoax emergency call reaches the school": [
      "[Detection][Organization] Phone system that records every outside call with its number and time, behind a voice firewall that flags masked or spoofed numbers (e.g. SecureLogix, Mutare): Each threat can be passed to the police with a recording and call data, which helps to trace the caller and repeat calls are flagged, which breaks the chain to Gate B2. Limit: a flagged call can still be real, so it is never just blocked. The final decision rests with the police and the school leader who receive the recording.",
@@ -8351,38 +8359,45 @@
     "squatters in an empty property",
     "second home left empty for months",
     "house waiting to be sold stands empty",
-    "nobody lives in the family home any more"
+    "nobody lives in the family home any more",
+    "roof tiles falling from an empty house",
+    "empty house falling apart and hurting a passer-by"
    ],
-   "definition": "A house nobody lives in, such as an inherited or second home, is set on fire, broken into, damaged or occupied by squatters.",
+   "definition": "A house nobody lives in, such as an inherited or second home, is set on fire, broken into, damaged or occupied by squatters, or parts of it fall and hurt someone.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
     "A1: an arsonist picks out the empty house → B (someone gets onto the empty property unseen: starting threat)",
-    "A2: thieves, vandals or squatters pick out the empty house → B"
+    "A2: thieves, vandals or squatters pick out the empty house → B",
+    "A3: storms, rain and age wear out the roof, walls and fences of the empty house → C3 (parts of the house fall onto the street or a neighbour's land) → D3 (a passer-by or neighbour is hurt or killed, and the owner must pay)"
    ],
-   "note": "Multi type. [Subject] An individual or family who owns a house that nobody lives in (an inherited home, a second home, a home waiting to be sold). For a home that is empty only while the family is away, use home_invasion; for leaks and burst pipes, use home_water_leak; for a fire caused by wiring or appliances, use home_fire. STOP Rule: arsonists, thieves, vandals and squatters who pick out houses that nobody lives in (cannot be controlled). Never use 'leaving the house empty' as the STOP Rule. A1 (an arsonist) and A2 (thieves, vandals or squatters) converge on B (someone gets onto the empty property unseen: starting threat) → C1 (a fire is set at the house) → D1 (the house burns down, and the fire may spread to neighbouring homes: final threat); B → C2 (they get into the house) → D2 (belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot: final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Keeping the garden tidy, clearing post and asking neighbours to keep an eye on the house depend on people and are not shields. Draw both A1 and A2 unless the worry names only one.",
+   "note": "Multi type. [Subject] An individual or family who owns a house that nobody lives in (an inherited home, a second home, a home waiting to be sold). For a home that is empty only while the family is away, use home_invasion; for leaks and burst pipes, use home_water_leak; for a fire caused by wiring or appliances, use home_fire. STOP Rule: arsonists, thieves, vandals and squatters who pick out houses that nobody lives in, and the storms, rain and age that wear out every building (cannot be controlled). Never use 'leaving the house empty' as the STOP Rule. A1 (an arsonist) and A2 (thieves, vandals or squatters) converge on B (someone gets onto the empty property unseen: starting threat) → C1 (a fire is set at the house) → D1 (the house burns down, and the fire may spread to neighbouring homes: final threat); B → C2 (they get into the house) → D2 (belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot: final threat). A3 (storms, rain and age wear out the roof, walls and fences of the empty house) → C3 (parts of the house fall onto the street or a neighbour's land) → D3 (a passer-by or neighbour is hurt or killed, and the owner must pay: final threat). The worst cases are D1, D2 and D3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate D3)'. Keeping the garden tidy, clearing post and asking neighbours to keep an eye on the house depend on people and are not shields. Draw A1, A2 and A3 unless the worry names only some of them.",
    "structure": {
-    "stop_rule": "Arsonists, thieves, vandals and squatters who pick out houses that nobody lives in (cannot be controlled)",
+    "stop_rule": "Arsonists, thieves, vandals and squatters who pick out houses that nobody lives in, and the storms, rain and age that wear out every building (cannot be controlled)",
     "start_threat": "Someone gets onto the empty property unseen",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C3 → D3",
     "gates_without_shields": {
      "D1": "the house burns down, and the fire may spread to neighbouring homes",
-     "D2": "belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot"
+     "D2": "belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot",
+     "D3": "a passer-by or neighbour is hurt or killed, and the owner must pay"
     },
     "final_gates": [
      "D1",
-     "D2"
+     "D2",
+     "D3"
     ],
     "stop_rule_by_entry": {
      "A1": "Arsonists who pick out houses that nobody lives in",
-     "A2": "Thieves, vandals and squatters who pick out houses that nobody lives in"
+     "A2": "Thieves, vandals and squatters who pick out houses that nobody lives in",
+     "A3": "Storms, rain and age, which wear out every building"
     },
     "default_starts": [
      "A1",
-     "A2"
+     "A2",
+     "A3"
     ],
-    "if_happening_now": "If someone is in the house or a fire has started, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire). Do not go in or confront them."
+    "if_happening_now": "If someone is in the house or a fire has started, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire). Do not go in or confront them. If part of the house has fallen or is about to fall, keep people away from it, and call an ambulance if anyone is hurt."
    },
    "key_shields": {
     "Gate A1: an arsonist picks out the empty house": [
@@ -8391,19 +8406,25 @@
     "Gate A2: thieves, vandals or squatters pick out the empty house": [
      "[Deterrence][Individual] Visible security cameras that work without Wi-Fi at the empty house (cellular cameras on 4G LTE, e.g. Arlo Go 2): approaches are recorded even where the house has no internet connection, which can deter thieves and squatters and breaks the chain to Gate B."
     ],
+    "Gate A3: storms, rain and age wear out the roof, walls and fences of the empty house": [
+     "[Deterrence][Individual] Demolishing the empty house, or selling it to someone who will use it (Japan: some municipalities pay part of the demolition cost): There is no longer an empty building to fall apart, which breaks the chain to Gate C3.",
+     "[Detection][Individual] Contract for regular visits to the empty house with a photo or email report (Japan: Japan Post's empty-house watch service, ALSOK Rusutaku): A broken roof, wall or fence is found and reported while it can still be repaired, which breaks the chain to Gate C3. The final decision and action rest with whoever receives the report."
+    ],
     "Gate B: someone gets onto the empty property unseen (starting threat)": [
      "[Deterrence][Individual] Reinforced doors, locks and ground-floor windows on the empty house (US: ANSI/BHMA Grade 1 deadbolts; UK: PAS 24 doors and windows; Australia: AS 5039 security doors): forcing entry takes longer, so intruders are more likely to give up, which breaks the chain to Gate C2."
     ],
     "Gate C1: a fire is set at the house": [
-     "[Detection][Individual] Smoke alarms linked to a monitored alarm system (US: UL-listed central station; UK: NSI or SSAIB-approved monitoring; Australia: AS 2201 monitoring): a fire in the empty house is reported to a monitoring centre that calls the owner and can call the fire service, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Smoke alarms linked to a monitored alarm system (US: UL-listed central station; UK: NSI or SSAIB-approved monitoring; Australia: AS 2201 monitoring; Japan: SECOM's plan for empty homes): a fire in the empty house is reported to a monitoring centre that calls the owner and can call the fire service, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: they get into the house": [
-     "[Detection][Individual] Monitored intruder alarm at the empty house (US: UL-listed central station; UK: NSI or SSAIB-approved; Australia: AS 2201 monitoring): door and window sensors alert a monitoring centre that calls the owner and the police, so help can be sent sooner, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
-    ]
+     "[Detection][Individual] Monitored intruder alarm at the empty house (US: UL-listed central station; UK: NSI or SSAIB-approved; Australia: AS 2201 monitoring; Japan: SECOM's plan for empty homes): door and window sensors alert a monitoring centre that calls the owner and the police, so help can be sent sooner, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C3: parts of the house fall onto the street or a neighbour's land": []
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Unoccupied property insurance (fire cover; standard home insurance often limits or ends cover once a home has been empty for 30 to 60 days): fire damage to the empty house is paid for within the policy.",
-    "(via Gate D2) [Recovery][Individual] Unoccupied property insurance (theft, vandalism and malicious damage cover): theft and damage at the empty house are paid for within the policy."
+    "(via Gate D2) [Recovery][Individual] Unoccupied property insurance (theft, vandalism and malicious damage cover): theft and damage at the empty house are paid for within the policy.",
+    "(via Gate D3) [Recovery][Individual] Liability insurance for an empty house (Japan: included in Japan Post's empty-house watch service, up to ¥100 million per accident): Compensation for a person who is hurt, or for damaged property, is paid within the policy."
    ],
    "last_checked": "2026-12-20 10:00"
   },
