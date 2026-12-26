@@ -1913,6 +1913,17 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (thirteenth and fourteenth comparisons with a second AI: water accidents, a fake site that empties a crypto wallet, and what to do now for seven worries)
+
+- Why: eight worries written by Claude, and one prescription made on the public site, were compared with the answers of a second AI. Drowning in a river, the sea or a pool had no category. The author approved every change.
+- water_accident (new category, the 105th): a river that rises suddenly (A1), a current, a wave or a boat that turns over (A2), a small child who gets to water (A3) → B → C → D, with shields at Gates A1, A3 and B, insurance as the worst-case help, and what to do now.
+- crypto_asset_loss: a new route, A5 (a fake website, app or message asks the person to connect their own wallet) → B2 → C, with the browser warning at Gate A5; what to do now (new). phishing: its note sends worries about the person's own wallet here.
+- service_outage: working files kept on the office computers as well (new, Gate B); what to do now (new).
+- doorstep_scam, animal_disease: the cooling-off period and the culling allowances in Japan (added); what to do now (new).
+- workplace_harassment: what to do now (new). home_lifeline_outage, product_recall: emergency numbers and when to call them (added).
+- Sources for the new "what to do now" texts: Queensland Government (foot-and-mouth disease), Phantom and Trust Wallet help pages and the CFTC (wallets and recovery scams), the joint guidance on outage communications by CISA and others, and the CISA ransomware guide. No official source was found for the advice to read an exchange's notices on its own site; it is kept as plain caution.
+- Five test worries added.
+
 ## 2026-12-26 (eleventh and twelfth comparisons with a second AI: an empty house that falls apart, and what to do now for four worries)
 
 - Why: eight worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.

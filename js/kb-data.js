@@ -102,7 +102,7 @@ export const KB = {
    "entry_routes": [
     "A: a scam email is sent → B (the scam email arrives: starting threat) → C1 (clicking a fake-site link) or C2 (opening an attachment)"
    ],
-   "note": "[Structure (must follow)] Follow Figure 2 (Case 1) of the paper. STOP Rule (external factor: the existence and activity of attackers) → A (a scam email is sent) → B (the scam email arrives: starting threat) → C1 (clicking the fake-site URL in the email) / C2 (opening the email's attachment). Path C1: C1 → D1 (typing personal details into the site: credentials stolen) → E1 (unauthorized login with the stolen ID/password) → F1 (fraudulent transfer from online banking, etc.) → G1 (bankruptcy). Path C2 branches into D21 (backdoor installed) / D22 (data stolen) / D23 (data encrypted). D21 → E21 (device used as a stepping stone) → F21 (loss of trust). D22 → E22 (unauthorized login) → F22 (fraudulent transfer) → G22 (bankruptcy). D23 → E23 (ransom demand) → F231 (confidential data published) → G231 (loss of trust) / F232 (PC unusable). Draw only the routes the worry describes: a link in the email → path C1 only (worst case G1); an attachment → path C2 only (worst cases F21, G22, G231, F232); if the worry names neither or both, draw both routes (five worst cases). Leave out the shields of a route you do not draw, including those at Gate B that guard it. Each worst_case description must state '(via Gate XX)'. A gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate (e.g. the spam filter is written at Gate B, the scam email arrives). [AiTM / reverse-proxy phishing] For adversary-in-the-middle phishing or session-cookie theft, the STOP Rule is 'attackers build and run AiTM phishing infrastructure (reverse-proxy servers, fake sites, phishing kits)'. At Gate D1 always place: (1) FIDO2/passkeys, (2) a policy blocking fallback to non-phishing-resistant methods, (3) short session-token lifetimes and token binding.",
+   "note": "[Structure (must follow)] Follow Figure 2 (Case 1) of the paper. STOP Rule (external factor: the existence and activity of attackers) → A (a scam email is sent) → B (the scam email arrives: starting threat) → C1 (clicking the fake-site URL in the email) / C2 (opening the email's attachment). Path C1: C1 → D1 (typing personal details into the site: credentials stolen) → E1 (unauthorized login with the stolen ID/password) → F1 (fraudulent transfer from online banking, etc.) → G1 (bankruptcy). Path C2 branches into D21 (backdoor installed) / D22 (data stolen) / D23 (data encrypted). D21 → E21 (device used as a stepping stone) → F21 (loss of trust). D22 → E22 (unauthorized login) → F22 (fraudulent transfer) → G22 (bankruptcy). D23 → E23 (ransom demand) → F231 (confidential data published) → G231 (loss of trust) / F232 (PC unusable). Draw only the routes the worry describes: a link in the email → path C1 only (worst case G1); an attachment → path C2 only (worst cases F21, G22, G231, F232); if the worry names neither or both, draw both routes (five worst cases). Leave out the shields of a route you do not draw, including those at Gate B that guard it. Each worst_case description must state '(via Gate XX)'. A gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate (e.g. the spam filter is written at Gate B, the scam email arrives). [AiTM / reverse-proxy phishing] For adversary-in-the-middle phishing or session-cookie theft, the STOP Rule is 'attackers build and run AiTM phishing infrastructure (reverse-proxy servers, fake sites, phishing kits)'. At Gate D1 always place: (1) FIDO2/passkeys, (2) a policy blocking fallback to non-phishing-resistant methods, (3) short session-token lifetimes and token binding. For a scam email, site or app aimed at the person's own crypto wallet, or when the thing to protect is crypto the person holds, use crypto_asset_loss (A5) instead.",
    "structure": {
     "stop_rule": "The existence and activity of attackers and criminal groups who send scam emails (an external factor that cannot be controlled)",
     "vulnerability_chain": "STOP Rule → Gate A (a scam email is sent) → Gate B (the scam email arrives = starting threat)",
@@ -1626,7 +1626,7 @@ export const KB = {
      "[Deterrence][Individual] Card controls and low ATM withdrawal limits: A handed-over card or a trip to the ATM yields little, which breaks the chain to Gate E."
     ],
     "Gate D: the trader blocks cancellation or disappears with the money": [
-     "[Recovery][Individual] Legal cooling-off rights (US: FTC Cooling-Off Rule, 3 business days for in-home sales of $25 or more; UK: 14-day cancellation under the Consumer Contracts Regulations; Australia: 10 business days for unsolicited consumer agreements): Contracts signed at home can be cancelled within the period for a refund, under each country's conditions, which breaks the chain to Gate E."
+     "[Recovery][Individual] Legal cooling-off rights (US: FTC Cooling-Off Rule, 3 business days for in-home sales of $25 or more; UK: 14-day cancellation under the Consumer Contracts Regulations; Australia: 10 business days for unsolicited consumer agreements; Japan: 8 days from receiving the contract document for door-to-door sales): Contracts signed at home can be cancelled within the period for a refund, under each country's conditions, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -1640,7 +1640,8 @@ export const KB = {
     "start_threat": "A rogue trader knocks on the door or calls",
     "gates_without_shields": {
      "E": "the money cannot be recovered"
-    }
+    },
+    "if_happening_now": "Do not sign, pay or let the work begin. Ask the trader to leave, and call the police if they will not go or you feel threatened (US 911, UK 999, Australia 000, Japan 110). If you have already signed, tell the trader in writing that you cancel, keep a copy, and ask a consumer advice service for help at once, because the time to cancel is short (UK: Citizens Advice; Japan: 188). If you have paid, tell your bank or card issuer."
    }
   },
   "financial_elderly": {
@@ -1743,7 +1744,7 @@ export const KB = {
     "Gate D1: the flock is culled and the business is at risk": []
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Organization] Government compensation for culled animals (US: USDA APHIS indemnity; UK: APHA compensation for healthy birds culled; Australia: compensation under state and territory law, with the cost shared under the Emergency Animal Disease Response Agreement): Payments for culled birds limit the financial loss.",
+    "(via Gate D1) [Recovery][Organization] Government compensation for culled animals (US: USDA APHIS indemnity; UK: APHA compensation for healthy birds culled; Australia: compensation under state and territory law, with the cost shared under the Emergency Animal Disease Response Agreement; Japan: allowances under the Act on Domestic Animal Infectious Diseases Control, cut or refused when hygiene was poor or the report was late): Payments for culled birds limit the financial loss.",
     "(via Gate D1) [Recovery][Organization] Business interruption or livestock disease insurance where available: Lost income during restocking is covered within the policy.",
     "(via Gate D1) [Recovery][Organization] Passing a USDA APHIS biosecurity audit to keep eligibility for indemnity (US): Larger farms that restock after an infection, or take in birds inside a buffer zone, must pass the audit first to stay eligible for indemnity for culled birds, which limits the financial loss."
    ],
@@ -1766,7 +1767,8 @@ export const KB = {
     "default_starts": [
      "A1",
      "A2"
-    ]
+    ],
+    "if_happening_now": "If animals die in unusual numbers or show signs of disease, call your vet or the animal health authority at once (Japan: the prefecture's livestock hygiene service center) and wait for its instructions. Until then, move no animals, products, vehicles or equipment on or off the farm and keep visitors out. A late report can cost you part of the compensation."
    },
    "entry_routes": [
     "A1: wild and migratory birds bring the virus to the area → B1 / B2 / B3",
@@ -5042,7 +5044,8 @@ export const KB = {
      "Service level agreements with providers that pay service credits, and force majeure clauses in customer contracts": [
       "A2"
      ]
-    }
+    },
+    "if_happening_now": "Look at the provider's status page first, and check whether the fault is on your side. Tell customers early what does not work and when you will next report. Go on with files and work that do not need the service. If it looks like an attack, keep the logs, cut off the affected systems, and tell the police (US: ic3.gov; Japan: #9110)."
    },
    "key_shields": {
     "Gate A1: attackers flood the website, app or network with traffic (DDoS)": [
@@ -5058,7 +5061,8 @@ export const KB = {
     "Gate B: the website, app or systems are unavailable (starting threat)": [
      "[Detection][Organization] External uptime monitoring from several locations, with alerts to the on-call engineer's phone: An outage is found within a minute, not when customers complain, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
      "[Recovery][Organization] A standby site or backups that can be restored in another region, tested on a schedule by an automated job: The service comes back from the standby within the planned time, which breaks the chain to Gate C.",
-     "[Defense][Organization] Sales and booking systems with an offline mode or a second sales route (offline ticket issuing at the counter, tills that store sales and send them when the line is back, a separate backup booking service): Customers can still be served and paid while the main system is down, which breaks the chain to Gate C."
+     "[Defense][Organization] Sales and booking systems with an offline mode or a second sales route (offline ticket issuing at the counter, tills that store sales and send them when the line is back, a separate backup booking service): Customers can still be served and paid while the main system is down, which breaks the chain to Gate C.",
+     "[Defense][Organization] Working files kept on the office computers as well as in the cloud, by automatic sync (e.g. OneDrive folders set to 'Always keep on this device'): Staff can open the latest files and go on working while the cloud service is down, which breaks the chain to Gate C."
     ],
     "Gate C: sales and services stop: customers cannot order, pay or be served": [
      "[Recovery][Organization] Service level agreements with providers that pay service credits, and force majeure clauses in customer contracts: Part of the loss is paid back by the provider and penalties to customers are limited, which breaks the chain to Gate D."
@@ -5931,7 +5935,7 @@ export const KB = {
      ]
     },
     "if_happening_now": {
-     "individual": "If the product is on a recall list, or it overheats, swells, smokes or smells of burning, stop using it at once: unplug it or take out the battery, keep it away from anything that burns, and contact the maker or the seller."
+     "individual": "If the product is on a recall list, or it overheats, swells, smokes or smells of burning, stop using it at once: unplug it or take out the battery, keep it away from anything that burns, and contact the maker or the seller. If it is on fire, get everyone out and call the fire service (US 911, UK 999, Australia 000, Japan 119)."
     }
    },
    "key_shields": {
@@ -6079,7 +6083,8 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "if_happening_now": "If you think about ending your life, call for help now (US 988, UK 116 123, Australia 13 11 14; in immediate danger US 911, UK 999, Australia 000, Japan 119). It is not your fault. See a doctor if you cannot sleep or work. Write down what was said, when and who was there, and keep messages. Ask for help outside your line management: HR, a union, or a public advice service (UK: Acas; Japan: the labour bureau's advice desks, and for your mental health the Kokoro no Mimi line, 0120-565-455, weekday evenings and weekends)."
    },
    "key_shields": {
     "Gate A: a boss or colleague harasses someone (abusive words, isolation, impossible demands, or pressure over pregnancy, childcare or care leave)": [
@@ -6862,7 +6867,7 @@ export const KB = {
      "A1": "Failures of the power grid, from disasters, accidents and equipment faults",
      "A2": "Failures of the water supply, from disasters, accidents and equipment faults"
     },
-    "if_happening_now": "During a power cut, run a generator only outdoors, well away from doors and windows, and never heat a room with a grill or camping stove: the fumes kill without a smell. If someone depends on a medical device and the battery is running low, call the emergency number."
+    "if_happening_now": "During a power cut, run a generator only outdoors, well away from doors and windows, and never heat a room with a grill or camping stove: the fumes kill without a smell. If someone depends on a medical device and the battery is running low, call the emergency number (US 911, UK 999, Australia 000, Japan 119). Do the same if someone who cannot use the stairs is stuck on a high floor and is unwell, or is running out of water or medicine."
    },
    "key_shields": {
     "Gate A1: the power supply to the home stops (a grid failure, a storm, an earthquake or an accident at a substation)": [
@@ -6900,9 +6905,12 @@ export const KB = {
     "暗号資産の流出",
     "量子コンピュータ 暗号解読",
     "a prediction market platform was hacked",
-    "my funds are stuck on a prediction market that collapsed"
+    "my funds are stuck on a prediction market that collapsed",
+    "fake website emptied my crypto wallet",
+    "I connected my wallet to a scam site",
+    "wallet drainer"
    ],
-   "definition": "A crypto exchange, wallet or brokerage holding the person's assets is hacked, fails or freezes withdrawals, and the savings are lost.",
+   "definition": "A crypto exchange, wallet or brokerage holding the person's assets is hacked, fails or freezes withdrawals, or a fake site empties the person's own wallet, and the savings are lost.",
    "stop_rule_type": "multi",
    "max_depth": "C",
    "subject_type": "individual",
@@ -6910,13 +6918,14 @@ export const KB = {
     "A1: a crypto exchange or broker that holds the person's assets is hacked → B1 (assets held by the provider are stolen or frozen: starting threat)",
     "A2: a crypto exchange or broker fails or misuses customers' assets → B1",
     "A3: in the future, quantum computers work out private keys from public keys visible on the blockchain → B2 (coins in the person's own wallet are moved by an attacker)",
-    "A4: a prediction market or trading platform that holds the person's cash is hacked or fails → B1"
+    "A4: a prediction market or trading platform that holds the person's cash is hacked or fails → B1",
+    "A5: a fake website, app or message asks the person to connect their own wallet, approve a request or type the recovery phrase → B2 (coins in the person's own wallet are moved by an attacker)"
    ],
-   "note": "Multi type. [Subject] An individual who holds crypto assets or securities. For someone who logs into the person's own account, use account_takeover; for fake investment schemes, use sns_investment_fraud. Falling prices are investment risk and are not this category. STOP Rules: attackers who break into exchanges and brokers; providers that fail or misuse customers' assets; and quantum computers that may in future break the signatures that protect crypto wallets (cannot be controlled). A1 (the provider is hacked) and A2 (the provider fails or misuses assets) → B1 (assets held by the provider are stolen or frozen: starting threat) → C (the person's savings are lost). A3 (quantum computers work out private keys from public keys visible on the blockchain) → B2 (coins in the person's own wallet are moved by an attacker) → C. The worst case is C; state '(via Gate C)'. Draw A1 for a hack, A2 for a failure, A3 only when quantum computers or code-breaking are named. For A3, say calmly that no quantum computer can do this yet (2026): estimates of the machine needed have fallen, but it is still far larger than any that exists, and wallet and network developers are preparing post-quantum signatures. Cash held at a prediction market or trading platform that is hacked or fails is A4. Losses from price moves or from the bets themselves are speculative_loss.",
+   "note": "Multi type. [Subject] An individual who holds crypto assets or securities. For someone who logs into the person's own account, use account_takeover; for fake investment schemes, use sns_investment_fraud. Falling prices are investment risk and are not this category. STOP Rules: attackers who break into exchanges and brokers; providers that fail or misuse customers' assets; criminals who build fake crypto sites and apps; and quantum computers that may in future break the signatures that protect crypto wallets (cannot be controlled). A1 (the provider is hacked) and A2 (the provider fails or misuses assets) → B1 (assets held by the provider are stolen or frozen: starting threat) → C (the person's savings are lost). A3 (quantum computers work out private keys from public keys visible on the blockchain) → B2 (coins in the person's own wallet are moved by an attacker) → C. A5 (a fake website, app or message asks the person to connect their own wallet, approve a request or type the recovery phrase) → B2 → C. The worst case is C; state '(via Gate C)'. Draw A1 for a hack, A2 for a failure, A3 only when quantum computers or code-breaking are named. For A3, say calmly that no quantum computer can do this yet (2026): estimates of the machine needed have fallen, but it is still far larger than any that exists, and wallet and network developers are preparing post-quantum signatures. Cash held at a prediction market or trading platform that is hacked or fails is A4. Losses from price moves or from the bets themselves are speculative_loss. Draw A5 for a fake site, app or message aimed at the person's own wallet. Checking the address by eye is not a shield.",
    "structure": {
-    "stop_rule": "Attackers who break into exchanges and brokers, providers that fail or misuse customers' assets, and quantum computers that may in future break the signatures protecting crypto wallets (cannot be controlled)",
+    "stop_rule": "Attackers who break into exchanges and brokers, providers that fail or misuse customers' assets, criminals who build fake crypto sites and apps, and quantum computers that may in future break the signatures protecting crypto wallets (cannot be controlled)",
     "start_threat": "Assets held by the provider are stolen or frozen",
-    "threat_chain": "A1 / A2 / A4 → B1 (starting threat) → C / A3 → B2 → C",
+    "threat_chain": "A1 / A2 / A4 → B1 (starting threat) → C / A3 / A5 → B2 → C",
     "gates_without_shields": {
      "C": "the person's savings are lost"
     },
@@ -6927,7 +6936,8 @@ export const KB = {
      "A1": "Attackers who break into exchanges and brokers",
      "A2": "Providers that fail or misuse customers' assets",
      "A3": "Quantum computers that may in future break the signatures protecting crypto wallets",
-     "A4": "Attackers who break into trading platforms, and platforms that fail or misuse customers' cash"
+     "A4": "Attackers who break into trading platforms, and platforms that fail or misuse customers' cash",
+     "A5": "Criminals who build fake crypto sites and apps"
     },
     "only_for": {
      "Deposit limit set once in the platform's app (e.g. Kalshi's monthly deposit limit)": [
@@ -6950,7 +6960,8 @@ export const KB = {
     "default_starts": [
      "A1",
      "A2"
-    ]
+    ],
+    "if_happening_now": "If a fake site may have reached your own wallet, move what is left at once to a new wallet with a new recovery phrase, made on another device. Never type a recovery phrase into a site or give it to anyone. If an exchange is hacked or stops withdrawals, read the notices on its official site, not links in messages, and keep records of your balance. Tell the police (US: ic3.gov; Japan: #9110). Anyone who offers to get the coins back for a fee is another scammer."
    },
    "key_shields": {
     "Gate A1: a crypto exchange or broker that holds the person's assets is hacked": [
@@ -6969,6 +6980,9 @@ export const KB = {
     ],
     "Gate A3: in the future, quantum computers work out private keys from public keys visible on the blockchain": [
      "[Deterrence][Individual] Wallets that give a new address for every receipt and use address types that keep the public key hidden until coins are spent (for Bitcoin, addresses starting with bc1q, not Taproot addresses starting with bc1p): Coins that have never been spent from show no public key for a quantum computer to work on, which breaks the chain to Gate B2; it does not protect coins once spent from."
+    ],
+    "Gate A5: a fake website, app or message asks the person to connect their own wallet, approve a request or type the recovery phrase": [
+     "[Deterrence][Individual] Browser phishing protection (Google Safe Browsing, Microsoft Defender SmartScreen): The browser checks pages against reputation databases and shows a full-page warning before a known phishing site appears; the user can still choose to go on, which breaks the chain to Gate B2."
     ],
     "Gate B2: coins in the person's own wallet are moved by an attacker": []
    },
@@ -8450,6 +8464,81 @@ export const KB = {
    },
    "worst_case_shields": [],
    "last_checked": "2026-12-20 11:00"
+  },
+  "water_accident": {
+   "keywords": [
+    "my child will be swept away by the river",
+    "drowning in the sea",
+    "drowning in a swimming pool",
+    "river rises while we are camping",
+    "rip current at the beach",
+    "toddler falls into the pool",
+    "kayak or paddleboard turns over",
+    "falling into the water while fishing",
+    "swimmer drowns at our pool",
+    "children playing in a river"
+   ],
+   "definition": "Someone drowns or is swept away in a river, a lake, the sea or a swimming pool, while playing, swimming, camping, fishing or boating.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "both",
+   "entry_routes": [
+    "A1: heavy rain upstream makes a river rise suddenly, even under a clear sky → B (someone is in the water and cannot get back to safety: starting threat)",
+    "A2: a current, a wave or a sudden deep place catches a person in or near the water, or a kayak, board or small boat turns over → B",
+    "A3: a small child gets to a pool, a pond or other water out of an adult's sight → B"
+   ],
+   "note": "Multi type. [Subject] An individual or family, or an organization that runs a pool, a beach, a campsite or water activities, or takes children to the water; keep their shields apart. For drowning in the bath at home, use home_accident; for a flood that reaches the home, use storm_flood; for a car in a flooded road, use vehicle_flood; for a tsunami, use natural_disaster; for a passenger ship, use public_transport_accident. STOP Rule: rain, currents, waves and depth that change without warning, and a small child's urge to explore (cannot be controlled). Never use 'careless parents' or 'poor swimming' as the STOP Rule. A1 (heavy rain upstream makes a river rise suddenly), A2 (a current, a wave or a sudden deep place, or a kayak, board or small boat that turns over) and A3 (a small child gets to water out of an adult's sight) converge on B (someone is in the water and cannot get back to safety: starting threat) → C (the person cannot stay afloat, and no one reaches them in time) → D (the person drowns or is left with a lasting injury: final threat). The worst case is D; state '(via Gate D)'. Gate A2 stays empty: a life jacket works after someone is in the water, so it is written at B. Watching children, checking the weather by eye, swimming lessons, warning signs and staying out of closed areas depend on people and are not shields; fences with gates that close by themselves, life jackets, alerts that arrive by themselves and drowning detection are. Draw A1 for a river, a campsite or a riverside; A2 for swimming, the sea, boats or a public pool; A3 for a small child and a pool or pond; A1 and A2 if the worry names only a river or the sea.",
+   "structure": {
+    "stop_rule": "Rain, currents, waves and depth that change without warning, and a small child's urge to explore (cannot be controlled)",
+    "start_threat": "Someone is in the water and cannot get back to safety",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": "the person drowns or is left with a lasting injury"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Heavy rain far upstream",
+     "A2": "Currents, waves and depth that change without warning",
+     "A3": "A small child's urge to explore"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "only_for": {
+     "Drowning detection by cameras over or in the pool that alerts the lifeguards (e.g. Poseidon, Lynxight)": [
+      "A2",
+      "A3"
+     ],
+     "Life jacket that fits the body, with a strap between the legs for a child (Japan: products certified for rivers, with RAC certification or the CS mark)": [
+      "A1",
+      "A2"
+     ]
+    },
+    "if_happening_now": "Shout for help and call now (US 911, UK 999, Australia 000, Japan 119, or 118 at sea). Do not go into the water yourself. Throw something that floats, such as a ring, a cooler or a large plastic bottle, or reach out with a pole or a rope, and keep your eyes on the person. When they are out of the water and not breathing normally, start CPR and use an AED if there is one. If a river rises or turns muddy, leave the riverside at once and go to higher ground."
+   },
+   "key_shields": {
+    "Gate A1: heavy rain upstream makes a river rise suddenly, even under a clear sky": [
+     "[Detection][Both] Rain and flood alerts on the phone for a place upstream as well as for where you are (Japan: Yahoo! Bosai Sokuho, for the current place and up to three saved places): The phone warns of heavy rain upstream while the sky above the camp is still clear, so people can leave the riverside in time, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Water-level sensors upstream linked to flashing lights and a loudspeaker at the campsite or riverside: The lights and a voice warning start by themselves when the river rises upstream, so guests can leave before the water comes, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate A2: a current, a wave or a sudden deep place catches a person in or near the water, or a kayak, board or small boat turns over": [],
+    "Gate A3: a small child gets to a pool, a pond or other water out of an adult's sight": [
+     "[Deterrence][Both] Fence on all four sides of the pool or pond, at least four feet (about 1.2 m) high, with a gate that closes and latches by itself: A small child cannot get to the water alone, even when a gate is left open, which breaks the chain to Gate B."
+    ],
+    "Gate B: someone is in the water and cannot get back to safety (starting threat)": [
+     "[Defense][Both] Life jacket that fits the body, with a strap between the legs for a child (Japan: products certified for rivers, with RAC certification or the CS mark): It keeps the person's face above the water without any effort of their own, so they can breathe until help comes, which breaks the chain to Gate C.",
+     "[Detection][Organization] Drowning detection by cameras over or in the pool that alerts the lifeguards (e.g. Poseidon, Lynxight): The system finds a swimmer in trouble and tells the lifeguard where they are within seconds, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C: the person cannot stay afloat, and no one reaches them in time": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Life and personal accident insurance: A death or lasting injury benefit is paid, so the family is not left without money.",
+    "(via Gate D) [Recovery][Organization] Facility liability insurance and accident insurance for guests, pupils or participants: Treatment and compensation are paid if someone is hurt or dies during the activity."
+   ],
+   "last_checked": "2026-12-26 13:30"
   }
  }
 };

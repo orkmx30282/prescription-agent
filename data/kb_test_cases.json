@@ -4960,6 +4960,77 @@
      "A3"
     ]
    }
+  },
+  {
+   "id": "river-camp-child",
+   "audience": "individual",
+   "input": "We are going camping by a river with our children. I am afraid that rain upstream will make the river rise suddenly and that one of the children will be swept away.",
+   "expect": [
+    "water_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:川のそばのキャンプで子どもが流される",
+   "entries": {
+    "water_accident": [
+     "A1",
+     "A2?"
+    ]
+   }
+  },
+  {
+   "id": "pool-toddler",
+   "audience": "individual",
+   "input": "We have a swimming pool in our garden. I am afraid that our two-year-old will fall in while I am inside the house.",
+   "expect": [
+    "water_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:庭のプールに2歳の子どもが落ちる",
+   "entries": {
+    "water_accident": [
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "public-pool-swimmer",
+   "audience": "organization",
+   "input": "We run a public swimming pool. I worry that a swimmer will go under in the crowd and that our lifeguards will notice too late.",
+   "expect": [
+    "water_accident"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:公営プールで泳ぐ人が沈み、気づくのが遅れる",
+   "entries": {
+    "water_accident": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "fake-wallet-site",
+   "audience": "individual",
+   "input": "I keep cryptocurrency in a wallet on my phone. I am afraid that I will connect it to a fake site and that everything will be stolen.",
+   "expect": [
+    "crypto_asset_loss"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:自分のウォレットを偽サイトにつないで盗まれる",
+   "entries": {
+    "crypto_asset_loss": [
+     "A5"
+    ]
+   }
+  },
+  {
+   "id": "crypto-scam-email",
+   "audience": "individual",
+   "input": "A scam email may trick me into opening a fake site, and I could lose the crypto assets in my wallet.",
+   "expect": [
+    "crypto_asset_loss"
+   ],
+   "case_ja": "2026-12-26 Gemini との比較:詐欺メールから偽サイトへ誘われ、ウォレットの仮想通貨を失う",
+   "entries": {
+    "crypto_asset_loss": [
+     "A5"
+    ]
+   }
   }
  ]
 }
