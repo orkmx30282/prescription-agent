@@ -1848,6 +1848,7 @@
      "C2"
     ],
     "always_draw": [
+     "C1",
      "C2"
     ],
     "if_happening_now": "After strong or long shaking near the coast, or a tsunami warning, go to high ground or a tsunami evacuation building at once and stay there until the all-clear. Do not wait for a warning."
@@ -1868,7 +1869,8 @@
    },
    "worst_case_shields": [
     "(via Gate C2) [Recovery][Individual] Flood insurance that covers tsunami flooding (US: NFIP flood insurance; Japan: earthquake insurance attached to fire insurance; check private policies in other countries): Damage to the home and contents is paid for within the policy, which helps the household to rebuild. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; UK: local authority hardship support; Australia: Disaster Recovery Payment): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; UK: local authority hardship support; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate C1) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-19 17:00"
   },
@@ -1913,7 +1915,9 @@
      "C3"
     ],
     "always_draw": [
-     "C3"
+     "C1",
+     "C3",
+     "D1"
     ],
     "if_happening_now": "If damaging winds are here now, stay indoors in a small inner room, away from windows and outside walls, on the lowest floor that will not flood. Do not go out if it suddenly turns calm: the wind can come back from the other direction. Keep away from fallen power lines."
    },
@@ -1940,7 +1944,8 @@
     "(via Gate C3) [Recovery][Individual] Home insurance that covers wind and storm damage (check wind or named-storm deductibles in the US): Repairs and temporary housing are paid for within the policy.",
     "(via Gate C3) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment and state grants): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
     "(via Gate D1) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured by debris or collapse in the storm.",
-    "(via Gate C2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms."
+    "(via Gate C2) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is harmed by cold or carbon monoxide during the outage, within the policy's terms.",
+    "(via Gate D1) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-20"
   },
@@ -1974,7 +1979,10 @@
      "E"
     ],
     "always_draw": [
-     "C2"
+     "C1",
+     "C2",
+     "D1",
+     "E"
     ],
     "if_happening_now": "If floodwater is rising or an evacuation order has come, leave for a safe place while it is still safe to go. Do not walk or drive through floodwater. If you cannot leave safely, go to the highest floor, but not into a closed attic, and call for help (US 911, UK 999, Australia 000, Japan 119)."
    },
@@ -1999,7 +2007,8 @@
    },
    "worst_case_shields": [
     "(via Gate C2) [Recovery][Individual] Flood insurance (US: NFIP or private flood insurance, usually with a 30-day waiting period; UK: home insurance backed by Flood Re; Australia: home insurance with flood cover; Japan: fire insurance that includes flood cover, within its conditions): Damage to the home and contents is paid for. The NFIP cannot sell or renew policies while its authorization has lapsed, so buy early or consider private flood insurance.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate E) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-20"
   },
@@ -2066,7 +2075,8 @@
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Life insurance and income protection: The household is paid if someone dies or is left unable to work.",
     "(via Gate D2) [Recovery][Individual] Home insurance that covers landslides (Japan: fire insurance with water-damage cover pays for landslides caused by heavy rain, while those caused by earthquakes need earthquake insurance; UK: buildings insurance usually covers landslip; US: standard homeowners policies exclude earth movement, and NFIP flood insurance pays for mudflow but not for landslides): The cost of rebuilding or repairing the home is paid within the policy, as long as the policy covers the cause.",
-    "(via Gate D2) [Recovery][Individual] Public support for rebuilding after a declared disaster (Japan: the support system for rebuilding the lives of disaster victims; US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help the household rebuild or move; they are paid only when the disaster is declared or, in Japan, when the damage reaches set thresholds, and they rarely cover the full cost."
+    "(via Gate D2) [Recovery][Individual] Public support for rebuilding after a declared disaster (Japan: the support system for rebuilding the lives of disaster victims; US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help the household rebuild or move; they are paid only when the disaster is declared or, in Japan, when the damage reaches set thresholds, and they rarely cover the full cost.",
+    "(via Gate D1) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-16 23:00"
   },
@@ -2124,7 +2134,8 @@
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts where it can, and some companies give priority help, though power cannot always be restored at once; many US certificates only stop a shutoff for unpaid bills.",
     "(via Gate D2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake; Japan: earthquake insurance attached to fire insurance): Part of the repair cost is paid within the policy, and living costs only if the policy includes them.",
-    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate C) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-16 21:00"
   },
@@ -2156,7 +2167,11 @@
      "E"
     ],
     "always_draw": [
-     "C2"
+     "C",
+     "C2",
+     "D1",
+     "D2",
+     "E"
     ],
     "if_happening_now": "If you are trapped, cover your mouth, send a text or call for help (US 911, UK 999, Australia 000, Japan 119), and tap on a pipe or wall or use a whistle so that rescuers can find you. Shout only as a last resort. If you are out of a damaged building, move away from it and do not go back in."
    },
@@ -2179,7 +2194,8 @@
    },
    "worst_case_shields": [
     "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Japan: earthquake insurance attached to fire insurance): Part of the rebuilding cost is paid within the policy, and living costs only if the policy includes them.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate E) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-19 16:30"
   },
@@ -2210,6 +2226,7 @@
      "D2"
     ],
     "always_draw": [
+     "D1",
      "D2"
     ],
     "if_happening_now": "When the shaking stops, if you smell gas, use no flames or switches, get everyone out and call from outside. If a fire has started and is spreading, leave at once and call the fire service from a safe place (US 911, UK 999, Australia 000, Japan 119). Do not go back in."
@@ -2235,7 +2252,8 @@
    },
    "worst_case_shields": [
     "(via Gate D2) [Recovery][Individual] Home insurance covering fire following an earthquake (check your policy; Japan: fire insurance does not pay for it, so earthquake insurance is needed): Rebuilding costs are paid for within the policy (in Japan only part of them, because earthquake insurance is limited to 30 to 50 percent of the fire cover), and living costs where the policy includes them.",
-    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate D2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate D1) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-16 20:30"
   },
@@ -2322,7 +2340,9 @@
     "(via Gate C) [Recovery][Individual] Registration with the power company as a customer who depends on medical equipment (UK: the Priority Services Register; US: medical baseline or medical certificate programmes; Japan: ask the power company and the city about help for home ventilator users): The company warns of planned cuts where it can, and some companies give priority help, though power cannot always be restored at once; many US certificates only stop a shutoff for unpaid bills.",
     "(via Gate C2) [Recovery][Individual] Earthquake insurance (US: California Earthquake Authority or private policies; Australia: home insurance usually includes earthquake; Japan: earthquake insurance attached to fire insurance): Part of the rebuilding cost is paid within the policy, and living costs only if the policy includes them.",
     "(via Gate C2) [Recovery][Individual] Insurance that covers tsunami damage (US: NFIP flood insurance, because earthquake insurance does not cover tsunami; Japan: earthquake insurance attached to fire insurance): Rebuilding costs are paid for within the policy.",
-    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters."
+    "(via Gate C2) [Recovery][Individual] Public disaster assistance (US: FEMA Individual Assistance; Australia: Disaster Recovery Payment; Japan: support money for households whose homes were badly damaged, under the law on rebuilding the lives of disaster victims): Grants help with housing and urgent needs after a declared disaster. FEMA Individual Assistance is paid only when a federal disaster declaration includes it, and it has been refused for some recent disasters.",
+    "(via Gate C3) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too.",
+    "(via Gate C4) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-16 23:55"
   },
@@ -2595,7 +2615,10 @@
       "organization": "staff are stranded at work, at a station or in a car, with no way home"
      }
     },
-    "start_threat_organization": "Staff are stranded with no way home"
+    "start_threat_organization": "Staff are stranded with no way home",
+    "if_happening_now_by_entry": {
+     "A2": "If your car is stuck in snow now, switch off the engine as much as you can and keep warm with blankets and extra clothes. If snow covers the exhaust pipe, switch the engine off at once and get fresh air, and clear the snow around the exhaust before you run it again: a window opened a little is not enough. Report the blocked road (Japan: road emergency line #9910). If anyone has a headache, feels sick or dizzy, or is hard to wake, call an ambulance (US 911, UK 999, Australia 000, Japan 119)."
+    }
    },
    "key_shields": {
     "Gate A1: heavy rain, snow or a storm suspends the train or bus line the person relies on": [
@@ -4088,7 +4111,7 @@
      "A1",
      "A3"
     ],
-    "if_happening_now": "If someone has swallowed a battery, magnet, detergent or medicine, do not make them vomit; call now: US Poison Help 1-800-222-1222, Australia 13 11 26, UK 111, Japan 119. For a bad fall or someone found in the bath, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance).",
+    "if_happening_now": "If a child may have swallowed a button battery, take the child to an emergency hospital at once, even with no symptoms: it can badly burn the throat within about two hours. Do not make the child vomit, and give no food or drink unless a doctor or a poison center tells you to. For a swallowed battery, magnet, detergent or medicine, call now: US Poison Help 1-800-222-1222, Australia 13 11 26, UK 111, Japan 119. For a bad fall or someone found in the bath, call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for fire and ambulance).",
     "starting_point_words": {
      "A1": "the changing room and bathroom are cold and the bath is deep and hot",
      "A2": "a small child gets into the bathroom alone",
@@ -4138,8 +4161,9 @@
     "Gate D1: no one notices in time": [],
     "Gate D2: the person lies injured and cannot call for help": [],
     "Gate A6: a small child puts anything within reach in the mouth": [
-     "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263): A small child cannot easily get the battery out, which breaks the chain to Gate C4.",
-     "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child cannot open them, which breaks the chain to Gate C4."
+     "[Deterrence][Individual] Products whose button-battery compartment needs a screw or two actions to open (US: Reese's Law, 16 CFR 1263; Japan: toys with the ST mark): A small child cannot easily get the battery out, which breaks the chain to Gate C4.",
+     "[Deterrence][Individual] Child locks fitted on cabinets and drawers that hold batteries, tobacco, detergent and medicines: A small child cannot open them, which breaks the chain to Gate C4.",
+     "[Deterrence][Individual] Coin batteries with a bitter coating, sold in packs a child cannot easily open (US: Duracell 2032, 2025 and 2016; Japan: Panasonic CR2032E, CR2025E and CR2016E, sold since October 2025): A child cannot easily get a spare battery out of the pack, and the bitter taste makes a child less likely to swallow one that reaches the mouth, which breaks the chain to Gate C4."
     ],
     "Gate A7: an older person with dementia may take things that are not food for food": [
      "[Deterrence][Individual] Locks fitted on the cabinets and drawers that hold detergent, medicines, batteries and tobacco (magnetic or key locks): The person cannot open them, which breaks the chain to Gate C4.",
@@ -5559,7 +5583,8 @@
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
-    "(via Gate D) [Recovery][Both] Insurance that covers volcanic eruption (Japan: for homes and household goods only, earthquake insurance, which covers eruption, attached to fire insurance; organizations in Japan, and everyone in the US and elsewhere: check that the home or commercial policy covers volcanic eruption and ash): Repairs and, for organizations, lost income are paid within the policy."
+    "(via Gate D) [Recovery][Both] Insurance that covers volcanic eruption (Japan: for homes and household goods only, earthquake insurance, which covers eruption, attached to fire insurance; organizations in Japan, and everyone in the US and elsewhere: check that the home or commercial policy covers volcanic eruption and ash): Repairs and, for organizations, lost income are paid within the policy.",
+    "(via Gate C1) [Recovery][Individual] Public payments after a death or severe disability in a natural disaster (Japan: the municipality pays condolence grants and disability grants when the disaster meets set conditions): The family receives a grant after a death, and a person left with a severe disability receives one too."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -5698,7 +5723,8 @@
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
-    "(via Gate D) [Recovery][Both] Home or commercial property insurance with wildfire cover, and the insurer of last resort where private cover is refused (US: state FAIR Plans such as the California FAIR Plan; Australia: home and contents insurance): Rebuilding and, for organizations, lost income are paid within the policy."
+    "(via Gate D) [Recovery][Both] Home or commercial property insurance with wildfire cover, and the insurer of last resort where private cover is refused (US: state FAIR Plans such as the California FAIR Plan; Australia: home and contents insurance): Rebuilding and, for organizations, lost income are paid within the policy.",
+    "(via Gate D) [Recovery][Individual] Public support for rebuilding after a declared disaster (Japan: the support system for rebuilding the lives of disaster victims; US: FEMA Individual Assistance; Australia: Disaster Recovery Payment): Grants help the household rebuild or move; they are paid only when the disaster is declared or, in Japan, when the damage reaches set thresholds, and they rarely cover the full cost."
    ],
    "last_checked": "2026-12-16 23:55"
   },

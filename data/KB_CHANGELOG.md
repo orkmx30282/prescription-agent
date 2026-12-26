@@ -1913,6 +1913,15 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (fifth and sixth comparisons with a second AI: a car stuck in snow, a swallowed button battery, public payments after a disaster)
+
+- Why: eight worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. Each point below was checked against official pages by Claude. The author approved every change.
+- stranded_away_from_home: what to do now for a car stuck in snow (new, Gate A2): switch off the engine, clear the exhaust, who to call.
+- home_accident: what to do now starts with a swallowed button battery: go to an emergency hospital at once, even with no symptoms. Gate A6: coin batteries with a bitter coating in packs a child cannot easily open (new); the ST mark for toys in Japan (added to an existing shield).
+- natural_disaster, volcanic_eruption, storm_flood, storm_wind, landslide, mega_earthquake, earthquake_shaking, earthquake_collapse, earthquake_fire: public payments after a death or severe disability in a natural disaster (new, worst case). In five of them the map now always draws the route to loss of life (`always_draw`), so that this help is not lost.
+- wildfire: public support for rebuilding (new, worst case). natural_disaster: Japan added to public disaster assistance.
+- docs/HANDOVER.md: section 7, how to publish on GitHub and Netlify.
+
 ## 2026-12-26 (fourth comparison with a second AI: what to do now, and insurance moved to the worst case)
 
 - Approved by the author on 2026-12-26. A second AI (Gemini) wrote prescriptions from four worries alone; Claude (AI) compared them with the knowledge base and read the pages behind the items.
