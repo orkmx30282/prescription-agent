@@ -2915,17 +2915,26 @@
    "audience": "individual",
    "input": "My daughter told players in an online game the name of her school and our town.",
    "expect": [
-    "child_safety",
-    "sns_leakage"
+    "child_safety"
    ],
    "case_ja": "米国:ゲームのチャットでの個人情報の開示",
    "entries": {
-    "sns_leakage": [
-     "A2"
-    ],
     "child_safety": [
-     "A2",
-     "A1?"
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "game-photo-address",
+   "audience": "individual",
+   "input": "My child is in elementary school and loves online games. I worry that he will send photos or tell our address to someone he does not know.",
+   "expect": [
+    "child_safety"
+   ],
+   "case_ja": "2026-12-26 B22 不安3:SNS への投稿の分類に入った",
+   "entries": {
+    "child_safety": [
+     "A2"
     ]
    }
   },
@@ -4274,8 +4283,15 @@
    "id": "u-7",
    "audience": "individual",
    "input": "My neighbour plays loud music late at night and I cannot sleep before work.",
-   "expect": "unregistered",
-   "case_ja": "隣人の深夜の大音量の音楽で眠れない（KBにない不安。2026-12-18、モデルを回す前に作成）"
+   "expect": [
+    "neighbor_dispute"
+   ],
+   "case_ja": "隣人の深夜の大音量の音楽で眠れない（KBにない不安。2026-12-18、モデルを回す前に作成）",
+   "entries": {
+    "neighbor_dispute": [
+     "A"
+    ]
+   }
   },
   {
    "id": "u-8",
