@@ -789,9 +789,61 @@ export class App {
   }
 
   /**
-   * Copy the prescription on the page as plain text and say whether it worked.
+   * Write a prescription as HTML with its boxes and colors, for pasting into Word, Google Docs or
+   * an email. The styles are written on each element, because a pasted page has no style sheet,
+   * and the boxes are tables, which those programs keep. It holds the same words as asText.
    *
-   * :return: Whether the text reached the clipboard.
+   * :param map: The prescription map.
+   * :return: The HTML.
+   */
+  static asHtml(map) {
+    const esc = (text) => String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const p = (html, style = "") => `<p style="margin:0 0 6px;${style}">${html}</p>`;
+    const mark = (text) => `<em style="color:#92400e"> ${text}</em>`;
+    const item = (shield) => `<strong style="color:#1d4ed8">${esc(shield.type ? `[${App.label(shield.type)}${shield.inferred ? ", inferred" : ""}]` : "[Type not given]")}</strong> <strong>${esc(shield.name)}</strong>: ${esc(shield.summary)}`
+      + (shield.catalogue === true ? mark("(from the shield catalogue, added for this worry)") : "")
+      + (shield.new === true ? mark("(not in the shield catalogue: check it before you rely on it)") : "");
+    // Word hangs a list's bullets outside the box, so each shield is a paragraph with its own bullet.
+    const list = (items) => items.map((html) => p(`• ${html}`)).join("");
+    const box = (html, color, background) => `<td width="50%" valign="top" style="font-family:Arial,sans-serif;color:#1f2328;border:2px solid ${color};background:${background};padding:10px 12px">${html}</td>`;
+    const table = (cells) => `<table width="100%" cellspacing="6" style="width:100%;border-collapse:separate;border-spacing:6px"><tr>${cells.join("")}</tr></table>`;
+    const stoppedBy = App.shieldsByGate(map);
+    const parents = new Set(map.threats.flatMap((gate) => gate.next_threats || []));
+    const parts = ['<h2 style="margin:0 0 8px">Your prescription</h2>', ...App.facts(map).map(([label, value]) => p(`<strong>${esc(label)}:</strong> ${esc(value)}`))];
+    if (map.category === PrescriptionRules.UNREGISTERED) {
+      parts.push(p("<strong>AI-generated draft, not yet reviewed by a person:</strong> this worry is not in the knowledge base. Check the shields before you rely on them.", "color:#92400e"));
+    }
+    App.rows(map.threats).forEach((row, at) => {
+      if (at) {
+        parts.push(p(esc(App.arrow(row, map.threats).textContent), "text-align:center;color:#1d4ed8;font-weight:bold"));
+      }
+      const cells = row.map((gate) => {
+        const shields = stoppedBy.get(gate.id) || [];
+        const next = (gate.next_threats || []).length ? p(`If this happens, the chain moves on to ${esc(App.idList(gate.next_threats))}`, "color:#59636e;font-size:90%") : "";
+        return box(p(`<strong>${esc(gate.id)}${gate.is_final ? " (final threat)" : ""}</strong>`) + p(esc(gate.description))
+          + p(`<strong>${esc(App.gateNote(shields, parents.has(gate.id)))}</strong>`, "color:#59636e;font-size:90%") + list(shields.map(item)) + next,
+        gate.is_final ? "#991b1b" : "#1d4ed8", gate.is_final ? "#fef2f2" : "#ffffff");
+      });
+      // Two boxes side by side still fit a printed page.
+      for (let from = 0; from < cells.length; from += 2) {
+        parts.push(table(cells.slice(from, from + 2)));
+      }
+    });
+    parts.push('<h3 style="color:#991b1b;margin:12px 0 4px">\u{1F480} Worst cases</h3>');
+    const same = App.sameRecovery(map.worst_cases);
+    map.worst_cases.forEach((worst, index) => {
+      parts.push(table([box(p(esc(worst.description)) + list(same[index] ? [esc(same[index])] : (worst.shields || []).map(item)), "#fca5a5", "#fef2f2")]));
+    });
+    parts.push(p('Made with Prescriptions for Peace of Mind: <a href="https://prescriptions-peace-of-mind.netlify.app">https://prescriptions-peace-of-mind.netlify.app</a>'));
+    return `<div style="font-family:Arial,sans-serif;color:#1f2328">${parts.join("")}</div>`;
+  }
+
+  /**
+   * Copy the prescription on the page and say whether it worked. The clipboard holds it twice:
+   * with its boxes and colors for Word or an email, and as plain text for a chat or a text file.
+   * The program it is pasted into picks one.
+   *
+   * :return: Whether the prescription reached the clipboard.
    */
   async copyPrescription() {
     if (!this.prescription) {
@@ -799,7 +851,13 @@ export class App {
     }
     let copied = true;
     try {
-      await navigator.clipboard.writeText(App.asText(this.prescription));
+      const text = App.asText(this.prescription);
+      if (typeof ClipboardItem === "function" && navigator.clipboard.write) {
+        const as = (type, content) => ({ [type]: new Blob([content], { type }) });
+        await navigator.clipboard.write([new ClipboardItem({ ...as("text/html", App.asHtml(this.prescription)), ...as("text/plain", text) })]);
+      } else {
+        await navigator.clipboard.writeText(text);
+      }
     } catch {
       copied = false;
     }

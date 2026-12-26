@@ -1913,6 +1913,10 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (copy a prescription with its boxes and colors)
+
+- The page's "Copy as text" button is now "Copy the prescription". Pasted into Word, Google Docs or an email, the prescription keeps its boxes and colors; pasted into a chat or a text file, it is the same plain text as before. The knowledge base is not changed.
+
 ## 2026-12-26 (accidents at home: what to do now, for each starting point)
 
 - home_accident: "If it is happening now" is now written for each starting point (structure.if_happening_now_by_entry): the bath (A1, A2), a fall (A3), a child's fall from a window or balcony (A4, A5), swallowing by a child (A6) or an older person (A7), and a collapse alone (A8). Before, every start except A9 began with a child's button battery, and a prescription that drew A9 with another start lost that other start's advice.
