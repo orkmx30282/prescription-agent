@@ -1913,6 +1913,14 @@ Each entry says what changed, in which category, and why. The date of each check
   - Before: ... when it drifts out of its lane, so a moment of fatigue or inattention does not become a crash ...
   - After: ... when it drifts out of its lane, so a moment of fatigue or inattention is less likely to end in a crash ...
 
+## 2026-12-26 (tenth comparison with a second AI: falls from a height, tampered shop websites, a crisis abroad)
+
+- Why: four worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
+- workplace_injury: what to do now for someone who has fallen from a height (added); safety nets under work at height (new, Gate B, only for Gate A1).
+- traffic_accident: HELPNET in Japan (added to an existing shield).
+- website_compromise: tamper protection that puts changed files back by itself (new, Gate A1); a payment page hosted by the payment company (new, Gate B).
+- overseas_crisis: what to do now, with the telephone numbers of four foreign ministries (new).
+
 ## 2026-12-26 (eighth and ninth comparisons with a second AI: what to do now for four worries, and examples for Japan)
 
 - Why: eight worries written by Claude were given to a second AI, and its prescriptions were compared with the knowledge base. The author approved every change.
