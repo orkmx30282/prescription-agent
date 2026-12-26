@@ -591,7 +591,7 @@ export class App {
     const arrow = document.createElement("div");
     arrow.className = "map-arrow";
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = `▼ If ${App.idList(above)} ${above.length > 1 ? "happen" : "happens"}, the chain moves on to ${App.idList(below)}`;
+    arrow.textContent = `▼ If ${App.idList(above)} is breached, the chain moves on to ${App.idList(below)}`;
     return arrow;
   }
 

@@ -455,9 +455,9 @@ class AgentifiedSiteTest {
     assert.deepEqual(drawn.filter((child) => child.className === "map-row").map((row) => row.children.length), [2, 1, 1, 2, 1]);
     // An arrow between each pair of rows.
     assert.deepEqual(drawn.map((child) => child.className), ["map-row", "map-arrow", "map-row", "map-arrow", "map-row", "map-arrow", "map-row", "map-arrow", "map-row"]);
-    assert.equal(drawn[1].textContent, "▼ If Gate A1 / A2 happen, the chain moves on to Gate B");
-    assert.equal(drawn[5].textContent, "▼ If Gate C happens, the chain moves on to Gate D1 / D2");
-    assert.equal(drawn[7].textContent, "▼ If Gate D1 / D2 happen, the chain moves on to Gate E");
+    assert.equal(drawn[1].textContent, "▼ If Gate A1 / A2 is breached, the chain moves on to Gate B");
+    assert.equal(drawn[5].textContent, "▼ If Gate C is breached, the chain moves on to Gate D1 / D2");
+    assert.equal(drawn[7].textContent, "▼ If Gate D1 / D2 is breached, the chain moves on to Gate E");
     const firstCard = drawn[0].children[0];
     assert.equal(firstCard.children.at(-1).textContent, "If this happens, the chain moves on to Gate B");
     assert.match(firstCard.children[2].textContent, /straight from the root cause/);
