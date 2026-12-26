@@ -3445,3 +3445,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - it_vendor_risk: short-lived credentials shown only on routes A3 and A4; vendor contracts moved from Gate C to the worst case after D1 (they recover only part of the cost); new final D3 (stolen customer data misused) with the key-encryption shield and breach-cost cyber insurance.
 - Tests: child-online-1, overseas-unrest-1, mule-account-1, bullying-ignore-1, bec-lookalike-1, vendor-leak-1.
 - bec_fraud (decided by the author): removing metadata and removing executives' details from data brokers are taken out (they leave less material, but the gate's threat can still happen); Gate B2 split into B2 (an email that spoofs the company's own domain reaches staff), where DMARC p=reject is written, and B3 (an email from a look-alike domain reaches staff), where AI email security is written; Gate C reworded as the payment or bank-detail request.
+
+## 2026-12-26 (cold, wrong-patient drugs, well water, false posts)
+- Found by comparing four prescriptions made by another AI (Gemini) from the worry text alone.
+- What to do if it is happening now: added for extreme_weather A2 (cold), care_safety A1 (wrong drug or wrong patient), environmental_pollution A1 and A3 (water that may be contaminated) and online_defamation (individual and organization).
+- care_safety A1: the advice to change the tubing follows NHS England's 2017 alert on drugs left in IV lines (NHS/PSA/D/2017/006), which is about anaesthetic and sedative drugs.
+- New shields: extreme_weather A2 heating that switches on by itself, with insulation; environmental_pollution A1 switching from a private well to the public supply, and public dispute settlement as a worst-case shield; online_defamation A1 Google Alerts for your own name.
+- Examples added: SATO's RFID wristband (care_safety), Nichicon's ESS-U4X home battery (extreme_weather).
