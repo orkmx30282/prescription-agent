@@ -3484,3 +3484,9 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - digital_legacy: My Number linked to bank accounts and a proxy named in advance; services that search for accounts and policies; a will kept by a public office is now written against Gate C2; the Google and Apple tools also against Gate C2; what to do if it is happening now.
 - Found by comparing four worries with prescriptions and reviews made by another AI (Gemini).
 - Tests: 7-1, 7-2, 6-4, 11-1, 11-3, 11-4, takata, toy-parts, 8-2d, scam-compound, side-job-fee, legacy-own, legacy-parent.
+
+## 2026-12-27 (two starting points in clearer words)
+- product_recall A1 now names a part (such as a battery, an airbag or a camera): a worry about a camera defect in a car was drawn as a software defect only.
+- fake_job_scam A1 now says that the ads draw the person to apply: a worry of someone who applied for a side job also drew the unsolicited messages (A2).
+- Found by the real-model test of 11:28 (14 of 16).
+- Tests: 11-4, side-job-fee, and the other cases of the two categories.
