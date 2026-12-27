@@ -3460,3 +3460,9 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Compensation after an accident is split by railway, airline and ship (public_transport_accident), so a trip by boat no longer shows the Montreal Convention.
 - Workers' compensation for commuting accidents is shown only for trains (public_transport_accident A1), not for a trip by ship or plane.
 - Corrected: early warning scores with a rapid response team are marked as a hospital measure; floors that absorb the shock of a fall are added to low beds and handrails.
+
+## 2026-12-27 (cold water after a ship accident, and other gaps found by Gemini's reviews)
+- public_transport_accident: for ships (A3) only, new gates C3 (people end up in cold water, and no one knows where they are) and D2 (people lose their lives in the water before rescue comes). The life raft, the beacon and the personal locator beacon are written against them; the raft and the beacon are now two shields. The note is changed.
+- comms_outage: life and medical insurance added as a worst-case shield (Gate C1).
+- fake_demand_notice: an app that also checks the numbers a person calls; the notice (本人申告) at Japan's credit bureaus added to the credit freeze.
+- Tests: 2-3, 2-4, 2-5, fukuchiyama, kazu-boat, us-alaska-door.

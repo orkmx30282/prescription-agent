@@ -5436,6 +5436,7 @@ export const KB = {
     "Gate C2: work, payments and sales that depend on the connection stop": []
    },
    "worst_case_shields": [
+    "(via Gate C1) [Recovery][Individual] Life insurance and medical insurance: A benefit is paid after a death or a serious illness, so the family is not left without money.",
     "(via Gate D) [Recovery][Organization] Business interruption cover that includes loss of telecommunications (an extension to property or cyber insurance where available): Lost income during a long outage is paid within the policy."
    ],
    "last_checked": "2026-12-13 15:30"
@@ -5677,20 +5678,22 @@ export const KB = {
     "A2: aircraft: collision risk, terrain, weather or a technical fault → B",
     "A3: ships and ferries: collision, grounding, bad weather or overloading → B"
    ],
-   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
+   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); for ships (A3) only, also B → C3 (people end up in cold water, and no one knows where they are) → D2 (people lose their lives in the water before rescue comes: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1, D and, for ships, D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D; B → C3 → D2",
     "gates_without_shields": {
      "C1": "passengers or others are killed or injured",
      "D": {
       "organization": "the operator cannot recover: business bankruptcy or closure"
-     }
+     },
+     "D2": "people lose their lives in the water before rescue comes"
     },
     "final_gates": [
      "C1",
-     "D"
+     "D",
+     "D2"
     ],
     "words_by_audience": {
      "C2": {
@@ -5707,9 +5710,6 @@ export const KB = {
      "A3": "Put on a life jacket and follow the crew. Call for help and say when, where and what happened (US 911, UK 999, Australia 000, Japan 118 at sea). Put on warm clothes. Stay on the ship as long as it is safe, and if you have to leave it, get into a life raft without going into the water if you can. If you are in the water, get as much of your body out of it as you can, hold on to something that floats, keep still with your legs together and your arms folded, and stay close to the others. Swim only to reach a raft, the shore, something that floats or another person nearby."
     },
     "only_for": {
-     "Life rafts made to be boarded with less risk of falling into the water, and a beacon that floats free and sends the ship's position by itself (Japan: being required on small passenger ships since the Shiretoko accident; life rafts where the water gets cold)": [
-      "A3"
-     ],
      "Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones)": [
       "A3"
      ],
@@ -5723,6 +5723,17 @@ export const KB = {
       "A2"
      ],
      "Compensation from the ship's operator, backed by its passenger liability insurance (Japan: at least 100 million yen per passenger for licensed operators and 50 million yen for the others, in contracts since October 2024; EU: Regulation 392/2009)": [
+      "A3"
+     ],
+     "Life rafts made to be boarded with less risk of falling into the water (Japan: being required since April 2025 on small passenger ships that sail where the water gets cold)": [
+      "A3"
+     ]
+    },
+    "gates_only_for": {
+     "C3": [
+      "A3"
+     ],
+     "D2": [
       "A3"
      ]
     }
@@ -5741,10 +5752,13 @@ export const KB = {
      "[Detection][Organization] AIS, radar with collision alarms and electronic chart systems (ECDIS) with grounding alarms on ships: Other vessels and shallow water are shown with alarms in time to steer clear, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [
-     "[Defense][Organization] Life rafts made to be boarded with less risk of falling into the water, and a beacon that floats free and sends the ship's position by itself (Japan: being required on small passenger ships since the Shiretoko accident; life rafts where the water gets cold): Passengers can wait for rescue out of the cold water, and the rescuers know where the ship is, which breaks the chain to Gate C1.",
-     "[Recovery][Individual] Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones): Your position reaches the rescue services even where there is no mobile signal, so help can come in time, which breaks the chain to Gate C1."
+     "[Defense][Organization] Life rafts made to be boarded with less risk of falling into the water (Japan: being required since April 2025 on small passenger ships that sail where the water gets cold): Passengers can wait for rescue on the raft, not in the cold water, which breaks the chain to Gate C3."
     ],
-    "Gate C2: the operator is held liable and services stop": []
+    "Gate C2: the operator is held liable and services stop": [],
+    "Gate C3: people end up in cold water, and no one knows where they are": [
+     "[Detection][Organization] Beacon that floats free and sends the ship's position by itself (EPIRB; Japan: this or an AIS transmitter is being required on small passenger ships since April 2024): The rescuers know where to go even if no one on board can call, so help can come in time, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
+     "[Recovery][Individual] Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones): Your position reaches the rescue services even where there is no mobile signal, so help can come in time, which breaks the chain to Gate D2."
+    ]
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
@@ -5753,7 +5767,10 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Compensation from the airline (the Montreal Convention's carrier liability): Passengers and families can claim treatment costs and compensation.",
     "(via Gate C1) [Recovery][Individual] Compensation from the ship's operator, backed by its passenger liability insurance (Japan: at least 100 million yen per passenger for licensed operators and 50 million yen for the others, in contracts since October 2024; EU: Regulation 392/2009): Passengers and families can claim treatment costs and compensation.",
     "(via Gate C1) [Recovery][Individual] Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work): Treatment and part of the lost wages are paid, and the family receives benefits after a death.",
-    "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident."
+    "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident.",
+    "(via Gate D2) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
+    "(via Gate D2) [Recovery][Individual] Travel accident insurance: Treatment costs, and a benefit after a death or a lasting injury, are paid within the policy.",
+    "(via Gate D2) [Recovery][Individual] Compensation from the ship's operator, backed by its passenger liability insurance (Japan: at least 100 million yen per passenger for licensed operators and 50 million yen for the others, in contracts since October 2024; EU: Regulation 392/2009): Passengers and families can claim treatment costs and compensation."
    ],
    "last_checked": "2026-12-16 23:30"
   },
@@ -7457,7 +7474,8 @@ export const KB = {
    "key_shields": {
     "Gate A1: a call, voicemail or letter from a 'debt collector', 'process server' or 'law office' says the person owes money and will be sued or arrested unless they pay now": [
      "[Deterrence][Individual] Carrier and phone call filtering that sends robocalls and unknown callers to voicemail or blocks them (US: T-Mobile Scam Shield, Verizon Call Filter, AT&T ActiveArmor; iPhone: Screen Unknown Callers set to Ask Reason for Calling or Silence; Android: Call Screen): The scripted calls and voicemails are less likely to reach the person live, which breaks the chain to Gate B. Limit: letters, emails and texts still arrive.",
-     "[Detection][Individual] In-call scam detection on the phone (Google Scam Detection: on-device AI listens for scam patterns during a call and warns with sound, vibration and a screen message; Pixel 6 or later in the US, and Pixel 9 or later except the 9a and 10a in 12 other countries including Japan, Galaxy S26 in the US): a scam call that got past call filtering is flagged while it is still going on, which breaks the chain to Gate B. Limit: only on these phones, on Pixel phones call detection is off until turned on once, and it can miss a scam that does not follow known patterns. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] In-call scam detection on the phone (Google Scam Detection: on-device AI listens for scam patterns during a call and warns with sound, vibration and a screen message; Pixel 6 or later in the US, and Pixel 9 or later except the 9a and 10a in 12 other countries including Japan, Galaxy S26 in the US): a scam call that got past call filtering is flagged while it is still going on, which breaks the chain to Gate B. Limit: only on these phones, on Pixel phones call detection is off until turned on once, and it can miss a scam that does not follow known patterns. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Individual] Phone app that checks the numbers you call as well as the calls you get (Japan: e.g. the free app 詐欺対策 by NTTタウンページ, which uses the numbers the police know from scams): If the person calls a known scam number written on a letter, the app blocks the call or warns them, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: an official-looking letter or email demands a fee or tax (a business registration or annual report fee, property tax, a trademark renewal, a beneficial ownership filing)": [],
     "Gate A3: a website made to look official charges a fee for a government form or application that is free or cheaper on the official site (passports, travel authorisations, vehicle records)": [
@@ -7466,7 +7484,7 @@ export const KB = {
     "Gate B: the person or organization believes it owes money and is pressed to pay or to confirm personal details (starting threat)": [
      "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: A large 'fee' cannot be paid in a hurry, which breaks the chain to Gate C1.",
      "[Deterrence][Individual] Low daily limit on ATM withdrawals and transfers (Japan: e.g. Sumitomo Mitsui Banking Corporation, where the limit can be lowered to 0 yen and cannot be raised at an ATM): Someone who hurries to an ATM cannot pay a large sum there, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, which breaks the chain to Gate D2.",
+     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Accounts-payable controls that pay only approved vendors and agencies, matched to a purchase order or a known filing (a vendor master list and three-way matching in the accounting system): A demand from an unknown 'agency' or registry is not paid, which breaks the chain to Gate C1."
     ],
     "Gate C1: the money is paid": [
