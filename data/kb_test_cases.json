@@ -5476,6 +5476,34 @@
      "A2"
     ]
    }
+  },
+  {
+   "id": "toy-parts",
+   "audience": "organization",
+   "input": "We make toys for children. After selling them we found that a part comes off easily. We are afraid a small child will swallow it and choke.",
+   "expect": [
+    "product_recall"
+   ],
+   "case_ja": "おもちゃの部品の誤飲(B26 の不安)",
+   "entries": {
+    "product_recall": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "side-job-fee",
+   "audience": "individual",
+   "input": "I applied for a side job I can do from home. Before I start, they tell me to transfer a registration fee and pay for learning materials, and to send a photo of my driver's license. I worry they will take my money and my personal information.",
+   "expect": [
+    "fake_job_scam"
+   ],
+   "case_ja": "副業の登録料と免許証の写真(B26 の不安)",
+   "entries": {
+    "fake_job_scam": [
+     "A1"
+    ]
+   }
   }
  ]
 }

@@ -365,7 +365,8 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] UK APP fraud reimbursement (Payment Systems Regulator, up to £85,000 per claim): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and the Australian Financial Complaints Authority (AFCA): Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] US Regulation E protection for unauthorized transfers: Transfers you did not authorize (for example made with stolen credentials) must be refunded when reported in time, apart from a small amount the holder may have to bear.",
-    "(via Gate E) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
+    "(via Gate E) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
+    "(via Gate E) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Where money was confiscated from the offenders in the case, victims can apply, free of charge, for a share of it."
    ],
    "last_checked": "2026-12-16 23:55"
   },
@@ -438,7 +439,8 @@ export const KB = {
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Card charges that qualify, and transfers that someone else made without permission, can be disputed and refunded. A transfer the person sent, even when tricked, is often not covered.",
-    "[Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
+    "[Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
+    "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Where money was confiscated from the offenders in the case, victims can apply, free of charge, for a share of it."
    ],
    "last_checked": "2026-12-19 16:30",
    "structure": {
@@ -859,7 +861,8 @@ export const KB = {
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): UK banks must refund victims of authorized push payment scams, including romance scams paid by bank transfer, unless the victim took part in the fraud or was grossly negligent.",
     "[Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
     "[Recovery][Individual] Legal advice through a lawyer or legal aid: Civil claims against identifiable recipients are pursued where possible.",
-    "[Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
+    "[Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
+    "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Where money was confiscated from the offenders in the case, victims can apply, free of charge, for a share of it."
    ],
    "last_checked": "2026-12-16 23:55",
    "structure": {
@@ -915,13 +918,13 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim; payments into crypto accounts in your own name are not covered): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] Theft loss deduction on the federal income tax return for investment scams (US: Internal Revenue Code section 165; IRS Chief Counsel Advice 202511015, March 2025): Part of the loss can come back as lower tax when the money was sent to make a profit. Limit: conditions apply, including proof of theft under state law and no reasonable prospect of getting the money back, so a tax professional should confirm it.",
-    "(via Gate E) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
+    "(via Gate E) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
     "(via Gate E) [Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible.",
     "(via Gate E) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
     "(via Gate D2) [Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim; payments into crypto accounts in your own name are not covered): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "(via Gate D2) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate D2) [Recovery][Individual] Theft loss deduction on the federal income tax return for investment scams (US: Internal Revenue Code section 165; IRS Chief Counsel Advice 202511015, March 2025): Part of the loss can come back as lower tax when the money was sent to make a profit. Limit: conditions apply, including proof of theft under state law and no reasonable prospect of getting the money back, so a tax professional should confirm it.",
-    "(via Gate D2) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
+    "(via Gate D2) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Victims can apply, free of charge, for a share of the money the government has seized from the scam. Limit: it exists only where assets were forfeited in that case, and payment is not guaranteed.",
     "(via Gate D2) [Recovery][Individual] Legal advice through a lawyer or legal aid: Claims against identifiable parties are pursued where possible.",
     "(via Gate D2) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
    ],
@@ -1641,7 +1644,9 @@ export const KB = {
    },
    "worst_case_shields": [
     "[Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): Bank transfers to rogue traders made because of a scam can be reimbursed.",
-    "[Recovery][Individual] Card chargebacks and consumer-law remedies (UK: a refund claim under consumer law; US: a complaint to the state consumer protection office; Australia: a chargeback asked for through the bank): Money paid can be claimed back, though a refund is not guaranteed."
+    "[Recovery][Individual] Card chargebacks and consumer-law remedies (UK: a refund claim under consumer law; US: a complaint to the state consumer protection office; Australia: a chargeback asked for through the bank): Money paid can be claimed back, though a refund is not guaranteed.",
+    "[Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
+    "[Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Where money was confiscated from the offenders in the case, victims can apply, free of charge, for a share of it."
    ],
    "last_checked": "2026-12-20",
    "structure": {
@@ -3289,7 +3294,8 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] UK APP fraud reimbursement (up to £85,000 per claim): UK banks must refund victims of authorized push payment scams, except where the victim was grossly negligent or took part in the fraud.",
     "(via Gate E) [Recovery][Individual] Australia's Scams Prevention Framework and AFCA: Complain to the bank, telco or platform first, then to AFCA; most of the framework's obligations start on 1 July 2027, so redress before then depends on each firm's existing obligations.",
     "(via Gate E) [Recovery][Individual] Card dispute rights and transfer protection (US: Fair Credit Billing Act and Regulation E): Card charges that qualify, and transfers that someone else made without permission, can be disputed and refunded. A transfer the person sent, even when tricked, is often not covered.",
-    "(via Gate E) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
+    "(via Gate E) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
+    "(via Gate E) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Where money was confiscated from the offenders in the case, victims can apply, free of charge, for a share of it."
    ],
    "last_checked": "2026-12-19 17:30"
   },
@@ -4970,13 +4976,13 @@ export const KB = {
     "A1: an infectious disease spreading in the community (influenza, a new infection, norovirus passed from person to person) is brought in by staff, residents or visitors → B (an outbreak among staff, residents or customers: starting threat)",
     "A2: food poisoning: food touched by a worker who carries norovirus, contaminated ingredients or water, or bacteria that grow in food held at the wrong temperature (including natural toxins in fish, plants and mushrooms) → B"
    ],
-   "note": "Multi type. [Subject] An organization: a restaurant, school or company kitchen, food maker, hotel, care home, hospital ward, factory or office, as an organization managing hygiene and business continuity. A person's own illness, symptoms or treatment are medical and are not covered (suggest a doctor or pharmacist). STOP Rule: germs and toxins carried in by people, food and water (cannot be controlled). Never use 'poor hygiene awareness' as the STOP Rule. A1 and A2 converge on B (an outbreak among staff, residents or customers: starting threat). B → C1 (people fall seriously ill, and vulnerable residents or patients may die: final threat); B → C2 (operations stop: staff are absent, or a food business is ordered to suspend) → D (customers and trust are lost and the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hand-washing reminders, masks, temperature checks at the door and training depend on people and are not shields; ventilation, temperature-controlled storage with alarms, touch-free fittings and systems that let work go on are. Reporting to the health authority is not a shield.",
+   "note": "Multi type. [Subject] An organization: a restaurant, school or company kitchen, food maker, hotel, care home, hospital ward, factory or office, as an organization managing hygiene and business continuity. A person's own illness, symptoms or treatment are medical and are not covered (suggest a doctor or pharmacist). STOP Rule: germs and toxins carried in by people, food and water (cannot be controlled). Never use 'poor hygiene awareness' as the STOP Rule. A1 and A2 converge on B (an outbreak among staff, residents or customers: starting threat). B → C1 (people fall seriously ill, and some may die: final threat); B → C2 (operations stop: staff are absent, or a food business is ordered to suspend) → D (customers and trust are lost and the organization cannot recover: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Hand-washing reminders, masks, temperature checks at the door and training depend on people and are not shields; ventilation, temperature-controlled storage with alarms, touch-free fittings and systems that let work go on are. Reporting to the health authority is not a shield.",
    "structure": {
     "stop_rule": "Germs and toxins carried in by people, food and water (cannot be controlled)",
     "start_threat": "An outbreak among staff, residents or customers",
     "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D",
     "gates_without_shields": {
-     "C1": "people fall seriously ill, and vulnerable residents or patients may die",
+     "C1": "people fall seriously ill, and some may die",
      "D": {
       "organization": "customers and trust are lost and the organization cannot recover: closure"
      }
@@ -4990,22 +4996,29 @@ export const KB = {
      "A2": "Germs and toxins carried in by food and water"
     },
     "only_for": {
-     "Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency": [
-      "A1"
-     ],
      "Product liability and facility liability insurance covering food poisoning (Japan: product liability insurance and food business liability cover; US and UK: general and product liability insurance)": [
       "A2"
+     ],
+     "Remote-work systems for office work (cloud tools, VPN, laptops issued in advance)": [
+      "A1"
+     ],
+     "Cover arranged in advance with a staffing agency, for work that has to be done on site": [
+      "A1"
+     ],
+     "Agreement made in advance with a partner plant or a fellow company to make goods for each other in an emergency (Japan: the Small and Medium Enterprise Agency certifies joint business continuity plans)": [
+      "A1"
      ]
     },
     "if_happening_now_by_entry": {
+     "A1": "Send home anyone who is vomiting, has diarrhea or has a fever. If someone is seriously ill, call an ambulance (US 911, UK 999, Australia 000, Japan 119). Keep people who work with food at home for at least 48 hours after the vomiting and diarrhea stop; the virus can stay in the body for a week or longer, so give them other work for a while after that. Where someone has vomited, keep others away, open the windows, wipe it up gently before it dries, with gloves and a mask, and then disinfect with a chlorine bleach solution. If several people fall ill at about the same time, tell the local health authority (Japan: the public health center) and follow its instructions. If a sick worker may have touched food, do not ship it until the health authority has been asked.",
      "A2": "If a customer is seriously ill, call an ambulance (US 911, UK 999, Australia 000, Japan 119). If you hear that customers who ate your food are ill, tell the local health authority at once (Japan: the public health center) and follow its instructions. Stop serving the food that may be the cause, keep the leftovers and the purchase and temperature records, and do not disinfect the kitchen before the health authority has taken its samples."
     }
    },
    "key_shields": {
     "Gate A1: an infectious disease spreading in the community (influenza, a new infection, norovirus passed from person to person) is brought in by staff, residents or visitors": [
-     "[Deterrence][Organization] Mechanical ventilation sized for the room, with CO2 monitors and HEPA air cleaners in shared rooms: Airborne germs are diluted and removed, so one infected person is less likely to infect many, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Mechanical ventilation sized for the room and running all the time, or turned up by CO2 sensors by itself, with HEPA air cleaners in shared rooms: Airborne germs are diluted and removed, so one infected person is less likely to infect many, which breaks the chain to Gate B. Limit: helps with airborne infections only.",
      "[Deterrence][Organization] Touch-free fittings (automatic doors, sensor taps and soap dispensers, foot-operated bins) in toilets, kitchens and entrances: Hands do not pick up germs from shared surfaces, which breaks the chain to Gate B.",
-     "[Defense][Organization] CO2 monitors that show when ventilation is too low, with HEPA air cleaners in shared rooms (US CDC and German DGUV workplace guidance): stale air is noticed and filtered, so the risk of infection is lower, which breaks the chain to Gate B. Limit: helps with airborne infections only."
+     "[Deterrence][Organization] Automatic door that opens only after hands are washed, dried and disinfected, at the entrance to the work area and at the toilets (Japan: e.g. Nabco's hygiene system for food plants): No one can go in with unwashed hands, even in a hurry, so less norovirus is carried in, which breaks the chain to Gate B."
     ],
     "Gate A2: food poisoning: food touched by a worker who carries norovirus, contaminated ingredients or water, or bacteria that grow in food held at the wrong temperature (including natural toxins in fish, plants and mushrooms)": [
      "[Detection][Organization] Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones (part of a HACCP-based system): Food that drifts out of the safe temperature is flagged at once, before bacteria multiply, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
@@ -5016,7 +5029,9 @@ export const KB = {
      "[Detection][Organization] Contract for regular stool tests of food workers that include norovirus (Japan: the health ministry's manual for large kitchens calls for a stool test at least once a month, and asks kitchens to try to include norovirus from October to March): A worker who carries the virus without symptoms can be found and kept away from food, which breaks the chain to Gate B. The final decision and action rest with whoever receives the result."
     ],
     "Gate B: an outbreak among staff, residents or customers (starting threat)": [
-     "[Defense][Organization] Remote-work systems (cloud tools, VPN, laptops issued in advance) and cross-trained cover arranged with a staffing agency: Work goes on while sick staff stay home, which breaks the chain to Gate C2."
+     "[Defense][Organization] Remote-work systems for office work (cloud tools, VPN, laptops issued in advance): Office work goes on while staff stay home, which breaks the chain to Gate C2.",
+     "[Defense][Organization] Cover arranged in advance with a staffing agency, for work that has to be done on site: People arranged in advance take the places of sick staff, so the line or the shift can keep running, which breaks the chain to Gate C2.",
+     "[Defense][Organization] Agreement made in advance with a partner plant or a fellow company to make goods for each other in an emergency (Japan: the Small and Medium Enterprise Agency certifies joint business continuity plans): Production goes on elsewhere while too few staff can work, which breaks the chain to Gate C2."
     ],
     "Gate C2: operations stop: staff are absent, or a food business is ordered to suspend": []
    },
@@ -5307,7 +5322,12 @@ export const KB = {
     "default_starts": [
      "A1",
      "A2"
-    ]
+    ],
+    "if_happening_now_by_entry": {
+     "A1": "Pay nothing more, do not borrow money to pay, and do not send a photo of your ID, even if you have already said yes. If you have already paid, call your bank or card issuer at once and ask it to stop the payment, then the police (Japan: #9110). Do not pay again to get the money back. If you have already sent your ID, have the credit bureaus protect your name now (US: a credit freeze, and the steps at IdentityTheft.gov; UK: protective registration with Cifas; Japan: a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center). Keep the ad and the messages. In Japan, call the consumer hotline 188, which can also tell you if the contract can be cancelled.",
+     "A2": "Pay nothing more, do not borrow money to pay, and do not send a photo of your ID, even if you have already said yes. If you have already paid, call your bank or card issuer at once and ask it to stop the payment, then the police (Japan: #9110). Do not pay again to get the money back. If you have already sent your ID, have the credit bureaus protect your name now (US: a credit freeze, and the steps at IdentityTheft.gov; UK: protective registration with Cifas; Japan: a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center). Keep the ad and the messages. In Japan, call the consumer hotline 188, which can also tell you if the contract can be cancelled.",
+     "A3": "If the person has not left yet, do not go. If the person is already abroad and is being held, threatened or forced to work, contact their country's embassy or consulate there and the police at home at once (Japan: the Ministry of Foreign Affairs, 03-3580-3311, and the police at #9110). Give them the last known place, the flight and the messages."
+    }
    },
    "key_shields": {
     "Gate A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews)": [
@@ -5316,9 +5336,10 @@ export const KB = {
     ],
     "Gate B: the person signs up and is asked to pay or to hand over ID and bank details (starting threat)": [
      "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking crypto and gift-card purchases on your cards: A large fee or deposit cannot be paid in a hurry, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion; UK: protective registration with Cifas): In the US it is much harder to open loans and credit in your name with your ID, and in the UK Cifas members usually run extra identity checks first, which breaks the chain to Gate D2."
+     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in your name with your ID, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2."
     ],
     "Gate C1: the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more": [
+     "[Defense][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): further 'fees' cannot be paid online from the savings, which breaks the chain to Gate D1.",
      "[Recovery][Individual] Cooling-off and cancellation rights (Japan: under the Act on Specified Commercial Transactions, contracts sold with the promise of work can be cancelled within 20 days of receiving the contract document, with a full refund; UK and EU: a 14-day right to cancel most online and distance contracts; US: the FTC Cooling-Off Rule for sales made at home or away from the seller's place of business): The contract can be cancelled and the money paid back, under each rule's conditions, which breaks the chain to Gate D1."
     ],
     "Gate C2: the person's ID and bank details are handed over": [],
@@ -5331,6 +5352,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Card dispute rights and chargebacks (US: Fair Credit Billing Act; UK: Section 75 and chargeback; Japan: requests to the card issuer to put instalment or revolving payments on hold under the Installment Sales Act): Card payments to the scammer can be disputed, and refunded or put on hold.",
+    "(via Gate D1) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
+    "(via Gate D1) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Where money was confiscated from the offenders in the case, victims can apply, free of charge, for a share of it.",
     "(via Gate D2) [Recovery][Individual] Identity theft insurance and restoration services (often included with home insurance or a credit monitoring plan): The cost of closing fraudulent accounts and restoring your identity is paid.",
     "(via Gate D3) [Recovery][Both] Registration of trips abroad with the foreign ministry (Japan: Tabireg or the overseas residency registration; US: the Smart Traveler Enrollment Program): Embassies know the person is in the country and can try to reach them and, depending on the country and the situation, help them, though help is not guaranteed."
    ],
@@ -6070,8 +6093,8 @@ export const KB = {
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
-    "A1: a defect in design, manufacturing or materials gets past checks into products on the market → B (a defective product is in use: starting threat)",
-    "A2: a defect in software, such as an automated-driving or other control system, reaches products when they ship or through an update → B (a defective product is in use: starting threat)"
+    "A1: a defect arises in design, manufacturing or materials → B (a defective product is in use: starting threat)",
+    "A2: a defect arises in software, such as an automated-driving or other control system → B (a defective product is in use: starting threat)"
    ],
    "note": "Single type. [Subject] An individual or household using products, or an organization that makes, imports or sells them; keep their shields apart. For lithium-ion battery fires at home, see also home_fire. STOP Rule: defects in design, manufacturing, materials and software that slip past checks (cannot be removed entirely). A1 (a hardware defect) or A2 (a software defect, including automated-driving systems) → B (a defective product is in use: starting threat) → C1 (someone is injured, or a fire starts: final threat) / C2 (for the maker or seller: recall costs and claims) → D (the organization cannot cover the costs: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Reading the news for recalls depends on people and is not a shield; registered products and automatic alerts are. Draw only the routes the worry describes: A2 for software, automated-driving or update problems, A1 for parts and manufacturing, both if the worry names both or neither. Japan announced in December 2026 a plan to put recall duties for automated vehicles also on the companies that develop the automated-driving system and makers of retrofitted devices, not only carmakers; legal duties are not shields. For an organization, draw both C1 and C2: people being hurt is the main risk, above all for automated-driving systems.",
    "structure": {
@@ -6102,36 +6125,41 @@ export const KB = {
      "Cars and devices that receive safety fixes by over-the-air update": [
       "A2"
      ],
-     "Lot coding and serial-number traceability with customer records": [
+     "A fail-safe that brings the vehicle or machine to a safe stop by itself when the system detects a fault or leaves its operating conditions (a minimal risk manoeuvre, as automated-driving safety standards require)": [
+      "A2"
+     ],
+     "Lot coding and serial numbers, with sales records and a code on the product that buyers scan to register": [
       "A1",
       "A2"
      ]
     },
     "if_happening_now": {
-     "individual": "If the product is on a recall list, or it overheats, swells, smokes or smells of burning, stop using it at once: unplug it or take out the battery, keep it away from anything that burns, and contact the maker or the seller. If it is on fire, get everyone out and call the fire service (US 911, UK 999, Australia 000, Japan 119)."
+     "individual": "If the product is on a recall list, or it overheats, swells, smokes or smells of burning, stop using it at once: unplug it or take out the battery, keep it away from anything that burns, and contact the maker or the seller. If it is on fire, get everyone out and call the fire service (US 911, UK 999, Australia 000, Japan 119).",
+     "organization": "Stop shipping and selling the product at once, and ask the shops and online marketplaces to take it off sale; do not wait until the cause is certain. If someone is hurt or choking, tell them to call an ambulance (US 911, UK 999, Australia 000, Japan 119). Tell buyers through every channel to stop using it, and to keep it away from children if parts can come off. Report it to the authority (US: the Consumer Product Safety Commission, within 24 hours; UK: Trading Standards, at once; Japan: the Consumer Affairs Agency, within 10 days of learning of a serious accident). Keep samples, lot records and the reports you received."
     }
    },
    "key_shields": {
-    "Gate A1: a defect in design, manufacturing or materials gets past checks into products on the market": [
-     "[Deterrence][Organization] Automated inspection on the line (vision systems, inline testing) and supplier quality agreements with incoming inspection: Defective parts and products are stopped before they ship, which breaks the chain to Gate B."
+    "Gate A1: a defect arises in design, manufacturing or materials": [
+     "[Deterrence][Organization] Automated inspection on the line (vision systems, inline testing) and supplier quality agreements with incoming inspection: Defective parts and products are stopped before they ship, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Tests by an outside laboratory that a product must pass before it is mass-produced or shipped (children's products: US: third-party testing required by law; Japan: the ST mark test for toys, on top of the national standards for the 子供PSC mark, required on toys for children under 3): Parts that come off too easily, small parts and other faults that cannot be seen on the line are found before the product is sold, which breaks the chain to Gate B."
     ],
-    "Gate A2: a defect in software, such as an automated-driving or other control system, reaches products when they ship or through an update": [
+    "Gate A2: a defect arises in software, such as an automated-driving or other control system": [
      "[Deterrence][Organization] Release gates in the build pipeline: every software version must pass automated regression tests and scenario simulation before it can be signed and shipped: A version that fails cannot reach any product, which breaks the chain to Gate B.",
-     "[Defense][Organization] Staged over-the-air rollout with automatic halt and rollback (on top of the software update management system that UN Regulation No. 156 requires for vehicles): An update goes to a small share of products first and stops when fault reports rise, which breaks the chain to Gate B.",
-     "[Defense][Organization] A fail-safe that brings the vehicle or machine to a safe stop by itself when the system detects a fault or leaves its operating conditions (a minimal risk manoeuvre, as automated-driving safety standards require): A software fault ends in a controlled stop instead of a crash, which breaks the chain to Gate C1."
+     "[Defense][Organization] Staged over-the-air rollout with automatic halt and rollback (on top of the software update management system that UN Regulation No. 156 requires for vehicles): An update goes to a small share of products first and stops when fault reports rise, which breaks the chain to Gate B."
     ],
     "Gate B: a defective product is in use (starting threat)": [
      "[Detection][Individual] Product registration and automatic recall alerts (US: NHTSA recall alerts by VIN and CPSC recalls; UK: Product Recall alerts; Japan: the Consumer Affairs Agency's recall information email; registering products with the maker): News of recalls reaches you without having to look for it: registration with the maker or by VIN covers what you own, while the general emails list every recall, so check them against what you own, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Arc-fault protection on home circuits (US and Canada: AFCI breakers; UK, Europe and Australia: AFDDs): The device detects dangerous arcing in wiring and cords and cuts the power, so an electrical fire is less likely, which breaks the chain to Gate C1.",
      "[Defense][Individual] Cars and devices that receive safety fixes by over-the-air update: The defect is fixed without a visit to the dealer, which breaks the chain to Gate C1.",
-     "[Detection][Organization] Lot coding and serial-number traceability with customer records: The maker knows exactly which units and which buyers are affected and can reach them at once, which breaks the chain to Gates C1 and C2. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Lot coding and serial numbers, with sales records and a code on the product that buyers scan to register: The maker knows exactly which units are affected and can reach the buyers it has on record at once, which breaks the chain to Gates C1 and C2. The final decision and action rest with whoever receives the alert.",
      "[Defense][Organization] A fail-safe that brings the vehicle or machine to a safe stop by itself when the system detects a fault or leaves its operating conditions (a minimal risk manoeuvre, as automated-driving safety standards require): A software fault ends in a controlled stop instead of a crash, which breaks the chain to Gate C1."
     ],
     "Gate C2: for the maker or seller: recall costs and claims": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Product liability law (Japan: the Product Liability Act; US: state product liability law; UK: the Consumer Protection Act 1987; EU: the Product Liability Directive): The maker must compensate injury or damage when the defect is proven, without proof of fault, unless a defence in the law applies.",
-    "(via Gate D) [Recovery][Organization] Product liability insurance and product recall insurance: Claims and the costs of a recall are paid within the policy."
+    "(via Gate D) [Recovery][Organization] Product liability insurance and product recall insurance: Claims and the costs of a recall are paid within the policy.",
+    "(via Gate C1) [Recovery][Organization] Product liability insurance and product recall insurance: Claims and the costs of a recall are paid within the policy."
    ],
    "last_checked": "2026-12-16 23:50"
   },
@@ -6694,7 +6722,8 @@ export const KB = {
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): In the UK, banks must refund victims who paid by bank transfer to someone else's UK account, unless the victim took part in the fraud or was grossly negligent; in Australia, compensation can be sought when the bank, telco or platform did not meet its obligations.",
-    "(via Gate D) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
+    "(via Gate D) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back.",
+    "(via Gate D) [Recovery][Individual] Petition for remission of seized money (US: Department of Justice; Japan: 被害回復給付金支給制度, run by the public prosecutors): Where money was confiscated from the offenders in the case, victims can apply, free of charge, for a share of it."
    ],
    "last_checked": "2026-12-16 23:00"
   },
@@ -7436,7 +7465,7 @@ export const KB = {
     "Gate A3: an offer to sell or rent out a timeshare, 'free' travel vouchers, or an expiring car or home warranty that must be renewed now": [],
     "Gate B: the person is asked to pay up front, by gift card, wire, crypto or a payment app, or to hand over bank and ID details (starting threat)": [
      "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: A large 'fee' cannot be paid in a hurry, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, which breaks the chain to Gate D2."
+     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2."
     ],
     "Gate C1: the person pays and is asked for more": [
      "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
@@ -7653,27 +7682,31 @@ export const KB = {
     "final_gates": [
      "D1",
      "D2"
-    ]
+    ],
+    "if_happening_now": "If the holder has died: do not keep guessing the phone's passcode, and do not reset the phone, or the data on it can be lost. Look for bank cards, letters, tax papers, and payments to brokers and insurers on bank statements, and ask if a will is kept (Japan: at the Legal Affairs Bureau or a notary office). Tell each bank, broker and insurer about the death; they usually deal with the heirs on official documents, without the password. Do not sign in with the holder's password to move the money. If you do not know which companies were used, ask the services that search for them (Japan: any bank, for bank accounts linked to My Number; JASDEC, 証券保管振替機構, for brokerage accounts; the Life Insurance Association for life insurance; UK: My Lost Account; US: MissingMoney.com and the NAIC Life Insurance Policy Locator). For photos and mail, use the request pages of Apple and Google for families."
    },
    "key_shields": {
     "Gate A: the account holder dies or suddenly becomes unable to manage their own affairs": [],
     "Gate B: nobody else can get into the holder's phone, accounts or password manager (starting threat)": [
-     "[Recovery][Individual] Google Inactive Account Manager (trusted contacts receive chosen data after a set period of inactivity): after the period the holder chooses (3 to 18 months without use), Google tells up to 10 trusted contacts and lets them download the data the holder picked, which breaks the chain to Gate C1. Limit: the contacts wait until the period ends.",
-     "[Recovery][Individual] Apple Legacy Contact (iOS 15.2 or later; up to five people get an access key): with the key and a death certificate (in Japan, a family certificate instead), a legacy contact can get the photos, messages, notes and files stored in the holder's iCloud, which breaks the chain to Gate C1. Limit: passwords in iCloud Keychain and purchased films, music and books are not included.",
-     "[Recovery][Individual] Emergency access in a password manager (e.g. Bitwarden Emergency Access, Keeper Emergency Access): a trusted person asks for access, and if the holder does not refuse within the waiting time the holder set, the person can open the vault with every saved login, which breaks the chain to Gates C1 and C2. Limit: it covers only the logins kept in the password manager."
+     "[Recovery][Individual] Google Inactive Account Manager (trusted contacts receive chosen data after a set period of inactivity): after the period the holder chooses (3 to 18 months without use), Google tells up to 10 trusted contacts and lets them download the data the holder picked, and mail from banks and brokers shows which accounts exist, which breaks the chain to Gates C1 and C2. Limit: the contacts wait until the period ends.",
+     "[Recovery][Individual] Apple Legacy Contact (iOS 15.2 or later; up to five people get an access key): with the key and a death certificate (in Japan, a family certificate instead), a legacy contact can get the photos, messages, notes and files stored in the holder's iCloud, and notes and files there can show which accounts exist, which breaks the chain to Gates C1 and C2. Limit: passwords in iCloud Keychain and purchased films, music and books are not included.",
+     "[Recovery][Individual] Emergency access in a password manager (e.g. Bitwarden Emergency Access, Keeper Emergency Access): a trusted person asks for access, and if the holder does not refuse within the waiting time the holder set, the person can open the vault with every saved login, which breaks the chain to Gates C1 and C2. Limit: it covers only the logins kept in the password manager.",
+     "[Recovery][Individual] My Number linked to bank accounts (Japan: 預貯金口座付番, requested once at a bank or on Mynaportal, for accounts at several banks together): After the death, an heir asks at any one bank and is told about the linked accounts at the other banks too, which breaks the chain to Gate C2.",
+     "[Defense][Individual] Proxy named in advance at the bank and the broker (Japan: 予約型代理人 services at some banks and brokers): If the holder is alive but can no longer decide, the proxy can sell and withdraw for the holder once the firm has a doctor's certificate, which breaks the chain to Gate C2.",
+     "[Recovery][Individual] A will kept by a public office, listing the online accounts (Japan: the Legal Affairs Bureau's safekeeping of handwritten wills, which can notify a person the holder names after the death, and notarial wills; US: a will or revocable trust that names a fiduciary for digital assets, which most states recognise under the Revised Uniform Fiduciary Access to Digital Assets Act): the family learns which accounts exist and who may claim them, which breaks the chain to Gate C2. Limit: accounts opened after the will was made are not listed."
     ],
     "Gate C1: photos, mail and files cannot be reached and are deleted when the account goes inactive": [
      "[Defense][Individual] A shared family photo library that new photos go into automatically (iCloud Shared Photo Library; Google Photos partner sharing): photos that a family member saves to their own library stay there even if the holder's copy is deleted, so a copy is left if the holder's account is closed, which breaks the chain to Gate D1. Limit: covers photos and videos only."
     ],
     "Gate C2: online-only bank, brokerage and payment accounts are not found or cannot be claimed": [
-     "[Recovery][Individual] Payable-on-death and transfer-on-death beneficiaries named on bank and brokerage accounts (US: POD designations on bank accounts and TOD registration on brokerage accounts): the named person claims the account with a death certificate, without waiting for probate, which breaks the chain to Gate D2. Limit: mainly in the US; Japanese bank accounts have no such designation.",
-     "[Recovery][Individual] A will kept by a public office, listing the online accounts (Japan: the Legal Affairs Bureau's safekeeping of handwritten wills, which can notify a person the holder names after the death, and notarial wills; US: a will or revocable trust that names a fiduciary for digital assets, which most states recognise under the Revised Uniform Fiduciary Access to Digital Assets Act): the family learns which accounts exist and who may claim them, which breaks the chain to Gate D2. Limit: accounts opened after the will was made are not listed."
+     "[Recovery][Individual] Payable-on-death and transfer-on-death beneficiaries named on bank and brokerage accounts (US: POD designations on bank accounts and TOD registration on brokerage accounts): the named person claims the account with a death certificate, without waiting for probate, which breaks the chain to Gate D2. Limit: mainly in the US; Japanese bank accounts have no such designation."
     ],
     "Gate D1: the data is lost for good": [],
     "Gate D2: the family loses money that was the holder's": []
    },
    "worst_case_shields": [
-    "(via Gate D2) [Recovery][Individual] Public unclaimed-property schemes (US: state unclaimed property programmes, searchable at MissingMoney.com; Japan: dormant deposits moved to the Deposit Insurance Corporation can still be withdrawn by the heirs at the bank): money from forgotten accounts is held, not lost, and heirs can claim it later."
+    "(via Gate D2) [Recovery][Individual] Public unclaimed-property schemes (US: state unclaimed property programmes, searchable at MissingMoney.com; Japan: dormant deposits moved to the Deposit Insurance Corporation can still be withdrawn by the heirs at the bank): money from forgotten accounts is held, not lost, and heirs can claim it later.",
+    "(via Gate D2) [Recovery][Individual] Services that search for the accounts and policies of a person who has died (Japan: JASDEC, 証券保管振替機構, for brokerage accounts, and the Life Insurance Association for life insurance; UK: My Lost Account for lost bank and savings accounts; US: the NAIC Life Insurance Policy Locator): The family applies and learns which company holds an account or a policy, so the money can still be claimed."
    ],
    "last_checked": "2026-12-14 21:30"
   },
