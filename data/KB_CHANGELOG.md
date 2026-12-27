@@ -3550,3 +3550,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - animal_disease: two shields (daily automated monitoring, official surveillance testing) named a gate that does not exist (D) and were never shown. They now name Gate D1.
 - ransomware: at Gate B2, a second copy of the standard account was taken out, and two shields against remote logins were moved to Gate B1, from which Gate C1 follows. What the page shows did not change.
 - Found by an audit made by another AI. home_water_leak was left as it was: naming only Gate D1 at Gate A3 took the shield away from Gate D2 on the other routes.
+
+## 2026-12-27 (one type for shields that do the same work; two shields taken out of fake_online_shop)
+- The types follow the paper (sections 3.2, 3.6 and 5.1). Only the type changed, not the gates or the other words.
+- To Defense: storm shelter (storm_wind); backup power (storm_wind, earthquake_shaking, mega_earthquake); home sprinklers (earthquake_collapse, earthquake_fire, mega_earthquake); savings with online transfers switched off (phishing Gates G1 and G22); protection order (stalker).
+- To Deterrence: low transfer limit before a payment (online_extortion, file_sharing_claim); flood barriers (vehicle_flood, business_disaster); secure garden fence (lost_pet, dog_bite).
+- To Detection: locator beacon (public_transport_accident) and SOS from a phone or satellite messenger (lost_outdoors).
+- fake_online_shop: the lower card spending limit and the card alerts were taken out, with the sentence about them in the note. They only make the loss smaller: the first payment and the first misuse still happen, and Gates C1 and C2 are the final threats, so there is no later threat for them to stop.
