@@ -3522,3 +3522,14 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - public_transport_accident: what to do if it is happening now is written for the operator too, for A1 (level crossings, collisions, derailments) and A4 (a person on the track). It told a railway what a driver or a passenger should do. The words for individuals did not change.
 - Sources: 49 U.S.C. 20152 and 49 CFR 234.305 (US: warn the trains first, then the police); the Japanese transport ministry's papers on stopping trains after an accident (2008) and on railway disasters; the UK Rule Book module TW1 (emergency group call). Read through an AI summary of each page on 2026-12-27. Not yet checked: an official text on staff going down to the track after a fall (A4).
 - Real-model test of 15:01 on 4a501b2: 16 of 16 as expected.
+
+## 2026-12-27 (a big customer goes bankrupt, a loan guarantee, a red tide, told to move out)
+- New category customer_bankruptcy: a major customer of a company goes bankrupt and the company may go under too. Credit monitoring, trade credit insurance, a payment guarantee, a mutual aid plan, public finance, and what to do now. business_disaster and client_nonpayment point to it.
+- New category aquaculture_loss: a red tide or warm sea water kills farmed fish or shellfish. Sensors in the sea, stock in separate waters, insurance with cover for red tides, a public loan, and what to do now. animal_disease points to it.
+- New category eviction_no_home: a tenant is told to move out and finds no new home because of age or cost. Housing without a guarantor, homes that do not refuse older people, a certified rent guarantee company, a written move-out agreement, and what to do now. rental_deposit_dispute points to it.
+- debt_spiral: new starting point A3 (a relative or friend asks the person to guarantee a loan), with a start-up loan that needs no guarantor, an upper limit on the guarantee and what to do now. The worst case now has a recovery measure for every starting point.
+- js/rules.js: in an AI-made draft, a worst case's shield no longer says that it breaks the chain to a gate.
+- js/app.js: "at no cost" on the page is now "without another AI call", as on Devpost.
+- Names on the page: debt_spiral.
+- Found by comparing four worries with prescriptions and reviews made by other AI (Gemini).
+- Tests: customer-bankrupt, brother-guarantor, oyster-red-tide, demolition-74.

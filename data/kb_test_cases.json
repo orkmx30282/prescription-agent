@@ -5630,6 +5630,63 @@
      "A3"
     ]
    }
+  },
+  {
+   "id": "customer-bankrupt",
+   "audience": "organization",
+   "input": "We make machine parts with ten employees. I worry that the customer who buys half of what we make will suddenly go bankrupt, that we will not be paid for what we delivered, and that we will not be able to pay for materials and wages and will go under too.",
+   "expect": [
+    "customer_bankruptcy"
+   ],
+   "case_ja": "売り先の倒産による連鎖倒産(B29 の不安)",
+   "entries": {
+    "customer_bankruptcy": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "brother-guarantor",
+   "audience": "individual",
+   "input": "My brother is borrowing from a bank to open a shop and has asked me to be his guarantor. I am afraid that he will not be able to repay, that I will have to pay instead, and that I will lose my home and my retirement savings.",
+   "expect": [
+    "debt_spiral"
+   ],
+   "case_ja": "弟の借金の保証人になる(B29 の不安)",
+   "entries": {
+    "debt_spiral": [
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "oyster-red-tide",
+   "audience": "organization",
+   "input": "My family and four employees farm oysters and fish in the sea. I worry that a red tide or rising sea temperatures will kill most of them before we can ship them, and that we will not be able to go on.",
+   "expect": [
+    "aquaculture_loss"
+   ],
+   "case_ja": "養殖のかきと魚の大量死(B29 の不安)",
+   "entries": {
+    "aquaculture_loss": [
+     "A1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "id": "demolition-74",
+   "audience": "individual",
+   "input": "I am 74 and live alone in an old rented apartment. My landlord wants to knock the building down and has told me to leave. I am afraid that nobody will rent to me because of my age and that I will have nowhere to live.",
+   "expect": [
+    "eviction_no_home"
+   ],
+   "case_ja": "取り壊しによる立ち退きと入居拒否(B29 の不安)",
+   "entries": {
+    "eviction_no_home": [
+     "A"
+    ]
+   }
   }
  ]
 }
