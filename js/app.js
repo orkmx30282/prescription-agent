@@ -781,7 +781,7 @@ export class App {
     }
     for (const gate of App.rows(map.threats).flat()) {
       const shields = stoppedBy.get(gate.id) || [];
-      const lines = [`${gate.id}${gate.is_final ? " (final threat)" : ""}: ${gate.description}`, App.gateNote(shields, parents.has(gate.id)), ...shields.map(line)];
+      const lines = [`${gate.id}${gate.is_final ? " (last gate)" : ""}: ${gate.description}`, App.gateNote(shields, parents.has(gate.id)), ...shields.map(line)];
       if ((gate.next_threats || []).length) {
         lines.push(`If this happens, the chain moves on to ${App.idList(gate.next_threats)}`);
       }
@@ -827,7 +827,7 @@ export class App {
       const cells = row.map((gate) => {
         const shields = stoppedBy.get(gate.id) || [];
         const next = (gate.next_threats || []).length ? p(`If this happens, the chain moves on to ${esc(App.idList(gate.next_threats))}`, "color:#59636e;font-size:90%") : "";
-        return box(p(`<strong>${esc(gate.id)}${gate.is_final ? " (final threat)" : ""}</strong>`) + p(esc(gate.description))
+        return box(p(`<strong>${esc(gate.id)}${gate.is_final ? " (last gate)" : ""}</strong>`) + p(esc(gate.description))
           + p(`<strong>${esc(App.gateNote(shields, parents.has(gate.id)))}</strong>`, "color:#59636e;font-size:90%") + list(shields.map(item)) + next,
         gate.is_final ? "#991b1b" : "#1d4ed8", gate.is_final ? "#fef2f2" : "#ffffff");
       });
@@ -925,7 +925,7 @@ export class App {
         card.className = gate.is_final ? "gate final" : "gate";
         card.setAttribute("data-level", gate.id.charAt(5));
         const title = document.createElement("h4");
-        title.textContent = `${gate.id}${gate.is_final ? " (final threat)" : ""}`;
+        title.textContent = `${gate.id}${gate.is_final ? " (last gate)" : ""}`;
         const text = document.createElement("p");
         text.textContent = gate.description;
         const shields = stoppedBy.get(gate.id) || [];

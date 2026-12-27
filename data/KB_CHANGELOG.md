@@ -3566,3 +3566,6 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - common_axioms, the four types: defense, detection and recovery break the chain to later threats or to the worst case. A response that stops neither is not a shield.
 - common_axioms, where a shield goes: the last gate is a gate too and can have shields. The worst case comes after it, and a recovery shield that restores what was lost breaks the chain to the worst case, so it is written there.
 - These rules are read by the agents for a worry outside the knowledge base. Not yet tested on a real model.
+
+## 2026-12-27 (the last gate is called the last gate on the page)
+- js/app.js: the last gate of a prescription is now marked "(last gate)" on the page and in both copied texts. It was "(final threat)", the paper's term, which is less clear to a visitor. Gates, shields and the agents' instructions did not change.

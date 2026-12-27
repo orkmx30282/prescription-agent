@@ -711,7 +711,7 @@ class PageTest {
     const text = App.asText(App.page.prescription);
     assert.match(text, /^Your prescription\n\nIf it is happening now: Hang up.+\nFor: /);
     for (const gate of App.page.prescription.threats) {
-      assert.ok(text.includes(`${gate.id}${gate.is_final ? " (final threat)" : ""}: ${gate.description}`), gate.id);
+      assert.ok(text.includes(`${gate.id}${gate.is_final ? " (last gate)" : ""}: ${gate.description}`), gate.id);
       for (const shield of gate.shields) {
         assert.ok(text.includes(`${shield.name}: ${shield.summary}`), shield.name);
       }
