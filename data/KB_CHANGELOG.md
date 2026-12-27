@@ -3533,3 +3533,9 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Names on the page: debt_spiral.
 - Found by comparing four worries with prescriptions and reviews made by other AI (Gemini).
 - Tests: customer-bankrupt, brother-guarantor, oyster-red-tide, demolition-74.
+
+## 2026-12-27 (EDR that isolates a device, and encryption against extortion)
+- Every place that names EDR was reviewed: none sits at the gate where attackers get in, because EDR does not keep them out. Two gates where the attacker spreads through the network had no EDR.
+- ransomware Gate D2 and account_takeover Gate D4: new shield EDR (automatic device isolation).
+- account_takeover Gate E4: new shield, encryption of confidential data with the keys kept outside. The gate joins stolen data and encrypted data; EDR stops the encryption, and this shield makes the stolen copies useless for extortion.
+- Sources: Microsoft (automatic attack disruption) and CrowdStrike (Falcon Fusion playbooks), read through an AI summary of each page on 2026-12-27.
