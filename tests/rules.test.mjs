@@ -391,18 +391,18 @@ test("fillFromKb titles each worst case with its final gate's own words", () => 
   const map = {
     category: "ransomware",
     threats: [
-      { id: "Gate G1", description: "the stolen data is published on a leak site and trust in the organization is lost", shields: [] },
-      { id: "Gate G2", description: "operations stay down for a long period and the business cannot continue", shields: [] },
+      { id: "Gate H1", description: "trust in the organization is lost", shields: [] },
+      { id: "Gate H2", description: "the business cannot continue", shields: [] },
     ],
     worst_cases: [
       { description: "Data leakage leads to a severe loss of business trust", shields: [{ name: "Cyber insurance (data breach and liability cover)" }] },
-      { description: "Total inability to continue business (via Gate G2)", shields: [] },
+      { description: "Total inability to continue business (via Gate H2)", shields: [] },
     ],
   };
   const titles = PrescriptionRules.fillFromKb(map).worst_cases.map((item) => item.description);
   assert.deepEqual(titles, [
-    "The stolen data is published on a leak site and trust in the organization is lost (via Gate G1)",
-    "Operations stay down for a long period and the business cannot continue (via Gate G2)",
+    "Trust in the organization is lost (via Gate H1)",
+    "The business cannot continue (via Gate H2)",
   ]);
 });
 
@@ -864,19 +864,19 @@ test("a map with only its entry gates is carried on to the end", () => {
 });
 
 test("a worst case the model wrote twice in different words is shown once", () => {
-  const map = stoppedMap("ransomware", "organization", 7);
+  const map = stoppedMap("ransomware", "organization", 8);
   const insurance = PrescriptionRules.getCategory("ransomware").worst_case_shields.map(({ name, summary, type, actor, via }) => ({ name, summary, type, actor, via }));
   const at = (gate) => insurance.filter((shield) => shield.via.includes(gate)).map(({ via, ...shield }) => shield);
   map.worst_cases = [
-    { description: "Data is leaked (via Gate G1)", shields: at("Gate G1") },
-    { description: "The company stops (via Gate G2)", shields: at("Gate G2").slice(0, 1) },
-    { description: "Trust is lost", shields: at("Gate G1") },
-    { description: "The business ends", shields: at("Gate G2") },
+    { description: "Trust is gone (via Gate H1)", shields: at("Gate H1") },
+    { description: "The company stops (via Gate H2)", shields: at("Gate H2").slice(0, 1) },
+    { description: "Trust is lost", shields: at("Gate H1") },
+    { description: "The business ends", shields: at("Gate H2") },
   ];
   const { map: tidy, check } = tidyLikeThePage(map);
   assert.deepEqual(check, { ok: true });
-  assert.deepEqual(tidy.worst_cases.map((worst) => worst.description.match(/Gate [FG][12]/)[0]), ["Gate G1", "Gate G2", "Gate F2"]);
-  assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 3, 1]);
+  assert.deepEqual(tidy.worst_cases.map((worst) => worst.description.match(/Gate [GH][123]/)[0]), ["Gate H1", "Gate H2", "Gate G3"]);
+  assert.deepEqual(tidy.worst_cases.map((worst) => worst.shields.length), [1, 2, 1]);
 });
 
 /**

@@ -3569,3 +3569,11 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 
 ## 2026-12-27 (the last gate is called the last gate on the page)
 - js/app.js: the last gate of a prescription is now marked "(last gate)" on the page and in both copied texts. It was "(final threat)", the paper's term, which is less clear to a visitor. Gates, shields and the agents' instructions did not change.
+
+## 2026-12-27 (ransomware: one threat per gate, and shields at the gate they protect)
+- ransomware: three gates held more than one threat and are split. G1 "the stolen data is published on a leak site" → H1 "trust in the organization is lost". G2 "operations stay down for a long period" → H2 "the business cannot continue". F2 "the stolen customer or personal data is sold or misused" → G3 "the organization faces regulators and claims" and H1. The last gates for an organization are G3, H1 and H2. For an individual the gates did not change.
+- ransomware: administrator privileges (D1) also lead to encryption (E2), so a visitor who starts from stolen RDP credentials (A2) sees E2 and its shields.
+- ransomware: the incident response retainer is written at G2 (containment and forensics shorten the stoppage) and at H1 (prompt, accurate communication keeps trust). It was written at G1, where it could not stop the publication.
+- ransomware: the standby way of working moved from the worst case to G2 as Defense, because it keeps the work going.
+- Removed: "Data minimization" (ransomware E1, phishing D22) and "Automatic deletion of data past its retention period, and tokenization" (phishing G231). They reduce the amount of data stolen, but the threat still happens, so they are not shields.
+- Not yet tested on a real model.
