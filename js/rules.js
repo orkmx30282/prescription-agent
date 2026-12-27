@@ -609,7 +609,8 @@ export class PrescriptionRules {
     // starting point, so a typhoon does not get the advice for shaking.
     const byEntry = structure?.if_happening_now_by_entry;
     if (byEntry) {
-      const texts = [...new Set(entries.map((entry) => byEntry[entry]).filter(Boolean))];
+      const forAudience = (item) => (item && typeof item === "object" ? item[audience] : item);
+      const texts = [...new Set(entries.map((entry) => forAudience(byEntry[entry])).filter(Boolean))];
       if (texts.length) {
         return texts.join(" ");
       }
