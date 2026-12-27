@@ -1677,12 +1677,16 @@
     "Age Pension",
     "cost of living in retirement",
     "inflation retirement",
-    "medical costs in retirement"
+    "medical costs in retirement",
+    "mother keeps buying the same things",
+    "parent with dementia spending money",
+    "elderly parent withdrawing large sums",
+    "forgetful parent and money"
    ],
-   "definition": "An older person's living or care costs rise or illness strikes, and they cannot pay for living or care and fall into debt.",
+   "definition": "An older person's living or care costs rise, illness strikes, or failing memory makes them spend too much, and they cannot pay for living or care and fall into debt.",
    "stop_rule_type": "multi",
    "max_depth": "D",
-   "note": "Multi type. Two independent STOP Rules: inflation (external) and illness (cannot be controlled), as parallel starting points A1/A2 that converge at C. A1 (inflation) → B1 (savings drawn down every month) → C; A2 (falling ill) → C. C (savings run out) → D (the person cannot pay for living or care costs and falls into debt). The final threat is D.",
+   "note": "Multi type. Independent STOP Rules: inflation, illness, and memory and judgment that fail with age or dementia (cannot be controlled), as parallel starting points A1/A2/A3 that converge at C. A1 (inflation) → B1 (savings drawn down every month) → C; A2 (falling ill) → C; A3 (memory and judgment fail) → B2 (large sums are taken out, or the same things are bought again and again) → C. C (savings run out) → D (the person cannot pay for living or care costs and falls into debt). The final threat is D. Draw A3 alone when the worry is about a parent or relative who forgets, buys the same things over and over or takes out large sums. For the burden of care or wandering, use family_care; for a trader or a scammer who talks the person into paying, use doorstep_scam or the scam worries. Family members watching or reminding the person depend on people and are not shields.",
    "stop_rules": [
     "Inflation (external, cannot be controlled)",
     "Falling ill (cannot be controlled)"
@@ -1698,6 +1702,17 @@
      "[Recovery][Individual] Health cover with an out-of-pocket cap (US: Medicare plus Medigap or an out-of-pocket maximum, and the Part D annual cap on drug costs; Australia: Medicare Safety Net and private health insurance): Large medical bills are capped or partly refunded, which breaks the chain to savings running out (Gate C).",
      "[Defense][Individual] Lifetime income annuity: Part of the savings buys an income that is paid for life, which breaks the chain to savings running out (Gate C)."
     ],
+    "Gate A3: memory and judgment fail with age or dementia": [
+     "[Deterrence][Individual] Lower daily withdrawal limit on the cash card and a lower credit limit, set while the person can still do it (Japan: e.g. MUFG Bank in its app or at a branch, Sumitomo Mitsui Card online): A large sum cannot be taken out at an ATM or charged to the card in one go, which breaks the chain to Gate B2.",
+     "[Defense][Individual] Contract for help with everyday money from the council of social welfare (Japan: 日常生活自立支援事業, for people whose judgment is weaker but who can still understand the contract): Staff help with withdrawals, deposits and bills and visit regularly, so large sums are less likely to be taken out, which breaks the chain to Gate B2."
+    ],
+    "Gate B2: large sums are taken out of the bank, or the same things are bought again and again": [
+     "[Defense][Individual] Savings kept in a separate account without a card, with a fixed sum moved to the everyday account each month by automatic transfer: Only that month's money can be spent by card or at an ATM, which breaks the chain to Gate C.",
+     "[Detection][Individual] Alerts for card payments and withdrawals, sent to a phone or an email address that the family also sees: The family notices repeated purchases or a large withdrawal early, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Individual] Power of attorney for money, made while the person can still decide (UK: a lasting power of attorney for property and financial affairs; US: a financial power of attorney; Japan: 任意後見, a voluntary guardianship contract made at a notary office): A person they chose can take over the accounts when it is needed, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Guardian appointed by a court when the person can no longer decide (Japan: 成年後見制度, applied for at the family court; UK: a deputy appointed by the Court of Protection): The guardian manages the money, and in Japan can also cancel contracts within the powers given, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Right to cancel contracts for far more than a person normally needs (Japan: the Consumer Contract Act, and the Act on Specified Commercial Transactions for door-to-door and telephone sales): Under each law's conditions and time limits, the contracts can be cancelled and the money paid back, which breaks the chain to Gate C."
+    ],
     "Gate C: savings run out and quality of life falls sharply": [
      "[Recovery][Individual] Means-tested support and disability benefits (US: SSI, SNAP, Medicaid; UK: Pension Credit, and Attendance Allowance, which is not means-tested; Australia: Age Pension and Rent Assistance): People who meet the conditions can get income support and help with costs, which breaks the chain to Gate D.",
      "[Recovery][Individual] Releasing home equity (US: HECM reverse mortgage; UK: equity release under Equity Release Council standards; Australia: Home Equity Access Scheme): Money is borrowed against the value of the home without having to sell it at once, and the loan is usually repaid when the home is sold, which breaks the chain to Gate D."
@@ -1708,9 +1723,9 @@
    ],
    "last_checked": "2026-12-16 23:30",
    "structure": {
-    "stop_rule": "Inflation and illness (cannot be controlled)",
-    "threat_chain": "A1 → B1 → C → D; A2 → C",
-    "start_threat": "Living costs rise or illness strikes",
+    "stop_rule": "Inflation, illness, and memory and judgment that fail with age or dementia (cannot be controlled)",
+    "threat_chain": "A1 → B1 → C → D; A2 → C; A3 → B2 → C",
+    "start_threat": "Living costs rise, illness strikes, or memory and judgment fail",
     "gates_without_shields": {
      "D": "the person cannot pay for living or care costs and falls into debt"
     },
@@ -1719,11 +1734,26 @@
     ],
     "stop_rule_by_entry": {
      "A1": "Inflation",
-     "A2": "Illness"
+     "A2": "Illness",
+     "A3": "Memory and judgment that fail with age or dementia"
     },
     "start_by_entry": {
      "A1": "Living costs rise",
-     "A2": "Illness strikes"
+     "A2": "Illness strikes",
+     "A3": "Memory and judgment fail"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now_by_entry": {
+     "A3": "Go to the bank with your relative and ask it to lower the withdrawal limit and to tell you what else it can do. If a stranger, a caller or a trader is telling them to take out money, it may be a scam: call the police (Japan: #9110). For goods bought again and again, keep the goods, boxes and receipts, and ask soon for help to cancel, because there are time limits (Japan: the consumer hotline 188, which families can call too; UK: Citizens Advice). For help with everyday money in Japan, ask the community general support center (地域包括支援センター) or the council of social welfare."
+    },
+    "only_for": {
+     "Releasing home equity (US: HECM reverse mortgage; UK: equity release under Equity Release Council standards; Australia: Home Equity Access Scheme)": [
+      "A1",
+      "A2"
+     ]
     }
    }
   },
@@ -5579,7 +5609,7 @@
    "max_depth": "D",
    "subject_type": "organization",
    "entry_routes": [
-    "A1: a trusted employee or manager who controls payments sets up fake suppliers, changes payee bank details or adds ghost staff to payroll → B (money is diverted from the organization: starting threat)",
+    "A1: a trusted employee or manager who controls payments takes out or transfers company money, sets up fake suppliers, changes payee bank details or adds ghost staff to payroll → B (money is diverted from the organization: starting threat)",
     "A2: staff who handle cash, expenses or company cards skim takings, claim false expenses or make personal purchases → B"
    ],
    "note": "Multi type. [Subject] An organization: a company, nonprofit, school or local government. For outsiders who trick staff into paying, use bec_fraud; for staff who leak or post information, use sns_leakage. STOP Rule: insiders who abuse the trust and access their job gives them (cannot be controlled). Never use 'trusting staff too much' as the STOP Rule. A1 and A2 converge on B (money is diverted from the organization: starting threat) → C (the diversion goes unnoticed and the losses grow) → D (the organization cannot cover the losses and loses the trust of funders and customers: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Trust, codes of conduct, training and spot checks depend on people and are not shields; separation of duties enforced by the system, approvals that the bank enforces, automated reconciliation and external audit under contract are. A whistleblowing line depends on someone reporting and is not a shield.",
@@ -5594,12 +5624,16 @@
     },
     "final_gates": [
      "D"
-    ]
+    ],
+    "if_happening_now": {
+     "organization": "Do not confront the person yet, because records can be destroyed. Quietly get the statements straight from the bank, copy the books, the invoices and the access records, and ask a lawyer before you question or dismiss anyone. If money is still going out, stop it first: ask the bank to change who can make and approve payments, and take back the seal, the cards and the passwords. Then report it (Japan: the police, or #9110 for advice; UK: Report Fraud, or the police if it is still going on; US: the local police) and tell your insurer soon."
+    }
    },
    "key_shields": {
-    "Gate A1: a trusted employee or manager who controls payments sets up fake suppliers, changes payee bank details or adds ghost staff to payroll": [
+    "Gate A1: a trusted employee or manager who controls payments takes out or transfers company money, sets up fake suppliers, changes payee bank details or adds ghost staff to payroll": [
      "[Deterrence][Organization] Separation of duties enforced in the accounting or ERP system: no one user can both create or change a supplier or employee record and approve a payment to it: One person cannot set up and pay a fake supplier or ghost employee alone, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Dual authorization for payments in online banking (a second person must approve each payment or each new payee): A payment cannot leave the bank on one person's say-so, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Dual authorization for payments in online banking (a second person must approve each payment or each new payee): A payment cannot leave the bank on one person's say-so, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Bank passbook kept by the accountant, and the registered seal and any cash card kept in the owner's own safe (Japan: a withdrawal at the counter needs the passbook and the seal): One person cannot take company money out of the bank alone, which breaks the chain to Gate B."
     ],
     "Gate A2: staff who handle cash, expenses or company cards skim takings, claim false expenses or make personal purchases": [
      "[Deterrence][Organization] Cash recyclers or smart safes and POS systems with a full audit trail: Takings are counted and locked by the machine, so cash cannot be skimmed unseen, which breaks the chain to Gate B.",
@@ -5607,7 +5641,8 @@
     ],
     "Gate B: money is diverted from the organization (starting threat)": [
      "[Detection][Organization] Automated reconciliation and anomaly detection on payments (duplicate invoices, new payees, round amounts, payments to staff bank accounts): Unusual payments are flagged within days, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
-     "[Detection][Organization] External audit and surprise cash counts by an outside firm under contract: Diversions are found by people the insider does not control, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] External audit, or in a small company a monthly check of the books against the original documents by an outside tax accountant (Japan: e.g. the monthly visits of TKC accountants, 月次巡回監査), with surprise cash counts, under contract: Diversions are found by people the insider does not control, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] The owner's own view-only access to the company's bank accounts, with statements brought into cloud accounting automatically (Japan: e.g. freee): The owner sees every withdrawal without going through the accountant, so a small, repeated loss does not stay hidden for years, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: the diversion goes unnoticed and the losses grow": []
    },
@@ -7008,7 +7043,7 @@
     "A1: a parent or partner needs more care as they age, after an illness or with dementia → B (the family carer cannot keep up the care alone: starting threat)",
     "A2: a relative with dementia leaves home alone and wanders → B2 (the relative goes missing: starting threat)"
    ],
-   "note": "Multi type. [Subject] An individual or family who cares for a relative. The relative's illness and treatment are medical and are not covered; this covers the arrangements around care. For falls and bath accidents, see home_accident. STOP Rule: ageing, illness and dementia in a family member (cannot be controlled). A1 → B (the family carer cannot keep up the care alone: starting threat) → C (the carer's health, work or money gives out) → D (the carer must leave work or the family's finances collapse). A2 (wandering) → B2 (the relative goes missing: starting threat) → C2 (the relative is hurt or dies, or causes an accident that harms others or their property, and the family is asked to pay: final threat). Draw A2 when the worry is about wandering or getting lost; draw A1 when it is about the burden of care; draw both when it is about both. The worst cases are D and C2; state '(via Gate D)' or '(via Gate C2)'. Watching the relative all the time, locking them in, trying harder and asking relatives for help now and then depend on people and are not shields; public care services, sensors and insurance are.",
+   "note": "Multi type. [Subject] An individual or family who cares for a relative. The relative's illness and treatment are medical and are not covered; this covers the arrangements around care. For falls and bath accidents, see home_accident; for a relative who forgets and spends or withdraws too much money, use financial_elderly. STOP Rule: ageing, illness and dementia in a family member (cannot be controlled). A1 → B (the family carer cannot keep up the care alone: starting threat) → C (the carer's health, work or money gives out) → D (the carer must leave work or the family's finances collapse). A2 (wandering) → B2 (the relative goes missing: starting threat) → C2 (the relative is hurt or dies, or causes an accident that harms others or their property, and the family is asked to pay: final threat). Draw A2 when the worry is about wandering or getting lost; draw A1 when it is about the burden of care; draw both when it is about both. The worst cases are D and C2; state '(via Gate D)' or '(via Gate C2)'. Watching the relative all the time, locking them in, trying harder and asking relatives for help now and then depend on people and are not shields; public care services, sensors and insurance are.",
    "structure": {
     "stop_rule": "Ageing, illness and dementia in a family member (cannot be controlled)",
     "start_threat": "The family carer cannot keep up the care alone, or a relative with dementia goes missing",
@@ -7059,32 +7094,42 @@
     "locked out of Gmail",
     "lost all my photos when my account was closed",
     "inactive account deleted",
-    "Sign in with Google stopped working"
+    "Sign in with Google stopped working",
+    "online shop account suspended",
+    "seller account suspended",
+    "Instagram account banned and I sell there",
+    "lost my income when my account was banned"
    ],
-   "definition": "A platform suspends, locks or deletes the person's main account, and their data and access to other services are lost.",
+   "definition": "A platform suspends, locks or deletes the person's main account, or the shop or social media account they earn with, and their data, access to other services or income is lost.",
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
     "A1: the provider's automated systems flag the account and suspend it (a policy or safety detection, sometimes by mistake) → B (the account is suspended, locked or deleted: starting threat)",
     "A2: a payment problem locks the account (a declined card, an unpaid subscription or a chargeback) → B (the account is suspended, locked or deleted: starting threat)",
-    "A3: the account is deleted for inactivity (for example, Google may delete a personal account that has not been used for two years) → B (the account is suspended, locked or deleted: starting threat)"
+    "A3: the account is deleted for inactivity (for example, Google may delete a personal account that has not been used for two years) → B (the account is suspended, locked or deleted: starting threat)",
+    "A4: a platform suspends the online shop or the social media account that the person sells through (sometimes by mistake, or after an intruder misused it) → B2 (selling and contact with customers stop: starting threat)"
    ],
-   "note": "Single type. [Subject] An individual whose mail, photos, files, purchases and sign-ins depend on one big account (Google, Apple, Microsoft). For an attacker taking over the account, use account_takeover; for what happens to accounts when their holder dies, use digital_legacy; for an organization's cloud service going down, use service_outage. STOP Rule: the provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled). A1 (automated flagging), A2 (a payment problem) or A3 (deletion for inactivity) → B (the account is suspended, locked or deleted: starting threat) → C1 (mail, photos, documents and purchases in the account cannot be reached) → D1 (the data is lost for good) / C2 (sign-ins and password resets for other services that rely on this account or its address stop working) → D2 (the person is locked out of banking, work or other services). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Gates A1 and A3 are left empty on purpose: the provider's decision cannot be blocked, and signing in regularly or 'following the rules' depends on the person and is not a shield. Draw only the routes the worry describes: A1 for a ban or suspension, A2 for a payment problem, A3 for an unused account; A1 if it names none. After B, draw C1 and C2 unless the worry names only one.",
+   "note": "Single type. [Subject] An individual whose mail, photos, files, purchases and sign-ins depend on one big account (Google, Apple, Microsoft), or who earns a living through an online shop or a social media account. For an attacker taking over the account, use account_takeover; for what happens to accounts when their holder dies, use digital_legacy; for an organization's cloud service going down, use service_outage. STOP Rule: the provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled). A1 (automated flagging), A2 (a payment problem) or A3 (deletion for inactivity) → B (the account is suspended, locked or deleted: starting threat) → C1 (mail, photos, documents and purchases in the account cannot be reached) → D1 (the data is lost for good) / C2 (sign-ins and password resets for other services that rely on this account or its address stop working) → D2 (the person is locked out of banking, work or other services). A4 (a platform suspends the online shop or the social media account that the person sells through (sometimes by mistake, or after an intruder misused it)) → B2 (selling and contact with customers stop: starting threat) → D3 (income is lost, and the person cannot pay for living or for the business). The worst cases are D1, D2 and D3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate D3)'. Gates A1 and A3 are left empty on purpose: the provider's decision cannot be blocked, and signing in regularly or 'following the rules' depends on the person and is not a shield. Draw only the routes the worry describes: A1 for a ban or suspension, A2 for a payment problem, A3 for an unused account, A4 alone when the person sells or earns through the account; A1 if it names none. After B, draw C1 and C2 unless the worry names only one.",
    "structure": {
     "stop_rule": "The provider's automated enforcement, payment and inactivity policies, which decide alone whether an account stays open (cannot be controlled)",
     "start_threat": "The account is suspended, locked or deleted",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2; A4 → B2 → D3",
     "gates_without_shields": {
      "D1": "the data is lost for good",
-     "D2": "the person is locked out of banking, work or other services"
+     "D2": "the person is locked out of banking, work or other services",
+     "D3": "income is lost, and the person cannot pay for living or for the business"
     },
     "final_gates": [
      "D1",
-     "D2"
+     "D2",
+     "D3"
     ],
     "default_starts": [
      "A1"
-    ]
+    ],
+    "if_happening_now_by_entry": {
+     "A4": "Appeal through the platform's own form, and keep the notice and the papers that show who you are and where the goods came from. Do not open a new account to get around the suspension: it can be closed too. If someone may have got into your account, change the password of the account and of its email. Save every order you can still see, and tell the customers who are waiting what will happen to their orders. Ask when the sales money being held will be paid. For help in Japan, sellers on Amazon, Rakuten Ichiba, Yahoo! Shopping and Qoo10 can use the free consultation desk set up by the economy ministry (デジタルプラットフォーム取引相談窓口)."
+    }
    },
    "key_shields": {
     "Gate A1: the provider's automated systems flag the account and suspend it (a policy or safety detection, sometimes by mistake)": [],
@@ -7099,10 +7144,20 @@
      "[Deterrence][Individual] A password manager that does not depend on that account (e.g. 1Password, Bitwarden), holding a separate password or passkey for each important service instead of 'Sign in with Google' or 'Sign in with Apple': Other services can still be opened, which breaks the chain to Gate C2."
     ],
     "Gate C1: mail, photos, documents and purchases in the account cannot be reached": [],
-    "Gate C2: sign-ins and password resets for other services that rely on this account or its address stop working": []
+    "Gate C2: sign-ins and password resets for other services that rely on this account or its address stop working": [],
+    "Gate A4: a platform suspends the online shop or the social media account that the person sells through (sometimes by mistake, or after an intruder misused it)": [
+     "[Deterrence][Individual] Two-step verification on the shop, the social media account and the email address behind them: An intruder with a stolen password cannot get in and post or sell things that get the account suspended, which breaks the chain to Gate B2.",
+     "[Defense][Individual] The same goods on sale in two shops run by different companies (e.g. a marketplace and a shop of your own): When one is suspended, the other can still take orders, which breaks the chain to Gate B2.",
+     "[Recovery][Individual] Customer mailing list kept outside the shop and social media, with a sign-up form linked from every page (e.g. Mailchimp's hosted form, whose list can be exported): Customers who signed up can be told where the shop has moved, which breaks the chain to Gate B2."
+    ],
+    "Gate B2: selling and contact with customers stop (starting threat)": [
+     "[Defense][Individual] Sales money paid out to your bank account automatically, on the shortest cycle the site offers (Japan: e.g. minne pays every month without a request once a bank account is registered): Less money is left on the site when the account is suspended, which breaks the chain to Gate D3."
+    ]
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Individual] Out-of-court dispute settlement for decisions by online platforms (EU: certified bodies under Article 21 of the Digital Services Act, such as Appeals Centre Europe): An independent body reviews the suspension and can disagree with the platform, which may then restore the account and its data."
+    "(via Gate D1) [Recovery][Individual] Out-of-court dispute settlement for decisions by online platforms (EU: certified bodies under Article 21 of the Digital Services Act, such as Appeals Centre Europe): An independent body reviews the suspension and can disagree with the platform, which may then restore the account and its data.",
+    "(via Gate D3) [Recovery][Individual] Out-of-court dispute settlement for decisions by online platforms (EU: certified bodies under Article 21 of the Digital Services Act, such as Appeals Centre Europe): An independent body reviews the suspension and can disagree with the platform, which may then restore the account and its data.",
+    "(via Gate D3) [Recovery][Individual] Loans for people in business on their own whose sales have fallen (Japan: the emergency loans of the small enterprise mutual aid plan, 小規模企業共済, for members who have paid in, and the safety net loans of the Japan Finance Corporation): Money for living and materials is lent, under each lender's conditions, while the shop is rebuilt."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -10027,6 +10082,53 @@
     "(via Gate D) [Recovery][Organization] Liability insurance for towns and villages (Japan: the general liability scheme of the National Association of Towns and Villages): Compensation that the town owes for a defect in a road or a sewer is paid within the policy."
    ],
    "last_checked": "2026-12-26 18:00"
+  },
+  "lost_outdoors": {
+   "keywords": [
+    "lost in the mountains",
+    "lost while hiking",
+    "father picks wild plants alone",
+    "mushroom picking alone",
+    "gathering wild plants",
+    "hiker did not come home",
+    "overdue hiker"
+   ],
+   "definition": "Someone who hikes or gathers wild plants in the mountains or woods gets lost or hurt, no one finds them in time, and they die of cold or injury.",
+   "stop_rule_type": "single",
+   "max_depth": "E",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: paths and landmarks are hard to see in the mountains or woods → B (the person loses the way or is hurt, and cannot get back: starting threat) → C (no one knows where the person is, and they cannot call for help) → D (the person spends the night in the cold and rain before anyone comes) → E (the person dies or is left with a lasting injury)"
+   ],
+   "note": "Single type. [Subject] An individual who hikes or gathers wild plants or mushrooms, or the family of one. For an avalanche use avalanche; for lightning use lightning_strike; for a bear use bear_damage; for a relative with dementia who wanders from home use family_care. STOP Rule: mountains and woods with few paths and signs, weak phone signal and cold nights (cannot be controlled). Never use 'going alone' or 'getting absorbed' as the STOP Rule. A (paths and landmarks are hard to see in the mountains or woods) → B (the person loses the way or is hurt, and cannot get back: starting threat) → C (no one knows where the person is, and they cannot call for help) → D (the person spends the night in the cold and rain before anyone comes) → E (the person dies or is left with a lasting injury: final threat). The worst case is E; state '(via Gate E)'. Gate B has no shield: a map app helps only if the person downloads the map, starts the app and looks at it, so it is not a shield, though the reply may mention it. Telling the family where they are going, handing in a climbing plan and going with others depend on the person each time and are not shields. In Japan a personal locator beacon (PLB) may be used only at sea, so do not offer one for the mountains there.",
+   "structure": {
+    "stop_rule": "Mountains and woods with few paths and signs, weak phone signal and cold nights (cannot be controlled)",
+    "start_threat": "The person loses the way or is hurt, and cannot get back",
+    "threat_chain": "A → B (starting threat) → C → D → E",
+    "gates_without_shields": {
+     "E": "the person dies or is left with a lasting injury"
+    },
+    "final_gates": [
+     "E"
+    ],
+    "if_happening_now": "If someone has not come back when expected and you cannot reach them, call the police now (US 911, UK 999, Australia 000, Japan 110); in the UK, ask for the police and then mountain rescue. Do not wait until morning, and do not search the mountain with the family alone. Tell them where the person usually goes, the car and its number, the clothes, the phone, and any locator or search service they carry. If you are the one who is lost: stop, stay where you are, call for help, keep dry and out of the wind, save the battery, and make noise and light so that others can find you."
+   },
+   "key_shields": {
+    "Gate A: paths and landmarks are hard to see in the mountains or woods": [],
+    "Gate B: the person loses the way or is hurt, and cannot get back (starting threat)": [
+     "[Detection][Individual] Small locator from a members' search service, kept switched on in the backpack (Japan: COCOHELI, about two months on one charge): It sends its own radio signal without a phone network, even if the person cannot move, so helicopters, drones and ground teams can find them once the family reports it, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Recovery][Individual] A phone or satellite messenger that can send an SOS where there is no mobile signal (iPhone 14 or later; Garmin inReach with a service plan): The person can send their position to rescuers from the open, and an iPhone can also report a hard fall by itself when the owner does not respond, which breaks the chain to Gate C.",
+     "[Detection][Individual] Location sharing with family set up in advance (Google Maps or Apple Find My): Where there is no signal it stops, but the family can still see the last place it reached, so the search starts closer, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate C: no one knows where the person is, and they cannot call for help": [
+     "[Defense][Individual] Emergency kit that always stays in the backpack (a headlamp, an emergency shelter sheet, rain gear, warm clothes, a whistle, water, food and a phone power bank): The person can stay dry and warm and be found by light and sound, which breaks the chain to Gate D."
+    ],
+    "Gate D: the person spends the night in the cold and rain before anyone comes": []
+   },
+   "worst_case_shields": [
+    "(via Gate E) [Recovery][Individual] Insurance that pays search and rescue costs, with terms that cover gathering wild plants as well as hiking (Japan: e.g. search and rescue cost insurance for outdoor activities, up to 3 million yen): It helps to pay for private helicopters and search teams, up to the limit of the policy."
+   ],
+   "last_checked": "2026-12-27 12:30"
   }
  }
 }
