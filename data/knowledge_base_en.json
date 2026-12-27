@@ -166,7 +166,7 @@
     "Gate F1: fraudulent transfer from online banking": [
      "[Defense][Both] Lower daily transfer limits in online banking: The bank enforces a low daily limit on transfers to new payees, which caps the loss and breaks the chain to bankruptcy (Gate G1).",
      "[Detection][Both] Real-time transaction alerts by push notification or text: Every transfer triggers an instant alert so the account can be frozen within minutes, which breaks the chain to bankruptcy (Gate G1). The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): an intruder who signs in cannot move the savings, which breaks the chain to bankruptcy (Gate G1)."
+     "[Defense][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): an intruder who signs in cannot move the savings, which breaks the chain to bankruptcy (Gate G1)."
     ],
     "Gate C2: opens the email's attachment": [
      "[Deterrence][Organization] Blocking macros in files from the internet by policy (Microsoft 365 Group Policy or Intune): In Office for Windows, macros in files marked as from the internet are blocked unless the file is in a trusted location or signed by a trusted publisher, so macro malware does not run just because an attachment is opened, which breaks the chain to Gates D21, D22 and D23.",
@@ -198,7 +198,7 @@
     "Gate F22: fraudulent transfer": [
      "[Defense][Both] Lower daily transfer limits: The bank enforces a low daily limit, which caps the loss and breaks the chain to bankruptcy (Gate G22).",
      "[Detection][Both] Transaction alerts and the bank's fraud monitoring: Instant alerts and automated holds on unusual payments stop further transfers, which breaks the chain to bankruptcy (Gate G22).",
-     "[Deterrence][Individual] Savings kept where online transfers are switched off (view-only or a $0/£0 online transfer limit, after data theft): an intruder who signs in with stolen data cannot move the savings, which breaks the chain to bankruptcy (Gate G22)."
+     "[Defense][Individual] Savings kept where online transfers are switched off (view-only or a $0/£0 online transfer limit, after data theft): an intruder who signs in with stolen data cannot move the savings, which breaks the chain to bankruptcy (Gate G22)."
     ],
     "Gate D23: data is encrypted": [
      "[Recovery][Both] Automatic versioned cloud backup with deletion protection (e.g. Backblaze with Object Lock; file version history in OneDrive or Google Drive keeps earlier versions but has no such lock): Backups run automatically and locked versions cannot be deleted by malware on the PC, so files can be restored from before the encryption, which breaks the chain to an unusable PC (Gate F232)."
@@ -1305,7 +1305,7 @@
      "[Deterrence][Individual] Video doorbell and cameras with cloud recording: Visible cameras put a stalker off, and anyone approaching the home is recorded automatically and the footage is kept off-site as evidence, which breaks the chain to Gate C."
     ],
     "Gate C: routines are learned": [
-     "[Recovery][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order; Japan: a prohibition order under the Anti-Stalking Act, requested through the police): An official order bans contact and approach, and breaching it can be punished, in many places as a crime, which breaks the chain to Gate D.",
+     "[Defense][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order; Japan: a prohibition order under the Anti-Stalking Act, requested through the police): An official order bans contact and approach, and breaching it can be punished, in many places as a crime, which breaks the chain to Gate D.",
      "[Detection][Individual] Monitored personal safety alarm with GPS: One press sends your location to a monitoring center or family, so help comes quickly, which breaks the chain to Gate D.",
      "[Detection][Individual] Court-ordered GPS monitoring of the offender with a victim alert app (e.g. SCRAM Ally, Washington State's victim notification program): the victim's phone and the monitoring center are alerted when the offender comes within a set distance, so that they or the victim can call the police, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Smart lock with auto-lock and rekeyed locks: Doors lock automatically and old or copied keys stop working, which breaks the chain to Gate D.",
@@ -1979,10 +1979,10 @@
     ],
     "Gate B1: the wind damages the building": [
      "[Detection][Individual] Signing up for official emergency alerts (Japan: emergency area mail, which needs no sign-up, and a city or prefecture disaster app; US: your county's alert system and FEMA app, NOAA Weather Radio with SAME; UK: Met Office weather warnings by app or email, and Environment Agency / SEPA / Natural Resources Wales flood warnings; Australia: your state's emergency app such as Hazards Near Me NSW or VicEmergency): Warnings for your area arrive by phone, text or radio without having to look for them, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1."
+     "[Defense][Individual] Storm shelter or safe room built to FEMA P-361 / ICC 500 (US tornado and hurricane areas): A hardened room gives protection even if the house is damaged, which breaks the chain to Gate D1."
     ],
     "Gate B2: the power is cut for a long time": [
-     "[Deterrence][Individual] Backup power (battery storage or a generator with a transfer switch): Heating that runs on electricity can keep working if the power source is large enough, as can lights and communication, and a generator must run outdoors, away from doors and windows, which breaks the chain to Gate C2. Limit: for a medical device, ask its maker which power source is safe, because some makers of backup power say not to connect life-critical devices.",
+     "[Defense][Individual] Backup power (battery storage or a generator with a transfer switch): Heating that runs on electricity can keep working if the power source is large enough, as can lights and communication, and a generator must run outdoors, away from doors and windows, which breaks the chain to Gate C2. Limit: for a medical device, ask its maker which power source is safe, because some makers of backup power say not to connect life-critical devices.",
      "[Defense][Individual] Cold-weather kit at home (warm bedding, layers, battery lights and radio, food that needs no cooking): Once in place, it keeps people warm, informed and fed through a long outage, which breaks the chain to Gate C2.",
      "[Detection][Individual] Carbon monoxide alarm with battery power or battery backup: Fumes from a generator, heater or stove used during the outage set off the alarm before they harm anyone, which breaks the chain to Gate C2. The final decision and action rest with whoever hears the alarm: get out at once.",
      "[Defense][Individual] A heat source that needs no mains power, installed and vented for indoor use (for example a vented gas or wood stove fitted by a professional): The home keeps one safe warm room without electricity, which breaks the chain to Gate C2.",
@@ -2176,7 +2176,7 @@
     ],
     "Gate B2: furniture and objects fall": [],
     "Gate B3: power, water and gas stop": [
-     "[Deterrence][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate D."
+     "[Defense][Individual] Backup power and stored water (battery storage, generator, water storage tanks): Electricity and water are available for days during an outage, which breaks the chain to Gate D."
     ],
     "Gate C: people inside are killed or injured by falling furniture, objects and debris": [],
     "Gate D: life after the quake is threatened (shelters, outages, disaster-related deaths)": []
@@ -2236,7 +2236,7 @@
     "Gate C: people are trapped in the collapsed building": [
      "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, so leaking gas is less likely to start a fire in the rubble, which breaks the chain to Gate D1.",
      "[Detection][Individual] Location sharing with family set up in advance (Find My on iPhone, location sharing in Google Maps): As long as the phone is on and connected, your family can tell rescuers where you are, so the search is shorter, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Home fire sprinkler system: If the pipes and water supply survive the shaking and the collapse, sprinklers start automatically and hold the fire back, which breaks the chain to Gate D1.",
+     "[Defense][Individual] Home fire sprinkler system: If the pipes and water supply survive the shaking and the collapse, sprinklers start automatically and hold the fire back, which breaks the chain to Gate D1.",
      "[Detection][Individual] Personal safety alarm or phone with emergency SOS and location sharing: The alarm's sound tells people nearby where you are, and the phone, if you can reach it and it has a signal, can send your location to rescuers, which helps them find you and breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D1: fire spreads to the trapped people": [],
@@ -2290,7 +2290,7 @@
      "[Deterrence][Individual] Anchoring furniture near heaters: Furniture cannot fall onto heaters, which breaks the chain to Gate B3."
     ],
     "Gate B1: leaking gas ignites": [
-     "[Deterrence][Individual] Home fire sprinkler system: Sprinklers start automatically and hold back the fire, which breaks the chain to Gate C. Limit: an earthquake can cut the water supply."
+     "[Defense][Individual] Home fire sprinkler system: Sprinklers start automatically and hold back the fire, which breaks the chain to Gate C. Limit: an earthquake can cut the water supply."
     ],
     "Gate B2: damaged wiring starts a fire, including when power comes back": [],
     "Gate B3: a heater tips over and sets nearby items on fire": [
@@ -2364,7 +2364,7 @@
      "[Deterrence][Individual] Seismic retrofit (cripple-wall bracing and foundation bolting; California Earthquake Brace + Bolt grants; Japan: assessment and retrofit of homes built before June 1981, with subsidies from many municipalities): The house stays on its foundation, which breaks the chain to Gate B1.",
      "[Deterrence][Individual] Anchoring furniture, TVs and water heaters: Heavy items cannot fall on people, which breaks the chain to Gate B2.",
      "[Deterrence][Individual] Automatic seismic gas shutoff valve: Gas is cut off automatically in strong shaking, which breaks the chain to Gate B4.",
-     "[Deterrence][Individual] Home fire sprinkler system: A fire that starts is held back before it spreads through the home, which breaks the chain to Gate B4.",
+     "[Defense][Individual] Home fire sprinkler system: A fire that starts is held back before it spreads through the home, which breaks the chain to Gate B4.",
      "[Deterrence][Individual] Space heaters with automatic tip-over shutoff: Heaters switch off if they fall, which breaks the chain to Gate B4."
     ],
     "Gate A2: a tsunami reaches the coast": [
@@ -2375,7 +2375,7 @@
     ],
     "Gate B2: furniture and heavy items fall on people": [],
     "Gate B3: power, water and gas stop": [
-     "[Deterrence][Individual] Backup power and stored water: Electricity and water are available for days during outages, which breaks the chain to Gate C."
+     "[Defense][Individual] Backup power and stored water: Electricity and water are available for days during outages, which breaks the chain to Gate C."
     ],
     "Gate B4: fires break out and spread to the home": [
      "[Detection][Individual] Interconnected smoke alarms: Every alarm sounds when one detects smoke, so people have more time to get out, which breaks the chain to Gate C. The final decision and action rest with whoever hears the alarm: get out at once."
@@ -2721,7 +2721,7 @@
    "entry_routes": [
     "A: a fake online shop appears in ads or search results and the person opens it → B (orders and pays on the fake shop)"
    ],
-   "note": "Single type. STOP Rule: scam groups set up and run fake online shops that imitate real stores or genuine products and promote them through ads and search results (cannot be controlled). A (the person opens the fake shop) → B (orders and pays) → C1 (the goods never arrive and the money is lost) / C2 (the card details entered are misused elsewhere). The final threats are C1 and C2. Shields: card transaction alerts work after misuse starts, so they go at C2. 3-D Secure is risk-based: do not claim a card number alone can never be used. 'Check the company before buying' or 'avoid suspicious shops' depend on judgment and are not shields. Reporting to the police or a consumer body is not a shield. Phishing (email), smishing (text) and investment scams are separate categories. Ads that use deepfake videos of celebrities, doctors or TV presenters to sell pills, supplements, creams or 'cures' count as Gate A: they lead to a fake or dishonest shop. When the ad offers a free or cheap trial, also consider subscription_trap. Whether the product is safe or works is a medical question the map does not answer; the reply says not to take it without asking a doctor or pharmacist.",
+   "note": "Single type. STOP Rule: scam groups set up and run fake online shops that imitate real stores or genuine products and promote them through ads and search results (cannot be controlled). A (the person opens the fake shop) → B (orders and pays) → C1 (the goods never arrive and the money is lost) / C2 (the card details entered are misused elsewhere). The final threats are C1 and C2. 3-D Secure is risk-based: do not claim a card number alone can never be used. 'Check the company before buying' or 'avoid suspicious shops' depend on judgment and are not shields. Reporting to the police or a consumer body is not a shield. Phishing (email), smishing (text) and investment scams are separate categories. Ads that use deepfake videos of celebrities, doctors or TV presenters to sell pills, supplements, creams or 'cures' count as Gate A: they lead to a fake or dishonest shop. When the ad offers a free or cheap trial, also consider subscription_trap. Whether the product is safe or works is a medical question the map does not answer; the reply says not to take it without asking a doctor or pharmacist.",
    "structure": {
     "stop_rule": "Scam groups set up and run fake online shops and promote them through ads and search results (cannot be controlled)",
     "start_threat": "The person opens a fake online shop",
@@ -2741,12 +2741,9 @@
     ],
     "Gate B: the person orders and pays on the fake shop": [
      "[Deterrence][Individual] Single-use or merchant-locked virtual card for online shopping (US: e.g. Privacy.com; UK and Australia: e.g. Revolut single-use virtual cards): The card number given to the shop expires after one payment or works only at that merchant, so details entered on a fake shop cannot be used elsewhere, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] Card 3-D Secure with in-app approval (Visa Secure, Mastercard Identity Check): Online payments the issuer judges risky may need an extra approval, for example in your banking app, so card details entered on a fake shop are harder to use elsewhere, which breaks the chain to Gate C2.",
-     "[Defense][Individual] Lower card spending limit set in the banking app: A limit close to everyday needs caps both the amount paid to the fake shop and any later misuse, which keeps the loss small at Gates C1 and C2. Limit: it does not stop the first payment."
+     "[Deterrence][Individual] Card 3-D Secure with in-app approval (Visa Secure, Mastercard Identity Check): Online payments the issuer judges risky may need an extra approval, for example in your banking app, so card details entered on a fake shop are harder to use elsewhere, which breaks the chain to Gate C2."
     ],
-    "Gate C2: the card details entered are misused elsewhere": [
-     "[Detection][Individual] Instant card transaction alerts: Every card use triggers an alert, so the first misuse is caught and the card frozen at once, which keeps the misuse from being repeated. Limit: it comes after the first charge. The final decision and action rest with whoever receives the alert."
-    ]
+    "Gate C2: the card details entered are misused elsewhere": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Card protection when goods never arrive (UK: Section 75 of the Consumer Credit Act for a single item over £100 and up to £30,000 paid by credit card, chargeback below that; US: Fair Credit Billing Act dispute in writing within 60 days of the statement; Australia: chargeback through your card issuer): The card issuer can return money paid for goods that were never delivered, under each scheme's conditions.",
@@ -3831,7 +3828,7 @@
    },
    "key_shields": {
     "Gate A1: heavy rain, a river or a storm surge floods the area": [
-     "[Defense][Both] Passive automatic flood barrier at the garage or car park entrance (a barrier that floats up on rising water with no power or person, e.g. FloodBreak; Japan: self-raising flood barriers): Water is kept out of the garage or car park even when no one is there, which breaks the chain to Gate B1. It fails if the water rises above the barrier.",
+     "[Deterrence][Both] Passive automatic flood barrier at the garage or car park entrance (a barrier that floats up on rising water with no power or person, e.g. FloodBreak; Japan: self-raising flood barriers): Water is kept out of the garage or car park even when no one is there, which breaks the chain to Gate B1. It fails if the water rises above the barrier.",
      "[Deterrence][Both] Parking contracted above the expected flood depth (an upper floor of a multi-storey car park, or a space or depot outside the flood zone on the hazard map): The vehicle is kept where the floodwater does not reach, which breaks the chain to Gate B1."
     ],
     "Gate B1: floodwater reaches the place where the vehicle is parked (a home garage or driveway, a car park, a depot or a dealer's lot)": [],
@@ -4554,7 +4551,7 @@
     ],
     "Gate A2: a flood, storm surge, typhoon, hurricane or tornado hits the site": [
      "[Deterrence][Organization] Critical equipment raised above the expected flood depth (electrical rooms, generators, servers and key machines placed above the depth on the local hazard map): Water that enters the site does not reach what keeps the business running, which breaks the chain to Gate B.",
-     "[Defense][Organization] Flood barriers fitted at entrances and openings (flood boards that drop into fixed frames, automatic flood gates) and backflow valves on drains: Water is kept out of the building, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Flood barriers fitted at entrances and openings (flood boards that drop into fixed frames, automatic flood gates) and backflow valves on drains: Water is kept out of the building, which breaks the chain to Gate B.",
      "[Defense][Organization] Wind-resistant roofing, cladding and shutters on openings: Roofs and windows hold in typhoon-force wind, so rain does not pour in, which breaks the chain to Gate B."
     ],
     "Gate A3: a disaster elsewhere stops suppliers, power or water, even though the site itself is undamaged": [
@@ -6092,7 +6089,7 @@
     "Gate C2: the operator is held liable and services stop": [],
     "Gate C3: people end up in cold water, and no one knows where they are": [
      "[Detection][Organization] Beacon that floats free and sends the ship's position by itself (EPIRB; Japan: this or an AIS transmitter is being required on small passenger ships since April 2024): The rescuers know where to go even if no one on board can call, so help can come in time, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
-     "[Recovery][Individual] Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones): Your position reaches the rescue services even where there is no mobile signal, so help can come in time, which breaks the chain to Gate D2."
+     "[Detection][Individual] Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones): Your position reaches the rescue services even where there is no mobile signal, so help can come in time, which breaks the chain to Gate D2."
     ]
    },
    "worst_case_shields": [
@@ -7371,7 +7368,7 @@
     ],
     "Gate B: the person is threatened with exposure and told to pay (starting threat)": [
      "[Defense][Individual] Hash-blocking of intimate images on participating platforms (adults: StopNCII.org; under 18: NCMEC's Take It Down): A digital fingerprint is made on the person's own device and shared, so participating platforms can find matching images and remove those that break their rules, without the images leaving the device, which breaks the chain to Gate C2.",
-     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it, and gift-card and crypto purchases blocked on the card where the bank offers it: A rushed payment under pressure cannot go out at once, which breaks the chain to Gate C1."
+     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and gift-card and crypto purchases blocked on the card where the bank offers it: A rushed payment under pressure cannot go out at once, which breaks the chain to Gate C1."
     ],
     "Gate C1: the person pays": [],
     "Gate C2: the images are shared": [
@@ -7723,7 +7720,7 @@
      "[Deterrence][Individual] Parental controls that require a parent's approval before software is installed on a child's device (Microsoft Family Safety, Apple Screen Time, Google Family Link): A child cannot install file-sharing software from the official app store without the parent's approval, which breaks the chain to Gate B."
     ],
     "Gate B: the contract holder's details are disclosed by court order and a settlement demand arrives (starting threat)": [
-     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it: A large payment demanded in a hurry, real or fake, cannot go out at once, which gives time to check the claim with a lawyer and breaks the chain to Gate C."
+     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it: A large payment demanded in a hurry, real or fake, cannot go out at once, which gives time to check the claim with a lawyer and breaks the chain to Gate C."
     ]
    },
    "worst_case_shields": [
@@ -8859,7 +8856,7 @@
    },
    "key_shields": {
     "Gate A1: fireworks, thunder or another sudden loud noise panics the pet": [
-     "[Defense][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): a frightened pet cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
+     "[Deterrence][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): a frightened pet cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
     ],
     "Gate A2: the pet tries to get out through a door, gate or window": [
      "[Defense][Individual] Cat-proof screens or netting fitted to windows and balconies: the pet cannot get out through an open window or over a balcony, which breaks the chain to Gate B."
@@ -9169,7 +9166,7 @@
      "[Defense][Individual] A harness with a third strap around the belly (e.g. Ruffwear Web Master): A dog that backs away or twists is much less likely to slip out, so it stays on the lead, which breaks the chain to Gate B."
     ],
     "Gate A2: the dog gets out of the house or the garden, or runs up to someone at the gate": [
-     "[Defense][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): the dog cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
+     "[Deterrence][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): the dog cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
     ],
     "Gate B: the dog is loose or within reach of someone, and nothing holds it back (starting threat)": [],
     "Gate C: the dog bites the person or knocks them down": []
@@ -10204,7 +10201,7 @@
     "Gate A: paths and landmarks are hard to see in the mountains or woods": [],
     "Gate B: the person loses the way or is hurt, and cannot get back (starting threat)": [
      "[Detection][Individual] Small locator from a members' search service, kept switched on in the backpack (Japan: COCOHELI, about two months on one charge): It sends its own radio signal without a phone network, even if the person cannot move, so helicopters, drones and ground teams can find them once the family reports it, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
-     "[Recovery][Individual] A phone or satellite messenger that can send an SOS where there is no mobile signal (iPhone 14 or later; Garmin inReach with a service plan): The person can send their position to rescuers from the open, and an iPhone can also report a hard fall by itself when the owner does not respond, which breaks the chain to Gate C.",
+     "[Detection][Individual] A phone or satellite messenger that can send an SOS where there is no mobile signal (iPhone 14 or later; Garmin inReach with a service plan): The person can send their position to rescuers from the open, and an iPhone can also report a hard fall by itself when the owner does not respond, which breaks the chain to Gate C.",
      "[Detection][Individual] Location sharing with family set up in advance (Google Maps or Apple Find My): Where there is no signal it stops, but the family can still see the last place it reached, so the search starts closer, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: no one knows where the person is, and they cannot call for help": [
