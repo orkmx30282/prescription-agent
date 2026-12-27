@@ -5075,7 +5075,10 @@
      "A5": "The difficulty that frail patients and residents have in swallowing"
     },
     "only_for": {
-     "Early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team": [
+     "Cameras that find by themselves a resident who has slid off a bed or a wheelchair, and send an alert with video to staff phones (Japan: e.g. Konica Minolta's HitomeQ Care Support)": [
+      "A3"
+     ],
+     "In a hospital, early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team": [
       "A1",
       "A2",
       "A3",
@@ -5092,7 +5095,8 @@
     },
     "if_happening_now_by_entry": {
      "A5": "If someone is choking and cannot cough, speak or breathe, have someone call the emergency number (US 911, UK 999, Australia 000, Japan 119) and start first aid at once: back blows first, then abdominal thrusts if the blockage does not clear (no abdominal thrusts for babies under 1 or pregnant women). If the person stops responding, start CPR.",
-     "A1": "If a patient has been given the wrong drug or another patient's drug, stop it at once and call a doctor or the emergency team. Keep the IV access for treatment, but change the tubing, so that the drug left in it does not run or get flushed into the patient. Check the breathing, blood pressure and consciousness again and again. Keep the bag, the syringe, the old tubing and the labels. Check too on the patient the drug was meant for: that patient has missed a dose, or may be given the wrong one next."
+     "A1": "If a patient has been given the wrong drug or another patient's drug, stop it at once and call a doctor or the emergency team. Keep the IV access for treatment, but change the tubing, so that the drug left in it does not run or get flushed into the patient. Check the breathing, blood pressure and consciousness again and again. Keep the bag, the syringe, the old tubing and the labels. Check too on the patient the drug was meant for: that patient has missed a dose, or may be given the wrong one next.",
+     "A3": "If someone has fallen, do not lift them straight away. Check that they are awake and breathing normally, and look for a head injury, pain or a limb they cannot move. Call an ambulance at once (US 911, UK 999, Australia 000, Japan 119) if they passed out, are newly confused, vomit again and again, have a seizure, have a headache that gets worse, bleed heavily, cannot move an arm or a leg, or have a serious head injury. If you are not sure, ask a doctor (Japan: or call #7119 where it is available). While you wait for the ambulance, keep them still and warm. Tell the doctor or the ambulance crew if they take blood thinners. After a blow to the head, or a fall that nobody saw, check them again and again for at least 24 hours, and wake them for the checks. If someone has gone missing, call the police at once."
     }
    },
    "key_shields": {
@@ -5110,10 +5114,11 @@
      "[Detection][Organization] Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered: A device fault or a patient's alarm reaches someone at once, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: a frail or confused patient tries to get up or leave alone": [
+     "[Detection][Organization] Sensors under the mattress that alert staff when a resident wakes or sits up (Japan: e.g. Paramount Bed's Nemuri SCAN, which can be set for each resident to alert on waking, sitting up or leaving the bed): Staff know before the resident stands up alone, so they can get there in time even with few staff at night, which breaks the chain to Gate B3. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] Bed- and chair-exit sensors or monitoring cameras that alert staff, and door sensors for residents who may wander: Staff are called as soon as a patient starts to get up or leaves, which breaks the chain to Gate B3. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B3: the patient falls or wanders off": [
-     "[Defense][Organization] Low beds, floor mats beside beds, handrails and slip-resistant floors: A fall from bed or on the floor causes far less harm, which breaks the chain to Gate C."
+     "[Defense][Organization] Low beds, handrails, slip-resistant floors, and floors or mats that absorb the shock of a fall (Japan: e.g. Magic Shields' Coroyawa, which is firm to walk on and gives way when someone falls): A fall from bed or on the floor causes far less harm, which breaks the chain to Gate C."
     ],
     "Gate A4: patients, specimens and items are many and alike in surgery or tests": [
      "[Deterrence][Organization] Barcode labels printed at the bedside for specimens, and patient identity scanned before tests and procedures: A specimen or procedure cannot be matched to the wrong patient, which breaks the chain to Gate B4.",
@@ -5125,12 +5130,14 @@
     ],
     "Gate B5: a frail patient or resident is served food in a form they cannot swallow safely": [],
     "Gate C: a patient is harmed in care (starting threat)": [
-     "[Detection][Organization] Early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
+     "[Detection][Organization] Cameras that find by themselves a resident who has slid off a bed or a wheelchair, and send an alert with video to staff phones (Japan: e.g. Konica Minolta's HitomeQ Care Support): Staff do not have to wait for the next round to find someone who is down, so treatment starts sooner, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] In a hospital, early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D2: the organization is held liable and loses trust": []
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid within the policy or scheme.",
+    "(via Gate D1) [Recovery][Organization] Liability insurance for care homes and care services (Japan: e.g. the group insurance of the associations of care homes, or of a prefecture's council of social welfare): Compensation for a resident who is hurt or dies because of the home's fault is paid within the policy.",
     "(via Gate E) [Recovery][Organization] Liability insurance with high limits and business interruption cover: A large claim or a forced suspension does not ruin the organization."
    ],
    "last_checked": "2026-12-16 23:50"
@@ -5613,7 +5620,8 @@
     "final_gates": [
      "C1",
      "D"
-    ]
+    ],
+    "if_happening_now": "If someone needs help now and your phone does not connect, use a landline, a pay phone or a phone on another carrier, ask a neighbor or a nearby shop to call, or go straight to the nearest fire station. Keep automatic network selection switched on, because your phone may be able to reach the emergency number (US 911, UK 999, Australia 000, Japan 119) on another carrier's network. Do not call the emergency number just to test it."
    },
    "key_shields": {
     "Gate A: a carrier's network fails, or cables and base stations are cut by a disaster or accident": [
@@ -5621,6 +5629,7 @@
      "[Defense][Organization] Satellite internet as a backup line, with a router or SD-WAN that switches to it automatically (e.g. Starlink business plans): when ground cables and base stations are down, the office stays online over a link that uses no ground network nearby, which breaks the chain to Gate B. Limit: it needs power and a clear view of the sky, and heavy rain or snow can cause short dropouts or slow it down."
     ],
     "Gate B: mobile phones or the internet stop working (starting threat)": [
+     "[Defense][Individual] Fixed-line phone at home (a plain phone on an analog line, which needs no power from the wall, can also work in a power cut): It does not depend on the mobile network, so you can still call for help when mobile phones stop working, which breaks the chain to Gate C1.",
      "[Recovery][Individual] Emergency roaming between carriers (Japan: JAPAN Roaming since April 2026, free and with no sign-up, giving calls, SMS and slow data on another carrier's network, or emergency calls only; elsewhere, emergency calls on any available network): In a large disaster or outage, you may still be able to call for help on another network, which breaks the chain to Gate C1.",
      "[Recovery][Individual] A phone with satellite emergency messaging (e.g. Emergency SOS via satellite on recent iPhones, or satellite messaging on supported Android phones and carriers): You can reach emergency services from outdoors, with a clear view of the sky, where no network works, which breaks the chain to Gate C1.",
      "[Defense][Organization] Card terminals and POS with an offline mode that stores transactions and sends them later: Sales go on during the outage, which breaks the chain to Gate C2."
@@ -5895,7 +5904,28 @@
      "A3": "The hazards of the sea, such as weather, obstacles and technical faults, and the human limits of any crew"
     },
     "if_happening_now_by_entry": {
-     "A1": "If someone has fallen onto the track, press the emergency stop button on the platform or tell the station staff at once, and do not go down to the track yourself. If you have fallen, get off the track at once: some stations have a space under the platform or steps up to it."
+     "A1": "If someone has fallen onto the track, press the emergency stop button on the platform or tell the station staff at once, and do not go down to the track yourself. If you have fallen, get off the track at once: some stations have a space under the platform or steps up to it.",
+     "A3": "Put on a life jacket and follow the crew. Call for help and say when, where and what happened (US 911, UK 999, Australia 000, Japan 118 at sea). Put on warm clothes. Stay on the ship as long as it is safe, and if you have to leave it, get into a life raft without going into the water if you can. If you are in the water, get as much of your body out of it as you can, hold on to something that floats, keep still with your legs together and your arms folded, and stay close to the others. Swim only to reach a raft, the shore, something that floats or another person nearby."
+    },
+    "only_for": {
+     "Life rafts made to be boarded with less risk of falling into the water, and a beacon that floats free and sends the ship's position by itself (Japan: being required on small passenger ships since the Shiretoko accident; life rafts where the water gets cold)": [
+      "A3"
+     ],
+     "Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones)": [
+      "A3"
+     ],
+     "Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work)": [
+      "A1"
+     ],
+     "Compensation from the railway set by law (Japan: carriers' liability under passenger transport rules; EU: the passenger rights regulation for rail)": [
+      "A1"
+     ],
+     "Compensation from the airline (the Montreal Convention's carrier liability)": [
+      "A2"
+     ],
+     "Compensation from the ship's operator, backed by its passenger liability insurance (Japan: at least 100 million yen per passenger for licensed operators and 50 million yen for the others, in contracts since October 2024; EU: Regulation 392/2009)": [
+      "A3"
+     ]
     }
    },
    "key_shields": {
@@ -5911,12 +5941,18 @@
     "Gate A3: ships and ferries: collision, grounding, bad weather or overloading": [
      "[Detection][Organization] AIS, radar with collision alarms and electronic chart systems (ECDIS) with grounding alarms on ships: Other vessels and shallow water are shown with alarms in time to steer clear, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [],
+    "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [
+     "[Defense][Organization] Life rafts made to be boarded with less risk of falling into the water, and a beacon that floats free and sends the ship's position by itself (Japan: being required on small passenger ships since the Shiretoko accident; life rafts where the water gets cold): Passengers can wait for rescue out of the cold water, and the rescuers know where the ship is, which breaks the chain to Gate C1.",
+     "[Recovery][Individual] Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones): Your position reaches the rescue services even where there is no mobile signal, so help can come in time, which breaks the chain to Gate C1."
+    ],
     "Gate C2: the operator is held liable and services stop": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
-    "(via Gate C1) [Recovery][Individual] Travel accident insurance and compensation set by law or treaty (air: the Montreal Convention's carrier liability; Japan: carriers' liability under passenger transport rules; EU: passenger rights regulations for rail, air and sea): Passengers and families can claim treatment costs and compensation.",
+    "(via Gate C1) [Recovery][Individual] Travel accident insurance: Treatment costs, and a benefit after a death or a lasting injury, are paid within the policy.",
+    "(via Gate C1) [Recovery][Individual] Compensation from the railway set by law (Japan: carriers' liability under passenger transport rules; EU: the passenger rights regulation for rail): Passengers and families can claim treatment costs and compensation.",
+    "(via Gate C1) [Recovery][Individual] Compensation from the airline (the Montreal Convention's carrier liability): Passengers and families can claim treatment costs and compensation.",
+    "(via Gate C1) [Recovery][Individual] Compensation from the ship's operator, backed by its passenger liability insurance (Japan: at least 100 million yen per passenger for licensed operators and 50 million yen for the others, in contracts since October 2024; EU: Regulation 392/2009): Passengers and families can claim treatment costs and compensation.",
     "(via Gate C1) [Recovery][Individual] Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work): Treatment and part of the lost wages are paid, and the family receives benefits after a death.",
     "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident."
    ],
@@ -7613,6 +7649,10 @@
      "A1": "Scammers who send fake bills and fake debt-collection threats",
      "A2": "Scammers who send official-looking notices",
      "A3": "Look-alike sites that charge for free government forms"
+    },
+    "if_happening_now_by_entry": {
+     "A1": "Do not call the number on the notice, and do not pay the way it tells you to. Look up the number of the court, agency or company yourself and ask if the notice is real. Do not ignore a real court paper, even if you owe nothing: answer it by its deadline, or the court can decide without hearing you. In Japan, a real one comes in an envelope with the court's name and the words 特別送達, which the mail carrier hands to you, and a court never asks you to transfer money; the objection to a payment demand (支払督促) is due within two weeks. For help in Japan, call 188 or the police at #9110. If you have already paid, call your bank or card issuer at once, then the police.",
+     "A2": "Do not call the number on the notice, and do not pay the way it tells you to. Look up the number of the court, agency or company yourself and ask if the notice is real. Do not ignore a real court paper, even if you owe nothing: answer it by its deadline, or the court can decide without hearing you. In Japan, a real one comes in an envelope with the court's name and the words 特別送達, which the mail carrier hands to you, and a court never asks you to transfer money; the objection to a payment demand (支払督促) is due within two weeks. For help in Japan, call 188 or the police at #9110. If you have already paid, call your bank or card issuer at once, then the police."
     }
    },
    "key_shields": {
@@ -7626,6 +7666,7 @@
     ],
     "Gate B: the person or organization believes it owes money and is pressed to pay or to confirm personal details (starting threat)": [
      "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: A large 'fee' cannot be paid in a hurry, which breaks the chain to Gate C1.",
+     "[Deterrence][Individual] Low daily limit on ATM withdrawals and transfers (Japan: e.g. Sumitomo Mitsui Banking Corporation, where the limit can be lowered to 0 yen and cannot be raised at an ATM): Someone who hurries to an ATM cannot pay a large sum there, which breaks the chain to Gate C1.",
      "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, which breaks the chain to Gate D2.",
      "[Deterrence][Organization] Accounts-payable controls that pay only approved vendors and agencies, matched to a purchase order or a known filing (a vendor master list and three-way matching in the accounting system): A demand from an unknown 'agency' or registry is not paid, which breaks the chain to Gate C1."
     ],

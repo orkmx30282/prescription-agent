@@ -3452,3 +3452,11 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - care_safety A1: the advice to change the tubing follows NHS England's 2017 alert on drugs left in IV lines (NHS/PSA/D/2017/006), which is about anaesthetic and sedative drugs.
 - New shields: extreme_weather A2 heating that switches on by itself, with insulation; environmental_pollution A1 switching from a private well to the public supply, and public dispute settlement as a worst-case shield; online_defamation A1 Google Alerts for your own name.
 - Examples added: SATO's RFID wristband (care_safety), Nichicon's ESS-U4X home battery (extreme_weather).
+
+## 2026-12-27 (falls in care homes, passenger ships, no signal for 119, letters that pose as a court)
+- Found by comparing four prescriptions made by another AI (Gemini) from the worry text alone, and by its review of the care home prescription.
+- What to do if it is happening now: added for care_safety A3, public_transport_accident A3, comms_outage and fake_demand_notice A1 and A2.
+- New shields: care_safety (sensors that notice waking, cameras that find a fall, liability insurance for care homes); public_transport_accident A3 (life rafts and a beacon that floats free; a personal locator beacon or satellite messaging); comms_outage (a fixed-line phone at home); fake_demand_notice (a low daily limit at the ATM).
+- Compensation after an accident is split by railway, airline and ship (public_transport_accident), so a trip by boat no longer shows the Montreal Convention.
+- Workers' compensation for commuting accidents is shown only for trains (public_transport_accident A1), not for a trip by ship or plane.
+- Corrected: early warning scores with a rapid response team are marked as a hospital measure; floors that absorb the shock of a fall are added to low beds and handrails.
