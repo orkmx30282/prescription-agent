@@ -3514,3 +3514,11 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Names on the page: business_theft.
 - Found by comparing four worries with prescriptions and reviews made by other AI (Gemini, Copilot).
 - Tests: unpaid-client, freelance-no-clients, orchard-theft, crossing-stuck, festival-typhoon, and other cases of the changed categories.
+
+## 2026-12-27 (the real limit of the category list)
+- The automated test now checks the category list against the runtime's own limit, 65,536 characters (was a margin of our own, 62,500). It counts exactly as the runtime does. No keyword or definition changed.
+
+## 2026-12-27 (what a railway does now)
+- public_transport_accident: what to do if it is happening now is written for the operator too, for A1 (level crossings, collisions, derailments) and A4 (a person on the track). It told a railway what a driver or a passenger should do. The words for individuals did not change.
+- Sources: 49 U.S.C. 20152 and 49 CFR 234.305 (US: warn the trains first, then the police); the Japanese transport ministry's papers on stopping trains after an accident (2008) and on railway disasters; the UK Rule Book module TW1 (emergency group call). Read through an AI summary of each page on 2026-12-27. Not yet checked: an official text on staff going down to the track after a fall (A4).
+- Real-model test of 15:01 on 4a501b2: 16 of 16 as expected.
