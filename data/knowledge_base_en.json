@@ -664,7 +664,8 @@
      "[Deterrence][Organization] Management servers (Active Directory, virtual desktop and device management) reachable only from dedicated admin workstations on a separate admin network (tiered administration): A foothold on ordinary systems cannot reach the servers that control every PC, which breaks the chain to Gate D2.",
      "[Deterrence][Individual] Windows Controlled folder access on a home PC: Turned on once in Windows Security > Virus & threat protection > Ransomware protection, it lets only allowed apps change your protected folders, so ransomware that is not an allowed app cannot encrypt them, which breaks the chain to Gate E2.",
      "[Detection][Organization] SIEM (e.g. Microsoft Sentinel, Splunk): Authentication anomalies and internal scanning typical of lateral movement trigger alerts, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] SOAR (e.g. Microsoft Sentinel playbooks, Palo Alto Cortex XSOAR, Splunk SOAR): Playbooks can be set to isolate devices and block accounts automatically on detection, which breaks the chain to Gate D2."
+     "[Defense][Organization] SOAR (e.g. Microsoft Sentinel playbooks, Palo Alto Cortex XSOAR, Splunk SOAR): Playbooks can be set to isolate devices and block accounts automatically on detection, which breaks the chain to Gate D2.",
+     "[Detection][Organization] EDR (automatic device isolation, e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): When an attack is detected on a device, the device is cut off from the network automatically, where automatic response is turned on, so the attacker cannot use it to reach other machines, which breaks the chain to Gate D2."
     ],
     "Gate D1: the attacker escalates to administrator privileges": [
      "[Deterrence][Organization] Data minimization (automatic deletion after the retention period): Data no longer needed is deleted automatically, so there is less to steal, which breaks the chain to Gate E1.",
@@ -2954,10 +2955,12 @@
     "Gate C4: the attacker uses the staff account to get into the company's network, servers or cloud systems": [
      "[Detection][Organization] Identity threat detection and response (ITDR, e.g. Microsoft Defender for Identity, CrowdStrike Falcon Identity Protection): Suspicious authentication and privilege activity after login can be detected, and the account disabled automatically where that is turned on, which breaks the chain to Gate D4. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Privileged access management (PAM, e.g. Palo Alto Networks Idira (formerly CyberArk), BeyondTrust): Standing admin rights are removed and elevation is granted only for approved, time-limited sessions, which breaks the chain to Gate D4.",
-     "[Deterrence][Organization] Network segmentation (VLANs, micro-segmentation): Business systems, sensitive servers, backups and user devices are separated and only necessary traffic is allowed, so the attacker cannot reach other hosts, which breaks the chain to Gate D4."
+     "[Deterrence][Organization] Network segmentation (VLANs, micro-segmentation): Business systems, sensitive servers, backups and user devices are separated and only necessary traffic is allowed, so the attacker cannot reach other hosts, which breaks the chain to Gate D4.",
+     "[Detection][Organization] EDR (automatic device isolation, e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): When an attack is detected on a device, the device is cut off from the network automatically, where automatic response is turned on, so the attacker cannot use it to reach other machines, which breaks the chain to Gate D4."
     ],
     "Gate D4: the attacker gains administrator rights and moves through the network": [
-     "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection makes it harder for EDR-killer tools to switch the agent off first, which breaks the chain to Gate E4."
+     "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection makes it harder for EDR-killer tools to switch the agent off first, which breaks the chain to Gate E4.",
+     "[Defense][Organization] Encryption of confidential data whose keys and decryption rights sit outside the systems attackers can take over (e.g. Double Key Encryption in Microsoft Purview, SQL Server Always Encrypted, client-side encryption with keys in a separate key management service): Copies taken from servers or backups stay unreadable even with a stolen administrator account, so they cannot be used for extortion, which breaks the chain to Gate E4."
     ]
    },
    "worst_case_shields": [
