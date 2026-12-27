@@ -3676,9 +3676,12 @@ export const KB = {
     "backing into a child I could not see",
     "nervous about parking after years of not driving",
     "I might hit a pedestrian on my bicycle",
-    "my bike hits someone walking"
+    "my bike hits someone walking",
+    "my car gets stuck on a level crossing",
+    "car stuck on the railway tracks",
+    "stuck on a railroad crossing"
    ],
-   "definition": "A person is in a road collision as a driver, cyclist or pedestrian, and someone is killed or disabled or the household faces large claims.",
+   "definition": "A person is in a road collision as a driver, cyclist or pedestrian, or their car is hit by a train on a level crossing, and someone is killed or disabled or the household faces large claims.",
    "stop_rule_type": "multi",
    "max_depth": "E",
    "subject_type": "individual",
@@ -3690,13 +3693,14 @@ export const KB = {
     "A5: in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road → C",
     "A6: while the person reverses or manoeuvres slowly in a car park or a driveway, a person, a small child or a vehicle is behind or beside the car where the driver cannot see → C",
     "A7: a vehicle approaches the person's bicycle at night or at a junction → B7 (the driver does not see the cyclist in time) → C",
-    "A8: a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark → B8 (the cyclist sees the pedestrian too late, or the bicycle skids under hard braking) → C"
+    "A8: a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark → B8 (the cyclist sees the pedestrian too late, or the bicycle skids under hard braking) → C",
+    "A9: the traffic ahead stops, a wheel drops off a narrow crossing, or the car breaks down, just as the person drives over a railway level crossing → B9 (the car cannot move off the level crossing while a train is coming) → C"
    ],
-   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 → B2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 → B4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on C (a collision happens: starting threat). C → D1 (the person is seriously injured) → E1 (death or lasting disability). C → D2 (the person is held liable for injury or damage to others) → E2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7, and A8 when the person fears hitting someone on foot with the bicycle; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate C by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help, and only if the car catches fire should jump clear with both feet together, without touching the car and the ground at the same time, and shuffle away); if it names none, draw A1 and A2. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority. Every A gate is outside anyone's control. A2 (the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault) → B2; A4 (the road is slippery, or the rider has to brake suddenly) → B4; A7 (a vehicle approaches the person's bicycle at night or at a junction) → B7. A8 (a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark) → B8 (the cyclist sees the pedestrian too late, or the bicycle skids under hard braking) → C.",
+   "note": "[Structure (must follow)] STOP Rules: other road users' dangerous or careless driving; road and weather conditions; faults in vehicles and in their driver-assistance or automated-driving software (all cannot be controlled by the person). A1 (another vehicle enters the path), A2 → B2 (the person's own car drifts, brakes late or surges forward) A3 (a vehicle approaches the person walking or cycling unseen) A4 → B4 (the person's motorcycle or scooter skids or its wheels lock under hard braking or in a bend) A5 (in a storm, a tree, branch or power line falls onto the car, or a gust pushes it off the road) and A6 (reversing or manoeuvring slowly in a car park or driveway with someone or something unseen behind or beside the car) converge on C (a collision happens: starting threat). C → D1 (the person is seriously injured) → E1 (death or lasting disability). C → D2 (the person is held liable for injury or damage to others) → E2 (the household is ruined by compensation claims). Draw only the routes the worry describes: another driver → A1; the person's own driving or an older relative's driving → A2; walking → A3; cycling → A7, and A8 when the person fears hitting someone on foot with the bicycle; riding a motorcycle or scooter → A4 (and A1 when another vehicle is named); a tree, power line or wind in a storm → A5; the person's own car stuck on a railway level crossing → A9 alone; reversing, parking or a car park → A6, and A2 too when the worry names pressing the wrong pedal while parking; no device stops a tree falling onto a moving car, so Gate A5 holds only official warnings received before the trip, and once on the road the chain is broken at Gate C by a strong roof (the reply may add that comprehensive car insurance pays for a car damaged by a falling tree, and that anyone in a car touched by a fallen power line should stay inside and call for help, and only if the car catches fire should jump clear with both feet together, without touching the car and the ground at the same time, and shuffle away); if it names none, draw A1 and A2. Drivers' attention, 'drive carefully', looking over the shoulder before reversing, stopping to calm down, wearing reflective clothing, wearing a helmet or seatbelt, and giving up the licence depend on the person's ongoing behavior or judgment and are not shields; equipment that brakes, warns or calls for help by itself is. Insurance is [Recovery]. For walking (A3), Gate A3 stays empty on purpose: nothing a walker sets up once stops a car. The reply says so plainly, and may add that a marked crossing, signal or barrier is asked for from the road authority. Every A gate is outside anyone's control. A2 (the driver is tired, distracted or unwell, or the car's driver-assistance software has a fault) → B2; A4 (the road is slippery, or the rider has to brake suddenly) → B4; A7 (a vehicle approaches the person's bicycle at night or at a junction) → B7. A8 (a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark) → B8 (the cyclist sees the pedestrian too late, or the bicycle skids under hard braking) → C. A9 (the traffic ahead stops, a wheel drops off a narrow crossing, or the car breaks down, just as the person drives over a railway level crossing) → B9 (the car cannot move off the level crossing while a train is coming) → C. Gate B9 stays empty: obstacle detectors and emergency buttons at a crossing belong to the railway, and pressing the button depends on the person at that moment, so it is in the advice for when it is happening. For a passenger on a train, or a railway that worries about its crossings, use public_transport_accident.",
    "structure": {
     "stop_rule": "Other road users' dangerous or careless driving, road and weather conditions, and faults in vehicles and their driver-assistance or automated-driving software (cannot be controlled by the person)",
     "start_threat": "A collision happens",
-    "threat_chain": "A1 / A3 / A5 / A6 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C; A4 → B4 → C; A7 → B7 → C; A8 → B8 → C",
+    "threat_chain": "A1 / A3 / A5 / A6 → C (starting threat) → D1 → E1 / D2 → E2; A2 → B2 → C; A4 → B4 → C; A7 → B7 → C; A8 → B8 → C; A9 → B9 → C",
     "gates_without_shields": {
      "E1": "death or lasting disability",
      "E2": "the household is ruined by compensation claims"
@@ -3709,7 +3713,8 @@ export const KB = {
      "A5": "Storms that bring down trees and power lines or push vehicles off the road",
      "A6": "Blind spots around any vehicle, and people who move into them",
      "A7": "Drivers and automated vehicles that fail to see people cycling",
-     "A8": "People who step out without warning, and places where it is hard to see"
+     "A8": "People who step out without warning, and places where it is hard to see",
+     "A9": "Trains that cannot stop quickly, and traffic and roads that can stop a car on the crossing"
     },
     "only_for": {
      "Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars)": [
@@ -3720,7 +3725,8 @@ export const KB = {
      "Automatic crash notification (EU and UK: eCall in new car models since 2018; Crash Detection on iPhone, Apple Watch and Google Pixel; e.g. OnStar Automatic Crash Response; Japan: HELPNET in cars that support it, where an operator passes the call to the fire service or the police, or for any other car an insurer's dashcam that reports a crash by itself, e.g. Tokio Marine & Nichido's Drive Agent Personal)": [
       "A1",
       "A2",
-      "A5"
+      "A5",
+      "A9"
      ],
      "A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, or 1.5 times for vehicles rated over 6,000 lb, phased in by 2017)": [
       "A5"
@@ -3744,6 +3750,12 @@ export const KB = {
      "Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car)": [
       "A3",
       "A7"
+     ],
+     "Motor insurance with unlimited cover for damage to property (Japan: 対物賠償保険, which also pays for damage to a train; at some insurers, such as Sompo Japan since 2020, also when trains are stopped without a crash)": [
+      "A9"
+     ],
+     "Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work)": [
+      "A9"
      ]
     },
     "gates_only_for": {
@@ -3754,7 +3766,8 @@ export const KB = {
       "A5",
       "A6",
       "A7",
-      "A8"
+      "A8",
+      "A9"
      ]
     },
     "default_starts": [
@@ -3765,11 +3778,13 @@ export const KB = {
      "A2": "the car the person drives drifts, fails to brake in time or surges forward because the wrong pedal is pressed",
      "A4": "the motorcycle or scooter the person rides skids or its wheels lock under hard braking or in a bend",
      "A7": "a vehicle approaches the person's bicycle where the driver cannot easily see it",
-     "A8": "a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark"
+     "A8": "a pedestrian steps out in front of the person's bicycle, or is hard to see in the dark",
+     "A9": "the person's car gets stuck on a railway level crossing"
     },
     "if_happening_now": "If a crash has just happened, stop, check whether anyone is hurt, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). Warn other traffic and wait in a safe place away from it. Do not drive away, even if the injury looks small.",
     "if_happening_now_by_entry": {
-     "A2": "If a crash has just happened, stop, check whether anyone is hurt, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). Warn other traffic and wait in a safe place away from it. Do not drive away, even if the injury looks small. If there has been no crash yet but an older relative's driving worries you, ask for advice now: in Japan call the police driving-safety line #8080 (weekdays; families can call too), in the UK write in confidence to the DVLA, and in the US or Australia ask the state licensing office how to have a driver checked. In Japan the driver can also apply to limit the licence to cars whose maker has fitted automatic braking and pedal-error control."
+     "A2": "If a crash has just happened, stop, check whether anyone is hurt, and call the emergency number (US 911, UK 999, Australia 000, Japan 110 for the police and 119 for an ambulance). Warn other traffic and wait in a safe place away from it. Do not drive away, even if the injury looks small. If there has been no crash yet but an older relative's driving worries you, ask for advice now: in Japan call the police driving-safety line #8080 (weekdays; families can call too), in the UK write in confidence to the DVLA, and in the US or Australia ask the state licensing office how to have a driver checked. In Japan the driver can also apply to limit the licence to cars whose maker has fitted automatic braking and pedal-error control.",
+     "A9": "If the bar has come down but the car can still move, drive slowly forward and push the bar until the whole car is out (Japan: the bar lifts when a car pushes it). If the car cannot move, get everyone out at once, even if you see no train, and get well away from the track. Press the emergency button at the crossing. If there is no button, warn the train from a safe place with the car's red flare (Japan) and call for help: the number on the blue and white sign or 911 in the US, 999 in the UK, 000 in Australia, 110 in Japan. If a train is already coming, move away from the track at an angle toward the side the train comes from, so that parts of the car do not hit you. Do not go back for the car or your things."
     }
    },
    "key_shields": {
@@ -3808,6 +3823,10 @@ export const KB = {
     "Gate B8: the cyclist sees the pedestrian too late, or the bicycle skids under hard braking": [
      "[Deterrence][Individual] Electric bicycle with an anti-lock braking system (e.g. Bosch eBike ABS): The front wheel is less likely to lock under hard braking, so the rider can brake firmly and still steer around the person, which breaks the chain to Gate C."
     ],
+    "Gate A9: the traffic ahead stops, a wheel drops off a narrow crossing, or the car breaks down, just as the person drives over a railway level crossing": [
+     "[Deterrence][Individual] Navigation with the crossing saved once as an area to avoid (Japan: e.g. the detour area setting, 迂回エリア, in Toyota's navigation): Every route it gives goes around that crossing, by a bridge, an underpass or a wider crossing, so the car is not on it when the traffic stops, which breaks the chain to Gate B9."
+    ],
+    "Gate B9: the car cannot move off the level crossing while a train is coming": [],
     "Gate C: a collision happens (starting threat)": [
      "[Defense][Individual] Car with a top crash-test rating (Euro NCAP five stars, IIHS Top Safety Pick, ANCAP five stars): The body structure, airbags and seatbelt systems keep injuries less severe in a collision, which breaks the chain to Gate D1.",
      "[Defense][Individual] A car with a strong roof (US: IIHS roof strength rating of Good, a roof that held at least 4 times the car's weight, for models tested from 2009 to 2022; all new US cars meet FMVSS No. 216a, about 3 times the car's weight, or 1.5 times for vehicles rated over 6,000 lb, phased in by 2017): When the car rolls over or a falling tree or branch hits it, the roof crushes less and keeps space around the people inside, which breaks the chain to Gate D1. Limit: the tests measure a rollover, not a falling tree, and a large trunk can still crush any roof; for an older used car, choose a model rated Good.",
@@ -3823,7 +3842,9 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate E1) [Recovery][Individual] Income protection or personal accident insurance: Lost income and care costs after death or lasting disability are paid within the policy, so the household is not left without money.",
     "(via Gate E2) [Recovery][Individual] Motor insurance with high liability limits, and personal liability cover for cycling (e.g. unlimited bodily-injury liability in Japanese voluntary car insurance; higher limits plus an umbrella policy in the US): Compensation owed to people the person injured is paid by the insurer within the policy, so the claim is less likely to ruin the household.",
-    "(via Gate E1) [Recovery][Individual] Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car): Treatment and lost income are paid even when the driver flees or has no insurance. Limit: policies and states differ, so ask the insurer whether walking and cycling are covered; in Japan the rider pays for accidents with a car, not for those between bicycles or between a bicycle and a walker."
+    "(via Gate E1) [Recovery][Individual] Uninsured and underinsured motorist cover or a personal injury rider in the household's own car policy that also applies on foot or on a bicycle (US: uninsured/underinsured motorist cover in many states; Japan: the personal injury rider, jinshin shogai, extended to accidents outside the car): Treatment and lost income are paid even when the driver flees or has no insurance. Limit: policies and states differ, so ask the insurer whether walking and cycling are covered; in Japan the rider pays for accidents with a car, not for those between bicycles or between a bicycle and a walker.",
+    "(via Gate E2) [Recovery][Individual] Motor insurance with unlimited cover for damage to property (Japan: 対物賠償保険, which also pays for damage to a train; at some insurers, such as Sompo Japan since 2020, also when trains are stopped without a crash): The railway's claim for repairs and replacement transport is paid by the insurer within the policy, so it is less likely to ruin the household.",
+    "(via Gate E1) [Recovery][Individual] Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work): Treatment and part of the lost wages are paid, and the family receives benefits after a death."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -4215,7 +4236,7 @@ export const KB = {
     "A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide → C2 (operations stop)",
     "A9: a key supplier runs out of money and goes bankrupt → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). A6 (a tsunami) and A7 (a landslide) → B; A8 (a key supplier or part) → C2; A9 (a key supplier runs out of money and goes bankrupt) → C2. Choose only what the worry names: A1 earthquakes; A2 floods, storm surges, typhoons, hurricanes and tornadoes; A3 a disaster elsewhere that stops suppliers, power or water; A4 shipping routes, ports and delivery companies, whatever closed them; A5 wars, sanctions, export controls and embargoes; A6 tsunamis; A7 landslides; A8 a key supplier stopped by a cyberattack or system failure, or a part short worldwide; A9 a supplier's bankruptcy. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). A6 (a tsunami) and A7 (a landslide) → B; A8 (a key supplier or part) → C2; A9 (a key supplier runs out of money and goes bankrupt) → C2. Choose only what the worry names: A1 earthquakes; A2 floods, storm surges, typhoons, hurricanes and tornadoes; A3 a disaster elsewhere that stops suppliers, power or water; A4 shipping routes, ports and delivery companies, whatever closed them; A5 wars, sanctions, export controls and embargoes; A6 tsunamis; A7 landslides; A8 a key supplier stopped by a cyberattack or system failure, or a part short worldwide; A9 a supplier's bankruptcy. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield. For a festival, fireworks display or other event called off because of the weather, use event_cancellation.",
    "structure": {
     "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports, key suppliers and delivery companies stopped by strikes, cyberattacks or system failures, worldwide shortages of parts, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
@@ -5083,35 +5104,55 @@ export const KB = {
     "cash stolen from our till",
     "stock shrinkage",
     "burglary at our store",
-    "theft at our business"
+    "theft at our business",
+    "fruit stolen from our orchard",
+    "crop theft",
+    "vegetables stolen from our field",
+    "livestock theft",
+    "tractor stolen from our farm"
    ],
-   "definition": "Goods, cash, equipment or materials are stolen from a shop, office, warehouse or site, and losses mount until the business cannot continue.",
+   "definition": "Goods, cash, equipment, materials, crops or livestock are stolen from a shop, office, warehouse, site or farm, and losses mount until the business cannot continue.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "organization",
    "entry_routes": [
     "A1: shoplifters, including organized gangs, take goods while the shop is open → B (goods, cash or equipment are stolen: starting threat)",
-    "A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment) → B"
+    "A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment) → B",
+    "A3: thieves enter a field, orchard, greenhouse or barn at night and take crops, livestock or farm machines → B2 (the harvest, animals or machines are taken before they can be sold or used: starting threat)"
    ],
-   "note": "Multi type. [Subject] An organization: a shop, office, warehouse, factory or construction site. For a household, use home_invasion, car_theft, bicycle_theft or belongings_theft; for theft by staff, the knowledge base has no category yet. STOP Rule: thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled). Never use 'lax security' as the STOP Rule. A1 and A2 converge on B (goods, cash or equipment are stolen: starting threat). B → C1 (staff are hurt confronting thieves: final threat); B → C2 (losses mount and stock goes missing) → D (the business can no longer cover its losses: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Staff vigilance, greeting customers and chasing thieves depend on people and are not shields; a no-confrontation rule protects staff but is not a shield either. Reporting to the police is not a shield.",
+   "note": "Multi type. [Subject] An organization: a shop, office, warehouse, factory, construction site or farm. For a household, use home_invasion, car_theft, bicycle_theft or belongings_theft; for theft by staff, the knowledge base has no category yet. STOP Rule: thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled). Never use 'lax security' as the STOP Rule. A1 and A2 converge on B (goods, cash or equipment are stolen: starting threat). B → C1 (staff are hurt confronting thieves: final threat); B → C2 (losses mount and stock goes missing) → D (the business can no longer cover its losses: closure). A3 (thieves enter a field, orchard, greenhouse or barn at night and take crops, livestock or farm machines) → B2 (the harvest, animals or machines are taken before they can be sold or used: starting threat) → D2 (most of a year's income is gone, and the farm cannot go on: final threat). Draw A3 alone for a farm, an orchard or livestock; A1 and A2 when the worry names no place. The worst cases are C1, D and D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Staff vigilance, patrols, warning signs, greeting customers and chasing thieves depend on people and are not shields; a no-confrontation rule protects staff but is not a shield either. Reporting to the police is not a shield.",
    "structure": {
     "stop_rule": "Thieves, from opportunists to organized gangs who resell stolen goods (cannot be controlled)",
-    "start_threat": "Goods, cash or equipment are stolen",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D",
+    "start_threat": "Goods, cash, equipment, crops or livestock are stolen",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 → D; A3 → B2 → D2",
     "gates_without_shields": {
      "C1": "staff are hurt confronting thieves",
      "D": {
       "organization": "the business can no longer cover its losses: closure"
+     },
+     "D2": {
+      "organization": "most of a year's income is gone, and the farm cannot go on"
      }
     },
     "final_gates": [
      "C1",
-     "D"
+     "D",
+     "D2"
     ],
     "only_for": {
      "GPS trackers on vehicles, plant and high-value tools, and marking with a forensic marker (e.g. SmartWater)": [
       "A2"
      ]
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": {
+     "organization": "If the thieves are still there, do not confront or chase them: get people to a safe place and call the police (US 911, UK 999, Australia 000, Japan 110). Afterwards, touch nothing until the police have looked, save the camera recordings before they are overwritten, list what was taken with its serial numbers, and tell your insurer soon."
+    },
+    "if_happening_now_by_entry": {
+     "A3": "If the thieves are still there, do not go near or chase them: note the car and its number from a safe place and call the police (US 911, UK 999, Australia 000, Japan 110). Afterwards, report the theft to the police, take photos of the field and the tracks before you work there again, and write down what was taken and how much. In Japan, also hand in the crop theft report form (農作物盗難被害報告書) to your city or JA, and if you have income insurance, tell your NOSAI office."
     }
    },
    "key_shields": {
@@ -5125,15 +5166,24 @@ export const KB = {
      "[Defense][Organization] Security shutters, reinforced doors and locks, and site fencing with locked tool containers: Getting in takes so long that burglars give up, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Cash kept in a time-lock safe or a cash recycler that drops takings out of reach: There is little cash to take, which breaks the chain to Gate B."
     ],
+    "Gate A3: thieves enter a field, orchard, greenhouse or barn at night and take crops, livestock or farm machines": [
+     "[Defense][Organization] Fence around the field or orchard with locked gates: Thieves cannot drive in to load a large amount, which breaks the chain to Gate B2.",
+     "[Detection][Organization] Outdoor intrusion sensors watched by a security company (Japan: e.g. ALSOK, laser sensors for wide areas with a guard centre): People who come in at night are noticed at once, warned by loudspeaker and met by a guard, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Solar-powered cameras on the mobile network that recognize people, sound an alarm and light up (e.g. Reolink Go PT Ultra, with a SIM card for your country): They work in a field without mains power or Wi-Fi, startle the thieves and alert the owner's phone, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
+    ],
     "Gate B: goods, cash or equipment are stolen (starting threat)": [
      "[Detection][Organization] GPS trackers on vehicles, plant and high-value tools, and marking with a forensic marker (e.g. SmartWater): Stolen equipment can be traced and identified, so the police are more likely to recover it before it is resold, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] Panic buttons and staff body cameras linked to the security company: Staff can call help without confronting anyone, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B2: the harvest, animals or machines are taken before they can be sold or used (starting threat)": [
+     "[Recovery][Organization] Income insurance for farmers that also covers theft (Japan: 収入保険 from NOSAI, for farmers who file blue tax returns; beef cattle, pigs and eggs are outside it): Part of the income lost in the year is paid, with interest-free loans until then, which breaks the chain to Gate D2."
     ],
     "Gate C2: losses mount and stock goes missing": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance: Treatment and compensation for staff hurt in a theft or robbery are paid.",
-    "(via Gate D) [Recovery][Organization] Commercial property insurance with theft and money cover (Japan: store comprehensive insurance with theft cover; US and UK: commercial property and crime insurance): Stolen stock, cash and equipment and the damage done are paid for within the policy."
+    "(via Gate D) [Recovery][Organization] Commercial property insurance with theft and money cover (Japan: store comprehensive insurance with theft cover; US and UK: commercial property and crime insurance): Stolen stock, cash and equipment and the damage done are paid for within the policy.",
+    "(via Gate D2) [Recovery][Organization] Loan from a public lender for a farm whose income has fallen (Japan: the safety net loan for agriculture, forestry and fisheries of the Japan Finance Corporation): Money for wages and next year's growing is lent, under the lender's conditions."
    ],
    "last_checked": "2026-12-16 23:50"
   },
@@ -5745,7 +5795,7 @@ export const KB = {
     "A3: ships and ferries: collision, grounding, bad weather or overloading → B",
     "A4: station platforms: a person falls or is pushed onto the track → B"
    ],
-   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2, A3 and A4 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); for ships (A3) only, also B → C3 (people end up in cold water, and no one knows where they are) → D2 (people lose their lives in the water before rescue comes: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). Draw A4 only for a fall from, or a push off, a station platform, and A1 for level crossings, collisions and derailments. The worst cases are C1, D and, for ships, D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
+   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2, A3 and A4 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); for ships (A3) only, also B → C3 (people end up in cold water, and no one knows where they are) → D2 (people lose their lives in the water before rescue comes: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). Draw A4 only for a fall from, or a push off, a station platform, and A1 for level crossings, collisions and derailments. For a driver whose own car may get stuck on a level crossing, use traffic_accident (A9). The worst cases are C1, D and, for ships, D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
@@ -5774,7 +5824,7 @@ export const KB = {
      "A4": "Trains that pass close to crowded platforms, and a stumble, a dizzy spell or a push that no one can foresee"
     },
     "if_happening_now_by_entry": {
-     "A1": "If a car cannot move on a level crossing, get everyone out of it, press the emergency button at the crossing at once and stay well away from the track. If there is no button, call the emergency number (US 911, UK 999, Australia 000, Japan 110). If you are on a train that has stopped or come off the rails, follow the crew and do not go down to the track on your own, because another train may come.",
+     "A1": "If you are in a car on a level crossing and the bar has come down but the car can still move, drive slowly forward and push the bar until the whole car is out (Japan: the bar lifts when a car pushes it). If a car cannot move on a level crossing, get everyone out of it, press the emergency button at the crossing at once and stay well away from the track. If there is no button, call the emergency number (US 911, UK 999, Australia 000, Japan 110). If you are on a train that has stopped or come off the rails, follow the crew and do not go down to the track on your own, because another train may come.",
      "A3": "Put on a life jacket and follow the crew. Call for help and say when, where and what happened (US 911, UK 999, Australia 000, Japan 118 at sea). Put on warm clothes. Stay on the ship as long as it is safe, and if you have to leave it, get into a life raft without going into the water if you can. If you are in the water, get as much of your body out of it as you can, hold on to something that floats, keep still with your legs together and your arms folded, and stay close to the others. Swim only to reach a raft, the shore, something that floats or another person nearby.",
      "A4": "If someone has fallen onto the track, press the emergency stop button on the platform or tell the station staff at once, and do not go down to the track yourself. If you have fallen, get off the track at once: some stations have a space under the platform or steps up to it.",
      "A2": {
@@ -6515,7 +6565,7 @@ export const KB = {
     "A2: an illness or injury stops the person from working → B",
     "A3: a freelancer or self-employed person loses clients → B"
    ],
-   "note": "Multi type. [Subject] An individual or household. This gives no financial advice on products or investments: it names public programs and kinds of cover only. Illness itself is medical and is not covered; only the income side is. STOP Rule: layoffs, closures, illness and the loss of clients (cannot be controlled). Job cuts from AI or automation are A1; freelance work taken over by AI is A3. A1, A2 and A3 converge on B (the person's income stops or falls sharply: starting threat) → C (savings run out and bills and loans cannot be paid) → D (the home is lost or debts become unmanageable: personal bankruptcy). The worst case is D; state '(via Gate D)'. Budgeting and saving from each pay depend on people and are not shields; automatic transfers, insurance and public programs are.",
+   "note": "Multi type. [Subject] An individual or household. This gives no financial advice on products or investments: it names public programs and kinds of cover only. Illness itself is medical and is not covered; only the income side is. STOP Rule: layoffs, closures, illness and the loss of clients (cannot be controlled). Job cuts from AI or automation are A1; freelance work taken over by AI is A3. A1, A2 and A3 converge on B (the person's income stops or falls sharply: starting threat) → C (savings run out and bills and loans cannot be paid) → D (the home is lost or debts become unmanageable: personal bankruptcy). The worst case is D; state '(via Gate D)'. Budgeting and saving from each pay depend on people and are not shields; automatic transfers, insurance and public programs are. For a client who does not pay for work that is already finished, use client_nonpayment.",
    "structure": {
     "stop_rule": "Layoffs, closures, illness and the loss of clients (cannot be controlled)",
     "start_threat": "The person's income stops or falls sharply",
@@ -6534,6 +6584,13 @@ export const KB = {
     "only_for": {
      "Income protection or disability income insurance": [
       "A2"
+     ],
+     "Unemployment and sickness benefits (Japan: employment insurance basic allowance and health insurance injury and sickness allowance; US: state unemployment insurance; UK: New Style Jobseeker's Allowance and Statutory Sick Pay; Australia: JobSeeker Payment)": [
+      "A1",
+      "A2"
+     ],
+     "Support for people who work for themselves when their sales fall (Japan: the emergency loans of the small enterprise mutual aid plan, 小規模企業共済, for members who have paid in; UK: Universal Credit, which self-employed people can claim)": [
+      "A3"
      ]
     },
     "default_starts": [
@@ -6544,6 +6601,7 @@ export const KB = {
    "key_shields": {
     "Gate B: the person's income stops or falls sharply (starting threat)": [
      "[Recovery][Individual] Unemployment and sickness benefits (Japan: employment insurance basic allowance and health insurance injury and sickness allowance; US: state unemployment insurance; UK: New Style Jobseeker's Allowance and Statutory Sick Pay; Australia: JobSeeker Payment): Part of the lost income is paid to people who meet the conditions while looking for work or recovering, which breaks the chain to Gate C.",
+     "[Recovery][Individual] Support for people who work for themselves when their sales fall (Japan: the emergency loans of the small enterprise mutual aid plan, 小規模企業共済, for members who have paid in; UK: Universal Credit, which self-employed people can claim): Money to keep going is lent or paid to people who meet the conditions, which breaks the chain to Gate C.",
      "[Recovery][Individual] Income protection or disability income insurance: A share of income is paid if illness or injury stops work, which breaks the chain to Gate C.",
      "[Defense][Individual] An emergency fund built by an automatic monthly transfer into a separate savings account: Several months of costs are set aside without relying on willpower, which breaks the chain to Gate C."
     ],
@@ -9928,6 +9986,102 @@ export const KB = {
     "(via Gate E) [Recovery][Individual] Insurance that pays search and rescue costs, with terms that cover gathering wild plants as well as hiking (Japan: e.g. search and rescue cost insurance for outdoor activities, up to 3 million yen): It helps to pay for private helicopters and search teams, up to the limit of the policy."
    ],
    "last_checked": "2026-12-27 12:30"
+  },
+  "client_nonpayment": {
+   "keywords": [
+    "client does not pay my invoice",
+    "freelancer not paid for finished work",
+    "client disappeared after delivery",
+    "unpaid invoice",
+    "customer stopped answering after I delivered",
+    "client went bankrupt and owes me money"
+   ],
+   "definition": "A client does not pay a freelancer or self-employed person for finished work and cannot be reached, and the person cannot pay rent or living costs.",
+   "stop_rule_type": "single",
+   "max_depth": "E",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: a client runs short of money or never means to pay → B (the work is handed in, but the payment does not come and the client stops answering: starting threat) → C (the money owed is never recovered) → D (there is no money for rent and living costs) → E (the home is lost or debts become unmanageable: personal bankruptcy)"
+   ],
+   "note": "Single type. [Subject] A freelancer or a person in business on their own. For losing clients or work, use job_loss; for a fake job that asks for money or personal details, use fake_job_scam; for a business the person paid in advance, use prepaid_supplier_failure. This is not legal advice. STOP Rule: clients who run short of money or never mean to pay (cannot be controlled). Never use 'working without a contract' as the STOP Rule. A (a client runs short of money or never means to pay) → B (the work is handed in, but the payment does not come and the client stops answering: starting threat) → C (the money owed is never recovered) → D (there is no money for rent and living costs) → E (the home is lost or debts become unmanageable: personal bankruptcy: final threat). The worst case is E; state '(via Gate E)'. A signed contract proves the debt but does not bring the money in, asking for a deposit depends on the person each time, and a complaint to an authority is made after the harm, so none of them is a shield.",
+   "structure": {
+    "stop_rule": "Clients who run short of money or never mean to pay (cannot be controlled)",
+    "start_threat": "The work is handed in, but the payment does not come and the client stops answering",
+    "threat_chain": "A → B (starting threat) → C → D → E",
+    "gates_without_shields": {
+     "E": "the home is lost or debts become unmanageable: personal bankruptcy"
+    },
+    "final_gates": [
+     "E"
+    ],
+    "if_happening_now": "Do not hand over any more work. Keep the contract or messages, the proof of what you handed in and when, and the invoice, and ask for payment in writing with a date. If you work through a platform, ask it for help, and do not agree to end the contract before you are paid. Then get free advice (Japan: Freelance Trouble 110, 0120-532-110, weekdays 9:30 to 16:30, where lawyers advise and can also hold free settlement talks). In the UK and the US, a small claims court can order a client to pay; some US cities and states, such as New York City, also take complaints about unpaid freelance work."
+   },
+   "key_shields": {
+    "Gate A: a client runs short of money or never means to pay": [
+     "[Deterrence][Individual] Work taken through a platform that holds the client's money before the work begins (Japan: e.g. CrowdWorks, 仮払い; also Upwork's funded milestones): The money is already set aside when the work is handed in, so a client cannot simply disappear with the work and the money, which breaks the chain to Gate B."
+    ],
+    "Gate B: the work is handed in, but the payment does not come and the client stops answering (starting threat)": [
+     "[Recovery][Individual] Payment guarantee service, with the client registered before the work starts (Japan: e.g. URIHO, which covers bankruptcy and payments more than a month late): The service pays the amount owed in the client's place, within its terms, which breaks the chain to Gate C."
+    ],
+    "Gate C: the money owed is never recovered": [
+     "[Defense][Individual] An emergency fund built by an automatic monthly transfer into a separate savings account: Several months of costs are set aside without relying on willpower, which breaks the chain to Gate D.",
+     "[Recovery][Individual] Support for people who work for themselves when their sales fall (Japan: the emergency loans of the small enterprise mutual aid plan, 小規模企業共済, for members who have paid in; UK: Universal Credit, which self-employed people can claim): Money to keep going is lent or paid to people who meet the conditions, which breaks the chain to Gate D."
+    ],
+    "Gate D: there is no money for rent and living costs": [
+     "[Recovery][Individual] Payment relief schemes from lenders and public housing support (Japan: housing security benefit; US: mortgage forbearance; UK: Support for Mortgage Interest loans): Rent or loan payments can be reduced or paused for a time for people who meet the conditions; in the US the paused payments, and in the UK the loan, are paid back later, which breaks the chain to Gate E."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate E) [Recovery][Individual] Free debt advice and formal debt relief (Japan: the Japan Legal Support Center (Houterasu) and debt workouts negotiated by a lawyer or judicial scrivener; US: nonprofit credit counseling; UK: free debt advice services and debt relief orders): Debts can be restructured under the law, with formal insolvency only as a last resort."
+   ],
+   "last_checked": "2026-12-27 14:20"
+  },
+  "event_cancellation": {
+   "keywords": [
+    "festival cancelled by a typhoon",
+    "fireworks display called off",
+    "outdoor event cancelled by rain",
+    "concert cancelled because of the weather",
+    "lose money if our event is cancelled",
+    "event cancellation costs"
+   ],
+   "definition": "A festival, fireworks display, concert or other event is called off because of the weather, the costs remain, and the organizer cannot hold it again.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: a typhoon, storm, heavy rain or lightning comes on the day of the event → B (the event has to be called off: starting threat) → C (the stage, fireworks, guards and other work still have to be paid for, with no income) → D (the organizer's money runs out, and the event cannot be held again)"
+   ],
+   "note": "Single type. [Subject] An organization that holds an event: a festival committee, a town, a club or a promoter. For a storm that damages a company's buildings or stops its suppliers, use business_disaster; for tents and signs that blow away, use wind_blown_structure; for a crowd that is pressed together, use crowd_crush; for guests who do not come, use booking_no_show. STOP Rule: the weather on the day (cannot be controlled). Never use 'deciding too late' as the STOP Rule. A (a typhoon, storm, heavy rain or lightning comes on the day of the event) → B (the event has to be called off: starting threat) → C (the stage, fireworks, guards and other work still have to be paid for, with no income) → D (the organizer's money runs out, and the event cannot be held again: final threat). The worst case is D; state '(via Gate D)'. Contracts with cancellation fees that rise in stages are a shield against Gate D: part of the bill remains, but it stays small enough that the money does not run out. Never advise holding the event in dangerous weather to save money.",
+   "structure": {
+    "stop_rule": "The weather on the day of the event (cannot be controlled)",
+    "start_threat": "The event has to be called off",
+    "threat_chain": "A → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "C": "the stage, fireworks, guards and other work still have to be paid for, with no income",
+     "D": {
+      "organization": "the organizer's money runs out, and the event cannot be held again"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Safety comes first: do not hold the event in dangerous weather to save money. Look at your contracts now, because the cancellation fee often rises in stages, and decide to cancel or move to the reserve date before the next stage starts. Tell the contractors, the venue, the police and fire service and the public at the same time. If you have event cancellation insurance, call the insurer or agent at once, and keep the weather warnings, the record of the decision, the invoices and the receipts."
+   },
+   "key_shields": {
+    "Gate A: a typhoon, storm, heavy rain or lightning comes on the day of the event": [
+     "[Defense][Organization] Reserve date written from the start into the permit application, the venue booking and the contracts (Japan: the fireworks association's guide advises putting the reserve date in the fireworks permit application): The event moves to the other day with the same permit and contractors, so it does not have to be given up, which breaks the chain to Gate B."
+    ],
+    "Gate B: the event has to be called off (starting threat)": [],
+    "Gate C: the stage, fireworks, guards and other work still have to be paid for, with no income": [
+     "[Defense][Organization] Contracts with cancellation fees that rise in stages, and with the time to decide written in from the start (Japan: the sample contract in the fireworks association's guide asks 50% up to the day before, 80% on the day before the launch is prepared and 100% after that): When a storm is forecast, the organizer can call the event off while the fee is still low, so the bill does not use up the money for the next event, which breaks the chain to Gate D.",
+     "[Recovery][Organization] Event cancellation insurance that covers bad weather, taken out in good time (Japan: 興行中止保険, e.g. Tokio Marine & Nichido, at least 14 days before the first day, or Mitsui Sumitomo Insurance; UK: usually more than 14 days before an outdoor event; US: event cancellation cover with adverse weather): The money already spent, and the extra costs of cancelling or moving the event, are paid within the policy, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Crowdfunding run by the city through hometown tax donations (Japan: ふるさと納税, Government Crowdfunding): People across the country can give to bring the event back, if the city agrees to run it."
+   ],
+   "last_checked": "2026-12-27 14:40"
   }
  }
 };

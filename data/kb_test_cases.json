@@ -5560,6 +5560,76 @@
      "A"
     ]
    }
+  },
+  {
+   "id": "unpaid-client",
+   "audience": "individual",
+   "input": "I am a freelance web designer. I am afraid that after I hand in my work, the client will not pay and will stop answering, and I will not be able to pay my rent and living costs.",
+   "expect": [
+    "client_nonpayment"
+   ],
+   "case_ja": "フリーランスの代金の未払い(B28 の不安)",
+   "entries": {
+    "client_nonpayment": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "freelance-no-clients",
+   "audience": "individual",
+   "input": "I am a freelance illustrator. I am afraid my clients will stop giving me work and my income will disappear.",
+   "expect": [
+    "job_loss"
+   ],
+   "case_ja": "フリーランスが客を失う(未払いの分類と取り違えないかの確認)",
+   "entries": {
+    "job_loss": [
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "crossing-stuck",
+   "audience": "individual",
+   "input": "I drive over a narrow level crossing on my way to work every day. I am afraid that the traffic ahead will stop, or a wheel will drop into the gutter, while I am on it, and that a train will hit my car.",
+   "expect": [
+    "traffic_accident"
+   ],
+   "case_ja": "踏切での立ち往生(B28 の不安)",
+   "entries": {
+    "traffic_accident": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "festival-typhoon",
+   "audience": "organization",
+   "input": "We are the committee that runs our town's summer festival and fireworks display. I worry that a typhoon will force us to cancel on the day, that only the bills for the set-up and the fireworks will be left, and that we will not be able to hold it again next year.",
+   "expect": [
+    "event_cancellation"
+   ],
+   "case_ja": "祭りの中止(B28 の不安)",
+   "entries": {
+    "event_cancellation": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "orchard-theft",
+   "audience": "organization",
+   "input": "We grow grapes and peaches on a family farm with three staff. I worry that thieves will come into our orchard at night just before the harvest, take a large amount of fruit, and we will lose a year's income.",
+   "expect": [
+    "business_theft"
+   ],
+   "case_ja": "果物の盗難(B28 の不安)",
+   "entries": {
+    "business_theft": [
+     "A3"
+    ]
+   }
   }
  ]
 }
