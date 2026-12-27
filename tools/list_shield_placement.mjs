@@ -28,6 +28,8 @@ export function buildPlacement(App, R) {
       const starts = R.startingPoints(id, audience).map((point) => point.id);
       // Where each shield is shown, start by start: a shield may belong to one way into the chain.
       const seen = new Map();
+      // The rows of each start, kept for the shields that show only when that start is chosen.
+      const chosen = new Map();
       for (const start of starts) {
         const one = R.assemble({ category: id, audience, subject: "You", protect: "x", starting_points: [start], other_worries: [] });
         if (!one.ok) continue;
@@ -35,10 +37,12 @@ export function buildPlacement(App, R) {
         for (const gate of one.map.threats) for (const shield of by.get(gate.id) || []) {
           const key = `${gate.id}\u0000${shield.name}`;
           seen.set(key, (seen.get(key) || []).concat(start));
+          if (!chosen.has(key)) chosen.set(key, { gate: gate.id.replace(/^Gate /, ""), threat: gate.description, shield });
         }
         for (const worst of one.map.worst_cases) for (const shield of worst.shields || []) {
           const key = `W:${plain(worst.description)}\u0000${shield.name}`;
           seen.set(key, (seen.get(key) || []).concat(start));
+          if (!chosen.has(key)) chosen.set(key, { gate: "worst case", threat: plain(worst.description), shield });
         }
       }
       const from = (key) => {
@@ -46,17 +50,26 @@ export function buildPlacement(App, R) {
         return list.length === starts.length || starts.length < 2 ? "all" : list.join(" ");
       };
       const by = App.shieldsByGate(all.map);
+      const listed = new Set();
       for (const gate of App.rows(all.map.threats).flat()) {
         for (const shield of by.get(gate.id) || []) {
+          listed.add(`${gate.id}\u0000${shield.name}`);
           rows.push({ category: id, audience, gate: gate.id.replace(/^Gate /, ""), threat: gate.description, shield: shield.name,
             type: shield.type || "", words: shield.summary, shown_from: from(`${gate.id}\u0000${shield.name}`) });
         }
       }
       for (const worst of all.map.worst_cases) {
         for (const shield of worst.shields || []) {
+          listed.add(`W:${plain(worst.description)}\u0000${shield.name}`);
           rows.push({ category: id, audience, gate: "worst case", threat: plain(worst.description), shield: shield.name,
             type: shield.type || "recovery", words: shield.summary, shown_from: from(`W:${plain(worst.description)}\u0000${shield.name}`) });
         }
+      }
+      // Shields the page shows only when a visitor chooses one of the other starting points.
+      for (const [key, { gate, threat, shield }] of chosen) {
+        if (listed.has(key)) continue;
+        rows.push({ category: id, audience, gate, threat, shield: shield.name,
+          type: shield.type || (gate === "worst case" ? "recovery" : ""), words: shield.summary, shown_from: from(key) });
       }
     }
   }

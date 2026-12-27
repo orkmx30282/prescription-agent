@@ -1536,7 +1536,7 @@
     "Gate B1: the child gets social media apps or accounts with no limits set": [],
     "Gate A2: endless feeds, notifications and streaks pull the child back day and night": [
      "[Deterrence][Individual] Teen account settings that apps turn on by default (Instagram Teen Accounts: sleep mode from 10 PM to 7 AM and a reminder after 60 minutes; under-16s need a parent to loosen them): Night notifications are muted, which breaks the chain to Gate C.",
-     "[Defense][Organization] Phones locked away during the school day (lockable pouches or lockers): Students cannot reach their phones in class or at break, which breaks the chain to Gate C."
+     "[Deterrence][Organization] Phones locked away during the school day (lockable pouches or lockers): Students cannot reach their phones in class or at break, which breaks the chain to Gate C."
     ],
     "Gate A3: AI chatbots and AI companions are built to keep the conversation going": [
      "[Deterrence][Individual] Parental controls on the AI chatbot, with the teen's account linked to a parent's (e.g. ChatGPT parental controls: quiet hours when the teen cannot use it, extra safeguards that reduce graphic, sexual, romantic or violent role-play, and safety notifications to the parent in limited situations): Night-time use stops at the set hours and the riskiest kinds of conversation are reduced, which breaks the chain to Gate C. Limit: it works only on the linked account, the teen can unlink it (the parent is then told), and the teen can use other chatbots."
@@ -4234,7 +4234,7 @@
      "[Deterrence][Individual] Automatic bath filling with the temperature fixed at 41°C or lower on the water heater's remote (Japan: the Consumer Affairs Agency's guide is 41°C or lower): The bath is never filled hotter than the set temperature, which breaks the chain to Gate B1."
     ],
     "Gate B1: the changing room and bathroom are cold and the bath is deep and hot": [
-     "[Defense][Individual] Grab bars beside the bath and a non-slip bathroom floor: There is something to hold when stepping in and out, so a slip does not end in the water, which breaks the chain to Gate C1."
+     "[Deterrence][Individual] Grab bars beside the bath and a non-slip bathroom floor: There is something to hold when stepping in and out, so a slip does not end in the water, which breaks the chain to Gate C1."
     ],
     "Gate A2: a small child moves around the home out of an adult's sight": [
      "[Deterrence][Individual] Baby gate or a door lock fitted out of a child's reach on the bathroom and changing-room door: A small child cannot get to the bath on their own, which breaks the chain to Gate B2."
@@ -4246,16 +4246,16 @@
      "[Detection][Individual] Water heater with bath monitoring (Japan: models from Noritz, Rinnai and others with a door or motion sensor and a water-level sensor): The remote shows that someone is in the bath, sounds an alarm when the set bathing time passes and, on connected models, alerts family members' phones, so that someone can check, which breaks the chain to Gate D1. Limit: the alarm follows the set time, not the moment a person goes under the water, so it can come too late. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: stairs, steps, wet floors, a dark hallway at night, or climbing a ladder, stepladder or stool": [
-     "[Defense][Individual] Handrails on stairs and in hallways, the toilet and the bathroom, and removing steps between rooms (Japan: long-term care insurance helps pay for these changes for people certified as needing care): There is more to hold on to and less to trip on, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] Handrails on stairs and in hallways, the toilet and the bathroom, and removing steps between rooms (Japan: long-term care insurance helps pay for these changes for people certified as needing care): There is more to hold on to and less to trip on, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] Motion-sensor night lights in hallways and on stairs, and non-slip stair treads: The way is lit as soon as someone gets up at night and feet do not slip, which breaks the chain to Gate C2.",
-     "[Defense][Individual] A stepladder with a top platform made to stand on, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] A stepladder with a top platform made to stand on, a handrail and wide treads, built to a safety standard (Japan: the SG mark; US: ANSI A14 ratings), and gutter guards, long-handled tools and lowered shelves so that ladders are seldom needed: A person standing on it has something to hold and room for both feet, and climbing is needed far less often, which breaks the chain to Gate C2."
     ],
     "Gate A8: a person who lives alone collapses suddenly, with no one near": [],
     "Gate A9: heavy snow piles up on the roof": [
-     "[Defense][Individual] Roof heating that melts the snow by itself, fitted once (Japan: e.g. Mitsubishi Electric's MELSNOW heat pump for warm-water snow melting, roofs included): The snow melts slowly as it falls, so there is less need to climb up and clear it, which breaks the chain to Gate B9."
+     "[Deterrence][Individual] Roof heating that melts the snow by itself, fitted once (Japan: e.g. Mitsubishi Electric's MELSNOW heat pump for warm-water snow melting, roofs included): The snow melts slowly as it falls, so there is less need to climb up and clear it, which breaks the chain to Gate B9."
     ],
     "Gate B9: a person climbs onto the roof to clear the snow": [
-     "[Defense][Individual] Guard fence fitted along the edge of the roof (Japan: some snowy cities pay part of the cost, e.g. Joetsu in Niigata, 50 percent, or 90 percent for households that need support): The fence stops a person who slips before the edge, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] Guard fence fitted along the edge of the roof (Japan: some snowy cities pay part of the cost, e.g. Joetsu in Niigata, 50 percent, or 90 percent for households that need support): The fence stops a person who slips before the edge, which breaks the chain to Gate C2."
     ],
     "Gate C2: a person falls at home": [
      "[Detection][Individual] Fall detection that calls for help (Apple Watch fall detection while it is worn; fall sensors fitted in rooms; a home-monitoring service that sends an alert when there is no movement for hours; Japan: SECOM's Anpi Mimamori, whose guards come to the home, and the HelloLight bulb, which emails the family when a light has not been switched for a day): A hard fall can be detected and help called when the person does not move or answer, even if they cannot reach a phone, which breaks the chain to Gate D2. Limit: not every fall is detected. The final decision and action rest with whoever receives the alert."
@@ -4264,12 +4264,12 @@
      "[Deterrence][Individual] Extra locks or window stops fitted high on windows and screens, out of a child's reach (US: window stops or guards tested to ASTM F2090): A child cannot open a window wide enough to fall through, even when it is opened for air, which breaks the chain to Gate B4."
     ],
     "Gate B4: a small child opens a window or screen, or sits on a window sill": [
-     "[Defense][Individual] Fall-prevention rails on low windows, or a window guard fitted into the window track without building work (Japan: e.g. Otto Safe, for sliding windows that do not reach the floor): The rail or guard keeps a child who climbs onto the sill from falling out, even with the window open, which breaks the chain to Gate C3."
+     "[Deterrence][Individual] Fall-prevention rails on low windows, or a window guard fitted into the window track without building work (Japan: e.g. Otto Safe, for sliding windows that do not reach the floor): The rail or guard keeps a child who climbs onto the sill from falling out, even with the window open, which breaks the chain to Gate C3."
     ],
     "Gate A5: a small child is near the balcony door, out of an adult's sight": [
      "[Deterrence][Individual] Extra lock fitted high on the balcony door: A small child cannot go out onto the balcony alone, which breaks the chain to Gate B5.",
      "[Deterrence][Individual] Air-conditioner outdoor unit placed at least 60 cm from the balcony railing, or fenced off where it cannot be moved (Japanese government guidance): The unit cannot be used as a step to climb over the railing, which breaks the chain to Gate B5.",
-     "[Defense][Individual] Climb-resistant panels or mesh fitted over railings with horizontal bars or gaps: A child has no foothold to climb the railing, which breaks the chain to Gate B5."
+     "[Deterrence][Individual] Climb-resistant panels or mesh fitted over railings with horizontal bars or gaps: A child has no foothold to climb the railing, which breaks the chain to Gate B5."
     ],
     "Gate B5: a small child goes out onto the balcony and climbs the railing, using an air-conditioner unit, a planter or other object as a step": [],
     "Gate D1: no one notices in time": [],
@@ -4362,8 +4362,8 @@
    },
    "key_shields": {
     "Gate A1: a thief on a motorbike, a bicycle or on foot targets a bag or phone in the street": [
-     "[Defense][Individual] Anti-snatch cover fitted over the bicycle's front basket (recommended by Japanese police): A bag in the basket cannot be grabbed in passing, which breaks the chain to Gate B.",
-     "[Defense][Individual] Anti-theft bag with a cut-resistant strap and body (e.g. Pacsafe): The strap is much harder to cut through in a quick grab, so the bag is more likely to stay with you, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Anti-snatch cover fitted over the bicycle's front basket (recommended by Japanese police): A bag in the basket cannot be grabbed in passing, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Anti-theft bag with a cut-resistant strap and body (e.g. Pacsafe): The strap is much harder to cut through in a quick grab, so the bag is more likely to stay with you, which breaks the chain to Gate B."
     ],
     "Gate A2: a pickpocket or bag thief is at work in a crowd, on a train or near the seat": [
      "[Deterrence][Individual] Bag with locking or hidden zips and pockets that sit against the body: A wallet or phone cannot be lifted out without unfastening a lock, which breaks the chain to Gate B."
@@ -5029,19 +5029,19 @@
    },
    "key_shields": {
     "Gate A1: work at height (scaffolds, roofs, ladders, openings, loading docks)": [
-     "[Defense][Organization] Fixed edge protection, with guardrails with toe boards on platforms, roofs and loading docks, covers or rails over floor openings and skylights, and scaffolds erected with their guardrails in place first (Japan: the guardrail-first scaffolding method): There is no open edge to fall from, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Fixed edge protection, with guardrails with toe boards on platforms, roofs and loading docks, covers or rails over floor openings and skylights, and scaffolds erected with their guardrails in place first (Japan: the guardrail-first scaffolding method): There is no open edge to fall from, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Mobile elevated work platforms or fixed work stands in place of ladders for routine work at height: Workers stand inside a guarded platform instead of on a ladder, which breaks the chain to Gate B."
     ],
     "Gate A2: moving machinery (presses, conveyors, rollers, robots, cutting machines)": [
-     "[Defense][Organization] Fixed guards and interlocked doors on machines, and light curtains or safety laser scanners at the danger zone (e.g. to ISO 13849 or IEC 62061 safety levels; e.g. Omron door switches that keep the door locked, Keyence GL-R light curtains): The machine stops before a hand or body reaches the danger zone, as long as it can stop fast enough and the light curtain or scanner is set at the right distance, which breaks the chain to Gate B.",
-     "[Defense][Organization] Two-hand controls on presses: The press cannot cycle while a hand is in the tool, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Fixed guards and interlocked doors on machines, and light curtains or safety laser scanners at the danger zone (e.g. to ISO 13849 or IEC 62061 safety levels; e.g. Omron door switches that keep the door locked, Keyence GL-R light curtains): The machine stops before a hand or body reaches the danger zone, as long as it can stop fast enough and the light curtain or scanner is set at the right distance, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Two-hand controls on presses: The press cannot cycle while a hand is in the tool, which breaks the chain to Gate B."
     ],
     "Gate A3: loads, tools or stock that can fall, and moving forklifts and cranes": [
-     "[Defense][Organization] Netting, toe boards and overhead protection where work goes on above people, and anchored racking with load-retaining mesh: Tools and stock cannot fall onto people below, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Netting, toe boards and overhead protection where work goes on above people, and anchored racking with load-retaining mesh: Tools and stock cannot fall onto people below, which breaks the chain to Gate B.",
      "[Detection][Organization] Pedestrian detection on forklifts (AI cameras or tags that sound an alarm and slow the truck) and overload limiters and anti-collision sensors on cranes: A forklift slows when a person is near, and a crane cannot lift beyond its limit or swing into a person or structure, which breaks the chain to Gate B."
     ],
     "Gate A4: live electrical equipment and wiring": [
-     "[Defense][Organization] Trapped-key interlocks on high-voltage switchgear and substations (e.g. Castell, Kirk): The key that opens a panel or enclosure is released only after the power is isolated (and earthed, where the interlock is built to cover that), so people are kept from live parts, which breaks the chain to Gate B. Limit: the interlock covers only the supplies it is fitted to, so every incoming supply and generator needs one.",
+     "[Deterrence][Organization] Trapped-key interlocks on high-voltage switchgear and substations (e.g. Castell, Kirk): The key that opens a panel or enclosure is released only after the power is isolated (and earthed, where the interlock is built to cover that), so people are kept from live parts, which breaks the chain to Gate B. Limit: the interlock covers only the supplies it is fitted to, so every incoming supply and generator needs one.",
      "[Deterrence][Organization] Infrared inspection windows and permanent temperature sensors on switchgear: Equipment is checked with its panels closed, so staff are not near live parts during inspections, which breaks the chain to Gate B.",
      "[Defense][Organization] Earth-leakage circuit breakers (RCDs) on all low-voltage circuits for tools, outlets and wet areas: Power cuts off within milliseconds when current leaks to a person, which breaks the chain to Gate B. Limit: they do not protect anyone who comes near live high-voltage parts."
     ],
@@ -5055,11 +5055,11 @@
      "[Deterrence][Organization] Attendance and scheduling systems that will not allow overtime beyond the legal or agreed limit (Japan: the upper limits on overtime under Article 36 agreements): Shifts beyond the limit are refused, so excessive hours are less likely, which breaks the chain to Gate B."
     ],
     "Gate A7: customers or visitors slip, trip or fall on the premises, or are hurt when furniture or fittings break": [
-     "[Defense][Organization] Slip-resistant flooring at entrances, in wet areas and on stairs, with contrasting stair nosings, handrails on both sides and lighting on every step: Customers are less likely to slip or miss a step, and have a handrail to hold, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Slip-resistant flooring at entrances, in wet areas and on stairs, with contrasting stair nosings, handrails on both sides and lighting on every step: Customers are less likely to slip or miss a step, and have a handrail to hold, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Commercial-grade furniture and equipment rated for public use (e.g. contract seating tested to EN 16139 or ANSI/BIFMA X5.1, in place of household furniture): Chairs and fittings are less likely to break under heavy, constant use, which breaks the chain to Gate B."
     ],
     "Gate A8: workers slip or trip on the same level, strain their backs lifting, pushing or carrying, or are burned by hot liquids or oil (kitchens, wet floors, heavy loads)": [
-     "[Defense][Organization] Slip-resistant flooring in kitchens, wet and greasy areas and loading bays, with drainage and grease traps that keep floors dry, and cable covers and level surfaces in walkways: Workers are less likely to slip or trip on the same level, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Slip-resistant flooring in kitchens, wet and greasy areas and loading bays, with drainage and grease traps that keep floors dry, and cable covers and level surfaces in walkways: Workers are less likely to slip or trip on the same level, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Mechanical lifting aids (lift tables, vacuum lifters, hoists, powered pallet trucks and conveyors, and ceiling or mobile patient hoists in care work): Heavy or awkward loads and people are moved by machine, not by a worker's back, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Commercial fryers with built-in oil filtration and draining and automatic basket lifts: Hot oil is filtered and drained inside the fryer instead of being carried or poured by hand, which breaks the chain to Gate B."
     ],
@@ -5275,7 +5275,7 @@
      "[Detection][Organization] Refrigerators, freezers and hot-holding units with continuous temperature logging and alarms to staff phones (part of a HACCP-based system): Food that drifts out of the safe temperature is flagged at once, before bacteria multiply, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Blast chillers, and buying only from suppliers certified under a food-safety standard (e.g. FSSC 22000, or HACCP in Japan) with that written into the purchase contract: Cooked food cools quickly through the danger zone, and contaminated or toxic ingredients are less likely to come in, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Water treatment and backflow prevention on the site's water supply: Contaminated water cannot enter taps, ice machines or cooking water, which breaks the chain to Gate B.",
-     "[Defense][Organization] Kitchen laid out so that raw and cooked food never share a space (separate work areas and stores, and separate sinks for food to be cooked, food served raw, and utensils; Japan: the health ministry's manual for large kitchens, for 300 or more meals of one menu at a time or 750 a day): Germs on raw food are less likely to reach food that is ready to eat, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Kitchen laid out so that raw and cooked food never share a space (separate work areas and stores, and separate sinks for food to be cooked, food served raw, and utensils; Japan: the health ministry's manual for large kitchens, for 300 or more meals of one menu at a time or 750 a day): Germs on raw food are less likely to reach food that is ready to eat, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Touch-free hand-washing units for food workers (sensor taps and soap dispensers in the kitchen and staff toilets; Japan: recommended in the health ministry's manual for large kitchens): Washed hands do not pick the virus up again from a tap, so less of it reaches the food, which breaks the chain to Gate B.",
      "[Detection][Organization] Contract for regular stool tests of food workers that include norovirus (Japan: the health ministry's manual for large kitchens calls for a stool test at least once a month, and asks kitchens to try to include norovirus from October to March): A worker who carries the virus without symptoms can be found and kept away from food, which breaks the chain to Gate B. The final decision and action rest with whoever receives the result."
     ],
@@ -5363,11 +5363,11 @@
     ],
     "Gate A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment)": [
      "[Detection][Organization] Monitored intruder alarm (US: UL-listed central station; UK: NSI or SSAIB-approved; Japan: security company monitoring) with sensors on doors, windows and roofs: A break-in is reported so that a guard or the police can come, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Organization] Security shutters, reinforced doors and locks, and site fencing with locked tool containers: Getting in takes so long that burglars give up, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Security shutters, reinforced doors and locks, and site fencing with locked tool containers: Getting in takes so long that burglars give up, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Cash kept in a time-lock safe or a cash recycler that drops takings out of reach: There is little cash to take, which breaks the chain to Gate B."
     ],
     "Gate A3: thieves enter a field, orchard, greenhouse or barn at night and take crops, livestock or farm machines": [
-     "[Defense][Organization] Fence around the field or orchard with locked gates: Thieves cannot drive in to load a large amount, which breaks the chain to Gate B2.",
+     "[Deterrence][Organization] Fence around the field or orchard with locked gates: Thieves cannot drive in to load a large amount, which breaks the chain to Gate B2.",
      "[Detection][Organization] Outdoor intrusion sensors watched by a security company (Japan: e.g. ALSOK, laser sensors for wide areas with a guard centre): People who come in at night are noticed at once, warned by loudspeaker and met by a guard, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] Solar-powered cameras on the mobile network that recognize people, sound an alarm and light up (e.g. Reolink Go PT Ultra, with a SIM card for your country): They work in a field without mains power or Wi-Fi, startle the thieves and alert the owner's phone, which breaks the chain to Gate B2. The final decision and action rest with whoever receives the alert."
     ],
@@ -6080,7 +6080,7 @@
      "[Detection][Organization] AIS, radar with collision alarms and electronic chart systems (ECDIS) with grounding alarms on ships: Other vessels and shallow water are shown with alarms in time to steer clear, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A4: station platforms: a person falls or is pushed onto the track": [
-     "[Defense][Organization] Platform screen doors or platform gates: No one can fall or be pushed onto the track, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Platform screen doors or platform gates: No one can fall or be pushed onto the track, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Commuter pass bought for a route whose platforms have doors or gates (Japan: the transport ministry publishes data on the platforms that have them): Every day there is a barrier between the person and the track, so a push or a dizzy spell is less likely to end in a fall, which breaks the chain to Gate B."
     ],
     "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [
@@ -8859,7 +8859,7 @@
      "[Deterrence][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): a frightened pet cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
     ],
     "Gate A2: the pet tries to get out through a door, gate or window": [
-     "[Defense][Individual] Cat-proof screens or netting fitted to windows and balconies: the pet cannot get out through an open window or over a balcony, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Cat-proof screens or netting fitted to windows and balconies: the pet cannot get out through an open window or over a balcony, which breaks the chain to Gate B."
     ],
     "Gate A3: a thief looks for a pet in a garden, a car or outside a shop": [],
     "Gate B: the pet is lost or taken, and the owner does not know where it is (starting threat)": [
@@ -9163,7 +9163,7 @@
    },
    "key_shields": {
     "Gate A1: on a walk, something startles or excites the dog, and it pulls or backs away hard": [
-     "[Defense][Individual] A harness with a third strap around the belly (e.g. Ruffwear Web Master): A dog that backs away or twists is much less likely to slip out, so it stays on the lead, which breaks the chain to Gate B."
+     "[Deterrence][Individual] A harness with a third strap around the belly (e.g. Ruffwear Web Master): A dog that backs away or twists is much less likely to slip out, so it stays on the lead, which breaks the chain to Gate B."
     ],
     "Gate A2: the dog gets out of the house or the garden, or runs up to someone at the gate": [
      "[Deterrence][Individual] A secure garden fence with self-closing, self-latching gates (spring hinges and gravity latches): the dog cannot get out of the garden, and a gate left open shuts by itself, which breaks the chain to Gate B."
@@ -9421,7 +9421,7 @@
      "[Defense][Organization] Magnetic zip line brake that works by itself (e.g. Head Rush zipSTOP): It adjusts to the rider's weight, works when wet and stops the rider without any action by the rider, which breaks the chain to Gate B."
     ],
     "Gate A2: a guest has to move the safety line from one cable to the next on a high course": [
-     "[Defense][Organization] Continuous belay system (e.g. Saferoller, Speedrunner): The guest stays attached to the safety cable from the start to the end of the course and never has to unclip, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Continuous belay system (e.g. Saferoller, Speedrunner): The guest stays attached to the safety cable from the start to the end of the course and never has to unclip, which breaks the chain to Gate B."
     ],
     "Gate A3: a guest jumps high on a trampoline": [
      "[Defense][Organization] Trampoline court built and inspected to a safety standard (ISO 23659 for indoor trampoline parks; US: ASTM F2970), with padding over the frames: A guest who lands off the bed lands on padding, which breaks the chain to Gate B."
@@ -9703,10 +9703,10 @@
    },
    "key_shields": {
     "Gate A1: an earthquake shakes an old block, brick or stone wall": [
-     "[Defense][Both] Old wall taken down and replaced with a light fence (Japan: e.g. an aluminum fence; some cities and towns pay part of the cost of removing a dangerous block wall): There is no heavy wall left to fall, which breaks the chain to Gate B."
+     "[Deterrence][Both] Old wall taken down and replaced with a light fence (Japan: e.g. an aluminum fence; some cities and towns pay part of the cost of removing a dangerous block wall): There is no heavy wall left to fall, which breaks the chain to Gate B."
     ],
     "Gate A2: rain, rust and years of age weaken the wall and the ground under it": [
-     "[Defense][Both] Old wall taken down and replaced with a light fence (Japan: e.g. an aluminum fence; some cities and towns pay part of the cost of removing a dangerous block wall): There is no heavy wall left to fall, which breaks the chain to Gate B."
+     "[Deterrence][Both] Old wall taken down and replaced with a light fence (Japan: e.g. an aluminum fence; some cities and towns pay part of the cost of removing a dangerous block wall): There is no heavy wall left to fall, which breaks the chain to Gate B."
     ],
     "Gate B: the wall falls toward the street (starting threat)": [],
     "Gate C: the wall hits someone who is walking past": []
@@ -9847,7 +9847,7 @@
    },
    "key_shields": {
     "Gate A: a sudden gust hits a tent, a sign or another temporary structure": [
-     "[Defense][Organization] Weights fixed to every leg for the whole event, with ground pegs and ropes as well on grass or soil: The structure is held down, so a gust is less likely to lift or slide it, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Weights fixed to every leg for the whole event, with ground pegs and ropes as well on grass or soil: The structure is held down, so a gust is less likely to lift or slide it, which breaks the chain to Gate B.",
      "[Detection][Organization] Wind sensor on the site that sounds or lights an alarm by itself at a speed set in advance (Japan: e.g. Weathernews Soratena Pro, which measures every minute): The tent can be cleared and taken down before the wind is too strong for it, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: the structure lifts, slides or falls (starting threat)": [],
@@ -9931,7 +9931,7 @@
    },
    "key_shields": {
     "Gate A: a station has slopes, steps, escalators and moving crowds": [
-     "[Defense][Individual] Stroller whose wheels lock by themselves when the hand leaves the handle (few models have this; in Japan, Aprica's Smooove Smart Brake had it and is no longer sold new): The stroller stops when it is let go, so it does not roll down a slope, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Stroller whose wheels lock by themselves when the hand leaves the handle (few models have this; in Japan, Aprica's Smooove Smart Brake had it and is no longer sold new): The stroller stops when it is let go, so it does not roll down a slope, which breaks the chain to Gate B."
     ],
     "Gate B: the stroller rolls away or tips over (starting threat)": [],
     "Gate C: the child falls down the steps or onto the track with the stroller": []
@@ -9983,10 +9983,10 @@
    },
    "key_shields": {
     "Gate A1: an earthquake shakes the exhibition room": [
-     "[Defense][Organization] Seismic isolation plate under the display stand or case (Japan: e.g. Ideal Brain's mu-Solator): The floor slides under the stand in a strong earthquake, so less shaking reaches the work and it is less likely to fall, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Seismic isolation plate under the display stand or case (Japan: e.g. Ideal Brain's mu-Solator): The floor slides under the stand in a strong earthquake, so less shaking reaches the work and it is less likely to fall, which breaks the chain to Gate B."
     ],
     "Gate A2: visitors with bags walk close to the works": [
-     "[Defense][Organization] Closed display case fixed in place around the work: Bags and elbows hit the case and not the work, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Closed display case fixed in place around the work: Bags and elbows hit the case and not the work, which breaks the chain to Gate B.",
      "[Detection][Organization] Laser sensor that watches the space in front of the work and sounds an alarm by itself when someone comes too close (e.g. OPTEX REDSCAN): The visitor is stopped before touching the work, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: a work falls over or is hit (starting threat)": [],
@@ -10155,7 +10155,7 @@
    },
    "key_shields": {
     "Gate A: old sewer pipes under the road corrode and crack": [
-     "[Defense][Organization] Lining built inside the old pipe without digging up the road (Japan: e.g. the SPR method): The pipe is as strong as a new one again, so soil cannot wash into it, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Lining built inside the old pipe without digging up the road (Japan: e.g. the SPR method): The pipe is as strong as a new one again, so soil cannot wash into it, which breaks the chain to Gate B."
     ],
     "Gate B: soil washes into the pipe and a hollow grows under the road (starting threat)": [
      "[Detection][Organization] Pressure sensors buried near a damaged pipe, as a stopgap until it is repaired, that send a warning by themselves when a hollow reaches them (Japan: the system of Nissuicon and Campbell Scientific Japan, announced in September 2026): When a hollow is noticed in time, the road can be closed and the hollow filled before the surface gives way, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
