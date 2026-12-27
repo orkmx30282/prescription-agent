@@ -3539,3 +3539,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - ransomware Gate D2 and account_takeover Gate D4: new shield EDR (automatic device isolation).
 - account_takeover Gate E4: new shield, encryption of confidential data with the keys kept outside. The gate joins stolen data and encrypted data; EDR stops the encryption, and this shield makes the stolen copies useless for extortion.
 - Sources: Microsoft (automatic attack disruption) and CrowdStrike (Falcon Fusion playbooks), read through an AI summary of each page on 2026-12-27.
+
+## 2026-12-27 (EDR is detection)
+- The type of a shield follows the paper (sections 3.2 and 3.6): deterrence keeps a threat from happening in advance; defense, detection and recovery work after a threat has happened and stop a later one. EDR notices what is already happening on a device and stops it, so it is detection.
+- Changed from Deterrence to Detection: EDR (execution monitoring) at phishing Gates D21, D22 and D23; EDR (persistence detection) at phishing Gate E21; EDR (stopping encryption behavior) at ransomware Gate E2 and account_takeover Gate E4. The gates and the other words did not change.
+- phishing Gate D23, EDR (encryption behavior detection): "which limits the damage and" was taken out, and the text now says that the start of the rewriting is detected.

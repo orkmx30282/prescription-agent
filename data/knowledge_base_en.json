@@ -171,17 +171,17 @@
     "Gate C2: opens the email's attachment": [
      "[Deterrence][Organization] Blocking macros in files from the internet by policy (Microsoft 365 Group Policy or Intune): In Office for Windows, macros in files marked as from the internet are blocked unless the file is in a trusted location or signed by a trusted publisher, so macro malware does not run just because an attachment is opened, which breaks the chain to Gates D21, D22 and D23.",
      "[Deterrence][Both] Endpoint protection platform (EPP, e.g. Microsoft Defender Antivirus): Files are checked with signatures and machine learning, and malware that is detected is blocked before it runs, which breaks the chain to Gates D21, D22 and D23.",
-     "[Deterrence][Organization] EDR (execution monitoring): File execution is monitored continuously and the process is stopped automatically when malware behavior is detected, where automatic response is turned on, which breaks the chain to Gates D21, D22 and D23.",
+     "[Detection][Organization] EDR (execution monitoring): File execution is monitored continuously and the process is stopped automatically when malware behavior is detected, where automatic response is turned on, which breaks the chain to Gates D21, D22 and D23.",
      "[Deterrence][Both] Windows Controlled folder access (ransomware protection): Apps that are not allowed cannot write to protected folders, so the attachment cannot encrypt the files in those folders, which breaks the chain to Gate D23. Limit: it must be turned on first.",
      "[Deterrence][Organization] Immutable (WORM) storage for important data: Data on storage that cannot be overwritten or deleted cannot be encrypted, which breaks the chain to Gate D23.",
      "[Deterrence][Organization] Data minimization (a payment processor holds card data; automatic deletion after the retention period): Sensitive data that is not held cannot be stolen, which breaks the chain to Gate D22.",
      "[Deterrence][Organization] Data loss prevention (DLP): Files containing sensitive data are blocked from leaving the organization, so stolen credentials do not get out, which breaks the chain to Gate D22.",
      "[Deterrence][Organization] Network detection and response (NDR): Unusual large outbound transfers are detected and cut off in real time, which breaks the chain to Gate D22.",
      "[Deterrence][Organization] Egress allow-listing on the firewall: Outbound connections to anything but approved destinations are blocked, which breaks the chain to Gate D22.",
-     "[Detection][Organization] EDR (encryption behavior detection): Mass file rewriting is detected and the process is killed immediately, which limits the damage and breaks the chain to Gate D23."
+     "[Detection][Organization] EDR (encryption behavior detection): The start of mass file rewriting is detected and the process is killed immediately, which breaks the chain to Gate D23."
     ],
     "Gate D21: a backdoor is installed": [
-     "[Deterrence][Organization] EDR (persistence detection): Registry changes and startup entries used for persistence are watched in real time and the process is terminated, which breaks the chain to Gate E21.",
+     "[Detection][Organization] EDR (persistence detection): Registry changes and startup entries used for persistence are watched in real time and the process is terminated, which breaks the chain to Gate E21.",
      "[Deterrence][Organization] Application control (AppLocker, App Control for Business): Executables and scripts not on the allow list cannot start, so the backdoor cannot run, which breaks the chain to Gate E21."
     ],
     "Gate E21: the device is used as a stepping stone": [
@@ -675,7 +675,7 @@
     ],
     "Gate D2: the attacker moves laterally inside the network": [
      "[Deterrence][Organization] Controlled folder access (Microsoft Defender, enforced by Group Policy or Intune): Untrusted processes cannot change files in protected folders, so ransomware that is not a trusted process cannot encrypt them, which breaks the chain to Gate E2.",
-     "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection makes it harder for EDR-killer tools to switch the agent off first, which breaks the chain to Gate E2.",
+     "[Detection][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection makes it harder for EDR-killer tools to switch the agent off first, which breaks the chain to Gate E2.",
      "[Deterrence][Organization] Data minimization (automatic deletion after the retention period): Data no longer needed is deleted automatically, so there is less to steal, which breaks the chain to Gate E1.",
      "[Deterrence][Organization] DLP (e.g. Microsoft Purview, Symantec DLP): When a policy is set to block them, files with the chosen sensitivity labels are stopped from being shared outside the organization, which breaks the chain to Gate E1.",
      "[Deterrence][Organization] Egress allow-listing (next-generation firewall, e.g. Palo Alto, Fortinet): All outbound traffic except to approved destinations is blocked, so it is harder to send data to the attackers' servers, which breaks the chain to Gate E1.",
@@ -2959,7 +2959,7 @@
      "[Detection][Organization] EDR (automatic device isolation, e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): When an attack is detected on a device, the device is cut off from the network automatically, where automatic response is turned on, so the attacker cannot use it to reach other machines, which breaks the chain to Gate D4."
     ],
     "Gate D4: the attacker gains administrator rights and moves through the network": [
-     "[Deterrence][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection makes it harder for EDR-killer tools to switch the agent off first, which breaks the chain to Gate E4.",
+     "[Detection][Organization] EDR (stopping encryption behavior, with tamper protection): The start of mass encryption is recognized from behavior and the process is killed, and tamper protection makes it harder for EDR-killer tools to switch the agent off first, which breaks the chain to Gate E4.",
      "[Defense][Organization] Encryption of confidential data whose keys and decryption rights sit outside the systems attackers can take over (e.g. Double Key Encryption in Microsoft Purview, SQL Server Always Encrypted, client-side encryption with keys in a separate key management service): Copies taken from servers or backups stay unreadable even with a stolen administrator account, so they cannot be used for extortion, which breaks the chain to Gate E4."
     ]
    },
