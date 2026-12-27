@@ -3475,3 +3475,12 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - environmental_pollution: official emergency alerts are shown to residents only; floors that liquids cannot soak into; the liability insurance is also written against Gate C1. Compensation from an airline tells international and domestic flights apart. rental_marketplace_scam: the letting agent's protected account and the platform's escrow are two shields, each for its own starting point, and browser protection is added for fake rental sites.
 - Found by comparing four prescriptions made by another AI (Gemini), by its reviews, and by reading the test prescriptions of 10:21.
 - Tests: 2-3, 2-4, 2-5, fukuchiyama, platform-fall, us-alaska-door, 6-1, 6-2, 6-3, ventilator-night.
+
+## 2026-12-27 (infections at work, unsafe products, fake side jobs, accounts after a death)
+- outbreak_business: what to do if it is happening now, for A1; the two ventilation shields are now one that runs by itself; a door that opens only after hand washing; remote work, agency cover and an agreement with a partner plant are three shields. The words of Gate C1 now fit every workplace.
+- product_recall: A1 and A2 now say that a defect arises, so the checks before shipping come after them; the automatic safe stop shows for software only; tests by an outside laboratory; a code that buyers scan to register; the insurance is also written against Gate C1; what to do if it is happening now, for the organization.
+- fake_job_scam: what to do if it is happening now (A1 and A2; A3 for a job abroad); savings that cannot be moved online; Japan's notice at the credit bureaus (also in advance_fee_scam).
+- Scams: damage recovery payments from a frozen account added to fake_job_scam and doorstep_scam; the remission of seized money (US and Japan) added to seven scam categories, and Japan added to it in sns_investment_fraud.
+- digital_legacy: My Number linked to bank accounts and a proxy named in advance; services that search for accounts and policies; a will kept by a public office is now written against Gate C2; the Google and Apple tools also against Gate C2; what to do if it is happening now.
+- Found by comparing four worries with prescriptions and reviews made by another AI (Gemini).
+- Tests: 7-1, 7-2, 6-4, 11-1, 11-3, 11-4, takata, toy-parts, 8-2d, scam-compound, side-job-fee, legacy-own, legacy-parent.
