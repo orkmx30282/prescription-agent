@@ -3490,3 +3490,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - fake_job_scam A1 now says that the ads draw the person to apply: a worry of someone who applied for a side job also drew the unsolicited messages (A2).
 - Found by the real-model test of 11:28 (14 of 16).
 - Tests: 11-4, side-job-fee, and the other cases of the two categories.
+
+## 2026-12-27 (a defect whose cause is not named)
+- product_recall: when a worry names neither a part nor software, only A1 is drawn; the note asked for both. A worry about a home appliance also drew the software route and the updates for cars and devices.
+- Found by the real-model test of 11:32 (11 of 12).
+- Tests: 6-4, 11-1, 11-3, 11-4, takata, toy-parts.
