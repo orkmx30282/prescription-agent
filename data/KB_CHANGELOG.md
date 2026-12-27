@@ -3561,3 +3561,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 ## 2026-12-27 (physical measures that keep a threat from happening are deterrence; the list of shield places is complete)
 - Changed from Defense to Deterrence, following the paper (section 3.2): 30 shields that are in place beforehand and keep their gate's threat from happening, such as handrails, guard rails, machine guards, slip-resistant floors, shutters, fences, platform doors and window nets. Categories: child_social_media, home_accident, belongings_theft, workplace_injury, outbreak_business, business_theft, public_transport_accident, lost_pet, dog_bite, attraction_accident, wall_collapse, wind_blown_structure, stroller_fall, artwork_damage, road_collapse. The gates and the other words did not change.
 - data/SHIELD_PLACEMENT.csv left out the shields that the page shows only when a visitor chooses one of the other starting points. They are listed now, with those starting points in "shown_from". What the page shows did not change.
+
+## 2026-12-27 (the last gate and the worst case in the axioms)
+- common_axioms, the four types: defense, detection and recovery break the chain to later threats or to the worst case. A response that stops neither is not a shield.
+- common_axioms, where a shield goes: the last gate is a gate too and can have shields. The worst case comes after it, and a recovery shield that restores what was lost breaks the chain to the worst case, so it is written there.
+- These rules are read by the agents for a worry outside the knowledge base. Not yet tested on a real model.
