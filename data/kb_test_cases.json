@@ -5504,6 +5504,62 @@
      "A1"
     ]
    }
+  },
+  {
+   "id": "mother-spending",
+   "audience": "individual",
+   "input": "My 81-year-old mother has become forgetful. She keeps buying the same health food and takes large sums out of the bank. I am afraid the money she lives on will be gone before we notice.",
+   "expect": [
+    "financial_elderly"
+   ],
+   "case_ja": "物忘れの母の浪費(B27 の不安)",
+   "entries": {
+    "financial_elderly": [
+     "A3"
+    ]
+   }
+  },
+  {
+   "id": "one-accountant",
+   "audience": "organization",
+   "input": "We are a wholesaler with 20 staff. One accountant of 20 years handles all our money alone. I worry that small sums are taken out for years without anyone noticing, until the company cannot go on.",
+   "expect": [
+    "embezzlement"
+   ],
+   "case_ja": "経理1人の着服(B27 の不安)",
+   "entries": {
+    "embezzlement": [
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "shop-suspended",
+   "audience": "individual",
+   "input": "I live by selling small things I make at home on social media and an online marketplace. I am afraid my account will be suspended one day without a reason, and I will lose contact with my customers and my income.",
+   "expect": [
+    "account_suspension"
+   ],
+   "case_ja": "店のアカウントの停止(B27 の不安)",
+   "entries": {
+    "account_suspension": [
+     "A4"
+    ]
+   }
+  },
+  {
+   "id": "wild-plants",
+   "audience": "individual",
+   "input": "Every spring my 68-year-old father goes into the mountains alone to pick wild plants. I am afraid he will lose his way, night will fall, and he will die before anyone finds him.",
+   "expect": [
+    "lost_outdoors"
+   ],
+   "case_ja": "山菜採りの道迷い(B27 の不安)",
+   "entries": {
+    "lost_outdoors": [
+     "A"
+    ]
+   }
   }
  ]
 }

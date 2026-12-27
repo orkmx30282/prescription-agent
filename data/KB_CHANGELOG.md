@@ -3495,3 +3495,12 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - product_recall: when a worry names neither a part nor software, only A1 is drawn; the note asked for both. A worry about a home appliance also drew the software route and the updates for cars and devices.
 - Found by the real-model test of 11:32 (11 of 12).
 - Tests: 6-4, 11-1, 11-3, 11-4, takata, toy-parts.
+
+## 2026-12-27 (lost in the mountains, a suspended shop, failing memory and money, one accountant)
+- New category lost_outdoors: someone who hikes or gathers wild plants gets lost or hurt and is not found in time. A locator, a satellite SOS, location sharing, an emergency kit, search cost insurance, and what to do now. A PLB may be used only at sea in Japan, so it is not offered there.
+- financial_elderly: new starting point A3 (memory and judgment fail → large sums are taken out, or the same things are bought again and again), with seven shields and what to do now. The loan against the home shows for A1 and A2 only. family_care points to it.
+- account_suspension: new starting point A4 (the shop or social media account a person earns with is suspended → selling and contact with customers stop → income is lost), with four shields, two recovery measures and what to do now.
+- embezzlement: A1 also covers money taken out or transferred; the seal and the cash card kept apart from the passbook; the owner's own view of the bank accounts; a monthly check by an outside tax accountant for a small company; what to do now.
+- Names on the page: financial_elderly and account_suspension.
+- Found by comparing four worries with prescriptions and reviews made by other AI (Gemini, Copilot).
+- Tests: 13-1, 13-3, 8-2g, account-ban, mother-spending, one-accountant, shop-suspended, wild-plants.
