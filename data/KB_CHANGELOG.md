@@ -3504,3 +3504,13 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Names on the page: financial_elderly and account_suspension.
 - Found by comparing four worries with prescriptions and reviews made by other AI (Gemini, Copilot).
 - Tests: 13-1, 13-3, 8-2g, account-ban, mother-spending, one-accountant, shop-suspended, wild-plants.
+
+## 2026-12-27 (unpaid work, crop theft, a car stuck on a level crossing, an event called off)
+- New category client_nonpayment: a client does not pay a freelancer for finished work. Platforms that hold the money first, a payment guarantee service, support for the self-employed, and what to do now.
+- New category event_cancellation: an event is called off because of the weather and the costs remain. A reserve date, contracts with cancellation fees that rise in stages, event cancellation insurance, crowdfunding run by the city, and what to do now. business_disaster points to it.
+- job_loss: benefits for employees no longer show for a freelancer who loses clients (A3); support for the self-employed shows instead.
+- business_theft: new starting point A3 (thieves enter a field, orchard, greenhouse or barn at night), with fences, watched sensors, solar cameras, income insurance for farmers and what to do now; what to do now for shops and offices too.
+- traffic_accident: new starting point A9 (the person's car gets stuck on a level crossing), with a navigation setting, insurance that pays for a train and what to do now. public_transport_accident A1: a car that can still move should push the bar and drive out.
+- Names on the page: business_theft.
+- Found by comparing four worries with prescriptions and reviews made by other AI (Gemini, Copilot).
+- Tests: unpaid-client, freelance-no-clients, orchard-theft, crossing-stuck, festival-typhoon, and other cases of the changed categories.
