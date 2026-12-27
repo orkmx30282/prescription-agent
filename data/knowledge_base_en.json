@@ -1772,7 +1772,7 @@
    "definition": "A livestock or poultry disease reaches a farm from wild birds or a nearby infected farm, and the animals are culled and the business is put at risk, or rumours stop buyers taking even healthy produce.",
    "stop_rule_type": "multi",
    "max_depth": "D",
-   "note": "Multi type. When one bird is confirmed infected, government rules generally require the whole flock on the premises to be culled. STOP Rule: animal disease viruses in wild birds, wild animals and the environment, and outbreaks at nearby farms (cannot be controlled). [Structure] A1 (wild birds bring the virus to the area) → B1 (vehicles) / B2 (people) / B3 (wild animals and rodents) → C (birds are exposed and infected, converge) → D1 (culling and loss of the business: final threat). A2 (an outbreak at a nearby farm, with vehicles, people and equipment moving between farms) → B1 / B2, and A2 → B4 (buyers shun the farm's products because of rumours, even though its birds are not infected: final threat). The worst cases are D1 and B4; state '(via Gate D1)' or '(via Gate B4)'. Gate A2 stays empty: the farm cannot stop an outbreak at another farm; its vehicles and people are stopped at B1 and B2. Gate B4 stays empty: no scheme the farm can join pays for lost sales from rumours. Place several early-detection shields at C. Draw A2 when the worry names a nearby outbreak or another farm, A1 for wild birds, both if it names neither.",
+   "note": "Multi type. When one bird is confirmed infected, government rules generally require the whole flock on the premises to be culled. STOP Rule: animal disease viruses in wild birds, wild animals and the environment, and outbreaks at nearby farms (cannot be controlled). [Structure] A1 (wild birds bring the virus to the area) → B1 (vehicles) / B2 (people) / B3 (wild animals and rodents) → C (birds are exposed and infected, converge) → D1 (culling and loss of the business: final threat). A2 (an outbreak at a nearby farm, with vehicles, people and equipment moving between farms) → B1 / B2, and A2 → B4 (buyers shun the farm's products because of rumours, even though its birds are not infected: final threat). The worst cases are D1 and B4; state '(via Gate D1)' or '(via Gate B4)'. Gate A2 stays empty: the farm cannot stop an outbreak at another farm; its vehicles and people are stopped at B1 and B2. Gate B4 stays empty: no scheme the farm can join pays for lost sales from rumours. Place several early-detection shields at C. Draw A2 when the worry names a nearby outbreak or another farm, A1 for wild birds, both if it names neither. For farmed fish or shellfish killed by a red tide or warm sea water, use aquaculture_loss.",
    "key_shields": {
     "Gate A1: wild and migratory birds bring the virus to the area": [
      "[Deterrence][Organization] Closed poultry houses with bird-proof netting (mesh 1 cm or smaller) on every opening: Wild birds are kept out of the houses, which breaks the chain to Gate C.",
@@ -4437,7 +4437,7 @@
     "A8: a key supplier is stopped by a cyberattack or a system failure, or a key part runs short worldwide → C2 (operations stop)",
     "A9: a key supplier runs out of money and goes bankrupt → C2 (operations stop)"
    ],
-   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). A6 (a tsunami) and A7 (a landslide) → B; A8 (a key supplier or part) → C2; A9 (a key supplier runs out of money and goes bankrupt) → C2. Choose only what the worry names: A1 earthquakes; A2 floods, storm surges, typhoons, hurricanes and tornadoes; A3 a disaster elsewhere that stops suppliers, power or water; A4 shipping routes, ports and delivery companies, whatever closed them; A5 wars, sanctions, export controls and embargoes; A6 tsunamis; A7 landslides; A8 a key supplier stopped by a cyberattack or system failure, or a part short worldwide; A9 a supplier's bankruptcy. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield. For a festival, fireworks display or other event called off because of the weather, use event_cancellation.",
+   "note": "Multi type. [Subject] An organization: a company, factory, shop, school, hospital, care home or local government. For a household's own home, use earthquake_shaking, earthquake_collapse, earthquake_fire, mega_earthquake, storm_wind or storm_flood. STOP Rules: natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports stopped by strikes or cyberattacks, key suppliers stopped by cyberattacks, worldwide shortages of parts far from the site, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled). Never use 'no business continuity plan' as the STOP Rule. A1 and A2 converge on B (buildings, equipment, stock or IT are damaged: starting threat). B → C1 (staff or visitors are hurt: final threat); B → C2 (operations stop); A3 → C2; A4 (a shipping route closes, a port or key supplier stops, or a key part runs short) → C2. A5 (a war, sanctions or export controls cut off a supplier country or a market, or an overseas site is caught in a conflict) → C2. C2 → D (customers and contracts are lost to competitors) → E (the organization cannot recover: business bankruptcy or closure). A6 (a tsunami) and A7 (a landslide) → B; A8 (a key supplier or part) → C2; A9 (a key supplier runs out of money and goes bankrupt) → C2. Choose only what the worry names: A1 earthquakes; A2 floods, storm surges, typhoons, hurricanes and tornadoes; A3 a disaster elsewhere that stops suppliers, power or water; A4 shipping routes, ports and delivery companies, whatever closed them; A5 wars, sanctions, export controls and embargoes; A6 tsunamis; A7 landslides; A8 a key supplier stopped by a cyberattack or system failure, or a part short worldwide; A9 a supplier's bankruptcy. For prices that rise because of tariffs or currency moves, use business_cost_rise; for staff caught abroad in a war, unrest or a disaster, use overseas_crisis; for trading by mistake with a sanctioned party or a front company of organized crime, use antisocial_dealings. A cyberattack on the organization's own systems is ransomware. Draw A1, A2 and A3 when no hazard is named. The worst cases are C1 and E; state '(via Gate C1)' or '(via Gate E)'. A plan on paper, drills, safety-confirmation messages and stockpiles that someone must remember to rotate depend on people acting at the time and are not shields; the equipment, contracts and buildings that a plan sets up are. Reporting is not a shield. For a festival, fireworks display or other event called off because of the weather, use event_cancellation. For a customer that goes bankrupt and leaves bills unpaid, use customer_bankruptcy.",
    "structure": {
     "stop_rule": "Natural hazards (earthquakes, floods, storm surges, landslides and typhoons) that strike the site or the suppliers and lifelines it depends on; and closures of shipping routes, ports, key suppliers and delivery companies stopped by strikes, cyberattacks or system failures, worldwide shortages of parts, the finances of other companies, and wars, sanctions and export controls between countries (cannot be controlled)",
     "start_threat": "Buildings, equipment, stock or IT are damaged",
@@ -8892,7 +8892,7 @@
    "entry_routes": [
     "A: at move-out the landlord or letting agent claims cleaning and repair costs beyond normal wear and tear → B (the deposit is withheld or extra charges are billed: starting threat)"
    ],
-   "note": "Single type. [Subject] A tenant renting a home. For a fake rental listing, use rental_marketplace_scam; for rent rises, use cost_of_living. STOP Rule: landlords and letting agents who charge tenants for cleaning and repairs beyond normal wear and tear at move-out (cannot be controlled). Never use 'not checking the flat' as the STOP Rule. A (the landlord or agent claims costs beyond normal wear and tear) → B (the deposit is withheld or extra charges are billed: starting threat) → C (the tenant pays for wear and tear that the landlord should bear: final threat). The worst case is C; state '(via Gate C)'. Taking photos at move-in and move-out and reading the contract carefully depend on the person and are not shields.",
+   "note": "Single type. [Subject] A tenant renting a home. For a fake rental listing, use rental_marketplace_scam; for rent rises, use cost_of_living; for being told to move out, use eviction_no_home. STOP Rule: landlords and letting agents who charge tenants for cleaning and repairs beyond normal wear and tear at move-out (cannot be controlled). Never use 'not checking the flat' as the STOP Rule. A (the landlord or agent claims costs beyond normal wear and tear) → B (the deposit is withheld or extra charges are billed: starting threat) → C (the tenant pays for wear and tear that the landlord should bear: final threat). The worst case is C; state '(via Gate C)'. Taking photos at move-in and move-out and reading the contract carefully depend on the person and are not shields.",
    "structure": {
     "stop_rule": "Landlords and letting agents who charge tenants for cleaning and repairs beyond normal wear and tear at move-out (cannot be controlled)",
     "start_threat": "The deposit is withheld or extra charges are billed",
@@ -8978,21 +8978,25 @@
     "yamikin",
     "payday loan debt",
     "buy now pay later debt piling up",
-    "I keep borrowing because of gambling"
+    "I keep borrowing because of gambling",
+    "asked to be a guarantor for a loan",
+    "co-signing a loan for my brother",
+    "guarantor for a relative's business loan"
    ],
-   "definition": "Easy credit or an illegal lender leaves a person owing more than they can repay, and the debt grows until they lose their home or are threatened.",
+   "definition": "Easy credit, an illegal lender or a guarantee for someone else's loan leaves a person owing more than they can repay, until they lose their home or are threatened.",
    "stop_rule_type": "multi",
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
     "A1: lenders make credit easy to get (cards, consumer loans, buy now pay later), and borrowing grows → B (the person owes more than they can repay: starting threat)",
-    "A2: illegal lenders (loan sharks) lend to people turned down elsewhere → B"
+    "A2: illegal lenders (loan sharks) lend to people turned down elsewhere → B",
+    "A3: a relative or friend who is borrowing money asks the person to guarantee the loan → B3 (the person becomes the guarantor of the loan) → C3 (the lender demands the borrower's unpaid debt from the person) → D1"
    ],
-   "note": "Multi type. [Subject] An individual or household. For income that stops, use job_loss; for rising prices and bills, use cost_of_living; for an advance-fee loan offer that is a scam, use advance_fee_scam. This gives no financial advice on products: it names public schemes and kinds of help only. STOP Rule: lenders who make credit easy to get, and illegal lenders who prey on people turned down elsewhere (cannot be controlled). Never use 'spending too much' as the STOP Rule. A1 (easy credit) and A2 (illegal lenders) converge on B (the person owes more than they can repay: starting threat) → C1 (repayments fall behind and the debt keeps growing with interest and charges) → D1 (the home is lost or debts become unmanageable: personal bankruptcy: final threat); B → C2 (an illegal lender threatens the person or their family to collect: final threat). C2 is drawn only for A2. The worst cases are D1 and C2; state '(via Gate D1)' or '(via Gate C2)'. Gate A2 stays empty: checking that a lender is registered depends on the person. A pause on interest and enforcement alone (England and Wales: Breathing Space) is not a shield: it ends after up to 60 days, or 30 days after mental health crisis treatment ends, and the debt can grow again. Gate C2 stays empty: reporting to the police is not a shield. Budgeting and willpower depend on the person and are not shields. Draw A2 when the worry names an illegal lender, A1 otherwise.",
+   "note": "Multi type. [Subject] An individual or household. For income that stops, use job_loss; for rising prices and bills, use cost_of_living; for an advance-fee loan offer that is a scam, use advance_fee_scam. This gives no financial advice on products: it names public schemes and kinds of help only. STOP Rule: lenders who make credit easy to get, and illegal lenders who prey on people turned down elsewhere and, for A3, another person's business or income (cannot be controlled). Never use 'spending too much' as the STOP Rule. A1 (easy credit) and A2 (illegal lenders) converge on B (the person owes more than they can repay: starting threat) → C1 (repayments fall behind and the debt keeps growing with interest and charges) → D1 (the home is lost or debts become unmanageable: personal bankruptcy: final threat); B → C2 (an illegal lender threatens the person or their family to collect: final threat). C2 is drawn only for A2. A3 (a relative or friend who is borrowing money asks the person to guarantee the loan) → B3 (the person becomes the guarantor of the loan) → C3 (the lender demands the borrower's unpaid debt from the person) → D1. The worst cases are D1 and C2; state '(via Gate D1)' or '(via Gate C2)'. Gate A2 stays empty: checking that a lender is registered depends on the person. A pause on interest and enforcement alone (England and Wales: Breathing Space) is not a shield: it ends after up to 60 days, or 30 days after mental health crisis treatment ends, and the debt can grow again. Gate C2 stays empty: reporting to the police is not a shield. Budgeting and willpower depend on the person and are not shields. Draw A3 alone when the worry is about guaranteeing or co-signing another person's loan, A2 when it names an illegal lender, A1 otherwise. For A3, the notary's document that Japan requires is not a shield: once it is made, the guarantee is valid, so it is in the advice for when it is happening. Gate C3 has no shield, because nothing stops the lender's demand once the guarantee is valid.",
    "structure": {
-    "stop_rule": "Lenders who make credit easy to get, and illegal lenders who prey on people turned down elsewhere (cannot be controlled)",
+    "stop_rule": "Lenders who make credit easy to get, and illegal lenders who prey on people turned down elsewhere, and another person's business or income (cannot be controlled)",
     "start_threat": "The person owes more than they can repay",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2; A3 → B3 → C3 → D1",
     "gates_without_shields": {
      "D1": "the home is lost or debts become unmanageable: personal bankruptcy",
      "C2": "an illegal lender threatens the person or their family to collect"
@@ -9008,24 +9012,41 @@
     },
     "stop_rule_by_entry": {
      "A1": "Lenders who make credit easy to get",
-     "A2": "Illegal lenders who prey on people turned down elsewhere"
+     "A2": "Illegal lenders who prey on people turned down elsewhere",
+     "A3": "Another person's business or income, which may fail"
     },
     "default_starts": [
      "A1"
     ],
-    "if_happening_now": "Stop borrowing to repay other loans and contact a free debt advice service (Japan: the Japan Legal Support Center (Houterasu); UK: a free debt advice service such as StepChange or National Debtline; US: a nonprofit credit counselor). If an illegal lender threatens you or your family, call the police."
+    "if_happening_now": "Stop borrowing to repay other loans and contact a free debt advice service (Japan: the Japan Legal Support Center (Houterasu); UK: a free debt advice service such as StepChange or National Debtline; US: a nonprofit credit counselor). If an illegal lender threatens you or your family, call the police.",
+    "start_by_entry": {
+     "A3": "The person becomes the guarantor of the loan"
+    },
+    "if_happening_now_by_entry": {
+     "A3": "Do not sign the guarantee or go to the notary until you have had advice. In Japan, a guarantee by a private person for a business loan is not valid without the notary's document, except for people such as a co-owner or a spouse who works in the business. Ask the borrower to show you their finances and debts, and to ask first about a loan that needs no guarantor. If you have already signed and the lender asks you to pay, do not borrow to pay it: take the contract to a free legal advice service (Japan: the Japan Legal Support Center (Houterasu), 0570-078374, weekdays 9:00 to 21:00, Saturdays 9:00 to 17:00; free advice depends on income and savings), and ask whether the guideline on business owners' guarantees (経営者保証に関するガイドライン) can apply to you."
+    }
    },
    "key_shields": {
     "Gate A1: lenders make credit easy to get (cards, consumer loans, buy now pay later), and borrowing grows": [
      "[Deterrence][Individual] Self-registration not to be lent to (Japan: the lending self-restriction system of the Japan Financial Services Association and the Japanese Bankers Association, registered with the three credit bureaus for up to five years and not withdrawable for the first three months): lenders who check the credit bureaus see the request and can decline new loans, which breaks the chain to Gate B."
     ],
     "Gate A2: illegal lenders (loan sharks) lend to people turned down elsewhere": [],
+    "Gate A3: a relative or friend who is borrowing money asks the person to guarantee the loan": [
+     "[Deterrence][Individual] Start-up loan that needs no guarantor, applied for by the borrower (Japan: the Japan Finance Corporation's loans for people who are starting a business or have not yet filed two tax returns, in principle with no collateral or guarantor; UK: Start Up Loans): The borrower gets the money without a guarantor, so nobody in the family has to become one, which breaks the chain to Gate B3."
+    ],
     "Gate B: the person owes more than they can repay (starting threat)": [],
+    "Gate B3: the person becomes the guarantor of the loan": [],
     "Gate C1: repayments fall behind and the debt keeps growing with interest and charges": [
+     "[Recovery][Individual] Free debt advice and a formal debt solution (Japan: the Japan Legal Support Center (Houterasu) and debt workouts negotiated by a lawyer or judicial scrivener; US: nonprofit credit counseling and debt management plans; UK: free debt advice services, debt management plans and debt relief orders): the debts can be restructured, by agreement with the lenders or under the law, into payments the person can afford, which breaks the chain to Gate D1."
+    ],
+    "Gate C3: the lender demands the borrower's unpaid debt from the person": [
+     "[Defense][Individual] Upper limit on the guarantee, written into the contract and set within the person's savings (Japan: a guarantee by a private person for a changing set of debts, 根保証, is not valid without such a limit): The lender cannot demand more than that amount, so the home does not have to be sold, which breaks the chain to Gate D1.",
      "[Recovery][Individual] Free debt advice and a formal debt solution (Japan: the Japan Legal Support Center (Houterasu) and debt workouts negotiated by a lawyer or judicial scrivener; US: nonprofit credit counseling and debt management plans; UK: free debt advice services, debt management plans and debt relief orders): the debts can be restructured, by agreement with the lenders or under the law, into payments the person can afford, which breaks the chain to Gate D1."
     ]
    },
-   "worst_case_shields": [],
+   "worst_case_shields": [
+    "(via Gate D1) [Recovery][Individual] Public help with a place to stay and living costs (Japan: the city's self-reliance support office, 自立相談支援機関, and public assistance, 生活保護; England: the council, which must help people who are homeless or will be within 8 weeks): A place to stay for a time and money for rent and food are provided to people who meet the conditions, so life can be rebuilt."
+   ],
    "last_checked": "2026-12-20 11:00"
   },
   "water_accident": {
@@ -10210,7 +10231,7 @@
    "entry_routes": [
     "A: a client runs short of money or never means to pay → B (the work is handed in, but the payment does not come and the client stops answering: starting threat) → C (the money owed is never recovered) → D (there is no money for rent and living costs) → E (the home is lost or debts become unmanageable: personal bankruptcy)"
    ],
-   "note": "Single type. [Subject] A freelancer or a person in business on their own. For losing clients or work, use job_loss; for a fake job that asks for money or personal details, use fake_job_scam; for a business the person paid in advance, use prepaid_supplier_failure. This is not legal advice. STOP Rule: clients who run short of money or never mean to pay (cannot be controlled). Never use 'working without a contract' as the STOP Rule. A (a client runs short of money or never means to pay) → B (the work is handed in, but the payment does not come and the client stops answering: starting threat) → C (the money owed is never recovered) → D (there is no money for rent and living costs) → E (the home is lost or debts become unmanageable: personal bankruptcy: final threat). The worst case is E; state '(via Gate E)'. A signed contract proves the debt but does not bring the money in, asking for a deposit depends on the person each time, and a complaint to an authority is made after the harm, so none of them is a shield.",
+   "note": "Single type. [Subject] A freelancer or a person in business on their own. For losing clients or work, use job_loss; for a fake job that asks for money or personal details, use fake_job_scam; for a business the person paid in advance, use prepaid_supplier_failure; for a company with staff whose big customer goes bankrupt, use customer_bankruptcy. This is not legal advice. STOP Rule: clients who run short of money or never mean to pay (cannot be controlled). Never use 'working without a contract' as the STOP Rule. A (a client runs short of money or never means to pay) → B (the work is handed in, but the payment does not come and the client stops answering: starting threat) → C (the money owed is never recovered) → D (there is no money for rent and living costs) → E (the home is lost or debts become unmanageable: personal bankruptcy: final threat). The worst case is E; state '(via Gate E)'. A signed contract proves the debt but does not bring the money in, asking for a deposit depends on the person each time, and a complaint to an authority is made after the harm, so none of them is a shield.",
    "structure": {
     "stop_rule": "Clients who run short of money or never mean to pay (cannot be controlled)",
     "start_threat": "The work is handed in, but the payment does not come and the client stops answering",
@@ -10289,6 +10310,160 @@
     "(via Gate D) [Recovery][Organization] Crowdfunding run by the city through hometown tax donations (Japan: ふるさと納税, Government Crowdfunding): People across the country can give to bring the event back, if the city agrees to run it."
    ],
    "last_checked": "2026-12-27 14:40"
+  },
+  "customer_bankruptcy": {
+   "keywords": [
+    "our biggest customer goes bankrupt",
+    "customer went bankrupt owing us money",
+    "chain bankruptcy",
+    "bad debt could sink our company",
+    "half of our sales come from one customer",
+    "company customer does not pay for delivered goods"
+   ],
+   "definition": "A major customer of a company goes bankrupt, the money for delivered goods does not come in, and the company goes bankrupt too.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A: a major customer runs out of money and goes bankrupt → B1 (the payment for goods already delivered does not come in: starting threat) / B2 (a large part of the company's sales is gone) → C (there is no money for materials and wages) → D (the company goes bankrupt too)"
+   ],
+   "note": "Single type. [Subject] A company that sells to other companies. For a key supplier that goes bankrupt, use business_disaster (A9); for a freelancer or a person in business on their own whose client does not pay, use client_nonpayment; for a payment company that fails, use payment_outage; for an order from a fake company, use fraudulent_claims. This is not legal advice. STOP Rule: the finances of the customer (cannot be controlled). Never use 'relying on one customer' as the STOP Rule. A (a major customer runs out of money and goes bankrupt) → B1 (the payment for goods already delivered does not come in: starting threat) and B2 (a large part of the company's sales is gone); both → C (there is no money for materials and wages) → D (the company goes bankrupt too: final threat). The worst case is D; state '(via Gate D)'. Gate B2 stays empty: insurance and loans replace the unpaid money, not the lost orders, and finding new customers depends on people. An own rule on how much to sell to one customer depends on people and is not a shield.",
+   "structure": {
+    "stop_rule": "The finances of the customer (cannot be controlled)",
+    "start_threat": "The payment for goods already delivered does not come in",
+    "threat_chain": "A → B1 (starting threat) / B2 → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the company goes bankrupt too"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Do not deliver anything more to the customer until you have advice. Collect the contracts, delivery notes, invoices and the notice of the bankruptcy or the letter from the customer's lawyer. Ask a lawyer how and by when to file your claim. If you have trade credit insurance, a payment guarantee or a mutual aid plan, tell them now, because each has a deadline (Japan: 経営セーフティ共済, within six months of the bankruptcy). Talk to your bank and the public lender before the money runs out (Japan: Japan Finance Corporation, 0120-154-505, weekdays)."
+   },
+   "key_shields": {
+    "Gate A: a major customer runs out of money and goes bankrupt": [
+     "[Detection][Organization] Credit monitoring of major customers that sends an alert by itself when their finances worsen (Japan: Alarmbox Monitoring): The company learns of late payments or unpaid wages early and can cut what it sells on credit, so little is unpaid if the customer fails, which breaks the chain to Gate B1. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate B1: the payment for goods already delivered does not come in (starting threat)": [
+     "[Recovery][Organization] Trade credit insurance on the money customers owe (Japan: e.g. the simple plan of Tokio Marine & Nichido for makers, wholesalers, haulers and builders; UK and US: e.g. Allianz Trade): Part of the unpaid money is paid by the insurer within the policy, which breaks the chain to Gate C.",
+     "[Recovery][Organization] Payment guarantee for sales on credit, with the customer registered before the delivery (Japan: e.g. URIHO, which covers bankruptcy and payments more than a month late): The service pays the amount owed in the customer's place, within its terms, which breaks the chain to Gate C.",
+     "[Recovery][Organization] Mutual aid plan against the bankruptcy of customers, joined at least six months before (Japan: 経営セーフティ共済): Up to ten times the money paid in, and at most 80 million yen, is lent with no collateral or guarantor in place of the unpaid money, which breaks the chain to Gate C."
+    ],
+    "Gate B2: a large part of the company's sales is gone": [],
+    "Gate C: there is no money for materials and wages": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Public finance for firms hit by the bankruptcy of a customer (Japan: the Japan Finance Corporation's loan for this case, 取引企業倒産対応資金, and credit guarantees under safety-net guarantee No. 1 if the government has listed the failed company): Funds are lent or guaranteed on public terms, so the business can keep going while it finds new customers."
+   ],
+   "last_checked": "2026-12-27 17:05"
+  },
+  "aquaculture_loss": {
+   "keywords": [
+    "red tide kills our farmed fish",
+    "oysters dying in warm water",
+    "fish farm mass die-off",
+    "harmful algal bloom at our fish farm",
+    "sea temperature rise kills shellfish",
+    "oyster farm losses"
+   ],
+   "definition": "A red tide or an overly warm sea kills a large part of the farmed fish or shellfish before sale, and the farm cannot go on.",
+   "stop_rule_type": "multi",
+   "max_depth": "D",
+   "subject_type": "organization",
+   "entry_routes": [
+    "A1: a red tide of harmful plankton reaches the farm → B (a large part of the fish or shellfish dies before it can be sold: starting threat) → C (the year's income is gone, and wages and new stock cannot be paid) → D (the farm cannot go on)",
+    "A2: the sea around the farm stays too warm for weeks → B"
+   ],
+   "note": "Multi type. [Subject] A business that farms fish or shellfish in the sea. For poultry and livestock disease, use animal_disease; for stolen fish or shellfish, use business_theft; for a typhoon that breaks rafts and cages, use business_disaster. STOP Rule: red tides and warm sea water (cannot be controlled). Never use 'too many fish in the cages' as the STOP Rule. A1 (a red tide of harmful plankton reaches the farm) and A2 (the sea around the farm stays too warm for weeks) → B (a large part of the fish or shellfish dies before it can be sold: starting threat) → C (the year's income is gone, and wages and new stock cannot be paid) → D (the farm cannot go on: final threat). The worst case is D; state '(via Gate D)'. Draw A1 for a red tide or harmful plankton, A2 for warm water, both when the worry names both or neither. Stopping the feed, spreading clay, sinking cages, hanging oysters deeper and cleaning them are done by people each time and are not shields; the ones that help during a red tide are in the advice for when it is happening.",
+   "structure": {
+    "stop_rule": "Red tides and warm sea water (cannot be controlled)",
+    "start_threat": "A large part of the fish or shellfish dies before it can be sold",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "gates_without_shields": {
+     "D": {
+      "organization": "the farm cannot go on"
+     }
+    },
+    "final_gates": [
+     "D"
+    ],
+    "stop_rule_by_entry": {
+     "A1": "Red tides in the sea",
+     "A2": "Sea water that stays too warm"
+    },
+    "default_starts": [
+     "A1",
+     "A2"
+    ],
+    "if_happening_now": "Call your cooperative or the public fisheries research center at once, and ask how bad the water is and at what depth (Japan: the prefecture's fisheries research center). For fish in a red tide, stop feeding. Lengthen the nets downward or sink the cages only as the center advises, because it can do harm if the red tide is thick at that depth. For oysters, ask before you move the rafts or hang them deeper. Do not sell fish or shellfish that have died. Before you clear them away, take photos, count them and tell your insurer (Japan: the fishery mutual aid association, 漁業共済組合). Ask the public lender early about money for wages and new stock."
+   },
+   "key_shields": {
+    "Gate A1: a red tide of harmful plankton reaches the farm": [
+     "[Detection][Organization] Sensors in the farm's waters that measure day and night and send alerts to a phone (Japan: e.g. Umilog, with temperature, oxygen and plankton measurements and LINE messages): The change is noticed early, so there is time to act before the stock dies, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Stock kept from the start in separate waters (another bay or current, within the farm's fishing rights): A red tide or warm water in one place does not reach all of the stock, which breaks the chain to Gate B."
+    ],
+    "Gate A2: the sea around the farm stays too warm for weeks": [
+     "[Detection][Organization] Sensors in the farm's waters that measure day and night and send alerts to a phone (Japan: e.g. Umilog, with temperature, oxygen and plankton measurements and LINE messages): The change is noticed early, so there is time to act before the stock dies, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Organization] Stock kept from the start in separate waters (another bay or current, within the farm's fishing rights): A red tide or warm water in one place does not reach all of the stock, which breaks the chain to Gate B."
+    ],
+    "Gate B: a large part of the fish or shellfish dies before it can be sold (starting threat)": [
+     "[Recovery][Organization] Insurance for farmed fish and shellfish that covers red tides (Japan: 養殖共済 from the fishery mutual aid associations, with the red tide rider, 赤潮特約, which costs the farm nothing in the waters where it is offered; US: for oysters, Group Risk Plan in some Louisiana counties): Part of the loss is paid within the policy, which breaks the chain to Gate C."
+    ],
+    "Gate C: the year's income is gone, and wages and new stock cannot be paid": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Organization] Loan from a public lender for a fish farm hit by a disaster (Japan: the safety net loan for agriculture, forestry and fisheries of the Japan Finance Corporation): Money for wages and new stock is lent, under the lender's conditions."
+   ],
+   "last_checked": "2026-12-27 17:05"
+  },
+  "eviction_no_home": {
+   "keywords": [
+    "landlord wants to demolish my apartment building",
+    "told to move out of my rented home",
+    "too old to rent an apartment",
+    "landlords refuse older tenants",
+    "eviction with nowhere to go",
+    "my rental is being torn down"
+   ],
+   "definition": "A tenant is told to move out because the building will be knocked down, rebuilt or sold, cannot find a new home because of age or cost, and has nowhere to live.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "subject_type": "individual",
+   "entry_routes": [
+    "A: the landlord decides to knock down, rebuild or sell the building → B (the person is told to move out: starting threat) → C1 (other landlords turn the person down because of age) / C2 (the person cannot pay for the move and the new home) → D (the person has to leave with nowhere to live)"
+   ],
+   "note": "Single type. [Subject] A tenant, above all an older person who lives alone. For a deposit kept at move-out, use rental_deposit_dispute; for rent that can no longer be paid, use cost_of_living; for a fake rental listing, use rental_marketplace_scam. This is not legal advice. STOP Rule: the landlord's plans for the building (cannot be controlled). Never use 'being old' as the STOP Rule. A (the landlord decides to knock down, rebuild or sell the building) → B (the person is told to move out: starting threat) → C1 (other landlords turn the person down because of age) / C2 (the person cannot pay for the move and the new home) → D (the person has to leave with nowhere to live: final threat). The worst case is D; state '(via Gate D)'. Refusing to sign, keeping up the rent and calling advice lines depend on the person and are not shields; they are in the advice for when it is happening.",
+   "structure": {
+    "stop_rule": "The landlord's plans for the building (cannot be controlled)",
+    "start_threat": "The person is told to move out",
+    "threat_chain": "A → B (starting threat) → C1 / C2 → D",
+    "gates_without_shields": {
+     "D": "the person has to leave with nowhere to live"
+    },
+    "final_gates": [
+     "D"
+    ],
+    "if_happening_now": "Do not sign anything on the spot, and keep paying the rent. Ask for the reason and the date in writing. In Japan, a landlord needs a just reason to end an ordinary lease, and an offer of money for the move is one of the things that count; the rules differ for a fixed-term lease (定期借家), so check your contract. Then get advice before you answer (Japan: the Japan Legal Support Center (Houterasu), 0570-078374, weekdays 9:00 to 21:00, Saturdays 9:00 to 17:00; England: your council, which must help if you will be homeless within 8 weeks). Ask the housing section of your city or town which housing support corporations (居住支援法人) help older people find a home."
+   },
+   "key_shields": {
+    "Gate A: the landlord decides to knock down, rebuild or sell the building": [],
+    "Gate B: the person is told to move out (starting threat)": [
+     "[Defense][Individual] Rental housing that asks for no guarantor (Japan: UR housing, which people aged 60 or over can apply for alone, and which accepts enough savings in place of the required income): The person can rent without a guarantor or a private landlord's consent, which breaks the chain to Gate C1.",
+     "[Defense][Individual] Homes that do not refuse older people, found through a housing support corporation (Japan: homes registered under the housing safety net law, and since October 2025 homes with regular checks on the tenant, 居住サポート住宅): The landlord has already agreed to take older tenants, which breaks the chain to Gate C1.",
+     "[Defense][Individual] Rent guarantee company certified by the government (Japan: 認定家賃債務保証業者, which in principle accept older tenants of 居住サポート住宅 and do not insist on a relative as the emergency contact): The landlord's worry about unpaid rent is covered, which breaks the chain to Gate C1.",
+     "[Defense][Individual] Written move-out agreement in which the landlord pays for the move (Japan: 立退料): The cost of moving and of the new contract is paid with the landlord's money, which breaks the chain to Gate C2."
+    ],
+    "Gate C1: other landlords turn the person down because of age": [
+     "[Defense][Individual] Move-out date in the agreement that comes only after the new home is ready: The person can stay until the new contract begins, which breaks the chain to Gate D."
+    ],
+    "Gate C2: the person cannot pay for the move and the new home": []
+   },
+   "worst_case_shields": [
+    "(via Gate D) [Recovery][Individual] Public help with a place to stay and living costs (Japan: the city's self-reliance support office, 自立相談支援機関, and public assistance, 生活保護; England: the council, which must help people who are homeless or will be within 8 weeks): A place to stay for a time and money for rent and food are provided to people who meet the conditions, so life can be rebuilt."
+   ],
+   "last_checked": "2026-12-27 17:05"
   }
  }
 }

@@ -86,9 +86,10 @@ export class App {
     lost_outdoors: "Lost in the mountains or woods",
     dog_bite: "Own dog bites someone",
     lost_pet: "Lost or stolen pet",
+    eviction_no_home: "Told to move out, with no new home to rent",
     rental_deposit_dispute: "Rental deposit kept at move-out",
     telecom_mis_selling: "Phone or internet contract pushed by a salesperson",
-    debt_spiral: "Debts you cannot repay, or a loan shark",
+    debt_spiral: "Debts you cannot repay, a loan shark, or a loan guarantee",
     phishing: "Phishing email",
     smishing: "Scam text message (smishing)",
     impersonation_combined: "Callback scam (email or text, then a call)",
@@ -110,6 +111,7 @@ export class App {
     home_invasion: "Home break-in",
     doorstep_scam: "Doorstep scam",
     financial_elderly: "Older person running out of money (retirement, memory loss)",
+    aquaculture_loss: "Farmed fish or shellfish die (red tide, warm sea)",
     animal_disease: "Animal disease on a farm",
     bear_damage: "Bear encounters and damage",
     natural_disaster: "Tsunami",
@@ -128,6 +130,7 @@ export class App {
     workplace_violence: "Violence or abuse toward staff",
     school_safety: "Child safety at a school or nursery",
     job_loss: "Losing a job or income",
+    customer_bankruptcy: "Big customer goes bankrupt and cannot pay",
     client_nonpayment: "Client does not pay for finished work",
     cost_of_living: "The cost of living",
     business_cost_rise: "Rising business costs",
@@ -509,7 +512,7 @@ export class App {
     const broad = several && choice.starting_points.length > 1 && String(choice.starting_points) === String(PrescriptionRules.usualStarts(choice.category, choice.audience).map((point) => point.id));
     this.choiceHint.textContent = broad || (several && choice.starting_points.length === points.length)
       ? "Several causes are drawn. Keep only the ones that apply to you, or add another."
-      : "Change this if it is not what you meant. The prescription is redrawn at once, at no cost.";
+      : "Change this if it is not what you meant. The prescription is redrawn at once, without another AI call.";
   }
 
   /**

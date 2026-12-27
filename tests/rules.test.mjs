@@ -32,9 +32,23 @@ function gate(map, id) {
   return map.threats.find((item) => item.id === id);
 }
 
-test("the list has the 130 non-medical worries and no medical ones", () => {
+test("a worst case's shield in a draft does not say that it breaks the chain", () => {
+  const map = {
+    audience: "organization", who: "Us", protect: "Our farm", stop_rule: "Red tides (cannot be controlled)", category: "unregistered",
+    threats: [
+      { id: "Gate A", description: "A red tide comes", shields: [], next_threats: ["Gate B"], is_final: false },
+      { id: "Gate B", description: "The farm closes", shields: [], next_threats: [], is_final: true },
+    ],
+    worst_cases: [{ description: "The farm closes", shields: [{ name: "Insurance", type: "recovery", summary: "Pays for lost stock, which breaks the chain to Gate B.", new: true }] }],
+  };
+  const text = JSON.stringify(PrescriptionRules.tidyDraft(map).worst_cases);
+  assert.match(text, /Pays for lost stock\./);
+  assert.doesNotMatch(text, /breaks the chain/);
+});
+
+test("the list has the 133 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 130);
+  assert.equal(list.count, 133);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
@@ -154,7 +168,7 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 130);
+  assert.equal((await shared[0].execute({})).count, 133);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 

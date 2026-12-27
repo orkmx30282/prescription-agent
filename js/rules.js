@@ -1920,6 +1920,12 @@ export class PrescriptionRules {
       }
     }
     copy.worst_cases = merged;
+    // A worst case's shield works after the harm, so it does not say that it breaks the chain to a gate.
+    for (const shield of copy.worst_cases.flatMap((item) => (Array.isArray(item?.shields) ? item.shields : []))) {
+      if (shield && typeof shield.summary === "string") {
+        shield.summary = shield.summary.replace(/,?\s*(?:which|that|and) breaks the chain to Gate [A-Z][0-9]*/g, "");
+      }
+    }
     // A worst case titled with its final gate's words and more ("..., resulting in death, serious
     // injury or financial ruin") adds harm the gate does not name: keep the gate's own words.
     for (const item of copy.worst_cases) {
