@@ -3466,3 +3466,12 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - comms_outage: life and medical insurance added as a worst-case shield (Gate C1).
 - fake_demand_notice: an app that also checks the numbers a person calls; the notice (本人申告) at Japan's credit bureaus added to the credit freeze.
 - Tests: 2-3, 2-4, 2-5, fukuchiyama, kazu-boat, us-alaska-door.
+
+## 2026-12-27 (falls from a platform apart from train accidents; ventilators, leaks, planes and rental scams)
+- public_transport_accident: a fall from a station platform is now its own starting point, A4, with the platform doors and the commuter pass. A1 is for level crossings, signals and speed, so a worry about a derailment no longer shows the commuter pass. For a passenger, A1 has no shield, only recovery, as for a plane (tools/map_quality.mjs).
+- What to do if it is happening now: added for trains (A1), planes (A2, passengers), care_safety A2 (ventilators and other devices) and rental_marketplace_scam; for a leak (environmental_pollution A3) the advice for the site is now different from the advice for the neighbors (js/rules.js).
+- care_safety A2: Gate B2 also covers a device that comes loose; new shields (a ventilator with a battery on emergency power; a second alarm). Liability insurance for care homes no longer shows for devices or surgery.
+- rental_marketplace_scam: damage recovery payments from a frozen account (Japan).
+- environmental_pollution: official emergency alerts are shown to residents only; floors that liquids cannot soak into; the liability insurance is also written against Gate C1. Compensation from an airline tells international and domestic flights apart. rental_marketplace_scam: the letting agent's protected account and the platform's escrow are two shields, each for its own starting point, and browser protection is added for fake rental sites.
+- Found by comparing four prescriptions made by another AI (Gemini), by its reviews, and by reading the test prescriptions of 10:21.
+- Tests: 2-3, 2-4, 2-5, fukuchiyama, platform-fall, us-alaska-door, 6-1, 6-2, 6-3, ventilator-night.

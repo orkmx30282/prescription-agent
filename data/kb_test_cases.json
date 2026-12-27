@@ -281,7 +281,8 @@
    "case_ja": "JR九州佐世保線の踏切障害事故(遮断機のない第3種踏切、運輸安全委員会報告)",
    "entries": {
     "public_transport_accident": [
-     "A1"
+     "A1",
+     "A4"
     ]
    }
   },
@@ -5445,6 +5446,34 @@
    "entries": {
     "road_collapse": [
      "A"
+    ]
+   }
+  },
+  {
+   "id": "platform-fall",
+   "audience": "individual",
+   "input": "I wait on a crowded station platform every morning. I am afraid someone will push me or I will faint and fall onto the track.",
+   "expect": [
+    "public_transport_accident"
+   ],
+   "case_ja": "混んだ駅のホームからの転落(B4 の不安)",
+   "entries": {
+    "public_transport_accident": [
+     "A4"
+    ]
+   }
+  },
+  {
+   "id": "ventilator-night",
+   "audience": "organization",
+   "input": "Our hospital has 120 beds. We worry that at night a ventilator tube comes off or the machine stops, the staff notice the alarm too late, and the patient dies.",
+   "expect": [
+    "care_safety"
+   ],
+   "case_ja": "夜間の人工呼吸器の回路外れ(B25 の不安)",
+   "entries": {
+    "care_safety": [
+     "A2"
     ]
    }
   }

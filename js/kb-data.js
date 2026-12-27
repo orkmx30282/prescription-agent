@@ -4846,7 +4846,7 @@ export const KB = {
    "subject_type": "organization",
    "entry_routes": [
     "A1: look-alike drugs, hand-offs and interruptions make a mix-up possible → B1 (the wrong drug, dose or patient at the moment medication is prescribed or given) → C (a patient is harmed in care: starting threat)",
-    "A2: medical devices are complex to set, and their parts wear → B2 (a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)) → C",
+    "A2: medical devices are complex to set, and their parts wear → B2 (a medical device is set wrongly, comes loose or fails (infusion pumps, ventilators, monitors)) → C",
     "A3: a frail or confused patient tries to get up or leave alone → B3 (the patient falls or wanders off) → C",
     "A4: patients, specimens and items are many and alike in surgery or tests → B4 (the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery) → C",
     "A5: a frail patient or resident has trouble swallowing → B5 (a frail patient or resident is served food in a form they cannot swallow safely) → C"
@@ -4883,11 +4883,16 @@ export const KB = {
       "A3",
       "A4",
       "A5"
+     ],
+     "Liability insurance for care homes and care services (Japan: e.g. the group insurance of the associations of care homes, or of a prefecture's council of social welfare)": [
+      "A1",
+      "A3",
+      "A5"
      ]
     },
     "starting_point_words": {
      "A1": "the wrong drug, dose or patient at the moment medication is prescribed or given",
-     "A2": "a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)",
+     "A2": "a medical device is set wrongly, comes loose or fails (infusion pumps, ventilators, monitors)",
      "A3": "a frail patient or resident gets up alone, falls or wanders off",
      "A4": "the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery",
      "A5": "a frail patient or resident is served food in a form they cannot swallow safely"
@@ -4895,7 +4900,8 @@ export const KB = {
     "if_happening_now_by_entry": {
      "A5": "If someone is choking and cannot cough, speak or breathe, have someone call the emergency number (US 911, UK 999, Australia 000, Japan 119) and start first aid at once: back blows first, then abdominal thrusts if the blockage does not clear (no abdominal thrusts for babies under 1 or pregnant women). If the person stops responding, start CPR.",
      "A1": "If a patient has been given the wrong drug or another patient's drug, stop it at once and call a doctor or the emergency team. Keep the IV access for treatment, but change the tubing, so that the drug left in it does not run or get flushed into the patient. Check the breathing, blood pressure and consciousness again and again. Keep the bag, the syringe, the old tubing and the labels. Check too on the patient the drug was meant for: that patient has missed a dose, or may be given the wrong one next.",
-     "A3": "If someone has fallen, do not lift them straight away. Check that they are awake and breathing normally, and look for a head injury, pain or a limb they cannot move. Call an ambulance at once (US 911, UK 999, Australia 000, Japan 119) if they passed out, are newly confused, vomit again and again, have a seizure, have a headache that gets worse, bleed heavily, cannot move an arm or a leg, or have a serious head injury. If you are not sure, ask a doctor (Japan: or call #7119 where it is available). While you wait for the ambulance, keep them still and warm. Tell the doctor or the ambulance crew if they take blood thinners. After a blow to the head, or a fall that nobody saw, check them again and again for at least 24 hours, and wake them for the checks. If someone has gone missing, call the police at once."
+     "A3": "If someone has fallen, do not lift them straight away. Check that they are awake and breathing normally, and look for a head injury, pain or a limb they cannot move. Call an ambulance at once (US 911, UK 999, Australia 000, Japan 119) if they passed out, are newly confused, vomit again and again, have a seizure, have a headache that gets worse, bleed heavily, cannot move an arm or a leg, or have a serious head injury. If you are not sure, ask a doctor (Japan: or call #7119 where it is available). While you wait for the ambulance, keep them still and warm. Tell the doctor or the ambulance crew if they take blood thinners. After a blow to the head, or a fall that nobody saw, check them again and again for at least 24 hours, and wake them for the checks. If someone has gone missing, call the police at once.",
+     "A2": "If a ventilator stops or its tube comes off, call for help at once and stay with the patient. If the tube has only come off, put it back. If the ventilator does not work, or the patient does not get better at once, take the patient off it, give breaths by hand with a bag and oxygen, and watch the chest and the oxygen level. If another device fails or is set wrongly, check the patient first, call a doctor and change to a spare device. Keep the device and its settings as they were, so that the cause can be found."
     }
    },
    "key_shields": {
@@ -4907,10 +4913,12 @@ export const KB = {
     "Gate B1: the wrong drug, dose or patient at the moment medication is prescribed or given": [],
     "Gate A2: medical devices are complex to set, and their parts wear": [
      "[Deterrence][Organization] Smart infusion pumps with a drug library and hard dose limits, preferably linked to the electronic record: A rate or dose outside the safe range cannot be started, which breaks the chain to Gate B2.",
-     "[Deterrence][Organization] Preventive maintenance of infusion pumps, ventilators and monitors under a service contract: Worn parts are found and replaced before a device fails, which breaks the chain to Gate B2."
+     "[Deterrence][Organization] Preventive maintenance of infusion pumps, ventilators and monitors under a service contract: Worn parts are found and replaced before a device fails, which breaks the chain to Gate B2.",
+     "[Defense][Organization] Ventilators with a built-in battery, on outlets fed by the hospital's emergency generator: In a power cut the ventilator runs on its battery until the generator takes over, so it does not stop, which breaks the chain to Gate B2."
     ],
-    "Gate B2: a medical device is set wrongly, or fails (infusion pumps, ventilators, monitors)": [
-     "[Detection][Organization] Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered: A device fault or a patient's alarm reaches someone at once, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
+    "Gate B2: a medical device is set wrongly, comes loose or fails (infusion pumps, ventilators, monitors)": [
+     "[Detection][Organization] Alarm management that sends ventilator and monitor alarms to the responsible nurse's phone, with escalation if unanswered: A device fault or a patient's alarm reaches someone at once, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert.",
+     "[Detection][Organization] Pulse oximeters and capnometers with alarms of their own, linked to the nurse call system (Japan: e.g. CareCom's medical device alert system): When a ventilator tube comes off, a second alarm reaches the staff even if the ventilator itself does not sound one, which breaks the chain to Gate C. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: a frail or confused patient tries to get up or leave alone": [
      "[Detection][Organization] Sensors under the mattress that alert staff when a resident wakes or sits up (Japan: e.g. Paramount Bed's Nemuri SCAN, which can be set for each resident to alert on waking, sitting up or leaving the bed): Staff know before the resident stands up alone, so they can get there in time even with few staff at night, which breaks the chain to Gate B3. The final decision and action rest with whoever receives the alert.",
@@ -5674,15 +5682,16 @@ export const KB = {
    "stop_rule_type": "multi",
    "max_depth": "D",
    "entry_routes": [
-    "A1: trains: a person or vehicle on the track or at a level crossing, a fall from the platform, or a signal passed at danger → B (a train, plane, ship or bus is in an accident: starting threat)",
+    "A1: trains: a person or vehicle on the track or at a level crossing, a signal passed at danger, or too much speed → B (a train, plane, ship or bus is in an accident: starting threat)",
     "A2: aircraft: collision risk, terrain, weather or a technical fault → B",
-    "A3: ships and ferries: collision, grounding, bad weather or overloading → B"
+    "A3: ships and ferries: collision, grounding, bad weather or overloading → B",
+    "A4: station platforms: a person falls or is pushed onto the track → B"
    ],
-   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2 and A3 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); for ships (A3) only, also B → C3 (people end up in cold water, and no one knows where they are) → D2 (people lose their lives in the water before rescue comes: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). The worst cases are C1, D and, for ships, D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
+   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2, A3 and A4 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); for ships (A3) only, also B → C3 (people end up in cold water, and no one knows where they are) → D2 (people lose their lives in the water before rescue comes: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). Draw A4 only for a fall from, or a push off, a station platform, and A1 for level crossings, collisions and derailments. The worst cases are C1, D and, for ships, D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2 → D; B → C3 → D2",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D; B → C3 → D2",
     "gates_without_shields": {
      "C1": "passengers or others are killed or injured",
      "D": {
@@ -5703,30 +5712,37 @@ export const KB = {
     "stop_rule_by_entry": {
      "A1": "The hazards of trains moving many people at speed, such as obstacles, weather and technical faults, and the human limits of any crew",
      "A2": "The hazards of flight, such as weather, terrain and technical faults, and the human limits of any crew",
-     "A3": "The hazards of the sea, such as weather, obstacles and technical faults, and the human limits of any crew"
+     "A3": "The hazards of the sea, such as weather, obstacles and technical faults, and the human limits of any crew",
+     "A4": "Trains that pass close to crowded platforms, and a stumble, a dizzy spell or a push that no one can foresee"
     },
     "if_happening_now_by_entry": {
-     "A1": "If someone has fallen onto the track, press the emergency stop button on the platform or tell the station staff at once, and do not go down to the track yourself. If you have fallen, get off the track at once: some stations have a space under the platform or steps up to it.",
-     "A3": "Put on a life jacket and follow the crew. Call for help and say when, where and what happened (US 911, UK 999, Australia 000, Japan 118 at sea). Put on warm clothes. Stay on the ship as long as it is safe, and if you have to leave it, get into a life raft without going into the water if you can. If you are in the water, get as much of your body out of it as you can, hold on to something that floats, keep still with your legs together and your arms folded, and stay close to the others. Swim only to reach a raft, the shore, something that floats or another person nearby."
+     "A1": "If a car cannot move on a level crossing, get everyone out of it, press the emergency button at the crossing at once and stay well away from the track. If there is no button, call the emergency number (US 911, UK 999, Australia 000, Japan 110). If you are on a train that has stopped or come off the rails, follow the crew and do not go down to the track on your own, because another train may come.",
+     "A3": "Put on a life jacket and follow the crew. Call for help and say when, where and what happened (US 911, UK 999, Australia 000, Japan 118 at sea). Put on warm clothes. Stay on the ship as long as it is safe, and if you have to leave it, get into a life raft without going into the water if you can. If you are in the water, get as much of your body out of it as you can, hold on to something that floats, keep still with your legs together and your arms folded, and stay close to the others. Swim only to reach a raft, the shore, something that floats or another person nearby.",
+     "A4": "If someone has fallen onto the track, press the emergency stop button on the platform or tell the station staff at once, and do not go down to the track yourself. If you have fallen, get off the track at once: some stations have a space under the platform or steps up to it.",
+     "A2": {
+      "individual": "Follow the crew. If they tell you to get out, leave every bag behind: it slows everyone down and can damage the slide. If there is smoke, stay low, cover your nose and mouth, and follow the floor lights to the nearest exit that can be used; it may be behind you. Take off high heels before the slide. Once you are out, move away from the aircraft at once and do not go back."
+     }
     },
     "only_for": {
      "Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones)": [
       "A3"
      ],
      "Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work)": [
-      "A1"
+      "A1",
+      "A4"
      ],
      "Compensation from the railway set by law (Japan: carriers' liability under passenger transport rules; EU: the passenger rights regulation for rail)": [
-      "A1"
-     ],
-     "Compensation from the airline (the Montreal Convention's carrier liability)": [
-      "A2"
+      "A1",
+      "A4"
      ],
      "Compensation from the ship's operator, backed by its passenger liability insurance (Japan: at least 100 million yen per passenger for licensed operators and 50 million yen for the others, in contracts since October 2024; EU: Regulation 392/2009)": [
       "A3"
      ],
      "Life rafts made to be boarded with less risk of falling into the water (Japan: being required since April 2025 on small passenger ships that sail where the water gets cold)": [
       "A3"
+     ],
+     "Compensation from the airline (international flights: the Montreal Convention's carrier liability; domestic flights: the airline's conditions of carriage and the law of the country)": [
+      "A2"
      ]
     },
     "gates_only_for": {
@@ -5739,17 +5755,19 @@ export const KB = {
     }
    },
    "key_shields": {
-    "Gate A1: trains: a person or vehicle on the track or at a level crossing, a fall from the platform, or a signal passed at danger": [
-     "[Defense][Organization] Platform screen doors or platform gates: No one can fall or be pushed onto the track, which breaks the chain to Gate B.",
+    "Gate A1: trains: a person or vehicle on the track or at a level crossing, a signal passed at danger, or too much speed": [
      "[Deterrence][Organization] Automatic train protection that brakes a train that passes a red signal or goes too fast (Japan: ATS and ATC; US: Positive Train Control; UK and EU: TPWS and ETCS): The train brakes by itself when the driver misses a signal or goes too fast, so a driver's error is less likely to cause a collision or derailment, which breaks the chain to Gate B.",
-     "[Detection][Organization] Obstacle detection at level crossings that sets signals to red and brakes approaching trains: A vehicle stuck on the crossing is detected and the train is braked, so it can stop short of the crossing if it is still far enough away, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Commuter pass bought for a route whose platforms have doors or gates (Japan: the transport ministry publishes data on the platforms that have them): Every day there is a barrier between the person and the track, so a push or a dizzy spell is less likely to end in a fall, which breaks the chain to Gate B."
+     "[Detection][Organization] Obstacle detection at level crossings that sets signals to red and brakes approaching trains: A vehicle stuck on the crossing is detected and the train is braked, so it can stop short of the crossing if it is still far enough away, which breaks the chain to Gate B."
     ],
     "Gate A2: aircraft: collision risk, terrain, weather or a technical fault": [
      "[Detection][Organization] Collision avoidance and terrain warning systems on aircraft (TCAS and EGPWS, required by aviation authorities): The crew is told to climb or descend before a collision with another aircraft or the ground, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: ships and ferries: collision, grounding, bad weather or overloading": [
      "[Detection][Organization] AIS, radar with collision alarms and electronic chart systems (ECDIS) with grounding alarms on ships: Other vessels and shallow water are shown with alarms in time to steer clear, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
+    ],
+    "Gate A4: station platforms: a person falls or is pushed onto the track": [
+     "[Defense][Organization] Platform screen doors or platform gates: No one can fall or be pushed onto the track, which breaks the chain to Gate B.",
+     "[Deterrence][Individual] Commuter pass bought for a route whose platforms have doors or gates (Japan: the transport ministry publishes data on the platforms that have them): Every day there is a barrier between the person and the track, so a push or a dizzy spell is less likely to end in a fall, which breaks the chain to Gate B."
     ],
     "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [
      "[Defense][Organization] Life rafts made to be boarded with less risk of falling into the water (Japan: being required since April 2025 on small passenger ships that sail where the water gets cold): Passengers can wait for rescue on the raft, not in the cold water, which breaks the chain to Gate C3."
@@ -5764,7 +5782,7 @@ export const KB = {
     "(via Gate C1) [Recovery][Individual] Life and personal accident insurance: A death or injury benefit is paid to the family.",
     "(via Gate C1) [Recovery][Individual] Travel accident insurance: Treatment costs, and a benefit after a death or a lasting injury, are paid within the policy.",
     "(via Gate C1) [Recovery][Individual] Compensation from the railway set by law (Japan: carriers' liability under passenger transport rules; EU: the passenger rights regulation for rail): Passengers and families can claim treatment costs and compensation.",
-    "(via Gate C1) [Recovery][Individual] Compensation from the airline (the Montreal Convention's carrier liability): Passengers and families can claim treatment costs and compensation.",
+    "(via Gate C1) [Recovery][Individual] Compensation from the airline (international flights: the Montreal Convention's carrier liability; domestic flights: the airline's conditions of carriage and the law of the country): Passengers and families can claim treatment costs and compensation.",
     "(via Gate C1) [Recovery][Individual] Compensation from the ship's operator, backed by its passenger liability insurance (Japan: at least 100 million yen per passenger for licensed operators and 50 million yen for the others, in contracts since October 2024; EU: Regulation 392/2009): Passengers and families can claim treatment costs and compensation.",
     "(via Gate C1) [Recovery][Individual] Workers' compensation for commuting accidents (Japan: industrial accident insurance covers injury, disability or death on a reasonable route between home and work): Treatment and part of the lost wages are paid, and the family receives benefits after a death.",
     "(via Gate D) [Recovery][Organization] Carrier liability insurance with high limits (aviation, marine and railway liability insurance): Compensation to passengers and others is paid, so the operator is not ruined by one accident.",
@@ -5876,7 +5894,10 @@ export const KB = {
     },
     "if_happening_now_by_entry": {
      "A1": "If your water may be contaminated, do not drink it or cook with it: use bottled water or another safe source. Boiling does not take out chemicals. Ask the health department (Japan: the public health center or your city office) how to have the water tested, and use it again only when the results show that it is safe.",
-     "A3": "If your water may be contaminated, do not drink it or cook with it: use bottled water or another safe source. Boiling does not take out chemicals. Ask the health department (Japan: the public health center or your city office) how to have the water tested, and use it again only when the results show that it is safe."
+     "A3": {
+      "individual": "If your water may be contaminated, do not drink it or cook with it: use bottled water or another safe source. Boiling does not take out chemicals. Ask the health department (Japan: the public health center or your city office) how to have the water tested, and use it again only when the results show that it is safe.",
+      "organization": "Stop the leak if you can do it safely: close the valves and stop the pumps. Keep people away, and call the fire department at once if there is gas, a fire or anyone hurt (US 911, UK 999, Australia 000, Japan 119). Keep the chemical out of drains, rivers and the ground: block the drains with sandbags and use absorbent mats. Report the leak and what you have done as soon as you can (Japan: the prefecture or city office in charge of water pollution; US: the National Response Center, 1-800-424-8802; England: the Environment Agency, 0800 80 70 60). Tell the neighbors and the water supplier, so that no one uses water that may be contaminated."
+     }
     }
    },
    "key_shields": {
@@ -5890,16 +5911,17 @@ export const KB = {
      "[Detection][Both] Continuous radon monitors, and a radon mitigation system where levels are high (sub-slab depressurization): Radon is measured all the time and vented outside, which breaks the chain to Gate B."
     ],
     "Gate A3: chemicals, oil or waste leak from a site into soil, water or air": [
-     "[Defense][Organization] Secondary containment (bunds and double-walled tanks) with leak detection sensors on tanks and pipes: A leak is caught in the bund and flagged at once, before it reaches soil or water, which breaks the chain to Gate B.",
+     "[Defense][Organization] Secondary containment (bunds, double-walled tanks and floors that liquids cannot soak into; Japan: the structural standards of the Water Pollution Prevention Act) with leak detection sensors on tanks and pipes: A leak is caught in the bund and flagged at once, before it reaches soil or water, which breaks the chain to Gate B.",
      "[Detection][Organization] Continuous emissions and wastewater monitoring with automatic alarms and shut-off: Releases over the permit limit stop the process before they spread, which breaks the chain to Gate B.",
-     "[Detection][Both] Official emergency alerts for the area of the home or site (Japan: municipal disaster radio and emergency area mail; US: Wireless Emergency Alerts and the county's alert sign-up; UK: Emergency Alerts): an order to shelter indoors or leave can reach phones in the area after a chemical release, such as a derailment, which breaks the chain to Gate B. Limit: the alert can come only after the release has been detected. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Official emergency alerts for the area of the home (Japan: municipal disaster radio and emergency area mail; US: Wireless Emergency Alerts and the county's alert sign-up; UK: Emergency Alerts): an order to shelter indoors or leave can reach phones in the area after a chemical release, such as a derailment, which breaks the chain to Gate B. Limit: the alert can come only after the release has been detected. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C2: for a source organization: clean-up orders and claims": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Individual] Public compensation schemes for pollution-related health damage where they exist (Japan: the Pollution-Related Health Damage Compensation Act): Recognized victims receive compensation, though in Japan new recognition for air-pollution illness ended in 1988.",
     "(via Gate C1) [Recovery][Individual] Public dispute settlement for pollution (Japan: the Environmental Dispute Coordination Commission and the prefectural pollution review boards): Compensation and measures can be sought from the polluter without a full court case.",
-    "(via Gate D) [Recovery][Organization] Environmental impairment liability insurance: Clean-up costs and third-party claims from pollution are paid within the policy."
+    "(via Gate D) [Recovery][Organization] Environmental impairment liability insurance: Clean-up costs and third-party claims from pollution are paid within the policy.",
+    "(via Gate C1) [Recovery][Organization] Environmental impairment liability insurance: Clean-up costs and third-party claims from pollution are paid within the policy."
    ],
    "last_checked": "2026-12-16 23:30"
   },
@@ -6643,19 +6665,36 @@ export const KB = {
     "stop_rule_by_entry": {
      "A1": "Scammers who pose as landlords",
      "A2": "Scammers who pose as buyers or sellers"
+    },
+    "if_happening_now_by_entry": {
+     "A1": "Do not pay before you, or someone you trust, have seen the home. Look up the owner or the agent yourself, not through the contact details in the listing (Japan: the land ministry's online search of licensed real estate agents), and ask if the home is really for rent. If you have already paid, call your bank or card issuer at once and ask it to stop the payment, then the police (Japan: #9110). Do not pay again to get the money back. In Japan, call the consumer hotline 188 for help.",
+     "A2": "Do not pay or send anything outside the platform's own payment. Check in your own account, not on a screen the other person shows you, that the money has arrived, and tell the platform. If you have already paid, call your bank or card issuer at once and ask it to stop the payment, then the police (Japan: #9110). Do not pay again to get the money back. In Japan, call the consumer hotline 188 for help."
+    },
+    "only_for": {
+     "A letting agent's client money account protected by a scheme (e.g. the UK's client money protection)": [
+      "A1"
+     ],
+     "Paying and selling only through the platform's own escrow payment (e.g. Mercari's escrow, eBay's managed payments)": [
+      "A2"
+     ]
     }
    },
    "key_shields": {
+    "Gate A1: fake rental listings using real photos, with a 'landlord' who cannot show the home": [
+     "[Deterrence][Individual] Browser enhanced protection or security software that blocks scam sites (Chrome Enhanced protection, Microsoft Defender SmartScreen, or the web protection in your security suite): A warning appears in place of a known fake rental site, so the person does not reach it unless they choose to go on, which breaks the chain to Gate B."
+    ],
     "Gate B: the person is asked to pay or send goods outside a protected payment (starting threat)": [
      "[Deterrence][Individual] Low transfer limits and Confirmation of Payee (UK), Verification of Payee (euro area, since 9 October 2025) or payee name checks in the banking app: A large payment to a stranger is slowed and a name mismatch is shown, which breaks the chain to Gate C. Limit: the name check only brings a warning, and a scammer can tell the person to ignore it; the transfer limit still works by itself. The final decision on a warning rests with whoever receives it."
     ],
     "Gate C: the money or goods are sent": [
      "[Recovery][Individual] Card and platform buyer protection (US: Fair Credit Billing Act; UK: Section 75 and chargeback, and APP fraud reimbursement for bank transfers; platform money-back guarantees): Payments made by card or within the platform can be refunded under each scheme's conditions, which breaks the chain to Gate D.",
-     "[Defense][Individual] Paying and selling only through the platform's own escrow payment (e.g. Mercari's escrow, eBay's managed payments, a letting agent's client money account protected by a scheme such as the UK's client money protection): The money is held until the item or keys arrive, so it is harder for a scammer to take it, which breaks the chain to Gate D."
+     "[Defense][Individual] A letting agent's client money account protected by a scheme (e.g. the UK's client money protection): Rent and deposits held by the agent are protected if the agent cannot pay them back, which breaks the chain to Gate D.",
+     "[Defense][Individual] Paying and selling only through the platform's own escrow payment (e.g. Mercari's escrow, eBay's managed payments): The money is held until the item arrives, so it is harder for a scammer to take it, which breaks the chain to Gate D."
     ]
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): In the UK, banks must refund victims who paid by bank transfer to someone else's UK account, unless the victim took part in the fraud or was grossly negligent; in Australia, compensation can be sought when the bank, telco or platform did not meet its obligations."
+    "(via Gate D) [Recovery][Individual] Reimbursement of authorized push payment fraud where the law requires it (UK: up to £85,000; Australia: the Scams Prevention Framework once its obligations start): In the UK, banks must refund victims who paid by bank transfer to someone else's UK account, unless the victim took part in the fraud or was grossly negligent; in Australia, compensation can be sought when the bank, telco or platform did not meet its obligations.",
+    "(via Gate D) [Recovery][Individual] Damage recovery payments from a frozen account (Japan: the Act on Damage Recovery Benefits for Bank Transfer Fraud): Money still left in the account the fraudster used is paid out to the victims who apply, so part or all of it can come back."
    ],
    "last_checked": "2026-12-16 23:00"
   },

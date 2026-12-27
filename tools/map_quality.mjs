@@ -124,10 +124,10 @@ export class MapQuality {
         found.push(`a worst case comes from ${via}, which is not a final gate of the map`);
       }
     }
-    // A passenger has no shield against a plane or ship accident, only recovery after it: when the
+    // A passenger has no shield against a train, plane or ship accident (a fall from a platform is Gate A4), only recovery after it: when the
     // knowledge base itself has none for the route and the audience, empty gates are right.
     const recoveryOnly = map.category === "public_transport_accident" && map.audience === "individual"
-      && !gates.some((gate) => gate.id === "Gate A1") && worst.some((item) => (item.shields || []).length);
+      && !gates.some((gate) => gate.id === "Gate A4") && worst.some((item) => (item.shields || []).length);
     if (!recoveryOnly && !gates.some((gate) => (gate.shields || []).length)) {
       found.push("no gate has any shield");
     }

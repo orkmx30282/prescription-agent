@@ -1362,3 +1362,10 @@ test("a category is out of date once it is older than its review cycle", () => {
   assert.equal(PrescriptionRules.categoryReviewState("sns_investment_fraud", later).due, true);
   assert.equal(PrescriptionRules.categoryReviewState("unregistered"), null);
 });
+
+test("in the advice for a worry that has already come true, a leak is told apart for neighbors and for the site", () => {
+  const now = (audience) => PrescriptionRules.ifHappeningNow("environmental_pollution", audience, ["A3"]);
+  assert.match(now("individual"), /^If your water may be contaminated/);
+  assert.match(now("organization"), /^Stop the leak/);
+  assert.equal(PrescriptionRules.ifHappeningNow("public_transport_accident", "organization", ["A2"]), "");
+});
