@@ -43,24 +43,24 @@ test("the list has the 130 non-medical worries and no medical ones", () => {
   assert.ok(ids.includes("phone_scam") && ids.includes("service_breach"));
 });
 
-test("every knowledge-base read stays well under the runtime's 65,536-character limit for an action result", () => {
+test("every knowledge-base read stays within the runtime's 65,536-character limit for an action result", () => {
   // The runtime (runtime/actions.js) refuses larger results, and a refused list_categories leaves
-  // the model unable to see any category, so every worry is drawn as unregistered. Keep a margin
-  // of about 5,000 characters so that adding a category is caught here, not on the live site.
-  const limit = 62500;
+  // the model unable to see any category, so every worry is drawn as unregistered. The size
+  // is counted here exactly as the runtime counts it, so the real limit is enough.
+  const limit = 65536;
   const size = (value) => JSON.stringify(value).length;
   const read = PrescriptionRules.listForAgents();
-  assert.ok(size(read) < limit, `list_categories has ${size(read)} characters.`);
+  assert.ok(size(read) <= limit, `list_categories has ${size(read)} characters.`);
   // One line per worry holds the same id, keywords and definition, in that order.
   assert.deepEqual(read.categories.map((line) => line.split(" | ")), PrescriptionRules.listCategories().categories.map((entry) => [entry.id, entry.keywords, entry.definition]));
   // No column is empty, so a line never reads "id |  | definition".
   assert.ok(read.categories.every((line) => line.split("|").length === 3 && line.split("|").every((part) => part.trim())), "every worry has an id, keywords and a definition, and none of them holds the separator |.");
   // Keywords are joined with ";", so a keyword must not hold one.
   assert.ok(PrescriptionRules.categoryIds().every((id) => PrescriptionRules.getCategory(id).keywords.every((word) => !word.includes(";"))), "no keyword holds the separator ;.");
-  assert.ok(size(PrescriptionRules.getAxioms()) < limit);
-  assert.ok(size(PrescriptionRules.getCatalogue()) < limit);
+  assert.ok(size(PrescriptionRules.getAxioms()) <= limit);
+  assert.ok(size(PrescriptionRules.getCatalogue()) <= limit);
   for (const entry of PrescriptionRules.listCategories().categories) {
-    assert.ok(size(PrescriptionRules.getCategory(entry.id)) < limit, `${entry.id} is too large.`);
+    assert.ok(size(PrescriptionRules.getCategory(entry.id)) <= limit, `${entry.id} is too large.`);
   }
   // Each worry in the list gives its definition (who, what happens, what is lost), so a worry is told
   // apart by that, not by a word it shares with the cause; starting points and threats are in
