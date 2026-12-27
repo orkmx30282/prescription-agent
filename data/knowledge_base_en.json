@@ -5497,7 +5497,7 @@
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: fake job or side-job ads on social media, job sites or video ads ('easy work from home', 'earn with just your phone') → B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat)",
+    "A1: fake ads for a job or side job, on social media, on job sites or in video ads, draw the person to apply ('easy work from home', 'earn with just your phone') → B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat)",
     "A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews) → B",
     "A3: a high-paying job offer abroad (often in Southeast Asia) through social media or a recruiter, with travel paid → C3 (the person travels for the job and is held in a scam compound and forced to work)"
    ],
@@ -6294,7 +6294,7 @@
    "stop_rule_type": "single",
    "max_depth": "D",
    "entry_routes": [
-    "A1: a defect arises in design, manufacturing or materials → B (a defective product is in use: starting threat)",
+    "A1: a defect arises in design, manufacturing, materials or a part (such as a battery, an airbag or a camera) → B (a defective product is in use: starting threat)",
     "A2: a defect arises in software, such as an automated-driving or other control system → B (a defective product is in use: starting threat)"
    ],
    "note": "Single type. [Subject] An individual or household using products, or an organization that makes, imports or sells them; keep their shields apart. For lithium-ion battery fires at home, see also home_fire. STOP Rule: defects in design, manufacturing, materials and software that slip past checks (cannot be removed entirely). A1 (a hardware defect) or A2 (a software defect, including automated-driving systems) → B (a defective product is in use: starting threat) → C1 (someone is injured, or a fire starts: final threat) / C2 (for the maker or seller: recall costs and claims) → D (the organization cannot cover the costs: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Reading the news for recalls depends on people and is not a shield; registered products and automatic alerts are. Draw only the routes the worry describes: A2 for software, automated-driving or update problems, A1 for parts and manufacturing, both if the worry names both or neither. Japan announced in December 2026 a plan to put recall duties for automated vehicles also on the companies that develop the automated-driving system and makers of retrofitted devices, not only carmakers; legal duties are not shields. For an organization, draw both C1 and C2: people being hurt is the main risk, above all for automated-driving systems.",
@@ -6340,7 +6340,7 @@
     }
    },
    "key_shields": {
-    "Gate A1: a defect arises in design, manufacturing or materials": [
+    "Gate A1: a defect arises in design, manufacturing, materials or a part (such as a battery, an airbag or a camera)": [
      "[Deterrence][Organization] Automated inspection on the line (vision systems, inline testing) and supplier quality agreements with incoming inspection: Defective parts and products are stopped before they ship, which breaks the chain to Gate B.",
      "[Deterrence][Organization] Tests by an outside laboratory that a product must pass before it is mass-produced or shipped (children's products: US: third-party testing required by law; Japan: the ST mark test for toys, on top of the national standards for the 子供PSC mark, required on toys for children under 3): Parts that come off too easily, small parts and other faults that cannot be seen on the line are found before the product is sold, which breaks the chain to Gate B."
     ],
