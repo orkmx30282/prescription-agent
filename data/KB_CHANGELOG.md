@@ -3657,3 +3657,9 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Page: two worst cases that the page shortens to the same last-gate words become one, with the shields of both (u-6).
 - Test tool: whether the agent was already asked about a defense shield is forgotten between worries.
 - Not yet tested on a real model.
+
+## 2026-12-28 (drafts for worries outside the KB: shields that come after the threat)
+- Page: a draft is asked about once, in the same question as before, when a shield's own words do not fit its gate: a backup listed at the failure it follows (u-3, the backup heater), and a shield that only makes the harm smaller (4-3, the reinforced foundations). The agent's second answer stands.
+- Page: in a draft, one shield may stay at two gates side by side, such as "struck" and "killed" (4-3, the exclusion zone). In a row, and in the knowledge base, the first copy is kept as before. The check that refused a repeated shield name allows this case.
+- Real-model run of #284 (12/28 19:16): u-6 shows no worst case twice; the sentence added in #284 did not move the backup heater in u-3.
+- No knowledge-base category changed. Not yet tested on a real model.
