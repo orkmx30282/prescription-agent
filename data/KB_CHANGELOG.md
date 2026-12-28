@@ -3611,3 +3611,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 ## 2026-12-28 (account_takeover: Gate H5)
 - account_takeover, organization: G5 (the stolen data is published) → H5 (trust in the organization is lost because the stolen data was published). The reason is part of the words because E3 already says "trust in the organization is lost", and one prescription cannot hold two gates with the same words.
 - Not yet tested on a real model.
+
+## 2026-12-28 (limits and payment alerts that do not keep the threat from happening)
+- Rule, as for fake_online_shop on 2026-12-27: a limit or a payment alert is a shield only when it keeps the next threat from happening. It cannot keep "the money is lost" from happening; it can keep bankruptcy, the loss of the savings or an emptied balance from happening.
+- Removed (9): account_takeover (payment alerts, low limits, AI spending cap), malware_infection (low limits), belongings_theft (lower daily limits), ai_agent_hijack (low limits, payment alerts), advance_fee_scam and fake_demand_notice (real-time alerts with a trusted contact).
+- Rewritten to keep only the part that prevents (3): smishing (card controls that block online or overseas use, now at E1), card_skimming (cash withdrawals and magnetic-stripe use abroad turned off), ai_agent_hijack (virtual card locked to one merchant, now at C2).
+- Kept: service_breach (limits and alerts), mail_check_fraud (alerts), fake_ai_tool (spending limit), and limits before bankruptcy or lost savings.
+- Not yet tested on a real model.

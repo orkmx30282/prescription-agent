@@ -273,10 +273,10 @@
     ],
     "Gate D1: enters ID/password, card details or a one-time code on the fake site": [
      "[Deterrence][Both] FIDO2 / passkeys (phishing-resistant sign-in): Domain-bound passkeys are never typed, so where only passkeys are accepted, stolen passwords or codes are of no use, which breaks the chain to Gate E1.",
-     "[Deterrence][Individual] Card 3-D Secure with in-app approval (Visa Secure, Mastercard Identity Check): Online payments the issuer judges risky may need an extra approval, for example in your banking app, so stolen card numbers are harder to use, which breaks the chain to Gate E1."
+     "[Deterrence][Individual] Card 3-D Secure with in-app approval (Visa Secure, Mastercard Identity Check): Online payments the issuer judges risky may need an extra approval, for example in your banking app, so stolen card numbers are harder to use, which breaks the chain to Gate E1.",
+     "[Deterrence][Individual] Card controls in the banking app that block online or overseas use: A payment of a blocked kind is refused, so stolen card details cannot be used for it, which breaks the chain to Gate E1."
     ],
     "Gate E1: unauthorized login or card misuse": [
-     "[Defense][Individual] Lower card spending limits or card controls in the banking app: Low limits and blocks on online or overseas use cap what can be spent, which breaks the chain to further loss (Gate F1).",
      "[Detection][Individual] Instant card transaction alerts: Every card use sends an alert so the card can be frozen in the app at once, which breaks the chain to further loss (Gate F1). The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): an intruder who signs in cannot move the savings, which breaks the chain to Gate F1."
     ],
@@ -2976,11 +2976,7 @@
      "[Recovery][Individual] Account recovery contact or recovery key set up in advance (e.g. Apple Account recovery contact or recovery key; recovery phone and email for a Google Account): A trusted person or a saved key can confirm the owner's identity, so the account can be regained after the password is changed, which breaks the chain to Gate D1.",
      "[Recovery][Both] A separate copy of the account's important data (e.g. a scheduled export with Google Takeout, a local copy of photos and files): The data survives outside the account, so it is not lost even if the account cannot be recovered, which breaks the chain to Gate D1."
     ],
-    "Gate C2: the attacker pays or transfers money through saved cards, linked bank accounts or stored value, or runs up charges billed to the account (such as usage of AI API keys)": [
-     "[Detection][Individual] Alerts for every payment and transfer: Each payment or transfer triggers an alert, so misuse can be noticed early and further payments stopped, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
-     "[Defense][Individual] Low limits on transfers and payments (online banking transfer limits, payment-app limits): Low limits keep each payment small, so linked bank balances cannot be emptied before the misuse is stopped, which breaks the chain to Gate D2.",
-     "[Defense][Both] A spending cap on AI API accounts (prepaid credits with automatic recharge turned off, e.g. OpenAI prepaid API billing, where requests fail once the balance has run out): stolen API keys or a hijacked account can use up the credit but not keep running after that, though the cutoff can lag and any extra use is taken from the next purchase, which breaks the chain to Gate D2."
-    ],
+    "Gate C2: the attacker pays or transfers money through saved cards, linked bank accounts or stored value, or runs up charges billed to the account (such as usage of AI API keys)": [],
     "Gate C3: the attacker messages the person's contacts while posing as them": [],
     "Gate C4: the attacker uses the staff account to get into the company's network, servers or cloud systems": [
      "[Detection][Organization] Identity threat detection and response (ITDR, e.g. Microsoft Defender for Identity, CrowdStrike Falcon Identity Protection): Suspicious authentication and privilege activity after login can be detected, and the account disabled automatically where that is turned on, which breaks the chain to Gate D4. The final decision and action rest with whoever receives the alert.",
@@ -3095,9 +3091,7 @@
     "Gate C2: the device is controlled remotely: it is spied on, or used in a botnet to attack others": [
      "[Deterrence][Organization] Egress filtering that allows only approved outbound connections (next-generation firewall): The malware cannot receive orders or send data out, which breaks the chain to Gate D2."
     ],
-    "Gate D1: accounts are taken over": [
-     "[Defense][Individual] Low limits on online banking transfers and card payments: The amount that can be taken is capped, which breaks the chain to Gate E1."
-    ]
+    "Gate D1: accounts are taken over": []
    },
    "worst_case_shields": [
     "(via Gate E1) [Recovery][Individual] Refunds for unauthorized bank transfers and card charges (US: Regulation E and the Fair Credit Billing Act; UK: bank and card fraud refunds; Japan: banks' compensation for unauthorized internet banking transfers): Money taken from accounts is refunded under the rules. Limit: in Japan, an individual who was not at fault is in principle compensated, but if the customer was at fault each bank decides, and may pay less or nothing.",
@@ -4440,7 +4434,6 @@
     ],
     "Gate C1: the phone is unlocked or its SIM is used to get into accounts and payment apps": [],
     "Gate C2: cards in the wallet are used": [
-     "[Defense][Individual] Lower daily limits on card payments, ATM withdrawals and transfers, set in advance in the bank's app or online banking (Japan: banks let customers lower daily ATM and debit card limits; UK and Australia: limits that customers can lower in the bank's app or online banking): a payment or withdrawal over the limit is refused, so the most that can be taken in one night is capped, which breaks the chain to Gate D2. Limit: spending within the limit still goes through, and a payment made with the card and PIN while the person was drugged may be treated as authorised and be hard to get back.",
      "[Detection][Individual] Instant card transaction alerts and card controls in the bank app: The first use of a stolen card is shown on your phone or watch so the card can be frozen at once, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
     ]
    },
@@ -7904,7 +7897,6 @@
      "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2."
     ],
     "Gate C1: the person pays and is asked for more": [
-     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate D1. Limit: UK sterling payments only, and the bank decides which payments to hold."
     ],
     "Gate C2: bank and ID details are handed over": []
@@ -7992,7 +7984,6 @@
      "[Deterrence][Organization] Accounts-payable controls that pay only approved vendors and agencies, matched to a purchase order or a known filing (a vendor master list and three-way matching in the accounting system): A demand from an unknown 'agency' or registry is not paid, which breaks the chain to Gate C1."
     ],
     "Gate C1: the money is paid": [
-     "[Detection][Individual] Real-time alerts for every transfer and card payment, with a trusted contact registered at the bank or brokerage (US: FINRA Rule 4512 for brokerage accounts): A second or larger payment is seen at once and the bank can reach someone the person trusts, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate D1. Limit: UK sterling payments only, and the bank decides which payments to hold."
     ],
     "Gate C2: an SSN, ID or bank details are confirmed to the caller": []
@@ -8487,7 +8478,7 @@
     ],
     "Gate B: the card's details and PIN are copied (starting threat)": [
      "[Defense][Organization] Issuers refusing magnetic-stripe transactions on chip cards (chip-only authorisation, as in Europe and Japan): a cloned stripe card is declined, which breaks the chain to Gate C. Limit: it works only where the issuer turns off stripe fallback; some countries still accept stripes.",
-     "[Defense][Individual] Card controls in the bank's app that turn off cash withdrawals and magnetic-stripe use abroad and set low daily limits: a cloned card is refused or can take little, which breaks the chain to Gate C."
+     "[Defense][Individual] Card controls in the bank's app that turn off cash withdrawals and magnetic-stripe use abroad: a cloned card is refused, which breaks the chain to Gate C."
     ],
     "Gate C: a cloned card is used to take cash or buy goods": [
      "[Detection][Both] Real-time transaction alerts by push notification, with the bank's fraud scoring that blocks unusual withdrawals: unusual use is stopped or seen at once so the card can be frozen, which breaks the chain to Gate D. The final decision rests with whoever receives the alert. Limit: what is taken before the block is not prevented."
@@ -8683,13 +8674,10 @@
     "Gate B: the AI assistant follows the hidden instructions (starting threat)": [
      "[Deterrence][Individual] AI browser agent run signed out of the person's accounts (a separate browser profile with no sign-ins, or the agent's own logged-out mode where it has one): the agent works without the person's sign-ins, so a hijacked agent cannot open their mail, files or payment accounts, which breaks the chain to Gates C1 and C2.",
      "[Deterrence][Individual] An AI browser agent that is barred from payments and banking (Claude in Chrome cannot make purchases or financial transactions and cannot open banking, investment or cryptocurrency sites, whatever its permissions): an instruction to pay or move money cannot be carried out, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] No payment card saved, and no online banking signed in, in the AI assistant, in the browser it controls or in the accounts it uses: a hijacked assistant has nothing to pay with, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] No payment card saved, and no online banking signed in, in the AI assistant, in the browser it controls or in the accounts it uses: a hijacked assistant has nothing to pay with, which breaks the chain to Gate C2.",
+     "[Deterrence][Individual] A virtual card locked to one merchant for purchases the AI assistant makes (e.g. Privacy.com in the US): a payment to any other merchant is declined, so the assistant cannot pay an attacker with it, which breaks the chain to Gate C2."
     ],
-    "Gate C2: the assistant pays, buys or transfers money on the attacker's instructions": [
-     "[Defense][Individual] A virtual card with a spending limit for purchases the AI assistant makes (e.g. Privacy.com in the US, which declines charges over the limit and can lock a card to one merchant): the most the assistant can spend is capped, which breaks the chain to Gate D2.",
-     "[Defense][Individual] Low limits on transfers and card payments set in the bank or card app: Low limits keep each payment small, so balances cannot be emptied before the misuse is stopped, which breaks the chain to Gate D2.",
-     "[Detection][Individual] Alerts for every payment and transfer made with the cards and accounts the assistant can use: Each payment or transfer triggers an alert, so misuse can be noticed early and further payments stopped, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert."
-    ]
+    "Gate C2: the assistant pays, buys or transfers money on the attacker's instructions": []
    },
    "worst_case_shields": [],
    "last_checked": "2026-12-20 10:00"
