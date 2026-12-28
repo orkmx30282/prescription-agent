@@ -3633,3 +3633,14 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - fake_demand_notice, organization, D2: added a fraud alert on the organization's business credit reports (US). An outside review by another AI pointed at the empty gate.
 - Not added: a consumer backup line for comms_outage C2. The carriers' consumer service in Japan ended on 2026-08-31 (au), as the note of the category already says.
 - Not yet tested on a real model.
+
+## 2026-12-28 (shields at gates that had none)
+- account_takeover C2: dual approval in the payment system (organization); the AI spending cap is back, now at C2, because it keeps charges from being run up (it was removed from D2 the same day, where it could not keep the money from being lost).
+- fake_ai_tool D2: passkeys or two-step verification, as in malware_infection D1.
+- carbon_monoxide C: gas room heater with an oxygen depletion sensor, written for the route of a fixed heater at home (A2) only, not for a tent or a vehicle. Source: US CPSC (https://www.cpsc.gov/Newsroom/News-Releases/2002/CPSC-Alerts-Outdoor-Enthusiasts-New-Portable-Heaters-Can-Save-Campers-Lives-ODS-technology-will-help-prevent-CO-poisoning-deaths).
+- smishing B, organization: the carrier's scam-text blocking on company phones.
+- ransomware D2, individual: separate home networks set on the router. Source: US NSA, Best Practices for Securing Your Home Network (February 2023).
+- comms_outage C2, individual: a spare SIM or eSIM from another carrier.
+- sns_leakage: the private account names D1 as well as D2.
+- animal_disease, worst case of B4: public loan for farms whose sales have fallen.
+- Proposed after outside reviews by other AIs and approved by the author. Not yet tested on a real model.
