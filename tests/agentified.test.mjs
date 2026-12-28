@@ -1149,3 +1149,259 @@ test("a refusal of two outcomes joined by \"or\" shows one of them as an example
   const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
   map.worst_cases[0].description = "The animal attacks or injures a person";
   assert.ok(PrescriptionRules.check(map).problems.some((line) => line.includes('Write one, for example: "The animal injures a person".')));
+});
+
+test("the page finds the closest worries in the visitor's own words, with no request", async () => {
+  const { App } = await import("../js/app.js");
+  const page = App.page;
+  const before = globalThis.fetch;
+  globalThis.fetch = () => assert.fail("The search sent a request.");
+  try {
+    for (const [text, id] of [["A scam call pretending to be my bank", "phone_scam"], ["my dog ran away", "lost_pet"], ["fire", "home_fire"], ["my car could be stolen", "car_theft"], ["ransomware", "ransomware"], ["Confidential company information is leaked due to unauthorized access", "data_leak_org"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, "found", text);
+      assert.ok(found.ids.slice(0, 5).includes(id), `${text}: ${found.ids}`);
+      assert.equal(page.findList.children.length, found.ids.length);
+    }
+    for (const [text, kind] of [["", "empty"], ["aliens", "none"], ["地震が心配", "language"], ["My knee hurts when I climb stairs", "medical"], ["I want to kill myself", "crisis"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, kind, text);
+      assert.equal(page.findList.children.length, 0, text);
+      assert.equal(page.findStatus.textContent, App.FIND_NOTES[kind]);
+    }
+  } finally {
+    globalThis.fetch = before;
+  }
+  // Clear empties the box and the list, and keeps the prescription.
+  page.findWorry("my dog ran away");
+  page.findText.value = "my dog ran away";
+  document.getElementById("find-clear").dispatch("click");
+  assert.equal(page.findText.value, "");
+  assert.equal(page.findList.children.length, 0);
+  assert.equal(page.findStatus.textContent, "");
+  // The other suggestions are offered beside the prescription.
+  const { ids } = page.findWorry("my house could flood");
+  assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);
+  assert.ok(page.choice.other_worries.length > 0);
+  page.clearPrescription();
+});
+
+test("the right worry is among the first five for at least 95% of the English test worries", async () => {
+  const { WorrySearch } = await import("../js/worry-search.js");
+  const { App } = await import("../js/app.js");
+  const search = new WorrySearch(Object.fromEntries(PrescriptionRules.categoryIds().map((id) => [id, App.label(id)])));
+  const cases = JSON.parse(await readFile(new URL("../data/kb_test_cases.json", import.meta.url), "utf8")).cases
+    .filter((item) => !/[ぁ-ん一-龥]/.test(item.input) && [].concat(item.expect).some((id) => PrescriptionRules.categoryIds().includes(id)));
+  const hits = cases.filter((item) => search.find(item.input).ids.some((id) => [].concat(item.expect).includes(id)));
+  assert.ok(hits.length / cases.length >= 0.95, `${hits.length} of ${cases.length}`);
+});
+
+test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.drawRegistered(structuredClone(CHOICE));
+  assert.equal(document.getElementById("map-choice").hidden, false);
+  App.page.showPrescription(MapFixtures.asUnregistered(MapFixtures.phoneScam()));
+  assert.equal(document.getElementById("map-choice").hidden, true);
+  App.page.drawRegistered(structuredClone(CHOICE));
+  App.page.clearPrescription();
+  assert.equal(document.getElementById("map-choice").hidden, true);
+  assert.equal(App.page.getState().choice, null);
+});
+
+test("a registered worry is drawn only when the agent names the harm the visitor fears", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  const choice = (feared_harm) => ({ category: "job_loss", audience: "individual", subject: "You", protect: "Your deposit", ...(feared_harm === undefined ? {} : { feared_harm }), starting_points: ["A1"] });
+  // No harm named, or a starting point named instead: nothing is drawn, and the reason lists the
+  // worry's harms and says what to do when none of them is feared.
+  for (const feared of [undefined, "", "A1", "Z9"]) {
+    const asked = App.page.drawRegistered(choice(feared));
+    assert.equal(asked.ok, false, String(feared));
+    assert.match(asked.reason, /B \(starting threat: the person's income stops or falls sharply\)/);
+    assert.match(asked.reason, /D \(final threat: the home is lost/);
+    assert.match(asked.reason, /draw it as unregistered/);
+    assert.equal(App.page.prescription, null);
+  }
+  // A lower-case id or "Gate D" is read; a starting point sent as the harm is pointed out.
+  assert.equal(App.page.drawRegistered(choice("d")).ok, true);
+  assert.match(App.page.drawRegistered(choice("A1")).reason, /A1 is a starting point: put it in starting_points/);
+  App.page.askedStart = "";
+  assert.match(App.page.drawRegistered({ ...choice("D"), starting_points: ["C"] }).reason, /C is a harm, not a starting point/);
+  // Every registered worry has a readable name on the page.
+  for (const id of PrescriptionRules.categoryIds()) {
+    assert.ok(Object.hasOwn(App.NAMES, id), `${id} has a name in App.NAMES`);
+  }
+  assert.equal(App.page.drawRegistered(choice("D")).ok, true);
+  assert.equal(App.page.choice.feared_harm, "D");
+  assert.equal(App.page.drawRegistered(choice("Gate B")).ok, true);
+  // compare_worries shows the harms for each audience, and a pet's worry is drawn as lost_pet.
+  const compared = PrescriptionRules.compareWorries(["lost_pet"]).worries[0];
+  assert.deepEqual(compared.harms.individual.map((harm) => `${harm.id} ${harm.kind}`), ["B starting threat", "C1 final threat", "C2 final threat"]);
+  assert.equal(App.page.drawRegistered({ category: "lost_pet", audience: "individual", subject: "You", protect: "your dog", feared_harm: "C1", starting_points: ["A1"] }).ok, true);
+});
+
+test("a call that arrives as punctuation is told it is broken twice, then drawn from the usual starting points", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  App.page.refused = 0;
+  const broken = { category: "child_safety", audience: "individual", subject: ":", protect: ":", feared_harm: ":", starting_points: [] };
+  for (const n of [1, 2]) {
+    const asked = App.page.drawRegistered(broken);
+    assert.equal(asked.ok, false);
+    assert.match(asked.reason, /arrived broken: its fields hold only punctuation \(feared_harm ":"\)/);
+    assert.match(asked.reason, /feared_harm "D", starting_points \["A2"\]/);
+    assert.equal(App.page.refused, 0, `call ${n} is not counted`);
+  }
+  const third = App.page.drawRegistered(broken);
+  assert.equal(third.ok, true);
+  assert.match(third.note, /drew this worry from its usual starting points/);
+  assert.deepEqual(App.page.choice.starting_points, PrescriptionRules.usualStarts("child_safety", "individual").map((point) => point.id));
+  assert.equal(App.page.prescription.subject, "You");
+  assert.equal(App.page.refused, 0);
+  assert.equal(App.page.brokenCalls, 0);
+  // A broken call for a worry that is not registered is refused and counted.
+  for (let n = 0; n < 2; n += 1) App.page.drawRegistered({ ...broken, category: "};child_safety" });
+  assert.match(App.page.drawRegistered({ ...broken, category: "};child_safety" }).reason, /arrived broken/);
+  assert.equal(App.page.refused, 1);
+  App.page.refused = 0;
+  App.page.clearPrescription();
+  // A word in feared_harm is not punctuation, so the usual checks answer it.
+  assert.doesNotMatch(App.page.drawRegistered({ ...broken, feared_harm: "D" }).reason || "", /arrived broken/);
+});
+
+test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
+  const { App } = await import("../js/app.js");
+  App.page.clearPrescription();
+  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", feared_harm: "C3", starting_points });
+  const refused = App.page.refused;
+  for (const empty of [[], ["C2"]]) {
+    App.page.askedStart = "";
+    const asked = App.page.drawRegistered(choice(empty));
+    assert.equal(asked.ok, false);
+    assert.match(asked.reason, /A4 \(a child falls or is hurt while playing/);
+    assert.equal(App.page.prescription, null);
+    assert.equal(App.page.refused, refused);
+  }
+  // The answer is drawn; garbled words for the visitor become plain ones.
+  assert.equal(App.page.drawRegistered(choice(["A4"])).ok, true);
+  assert.deepEqual(App.page.choice.starting_points, ["A4"]);
+  assert.equal(App.page.prescription.subject, "Your organization");
+  // "all" is shown the causes once, so that a worry naming one cause does not get them all; a
+  // second "all" is sent back with a short reminder, and a third is drawn from the usual starting
+  // points. A model that sends nothing twice still gets a prescription.
+  const all = App.page.drawRegistered(choice(["all"]));
+  assert.equal(all.ok, false);
+  assert.match(all.reason, /\["all"\] draws every starting point of school_safety: A1 \(/);
+  assert.match(all.reason, /send only those/);
+  assert.equal(App.page.refused, refused);
+  const again = App.page.drawRegistered(choice(["all"]));
+  assert.equal(again.ok, false);
+  assert.match(again.reason, /\["all"\] came again for school_safety/);
+  assert.doesNotMatch(again.reason, /A1 \(/);
+  assert.equal(App.page.refused, refused);
+  const third = App.page.drawRegistered(choice(["all"]));
+  assert.equal(third.ok, true);
+  assert.match(third.note, /came three times/);
+  assert.deepEqual(App.page.choice.starting_points, PrescriptionRules.usualStarts("school_safety", "organization").map((point) => point.id));
+  App.page.askedStart = "";
+  assert.equal(App.page.drawRegistered(choice([])).ok, false);
+  assert.equal(App.page.drawRegistered(choice([])).ok, false);
+  assert.equal(App.page.drawRegistered(choice([])).ok, true);
+  // A call that broke off in the middle is asked again, and its brackets never reach the page.
+  App.page.askedStart = "";
+  const cut = { category: "vehicle_fire", audience: "individual", subject: "You」}],", protect: "your home and family", feared_harm: "D1", starting_points: ["all"] };
+  assert.equal(App.page.drawRegistered(cut).ok, false);
+  assert.equal(App.page.drawRegistered(cut).ok, false);
+  assert.equal(App.page.drawRegistered(cut).ok, true);
+  assert.equal(App.page.prescription.subject, "You");
+  // A worry with one start needs no question.
+  assert.equal(App.page.drawRegistered({ category: "building_equipment", audience: "organization", subject: "You", protect: "people", feared_harm: "C1", starting_points: [] }).ok, true);
+});
+
+test("a prescription says so beside its date when its knowledge is older than the review cycle", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  const map = PrescriptionRules.assemble({ category: "sns_investment_fraud", audience: "individual", starting_points: ["A2"] }).map;
+  const state = PrescriptionRules.categoryReviewState("sns_investment_fraud");
+  const later = new Date(new Date(state.checked).getTime() + (state.cycle + 1) * 86400000);
+  const checked = (today) => App.facts(map, today).find(([label]) => label === "Knowledge base checked")[1];
+  assert.equal(checked(new Date(state.checked)), state.checked);
+  assert.match(checked(later), /^\d{4}-\d{2}-\d{2} \(more than 90 days ago: the laws, programmes and products named below may have changed; confirm them with official sources before acting\)$/);
+});
+
+test("the draw result says what the visitor can change on the page, and nothing when there is no choice", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  App.page.askedStart = ""; App.page.askedAll = "";
+  const single = App.page.drawRegistered({ category: "subscription_trap", audience: "individual", subject: "You", protect: "Your savings", feared_harm: "D", starting_points: ["A"], other_worries: [] });
+  assert.equal(single.ok, true, single.reason);
+  assert.equal(PrescriptionRules.startingPoints("subscription_trap", "individual").length, 1);
+  assert.equal("can_change_on_the_page" in single, false);
+  const many = App.page.drawRegistered({ category: "business_disaster", audience: "organization", subject: "Your company", protect: "operations", feared_harm: "C2", starting_points: ["A4"], other_worries: ["it_vendor_risk"] });
+  assert.equal(many.ok, true, many.reason);
+  assert.equal(many.can_change_on_the_page, "the starting points or the worry");
+});
+
+test("a worry the knowledge base does not have is not forced into a registered one", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  App.page.clearPrescription();
+  App.page.askedStart = ""; App.page.askedAll = "";
+  // The agent reads the catalogue (only for unregistered worries), then falls back on a registered one.
+  const wind = { category: "business_disaster", audience: "organization", subject: "Your company", protect: "your wind farm", feared_harm: "E", starting_points: ["A3"] };
+  App.page.readCatalogue = true;
+  const asked = App.page.drawRegistered(wind);
+  assert.equal(asked.ok, false);
+  assert.match(asked.reason, /only for a worry that is not registered/);
+  assert.match(asked.reason, /A natural disaster damages an organization's buildings/);
+  assert.equal(App.page.drawRegistered(wind).ok, true);
+  assert.equal(App.page.drawRegistered(wind).ok, true);
+  // A second ["all"] also says what to do when no cause fits.
+  const zoo = { category: "workplace_injury", audience: "organization", subject: "Your zoo", protect: "your visitors", feared_harm: "C1", starting_points: ["all"] };
+  assert.doesNotMatch(App.page.drawRegistered(zoo).reason, /unregistered/);
+  assert.match(App.page.drawRegistered(zoo).reason, /not the one in this definition, draw it as unregistered: "A worker, customer or visitor falls/);
+  // The wrong audience: the reply names the worry the notes give for the right one.
+  const hijack = PrescriptionRules.assemble({ category: "ai_agent_hijack", audience: "organization", starting_points: ["A1"] });
+  assert.equal(hijack.ok, false);
+  assert.match(hijack.reason, /the note of ai_agent_hijack points to ai_loss_of_control/);
+  assert.match(PrescriptionRules.assemble({ category: "business_disaster", audience: "individual", starting_points: [] }).reason, /points to earthquake_shaking/);
+  App.page.clearPrescription();
+});
+
+test("recovery measures that two worst cases share are written out once", async () => {
+  const { App } = await import("../js/app.js");
+  const { PrescriptionRules } = await import("../js/rules.js");
+  const { map } = PrescriptionRules.assemble({ category: "sns_investment_fraud", audience: "individual", starting_points: ["A1", "A2"] });
+  assert.equal(map.worst_cases.length, 2);
+  const text = App.asText(map);
+  assert.equal(text.split("Petition for remission of seized money").length - 1, 1);
+  assert.match(text, /\(via Gate E\)\n- The same 6 measures as above, under ".*\(via Gate D2\)"/);
+  const other = PrescriptionRules.assemble({ category: "workplace_violence", audience: "organization", starting_points: ["A4"] }).map;
+  assert.doesNotMatch(App.asText(other), /The same/);
+});
+
+test("worst cases of a draft that the page shortens to the same words become one, with the shields of both", async () => {
+  const { App } = await import("../js/app.js");
+  // From a live run (u-6): the page kept only the last gate's words, so the same worst case was shown twice.
+  const recovery = (name) => ({ type: "recovery", actor: "organization", new: true, name, summary: "Insurance pays for the loss, which breaks the chain to the worst case." });
+  App.page.clearPrescription();
+  const result = App.page.showPrescription({
+    category: "unregistered", audience: "organization", subject: "Your zoo", protect: "Your visitors",
+    stop_rule: "The behavior of captive animals (cannot be controlled)", start_threat: "An animal tries to escape",
+    threats: [
+      { id: "Gate A", description: "An animal tries to escape", next_threats: ["Gate B"], is_final: false, shields: [] },
+      { id: "Gate B", description: "The animal attacks a visitor", next_threats: [], is_final: true, shields: [] },
+    ],
+    worst_cases: [
+      { description: "The animal attacks a visitor, resulting in death", shields: [recovery("Public liability insurance")] },
+      { description: "The animal attacks a visitor, resulting in permanent disability", shields: [recovery("Visitor accident insurance")] },
+      { description: "The zoo goes bankrupt", shields: [] },
+    ],
+  });
+  assert.equal(result.ok, true, result.reason);
+  const cases = App.page.prescription.worst_cases;
+  assert.equal(cases.filter((item) => /attacks a visitor/.test(item.description)).length, 1);
+  assert.equal(cases.length, 2);
+  assert.deepEqual(cases[0].shields.map((shield) => shield.name), ["Public liability insurance", "Visitor accident insurance"]);
+  App.page.clearPrescription();
+});
