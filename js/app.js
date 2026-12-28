@@ -330,8 +330,8 @@ export class App {
       const button = document.createElement("button");
       button.setAttribute("type", "button");
       button.textContent = audiences.length > 1
-        ? `Draw this prescription for ${audience === "organization" ? "an organization" : "an individual or family"}`
-        : "Draw this prescription";
+        ? `Get this prescription for ${audience === "organization" ? "an organization" : "an individual or family"}`
+        : "Get this prescription";
       button.addEventListener("click", () => this.drawFromKb(id, audience, others));
       row.append(button);
     }
@@ -366,7 +366,7 @@ export class App {
     language: "This search reads English only. Write your worry in English, or connect the AI assistant below: it reads any language.",
     medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
     none: "Nothing in the knowledge base is close to these words. Try other words, or connect the AI assistant below: it can draft a prescription for a worry that is not registered.",
-    found: "Which of these is closest to your worry?",
+    found: "Choose the one closest to your worry to get its prescription.",
   };
 
   /**
