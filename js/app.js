@@ -366,7 +366,7 @@ export class App {
     language: "Please write your worry in English here. The assistant below reads any language.",
     medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
     none: "We do not have a prescription ready for this one. Try other words, or have AI make one for you (paid): see below.",
-    found: "Choose the one closest to your worry to get its prescription.",
+    found: "Choose the match closest to your worry to get its prescription.",
   };
 
   /**
