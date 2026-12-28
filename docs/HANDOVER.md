@@ -43,11 +43,16 @@
 8. **記録の追記(大宮さんの承認がまだ)。** data/TEST_RUNS.csv に 12/27 20:37 と、12/28 の 13:33 から後のすべて(下の表)。docs/EXTERNAL_REVIEWS.md に、12/28 夜の他の AI の点検(英文、有料の手順、キーの案内、一覧の7グループ、Devpost の文)。
 
 ### Devpost の追記の文案(案C を公開した後。まだ保存していない)
-今の「three read-only actions: list_categories, get_category, get_axioms」を4つに直し(get_prescription を足す)、「Open for others」に次を足す。
-> Another agentic website can also ask for a finished prescription. It names one of the 133 worry categories and says whether it is for an individual or an organization. Our program builds the prescription from our knowledge base and returns it as text; no AI model writes any of it.
+「Open for others」の2番を、次の文に置き換える(12/28 22:20 に他の AI の点検を受けて直した案)。
+> **2. A bridge for other agentic websites.**
+> Other agentic websites can use four read-only actions (`list_categories`, `get_category`, `get_axioms` and `get_prescription`) through our bridge. This allows their agents to use the same risk management knowledge without rebuilding it from scratch.
+> With `get_prescription`, they can also ask for a finished prescription. They name one of the 133 worry categories and say whether it is for an individual or an organization. Our program builds the prescription from our knowledge base and returns it as text; no AI model writes any of it.
 >
-> (他のエージェントのサイトは、完成した処方箋も受け取れます。133の不安の分類の1つと、個人か組織かを伝えると、こちらのプログラムが知識ベースから処方箋を組み立てて文章で返します。その文章を AI モデルが書くことはありません)
+> (他のエージェントのサイトは、橋渡しを通して4つの読み取り専用の道具を使えます。同じリスク管理の知識を、一から作り直さずに使えます。`get_prescription` では、完成した処方箋も受け取れます。133の不安の分類の1つと、個人か組織かを伝えると、こちらのプログラムが知識ベースから処方箋を組み立てて文章で返します。その文章を AI モデルが書くことはありません)
 
+- 「reviewed knowledge base」とは書かない(同じ節に、まだ確かめていない項目があると書いてあるため)。
+- 「three」の道具の名前が他の節(審査基準、成果など)にもあるので、保存の前に全部さがして4つにそろえる。
+- 同じ節の「about 170 entries still have details to confirm」が、今の data/SOURCE_CHECKS.csv の数と合うかを、保存の前に確かめる。
 - 実モデルの結果を1文加えて、もう一度見せる。
 - 入口の画面を公開したら、「At a Glance」の「Choose your worry」を「不安を書くか、一覧から選ぶ」に直す案を出す。
 - 数の書き方:**分類は133(「+」を付けない)、処方箋は400+**(分類・個人か組織か・原因1つごとに数えて406通り)。
