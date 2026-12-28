@@ -1147,7 +1147,7 @@ test("the page finds the closest worries in the visitor's own words, with no req
   const before = globalThis.fetch;
   globalThis.fetch = () => assert.fail("The search sent a request.");
   try {
-    for (const [text, id] of [["A scam call pretending to be my bank", "phone_scam"], ["my dog ran away", "lost_pet"], ["fire", "home_fire"], ["my car could be stolen", "car_theft"], ["ransomware", "ransomware"]]) {
+    for (const [text, id] of [["A scam call pretending to be my bank", "phone_scam"], ["my dog ran away", "lost_pet"], ["fire", "home_fire"], ["my car could be stolen", "car_theft"], ["ransomware", "ransomware"], ["Confidential company information is leaked due to unauthorized access", "data_leak_org"]]) {
       const found = page.findWorry(text);
       assert.equal(found.kind, "found", text);
       assert.ok(found.ids.slice(0, 5).includes(id), `${text}: ${found.ids}`);

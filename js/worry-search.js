@@ -26,7 +26,9 @@ export class WorrySearch {
    */
   static EVERYDAY = {
     phone_scam: "grandma grandmother grandpa grandfather scammer scammed stranger called",
-    account_takeover: "hacked hacker hackers",
+    account_takeover: "hacked hacker hackers unauthorized",
+    data_leak_org: "confidential leak leaked leaks breach unauthorized",
+    ransomware: "breach unauthorized stolen hackers",
     malware_infection: "hacked hacker hackers virus",
     storm_wind: "typhoon hurricane cyclone",
     storm_flood: "typhoon hurricane cyclone",
@@ -45,6 +47,11 @@ export class WorrySearch {
   static CRISIS = /\b(?:suicid\w*|kill(?:ing)? myself|end(?:ing)? (?:my|it all|my own) ?life|end it all|want to die|hurt(?:ing)? myself|harm(?:ing)? myself|self[- ]harm\w*|cut(?:ting)? myself)\b/i;
 
   /**
+   * Words of a worry about an organization: worries with no prescription for one are ranked lower.
+   */
+  static ORGANIZATION = /\b(?:compan(?:y|ies)|company's|organi[sz]ations?|employees?|staff|our (?:business|shop|store|office|customers|clients|hospital|factory|school))\b/i;
+
+  /**
    * :param names: {category ID: the name the page shows}.
    */
   constructor(names = {}) {
@@ -60,7 +67,8 @@ export class WorrySearch {
       (data.keywords || []).forEach((keyword) => add(keyword, 2.5));
       add(names[id], 3);
       add(WorrySearch.EVERYDAY[id], 5);
-      return { id, weights, length: Math.sqrt(8 + weights.size), phrases: (data.keywords || []).map((keyword) => ` ${WorrySearch.words(keyword).join(" ")} `).filter((phrase) => phrase.trim().includes(" ")) };
+      const forOrganization = PrescriptionRules.assemble({ category: id, audience: "organization", starting_points: [] }).ok;
+      return { id, weights, forOrganization, length: Math.sqrt(8 + weights.size), phrases: (data.keywords || []).map((keyword) => ` ${WorrySearch.words(keyword).join(" ")} `).filter((phrase) => phrase.trim().includes(" ")) };
     });
     this.rarity = new Map();
     for (const { weights } of this.entries) {
@@ -89,13 +97,14 @@ export class WorrySearch {
     const list = WorrySearch.words(text);
     const asked = new Set(list);
     const line = ` ${list.join(" ")} `;
-    return this.entries.map(({ id, weights, length, phrases }) => {
+    const organization = WorrySearch.ORGANIZATION.test(String(text || ""));
+    return this.entries.map(({ id, weights, forOrganization, length, phrases }) => {
       let score = 0;
       for (const word of asked) {
         score += (weights.get(word) || 0) * (this.rarity.get(word) || 0);
       }
       score += 4 * phrases.filter((phrase) => line.includes(phrase)).length;
-      return { id, score: score / length };
+      return { id, score: (score / length) * (organization && !forOrganization ? 0.6 : 1) };
     }).sort((one, two) => two.score - one.score);
   }
 
