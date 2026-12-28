@@ -3059,7 +3059,8 @@ export const KB = {
     ]
    },
    "worst_case_shields": [
-    "(via Gate F1) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
+    "(via Gate F1) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered.",
+    "(via Gate F2) [Recovery][Organization] Cyber insurance that covers crisis management and public relations: The cost of experts who inform customers and partners and repair the organization's reputation after the breach is paid within the policy."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -3165,7 +3166,8 @@ export const KB = {
     "(via Gate D1) [Recovery][Organization] Contracts that set out each side's security duties and the vendor's liability for its part: The organization can recover part of its costs from the vendor.",
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy.",
-    "(via Gate E1) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
+    "(via Gate E1) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered.",
+    "(via Gate E2) [Recovery][Organization] Cyber insurance that covers crisis management and public relations: The cost of experts who inform customers and partners and repair the organization's reputation after the breach is paid within the policy."
    ],
    "last_checked": "2026-12-20"
   },
@@ -6496,17 +6498,17 @@ export const KB = {
     "A3: a staff member or volunteer abuses a child, or makes sexual images of pupils (including fake images made with AI from their photos) → B",
     "A4: a child falls or is hurt while playing on equipment, hard surfaces or in the yard → B",
     "A5: a bomb threat or hoax emergency call reaches the school → B2 (staff cannot tell whether the threat is real, and pupils are evacuated or sent home) → C2 (threats keep coming, and lessons, meals and a safe place for pupils are lost)",
-    "A6: an offender or a car comes near a child who is walking home from the school or club → B3 (a child is taken, or hit by a car, on the way home) → C / D / D2",
-    "A7: a child with a food allergy eats meals made for many children at the school or nursery → B7 (a meal that contains the allergen is planned for or served to the child) → C / D / D2"
+    "A6: an offender or a car comes near a child who is walking home from the school or club → B3 (a child is taken, or hit by a car, on the way home) → C / D1 / D2",
+    "A7: a child with a food allergy eats meals made for many children at the school or nursery → B7 (a meal that contains the allergen is planned for or served to the child) → C / D1 / D2"
    ],
-   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2, A3 and A4 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable) / D2 (parents' trust is lost) → E (closure). The worst cases are C and E; state '(via Gate C)' or '(via Gate E)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3). A4 covers injuries in play (falls from equipment, hard ground, collisions); choosing games and watching children depend on staff and are not shields, while the surfaces and equipment are. A5 (bomb threats and hoax calls, swatting) → B2 → C2 stands apart from A1 to A4: no child has been harmed. The reply says first: treat every threat as real, keep the caller on the line, call the police (US: 911) and follow their decision; CISA's bomb threat checklist and K-12 anonymized threat guidance help to plan. A6 (the way home) → B3 (a child is taken, or hit by a car, on the way home) → C / D / D2 stands apart from A1 to A4: the child has already left the site. Draw it only when the worry is about the way home. Watching the route and walking with the children depend on staff and are not shields. A7 (a child with a food allergy eats meals made for many children at the school or nursery) → B7 (a meal that contains the allergen is planned for or served to the child) → C / D / D2 stands apart from A1 to A4. Draw it only for food allergies in the organization's meals; a parent's question about a child's allergy or its treatment is medical. Gate B7 stays empty: checking the tray by eye and marking the dishes depend on staff and are not shields.",
+   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2, A3 and A4 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D1 (the organization is held liable) / D2 (parents' trust is lost) → E (closure). The worst cases are C and E; state '(via Gate C)' or '(via Gate E)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3). A4 covers injuries in play (falls from equipment, hard ground, collisions); choosing games and watching children depend on staff and are not shields, while the surfaces and equipment are. A5 (bomb threats and hoax calls, swatting) → B2 → C2 stands apart from A1 to A4: no child has been harmed. The reply says first: treat every threat as real, keep the caller on the line, call the police (US: 911) and follow their decision; CISA's bomb threat checklist and K-12 anonymized threat guidance help to plan. A6 (the way home) → B3 (a child is taken, or hit by a car, on the way home) → C / D1 / D2 stands apart from A1 to A4: the child has already left the site. Draw it only when the worry is about the way home. Watching the route and walking with the children depend on staff and are not shields. A7 (a child with a food allergy eats meals made for many children at the school or nursery) → B7 (a meal that contains the allergen is planned for or served to the child) → C / D1 / D2 stands apart from A1 to A4. Draw it only for food allergies in the organization's meals; a parent's question about a child's allergy or its treatment is medical. Gate B7 stays empty: checking the tray by eye and marking the dishes depend on staff and are not shields.",
    "structure": {
     "stop_rule": "Intruders and offenders, road traffic outside the site, and the limits of any staff team in watching many children at once (cannot be controlled)",
     "start_threat": "A child is harmed or goes missing in the organization's care",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D / D2; A5 → B2 → C2; A6 → B3 → C / D / D2; A7 → B7 → C / D / D2; D → E; D2 → E",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D1 / D2; A5 → B2 → C2; A6 → B3 → C / D1 / D2; A7 → B7 → C / D1 / D2; D1 → E; D2 → E",
     "gates_without_shields": {
      "C": "the child is seriously harmed",
-     "D": {
+     "D1": {
       "organization": "the organization is held liable"
      },
      "C2": {
@@ -8063,21 +8065,19 @@ export const KB = {
    ],
    "definition": "An organization ends up dealing with or paying organized crime or a sanctioned party, and loses its bank accounts, customers and contracts.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
     "A1: a front company of organized crime or a sanctioned party becomes a customer, supplier, partner or investor → B (the organization is dealing with or paying a criminal or sanctioned party: starting threat)",
     "A2: an organized crime group demands protection money or tries to extort the organization → B"
    ],
-   "note": "Multi type. [Subject] An organization (a company, a shop, a non-profit) that worries about dealing with organized crime or sanctioned parties, or about being extorted by them. For an individual recruited to move money, use money_mule; for supplies cut off by sanctions or war, use business_disaster; for violence against staff, use workplace_violence. STOP Rule: organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled). A1 (a front company or sanctioned party becomes a customer, supplier, partner or investor) and A2 (a demand for protection money or extortion) converge on B (the organization is dealing with or paying a criminal or sanctioned party: starting threat) → C (money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out) → D1 (bank accounts are closed) / D2 (penalties are imposed) / D3 (customers and contracts are lost), all final threats. The worst cases are D1, D2 and D3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate D3)'. Gate A2 holds only the legal stop order; refusing and consulting the police are actions to name in the reply, outside the map. Reporting is not a shield. Gates D1, D2 and D3 stay empty: penalties and lost trust have no insurance. Draw A1 for customers, suppliers, partners, investors and sanctions, A2 for protection money and extortion; both if the worry names neither.",
+   "note": "Multi type. [Subject] An organization (a company, a shop, a non-profit) that worries about dealing with organized crime or sanctioned parties, or about being extorted by them. For an individual recruited to move money, use money_mule; for supplies cut off by sanctions or war, use business_disaster; for violence against staff, use workplace_violence. STOP Rule: organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled). A1 (a front company or sanctioned party becomes a customer, supplier, partner or investor) and A2 (a demand for protection money or extortion) converge on B (the organization is dealing with or paying a criminal or sanctioned party: starting threat) → C (money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out) → D1 (bank accounts are closed) / D2 (penalties are imposed) / D3 (customers and contracts are lost) → E (business bankruptcy or closure: final threat). The worst case is E; state '(via Gate E)'. Gate A2 holds only the legal stop order; refusing and consulting the police are actions to name in the reply, outside the map. Reporting is not a shield. Gates D1, D2, D3 and E stay empty: penalties and lost trust have no insurance. Draw A1 for customers, suppliers, partners, investors and sanctions, A2 for protection money and extortion; both if the worry names neither.",
    "structure": {
     "stop_rule": "Organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled)",
     "start_threat": "The organization is dealing with or paying a criminal or sanctioned party",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2 / D3",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2 / D3 → E",
     "final_gates": [
-     "D1",
-     "D2",
-     "D3"
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "Organized crime groups, their front companies and sanctioned parties that seek to trade with businesses",
@@ -8097,6 +8097,9 @@ export const KB = {
      },
      "D3": {
       "organization": "customers and contracts are lost"
+     },
+     "E": {
+      "organization": "business bankruptcy or closure"
      }
     }
    },
@@ -8186,7 +8189,8 @@ export const KB = {
     "Gate C: visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page": []
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered within the policy."
+    "(via Gate D1) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered within the policy.",
+    "(via Gate D2) [Recovery][Organization] Cyber insurance that covers crisis management and public relations: The cost of experts who inform customers and partners and repair the organization's reputation after the breach is paid within the policy."
    ],
    "last_checked": "2026-12-20"
   },

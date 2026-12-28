@@ -3594,3 +3594,9 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Insurance follows the gate it pays for: liability cover is at the worst case of the liability gate, or of the closure it leads to. Employer's liability insurance in workplace_violence moved from D to C3.
 - The new gates of lost trust show no shield, because the knowledge base holds none that fits.
 - Not yet tested on a real model.
+
+## 2026-12-28 (insurance for lost trust; school and antisocial dealings)
+- data_leak_org (F2), it_vendor_risk (E2), website_compromise (D2): added the worst-case shield "Cyber insurance that covers crisis management and public relations", as ransomware already has cover for reputation recovery. Source: FTC (US), cyber insurance for small businesses, first-party coverage (https://www.ftc.gov/business-guidance/small-businesses/cybersecurity/cyber-insurance), read on 2026-12-28.
+- school_safety: Gate D is renamed D1, beside D2. The gate's words did not change.
+- antisocial_dealings: D1 / D2 / D3 → E (business bankruptcy or closure).
+- Not yet tested on a real model.

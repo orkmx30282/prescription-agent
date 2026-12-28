@@ -1061,7 +1061,7 @@ test("a call that arrives as punctuation is told it is broken twice, then drawn 
 test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
   const { App } = await import("../js/app.js");
   App.page.clearPrescription();
-  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", feared_harm: "D", starting_points });
+  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", feared_harm: "D1", starting_points });
   const refused = App.page.refused;
   for (const empty of [[], ["C2"]]) {
     App.page.askedStart = "";
