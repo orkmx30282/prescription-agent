@@ -3585,3 +3585,12 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - home_water_leak: "the person or organization is held liable" is removed from D2, because E2 (compensation claims) already says it.
 - The liability insurance shields did not change; they are written at the worst case after the new last gates. No shield in the knowledge base fits the new gates, so they show none.
 - Not yet tested on a real model.
+
+## 2026-12-28 (one threat per gate: liability, penalties, lost trust and stoppages)
+- Gates that held two or more threats are split in 17 categories. No shield text changed.
+- Lost trust is a gate of its own: data_leak_org (E → F1 / F2), it_vendor_risk (D3 → E1 / E2), sexual_offence (D1 / D2), website_compromise (D1 / D2), fake_remote_hire (D2 → E2), fraudulent_claims (D1 / D2), workplace_harassment (C2; C3 → D2 / D3).
+- Liability, lost trust or a stoppage, then closure: care_safety (D2 / D3 → E), school_safety (D / D2 → E), embezzlement (D1 / D2 → E), public_transport_accident (C2 / C4 → D), workplace_injury (C2 / C3 → D), building_equipment (C2 / C3 → D), attraction_accident (C2 → D), industrial_major_accident (D1 / D2 → E1 / E2 → F; for a household D2 → E3).
+- workplace_violence: C2 (staff leave) → D, and C3 (the organization is held liable). antisocial_dealings: D1 / D2 / D3.
+- Insurance follows the gate it pays for: liability cover is at the worst case of the liability gate, or of the closure it leads to. Employer's liability insurance in workplace_violence moved from D to C3.
+- The new gates of lost trust show no shield, because the knowledge base holds none that fits.
+- Not yet tested on a real model.

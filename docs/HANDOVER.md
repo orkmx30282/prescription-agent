@@ -4,13 +4,13 @@
 
 最終更新:2026-12-28
 
-## 0. 今の作業状況(2026-12-28 14:20 の時点)
+## 0. 今の作業状況(2026-12-28 14:40 の時点)
 新しい作業の回は、ここを最初に読む。作業が進んだら、この節を書き直す。
 
 ### 反映の状態
-- GitHub の main:#271 まで。
+- GitHub の main:#273 まで。
 - 公開サイト:#270 まで(12/28 13:40 に反映し、主なファイルが main と一致することを確かめた)。
-- まだ公開サイトに入っていないもの:#271(8分類の関門の分け方)と、この文書の更新。残りの関門の分け方が済んでから、まとめて反映する。
+- まだ公開サイトに入っていないもの:#271(8分類)と #273(17分類)の関門の分け方、この文書の更新。残りの関門の分け方が済んでから、まとめて反映する。
 
 ### 12/27〜12/28 に済んだこと
 - #260〜#263:EDR などの盾の位置と種類を、論文の定義に合わせた。偽通販の2つの盾(カードの限度額・利用通知)を外した。
@@ -24,12 +24,12 @@
 - 不合格は u-4(観葉植物)。処方箋を描かず、返答の文章に表で書いて終わった。次のテストでもう一度確かめる。
 - KB にない不安の下書きに、盾の位置の誤りが3件あった:u-10(防鳥ネットは B に書くべきだが C)、u-6(緊急シャッターは C に書くべきだが最悪の事態)、u-9(木が縮むのを防ぐケースは B に書くべきだが C)。4-3 は1つの関門に脅威が2つある。減らす方法は、まだ案を出していない。
 
-### 残っている作業:1つの関門に2つの脅威がある関門(34件のうち26件)
+### 残っている作業:1つの関門に2つの脅威がある関門(34件のうち8件)
 公理「1つの関門には脅威は1つだけ」に合わせて分ける。Claude が1件ずつ英文と日本語訳で案を見せ、大宮さんの承認の後に KB に入れる。一覧は Claude の一次の見立てで、案を作る時に見直す。
-- 次に案を出すもの(18件):industrial_major_accident D2(物の損害、賠償、操業停止の3つ)、data_leak_org E、it_vendor_risk D3、care_safety D2、sexual_offence D、workplace_harassment C2・D2、workplace_violence C2、school_safety D、public_transport_accident C2、workplace_injury C2、attraction_accident C2、building_equipment C2、website_compromise D、fake_remote_hire D2、embezzlement D、fraudulent_claims D、antisocial_dealings D
-- その後(8件):account_takeover D3・E4、animal_disease D1、sns_leakage D1、malware_infection D1、fake_ai_tool D2、staff_shortage D、child_support_unpaid D
-- 手本は #270 と #271。関門を分けたら、threat_chain、gates_without_shields、final_gates、max_depth、worst_case_shields の「(via Gate X)」、note、entry_routes を合わせて直し、処方箋を組み立てて並びと盾を読んで確かめる。
-- 済んだら、#271 の分類と新しく直した分類、u-4 を実モデルでテストし、公開サイトにまとめて反映する。
+- 済んだもの(18件、17分類):責任・制裁と信用の失墜や停止が一緒だった関門、工場の大事故。
+- 次に案を出すもの(8件):account_takeover D3・E4、animal_disease D1、sns_leakage D1、malware_infection D1、fake_ai_tool D2、staff_shortage D、child_support_unpaid D
+- 手本は #270、#271、#273。関門を分けたら、threat_chain、gates_without_shields、final_gates、max_depth、worst_case_shields の「(via Gate X)」、note、entry_routes を合わせて直し、処方箋を組み立てて並びと盾を読んで確かめる。
+- 済んだら、#271・#273 の分類と新しく直した分類、u-4 を実モデルでテストし、公開サイトにまとめて反映する。
 
 ### 別の PC で再開する手順
 作業に必要なファイルは、すべて GitHub の `orkmx30282/prescription-agent` にある。元の PC のファイルがなくても再開できる。
