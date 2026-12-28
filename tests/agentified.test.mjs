@@ -703,7 +703,10 @@ class PageTest {
     assert.equal(panel.children[0].textContent, "Car theft");
     assert.ok(panel.children.some((child) => child.className === "kb-gate" && child.children[0].textContent.startsWith("Gate A1")));
     // Shields show their type tag and name, not the raw knowledge-base line.
-    const firstShield = panel.children.find((child) => child.className === "kb-gate").children[1].children[0];
+    const blocks = panel.children.filter((child) => child.className === "kb-gate");
+    // Gate A comes from the root cause: no shield is listed there.
+    assert.match(blocks[0].children[1].children[0].textContent, /outside your control/);
+    const firstShield = blocks.find((child) => child.children[0].textContent.startsWith("Gate B")).children[1].children[0];
     assert.equal(firstShield.children[0].textContent, "[Deterrence]");
     assert.equal(App.page.getState().browsing, "car_theft");
     App.page.showPrescription(MapFixtures.phoneScam());
@@ -1093,6 +1096,49 @@ test("a draft keeps one shield at two gates side by side, not at two gates in a 
   const twice = { category: "unregistered", threats: [{ id: "Gate B", shields: [zone("Gate C1"), zone("Gate C1")] }] };
   assert.equal(PrescriptionRules.dedupeShields(twice).threats[0].shields.length, 1);
   App.page.clearPrescription();
+});
+
+test("the knowledge-base browser lists each shield at the gate it keeps from happening", async () => {
+  const { App } = await import("../js/app.js");
+  const names = (shields) => new Set(shields.map((shield) => shield.name));
+  for (const id of PrescriptionRules.categoryIds()) {
+    const data = PrescriptionRules.getCategory(id);
+    const gates = App.gatesToBrowse(data);
+    for (const gate of gates) {
+      assert.ok(gate.gate.length > gate.id.length + 3 && !/undefined|null/.test(gate.gate), `${id} ${gate.id}: no words`);
+    }
+    // No shield is lost, and what the prescription shows at a gate is listed at that gate.
+    assert.deepEqual([...names(gates.flatMap((gate) => gate.shields))].sort(), [...names(data.gates.flatMap((gate) => gate.shields))].sort(), id);
+    for (const audience of ["individual", "organization"]) {
+      const built = PrescriptionRules.assemble({ category: id, audience, starting_points: [] });
+      if (!built.ok) continue;
+      for (const [gate, shields] of App.shieldsByGate(built.map)) {
+        const listed = names(gates.find((item) => item.id === gate).shields);
+        shields.forEach((shield) => assert.ok(listed.has(shield.name), `${id} ${audience} ${gate}: ${shield.name}`));
+      }
+    }
+  }
+});
+
+test("every registered worry can be drawn from the knowledge-base browser, with no model", async () => {
+  const { App } = await import("../js/app.js");
+  const page = App.page;
+  let drawn = 0;
+  for (const id of PrescriptionRules.categoryIds()) {
+    const audiences = ["individual", "organization"].filter((audience) => PrescriptionRules.assemble({ category: id, audience, starting_points: [] }).ok);
+    assert.ok(audiences.length, `${id} has no prescription to draw.`);
+    assert.equal(page.drawButtons(id).children[0].children.length, audiences.length, id);
+    for (const audience of audiences) {
+      page.clearPrescription();
+      const result = page.drawFromKb(id, audience);
+      assert.equal(result.ok, true, `${id} ${audience}: ${result.reason}`);
+      assert.equal(page.prescription.category, id);
+      assert.equal(page.prescription.audience, audience);
+      drawn += 1;
+    }
+  }
+  assert.ok(drawn >= PrescriptionRules.categoryIds().length);
+  page.clearPrescription();
 });
 
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {

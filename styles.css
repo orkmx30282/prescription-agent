@@ -10,6 +10,10 @@ section.panel { background: #fff; border: 1px solid var(--line); border-radius: 
 label { font-weight: 600; margin-right: 8px; }
 select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); }
 button { background: #fff; cursor: pointer; }
+.kb-draw { margin: 12px 0; }
+.kb-draw-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.kb-draw button { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; }
+.kb-draw p { color: var(--muted); margin: 6px 0 0; }
 .kb-gate h4 { margin: 14px 0 4px; color: var(--blue); }
 .kb-gate ul, .gate ul, .worst ul { margin: 4px 0; padding-left: 20px; font-size: 1rem; }
 .banner { background: #fef9c3; border: 2px solid #f59e0b; border-radius: 8px; padding: 10px 14px; color: #92400e; font-weight: 600; }
