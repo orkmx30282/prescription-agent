@@ -95,7 +95,7 @@ class BridgeActions {
     // they never named. "usual" is offered only here, after the list has been read.
     const named = (args.starting_points || []).some((item) => /\bA[0-9]*\b|^\s*usual\s*$/.test(item));
     if (!named && points.length > 1) {
-      return { ok: false, reason: `Choose the starting points first: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Call it again with the ids of every cause the visitor's words name or describe, and no other. A thing that stops or is lost counts as a cause: "without water" is the one whose words say the water stops. Send ["usual"] only when their words fit none of these.` };
+      return { ok: false, reason: `Choose the starting points first: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Call it again with the ids of every cause the visitor's words name or describe, and no other. What the visitor fears will happen counts as a cause when this list has it. Send ["usual"] only when their words fit none of these.` };
     }
     return {
       ok: true,

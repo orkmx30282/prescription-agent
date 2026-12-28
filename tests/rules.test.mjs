@@ -180,7 +180,7 @@ test("another site gets every registered worry's prescription as the text this p
   for (const id of PrescriptionRules.categoryIds()) {
     let served = 0;
     for (const audience of ["individual", "organization"]) {
-      const result = get({ category: id, audience, starting_points: ["all"] });
+      const result = get({ category: id, audience, starting_points: ["usual"] });
       if (!result.ok) {
         assert.ok(result.reason, `${id} for an ${audience} gives no reason.`);
         continue;
@@ -202,6 +202,7 @@ test("another site gets every registered worry's prescription as the text this p
   const asked = get({ category: "phone_scam", audience: "individual", starting_points: [] });
   assert.equal(asked.ok, false);
   assert.match(asked.reason, /A1 \(.*A2 \(/);
+  assert.equal(get({ category: "phone_scam", audience: "individual", starting_points: ["all"] }).ok, false);
   assert.equal(get({ category: "phone_scam", audience: "individual", starting_points: ["A99"] }).ok, false);
 });
 
