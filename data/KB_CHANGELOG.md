@@ -3618,3 +3618,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Rewritten to keep only the part that prevents (3): smishing (card controls that block online or overseas use, now at E1), card_skimming (cash withdrawals and magnetic-stripe use abroad turned off), ai_agent_hijack (virtual card locked to one merchant, now at C2).
 - Kept: service_breach (limits and alerts), mail_check_fraud (alerts), fake_ai_tool (spending limit), and limits before bankruptcy or lost savings.
 - Not yet tested on a real model.
+
+## 2026-12-28 (animal_disease and carbon_monoxide: shields at the gate they protect)
+- animal_disease: six shields were written at Gate C (birds are infected) although they keep the virus from being brought in. The vehicle wash is now at B1; shower-in / shower-out and boot dips at B2; bird-proof netting, no standing water or feed spills, and rodent-proofing at B3. The rodent sensors stay at C, because they find rodents after they have come in. B3 now names wild birds too. Two outside reviews by other AIs pointed at the empty gates.
+- carbon_monoxide: Gate C is "carbon monoxide builds up" (one threat). The alarm stays at D.
+- Not yet tested on a real model.
