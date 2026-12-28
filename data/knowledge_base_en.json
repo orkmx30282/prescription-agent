@@ -261,7 +261,8 @@
    "key_shields": {
     "Gate A: a scam text is sent": [
      "[Deterrence][Individual] Filtering texts from unknown senders on the phone (iPhone: Screen Unknown Senders, called Filter Unknown Senders before iOS 26; Android: Google Messages spam protection): Texts from unknown numbers go to a separate list and suspected spam is moved aside automatically, so fewer scam texts land in the main inbox, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Your mobile carrier's free scam-text and spam blocking (e.g. AT&T ActiveArmor, T-Mobile ScamShield in the US): The carrier blocks or flags known scam texts before delivery, which breaks the chain to Gate B."
+     "[Deterrence][Individual] Your mobile carrier's free scam-text and spam blocking (e.g. AT&T ActiveArmor, T-Mobile ScamShield in the US): The carrier blocks or flags known scam texts before delivery, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] The carrier's scam-text blocking on company phones (Japan: e.g. au, applied automatically): Known scam texts are stopped before delivery, which breaks the chain to Gate B."
     ],
     "Gate B: the scam text arrives (starting threat)": [
      "[Deterrence][Both] Browser phishing protection (Google Safe Browsing, Microsoft Defender SmartScreen): A full-page warning appears in place of a known phishing site, which loads only if the user chooses to go on, which breaks the chain to Gate C.",
@@ -662,7 +663,8 @@
      "[Deterrence][Individual] Windows Controlled folder access on a home PC: Turned on once in Windows Security > Virus & threat protection > Ransomware protection, it lets only allowed apps change your protected folders, so ransomware that is not an allowed app cannot encrypt them, which breaks the chain to Gate E2.",
      "[Detection][Organization] SIEM (e.g. Microsoft Sentinel, Splunk): Authentication anomalies and internal scanning typical of lateral movement trigger alerts, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] SOAR (e.g. Microsoft Sentinel playbooks, Palo Alto Cortex XSOAR, Splunk SOAR): Playbooks can be set to isolate devices and block accounts automatically on detection, which breaks the chain to Gate D2.",
-     "[Detection][Organization] EDR (automatic device isolation, e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): When an attack is detected on a device, the device is cut off from the network automatically, where automatic response is turned on, so the attacker cannot use it to reach other machines, which breaks the chain to Gate D2."
+     "[Detection][Organization] EDR (automatic device isolation, e.g. Microsoft Defender for Endpoint, CrowdStrike Falcon): When an attack is detected on a device, the device is cut off from the network automatically, where automatic response is turned on, so the attacker cannot use it to reach other machines, which breaks the chain to Gate D2.",
+     "[Deterrence][Individual] Separate home networks for main, guest and smart devices, set on the router: Malware on one network cannot reach devices on the others, which breaks the chain to Gate D2. Limit: devices on the same network are not separated."
     ],
     "Gate D1: the attacker escalates to administrator privileges": [
      "[Deterrence][Organization] Controlled folder access (Microsoft Defender, enforced by Group Policy or Intune): Untrusted processes cannot change files in protected folders, so ransomware that is not a trusted process cannot encrypt them, which breaks the chain to Gate E2.",
@@ -1065,7 +1067,7 @@
      "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate C. Limit: not in changing rooms, toilets or break rooms."
     ],
     "Gate C: work or personal information, photos or videos are posted": [
-     "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so they cannot collect and combine your details, which breaks the chain to Gate D2.",
+     "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so a post does not spread to them and they cannot collect and combine your details, which breaks the chain to Gates D1 and D2.",
      "[Deterrence][Individual] Turning off location recording in the phone camera (iPhone: Settings > Privacy & Security > Location Services > Camera > Never; Android: the camera app's location setting): Photos are saved without location data, so the photo file does not give away where you live or go, which breaks the chain to Gate D2."
     ],
     "Gate D1: the post spreads": [
@@ -1809,7 +1811,8 @@
    "worst_case_shields": [
     "(via Gate E1) [Recovery][Organization] Government compensation for culled animals (US: USDA APHIS indemnity; UK: APHA compensation for healthy birds culled; Australia: compensation under state and territory law, with the cost shared under the Emergency Animal Disease Response Agreement; Japan: allowances under the Act on Domestic Animal Infectious Diseases Control, cut or refused when hygiene was poor or the report was late): Payments for culled birds limit the financial loss.",
     "(via Gate E1) [Recovery][Organization] Business interruption or livestock disease insurance where available: Lost income during restocking is covered within the policy.",
-    "(via Gate E1) [Recovery][Organization] Passing a USDA APHIS biosecurity audit to keep eligibility for indemnity (US): Larger farms that restock after an infection, or take in birds inside a buffer zone, must pass the audit first to stay eligible for indemnity for culled birds, which limits the financial loss."
+    "(via Gate E1) [Recovery][Organization] Passing a USDA APHIS biosecurity audit to keep eligibility for indemnity (US): Larger farms that restock after an infection, or take in birds inside a buffer zone, must pass the audit first to stay eligible for indemnity for culled birds, which limits the financial loss.",
+    "(via Gate B4) [Recovery][Organization] Public loan for farms whose sales have fallen (Japan: the safety net loan of the Japan Finance Corporation): Running costs are lent on long terms, so the farm can continue."
    ],
    "last_checked": "2026-12-20 11:00",
    "structure": {
@@ -2969,7 +2972,9 @@
      "[Defense][Individual] For game accounts, phone confirmation for every trade and market sale of items (e.g. Steam Guard Mobile Authenticator with trade confirmations; without it, Steam holds items leaving the account for up to 15 days): Even after signing in, the attacker cannot move or sell the items without the person's phone, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] Authentication for every purchase (Google Play: 'Require authentication for purchases' set to all purchases on the device; Apple: Media & Purchases password set to Always Require, or Face ID or Touch ID for purchases): a purchase made on the person's device with the saved card needs their password, fingerprint or face each time, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] No payment card saved in the account (the card and linked bank account removed from the service and from the app store account): a signed-in attacker has nothing to pay with, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] Card issuer verification of online payments (EMV 3-D Secure, approved in the issuer's app or with a one-time code; Japan: required of online shops in principle from the end of March 2025 under the Credit Card Security Guidelines): an online payment with the saved card can be held until the person approves it on their own phone, which breaks the chain to Gate C2."
+     "[Deterrence][Individual] Card issuer verification of online payments (EMV 3-D Secure, approved in the issuer's app or with a one-time code; Japan: required of online shops in principle from the end of March 2025 under the Credit Card Security Guidelines): an online payment with the saved card can be held until the person approves it on their own phone, which breaks the chain to Gate C2.",
+     "[Deterrence][Organization] Dual approval enforced in the payment system: Every payment needs a second approver, so an attacker in one account cannot pay alone, which breaks the chain to Gate C2.",
+     "[Defense][Both] A spending cap on AI API accounts (prepaid credits with automatic recharge turned off, e.g. OpenAI prepaid API billing, where requests fail once the balance has run out): stolen API keys or a hijacked account can use up the credit but not keep running after that, though the cutoff can lag and any extra use is taken from the next purchase, which breaks the chain to Gate C2."
     ],
     "Gate C1: the attacker changes the password and recovery details, and the person is locked out": [
      "[Recovery][Individual] Account recovery contact or recovery key set up in advance (e.g. Apple Account recovery contact or recovery key; recovery phone and email for a Google Account): A trusted person or a saved key can confirm the owner's identity, so the account can be regained after the password is changed, which breaks the chain to Gate D1.",
@@ -5819,7 +5824,8 @@
      "[Defense][Individual] Fixed-line phone at home (a plain phone on an analog line, which needs no power from the wall, can also work in a power cut): It does not depend on the mobile network, so you can still call for help when mobile phones stop working, which breaks the chain to Gate C1.",
      "[Recovery][Individual] Emergency roaming between carriers (Japan: JAPAN Roaming since April 2026, free and with no sign-up, giving calls, SMS and slow data on another carrier's network, or emergency calls only; elsewhere, emergency calls on any available network): In a large disaster or outage, you may still be able to call for help on another network, which breaks the chain to Gate C1.",
      "[Recovery][Individual] A phone with satellite emergency messaging (e.g. Emergency SOS via satellite on recent iPhones, or satellite messaging on supported Android phones and carriers): You can reach emergency services from outdoors, with a clear view of the sky, where no network works, which breaks the chain to Gate C1.",
-     "[Defense][Organization] Card terminals and POS with an offline mode that stores transactions and sends them later: Sales go on during the outage, which breaks the chain to Gate C2."
+     "[Defense][Organization] Card terminals and POS with an offline mode that stores transactions and sends them later: Sales go on during the outage, which breaks the chain to Gate C2.",
+     "[Defense][Individual] A spare SIM or eSIM from another carrier, set up in advance on the same phone: When one network fails, the phone can use the other, so payments and work can go on, which breaks the chain to Gate C2."
     ],
     "Gate C2: work, payments and sales that depend on the connection stop": []
    },
@@ -8745,7 +8751,9 @@
     "Gate C1: API keys and access tokens for AI and cloud services are stolen": [
      "[Defense][Both] A hard spending limit on AI and cloud API accounts (prepaid credits with automatic recharge turned off, or a monthly spend limit set in the provider's console where it offers one): stolen keys can use up the credit or the limit but not keep running after that, though the cut-off can lag and charges can go somewhat over it, which breaks the chain to Gate D1."
     ],
-    "Gate C2: saved passwords, signed-in sessions and AI chats are stolen": []
+    "Gate C2: saved passwords, signed-in sessions and AI chats are stolen": [
+     "[Deterrence][Both] Passkeys, or two-step verification with an authenticator app or security key: A stolen password alone cannot sign in, which breaks the chain to Gate D2. Limit: a stolen signed-in session can still be used until it ends."
+    ]
    },
    "worst_case_shields": [
     "(via Gate E2) [Recovery][Organization] Cyber insurance with data breach cover: response costs, legal fees and damages after the breach are covered, so the organization does not fail financially."
@@ -9793,7 +9801,9 @@
      "[Deterrence][Individual] Electric blanket run from a portable power station, or a campsite pitch with mains power, in place of any heater that burns fuel: Nothing burns inside the tent, so no carbon monoxide is made, which breaks the chain to Gate B1."
     ],
     "Gate B1: a heater, a stove or a barbecue burns inside the closed space": [],
-    "Gate A2: a boiler, a gas heater or its flue develops a hidden fault at home": [],
+    "Gate A2: a boiler, a gas heater or its flue develops a hidden fault at home": [
+     "[Deterrence][Individual] Gas room heater with an oxygen depletion sensor: The gas valve closes by itself when oxygen falls, before carbon monoxide reaches a dangerous level, which breaks the chain to Gate C. Limit: not for a tent or a vehicle, and not while asleep."
+    ],
     "Gate C: carbon monoxide builds up (starting threat)": [
      "[Detection][Individual] Carbon monoxide alarm that sounds by itself, in the tent, the vehicle and any room with a fuel-burning appliance (Japan: e.g. New Cosmos COALAN CL-725, which sounds at once at 100 ppm and works from -10°C): The alarm wakes people before they are too weak to get out, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ]
