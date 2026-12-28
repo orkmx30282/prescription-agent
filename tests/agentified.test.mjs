@@ -1141,6 +1141,16 @@ test("every registered worry can be drawn from the knowledge-base browser, with 
   page.clearPrescription();
 });
 
+test("a refusal of two outcomes joined by \"or\" shows one of them as an example", async () => {
+  const one = (text) => PrescriptionRules.oneOutcome(text);
+  assert.equal(one("The animal attacks or injures a person, leading to legal liability and business bankruptcy"), "The animal injures a person, leading to legal liability and business bankruptcy");
+  assert.equal(one("The fish suffer from cold stress or temperature shock"), "The fish suffer from cold stress");
+  assert.equal(one("Property damage or injury"), "");
+  const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  map.worst_cases[0].description = "The animal attacks or injures a person";
+  assert.ok(PrescriptionRules.check(map).problems.some((line) => line.includes('Write one, for example: "The animal injures a person".')));
+});
+
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
   const { App } = await import("../js/app.js");
   App.page.drawRegistered(structuredClone(CHOICE));
