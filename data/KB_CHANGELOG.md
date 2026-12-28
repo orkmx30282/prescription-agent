@@ -3644,3 +3644,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - sns_leakage: the private account names D1 as well as D2.
 - animal_disease, worst case of B4: public loan for farms whose sales have fallen.
 - Proposed after outside reviews by other AIs and approved by the author. Not yet tested on a real model.
+
+## 2026-12-28 (drafts for worries outside the KB: shields at the gate they protect)
+- Axioms (shield_rules): "An indirect-deterrence shield is written at the later gate whose threat it stops, and names that gate." and "Place the most shields upstream (the first gates after the A gates)." The former wording led agents to write a shield one gate early.
+- New axiom (gate_structure.gate_a), also in the reviewer's instructions and in the refusal of a shield that names Gate A: Gate A is the outside cause itself; an event that a device, a setting or a contract can keep from happening is Gate B.
+- Page: in a draft, a deterrence shield at Gate B or later is filed at the gate it is listed at. A defense shield that names a later gate, the worst case or no gate is asked about once; the agent's second answer stands. Detection and recovery shields are not changed.
+- Known limit: a deterrence shield that the agent lists one gate early but names correctly is filed at the earlier gate. None of the recorded drafts did this.
+- No knowledge-base category changed. Not yet tested on a real model.
