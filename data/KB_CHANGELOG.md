@@ -3678,3 +3678,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - business_disaster, note: "Not for equipment that breaks by itself (a turbine blade, a machine, a tank) with no earthquake, storm, flood or supply stop: draw that as unregistered, or use industrial_major_accident for a fire, explosion or toxic release." In a real-model run (12/28 20:07) a worry about a broken turbine blade (4-3) got the prescription for earthquakes, floods and supply stops.
 - Page: a draft refused because a worst case joins two outcomes with "or" now gets one of them as an example. In the same run the agent sent "attacks or injures" three times, and no prescription was drawn (u-6).
 - Not yet tested on a real model.
+
+## 2026-12-28 (drafts for worries outside the KB: Gate A, and one threat per gate)
+- Page: the one question a draft may get now also covers a Gate A that a device, a setting or a contract might keep from happening ("an animal escapes its enclosure"), and a gate that joins two threats ("causes harm to staff or damages the plant"). The agent's second answer stands.
+- In the real-model runs of #290 (12/28 21:11 to 21:13, two worries three times each), each of these errors was in 4 of 6 drafts. Known limit: "strikes the tower or falls to the ground" is not noticed.
+- The example in a refusal is no longer cut into broken grammar ("liable for sustains a loss").
+- "A blade or component suffers a failure" is no longer read as two outcomes.
+- No knowledge-base category changed. Not yet tested on a real model.

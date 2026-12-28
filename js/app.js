@@ -514,7 +514,8 @@ export class App {
   /**
    * Ask once about defense shields that sit at one gate and name the next, the worst case or no gate:
    * one that prevents the first threat and one that stops the second look the same. The same question
-   * covers shields whose own words show they come after their gate's threat (PrescriptionRules.shieldsAfterThreat).
+   * covers shields whose own words show they come after their gate's threat (PrescriptionRules.shieldsAfterThreat)
+   * and gates that look wrong in themselves (PrescriptionRules.doubtfulGates).
    * It is not counted as a refused draft.
    *
    * :param map: The draft.
@@ -523,7 +524,8 @@ export class App {
   askWhichGate(map) {
     const unsure = PrescriptionRules.shieldsNamingNext(map).filter((item) => item.kind === "defense");
     const late = PrescriptionRules.shieldsAfterThreat(map).filter((item) => !unsure.some((other) => other.shield === item.shield));
-    if (map?.category !== PrescriptionRules.UNREGISTERED || !(unsure.length || late.length) || this.askedGate) {
+    const doubtful = PrescriptionRules.doubtfulGates(map);
+    if (map?.category !== PrescriptionRules.UNREGISTERED || !(unsure.length || late.length || doubtful.length) || this.askedGate) {
       return null;
     }
     this.askedGate = true;
@@ -533,6 +535,11 @@ export class App {
       lines.push(why === "backup"
         ? `${name} is listed at ${gate.id} (${gate.description}), but it works only after that has happened. List it at the later gate whose threat it stops, and name that gate.`
         : `${name} only makes the harm smaller; it does not keep ${gate.id}'s threat from happening. Leave it out, or replace it with a shield that does.`);
+    }
+    for (const { gate, why } of doubtful) {
+      lines.push(why === "preventable"
+        ? `${gate.id} is "${gate.description}". Can a device, a setting or a contract keep that from happening? If so, make the outside cause Gate A and this event Gate B, with its shields there.`
+        : `${gate.id} joins two threats: "${gate.description}". Write one threat per gate: split it into two gates, one after the other if the first leads to the second, side by side if not.`);
     }
     return { ok: false, reason: `Nothing is drawn yet. ${lines.join(" ")} Then call show_prescription again.` };
   }
