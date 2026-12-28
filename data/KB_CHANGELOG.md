@@ -3607,3 +3607,7 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - school_safety: C (the child is seriously harmed) is a last gate, so the children's accident insurance is at its worst case and not under closure. The liability route is C3 / C4 → D (closure).
 - Apart from the gate each shield names, no shield text changed.
 - Not yet tested on a real model.
+
+## 2026-12-28 (account_takeover: Gate H5)
+- account_takeover, organization: G5 (the stolen data is published) → H5 (trust in the organization is lost because the stolen data was published). The reason is part of the words because E3 already says "trust in the organization is lost", and one prescription cannot hold two gates with the same words.
+- Not yet tested on a real model.
