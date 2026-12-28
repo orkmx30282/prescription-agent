@@ -75,9 +75,9 @@ footer { color: var(--muted); font-size: .85rem; padding: 32px 20px; }
   margin-top: 16px;
 }
 
-/* Set the height once the runtime has mounted the chat, so a failed load leaves no
-   empty box. */
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* Start small, so the box to write in is right under the greeting. The chat grows with the
+   messages up to 720px, then scrolls inside. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { height: auto; min-height: 0; max-height: 720px; }
 /* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
    --ns-bg, or bot replies lose their bubble. */
 #agent-app .ns-chat { background: var(--ns-bg); }
