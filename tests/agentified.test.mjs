@@ -1059,6 +1059,10 @@ test("a draft's backup at the failure it follows, and a shield that only limits 
   page.askedGate = false;
   const right = page.showPrescription(backup("Gate C"));
   assert.equal(right.ok, true, right.reason);
+  // From a live run (4-3): keeping people away "reduces the risk of injury". That is less likely, not smaller.
+  page.askedGate = false;
+  const likely = page.showPrescription(draft("Gate C", "Access zones", "Restricting access to the turbines reduces the risk of injury"));
+  assert.equal(likely.ok, true, likely.reason);
   page.clearPrescription();
 });
 

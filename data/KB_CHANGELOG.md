@@ -3663,3 +3663,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Page: in a draft, one shield may stay at two gates side by side, such as "struck" and "killed" (4-3, the exclusion zone). In a row, and in the knowledge base, the first copy is kept as before. The check that refused a repeated shield name allows this case.
 - Real-model run of #284 (12/28 19:16): u-6 shows no worst case twice; the sentence added in #284 did not move the backup heater in u-3.
 - No knowledge-base category changed. Not yet tested on a real model.
+
+## 2026-12-28 (drafts for worries outside the KB: "reduces the risk" is not "makes the harm smaller")
+- Real-model run of #287 (12/28 19:28, five cases): u-3, u-9 and u-10 have their shields at the right gates. In 4-3 the page asked about controlled access zones, which "reduce the risk of injury", as if they only made the harm smaller, and the agent dropped a right shield.
+- Page: a shield that lowers the risk, chance or likelihood is no longer asked about.
+- No knowledge-base category changed. Not yet tested on a real model.
