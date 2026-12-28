@@ -1,6 +1,7 @@
 // The page script. It keeps one page object, App.page, which the page's own controls,
 // the assistant's actions (site-actions.js) and the mount (site.js) all use.
 import { PrescriptionRules } from "./rules.js";
+import { WorrySearch } from "./worry-search.js";
 
 /**
  * The page: a knowledge-base browser and the prescription map panel.
@@ -25,6 +26,12 @@ export class App {
     this.copyButton = document.getElementById("copy-map");
     this.copyTextButton = document.getElementById("copy-map-text");
     this.copyStatus = document.getElementById("copy-status");
+    this.findForm = document.getElementById("find-form");
+    this.findText = document.getElementById("find-text");
+    this.findStatus = document.getElementById("find-status");
+    this.findList = document.getElementById("find-list");
+    this.findMore = document.getElementById("find-more");
+    this.search = null;
     this.prescription = null;
     this.version = 0;
     this.refused = 0;
@@ -308,9 +315,11 @@ export class App {
    * each audience when the worry has a prescription for both.
    *
    * :param id: The category ID.
+   * :param others: The next closest worries, passed on to the prescription.
+   * :param explain: Whether to say that no AI service is needed.
    * :return: The element with the buttons.
    */
-  drawButtons(id) {
+  drawButtons(id, others = [], explain = true) {
     const audiences = Object.keys(PrescriptionRules.AUDIENCES)
       .filter((audience) => PrescriptionRules.assemble({ category: id, audience, starting_points: [] }).ok);
     const box = document.createElement("div");
@@ -323,12 +332,15 @@ export class App {
       button.textContent = audiences.length > 1
         ? `Draw this prescription for ${audience === "organization" ? "an organization" : "an individual or family"}`
         : "Draw this prescription";
-      button.addEventListener("click", () => this.drawFromKb(id, audience));
+      button.addEventListener("click", () => this.drawFromKb(id, audience, others));
       row.append(button);
     }
-    const note = document.createElement("p");
-    note.textContent = "No AI service or key is needed: the page builds it from the knowledge base.";
-    box.append(row, note);
+    box.append(row);
+    if (explain) {
+      const note = document.createElement("p");
+      note.textContent = "No AI service or key is needed: the page builds it from the knowledge base.";
+      box.append(note);
+    }
     return box;
   }
 
@@ -337,11 +349,50 @@ export class App {
    *
    * :param id: The category ID.
    * :param audience: "individual" or "organization".
+   * :param others: The next closest worries, which the page offers under "Not your worry?".
    * :return: {ok: true, ...} or {ok: false, reason}.
    */
-  drawFromKb(id, audience) {
+  drawFromKb(id, audience, others = []) {
     const starts = PrescriptionRules.usualStarts(id, audience).map((point) => point.id);
-    return this.drawRegistered({ category: id, audience, subject: "", protect: "", starting_points: starts }, { checkFit: false });
+    return this.drawRegistered({ category: id, audience, subject: "", protect: "", starting_points: starts, other_worries: others }, { checkFit: false });
+  }
+
+  /**
+   * What the page says when a search has no list of worries to offer, or needs a word first.
+   */
+  static FIND_NOTES = {
+    crisis: "This site cannot help with this, but people can, and you deserve their support. If you are in danger now, call 911 (US), 999 (UK) or 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland), or call Lifeline on 13 11 14 (Australia).",
+    empty: "Write your worry first, for example: a scam call pretending to be my bank.",
+    language: "This search reads English only. Write your worry in English, or connect the AI assistant below: it reads any language.",
+    medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
+    none: "Nothing in the knowledge base is close to these words. Try other words, or connect the AI assistant below: it can draft a prescription for a worry that is not registered.",
+    found: "Which of these is closest to your worry?",
+  };
+
+  /**
+   * Show the registered worries closest to the visitor's words, each with its draw buttons.
+   * No model is called and no request is sent.
+   *
+   * :param text: The worry.
+   * :return: {kind, ids} from WorrySearch.find.
+   */
+  findWorry(text) {
+    this.search = this.search || new WorrySearch(Object.fromEntries(PrescriptionRules.categoryIds().map((id) => [id, App.label(id)])));
+    const found = this.search.find(text);
+    this.findStatus.textContent = App.FIND_NOTES[found.kind];
+    const ids = found.kind === "found" ? found.ids : [];
+    const items = ids.map((id) => {
+      const item = document.createElement("li");
+      const name = document.createElement("h3");
+      name.textContent = App.label(id);
+      const words = document.createElement("p");
+      words.textContent = PrescriptionRules.getCategory(id).definition || "";
+      item.append(name, words, this.drawButtons(id, ids.filter((other) => other !== id), false));
+      return item;
+    });
+    this.findList.replaceChildren(...items);
+    this.findMore.hidden = !ids.length;
+    return found;
   }
 
   /**
@@ -1082,6 +1133,10 @@ export class App {
    */
   bind() {
     this.select.addEventListener("change", () => this.browseCategory(this.select.value));
+    this.findForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      this.findWorry(this.findText.value);
+    });
     this.clearButton.addEventListener("click", () => this.clearPrescription());
     this.copyButton?.addEventListener("click", () => this.copyPrescription());
     this.copyTextButton?.addEventListener("click", () => this.copyPrescription(true));

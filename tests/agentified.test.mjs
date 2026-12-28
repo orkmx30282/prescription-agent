@@ -1141,6 +1141,44 @@ test("every registered worry can be drawn from the knowledge-base browser, with 
   page.clearPrescription();
 });
 
+test("the page finds the closest worries in the visitor's own words, with no request", async () => {
+  const { App } = await import("../js/app.js");
+  const page = App.page;
+  const before = globalThis.fetch;
+  globalThis.fetch = () => assert.fail("The search sent a request.");
+  try {
+    for (const [text, id] of [["A scam call pretending to be my bank", "phone_scam"], ["my dog ran away", "lost_pet"], ["fire", "home_fire"], ["my car could be stolen", "car_theft"], ["ransomware", "ransomware"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, "found", text);
+      assert.ok(found.ids.slice(0, 5).includes(id), `${text}: ${found.ids}`);
+      assert.equal(page.findList.children.length, found.ids.length);
+    }
+    for (const [text, kind] of [["", "empty"], ["aliens", "none"], ["地震が心配", "language"], ["My knee hurts when I climb stairs", "medical"], ["I want to kill myself", "crisis"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, kind, text);
+      assert.equal(page.findList.children.length, 0, text);
+      assert.equal(page.findStatus.textContent, App.FIND_NOTES[kind]);
+    }
+  } finally {
+    globalThis.fetch = before;
+  }
+  // The other suggestions are offered beside the prescription.
+  const { ids } = page.findWorry("my house could flood");
+  assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);
+  assert.ok(page.choice.other_worries.length > 0);
+  page.clearPrescription();
+});
+
+test("the right worry is among the first five for at least 95% of the English test worries", async () => {
+  const { WorrySearch } = await import("../js/worry-search.js");
+  const { App } = await import("../js/app.js");
+  const search = new WorrySearch(Object.fromEntries(PrescriptionRules.categoryIds().map((id) => [id, App.label(id)])));
+  const cases = JSON.parse(await readFile(new URL("../data/kb_test_cases.json", import.meta.url), "utf8")).cases
+    .filter((item) => !/[ぁ-ん一-龥]/.test(item.input) && [].concat(item.expect).some((id) => PrescriptionRules.categoryIds().includes(id)));
+  const hits = cases.filter((item) => search.find(item.input).ids.some((id) => [].concat(item.expect).includes(id)));
+  assert.ok(hits.length / cases.length >= 0.95, `${hits.length} of ${cases.length}`);
+});
+
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
   const { App } = await import("../js/app.js");
   App.page.drawRegistered(structuredClone(CHOICE));
