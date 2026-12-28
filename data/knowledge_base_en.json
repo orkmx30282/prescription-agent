@@ -4,7 +4,7 @@
   "gate_structure": {
    "single_stop": "One STOP Rule → starting point: Gate A (single) → develop chronologically as Gate B→C→D.",
    "multi_stop": "Several STOP Rules → starting points: Gates A1/A2/... (parallel) → develop each series independently → they may converge in the B series.",
-   "gate_a": "Gate A is the outside cause itself, such as dry winter air or wild birds. If a device, a setting or a contract can keep an event from happening, that event is not Gate A: make it Gate B and write the shield there."
+   "gate_a": "Gate A is the outside cause itself, such as dry winter air or wild birds. If a device, a setting or a contract can keep an event from happening, that event is not Gate A: make it Gate B and write the shield there. A backup does not keep the first device from failing: write it at the next gate, whose threat it stops, such as the water getting cold."
   },
   "shield_rules": [
    "The subject of a shield must be a technical entity, an institution or a system",

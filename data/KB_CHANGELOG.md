@@ -3651,3 +3651,9 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Page: in a draft, a deterrence shield at Gate B or later is filed at the gate it is listed at. A defense shield that names a later gate, the worst case or no gate is asked about once; the agent's second answer stands. Detection and recovery shields are not changed.
 - Known limit: a deterrence shield that the agent lists one gate early but names correctly is filed at the earlier gate. None of the recorded drafts did this.
 - No knowledge-base category changed. Not yet tested on a real model.
+
+## 2026-12-28 (drafts for worries outside the KB: backups, and a worst case shown twice)
+- Added to the text on Gate A (axioms, reviewer's instructions, refusal): "A backup does not keep the first device from failing: write it at the next gate, whose threat it stops, such as the water getting cold." In a real-model run a backup heater was written at "the heater fails" (u-3).
+- Page: two worst cases that the page shortens to the same last-gate words become one, with the shields of both (u-6).
+- Test tool: whether the agent was already asked about a defense shield is forgotten between worries.
+- Not yet tested on a real model.

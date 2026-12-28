@@ -1213,3 +1213,29 @@ test("recovery measures that two worst cases share are written out once", async 
   const other = PrescriptionRules.assemble({ category: "workplace_violence", audience: "organization", starting_points: ["A4"] }).map;
   assert.doesNotMatch(App.asText(other), /The same/);
 });
+
+test("worst cases of a draft that the page shortens to the same words become one, with the shields of both", async () => {
+  const { App } = await import("../js/app.js");
+  // From a live run (u-6): the page kept only the last gate's words, so the same worst case was shown twice.
+  const recovery = (name) => ({ type: "recovery", actor: "organization", new: true, name, summary: "Insurance pays for the loss, which breaks the chain to the worst case." });
+  App.page.clearPrescription();
+  const result = App.page.showPrescription({
+    category: "unregistered", audience: "organization", subject: "Your zoo", protect: "Your visitors",
+    stop_rule: "The behavior of captive animals (cannot be controlled)", start_threat: "An animal tries to escape",
+    threats: [
+      { id: "Gate A", description: "An animal tries to escape", next_threats: ["Gate B"], is_final: false, shields: [] },
+      { id: "Gate B", description: "The animal attacks a visitor", next_threats: [], is_final: true, shields: [] },
+    ],
+    worst_cases: [
+      { description: "The animal attacks a visitor, resulting in death", shields: [recovery("Public liability insurance")] },
+      { description: "The animal attacks a visitor, resulting in permanent disability", shields: [recovery("Visitor accident insurance")] },
+      { description: "The zoo goes bankrupt", shields: [] },
+    ],
+  });
+  assert.equal(result.ok, true, result.reason);
+  const cases = App.page.prescription.worst_cases;
+  assert.equal(cases.filter((item) => /attacks a visitor/.test(item.description)).length, 1);
+  assert.equal(cases.length, 2);
+  assert.deepEqual(cases[0].shields.map((shield) => shield.name), ["Public liability insurance", "Visitor accident insurance"]);
+  App.page.clearPrescription();
+});
