@@ -2,13 +2,51 @@
 
 この文書が引き継ぎの正本です(docs/SUSTAINABILITY.md の手順4)。新しい作業の回は、ここから読み始めます。作業の終わりに、この文書を更新する PR を出します。
 
-最終更新:2026-12-26
+最終更新:2026-12-28
+
+## 0. 今の作業状況(2026-12-28 14:20 の時点)
+新しい作業の回は、ここを最初に読む。作業が進んだら、この節を書き直す。
+
+### 反映の状態
+- GitHub の main:#271 まで。
+- 公開サイト:#270 まで(12/28 13:40 に反映し、主なファイルが main と一致することを確かめた)。
+- まだ公開サイトに入っていないもの:#271(8分類の関門の分け方)と、この文書の更新。残りの関門の分け方が済んでから、まとめて反映する。
+
+### 12/27〜12/28 に済んだこと
+- #260〜#263:EDR などの盾の位置と種類を、論文の定義に合わせた。偽通販の2つの盾(カードの限度額・利用通知)を外した。
+- #264〜#268:この文書の「関門と最悪の事態の正しい理解」と、盾の一覧。#267 で KB の公理にも、最後の関門と最悪の事態の盾の置き方を入れた。
+- #269:ページの「(final threat)」を「(last gate)」に変えた。
+- #270:ランサムウェアの関門を、1つの関門に1つの脅威になるように分けた(G1→H1、G2→H2、F2→G3・H1)。
+- #271:「被害と賠償が一緒」の8分類を直した(犬、ドローン、塀の倒壊、風で飛ぶ設備、空き家、道路陥没、家族の介護、水漏れ)。
+
+### 実モデルテスト(12/28 13:33、#270 の版、16件)
+- 15件が合格。ランサムウェア5件とフィッシング2件は、処方箋の文章を読んで、直したとおりに出ていることを確かめた。
+- 不合格は u-4(観葉植物)。処方箋を描かず、返答の文章に表で書いて終わった。次のテストでもう一度確かめる。
+- KB にない不安の下書きに、盾の位置の誤りが3件あった:u-10(防鳥ネットは B に書くべきだが C)、u-6(緊急シャッターは C に書くべきだが最悪の事態)、u-9(木が縮むのを防ぐケースは B に書くべきだが C)。4-3 は1つの関門に脅威が2つある。減らす方法は、まだ案を出していない。
+
+### 残っている作業:1つの関門に2つの脅威がある関門(34件のうち26件)
+公理「1つの関門には脅威は1つだけ」に合わせて分ける。Claude が1件ずつ英文と日本語訳で案を見せ、大宮さんの承認の後に KB に入れる。一覧は Claude の一次の見立てで、案を作る時に見直す。
+- 次に案を出すもの(18件):industrial_major_accident D2(物の損害、賠償、操業停止の3つ)、data_leak_org E、it_vendor_risk D3、care_safety D2、sexual_offence D、workplace_harassment C2・D2、workplace_violence C2、school_safety D、public_transport_accident C2、workplace_injury C2、attraction_accident C2、building_equipment C2、website_compromise D、fake_remote_hire D2、embezzlement D、fraudulent_claims D、antisocial_dealings D
+- その後(8件):account_takeover D3・E4、animal_disease D1、sns_leakage D1、malware_infection D1、fake_ai_tool D2、staff_shortage D、child_support_unpaid D
+- 手本は #270 と #271。関門を分けたら、threat_chain、gates_without_shields、final_gates、max_depth、worst_case_shields の「(via Gate X)」、note、entry_routes を合わせて直し、処方箋を組み立てて並びと盾を読んで確かめる。
+- 済んだら、#271 の分類と新しく直した分類、u-4 を実モデルでテストし、公開サイトにまとめて反映する。
+
+### 別の PC で再開する手順
+作業に必要なファイルは、すべて GitHub の `orkmx30282/prescription-agent` にある。元の PC のファイルがなくても再開できる。
+1. 新しい PC に、Chrome、Claude のデスクトップアプリ、Chrome の Claude 拡張機能、Node.js(22)を入れる。
+2. Claude に、いつもと同じアカウントでサインインする。前のチャットも、そのまま開ける。
+3. 前のチャットを続けるか、新しいチャットで「GitHub の orkmx30282/prescription-agent の docs/HANDOVER.md を読んで、続きから始めてください」と書く。
+4. Claude が GitHub の書き込みの許可(add_repo)を求めたら、許可する。
+5. 公開サイトへの反映の時は、Chrome で Netlify に「Continue with Google」でサインインする。
+6. 実モデルテストの時は、Claude が zip を作り直して渡す。「2. 作業の決まり」の手順で `C:\work\pa` に展開する。フォルダがなければ、展開の時に作られる。OpenRouter のキーが手元になければ、OpenRouter のサイトで新しく作る。
+- 元の PC にしかないもの:実モデルテストの結果(`C:\work\pa\tools\out`)。なくても再開できる。
+- キー、パスワード、2段階認証の復旧コードは、この文書にもチャットにも書かない。大宮さんが PC の外で保管する。
 
 ## 1. 基本情報
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
 - サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。今の版は、公開サイトのファイルを main と比べて確かめる。手順は「7. 公開の手順」)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
-- KB:133分類、テスト事例 360件以上。台本テスト(実モデルなし)170件以上。
+- KB:133分類、テスト事例 416件。台本テスト(実モデルなし)182件(12/28 の時点)。
 
 ## 2. 作業の決まり(継続)
 - **役割(12/20 に決定):** 大宮さんは実地テスト(公開サイトでの実際の事例と、手元での実モデルテスト)と、他の AI への品質チェックの依頼を行い、その結果を Claude に渡す。Claude は結果を「すでにある/採らない/提案する」に仕分け、提案はまとめて1回で確認を取る。仕分けの記録は docs/EXTERNAL_REVIEWS.md に残す(詳しくは docs/SUSTAINABILITY.md)。
