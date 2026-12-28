@@ -436,7 +436,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Type a request… (Shift+Enter for a new line)"></textarea>
+        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here, then press Send or Enter."></textarea>
         <button id="ns-send" class="ns-send">Send</button>
         <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
       </div>
@@ -620,7 +620,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   let activeTurnStream = null;
   engine.onActionConfirm = items => reviewActions(items);
   let actionSubmissionBusy = false;
-  const idlePlaceholder = input.getAttribute("placeholder") || "Type a request…";
+  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here, then press Send or Enter.";
   function setTurnInputState(active) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
