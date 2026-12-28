@@ -3673,3 +3673,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Page: "Browse the knowledge base" has a button that draws the chosen worry's prescription from the knowledge base, with no model and no key; two buttons when the worry has a prescription for individuals and for organizations.
 - Page: the browser listed each shield at the gate before the one it protects (122 of 133 categories showed shields at Gate A). It now lists a shield at the gate whose threat it keeps from happening, as the prescription does, and also shows the last gates.
 - No knowledge-base category changed.
+
+## 2026-12-28 (business_disaster: not for equipment that breaks by itself; an example in a refusal)
+- business_disaster, note: "Not for equipment that breaks by itself (a turbine blade, a machine, a tank) with no earthquake, storm, flood or supply stop: draw that as unregistered, or use industrial_major_accident for a fire, explosion or toxic release." In a real-model run (12/28 20:07) a worry about a broken turbine blade (4-3) got the prescription for earthquakes, floods and supply stops.
+- Page: a draft refused because a worst case joins two outcomes with "or" now gets one of them as an example. In the same run the agent sent "attacks or injures" three times, and no prescription was drawn (u-6).
+- Not yet tested on a real model.

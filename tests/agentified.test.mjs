@@ -1141,6 +1141,7 @@ test("every registered worry can be drawn from the knowledge-base browser, with 
   page.clearPrescription();
 });
 
+<<<<<<< HEAD
 test("the page finds the closest worries in the visitor's own words, with no request", async () => {
   const { App } = await import("../js/app.js");
   const page = App.page;
@@ -1184,6 +1185,16 @@ test("the right worry is among the first five for at least 95% of the English te
     .filter((item) => !/[ぁ-ん一-龥]/.test(item.input) && [].concat(item.expect).some((id) => PrescriptionRules.categoryIds().includes(id)));
   const hits = cases.filter((item) => search.find(item.input).ids.some((id) => [].concat(item.expect).includes(id)));
   assert.ok(hits.length / cases.length >= 0.95, `${hits.length} of ${cases.length}`);
+=======
+test("a refusal of two outcomes joined by \"or\" shows one of them as an example", async () => {
+  const one = (text) => PrescriptionRules.oneOutcome(text);
+  assert.equal(one("The animal attacks or injures a person, leading to legal liability and business bankruptcy"), "The animal injures a person, leading to legal liability and business bankruptcy");
+  assert.equal(one("The fish suffer from cold stress or temperature shock"), "The fish suffer from cold stress");
+  assert.equal(one("Property damage or injury"), "");
+  const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  map.worst_cases[0].description = "The animal attacks or injures a person";
+  assert.ok(PrescriptionRules.check(map).problems.some((line) => line.includes('Write one, for example: "The animal injures a person".')));
+>>>>>>> origin/main
 });
 
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
