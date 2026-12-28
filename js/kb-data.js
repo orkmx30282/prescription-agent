@@ -6913,18 +6913,21 @@ export const KB = {
     "A1: a parent or partner needs more care as they age, after an illness or with dementia → B (the family carer cannot keep up the care alone: starting threat)",
     "A2: a relative with dementia leaves home alone and wanders → B2 (the relative goes missing: starting threat)"
    ],
-   "note": "Multi type. [Subject] An individual or family who cares for a relative. The relative's illness and treatment are medical and are not covered; this covers the arrangements around care. For falls and bath accidents, see home_accident; for a relative who forgets and spends or withdraws too much money, use financial_elderly. STOP Rule: ageing, illness and dementia in a family member (cannot be controlled). A1 → B (the family carer cannot keep up the care alone: starting threat) → C (the carer's health, work or money gives out) → D (the carer must leave work or the family's finances collapse). A2 (wandering) → B2 (the relative goes missing: starting threat) → C2 (the relative is hurt or dies, or causes an accident that harms others or their property, and the family is asked to pay: final threat). Draw A2 when the worry is about wandering or getting lost; draw A1 when it is about the burden of care; draw both when it is about both. The worst cases are D and C2; state '(via Gate D)' or '(via Gate C2)'. Watching the relative all the time, locking them in, trying harder and asking relatives for help now and then depend on people and are not shields; public care services, sensors and insurance are.",
+   "note": "Multi type. [Subject] An individual or family who cares for a relative. The relative's illness and treatment are medical and are not covered; this covers the arrangements around care. For falls and bath accidents, see home_accident; for a relative who forgets and spends or withdraws too much money, use financial_elderly. STOP Rule: ageing, illness and dementia in a family member (cannot be controlled). A1 → B (the family carer cannot keep up the care alone: starting threat) → C (the carer's health, work or money gives out) → D (the carer must leave work or the family's finances collapse). A2 (wandering) → B2 (the relative goes missing: starting threat) → C2 (the relative is hurt or dies: final threat) and C3 (the relative causes an accident that harms others) → D2 (the family must pay compensation: final threat). Draw A2 when the worry is about wandering or getting lost; draw A1 when it is about the burden of care; draw both when it is about both. The worst cases are D, C2 and D2; state '(via Gate D)', '(via Gate C2)' or '(via Gate D2)'. Watching the relative all the time, locking them in, trying harder and asking relatives for help now and then depend on people and are not shields; public care services, sensors and insurance are.",
    "structure": {
     "stop_rule": "Ageing, illness and dementia in a family member (cannot be controlled)",
     "start_threat": "The family carer cannot keep up the care alone, or a relative with dementia goes missing",
-    "threat_chain": "A1 → B (starting threat) → C → D / A2 → B2 (starting threat) → C2",
+    "threat_chain": "A1 → B (starting threat) → C → D / A2 → B2 (starting threat) → C2 / C3; C3 → D2",
     "gates_without_shields": {
-     "C2": "the relative is hurt or dies, or causes an accident that harms others or their property, and the family is asked to pay",
-     "D": "the carer must leave work or the family's finances collapse"
+     "C2": "the relative is hurt or dies",
+     "D": "the carer must leave work or the family's finances collapse",
+     "C3": "the relative causes an accident that harms others",
+     "D2": "the family must pay compensation"
     },
     "final_gates": [
      "C2",
-     "D"
+     "D",
+     "D2"
     ],
     "stop_rule_by_entry": {
      "A1": "Ageing, illness and dementia in a family member",
@@ -6944,12 +6947,12 @@ export const KB = {
     ],
     "Gate C: the carer's health, work or money gives out": [],
     "Gate B2: the relative goes missing (starting threat)": [
-     "[Detection][Individual] GPS trackers in shoes or a pendant, and local registration for people who may wander (Japan: SOS networks and QR code stickers): The relative can be found more quickly, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] GPS trackers in shoes or a pendant, and local registration for people who may wander (Japan: SOS networks and QR code stickers): The relative can be found more quickly, which breaks the chain to Gates C2 and C3. The final decision and action rest with whoever receives the alert."
     ]
    },
    "worst_case_shields": [
     "(via Gate D) [Recovery][Individual] Private long-term care insurance and carer benefits (UK: Carer's Allowance, or Carer Support Payment in Scotland; Australia: Carer Payment; Japan: private nursing care insurance): Income lost to caring and the cost of care are partly paid.",
-    "(via Gate C2) [Recovery][Individual] Personal liability insurance that covers a relative with dementia (Japan: city schemes that pay the premium, such as Kobe's, up to 200 million yen): Damage the relative causes to others is paid within the policy."
+    "(via Gate D2) [Recovery][Individual] Personal liability insurance that covers a relative with dementia (Japan: city schemes that pay the premium, such as Kobe's, up to 200 million yen): Damage the relative causes to others is paid within the policy."
    ],
    "last_checked": "2026-12-16 23:00"
   },
@@ -7721,7 +7724,7 @@ export const KB = {
     "A2: cold weather chills pipes in an unheated or exposed place → B2 (pipes in an unheated or exposed place freeze and burst in cold weather) → C",
     "A3: water leaks in from the flat or unit above, or from the building's shared pipes → D1"
    ],
-   "note": "Multi type. [Subject] An individual (a house, flat or rented home) or an organization (offices, shops, server and plant rooms); keep their shields apart. Leaks from plumbing and appliances inside the building. For floods and heavy rain from outside, use storm_flood; for the water supply stopping, use home_lifeline_outage. STOP Rules: pipes, hoses, fittings and water heaters wear out and fail, and cold weather chills pipes (cannot be controlled). A1 (a hose, pipe or fitting bursts or leaks) and A2 → B2 (pipes freeze and burst) converge on C (water escapes and keeps flowing: starting threat). C → D1 (floors, walls, belongings or equipment are soaked, and mould grows) → E1 (repair costs and losing the use of the home or premises); C → D2 (the water reaches the flat below or a neighbour, and the person or organization is held liable) → E2 (compensation claims). A3 (water from the unit above or shared pipes) goes straight to D1; Gate A3 stays empty, since the person cannot fix someone else's pipes, and its harm is met by insurance. Gates D1 and D2 stay empty, and their chains are broken at Gate C. The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Turning off the washing machine taps after each wash, letting taps drip in a frost and checking under sinks depend on people each time and are not shields; automatic shut-off valves, heating cable with a thermostat, leak detection that closes the main valve and drain trays are. The reply may add that in a Japanese condominium the cause decides whose insurance pays (pipes inside the unit or the building's shared pipes), so the management company should be told at once. Every A gate is outside anyone's control. A2 (cold weather chills pipes in an unheated or exposed place) → B2.",
+   "note": "Multi type. [Subject] An individual (a house, flat or rented home) or an organization (offices, shops, server and plant rooms); keep their shields apart. Leaks from plumbing and appliances inside the building. For floods and heavy rain from outside, use storm_flood; for the water supply stopping, use home_lifeline_outage. STOP Rules: pipes, hoses, fittings and water heaters wear out and fail, and cold weather chills pipes (cannot be controlled). A1 (a hose, pipe or fitting bursts or leaks) and A2 → B2 (pipes freeze and burst) converge on C (water escapes and keeps flowing: starting threat). C → D1 (floors, walls, belongings or equipment are soaked, and mould grows) → E1 (repair costs and losing the use of the home or premises); C → D2 (the water reaches the flat below or a neighbour) → E2 (compensation claims). A3 (water from the unit above or shared pipes) goes straight to D1; Gate A3 stays empty, since the person cannot fix someone else's pipes, and its harm is met by insurance. Gates D1 and D2 stay empty, and their chains are broken at Gate C. The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Turning off the washing machine taps after each wash, letting taps drip in a frost and checking under sinks depend on people each time and are not shields; automatic shut-off valves, heating cable with a thermostat, leak detection that closes the main valve and drain trays are. The reply may add that in a Japanese condominium the cause decides whose insurance pays (pipes inside the unit or the building's shared pipes), so the management company should be told at once. Every A gate is outside anyone's control. A2 (cold weather chills pipes in an unheated or exposed place) → B2.",
    "structure": {
     "stop_rule": "Pipes, hoses, fittings and water heaters wear out and fail, and cold weather chills pipes (cannot be controlled)",
     "start_threat": "Water escapes inside the home or building and keeps flowing",
@@ -7773,7 +7776,7 @@ export const KB = {
      "[Detection][Individual] Water leak sensors with a phone alert, fitted where water from above comes in first (below the pipe shaft, bathroom or kitchen of the flat above): Water is noticed as soon as it arrives, even when no one is home, so the flat above or the building manager can be called to close the supply before more water comes in, which breaks the chain to Gate D1. Limit: it does not stop the leak itself. The final decision and action rest with whoever receives the alert."
     ],
     "Gate D1: floors, walls, ceilings, belongings or equipment are soaked, and mould grows": [],
-    "Gate D2: the water reaches the flat below or a neighbour, and the person or organization is held liable": []
+    "Gate D2: the water reaches the flat below or a neighbour": []
    },
    "worst_case_shields": [
     "(via Gate E1) [Recovery][Individual] Home or contents insurance that covers sudden leaks (Japan: fire insurance with water damage cover, 水濡れ; US and UK: homeowners or buildings and contents policies cover sudden escape of water, not long, slow leaks or floods from outside): repair and replacement costs are paid within the policy.",
@@ -8547,27 +8550,28 @@ export const KB = {
    ],
    "definition": "A house nobody lives in, such as an inherited or second home, is set on fire, broken into, damaged or occupied by squatters, or parts of it fall and hurt someone.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "individual",
    "entry_routes": [
     "A1: an arsonist picks out the empty house → B (someone gets onto the empty property unseen: starting threat)",
     "A2: thieves, vandals or squatters pick out the empty house → B",
-    "A3: storms, rain and age wear out the roof, walls and fences of the empty house → C3 (parts of the house fall onto the street or a neighbour's land) → D3 (a passer-by or neighbour is hurt or killed, and the owner must pay)"
+    "A3: storms, rain and age wear out the roof, walls and fences of the empty house → C3 (parts of the house fall onto the street or a neighbour's land) → D3 (a passer-by or neighbour is hurt or killed) → E3 (the owner must pay compensation)"
    ],
-   "note": "Multi type. [Subject] An individual or family who owns a house that nobody lives in (an inherited home, a second home, a home waiting to be sold). For a home that is empty only while the family is away, use home_invasion; for leaks and burst pipes, use home_water_leak; for a fire caused by wiring or appliances, use home_fire. STOP Rule: arsonists, thieves, vandals and squatters who pick out houses that nobody lives in, and the storms, rain and age that wear out every building (cannot be controlled). Never use 'leaving the house empty' as the STOP Rule. A1 (an arsonist) and A2 (thieves, vandals or squatters) converge on B (someone gets onto the empty property unseen: starting threat) → C1 (a fire is set at the house) → D1 (the house burns down, and the fire may spread to neighbouring homes: final threat); B → C2 (they get into the house) → D2 (belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot: final threat). A3 (storms, rain and age wear out the roof, walls and fences of the empty house) → C3 (parts of the house fall onto the street or a neighbour's land) → D3 (a passer-by or neighbour is hurt or killed, and the owner must pay: final threat). The worst cases are D1, D2 and D3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate D3)'. Keeping the garden tidy, clearing post and asking neighbours to keep an eye on the house depend on people and are not shields. Draw A1, A2 and A3 unless the worry names only some of them.",
+   "note": "Multi type. [Subject] An individual or family who owns a house that nobody lives in (an inherited home, a second home, a home waiting to be sold). For a home that is empty only while the family is away, use home_invasion; for leaks and burst pipes, use home_water_leak; for a fire caused by wiring or appliances, use home_fire. STOP Rule: arsonists, thieves, vandals and squatters who pick out houses that nobody lives in, and the storms, rain and age that wear out every building (cannot be controlled). Never use 'leaving the house empty' as the STOP Rule. A1 (an arsonist) and A2 (thieves, vandals or squatters) converge on B (someone gets onto the empty property unseen: starting threat) → C1 (a fire is set at the house) → D1 (the house burns down, and the fire may spread to neighbouring homes: final threat); B → C2 (they get into the house) → D2 (belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot: final threat). A3 (storms, rain and age wear out the roof, walls and fences of the empty house) → C3 (parts of the house fall onto the street or a neighbour's land) → D3 (a passer-by or neighbour is hurt or killed) → E3 (the owner must pay compensation: final threat). The worst cases are D1, D2 and E3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate E3)'. Keeping the garden tidy, clearing post and asking neighbours to keep an eye on the house depend on people and are not shields. Draw A1, A2 and A3 unless the worry names only some of them.",
    "structure": {
     "stop_rule": "Arsonists, thieves, vandals and squatters who pick out houses that nobody lives in, and the storms, rain and age that wear out every building (cannot be controlled)",
     "start_threat": "Someone gets onto the empty property unseen",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C3 → D3",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C3 → D3 → E3",
     "gates_without_shields": {
      "D1": "the house burns down, and the fire may spread to neighbouring homes",
      "D2": "belongings are taken, the house is damaged or occupied, and repairs or removing squatters cost a lot",
-     "D3": "a passer-by or neighbour is hurt or killed, and the owner must pay"
+     "D3": "a passer-by or neighbour is hurt or killed",
+     "E3": "the owner must pay compensation"
     },
     "final_gates": [
      "D1",
      "D2",
-     "D3"
+     "E3"
     ],
     "stop_rule_by_entry": {
      "A1": "Arsonists who pick out houses that nobody lives in",
@@ -8606,7 +8610,7 @@ export const KB = {
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Unoccupied property insurance (fire cover; standard home insurance often limits or ends cover once a home has been empty for 30 to 60 days): fire damage to the empty house is paid for within the policy.",
     "(via Gate D2) [Recovery][Individual] Unoccupied property insurance (theft, vandalism and malicious damage cover): theft and damage at the empty house are paid for within the policy.",
-    "(via Gate D3) [Recovery][Individual] Liability insurance for an empty house (Japan: included in Japan Post's empty-house watch service, up to ¥100 million per accident): Compensation for a person who is hurt, or for damaged property, is paid within the policy."
+    "(via Gate E3) [Recovery][Individual] Liability insurance for an empty house (Japan: included in Japan Post's empty-house watch service, up to ¥100 million per accident): Compensation for a person who is hurt, or for damaged property, is paid within the policy."
    ],
    "last_checked": "2026-12-20 10:00"
   },
@@ -8941,22 +8945,23 @@ export const KB = {
    ],
    "definition": "The person's own dog bites someone or knocks them down, and that person is hurt and claims compensation.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "individual",
    "entry_routes": [
     "A1: on a walk, something startles or excites the dog, and it pulls or backs away hard → B (the dog is loose or within reach of someone, and nothing holds it back: starting threat)",
     "A2: the dog gets out of the house or the garden, or runs up to someone at the gate → B"
    ],
-   "note": "Multi type. [Subject] An individual or family that keeps a dog. For the person's own pet running away or being stolen, use lost_pet; for a bear, use bear_damage. The treatment of the wound is medical and is not covered. STOP Rule: a dog's instinct to chase, guard or defend itself (cannot be controlled). Never use 'a careless owner' or 'a bad breed' as the STOP Rule. A1 (on a walk, something startles or excites the dog, and it pulls or backs away hard) and A2 (the dog gets out of the house or the garden, or runs up to someone at the gate) converge on B (the dog is loose or within reach of someone, and nothing holds it back: starting threat) → C (the dog bites the person or knocks them down) → D (the person is badly hurt, and the owner must pay: final threat). The worst case is D; state '(via Gate D)'. Training, putting the dog in another room when visitors come, holding the lead firmly and putting on a muzzle for each walk depend on people and are not shields; a harness the dog cannot back out of and a fence with gates that close by themselves are. Draw A1 for a walk, A2 for a dog that gets out or for someone at the gate or the door; A1 and A2 if the worry names no cause.",
+   "note": "Multi type. [Subject] An individual or family that keeps a dog. For the person's own pet running away or being stolen, use lost_pet; for a bear, use bear_damage. The treatment of the wound is medical and is not covered. STOP Rule: a dog's instinct to chase, guard or defend itself (cannot be controlled). Never use 'a careless owner' or 'a bad breed' as the STOP Rule. A1 (on a walk, something startles or excites the dog, and it pulls or backs away hard) and A2 (the dog gets out of the house or the garden, or runs up to someone at the gate) converge on B (the dog is loose or within reach of someone, and nothing holds it back: starting threat) → C (the dog bites the person or knocks them down) → D (the person is badly hurt) → E (the owner must pay compensation: final threat). The worst case is E; state '(via Gate E)'. Training, putting the dog in another room when visitors come, holding the lead firmly and putting on a muzzle for each walk depend on people and are not shields; a harness the dog cannot back out of and a fence with gates that close by themselves are. Draw A1 for a walk, A2 for a dog that gets out or for someone at the gate or the door; A1 and A2 if the worry names no cause.",
    "structure": {
     "stop_rule": "A dog's instinct to chase, guard or defend itself (cannot be controlled)",
     "start_threat": "The dog is loose or within reach of someone, and nothing holds it back",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E",
     "gates_without_shields": {
-     "D": "the person is badly hurt, and the owner must pay"
+     "D": "the person is badly hurt",
+     "E": "the owner must pay compensation"
     },
     "final_gates": [
-     "D"
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "A dog's instinct to chase, or to flee or bite when startled",
@@ -8979,7 +8984,7 @@ export const KB = {
     "Gate C: the dog bites the person or knocks them down": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Individual] Liability insurance that covers injury by the person's own dog (US: the liability part of a homeowner's or renter's policy, though some insurers leave out certain breeds or dogs that have bitten before; Japan: a pet liability rider such as Anicom's, up to 10 million yen per accident): Compensation owed to the injured person is paid within the policy."
+    "(via Gate E) [Recovery][Individual] Liability insurance that covers injury by the person's own dog (US: the liability part of a homeowner's or renter's policy, though some insurers leave out certain breeds or dogs that have bitten before; Japan: a pet liability rider such as Anicom's, up to 10 million yen per accident): Compensation owed to the injured person is paid within the policy."
    ],
    "last_checked": "2026-12-26 14:40"
   },
@@ -9050,22 +9055,23 @@ export const KB = {
    ],
    "definition": "A drone that the person or the organization flies goes out of control or hits something, falls, and hurts someone below.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "both",
    "entry_routes": [
     "A1: a gust, radio interference or a part that fails makes the drone hard to control → B (the drone can no longer stay in the air: starting threat)",
     "A2: the drone comes too close to a bridge, a wire, a roof or a tree → B"
    ],
-   "note": "Multi type. [Subject] An organization that uses drones for work, or an individual who flies one. For GPS jamming or a solar storm that hits many vehicles and drones, use gnss_space_disruption. STOP Rule: sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled). Never use 'a poor pilot' as the STOP Rule. A1 (a gust, radio interference or a part that fails makes the drone hard to control) and A2 (the drone comes too close to a bridge, a wire, a roof or a tree) converge on B (the drone can no longer stay in the air: starting threat) → C (the drone falls fast onto a person below) → D (the person is badly hurt, and the operator must pay: final threat). The worst case is D; state '(via Gate D)'. Gate A1 stays empty: a parachute works after control is lost, so it is written at B. Pilot training, checks before the flight, a person who watches the area and cones on the ground depend on people and are not shields. Reporting to the aviation authority is a duty, not a shield. Draw A1 whenever the fear is that the drone falls or goes out of control, and add A2 for work close to a structure, such as inspecting a bridge or a roof; both if the worry names no cause.",
+   "note": "Multi type. [Subject] An organization that uses drones for work, or an individual who flies one. For GPS jamming or a solar storm that hits many vehicles and drones, use gnss_space_disruption. STOP Rule: sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled). Never use 'a poor pilot' as the STOP Rule. A1 (a gust, radio interference or a part that fails makes the drone hard to control) and A2 (the drone comes too close to a bridge, a wire, a roof or a tree) converge on B (the drone can no longer stay in the air: starting threat) → C (the drone falls fast onto a person below) → D (the person is badly hurt) → E (the operator must pay compensation: final threat). The worst case is E; state '(via Gate E)'. Gate A1 stays empty: a parachute works after control is lost, so it is written at B. Pilot training, checks before the flight, a person who watches the area and cones on the ground depend on people and are not shields. Reporting to the aviation authority is a duty, not a shield. Draw A1 whenever the fear is that the drone falls or goes out of control, and add A2 for work close to a structure, such as inspecting a bridge or a roof; both if the worry names no cause.",
    "structure": {
     "stop_rule": "Sudden wind, radio interference and parts that can fail, and structures close to the flight path (cannot be controlled)",
     "start_threat": "The drone can no longer stay in the air",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E",
     "gates_without_shields": {
-     "D": "the person is badly hurt, and the operator must pay"
+     "D": "the person is badly hurt",
+     "E": "the operator must pay compensation"
     },
     "final_gates": [
-     "D"
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "Sudden wind, radio interference and parts that can fail",
@@ -9088,8 +9094,8 @@ export const KB = {
     "Gate C: the drone falls fast onto a person below": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Organization] Drone liability insurance for business use (Japan: e.g. the policy underwritten by Tokio Marine & Nichido, for companies and sole traders): Compensation for injury and damage to others is paid within the policy.",
-    "(via Gate D) [Recovery][Individual] Liability insurance that names drone flying: Compensation for injury and damage to others is paid within the policy."
+    "(via Gate E) [Recovery][Organization] Drone liability insurance for business use (Japan: e.g. the policy underwritten by Tokio Marine & Nichido, for companies and sole traders): Compensation for injury and damage to others is paid within the policy.",
+    "(via Gate E) [Recovery][Individual] Liability insurance that names drone flying: Compensation for injury and damage to others is paid within the policy."
    ],
    "last_checked": "2026-12-26 14:40"
   },
@@ -9481,22 +9487,23 @@ export const KB = {
    ],
    "definition": "An old block, brick or stone wall beside a street falls on someone, and that person is killed or badly hurt and the owner must pay.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "both",
    "entry_routes": [
     "A1: an earthquake shakes an old block, brick or stone wall → B (the wall falls toward the street: starting threat)",
     "A2: rain, rust and years of age weaken the wall and the ground under it → B"
    ],
-   "note": "Multi type. [Subject] The owner of a wall: an individual, or an organization such as a shop, a school or an apartment owner; keep their shields apart. For a house that nobody lives in, use vacant_house; for a slope, use landslide; for a building that collapses, use earthquake_collapse. STOP Rule: earthquakes, rain and the aging of every wall (cannot be controlled). Never use 'an owner who did not check' as the STOP Rule. A1 (an earthquake shakes an old block, brick or stone wall) and A2 (rain, rust and years of age weaken the wall and the ground under it) converge on B (the wall falls toward the street: starting threat) → C (the wall hits someone who is walking past) → D (that person is killed or badly hurt, and the owner must pay: final threat). The worst case is D; state '(via Gate D)'. A warning sign and looking at the wall now and then depend on people and are not shields; the reply says to put up a sign at once all the same while the wall still stands, and to ask the insurer whether the policy covers harm caused by an earthquake. Draw A1 for an earthquake, A2 for rain, cracks or a lean; both if the worry names both or no cause.",
+   "note": "Multi type. [Subject] The owner of a wall: an individual, or an organization such as a shop, a school or an apartment owner; keep their shields apart. For a house that nobody lives in, use vacant_house; for a slope, use landslide; for a building that collapses, use earthquake_collapse. STOP Rule: earthquakes, rain and the aging of every wall (cannot be controlled). Never use 'an owner who did not check' as the STOP Rule. A1 (an earthquake shakes an old block, brick or stone wall) and A2 (rain, rust and years of age weaken the wall and the ground under it) converge on B (the wall falls toward the street: starting threat) → C (the wall hits someone who is walking past) → D (that person is killed or badly hurt) → E (the owner must pay compensation: final threat). The worst case is E; state '(via Gate E)'. A warning sign and looking at the wall now and then depend on people and are not shields; the reply says to put up a sign at once all the same while the wall still stands, and to ask the insurer whether the policy covers harm caused by an earthquake. Draw A1 for an earthquake, A2 for rain, cracks or a lean; both if the worry names both or no cause.",
    "structure": {
     "stop_rule": "Earthquakes, rain and the aging of every wall (cannot be controlled)",
     "start_threat": "The wall falls toward the street",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D → E",
     "gates_without_shields": {
-     "D": "that person is killed or badly hurt, and the owner must pay"
+     "D": "that person is killed or badly hurt",
+     "E": "the owner must pay compensation"
     },
     "final_gates": [
-     "D"
+     "E"
     ],
     "stop_rule_by_entry": {
      "A1": "Earthquakes that shake the ground",
@@ -9519,8 +9526,8 @@ export const KB = {
     "Gate C: the wall hits someone who is walking past": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Individual] Personal liability insurance for the home: Compensation owed to the injured person is paid within the policy. Limit: in Japan these policies generally do not pay when an earthquake brought the wall down, so ask your insurer.",
-    "(via Gate D) [Recovery][Organization] Facility liability insurance: Compensation owed to the injured person is paid within the policy. Limit: in Japan these policies generally do not pay when an earthquake brought the wall down, so ask your insurer."
+    "(via Gate E) [Recovery][Individual] Personal liability insurance for the home: Compensation owed to the injured person is paid within the policy. Limit: in Japan these policies generally do not pay when an earthquake brought the wall down, so ask your insurer.",
+    "(via Gate E) [Recovery][Organization] Facility liability insurance: Compensation owed to the injured person is paid within the policy. Limit: in Japan these policies generally do not pay when an earthquake brought the wall down, so ask your insurer."
    ],
    "last_checked": "2026-12-26 15:30"
   },
@@ -9632,23 +9639,26 @@ export const KB = {
    ],
    "definition": "A gust lifts or knocks over a tent, a sign or another temporary structure at an event or a shop, and it hits someone.",
    "stop_rule_type": "single",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
-    "A: a sudden gust hits a tent, a sign or another temporary structure → B (the structure lifts, slides or falls: starting threat) → C (it hits a visitor or a passer-by) → D (that person is killed or badly hurt, and the organization must pay)"
+    "A: a sudden gust hits a tent, a sign or another temporary structure → B (the structure lifts, slides or falls: starting threat) → C (it hits a visitor or a passer-by) → D (that person is killed or badly hurt) → E (the organization must pay compensation)"
    ],
-   "note": "Single type. [Subject] An organization that sets up or uses tents, signs, stalls or stages. For a crowd that is pressed together, use crowd_crush; for scaffolds and staff who fall, use workplace_injury; for a home in a storm, use storm_wind. STOP Rule: sudden gusts (cannot be controlled). Never use 'staff who did not fix it well' as the STOP Rule. A (a sudden gust hits a tent, a sign or another temporary structure) → B (the structure lifts, slides or falls: starting threat) → C (it hits a visitor or a passer-by) → D (that person is killed or badly hurt, and the organization must pay: final threat). The worst case is D; state '(via Gate D)'. Watching the sky and holding the tent by hand depend on people and are not shields; weights, anchors and a wind alarm are. The reply says that weights do not make a tent safe in a strong wind: it must be taken down.",
+   "note": "Single type. [Subject] An organization that sets up or uses tents, signs, stalls or stages. For a crowd that is pressed together, use crowd_crush; for scaffolds and staff who fall, use workplace_injury; for a home in a storm, use storm_wind. STOP Rule: sudden gusts (cannot be controlled). Never use 'staff who did not fix it well' as the STOP Rule. A (a sudden gust hits a tent, a sign or another temporary structure) → B (the structure lifts, slides or falls: starting threat) → C (it hits a visitor or a passer-by) → D (that person is killed or badly hurt) → E (the organization must pay compensation: final threat). The worst case is E; state '(via Gate E)'. Watching the sky and holding the tent by hand depend on people and are not shields; weights, anchors and a wind alarm are. The reply says that weights do not make a tent safe in a strong wind: it must be taken down.",
    "structure": {
     "stop_rule": "Sudden gusts (cannot be controlled)",
     "start_threat": "The structure lifts, slides or falls",
-    "threat_chain": "A → B (starting threat) → C → D",
+    "threat_chain": "A → B (starting threat) → C → D → E",
     "gates_without_shields": {
      "D": {
-      "organization": "that person is killed or badly hurt, and the organization must pay"
+      "organization": "that person is killed or badly hurt"
+     },
+     "E": {
+      "organization": "the organization must pay compensation"
      }
     },
     "final_gates": [
-     "D"
+     "E"
     ],
     "if_happening_now": "When the wind grows strong, move visitors away from tents and signs first, then take off the side walls, lower the tent or take it down. Do not try to hold it by hand. If someone is hurt, call an ambulance (US 911, UK 999, Australia 000, Japan 119). Tell your insurer before you agree to pay anything."
    },
@@ -9661,7 +9671,7 @@ export const KB = {
     "Gate C: it hits a visitor or a passer-by": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Organization] Contractor's liability insurance, with product liability insurance for accidents after the handover (Japan: e.g. Tokio Marine & Nichido): Compensation and legal costs are paid within the policies."
+    "(via Gate E) [Recovery][Organization] Contractor's liability insurance, with product liability insurance for accidents after the handover (Japan: e.g. Tokio Marine & Nichido): Compensation and legal costs are paid within the policies."
    ],
    "last_checked": "2026-12-26 15:30"
   },
@@ -9940,23 +9950,29 @@ export const KB = {
    ],
    "definition": "An old sewer or water pipe breaks under a road, the road caves in, a vehicle falls into the hole, and the town or road owner is held liable.",
    "stop_rule_type": "single",
-   "max_depth": "D",
+   "max_depth": "F",
    "subject_type": "organization",
    "entry_routes": [
-    "A: old sewer pipes under the road corrode and crack → B (soil washes into the pipe and a hollow grows under the road: starting threat) → C (the road caves in) → D (a vehicle falls in, people are killed, and the town is held liable)"
+    "A: old sewer pipes under the road corrode and crack → B (soil washes into the pipe and a hollow grows under the road: starting threat) → C (the road caves in) → D (a vehicle falls into the hole) → E (people are killed) → F (the town is held liable)"
    ],
-   "note": "Single type. [Subject] An organization that looks after roads, sewers or water pipes, such as a city, a town or a water company. For a slope that gives way, use landslide; for a pipe that leaks inside a building, use home_water_leak. STOP Rule: the aging of buried pipes, and ground water that moves the soil (cannot be controlled). Never use 'a poor inspection' as the STOP Rule. A (old sewer pipes under the road corrode and crack) → B (soil washes into the pipe and a hollow grows under the road: starting threat) → C (the road caves in) → D (a vehicle falls in, people are killed, and the town is held liable: final threat). The worst case is D; state '(via Gate D)'. Patrols that look for dents in the road depend on people and are not shields.",
+   "note": "Single type. [Subject] An organization that looks after roads, sewers or water pipes, such as a city, a town or a water company. For a slope that gives way, use landslide; for a pipe that leaks inside a building, use home_water_leak. STOP Rule: the aging of buried pipes, and ground water that moves the soil (cannot be controlled). Never use 'a poor inspection' as the STOP Rule. A (old sewer pipes under the road corrode and crack) → B (soil washes into the pipe and a hollow grows under the road: starting threat) → C (the road caves in) → D (a vehicle falls into the hole) → E (people are killed) → F (the town is held liable: final threat). The worst case is F; state '(via Gate F)'. Patrols that look for dents in the road depend on people and are not shields.",
    "structure": {
     "stop_rule": "The aging of buried pipes, and ground water that moves the soil (cannot be controlled)",
     "start_threat": "Soil washes into the pipe and a hollow grows under the road",
-    "threat_chain": "A → B (starting threat) → C → D",
+    "threat_chain": "A → B (starting threat) → C → D → E → F",
     "gates_without_shields": {
      "D": {
-      "organization": "a vehicle falls in, people are killed, and the town is held liable"
+      "organization": "a vehicle falls into the hole"
+     },
+     "E": {
+      "organization": "people are killed"
+     },
+     "F": {
+      "organization": "the town is held liable"
      }
     },
     "final_gates": [
-     "D"
+     "F"
     ],
     "if_happening_now": "Close the road well beyond the hole at once: the edge can fall in later. Call the emergency number if a vehicle or a person is in the hole (US 911, UK 999, Australia 000, Japan 119, police in Japan 110), and let no one climb down. Tell the gas, water, power and phone companies, whose pipes and cables may be in the hole. If a sewer is broken, ask the homes upstream to use less water. If you only see a dent or a crack, close that lane and check under it before you open it again."
    },
@@ -9970,7 +9986,7 @@ export const KB = {
     "Gate C: the road caves in": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Organization] Liability insurance for towns and villages (Japan: the general liability scheme of the National Association of Towns and Villages): Compensation that the town owes for a defect in a road or a sewer is paid within the policy."
+    "(via Gate F) [Recovery][Organization] Liability insurance for towns and villages (Japan: the general liability scheme of the National Association of Towns and Villages): Compensation that the town owes for a defect in a road or a sewer is paid within the policy."
    ],
    "last_checked": "2026-12-26 18:00"
   },

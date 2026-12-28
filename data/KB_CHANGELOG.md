@@ -3577,3 +3577,11 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - ransomware: the standby way of working moved from the worst case to G2 as Defense, because it keeps the work going.
 - Removed: "Data minimization" (ransomware E1, phishing D22) and "Automatic deletion of data past its retention period, and tokenization" (phishing G231). They reduce the amount of data stolen, but the threat still happens, so they are not shields.
 - Not yet tested on a real model.
+
+## 2026-12-28 (one threat per gate: harm to a person, then the duty to pay)
+- dog_bite, drone_accident, wall_collapse, wind_blown_structure: the last gate held both the injury and the compensation. It is split into D (the person is hurt) → E (the owner, operator or organization must pay compensation). vacant_house: D3 → E3 in the same way.
+- road_collapse: D (a vehicle falls into the hole) → E (people are killed) → F (the town is held liable).
+- family_care: C2 (the relative is hurt or dies) and C3 (the relative causes an accident that harms others) → D2 (the family must pay compensation). The GPS tracker shield names both C2 and C3.
+- home_water_leak: "the person or organization is held liable" is removed from D2, because E2 (compensation claims) already says it.
+- The liability insurance shields did not change; they are written at the worst case after the new last gates. No shield in the knowledge base fits the new gates, so they show none.
+- Not yet tested on a real model.
