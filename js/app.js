@@ -338,7 +338,7 @@ export class App {
     box.append(row);
     if (explain) {
       const note = document.createElement("p");
-      note.textContent = "No AI service or key is needed: the page builds it from the knowledge base.";
+      note.textContent = "Free, with no sign-up.";
       box.append(note);
     }
     return box;
@@ -361,13 +361,24 @@ export class App {
    * What the page says when a search has no list of worries to offer, or needs a word first.
    */
   static FIND_NOTES = {
-    crisis: "This site cannot help with this, but people can, and you deserve their support. If you are in danger now, call 911 (US), 999 (UK) or 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland), or call Lifeline on 13 11 14 (Australia).",
+    crisis: "This page cannot help with this, but people can, and you deserve their support. If you are in danger now, call 911 (US), 999 (UK) or 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland), or call Lifeline on 13 11 14 (Australia).",
     empty: "Write a few words first, for example: scam call from my bank.",
-    language: "This search reads English only. Write your worry in English, or connect the AI assistant below: it reads any language.",
+    language: "Please write your worry in English here. The assistant below reads any language.",
     medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
-    none: "Nothing in the knowledge base is close to these words. Try other words, or connect the AI assistant below: it can draft a prescription for a worry that is not registered.",
+    none: "We have no prescription close to these words. Try other words, or have one written for you below.",
     found: "Choose the one closest to your worry to get its prescription.",
   };
+
+  /**
+   * Empty the worry box and its list, ready for another worry. The prescription stays.
+   */
+  clearFind() {
+    this.findText.value = "";
+    this.findStatus.textContent = "";
+    this.findList.replaceChildren();
+    this.findMore.hidden = true;
+    this.findText.focus?.();
+  }
 
   /**
    * Show the registered worries closest to the visitor's words, each with its draw buttons.
@@ -1173,6 +1184,7 @@ export class App {
       event.preventDefault();
       this.findWorry(this.findText.value);
     });
+    document.getElementById("find-clear")?.addEventListener("click", () => this.clearFind());
     this.clearButton.addEventListener("click", () => this.clearPrescription());
     this.copyButton?.addEventListener("click", () => this.copyPrescription());
     this.copyTextButton?.addEventListener("click", () => this.copyPrescription(true));

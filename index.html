@@ -20,21 +20,29 @@
 <main>
     <section class="panel" aria-labelledby="find-heading">
         <h2 id="find-heading">What are you worried about?</h2>
-        <p>Write it in a few English words, such as "scam call" or "flood". You get a prescription: what could happen next, and the safeguards that stop it. No sign-up and no key. This part is a word search, not an AI, and what you write here stays on this page.</p>
+        <ol class="find-steps">
+            <li>Write your worry in English. A few words are enough, such as "scam call" or "my house could flood".</li>
+            <li>Press <strong>Get my prescription</strong>.</li>
+            <li>Choose the one closest to your worry. The prescription shows what could happen next and what stops it.</li>
+        </ol>
+        <p>Free, with no sign-up. What you write here stays on this page.</p>
         <form id="find-form">
             <label for="find-text">Your worry</label>
             <textarea id="find-text" rows="2" maxlength="600" placeholder="For example: scam call from my bank"></textarea>
-            <button type="submit">Get my prescription</button>
+            <div class="find-buttons">
+                <button type="submit">Get my prescription</button>
+                <button id="find-clear" type="button">Clear</button>
+            </div>
         </form>
-        <p class="find-help"><strong>In danger, or thinking about hurting yourself?</strong> This search cannot help, but people can. Emergency: 911 (US), 999 (UK), 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland) or Lifeline on 13 11 14 (Australia). For your own illness or symptoms, ask a doctor or pharmacist.</p>
+        <p class="find-help"><strong>In danger, or thinking about hurting yourself?</strong> This page cannot help, but people can. Emergency: 911 (US), 999 (UK), 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland) or Lifeline on 13 11 14 (Australia). For your own illness or symptoms, ask a doctor or pharmacist.</p>
         <p id="find-status" role="status" aria-live="polite"></p>
         <ul id="find-list"></ul>
-        <p id="find-more" hidden>None of these? <a href="#assistant">Connect the AI assistant</a>: it can draft a prescription for a worry that is not registered.</p>
+        <p id="find-more" hidden>None of these? <a href="#assistant">Have a prescription written for your worry</a>.</p>
     </section>
 
     <section class="panel" aria-labelledby="map-heading">
         <h2 id="map-heading">Your prescription</h2>
-        <p id="map-empty">No prescription yet. Write your worry above, or ask the AI assistant below.</p>
+        <p id="map-empty">Your prescription will appear here.</p>
         <p id="map-banner" class="banner" hidden><strong>AI-generated draft. Not yet reviewed by a person.</strong> This worry is not in the knowledge base. The prescription follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
         <section id="map-choice" class="map-choice" aria-label="What this prescription assumes" hidden>
             <fieldset id="map-choice-points">
@@ -59,12 +67,12 @@
     </section>
 
     <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask for a prescription</h2>
-        <p>Tell the assistant what worries you. It picks the matching worry from the knowledge base, and how it starts, and the page builds the prescription from the knowledge base above. If your worry is not there, the assistant drafts one and a second agent checks it against the axioms.</p>
+        <h2 id="assistant-heading">Not in the list? Have one written for you</h2>
+        <p>Tell the assistant what worries you, in any language. If the worry is in our knowledge base, you get that prescription. If not, one AI agent drafts a prescription, a second one checks it against our rules, and it is marked as a draft that no person has reviewed yet.</p>
         <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing on this site can be bought, booked or sent: the assistant only reads the knowledge base and draws the prescription.</p>
         <details class="start-guide" open>
           <summary>How to start</summary>
-          <p class="start-note"><strong>You may not need this.</strong> <a href="#find-heading">Write your worry at the top of the page</a> to draw a prescription with no key. Connect the assistant when your worry is not in the list, or to write in another language. It runs on an AI service that you connect yourself, and your key stays in this browser.</p>
+          <p class="start-note"><strong>Try <a href="#find-heading">the top of the page</a> first:</strong> it is free and needs no setup. This assistant runs on an AI service that you connect and pay for yourself, and your key stays in this browser.</p>
           <h3>1. Connect an AI service</h3>
           <p>Open <strong>⚙ AI model settings</strong> below, press <strong>Connect with OpenRouter</strong> and approve.</p>
           <p>This starts with a free model, which often does not finish: a free account is limited to 50 requests a day, one worry can take 12, and the model is often too busy to answer.</p>
@@ -107,7 +115,7 @@
     </section>
 
     <section class="panel" aria-labelledby="kb-heading">
-        <h2 id="kb-heading">Browse the knowledge base</h2>
+        <h2 id="kb-heading">See every worry we cover</h2>
         <p>Each registered worry has gates from the root cause to the worst case, and the shields placed at each gate. A person's own medical and health worries are not covered, but the safety of organizations, including hospitals, is. Choose a worry to see its shields and get its prescription.</p>
         <label for="category-select">Worry</label>
         <select id="category-select">

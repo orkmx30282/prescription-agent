@@ -1162,6 +1162,13 @@ test("the page finds the closest worries in the visitor's own words, with no req
   } finally {
     globalThis.fetch = before;
   }
+  // Clear empties the box and the list, and keeps the prescription.
+  page.findWorry("my dog ran away");
+  page.findText.value = "my dog ran away";
+  document.getElementById("find-clear").dispatch("click");
+  assert.equal(page.findText.value, "");
+  assert.equal(page.findList.children.length, 0);
+  assert.equal(page.findStatus.textContent, "");
   // The other suggestions are offered beside the prescription.
   const { ids } = page.findWorry("my house could flood");
   assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);
