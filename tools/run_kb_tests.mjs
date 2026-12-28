@@ -151,7 +151,7 @@ await registerActions({
     if (!otherSite) return registry.register(scope, action);
     const execute = action.name !== "get_prescription" ? action.execute : (args) => {
       const result = action.execute(args);
-      if (result.ok) served = { map: PrescriptionRules.assemble(args).map, text: result.text };
+      if (result.ok) served = { map: PrescriptionRules.assemble(args).map, text: result.reply };
       return result;
     };
     // There is no second site here, so the shared actions stand in for this page's own.

@@ -60,18 +60,18 @@ class BridgeActions {
     });
     actions.register({
       name: "get_prescription",
-      description: "Get the finished prescription for a registered worry, as text: what to do if it is happening now, the root cause, every gate with the shields that keep it from happening, and the worst cases. This site builds it from its knowledge base; no model writes any of it. Pick the category from website_list_categories first. Give the visitor its text word for word.",
+      description: "Get the finished prescription for a registered worry, as text: what to do if it is happening now, the root cause, every gate with the shields that keep it from happening, and the worst cases. This site builds it from its knowledge base; no model writes any of it. Pick the category from website_list_categories first. After it succeeds, your whole reply to the visitor is the prescription, every line copied word for word, never a summary.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
       inputSchema: {
         type: "object",
         additionalProperties: false,
-        required: ["category", "audience"],
+        required: ["category", "audience", "starting_points"],
         properties: {
           category: { type: "string", enum: PrescriptionRules.categoryIds(), description: "Category id from website_list_categories." },
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
-          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only the causes the worry names, such as [\"A1\"]. Leave it out for the usual ones; the result lists all of them." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Every starting point whose cause the worry names, such as [\"A1\"]. If you do not know the ids, send [] and the answer lists them. [\"all\"] only when the worry names no cause at all." },
         },
       },
       execute: BridgeActions.getPrescription,
@@ -82,7 +82,7 @@ class BridgeActions {
    * Build a registered worry's prescription and write it as text.
    *
    * :param args: {category, audience, starting_points}.
-   * :return: {ok: true, category, audience, starting_points, all_starting_points, text} or
+   * :return: {ok: true, category, audience, starting_points, how_to_reply, reply} or
    *     {ok: false, reason}.
    */
   static getPrescription(args) {
@@ -91,13 +91,17 @@ class BridgeActions {
       return { ok: false, reason: built.reason };
     }
     const points = PrescriptionRules.startingPoints(args.category, args.audience);
+    const named = (args.starting_points || []).some((item) => /\bA[0-9]*\b/.test(item) || /^\s*all\s*$/i.test(item));
+    if (!named && points.length > 1) {
+      return { ok: false, reason: `Choose the starting points first. Send the ids of every cause the visitor's words name, and no other: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Send ["all"] only when the words name no cause at all.` };
+    }
     return {
       ok: true,
       category: args.category,
       audience: args.audience,
       starting_points: built.starting_points,
-      all_starting_points: points.map((point) => `${point.id}: ${point.words}`),
-      text: PrescriptionText.asText(built.map),
+      how_to_reply: "Send the visitor the whole of reply, every line, word for word. They see nothing else, so a summary would lose gates and shields.",
+      reply: PrescriptionText.asText(built.map),
     };
   }
 }

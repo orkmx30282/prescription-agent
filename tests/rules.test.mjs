@@ -180,26 +180,28 @@ test("another site gets every registered worry's prescription as the text this p
   for (const id of PrescriptionRules.categoryIds()) {
     let served = 0;
     for (const audience of ["individual", "organization"]) {
-      const result = get({ category: id, audience });
+      const result = get({ category: id, audience, starting_points: ["all"] });
       if (!result.ok) {
         assert.ok(result.reason, `${id} for an ${audience} gives no reason.`);
         continue;
       }
       served += 1;
       const map = PrescriptionRules.assemble({ category: id, audience }).map;
-      assert.equal(result.text, PrescriptionText.asText(map));
+      assert.equal(result.reply, PrescriptionText.asText(map));
       for (const gate of map.threats) {
-        assert.ok(result.text.includes(`: ${gate.description}`), `${id}: ${gate.id} is missing.`);
+        assert.ok(result.reply.includes(`: ${gate.description}`), `${id}: ${gate.id} is missing.`);
       }
       for (const shield of [...map.threats, ...map.worst_cases].flatMap((item) => item.shields || [])) {
-        assert.ok(result.text.includes(shield.summary), `${id}: ${shield.name} is missing.`);
+        assert.ok(result.reply.includes(shield.summary), `${id}: ${shield.name} is missing.`);
       }
     }
     assert.ok(served, `${id} has no prescription for anyone.`);
   }
   const one = get({ category: "phone_scam", audience: "individual", starting_points: ["A1"] });
   assert.deepEqual(one.starting_points, ["A1"]);
-  assert.ok(one.all_starting_points.length > 1);
+  const asked = get({ category: "phone_scam", audience: "individual", starting_points: [] });
+  assert.equal(asked.ok, false);
+  assert.match(asked.reason, /A1 \(.*A2 \(/);
   assert.equal(get({ category: "phone_scam", audience: "individual", starting_points: ["A99"] }).ok, false);
 });
 
