@@ -29,7 +29,6 @@ import { reviewActions, setActionWindowPrompt } from "./action-transport.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
 import { OtariConnect } from "./otari-connect.js";
 import { InUseLine } from "./in-use-line.js";
-import { EnterKey } from "./enter-key.js";
 import { isPublisherFundedRouter } from "./engine.js";
 
 export const AI_MODEL_SETTINGS_LABEL = "AI model settings";
@@ -436,8 +435,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here, then press Send or Enter."></textarea>
-        <button id="ns-send" class="ns-send">Send</button>
+        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here, then press Send."></textarea>
+        <button id="ns-send" class="ns-send">Send (paid)</button>
         <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
       </div>
     </div>`;
@@ -620,12 +619,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   let activeTurnStream = null;
   engine.onActionConfirm = items => reviewActions(items);
   let actionSubmissionBusy = false;
-  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here, then press Send or Enter.";
+  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here, then press Send.";
   function setTurnInputState(active) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
     sendBtn.classList.toggle("ns-send-steering", active);
-    sendBtn.textContent = active ? "Update" : "Send";
+    sendBtn.textContent = active ? "Update" : "Send (paid)";
     sendBtn.title = active ? "Add guidance to the running turn" : "Send a new request";
     input.placeholder = active ? "Add guidance while the agents work…" : idlePlaceholder;
     newChatBtn.disabled = active;
@@ -699,14 +698,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   };
 
   sendBtn.addEventListener("click", send);
-  input.addEventListener("keydown", (e) => {
-    // Not the Enter that confirms Japanese, Chinese or Korean input (enter-key.js).
-    // Shift+Enter adds a new line in the message box.
-    if (EnterKey.sendsMessage(e) && !e.shiftKey) {
-      e.preventDefault();
-      send();
-    }
-  });
+  // Enter adds a new line and sends nothing: each message costs the visitor money, so only
+  // the Send button sends it.
   newChatBtn.addEventListener("click", () => {
     engine.resetHistory();
     currentBot = null;

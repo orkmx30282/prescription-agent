@@ -47,6 +47,9 @@ button { background: #fff; cursor: pointer; }
 footer { color: var(--muted); font-size: .85rem; padding: 32px 20px; }
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
 .assistant { margin-top: 48px; }
+.paid-bar { display: flex; gap: 12px; align-items: center; margin: 16px 0 12px; padding: 10px 14px; background: #fef3c7; border: 2px solid #b45309; border-radius: 8px; color: #451a03; }
+.paid-bar strong { background: #b45309; color: #fff; padding: 4px 12px; border-radius: 6px; letter-spacing: .06em; }
+.assistant #ns-send:not(.ns-send-steering) { background: #b45309; border-color: #b45309; }
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
