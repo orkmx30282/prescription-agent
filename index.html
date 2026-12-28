@@ -20,12 +20,13 @@
 <main>
     <section class="panel" aria-labelledby="find-heading">
         <h2 id="find-heading">What are you worried about?</h2>
+        <p class="find-lead"><strong>If we have a prescription ready for your worry, you get it right away, free.</strong> If we do not, AI can make one for you. That is a paid option: you pay the AI service, not us, about 1 US cent for each question. If you would like that, <a href="#assistant">see here</a>.</p>
         <ol class="find-steps">
             <li>Write your worry in English. A few words are enough, such as "scam call" or "my house could flood".</li>
             <li>Press <strong>Get my prescription</strong>.</li>
             <li>Choose the one closest to your worry. The prescription shows what could happen next and what stops it.</li>
         </ol>
-        <p>Free, with no sign-up. What you write here is not sent to anyone or saved.</p>
+        <p>No sign-up. What you write here is not sent to anyone or saved.</p>
         <form id="find-form">
             <label for="find-text">Your worry</label>
             <textarea id="find-text" rows="2" maxlength="600" placeholder="For example: scam call from my bank"></textarea>
@@ -37,7 +38,7 @@
         <p class="find-help"><strong>In danger, or thinking about hurting yourself?</strong> This page cannot help, but people can. Emergency: 911 (US), 999 (UK), 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland) or Lifeline on 13 11 14 (Australia). For your own illness or symptoms, ask a doctor or pharmacist.</p>
         <p id="find-status" role="status" aria-live="polite"></p>
         <ul id="find-list"></ul>
-        <p id="find-more" hidden>Is your worry a different one? <a href="#assistant">We can make a prescription for it</a>.</p>
+        <p id="find-more" hidden>Is your worry a different one? AI can make a prescription for it (paid). If you would like that, <a href="#assistant">see here</a>.</p>
     </section>
 
     <section class="panel" aria-labelledby="map-heading">
@@ -67,12 +68,12 @@
     </section>
 
     <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">A prescription made for your own worry</h2>
-        <p>Tell us what worries you, in any language and as much detail as you like, and our AI agents make a prescription for it. One agent prepares it and a second one checks new ones against our rules. A new one is marked as a draft, because no person has reviewed it yet.</p>
+        <h2 id="assistant-heading">Have AI make your prescription (paid)</h2>
+        <p>For a worry we have no prescription ready for. Tell the AI what worries you, in any language. One AI agent makes the prescription and a second one checks it against our rules. It is marked as a draft, because no person has reviewed it yet.</p>
         <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing on this site can be bought, booked or sent: the assistant only reads the knowledge base and draws the prescription.</p>
         <details class="start-guide" open>
           <summary>How to start</summary>
-          <p class="start-note"><strong>Try <a href="#find-heading">the top of the page</a> first:</strong> it is free and needs no setup. This assistant runs on an AI service that you connect and pay for yourself, and your key stays in this browser.</p>
+          <p class="start-note"><strong>Try <a href="#find-heading">the top of the page</a> first:</strong> it is free and needs no setup. This part runs on an AI service that you connect and pay yourself. We receive none of that money, and your key stays in this browser.</p>
           <h3>1. Connect an AI service</h3>
           <p>Open <strong>⚙ AI model settings</strong> below, press <strong>Connect with OpenRouter</strong> and approve.</p>
           <p>This starts with a free model, which often does not finish: a free account is limited to 50 requests a day, one worry can take 12, and the model is often too busy to answer.</p>
