@@ -3104,7 +3104,7 @@
    ],
    "definition": "Personal or confidential data held by an organization reaches people who should not have it, and the people in it are harmed and the organization faces penalties.",
    "stop_rule_type": "multi",
-   "max_depth": "E",
+   "max_depth": "F",
    "subject_type": "organization",
    "entry_routes": [
     "A1: a staff member picks or types the wrong address or number → B1 (an email, a file or a fax is sent to the wrong recipient) → C (personal or confidential data reaches people who should not have it: starting threat)",
@@ -3119,19 +3119,26 @@
     "A10: the records of two people look alike or are open at the same time → B10 (information about one person is entered in another person's record) → C",
     "A11: the software of a shared service has a hidden defect → C"
    ],
-   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag, a wrong setting) and insiders who mean to take or look at data; defects hidden in software; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1 to A11 converge on C (personal or confidential data reaches people who should not have it: starting threat) → D (the data is read, used or published) → E (the people in the data are harmed, and the organization faces regulators, damages and lost trust). The worst case is E; state '(via Gate E)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named. A5 (someone brings an AI notetaker to a meeting): recording without consent can breach wiretap and data protection laws (a US court let wiretap claims proceed against Otter.ai in August 2026, as reported); draw it for meeting bots and AI transcription. A6 → B6 (left open by a setting or publishing mistake): cloud storage, databases, code repositories or web pages that anyone on the internet can read; for attackers who break in, use ransomware or phishing; for a defaced website, use website_compromise. A7 → B7 (misdelivered post or parcels, including medicines sent by post): for email and fax, use A1; when the worry is a patient harmed by the wrong medicine, use care_safety. A8 (staff are curious about people they do not serve): the person looks but does not copy; for copying data out, use A3. A9 (papers, computers, drives or copiers reach the end of their use): papers in a skip, unwiped computers and copiers sold or recycled. A10 → B10 (entered in another person's record): notes, results or forms saved in the wrong patient's or customer's record; for a wrong drug, dose or order, use care_safety. A11 (the software of a shared service has a hidden defect): draw the row-level security shield when the organization runs the service and the dedicated environment when it only uses the service; for attackers who come in through a vendor, use it_vendor_risk. Draw only the entry gates the worry describes. Shredding by hand and asking staff to check envelopes depend on people and are not shields; locked consoles with a contracted shredder, certified data sanitisation and machine matching of letters and envelopes are. Showing the patient's photo on the screen depends on someone noticing and is not a shield; a step the system will not skip (wristband scan, ID re-entry) is. Every A gate is outside anyone's control. A1 (a staff member picks or types the wrong address or number) → B1; A6 (someone makes a setting or publishing mistake) → B6; A7 (an address, envelope or label is mixed up) → B7; A10 (the records of two people look alike or are open at the same time) → B10.",
+   "note": "Multi type. [Subject] An organization: a company, school, hospital, local government or nonprofit. For attackers who break in from outside, use ransomware or phishing; for posts on social media by staff, use sns_leakage; for a person whose data a company leaked, use service_breach. STOP Rule: the limits of any staff member (a mistyped address, a lost bag, a wrong setting) and insiders who mean to take or look at data; defects hidden in software; and public generative AI services that may keep and reuse what is typed in (cannot be controlled). Never use 'careless staff' as the STOP Rule. A1 to A11 converge on C (personal or confidential data reaches people who should not have it: starting threat) → D (the data is read, used or published) → E (the people in the data are harmed) → F1 (the organization faces regulators and claims) / F2 (trust in the organization is lost). The worst cases are F1 and F2; state '(via Gate F1)' or '(via Gate F2)'. Double-checking addresses, staff rules and training depend on people and are not shields; encryption, DLP and device policies are. Reporting to the regulator is a legal duty but not a shield. Draw A4 only when generative AI or chatbots are named. A5 (someone brings an AI notetaker to a meeting): recording without consent can breach wiretap and data protection laws (a US court let wiretap claims proceed against Otter.ai in August 2026, as reported); draw it for meeting bots and AI transcription. A6 → B6 (left open by a setting or publishing mistake): cloud storage, databases, code repositories or web pages that anyone on the internet can read; for attackers who break in, use ransomware or phishing; for a defaced website, use website_compromise. A7 → B7 (misdelivered post or parcels, including medicines sent by post): for email and fax, use A1; when the worry is a patient harmed by the wrong medicine, use care_safety. A8 (staff are curious about people they do not serve): the person looks but does not copy; for copying data out, use A3. A9 (papers, computers, drives or copiers reach the end of their use): papers in a skip, unwiped computers and copiers sold or recycled. A10 → B10 (entered in another person's record): notes, results or forms saved in the wrong patient's or customer's record; for a wrong drug, dose or order, use care_safety. A11 (the software of a shared service has a hidden defect): draw the row-level security shield when the organization runs the service and the dedicated environment when it only uses the service; for attackers who come in through a vendor, use it_vendor_risk. Draw only the entry gates the worry describes. Shredding by hand and asking staff to check envelopes depend on people and are not shields; locked consoles with a contracted shredder, certified data sanitisation and machine matching of letters and envelopes are. Showing the patient's photo on the screen depends on someone noticing and is not a shield; a step the system will not skip (wristband scan, ID re-entry) is. Every A gate is outside anyone's control. A1 (a staff member picks or types the wrong address or number) → B1; A6 (someone makes a setting or publishing mistake) → B6; A7 (an address, envelope or label is mixed up) → B7; A10 (the records of two people look alike or are open at the same time) → B10.",
    "structure": {
     "stop_rule": "The limits of any staff member (a mistyped address, a lost bag, a wrong setting), insiders who mean to take or look at data, defects hidden in software, and public generative AI services that may keep and reuse what is typed in (cannot be controlled)",
     "start_threat": "Personal or confidential data reaches people who should not have it",
-    "threat_chain": "A2 / A3 / A4 / A5 / A8 / A9 / A11 → C (starting threat) → D → E; A1 → B1 → C; A6 → B6 → C; A7 → B7 → C; A10 → B10 → C",
+    "threat_chain": "A2 / A3 / A4 / A5 / A8 / A9 / A11 → C (starting threat) → D → E → F1 / F2; A1 → B1 → C; A6 → B6 → C; A7 → B7 → C; A10 → B10 → C",
     "gates_without_shields": {
      "D": "the data is read, used or published",
      "E": {
-      "organization": "the people in the data are harmed, and the organization faces regulators, damages and lost trust"
+      "organization": "the people in the data are harmed"
+     },
+     "F1": {
+      "organization": "the organization faces regulators and claims"
+     },
+     "F2": {
+      "organization": "trust in the organization is lost"
      }
     },
     "final_gates": [
-     "E"
+     "F1",
+     "F2"
     ],
     "stop_rule_by_entry": {
      "A1": "The limits of any staff member, such as a mistyped address",
@@ -3253,7 +3260,7 @@
     ]
    },
    "worst_case_shields": [
-    "(via Gate E) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
+    "(via Gate F1) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
    "last_checked": "2026-12-16 23:59"
   },
@@ -3275,7 +3282,7 @@
    ],
    "definition": "Attackers get into an organization through an IT vendor's connection, software or keys, and systems stop or personal data leaks.",
    "stop_rule_type": "single",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
     "A1: attackers get in through a vendor's or contractor's remote-maintenance connection (an always-on VPN or the vendor's own network) → B (attackers are inside the organization's systems: starting threat)",
@@ -3284,11 +3291,11 @@
     "A4: attackers steal the tokens or keys that a connected SaaS or AI tool holds for the organization's systems (the OAuth tokens of a chat or sales agent, a cloud key an AI vendor still keeps) → B (attackers are inside the organization's systems: starting threat)",
     "A5: a flaw in a product the organization bought (file transfer, VPN, business software) is exploited before it is fixed → B (attackers are inside the organization's systems: starting threat)"
    ],
-   "note": "Single type. [Subject] An organization that outsources IT systems, or an IT vendor that builds or runs them for customers; keep their shields apart where the actor differs. For the attack after Gate B (escalation, encryption, extortion), use ransomware; for data leaked by staff mistakes, use data_leak_org. STOP Rule: attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled). Never use 'a careless vendor' as the STOP Rule. A1 (a vendor's maintenance connection), A2 (a security gap a vendor left), A3 (a tampered software package or update) or A4 (stolen tokens or keys held by a connected SaaS or AI tool) → B (attackers are inside the organization's systems: starting threat) → C (systems stop or personal data leaks) → D1 (the organization bears recovery costs and lost business) / D2 (an organization that is itself the vendor pays damages or a settlement to its customer). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw only the routes the worry describes: A1 for remote maintenance or a contractor's network, A2 for settings or passwords a vendor left, A3 for a hijacked open-source package or a poisoned update (software supply chain), A5 for a flaw in a bought product (MOVEit, a VPN appliance), A4 for tokens or keys held by a connected SaaS app or AI tool (for example the stolen OAuth tokens of the Salesloft Drift chat agent, 2025, which reached the Salesforce data of hundreds of organizations), A1 and A2 if the worry names none. After Gate C, draw D1 when the visitor outsources IT and D2 when the visitor is the vendor; the contract shield before D1 belongs to the organization that outsources. Checklists, vendor questionnaires and security training depend on people and are not shields; a gateway that controls vendor access, automated configuration scanning and contract terms are. In Japan, Maebashi City sued NTT East over firewall settings in its school network and put a settlement of 95 million yen to the city assembly in June 2025, and the 2022 ransomware attack on Osaka General Medical Center came in through a meal-service contractor's VPN.",
+   "note": "Single type. [Subject] An organization that outsources IT systems, or an IT vendor that builds or runs them for customers; keep their shields apart where the actor differs. For the attack after Gate B (escalation, encryption, extortion), use ransomware; for data leaked by staff mistakes, use data_leak_org. STOP Rule: attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled). Never use 'a careless vendor' as the STOP Rule. A1 (a vendor's maintenance connection), A2 (a security gap a vendor left), A3 (a tampered software package or update) or A4 (stolen tokens or keys held by a connected SaaS or AI tool) → B (attackers are inside the organization's systems: starting threat) → C (systems stop or personal data leaks) → D1 (the organization bears recovery costs and lost business) / D2 (an organization that is itself the vendor pays damages or a settlement to its customer) / D3 (the stolen customer or personal data is misused) → E1 (the organization faces regulators and claims) / E2 (trust in the organization is lost). The worst cases are D1, D2, E1 and E2; state '(via Gate D1)', '(via Gate D2)', '(via Gate E1)' or '(via Gate E2)'. Draw only the routes the worry describes: A1 for remote maintenance or a contractor's network, A2 for settings or passwords a vendor left, A3 for a hijacked open-source package or a poisoned update (software supply chain), A5 for a flaw in a bought product (MOVEit, a VPN appliance), A4 for tokens or keys held by a connected SaaS app or AI tool (for example the stolen OAuth tokens of the Salesloft Drift chat agent, 2025, which reached the Salesforce data of hundreds of organizations), A1 and A2 if the worry names none. After Gate C, draw D1 when the visitor outsources IT and D2 when the visitor is the vendor; the contract shield before D1 belongs to the organization that outsources. Checklists, vendor questionnaires and security training depend on people and are not shields; a gateway that controls vendor access, automated configuration scanning and contract terms are. In Japan, Maebashi City sued NTT East over firewall settings in its school network and put a settlement of 95 million yen to the city assembly in June 2025, and the 2022 ransomware attack on Osaka General Medical Center came in through a meal-service contractor's VPN.",
    "structure": {
     "stop_rule": "Attackers who reach organizations through their IT vendors and contractors and the gaps those systems leave (cannot be controlled)",
     "start_threat": "Attackers are inside the organization's systems",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C → D1 / D2 / D3",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 → B (starting threat) → C → D1 / D2 / D3; D3 → E1 / E2",
     "gates_without_shields": {
      "D1": {
       "organization": "the organization bears recovery costs and lost business"
@@ -3297,13 +3304,20 @@
       "organization": "an organization that is itself the vendor pays damages or a settlement to its customer"
      },
      "D3": {
-      "organization": "the stolen customer or personal data is misused, and the organization must notify the people in it and faces regulators, claims and lost trust"
+      "organization": "the stolen customer or personal data is misused"
+     },
+     "E1": {
+      "organization": "the organization faces regulators and claims"
+     },
+     "E2": {
+      "organization": "trust in the organization is lost"
      }
     },
     "final_gates": [
      "D1",
      "D2",
-     "D3"
+     "E1",
+     "E2"
     ],
     "only_for": {
      "Short-lived credentials for build pipelines and cloud access (OIDC federation in CI/CD instead of long-lived keys) with automated secret scanning that blocks keys pushed into code (e.g. GitHub secret scanning with push protection)": [
@@ -3352,7 +3366,7 @@
     "(via Gate D1) [Recovery][Organization] Contracts that set out each side's security duties and the vendor's liability for its part: The organization can recover part of its costs from the vendor.",
     "(via Gate D1) [Recovery][Organization] Cyber insurance for the organization: Recovery costs and lost income are paid within the policy.",
     "(via Gate D2) [Recovery][Organization] Professional liability insurance with cyber cover for the vendor: Damages and settlements owed to customers are paid within the policy.",
-    "(via Gate D3) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
+    "(via Gate E1) [Recovery][Organization] Cyber insurance that covers data breach costs (notifying the people affected, a call centre, credit monitoring for them, legal defence and damages): The costs of the response and claims are covered."
    ],
    "last_checked": "2026-12-20"
   },
@@ -4838,27 +4852,35 @@
    ],
    "definition": "A fire, explosion or toxic release breaks out of a plant or storage site, and workers and neighbours are killed or injured.",
    "stop_rule_type": "multi",
-   "max_depth": "E",
+   "max_depth": "F",
    "subject_type": "both",
    "entry_routes": [
     "A1: a chemical reaction runs away (cooling or stirring fails, the wrong amount or order of chemicals, contamination) → C (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat)",
     "A2: a tank, pipe, valve or hose corrodes, cracks or breaks → B2 (a flammable or toxic gas or liquid escapes from a tank, pipe, valve or hose) → C",
     "A3: a cell in a large battery energy storage system goes into thermal runaway → C"
    ],
-   "note": "Multi type. [Subject] An organization that runs a chemical plant, refinery, tank farm or large battery storage site, or an individual, household or organization near one; keep their shields apart. For an ordinary fire in a factory, warehouse or office, use workplace_fire; for workers exposed to chemicals in everyday work, use workplace_injury; for slow pollution of water, air or soil, use environmental_pollution; for nuclear plants, use nuclear_accident; for a home battery, use home_fire. Health effects and treatment are medical and are not covered. STOP Rule: hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely). Never use 'careless operators' or 'poor safety culture' as the STOP Rule. A1 (a reaction runs away), A2 → B2 (a gas or liquid escapes) and A3 (a cell in a large battery energy storage system goes into thermal runaway) converge on C (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat). C → D1 (workers and people nearby are killed or injured: final threat); C → D2 (the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop) → E (lasting losses: for the operator, business bankruptcy or closure; for a household, the cost of repairing or leaving the home). Gates D1 and D2 stay empty, and their chains are broken at Gate C. The worst cases are D1 and E; state '(via Gate D1)' or '(via Gate E)'. Gates A1, A2 and A3 are the operator's; a resident cannot shield them, so for an individual the shields start at Gate C. Operator rounds, checklists, training and watching the news depend on people and are not shields; automatic trips, relief devices, gas detection with automatic isolation, tested battery systems, explosion control, fixed suppression and official alerts are. For an individual, use the household wording of Gate E and never write bankruptcy. Every A gate is outside anyone's control. A2 (a tank, pipe, valve or hose corrodes, cracks or breaks) → B2.",
+   "note": "Multi type. [Subject] An organization that runs a chemical plant, refinery, tank farm or large battery storage site, or an individual, household or organization near one; keep their shields apart. For an ordinary fire in a factory, warehouse or office, use workplace_fire; for workers exposed to chemicals in everyday work, use workplace_injury; for slow pollution of water, air or soil, use environmental_pollution; for nuclear plants, use nuclear_accident; for a home battery, use home_fire. Health effects and treatment are medical and are not covered. STOP Rule: hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely). Never use 'careless operators' or 'poor safety culture' as the STOP Rule. A1 (a reaction runs away), A2 → B2 (a gas or liquid escapes) and A3 (a cell in a large battery energy storage system goes into thermal runaway) converge on C (a fire, explosion or toxic cloud breaks out of the plant or storage site: starting threat). C → D1 (workers and people nearby are killed or injured: final threat for a household) → E1; C → D2 (the plant and nearby homes and businesses are damaged) → E1 (the operator is held liable) / E2 (the operator is ordered to stop) → F (business bankruptcy or closure), and for a household → E3 (the cost of repairing or leaving the home). Gates D1 and D2 stay empty, and their chains are broken at Gate C. The worst cases are F for the operator, and D1 and E3 for a household; state '(via Gate F)', '(via Gate D1)' or '(via Gate E3)'. Gates A1, A2 and A3 are the operator's; a resident cannot shield them, so for an individual the shields start at Gate C. Operator rounds, checklists, training and watching the news depend on people and are not shields; automatic trips, relief devices, gas detection with automatic isolation, tested battery systems, explosion control, fixed suppression and official alerts are. For an individual, use Gate E3 and never write bankruptcy. Every A gate is outside anyone's control. A2 (a tank, pipe, valve or hose corrodes, cracks or breaks) → B2.",
    "structure": {
     "stop_rule": "Hazardous substances and stored energy at industrial sites (reactive chemicals, flammable and toxic gases and liquids, large battery banks) that can escape control at any site (cannot be removed entirely)",
     "start_threat": "A fire, explosion or toxic cloud breaks out of the plant or storage site",
-    "threat_chain": "A1 / A3 → C (starting threat) → D1 / D2 → E; A2 → B2 → C",
+    "threat_chain": "A1 / A3 → C (starting threat) → D1 / D2; D1 → E1; D2 → E1 / E2 / E3; E1 → F; E2 → F; A2 → B2 → C",
     "gates_without_shields": {
-     "E": {
-      "individual": "the household bears the cost of repairing or leaving the home",
-      "organization": "lasting losses: business bankruptcy or closure"
+     "E1": {
+      "organization": "the operator is held liable"
+     },
+     "E2": {
+      "organization": "the operator is ordered to stop"
+     },
+     "E3": {
+      "individual": "the household bears the cost of repairing or leaving the home"
+     },
+     "F": {
+      "organization": "business bankruptcy or closure"
      }
     },
     "final_gates": [
-     "D1",
-     "E"
+     "F",
+     "E3"
     ],
     "words_by_audience": {
      "D2": {
@@ -4903,13 +4925,13 @@
      "[Defense][Individual] Shatter-resistant film on the inside of the home's windows: When a blast breaks a window, the film holds the pieces together and slows them, so people inside are less likely to be hurt by flying glass, which breaks the chain to Gate D1."
     ],
     "Gate D1: workers and people nearby are killed or injured": [],
-    "Gate D2: the plant and nearby homes and businesses are damaged, and the operator is held liable and ordered to stop": []
+    "Gate D2: the plant and nearby homes and businesses are damaged": []
    },
    "worst_case_shields": [
-    "(via Gate D1) [Recovery][Organization] Workers' compensation and employer's liability insurance: compensation for workers killed or injured is paid within the scheme and the policy.",
-    "(via Gate E) [Recovery][Organization] Property and business interruption insurance, and third-party and environmental liability insurance (US: pollution legal liability): rebuilding, lost income and claims from neighbours are paid within the policies.",
+    "(via Gate F) [Recovery][Organization] Workers' compensation and employer's liability insurance: compensation for workers killed or injured is paid within the scheme and the policy.",
+    "(via Gate F) [Recovery][Organization] Property and business interruption insurance, and third-party and environmental liability insurance (US: pollution legal liability): rebuilding, lost income and claims from neighbours are paid within the policies.",
     "(via Gate D1) [Recovery][Individual] Life and personal accident insurance: a death or injury is paid out to the family.",
-    "(via Gate E) [Recovery][Individual] Home insurance that covers explosion and fire (Japan: fire insurance, which usually covers rupture and explosion, 破裂・爆発; US: homeowners policies), and compensation claimed from the operator: repairs to the home are paid within the policy, and the rest can be claimed from the operator."
+    "(via Gate E3) [Recovery][Individual] Home insurance that covers explosion and fire (Japan: fire insurance, which usually covers rupture and explosion, 破裂・爆発; US: homeowners policies), and compensation claimed from the operator: repairs to the home are paid within the policy, and the rest can be claimed from the operator."
    ],
    "last_checked": "2026-12-16 23:50"
   },
@@ -4956,15 +4978,18 @@
     "A7: customers or visitors slip, trip or fall on the premises, or are hurt when furniture or fittings break (stairs, wet floors, chairs) → B",
     "A8: workers slip or trip on the same level, strain their backs lifting, pushing or carrying, or are burned by hot liquids or oil (kitchens, wet floors, heavy loads) → B"
    ],
-   "note": "Multi type. Not for the organization's own plant breaking up and hitting people or property outside (a wind turbine blade, a crane, a boiler): that is unregistered. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A8 converge on B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker, customer or visitor is killed or permanently disabled: final threat); B → C2 (the organization is held liable, and inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield. A7 covers customers and visitors hurt on the premises of a shop, restaurant, hotel or gym; for C1 with a customer, read 'the customer is killed or permanently disabled', and the worst-case cover is public liability insurance.",
+   "note": "Multi type. Not for the organization's own plant breaking up and hitting people or property outside (a wind turbine blade, a crane, a boiler): that is unregistered. [Subject] An organization as an employer: a factory, construction company, warehouse, shop, hospital or office. STOP Rule: the hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely. Never use 'careless workers' or 'poor safety awareness' as the STOP Rule. A1 to A8 converge on B (a worker, customer or visitor falls, is caught, struck, shocked or exposed: starting threat). B → C1 (the worker, customer or visitor is killed or permanently disabled: final threat); B → C2 (the organization is held liable) / C3 (inspectors stop the work) → D (contracts are lost and the organization cannot recover: business bankruptcy or closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Training, danger-prediction (KY) meetings, signs, wearing protective equipment and lock-out procedures depend on people and are not shields; guards, interlocks, fixed edge protection, ventilation and systems that enforce limits are. Treatment of an injury or illness is medical and is not covered. Reporting is not a shield. A7 covers customers and visitors hurt on the premises of a shop, restaurant, hotel or gym; for C1 with a customer, read 'the customer is killed or permanently disabled', and the worst-case cover is public liability insurance.",
    "structure": {
     "stop_rule": "The hazards that the work itself carries (height, moving machinery, falling loads, electricity, harmful substances, heat and long hours) and the human limits of any worker (a slip, a moment's distraction, fatigue), which cannot be removed entirely",
     "start_threat": "A worker, customer or visitor falls, is caught, struck, shocked or exposed",
-    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 / A2 / A3 / A4 / A5 / A6 / A7 / A8 → B (starting threat) → C1 / C2 / C3; C2 → D; C3 → D",
     "gates_without_shields": {
      "C1": "the worker, customer or visitor is killed or permanently disabled",
      "D": {
       "organization": "contracts are lost and the organization cannot recover: business bankruptcy or closure"
+     },
+     "C3": {
+      "organization": "inspectors stop the work"
      }
     },
     "final_gates": [
@@ -5077,7 +5102,7 @@
      "[Defense][Organization] Tripod and winch over the opening, with the worker's harness attached to it by a lifeline: A worker who collapses in a tank or pit can be pulled out from outside, so no one has to go in after them, which breaks the chain to Gate C1.",
      "[Defense][Organization] Safety nets rigged close under the work, installed and inspected by trained people: The net catches a person who falls from a roof, a scaffold or an opening before they hit the ground, which breaks the chain to Gate C1."
     ],
-    "Gate C2: the organization is held liable, and inspectors stop the work": []
+    "Gate C2: the organization is held liable": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Workers' compensation and employer's liability insurance (Japan: workers' accident compensation insurance plus voluntary top-up cover; US: workers' compensation; UK: employers' liability insurance; Australia: workers' compensation): Treatment, lost wages and compensation for the worker or family are paid within the scheme and the policy.",
@@ -5116,15 +5141,21 @@
     "A4: patients, specimens and items are many and alike in surgery or tests → B4 (the wrong patient, site or specimen in surgery or tests, or an item left inside after surgery) → C",
     "A5: a frail patient or resident has trouble swallowing → B5 (a frail patient or resident is served food in a form they cannot swallow safely) → C"
    ],
-   "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A5 converge on C (a patient is harmed in care: starting threat). C → D1 (the patient dies or is left with lasting harm: final threat); C → D2 (the organization is held liable and loses trust) → E (the organization cannot recover: closure). The worst cases are D1 and E; state '(via Gate D1)' or '(via Gate E)'. A5 covers how meals are served, not a person's swallowing problem. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning or ID re-entry that the system enforces, hard limits in devices and sensors are. Reporting is not a shield. Every A gate is outside anyone's control. A1 (look-alike drugs, hand-offs and interruptions make a mix-up possible) → B1; A2 (medical devices are complex to set, and their parts wear) → B2; A3 (a frail or confused patient tries to get up or leave alone) → B3; A4 (patients, specimens and items are many and alike in surgery or tests) → B4; A5 (a frail patient or resident has trouble swallowing) → B5.",
+   "note": "Multi type. [Subject] An organization that gives care: a hospital, clinic, pharmacy or care home, as an organization managing its safety. This is not medical advice to a person: a person's own illness, symptoms, treatment or medicines are not covered (suggest a doctor or pharmacist). STOP Rule: the hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely. Never use 'careless nurses' or 'poor safety culture' as the STOP Rule. A1 to A5 converge on C (a patient is harmed in care: starting threat). C → D1 (the patient dies or is left with lasting harm: final threat); C → D2 (the organization is held liable) / D3 (trust in the organization is lost) → E (the organization cannot recover: closure). The worst cases are D1 and E; state '(via Gate D1)' or '(via Gate E)'. A5 covers how meals are served, not a person's swallowing problem. Checklists, double checks by two people, training and incident reporting depend on people and are not shields; scanning or ID re-entry that the system enforces, hard limits in devices and sensors are. Reporting is not a shield. Every A gate is outside anyone's control. A1 (look-alike drugs, hand-offs and interruptions make a mix-up possible) → B1; A2 (medical devices are complex to set, and their parts wear) → B2; A3 (a frail or confused patient tries to get up or leave alone) → B3; A4 (patients, specimens and items are many and alike in surgery or tests) → B4; A5 (a frail patient or resident has trouble swallowing) → B5.",
    "structure": {
     "stop_rule": "The hazards built into care (look-alike drugs, complex devices, frail patients, many hand-offs) and the human limits of busy staff (fatigue, interruptions, a moment's slip), which cannot be removed entirely",
     "start_threat": "A patient is harmed in care",
-    "threat_chain": "A1 → B1 → C (starting threat) → D1 / D2 → E; A2 → B2 → C; A3 → B3 → C; A4 → B4 → C; A5 → B5 → C",
+    "threat_chain": "A1 → B1 → C (starting threat) → D1 / D2 / D3; D2 → E; D3 → E; A2 → B2 → C; A3 → B3 → C; A4 → B4 → C; A5 → B5 → C",
     "gates_without_shields": {
      "D1": "the patient dies or is left with lasting harm",
      "E": {
       "organization": "the organization cannot recover: closure"
+     },
+     "D2": {
+      "organization": "the organization is held liable"
+     },
+     "D3": {
+      "organization": "trust in the organization is lost"
      }
     },
     "final_gates": [
@@ -5204,8 +5235,7 @@
     "Gate C: a patient is harmed in care (starting threat)": [
      "[Detection][Organization] Cameras that find by themselves a resident who has slid off a bed or a wheelchair, and send an alert with video to staff phones (Japan: e.g. Konica Minolta's HitomeQ Care Support): Staff do not have to wait for the next round to find someone who is down, so treatment starts sooner, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert.",
      "[Detection][Organization] In a hospital, early warning scores calculated automatically from vital signs in the electronic record, which alert the rapid response team: A patient who is getting worse is seen at once, which breaks the chain to Gate D1. The final decision and action rest with whoever receives the alert."
-    ],
-    "Gate D2: the organization is held liable and loses trust": []
+    ]
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Organization] Medical liability insurance for the organization and its staff (Japan: hospital and physicians' liability insurance, and the Japan Obstetric Compensation System for cerebral palsy; US: medical malpractice insurance; UK: NHS Resolution's indemnity schemes): Compensation for the patient or family is paid within the policy or scheme.",
@@ -5663,24 +5693,30 @@
    ],
    "definition": "Someone inside an organization diverts its money, losses grow unnoticed, and the organization cannot cover them.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
     "A1: a trusted employee or manager who controls payments takes out or transfers company money, sets up fake suppliers, changes payee bank details or adds ghost staff to payroll → B (money is diverted from the organization: starting threat)",
     "A2: staff who handle cash, expenses or company cards skim takings, claim false expenses or make personal purchases → B"
    ],
-   "note": "Multi type. [Subject] An organization: a company, nonprofit, school or local government. For outsiders who trick staff into paying, use bec_fraud; for staff who leak or post information, use sns_leakage. STOP Rule: insiders who abuse the trust and access their job gives them (cannot be controlled). Never use 'trusting staff too much' as the STOP Rule. A1 and A2 converge on B (money is diverted from the organization: starting threat) → C (the diversion goes unnoticed and the losses grow) → D (the organization cannot cover the losses and loses the trust of funders and customers: business bankruptcy or closure). The worst case is D; state '(via Gate D)'. Trust, codes of conduct, training and spot checks depend on people and are not shields; separation of duties enforced by the system, approvals that the bank enforces, automated reconciliation and external audit under contract are. A whistleblowing line depends on someone reporting and is not a shield.",
+   "note": "Multi type. [Subject] An organization: a company, nonprofit, school or local government. For outsiders who trick staff into paying, use bec_fraud; for staff who leak or post information, use sns_leakage. STOP Rule: insiders who abuse the trust and access their job gives them (cannot be controlled). Never use 'trusting staff too much' as the STOP Rule. A1 and A2 converge on B (money is diverted from the organization: starting threat) → C (the diversion goes unnoticed and the losses grow) → D1 (the organization cannot cover the losses) / D2 (the trust of funders and customers is lost) → E (business bankruptcy or closure). The worst case is E; state '(via Gate E)'. Trust, codes of conduct, training and spot checks depend on people and are not shields; separation of duties enforced by the system, approvals that the bank enforces, automated reconciliation and external audit under contract are. A whistleblowing line depends on someone reporting and is not a shield.",
    "structure": {
     "stop_rule": "Insiders who abuse the trust and access their job gives them (cannot be controlled)",
     "start_threat": "Money is diverted from the organization",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2 → E",
     "gates_without_shields": {
-     "D": {
-      "organization": "the organization cannot cover the losses and loses the trust of funders and customers: business bankruptcy or closure"
+     "D1": {
+      "organization": "the organization cannot cover the losses"
+     },
+     "D2": {
+      "organization": "the trust of funders and customers is lost"
+     },
+     "E": {
+      "organization": "business bankruptcy or closure"
      }
     },
     "final_gates": [
-     "D"
+     "E"
     ],
     "if_happening_now": {
      "organization": "Do not confront the person yet, because records can be destroyed. Quietly get the statements straight from the bank, copy the books, the invoices and the access records, and ask a lawyer before you question or dismiss anyone. If money is still going out, stop it first: ask the bank to change who can make and approve payments, and take back the seal, the cards and the passwords. Then report it (Japan: the police, or #9110 for advice; UK: Report Fraud, or the police if it is still going on; US: the local police) and tell your insurer soon."
@@ -5704,7 +5740,7 @@
     "Gate C: the diversion goes unnoticed and the losses grow": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Organization] Crime or fidelity insurance covering employee dishonesty (Japan: employee dishonesty cover and fidelity guarantee insurance; US and UK: commercial crime insurance): Money lost to staff theft and fraud is paid back within the policy."
+    "(via Gate E) [Recovery][Organization] Crime or fidelity insurance covering employee dishonesty (Japan: employee dishonesty cover and fidelity guarantee insurance; US and UK: commercial crime insurance): Money lost to staff theft and fraud is paid back within the policy."
    ],
    "last_checked": "2026-12-20"
   },
@@ -6003,17 +6039,20 @@
     "A3: ships and ferries: collision, grounding, bad weather or overloading → B",
     "A4: station platforms: a person falls or is pushed onto the track → B"
    ],
-   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2, A3 and A4 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); for ships (A3) only, also B → C3 (people end up in cold water, and no one knows where they are) → D2 (people lose their lives in the water before rescue comes: final threat); B → C2 (the operator is held liable and services stop) → D (the operator cannot recover: business bankruptcy or closure). Draw A4 only for a fall from, or a push off, a station platform, and A1 for level crossings, collisions and derailments. For a driver whose own car may get stuck on a level crossing, use traffic_accident (A9). The worst cases are C1, D and, for ships, D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
+   "note": "Multi type. [Subject] A passenger (an individual), or the operator (an organization: a railway, airline, shipping or bus company); keep their shields apart. Passengers cannot install safety systems, so few shields are theirs; insurance and compensation belong to the worst case. Aircraft, trains and ships that an organization operates, including business jets, charter flights and private boats for guests, are this category; fleet_accident is only for road vehicles (cars, trucks, vans and motorbikes). STOP Rule: the hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled). Never use 'careless drivers or pilots' as the STOP Rule. A1, A2, A3 and A4 converge on B (a train, plane, ship or bus is in an accident: starting threat). B → C1 (passengers or others are killed or injured: final threat); for ships (A3) only, also B → C3 (people end up in cold water, and no one knows where they are) → D2 (people lose their lives in the water before rescue comes: final threat); B → C2 (the operator is held liable) / C4 (services stop) → D (the operator cannot recover: business bankruptcy or closure). Draw A4 only for a fall from, or a push off, a station platform, and A1 for level crossings, collisions and derailments. For a driver whose own car may get stuck on a level crossing, use traffic_accident (A9). The worst cases are C1, D and, for ships, D2; state '(via Gate C1)', '(via Gate D)' or '(via Gate D2)'. Crew training and announcements depend on people and are not shields. A resident near a railway, road or port who worries about a hazardous-materials accident (a derailment releasing toxic chemicals, as at East Palestine in 2023) is not a passenger: use environmental_pollution (A3).",
    "structure": {
     "stop_rule": "The hazards of moving many people at speed (obstacles, weather, technical faults) and the human limits of any crew (cannot be controlled)",
     "start_threat": "A train, plane, ship or bus is in an accident",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D; B → C3 → D2",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 / C4; C2 → D; C4 → D; B → C3 → D2",
     "gates_without_shields": {
      "C1": "passengers or others are killed or injured",
      "D": {
       "organization": "the operator cannot recover: business bankruptcy or closure"
      },
-     "D2": "people lose their lives in the water before rescue comes"
+     "D2": "people lose their lives in the water before rescue comes",
+     "C4": {
+      "organization": "services stop"
+     }
     },
     "final_gates": [
      "C1",
@@ -6094,7 +6133,7 @@
     "Gate B: a train, plane, ship or bus is in an accident (starting threat)": [
      "[Defense][Organization] Life rafts made to be boarded with less risk of falling into the water (Japan: being required since April 2025 on small passenger ships that sail where the water gets cold): Passengers can wait for rescue on the raft, not in the cold water, which breaks the chain to Gate C3."
     ],
-    "Gate C2: the operator is held liable and services stop": [],
+    "Gate C2: the operator is held liable": [],
     "Gate C3: people end up in cold water, and no one knows where they are": [
      "[Detection][Organization] Beacon that floats free and sends the ship's position by itself (EPIRB; Japan: this or an AIS transmitter is being required on small passenger ships since April 2024): The rescuers know where to go even if no one on board can call, so help can come in time, which breaks the chain to Gate D2. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Personal locator beacon licensed or registered before the trip, or a phone with satellite emergency messaging (Japan: the beacon needs a radio station license and can be used only at sea; e.g. Emergency SOS via satellite on recent iPhones): Your position reaches the rescue services even where there is no mobile signal, so help can come in time, which breaks the chain to Gate D2."
@@ -6271,18 +6310,22 @@
     "A2: offenders who target people walking alone or who spike drinks → B",
     "A3: offenders inside an organization (a workplace, school, club or care setting) who use their position or private spaces → B"
    ],
-   "note": "Multi type. [Subject] An individual, or an organization that must keep people safe (an employer, school, club, venue or care home); keep their shields apart. Never place blame on the victim: never use the victim's clothing, behaviour, drinking or route as the STOP Rule, and do not list such changes as shields. Health care after an assault is medical; support services are listed only as recovery. STOP Rule: people who commit sexual offences (cannot be controlled). A1, A2 and A3 converge on B (a sexual offence happens: starting threat) → C (the person is harmed and the harm lasts) → D (for an organization: liability and loss of trust). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Self-defence tips, buddy systems and codes of conduct depend on people and are not shields; cameras, access control, alarms that call help and public programs are. Reporting is not a shield.",
+   "note": "Multi type. [Subject] An individual, or an organization that must keep people safe (an employer, school, club, venue or care home); keep their shields apart. Never place blame on the victim: never use the victim's clothing, behaviour, drinking or route as the STOP Rule, and do not list such changes as shields. Health care after an assault is medical; support services are listed only as recovery. STOP Rule: people who commit sexual offences (cannot be controlled). A1, A2 and A3 converge on B (a sexual offence happens: starting threat) → C (the person is harmed and the harm lasts) → for an organization, D1 (the organization is held liable) / D2 (trust in the organization is lost). The worst cases are C, D1 and D2; state '(via Gate C)', '(via Gate D1)' or '(via Gate D2)'. Self-defence tips, buddy systems and codes of conduct depend on people and are not shields; cameras, access control, alarms that call help and public programs are. Reporting is not a shield.",
    "structure": {
     "stop_rule": "People who commit sexual offences (cannot be controlled)",
     "start_threat": "A sexual offence happens",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D1 / D2",
     "gates_without_shields": {
-     "D": {
-      "organization": "the organization is held liable and loses trust"
+     "D1": {
+      "organization": "the organization is held liable"
+     },
+     "D2": {
+      "organization": "trust in the organization is lost"
      }
     },
     "final_gates": [
-     "D"
+     "D1",
+     "D2"
     ],
     "if_happening_now": "If it has just happened, get to a safe place and call the emergency number if you are in danger (US 911, UK 999, Australia 000, Japan 110). Free help: US 1-800-656-4673; England and Wales 0808 500 2222; Australia 1800 737 732; Japan #8891. Whether you tell the police is up to you. If you may want to, try not to wash or change, and keep the clothes unwashed: they can hold evidence. It was not your fault."
    },
@@ -6308,7 +6351,7 @@
    },
    "worst_case_shields": [
     "(via Gate C) [Recovery][Individual] Crime victim compensation (US: state crime victim compensation programs; UK: Criminal Injuries Compensation Scheme; Japan: crime victims benefit system; Australia: state victims of crime financial assistance): Public schemes can pay for treatment and some losses when the conditions are met.",
-    "(via Gate D) [Recovery][Organization] Employment practices liability and abuse liability insurance: Claims against the organization are paid within the policy."
+    "(via Gate D1) [Recovery][Organization] Employment practices liability and abuse liability insurance: Claims against the organization are paid within the policy."
    ],
    "last_checked": "2026-12-16 23:00"
   },
@@ -6497,18 +6540,22 @@
     "A3: customers at an airport, station or port turn on ground staff because a trip is delayed, diverted or cancelled → B (staff are threatened or attacked: starting threat)",
     "A4: a client or a family member becomes abusive or violent while a staff member is alone with them in their home (visiting nurses, home carers) → B (staff are threatened or attacked: starting threat)"
    ],
-   "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, home-visit nursing or care service, school, local government office or call centre, or a transport operator such as an airline or railway. For harassment by bosses or colleagues, use workplace_harassment; for sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A1 (customers, patients or visitors at a site), A2 (passengers on a plane, train, bus or ship), A3 (customers at an airport, station or port angry about a disrupted trip) or A4 (clients or family members, while a staff member is alone in their home) → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave and the organization is held liable) → D (services cannot be kept up: a site closes or a route stops). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are. In Japan, employers must take measures against customer harassment from 1 October 2026 (policies and consultation desks, which are not shields). Draw only the routes the worry describes: A2 for crew on board; A1 and A3 together for ground staff at an airport, station or port facing anger over a delayed, diverted or cancelled trip; A4 for staff who visit clients' homes; A1 otherwise.",
+   "note": "Single type. [Subject] An organization as an employer: a shop, bank, hospital, care home, home-visit nursing or care service, school, local government office or call centre, or a transport operator such as an airline or railway. For harassment by bosses or colleagues, use workplace_harassment; for sexual harassment, see sexual_offence; for robbery, see business_theft. STOP Rule: people who abuse or attack staff (cannot be controlled). Never use 'staff who provoke customers' as the STOP Rule. A1 (customers, patients or visitors at a site), A2 (passengers on a plane, train, bus or ship), A3 (customers at an airport, station or port angry about a disrupted trip) or A4 (clients or family members, while a staff member is alone in their home) → B (staff are threatened or attacked: starting threat) → C1 (staff are injured or traumatized: final threat) / C2 (staff leave) → D (services cannot be kept up: a site closes or a route stops) and C3 (the organization is held liable: final threat). The worst cases are C1, C3 and D; state '(via Gate C1)', '(via Gate C3)' or '(via Gate D)'. De-escalation training and policies depend on people and are not shields; the layout, alarms, recording and a system that ends abusive calls are. In Japan, employers must take measures against customer harassment from 1 October 2026 (policies and consultation desks, which are not shields). Draw only the routes the worry describes: A2 for crew on board; A1 and A3 together for ground staff at an airport, station or port facing anger over a delayed, diverted or cancelled trip; A4 for staff who visit clients' homes; A1 otherwise.",
    "structure": {
     "stop_rule": "People who abuse or attack staff (cannot be controlled)",
     "start_threat": "Staff are threatened or attacked",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C1 / C2 / C3; C2 → D",
     "gates_without_shields": {
      "B": "staff are threatened or attacked",
      "C1": "staff are injured or traumatized",
-     "D": "services cannot be kept up: a site closes or a route stops"
+     "D": "services cannot be kept up: a site closes or a route stops",
+     "C3": {
+      "organization": "the organization is held liable"
+     }
     },
     "final_gates": [
      "C1",
+     "C3",
      "D"
     ],
     "stop_rule_by_entry": {
@@ -6540,11 +6587,11 @@
      "[Deterrence][Organization] Two-person visits fixed in the visiting schedule for homes with a record of violence or serious nuisance (Japan: long-term care insurance pays extra for a visit by two staff in such cases, with the consent of the client or family): Nobody is alone with the client, which breaks the chain to Gate B.",
      "[Detection][Organization] Lone-worker alarm linked to a 24-hour monitoring centre (e.g. SoloProtect in the UK; Coco-Secom for staff in Japan): At a press of the button, or when a periodic check call set up in advance goes unanswered, the centre is alerted, sees where the staff member is and gets help on the way, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C2: staff leave and the organization is held liable": []
+    "Gate C2: staff leave": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Workers' compensation insurance with counselling for staff: Treatment and lost wages are paid.",
-    "(via Gate D) [Recovery][Organization] Employer's liability insurance: Claims from staff are paid within the policy."
+    "(via Gate C3) [Recovery][Organization] Employer's liability insurance: Claims from staff are paid within the policy."
    ],
    "last_checked": "2026-12-16 23:00"
   },
@@ -6568,24 +6615,32 @@
    "entry_routes": [
     "A: a boss or colleague harasses someone (abusive words, isolation, impossible demands, or pressure over pregnancy, childcare or care leave) → B (the harassment goes on unseen and unchecked: starting threat)"
    ],
-   "note": "Single type. [Subject] An individual who is harassed at work, or an organization as an employer; keep their shields apart. For abuse by customers, use workplace_violence; for sexual harassment, see sexual_offence; for bullying at school, use bullying. STOP Rule: people at work who abuse their position or relationships to harass others (cannot be controlled). Never use 'the person being too sensitive' or 'a weak personality' as the STOP Rule. A → B (the harassment goes on unseen and unchecked: starting threat) → C1 (the person can no longer work: sick leave or resignation) → D1 (the person loses income) / C2 (staff leave and the organization is held liable) → D2 (the organization pays claims and loses trust). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Policies, training, consultation desks and keeping a diary depend on people and are not shields; automatic recording, retained logs and HR rules built into systems are. Recording or notes made by the person each time are not shields; in the reply, outside the prescription, mention that they help the recovery shields work, that secretly recording one's own conversations at work is in principle accepted as evidence in civil cases in Japan, and that some countries and US states require everyone's consent. In Japan, employers must take measures against power harassment, and against customer harassment from 1 October 2026; these duties are policies and desks, not shields. Draw both routes (C1 → D1 and C2 → D2) for individuals and organizations alike: an organization also needs shields for staff who lose income. Describe each worst case in the words of its final gate (the person loses income; the organization pays claims and loses trust); do not exaggerate it as bankruptcy or total loss.",
+   "note": "Single type. [Subject] An individual who is harassed at work, or an organization as an employer; keep their shields apart. For abuse by customers, use workplace_violence; for sexual harassment, see sexual_offence; for bullying at school, use bullying. STOP Rule: people at work who abuse their position or relationships to harass others (cannot be controlled). Never use 'the person being too sensitive' or 'a weak personality' as the STOP Rule. A → B (the harassment goes on unseen and unchecked: starting threat) → C1 (the person can no longer work: sick leave or resignation) → D1 (the person loses income) / C2 (staff leave: final threat) / C3 (the organization is held liable) → D2 (the organization pays claims) and D3 (trust in the organization is lost). The worst cases are D1, C2, D2 and D3; state '(via Gate D1)', '(via Gate C2)', '(via Gate D2)' or '(via Gate D3)'. Policies, training, consultation desks and keeping a diary depend on people and are not shields; automatic recording, retained logs and HR rules built into systems are. Recording or notes made by the person each time are not shields; in the reply, outside the prescription, mention that they help the recovery shields work, that secretly recording one's own conversations at work is in principle accepted as evidence in civil cases in Japan, and that some countries and US states require everyone's consent. In Japan, employers must take measures against power harassment, and against customer harassment from 1 October 2026; these duties are policies and desks, not shields. Draw all routes (C1 → D1, C2, and C3 → D2 and D3) for individuals and organizations alike: an organization also needs shields for staff who lose income. Describe each worst case in the words of its final gate (the person loses income; the organization pays claims and loses trust); do not exaggerate it as bankruptcy or total loss.",
    "structure": {
     "stop_rule": "People at work who abuse their position or relationships to harass others (cannot be controlled)",
     "start_threat": "The harassment goes on unseen and unchecked",
-    "threat_chain": "A → B (starting threat) → C1 → D1 / C2 → D2",
+    "threat_chain": "A → B (starting threat) → C1 / C2 / C3; C1 → D1; C3 → D2 / D3",
     "gates_without_shields": {
      "B": "the harassment goes on unseen and unchecked",
      "C2": {
-      "organization": "staff leave and the organization is held liable"
+      "organization": "staff leave"
      },
      "D1": "the person loses income",
      "D2": {
-      "organization": "the organization pays claims and loses trust"
+      "organization": "the organization pays claims"
+     },
+     "C3": {
+      "organization": "the organization is held liable"
+     },
+     "D3": {
+      "organization": "trust in the organization is lost"
      }
     },
     "final_gates": [
      "D1",
-     "D2"
+     "C2",
+     "D2",
+     "D3"
     ],
     "if_happening_now": "If you think about ending your life, call for help now (US 988, UK 116 123, Australia 13 11 14; in immediate danger US 911, UK 999, Australia 000, Japan 119). It is not your fault. See a doctor if you cannot sleep or work. Write down what was said, when and who was there, and keep messages. Ask for help outside your line management: HR, a union, or a public advice service (UK: Acas; Japan: the labour bureau's advice desks, and for your mental health the Kokoro no Mimi line, 0120-565-455, weekday evenings and weekends)."
    },
@@ -6634,7 +6689,7 @@
    ],
    "definition": "A child is harmed or goes missing, or a threat is made, while in a school's, nursery's or club's care.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
     "A1: an intruder tries to enter the school, nursery or club → B (a child is harmed or goes missing in the organization's care: starting threat)",
@@ -6642,25 +6697,31 @@
     "A3: a staff member or volunteer abuses a child, or makes sexual images of pupils (including fake images made with AI from their photos) → B",
     "A4: a child falls or is hurt while playing on equipment, hard surfaces or in the yard → B",
     "A5: a bomb threat or hoax emergency call reaches the school → B2 (staff cannot tell whether the threat is real, and pupils are evacuated or sent home) → C2 (threats keep coming, and lessons, meals and a safe place for pupils are lost)",
-    "A6: an offender or a car comes near a child who is walking home from the school or club → B3 (a child is taken, or hit by a car, on the way home) → C / D",
-    "A7: a child with a food allergy eats meals made for many children at the school or nursery → B7 (a meal that contains the allergen is planned for or served to the child) → C / D"
+    "A6: an offender or a car comes near a child who is walking home from the school or club → B3 (a child is taken, or hit by a car, on the way home) → C / D / D2",
+    "A7: a child with a food allergy eats meals made for many children at the school or nursery → B7 (a meal that contains the allergen is planned for or served to the child) → C / D / D2"
    ],
-   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2, A3 and A4 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable and loses parents' trust: closure). The worst cases are C and D; state '(via Gate C)' or '(via Gate D)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3). A4 covers injuries in play (falls from equipment, hard ground, collisions); choosing games and watching children depend on staff and are not shields, while the surfaces and equipment are. A5 (bomb threats and hoax calls, swatting) → B2 → C2 stands apart from A1 to A4: no child has been harmed. The reply says first: treat every threat as real, keep the caller on the line, call the police (US: 911) and follow their decision; CISA's bomb threat checklist and K-12 anonymized threat guidance help to plan. A6 (the way home) → B3 (a child is taken, or hit by a car, on the way home) → C / D stands apart from A1 to A4: the child has already left the site. Draw it only when the worry is about the way home. Watching the route and walking with the children depend on staff and are not shields. A7 (a child with a food allergy eats meals made for many children at the school or nursery) → B7 (a meal that contains the allergen is planned for or served to the child) → C / D stands apart from A1 to A4. Draw it only for food allergies in the organization's meals; a parent's question about a child's allergy or its treatment is medical. Gate B7 stays empty: checking the tray by eye and marking the dishes depend on staff and are not shields.",
+   "note": "Multi type. [Subject] An organization that looks after children: a school, nursery, daycare, after-school club or sports club. For a parent's worries about a child, use child_safety or bullying; for sexual offences in general, see sexual_offence. STOP Rule: intruders and offenders, and the limits of any staff team in watching many children at once (cannot be controlled). Never use 'careless teachers' as the STOP Rule. A1, A2, A3 and A4 converge on B (a child is harmed or goes missing in the organization's care: starting threat) → C (the child is seriously harmed: final threat) and → D (the organization is held liable) / D2 (parents' trust is lost) → E (closure). The worst cases are C and E; state '(via Gate C)' or '(via Gate E)'. Head counts, supervision rotas and safeguarding training depend on people and are not shields; locked entrances, sensors, checks and design are. A3 includes a staff member who makes sexual images of pupils, real or made with AI from their photos; the reply says to report to the police (US: and NCMEC's CyberTipline) and, for pupils under 18, points families to Take It Down. For a parent's worry about such images of their own child, use online_extortion (A3). A4 covers injuries in play (falls from equipment, hard ground, collisions); choosing games and watching children depend on staff and are not shields, while the surfaces and equipment are. A5 (bomb threats and hoax calls, swatting) → B2 → C2 stands apart from A1 to A4: no child has been harmed. The reply says first: treat every threat as real, keep the caller on the line, call the police (US: 911) and follow their decision; CISA's bomb threat checklist and K-12 anonymized threat guidance help to plan. A6 (the way home) → B3 (a child is taken, or hit by a car, on the way home) → C / D / D2 stands apart from A1 to A4: the child has already left the site. Draw it only when the worry is about the way home. Watching the route and walking with the children depend on staff and are not shields. A7 (a child with a food allergy eats meals made for many children at the school or nursery) → B7 (a meal that contains the allergen is planned for or served to the child) → C / D / D2 stands apart from A1 to A4. Draw it only for food allergies in the organization's meals; a parent's question about a child's allergy or its treatment is medical. Gate B7 stays empty: checking the tray by eye and marking the dishes depend on staff and are not shields.",
    "structure": {
     "stop_rule": "Intruders and offenders, road traffic outside the site, and the limits of any staff team in watching many children at once (cannot be controlled)",
     "start_threat": "A child is harmed or goes missing in the organization's care",
-    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D; A5 → B2 → C2; A6 → B3 → C / D; A7 → B7 → C / D",
+    "threat_chain": "A1 / A2 / A3 / A4 → B (starting threat) → C / D / D2; A5 → B2 → C2; A6 → B3 → C / D / D2; A7 → B7 → C / D / D2; D → E; D2 → E",
     "gates_without_shields": {
      "C": "the child is seriously harmed",
      "D": {
-      "organization": "the organization is held liable and loses parents' trust: closure"
+      "organization": "the organization is held liable"
      },
      "C2": {
       "organization": "threats keep coming, and lessons, meals and a safe place for pupils are lost"
+     },
+     "D2": {
+      "organization": "parents' trust is lost"
+     },
+     "E": {
+      "organization": "closure"
      }
     },
     "final_gates": [
-     "D",
+     "E",
      "C2"
     ],
     "stop_rule_by_entry": {
@@ -6749,7 +6810,7 @@
    },
    "worst_case_shields": [
     "(via Gate C) [Recovery][Organization] Accident insurance for children in the organization's care (Japan: the Japan Sport Council's injury and accident benefit for schools and nurseries; an after-school club run separately from a school is not covered and needs its own accident insurance, such as Sports Safety Insurance, which also covers the way to and from the club): Treatment and compensation for injured children are paid within the scheme.",
-    "(via Gate D) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy.",
+    "(via Gate E) [Recovery][Organization] Liability and abuse liability insurance: Claims against the organization are paid within the policy.",
     "(via Gate C2) [Recovery][Organization] Property and business interruption insurance with a denial-of-access or threat extension: Extra costs and lost income are paid when the authorities close the site after a threat. Limit: the extension is optional, and the threat must usually lead to an official order."
    ],
    "last_checked": "2026-12-16 23:59"
@@ -7055,15 +7116,18 @@
    "entry_routes": [
     "A: wear, a fault or a failed part in an elevator, escalator, automatic door or mechanical car park → B (the equipment moves when it should not, stops suddenly or traps someone: starting threat)"
    ],
-   "note": "Single type. [Subject] An organization that owns or manages a building: a building owner, property manager, shop, station, hospital or apartment management association. STOP Rule: wear, faults and failed parts in building machinery (cannot be removed entirely). A → B (the equipment moves when it should not, stops suddenly or traps someone: starting threat) → C1 (someone is crushed, falls or is injured: final threat) / C2 (the owner is held liable and the building cannot be used) → D (lasting losses: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Warning signs and staff watching depend on people and are not shields; maintenance contracts, safety devices and remote monitoring are.",
+   "note": "Single type. [Subject] An organization that owns or manages a building: a building owner, property manager, shop, station, hospital or apartment management association. STOP Rule: wear, faults and failed parts in building machinery (cannot be removed entirely). A → B (the equipment moves when it should not, stops suddenly or traps someone: starting threat) → C1 (someone is crushed, falls or is injured: final threat) / C2 (the owner is held liable) / C3 (the building cannot be used) → D (lasting losses: closure). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Warning signs and staff watching depend on people and are not shields; maintenance contracts, safety devices and remote monitoring are.",
    "structure": {
     "stop_rule": "Wear, faults and failed parts in building machinery (cannot be removed entirely)",
     "start_threat": "The equipment moves when it should not, stops suddenly or traps someone",
-    "threat_chain": "A → B (starting threat) → C1 / C2 → D",
+    "threat_chain": "A → B (starting threat) → C1 / C2 / C3; C2 → D; C3 → D",
     "gates_without_shields": {
      "C1": "someone is crushed, falls or is injured",
      "D": {
       "organization": "lasting losses: closure"
+     },
+     "C3": {
+      "organization": "the building cannot be used"
      }
     },
     "final_gates": [
@@ -7081,7 +7145,7 @@
      "[Defense][Organization] Protection against unintended car movement and earthquake-controlled landing (Japan: required for new elevators since 2009, and the land ministry asks owners to add it to older ones, with subsidies in some municipalities; EU: EN 81-20), and door safety edges and light curtains on elevators and automatic doors: The car is stopped if it starts to move with the doors open, stops at a floor in an earthquake, and doors reopen when they touch a person, which breaks the chain to Gate C1.",
      "[Detection][Organization] An emergency phone in the car connected to a 24-hour monitoring centre: A trapped passenger reaches help at once, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
-    "Gate C2: the owner is held liable and the building cannot be used": []
+    "Gate C2: the owner is held liable": []
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Facility or premises liability insurance: Compensation for people injured by the building's equipment is paid.",
@@ -8206,13 +8270,15 @@
     "A1: a front company of organized crime or a sanctioned party becomes a customer, supplier, partner or investor → B (the organization is dealing with or paying a criminal or sanctioned party: starting threat)",
     "A2: an organized crime group demands protection money or tries to extort the organization → B"
    ],
-   "note": "Multi type. [Subject] An organization (a company, a shop, a non-profit) that worries about dealing with organized crime or sanctioned parties, or about being extorted by them. For an individual recruited to move money, use money_mule; for supplies cut off by sanctions or war, use business_disaster; for violence against staff, use workplace_violence. STOP Rule: organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled). A1 (a front company or sanctioned party becomes a customer, supplier, partner or investor) and A2 (a demand for protection money or extortion) converge on B (the organization is dealing with or paying a criminal or sanctioned party: starting threat) → C (money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out) → D (bank accounts are closed, penalties are imposed, and customers and contracts are lost: final threat). The worst case is D; state '(via Gate D)'. Gate A2 holds only the legal stop order; refusing and consulting the police are actions to name in the reply, outside the map. Reporting is not a shield. Gate D stays empty: penalties and lost trust have no insurance. Draw A1 for customers, suppliers, partners, investors and sanctions, A2 for protection money and extortion; both if the worry names neither.",
+   "note": "Multi type. [Subject] An organization (a company, a shop, a non-profit) that worries about dealing with organized crime or sanctioned parties, or about being extorted by them. For an individual recruited to move money, use money_mule; for supplies cut off by sanctions or war, use business_disaster; for violence against staff, use workplace_violence. STOP Rule: organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled). A1 (a front company or sanctioned party becomes a customer, supplier, partner or investor) and A2 (a demand for protection money or extortion) converge on B (the organization is dealing with or paying a criminal or sanctioned party: starting threat) → C (money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out) → D1 (bank accounts are closed) / D2 (penalties are imposed) / D3 (customers and contracts are lost), all final threats. The worst cases are D1, D2 and D3; state '(via Gate D1)', '(via Gate D2)' or '(via Gate D3)'. Gate A2 holds only the legal stop order; refusing and consulting the police are actions to name in the reply, outside the map. Reporting is not a shield. Gates D1, D2 and D3 stay empty: penalties and lost trust have no insurance. Draw A1 for customers, suppliers, partners, investors and sanctions, A2 for protection money and extortion; both if the worry names neither.",
    "structure": {
     "stop_rule": "Organized crime groups, their front companies and sanctioned parties that seek to trade with, extort or move money through businesses (cannot be controlled)",
     "start_threat": "The organization is dealing with or paying a criminal or sanctioned party",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2 / D3",
     "final_gates": [
-     "D"
+     "D1",
+     "D2",
+     "D3"
     ],
     "stop_rule_by_entry": {
      "A1": "Organized crime groups, their front companies and sanctioned parties that seek to trade with businesses",
@@ -8222,6 +8288,17 @@
      "Continuous re-screening of all existing customers, suppliers and payees whenever the sanctions lists or databases change (built into the screening service or the payment system)": [
       "A1"
      ]
+    },
+    "gates_without_shields": {
+     "D1": {
+      "organization": "bank accounts are closed"
+     },
+     "D2": {
+      "organization": "penalties are imposed"
+     },
+     "D3": {
+      "organization": "customers and contracts are lost"
+     }
     }
    },
    "key_shields": {
@@ -8235,8 +8312,7 @@
     "Gate B: the organization is dealing with or paying a criminal or sanctioned party (starting threat)": [
      "[Detection][Organization] Continuous re-screening of all existing customers, suppliers and payees whenever the sanctions lists or databases change (built into the screening service or the payment system): a counterparty that is listed after the first check is flagged, and payments to it are held, which breaks the chain to Gate C. The final decision rests with whoever reviews the match."
     ],
-    "Gate C: money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out": [],
-    "Gate D: bank accounts are closed, penalties are imposed, and customers and contracts are lost": []
+    "Gate C: money reaches the group, or the organization's accounts are used to move criminal money, and the police, regulators or the bank find out": []
    },
    "worst_case_shields": [],
    "last_checked": "2026-12-16 23:50"
@@ -8267,18 +8343,22 @@
     "A2: attackers compromise a script, plug-in or ad network that the website loads from another company → B",
     "A3: attackers change the website's domain or DNS records, so its address leads to their server → B"
    ],
-   "note": "Multi type. [Subject] An organization that runs a public website or online shop. For a website knocked offline by traffic, use service_outage; for data stolen from the organization's servers, use ransomware or phishing; for storage or pages left open by mistake, use data_leak_org. STOP Rule: hacktivists and criminals who attack public websites and their domain names, and flaws in website software and in the scripts and ads that sites load (cannot be controlled). A1 (a flaw or a stolen administrator password), A2 (a compromised third-party script, plug-in or ad network) and A3 (a hijacked domain name or DNS record) converge on B (the website shows or runs what the attackers put there: starting threat) → C (visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page) → D (customers and trust are lost, and the organization faces card-scheme penalties, regulators and claims). The worst case is D; state '(via Gate D)'. Checking the site by eye and asking web staff to be careful depend on people and are not shields; automatic updates, a web application firewall, phishing-resistant sign-in, script controls and registry lock are. Monitoring that finds a changed page, script or DNS record within minutes is not a shield: even when it works, the first visitors still see the page or have their cards stolen, so Gate C's threat can still happen. Draw A3 when the worry names the domain or DNS: the server itself is untouched, so restoring the page does not help. Reporting is not a shield. Gate C stays empty; its chain is broken at Gate B.",
+   "note": "Multi type. [Subject] An organization that runs a public website or online shop. For a website knocked offline by traffic, use service_outage; for data stolen from the organization's servers, use ransomware or phishing; for storage or pages left open by mistake, use data_leak_org. STOP Rule: hacktivists and criminals who attack public websites and their domain names, and flaws in website software and in the scripts and ads that sites load (cannot be controlled). A1 (a flaw or a stolen administrator password), A2 (a compromised third-party script, plug-in or ad network) and A3 (a hijacked domain name or DNS record) converge on B (the website shows or runs what the attackers put there: starting threat) → C (visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page) → D1 (the organization faces card-scheme penalties, regulators and claims) / D2 (customers and their trust are lost). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Checking the site by eye and asking web staff to be careful depend on people and are not shields; automatic updates, a web application firewall, phishing-resistant sign-in, script controls and registry lock are. Monitoring that finds a changed page, script or DNS record within minutes is not a shield: even when it works, the first visitors still see the page or have their cards stolen, so Gate C's threat can still happen. Draw A3 when the worry names the domain or DNS: the server itself is untouched, so restoring the page does not help. Reporting is not a shield. Gate C stays empty; its chain is broken at Gate B.",
    "structure": {
     "stop_rule": "Hacktivists and criminals who attack public websites and their domain names, and flaws in website software and in the scripts and ads that sites load (cannot be controlled)",
     "start_threat": "The website shows or runs what the attackers put there",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C → D1 / D2",
     "gates_without_shields": {
-     "D": {
-      "organization": "customers and trust are lost, and the organization faces card-scheme penalties, regulators and claims"
+     "D1": {
+      "organization": "the organization faces card-scheme penalties, regulators and claims"
+     },
+     "D2": {
+      "organization": "customers and their trust are lost"
      }
     },
     "final_gates": [
-     "D"
+     "D1",
+     "D2"
     ],
     "stop_rule_by_entry": {
      "A1": "Hacktivists and criminals who attack public websites, and flaws in website software",
@@ -8307,7 +8387,7 @@
     "Gate C: visitors see false or offensive content, are sent to scams or malware, or have card details stolen on the checkout page": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered within the policy."
+    "(via Gate D1) [Recovery][Organization] Cyber insurance that covers incident response, business interruption, card-scheme assessments where included, and claims from customers: the costs of recovering and of claims are covered within the policy."
    ],
    "last_checked": "2026-12-20"
   },
@@ -8396,17 +8476,21 @@
     "A1: criminals file claims or applications in bulk with stolen or made-up identities, often with bots or AI → B (false claims enter the system and swamp staff: starting threat)",
     "A2: an applicant sends forged or AI-made documents (a receipt, a payslip, a damage photo) → B"
    ],
-   "note": "Multi type. [Subject] An organization that pays claims, benefits, loans or refunds or opens accounts: a public agency, an insurer, a bank, a shop. For a person whose name was used for a false claim, use service_breach (A3); for staff who steal, use embezzlement; for a site flooded with traffic and no false claims, use service_outage (put it in other_worries when a portal is also down). STOP Rule: criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled). A1 (claims in bulk) and A2 (forged documents) → B (false claims enter the system: starting threat) → C (money is paid or an account is opened for a criminal) → D (the losses are not recovered and trust is lost: final threat). The worst case is D; state '(via Gate D)'. Staff checking by eye is not a shield. Identity checks shut out some honest people, so the reply says to keep a way to apply in person.",
+   "note": "Multi type. [Subject] An organization that pays claims, benefits, loans or refunds or opens accounts: a public agency, an insurer, a bank, a shop. For a person whose name was used for a false claim, use service_breach (A3); for staff who steal, use embezzlement; for a site flooded with traffic and no false claims, use service_outage (put it in other_worries when a portal is also down). STOP Rule: criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled). A1 (claims in bulk) and A2 (forged documents) → B (false claims enter the system: starting threat) → C (money is paid or an account is opened for a criminal) → D1 (the losses are not recovered: final threat) / D2 (honest people lose trust in the organization: final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Staff checking by eye is not a shield. Identity checks shut out some honest people, so the reply says to keep a way to apply in person.",
    "structure": {
     "stop_rule": "Criminals who file false claims with stolen or made-up identities, and people who forge documents (cannot be controlled)",
     "start_threat": "False claims enter the system",
-    "threat_chain": "A1 / A2 → B (starting threat) → C → D",
+    "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2",
     "final_gates": [
-     "D"
+     "D1",
+     "D2"
     ],
     "gates_without_shields": {
-     "D": {
-      "organization": "the losses are not recovered, and honest people lose trust in the organization"
+     "D1": {
+      "organization": "the losses are not recovered"
+     },
+     "D2": {
+      "organization": "honest people lose trust in the organization"
      }
     },
     "stop_rule_by_entry": {
@@ -8430,7 +8514,7 @@
     "Gate C: money is paid or an account is opened for a criminal": []
    },
    "worst_case_shields": [
-    "(via Gate D) [Recovery][Organization] Crime or cyber insurance that covers fraudulent claims and computer fraud: Part of the loss is paid within the policy. Limit: public bodies often cannot buy it, and many policies leave out payments that staff approved."
+    "(via Gate D1) [Recovery][Organization] Crime or cyber insurance that covers fraudulent claims and computer fraud: Part of the loss is paid within the policy. Limit: public bodies often cannot buy it, and many policies leave out payments that staff approved."
    ],
    "last_checked": "2026-12-20"
   },
@@ -8449,20 +8533,20 @@
    ],
    "definition": "A fraudulent worker with a stolen or AI-made identity is hired remotely, sends the pay to a sanctioned regime or steals the organization's data.",
    "stop_rule_type": "multi",
-   "max_depth": "D",
+   "max_depth": "E",
    "subject_type": "organization",
    "entry_routes": [
     "A1: a fake applicant with a stolen or AI-made identity applies for a remote job, using AI or a stand-in in the interview and technical test → B (starting threat)",
     "A2: a fake contractor takes work through a freelance or outsourcing platform under a stolen or borrowed identity → B"
    ],
-   "note": "Multi type. [Subject] An organization that hires remote staff or contractors. For a job seeker offered a fake job, or a developer sent malware in a fake job interview, use fake_job_scam or malware_infection; for an individual recruited to move money, use money_mule; for a staff member who leaks or posts data, use data_leak_org or sns_leakage. STOP Rule: fraudulent remote workers, including North Korean IT workers, who use stolen or fake identities, AI-written résumés, AI help in technical tests, stand-ins and laptop farms to get jobs and contracts (cannot be controlled). A1 (a remote job applicant) and A2 (a contractor through a freelance or outsourcing platform) converge on B (the fraudulent worker is hired and works on the organization's systems from a hidden location: starting threat) → C1 (the pay goes on to a sanctioned regime) → D1 (sanctions penalties; final threat) and B → C2 (source code, data or crypto assets are stolen, or malware is planted) → D2 (extortion or a leak and lost trust; final threat). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Interviewers' judgment, HR training and checking references by hand depend on people and are not shields; automatic identity checks, device and sign-in controls, payment rules, blocks on sending files out and automatic suspension on theft are. Least privilege is not a shield at C2: working as designed, it still leaves the worker the code and data the task needs, to steal or to plant malware in. Reporting to the police or regulators is not a shield. Gates D1 and D2 stay empty. Draw A1 for employees, A2 for contractors and freelance platforms, both if the worry names neither.",
+   "note": "Multi type. [Subject] An organization that hires remote staff or contractors. For a job seeker offered a fake job, or a developer sent malware in a fake job interview, use fake_job_scam or malware_infection; for an individual recruited to move money, use money_mule; for a staff member who leaks or posts data, use data_leak_org or sns_leakage. STOP Rule: fraudulent remote workers, including North Korean IT workers, who use stolen or fake identities, AI-written résumés, AI help in technical tests, stand-ins and laptop farms to get jobs and contracts (cannot be controlled). A1 (a remote job applicant) and A2 (a contractor through a freelance or outsourcing platform) converge on B (the fraudulent worker is hired and works on the organization's systems from a hidden location: starting threat) → C1 (the pay goes on to a sanctioned regime) → D1 (sanctions penalties; final threat) and B → C2 (source code, data or crypto assets are stolen, or malware is planted) → D2 (extortion or a leak) → E2 (trust in the organization is lost; final threat). The worst cases are D1 and E2; state '(via Gate D1)' or '(via Gate E2)'. Interviewers' judgment, HR training and checking references by hand depend on people and are not shields; automatic identity checks, device and sign-in controls, payment rules, blocks on sending files out and automatic suspension on theft are. Least privilege is not a shield at C2: working as designed, it still leaves the worker the code and data the task needs, to steal or to plant malware in. Reporting to the police or regulators is not a shield. Gates D1, D2 and E2 stay empty. Draw A1 for employees, A2 for contractors and freelance platforms, both if the worry names neither.",
    "structure": {
     "stop_rule": "Fraudulent remote workers, including North Korean IT workers, who use stolen or fake identities, AI-written résumés, AI help in technical tests, stand-ins and laptop farms to get jobs and contracts (cannot be controlled)",
     "start_threat": "The fraudulent worker is hired and works on the organization's systems from a hidden location",
-    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2; C1 → D1; C2 → D2",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2; C1 → D1; C2 → D2 → E2",
     "final_gates": [
      "D1",
-     "D2"
+     "E2"
     ],
     "audiences": [
      "organization"
@@ -8471,7 +8555,12 @@
      "A1": "Fraudulent workers, including North Korean IT workers, who use stolen or AI-made identities, AI help and stand-ins to get remote jobs",
      "A2": "Fraudulent workers, including North Korean IT workers, who take contracts through freelance platforms under stolen or borrowed identities"
     },
-    "if_happening_now": "Suspend the worker's accounts and access at once without warning them, keep the laptop and the logs, hold further pay, and contact the police and your lawyer."
+    "if_happening_now": "Suspend the worker's accounts and access at once without warning them, keep the laptop and the logs, hold further pay, and contact the police and your lawyer.",
+    "gates_without_shields": {
+     "E2": {
+      "organization": "trust in the organization is lost"
+     }
+    }
    },
    "key_shields": {
     "Gate A1: a fake applicant with a stolen or AI-made identity applies for a remote job, using AI or a stand-in in the interview and technical test": [
@@ -8493,10 +8582,10 @@
     "Gate C1: the pay goes to the worker and on to North Korea or another sanctioned regime": [],
     "Gate C2: the worker uses the access to steal source code, data or crypto assets, or plants malware": [],
     "Gate D1: the organization has paid a sanctioned party and faces penalties, and its bank and partners find out": [],
-    "Gate D2: the stolen data is used to extort the organization or is leaked, and trust is lost": []
+    "Gate D2: the stolen data is used to extort the organization or is leaked": []
    },
    "worst_case_shields": [
-    "(via Gate D2) [Recovery][Organization] Cyber insurance with data breach and cyber extortion cover: response costs, legal fees and damages after the theft are covered, so the organization does not fail financially. Limit: policies may exclude losses tied to sanctions breaches."
+    "(via Gate E2) [Recovery][Organization] Cyber insurance with data breach and cyber extortion cover: response costs, legal fees and damages after the theft are covered, so the organization does not fail financially. Limit: policies may exclude losses tied to sanctions breaches."
    ],
    "last_checked": "2026-12-20 08:30"
   },
@@ -9396,27 +9485,30 @@
    ],
    "definition": "At an attraction such as a zip line, a high ropes course or a trampoline park, a guest falls or hits something and is badly hurt.",
    "stop_rule_type": "multi",
-   "max_depth": "C",
+   "max_depth": "D",
    "subject_type": "organization",
    "entry_routes": [
     "A1: a guest comes down a zip line fast, whatever the weather and the guest's weight → B (the guest hits something or falls: starting threat)",
     "A2: a guest has to move the safety line from one cable to the next on a high course → B",
     "A3: a guest jumps high on a trampoline → B"
    ],
-   "note": "Multi type. [Subject] An organization that runs an attraction. For play equipment at a school or nursery, use school_safety; for an elevator or an automatic door, use building_equipment; for staff who are hurt, use workplace_injury; for a pool, use water_accident. STOP Rule: height, speed and guests who move in unexpected ways (cannot be controlled). Never use 'careless guests' as the STOP Rule. A1 (a guest comes down a zip line fast, whatever the weather and the guest's weight), A2 (a guest has to move the safety line from one cable to the next on a high course) and A3 (a guest jumps high on a trampoline) converge on B (the guest hits something or falls: starting threat) → C1 (the guest is badly hurt: final threat) / C2 (the organization is held liable and may have to close: final threat). The worst cases are C1 and C2; state '(via Gate C1)' or '(via Gate C2)'. Briefings, rules for guests and staff who watch depend on people and are not shields; brakes, belay systems and padded courts built to a standard are. Draw A1 for a zip line, A2 for a high course, A3 for trampolines; all three if the worry names no attraction.",
+   "note": "Multi type. [Subject] An organization that runs an attraction. For play equipment at a school or nursery, use school_safety; for an elevator or an automatic door, use building_equipment; for staff who are hurt, use workplace_injury; for a pool, use water_accident. STOP Rule: height, speed and guests who move in unexpected ways (cannot be controlled). Never use 'careless guests' as the STOP Rule. A1 (a guest comes down a zip line fast, whatever the weather and the guest's weight), A2 (a guest has to move the safety line from one cable to the next on a high course) and A3 (a guest jumps high on a trampoline) converge on B (the guest hits something or falls: starting threat) → C1 (the guest is badly hurt: final threat) / C2 (the organization is held liable) → D (the organization has to close: final threat). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. Briefings, rules for guests and staff who watch depend on people and are not shields; brakes, belay systems and padded courts built to a standard are. Draw A1 for a zip line, A2 for a high course, A3 for trampolines; all three if the worry names no attraction.",
    "structure": {
     "stop_rule": "Height, speed and guests who move in unexpected ways (cannot be controlled)",
     "start_threat": "The guest hits something or falls",
-    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2",
+    "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2; C2 → D",
     "gates_without_shields": {
      "C1": "the guest is badly hurt",
      "C2": {
-      "organization": "the organization is held liable and may have to close"
+      "organization": "the organization is held liable"
+     },
+     "D": {
+      "organization": "the organization has to close"
      }
     },
     "final_gates": [
      "C1",
-     "C2"
+     "D"
     ],
     "stop_rule_by_entry": {
      "A1": "The speed of a rider on a cable",
@@ -9444,7 +9536,7 @@
    },
    "worst_case_shields": [
     "(via Gate C1) [Recovery][Organization] Accident insurance for guests: Treatment and an injury benefit are paid within the policy, whoever is at fault.",
-    "(via Gate C2) [Recovery][Organization] Facility liability insurance (Japan: e.g. Tokio Marine & Nichido's facility liability insurance): Compensation and legal costs are paid within the policy when the organization is liable."
+    "(via Gate D) [Recovery][Organization] Facility liability insurance (Japan: e.g. Tokio Marine & Nichido's facility liability insurance): Compensation and legal costs are paid within the policy when the organization is liable."
    ],
    "last_checked": "2026-12-26 15:00"
   },

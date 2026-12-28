@@ -50,9 +50,9 @@ test("a sound prescription has no faults, wherever the model stopped", () => {
 });
 
 test("the faults of the first ten judged cases are found", () => {
-  const bess = drawn("industrial_major_accident", "individual", "E", true);
-  bess.threats.find((gate) => gate.id === "Gate D1").next_threats = ["Gate E"];
-  assert.match(MapQuality.problems(bess).join(), /Gate D1 is a final threat in the knowledge base, but the map goes on to Gate E/);
+  const ship = drawn("public_transport_accident", "individual", "D", true);
+  ship.threats.find((gate) => gate.id === "Gate C1").next_threats = ["Gate D2"];
+  assert.match(MapQuality.problems(ship).join(), /Gate C1 is a final threat in the knowledge base, but the map goes on to Gate D2/);
   const water = drawn("environmental_pollution", "individual", "C", true);
   const filter = water.threats.flatMap((gate) => gate.shields).find((shield) => shield.name.startsWith("Mechanical ventilation"));
   water.threats.find((gate) => gate.id === "Gate B").shields.push(filter);
