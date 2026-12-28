@@ -3628,3 +3628,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Moved to the gate they protect: phishing, encryption of stored data (G231 → F231); overseas_crisis, trip registration and traveller tracking (C1 → B); digital_legacy, emergency access in a password manager (C1 and C2 → B).
 - Removed, by the rule on limits and alerts of the same day: smishing (instant card alerts, F1), belongings_theft (instant card alerts, D2), bec_fraud (bank transfer limits, H), doorstep_scam (card controls and low ATM limits, E). service_breach keeps its card alerts at C2, because the card can be locked and the charge disputed before it is billed.
 - Not yet tested on a real model.
+
+## 2026-12-28 (fake_demand_notice: a shield for organizations at D2)
+- fake_demand_notice, organization, D2: added a fraud alert on the organization's business credit reports (US). An outside review by another AI pointed at the empty gate.
+- Not added: a consumer backup line for comms_outage C2. The carriers' consumer service in Japan ended on 2026-08-31 (au), as the note of the category already says.
+- Not yet tested on a real model.

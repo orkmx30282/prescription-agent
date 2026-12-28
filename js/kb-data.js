@@ -7782,7 +7782,9 @@ export const KB = {
     "Gate C1: the money is paid": [
      "[Detection][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate D1. Limit: UK sterling payments only, and the bank decides which payments to hold."
     ],
-    "Gate C2: an SSN, ID or bank details are confirmed to the caller": []
+    "Gate C2: an SSN, ID or bank details are confirmed to the caller": [
+     "[Deterrence][Organization] Fraud alert placed on the organization's business credit reports (US: Dun & Bradstreet, Equifax and Experian): Lenders are asked to contact the organization before they open an account in its name, which breaks the chain to Gate D2."
+    ]
    },
    "worst_case_shields": [
     "(via Gate D1) [Recovery][Individual] Card dispute rights and reimbursement schemes (US: credit card billing-error disputes under the Fair Credit Billing Act; UK: mandatory reimbursement of authorised push payment fraud by the paying bank, up to £85,000, since 7 October 2024; Japan: damage recovery payments from frozen criminal accounts under the Act on Damage Recovery Benefits for Bank Transfer Fraud): Some or all of the money paid can be returned. Crypto payments usually cannot be reversed, and money paid by gift card or cash is hard to get back.",
