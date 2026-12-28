@@ -54,6 +54,7 @@ export class PrescriptionRules {
   /**
    * The value of "category" for a worry that is not in the knowledge base.
    */
+  static GATE_A = "Gate A is the outside cause itself, such as dry winter air or wild birds. If a device, a setting or a contract can keep an event from happening, that event is not Gate A: make it Gate B and write the shield there.";
   static UNREGISTERED = "unregistered";
 
   /**
@@ -1707,6 +1708,59 @@ export class PrescriptionRules {
   }
 
   /**
+   * File each deterrence shield of a draft at the gate the agent wrote it at. Agents list a shield at
+   * the gate whose threat it keeps from happening, but often end its summary with the next gate, and
+   * the page goes by the gate the summary names. A shield at an A gate stays: it stops the next one.
+   * Defense shields are not moved: App.askWhichGate asks the agent about them once.
+   *
+   * :param map: The prescription map, with its links in order.
+   * :return: A copy of the map in which such a shield names its own gate.
+   */
+  static nameOwnGate(map) {
+    const copy = structuredClone(map);
+    if (copy?.category !== PrescriptionRules.UNREGISTERED || !Array.isArray(copy.threats)) {
+      return copy;
+    }
+    for (const { gate, shield } of PrescriptionRules.shieldsNamingNext(copy).filter((item) => item.kind === "deterrence")) {
+      const summary = String(shield.summary || "").trim().replace(/[.\s]+$/, "")
+        .replace(/,?\s*(?:(?:which|that|and|so it) )?breaks the chain to (?:Gate [A-Z][0-9]*|the worst case)$/i, "");
+      shield.summary = `${summary}, which breaks the chain to ${gate.id}.`;
+    }
+    return copy;
+  }
+
+  /**
+   * Find the gate shields of a draft that sit at Gate B or later and do not name that gate: they
+   * name a gate it leads to, the worst case, or no gate at all.
+   *
+   * :param map: The prescription map.
+   * :return: [{gate, shield, kind, target}], kind being the shield's type, given or read from its words.
+   */
+  static shieldsNamingNext(map) {
+    const gates = (Array.isArray(map?.threats) ? map.threats : []).filter((gate) => gate && typeof gate === "object");
+    const found = [];
+    for (const gate of gates) {
+      const letter = PrescriptionRules.parseId(gate.id)?.letter;
+      if (!letter || letter === "A") {
+        continue;
+      }
+      for (const shield of Array.isArray(gate.shields) ? gate.shields : []) {
+        const summary = String(shield?.summary || "");
+        const named = [...summary.matchAll(/Gates? [A-Z][0-9]*/g)].map((match) => match[0]);
+        const target = /breaks the chain to (Gate [A-Z][0-9]*|the worst case)/i.exec(summary)?.[1] || "";
+        const later = /^Gate/.test(target) && PrescriptionRules.parseId(target)?.letter > letter;
+        if (named.includes(gate.id) || !(later || !named.length)) {
+          continue;
+        }
+        const words = `${shield.name || ""} ${summary}`;
+        const kind = String(shield.type || PrescriptionRules.inferType(words) || "defense").trim().toLowerCase();
+        found.push({ gate, shield, kind, target });
+      }
+    }
+    return found;
+  }
+
+  /**
    * Mend the form of a draft the agent wrote for an unregistered worry: gates numbered instead of
    * lettered, links written as words or left out, a link back, two steps on one level, is_final
    * that does not match the links, and a shield placed at the very gate it keeps from happening.
@@ -2207,7 +2261,7 @@ export class PrescriptionRules {
           if (target && !ids.has(target[1])) {
             problems.push(`"${String(shield.name || "").slice(0, 60)}" at ${gate.id} says it breaks the chain to ${target[1]}, but the map has no ${target[1]}. Name the gate it really stops; a shield that works only after the final gate belongs to the worst case.`);
           } else if (target && target[1] === gate.id && !gates.some((other) => (other.next_threats || []).includes(gate.id))) {
-            problems.push(`"${String(shield.name || "").slice(0, 60)}" names ${gate.id}, which comes straight from the root cause: no shield keeps it from happening. Name the gate whose threat this shield keeps from happening.`);
+            problems.push(`"${String(shield.name || "").slice(0, 60)}" names ${gate.id}, which comes straight from the root cause: no shield keeps it from happening. ${PrescriptionRules.GATE_A}`);
           } else if (target && target[1] !== gate.id && order(target[1]) <= order(gate.id)) {
             problems.push(`"${String(shield.name || "").slice(0, 60)}" is listed at ${gate.id} but names ${target[1]}, an earlier gate. List each shield at the gate whose threat it keeps from happening, and name that gate.`);
           }

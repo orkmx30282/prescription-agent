@@ -37,6 +37,8 @@ export class App {
     this.choiceStatus = document.getElementById("map-choice-status");
     this.choice = null;
     this.askStart = true;
+    this.askGate = true;
+    this.askedGate = false;
     this.askedStart = "";
     this.askedAll = "";
     this.brokenCalls = 0;
@@ -417,7 +419,12 @@ export class App {
     }
     // Smaller models often slip in the form of a draft (links, levels, catalogue names). Mend the
     // form here, so a refusal is left for what the agent has to think about again.
-    map = PrescriptionRules.tidyDraft(PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map)));
+    map = PrescriptionRules.fixGateIds(PrescriptionRules.fixSubject(map));
+    const unsure = this.askGate ? this.askWhichGate(map) : null;
+    if (unsure) {
+      return unsure;
+    }
+    map = PrescriptionRules.tidyDraft(PrescriptionRules.nameOwnGate(map));
     map = PrescriptionRules.restoreKbNames(PrescriptionRules.dropPlaceholders(map));
     map = PrescriptionRules.mergeWorstCases(PrescriptionRules.dedupeShields(map));
     const check = PrescriptionRules.check(map);
@@ -430,6 +437,23 @@ export class App {
     this.draw(map);
     const shields = map.threats.reduce((sum, gate) => sum + (gate.shields || []).length, 0);
     return { ok: true, version: this.version, gates: map.threats.length, shields: shields };
+  }
+
+  /**
+   * Ask once about defense shields that sit at one gate and name the next, the worst case or no gate:
+   * one that prevents the first threat and one that stops the second look the same. It is not counted as a refused draft.
+   *
+   * :param map: The draft.
+   * :return: {ok: false, reason} the first time a draft has such shields, else null.
+   */
+  askWhichGate(map) {
+    const unsure = PrescriptionRules.shieldsNamingNext(map).filter((item) => item.kind === "defense");
+    if (map?.category !== PrescriptionRules.UNREGISTERED || !unsure.length || this.askedGate) {
+      return null;
+    }
+    this.askedGate = true;
+    const lines = unsure.map(({ gate, shield, target }) => `"${String(shield.name || "").slice(0, 60)}" is listed at ${gate.id} (${gate.description}) but ${target ? `names ${target}` : "names no gate"}. If it keeps ${gate.id}'s threat from happening, name ${gate.id}. If it works only after ${gate.id} has happened, list it at the later gate whose threat it stops and name that gate.`);
+    return { ok: false, reason: `Nothing is drawn yet. ${lines.join(" ")} Then call show_prescription again.` };
   }
 
   /**
@@ -453,6 +477,7 @@ export class App {
    */
   draw(map) {
     this.refused = 0;
+    this.askedGate = false;
     this.askedStart = "";
     this.askedAll = "";
     this.brokenCalls = 0;
