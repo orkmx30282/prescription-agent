@@ -3623,3 +3623,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - animal_disease: six shields were written at Gate C (birds are infected) although they keep the virus from being brought in. The vehicle wash is now at B1; shower-in / shower-out and boot dips at B2; bird-proof netting, no standing water or feed spills, and rodent-proofing at B3. The rodent sensors stay at C, because they find rodents after they have come in. B3 now names wild birds too. Two outside reviews by other AIs pointed at the empty gates.
 - carbon_monoxide: Gate C is "carbon monoxide builds up" (one threat). The alarm stays at D.
 - Not yet tested on a real model.
+
+## 2026-12-28 (shields one gate off, and limits that do not keep the threat from happening)
+- Moved to the gate they protect: phishing, encryption of stored data (G231 → F231); overseas_crisis, trip registration and traveller tracking (C1 → B); digital_legacy, emergency access in a password manager (C1 and C2 → B).
+- Removed, by the rule on limits and alerts of the same day: smishing (instant card alerts, F1), belongings_theft (instant card alerts, D2), bec_fraud (bank transfer limits, H), doorstep_scam (card controls and low ATM limits, E). service_breach keeps its card alerts at C2, because the card can be locked and the charge disputed before it is billed.
+- Not yet tested on a real model.
