@@ -135,7 +135,7 @@ export class WorrySearch {
   /**
    * A person's own illness, symptoms or medicines: outside this site.
    */
-  static MEDICAL = /\b(?:my|his|her|their|has|i have|i've got|having) (?:\w+ ){0,2}(?:hurts?|aches?|aching|pains?|cancer|tumou?r|symptoms?|illness|disease|diabetes|blood (?:pressure|sugar)|cholesterol|medications?|medicines?|pills?|depression|anxiety|rash|fever|cough|covid|flu|stroke|heart attack|seizures?|infection|allerg\w+|asthma|migraines?)\b|\b(?:back|head|knees?|stomach|tooth|leg|neck|throat|chest) (?:is|are) (?:killing|sore|hurting|bleeding)|\b(?:chest pains?|headaches?|stomach ?aches?|toothache|side effects?|diagnosed|antidepressants?|antibiotics?|insulin|chemo\w*|a lump|can(?:'|’)?t breathe|cannot breathe|covid|heart attack|having a stroke|pregnan\w+|miscarriage|vomit\w*|dizzy|insomnia|surgery|vaccines?|moles?|ibuprofen|aspirin|blood thinners?|seizures?|diabet\w+|threw up|throwing up|heart (?:is )?(?:racing|pounding)|(?:cannot|can'?t) sleep|bleeding)\b/i;
+  static MEDICAL = /\b(?:my|his|her|their|has|i have|i've got|having) (?:\w+ ){0,2}(?:hurts?|aches?|aching|pains?|cancer|tumou?r|symptoms?|illness|disease|diabetes|blood (?:pressure|sugar)|cholesterol|medications?|medicines?|pills?|depression|anxiety|rash|fever|cough|covid|flu|stroke|heart attack|seizures?|infection|allerg\w+|asthma|migraines?)\b|\b(?:back|head|knees?|stomach|tooth|leg|neck|throat|chest) (?:is|are) (?:killing|sore|hurting|bleeding)|\b(?:chest pains?|headaches?|stomach ?aches?|toothache|side effects?|diagnosed|antidepressants?|antibiotics?|insulin|chemo\w*|a lump|can(?:'|’)?t breathe|cannot breathe|covid|heart attack|having a stroke|pregnan\w+|miscarriage|vomit\w*|dizzy|insomnia|surgery|vaccines?|moles?|ibuprofen|aspirin|blood thinners?|seizures?|diabet\w+|threw up|throwing up|heart (?:is )?(?:racing|pounding)|bleeding)\b/i;
 
   /**
    * Words that may mean the person is in danger from themselves.
@@ -172,9 +172,10 @@ export class WorrySearch {
       Object.keys(data.key_shields || {}).forEach((gate) => add(gate.replace(/^Gate \w+:/, ""), 1));
       (data.keywords || []).forEach((keyword) => add(keyword, 2.5));
       add(names[id], 3);
-      add(WorrySearch.EVERYDAY[id], 3);
+      const size = weights.size;
+      add(WorrySearch.EVERYDAY[id], 4);
       const forOrganization = PrescriptionRules.assemble({ category: id, audience: "organization", starting_points: [] }).ok;
-      return { id, weights, forOrganization, length: Math.sqrt(8 + weights.size), phrases: (data.keywords || []).map((keyword) => ` ${WorrySearch.words(keyword).join(" ")} `).filter((phrase) => phrase.trim().includes(" ")) };
+      return { id, weights, forOrganization, length: Math.sqrt(8 + size), phrases: (data.keywords || []).map((keyword) => ` ${WorrySearch.words(keyword).join(" ")} `).filter((phrase) => phrase.trim().includes(" ")) };
     });
     this.rarity = new Map();
     for (const { weights } of this.entries) {
