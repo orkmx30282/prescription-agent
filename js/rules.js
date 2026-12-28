@@ -54,7 +54,7 @@ export class PrescriptionRules {
   /**
    * The value of "category" for a worry that is not in the knowledge base.
    */
-  static GATE_A = "Gate A is the outside cause itself, such as dry winter air or wild birds. If a device, a setting or a contract can keep an event from happening, that event is not Gate A: make it Gate B and write the shield there.";
+  static GATE_A = "Gate A is the outside cause itself, such as dry winter air or wild birds. If a device, a setting or a contract can keep an event from happening, that event is not Gate A: make it Gate B and write the shield there. A backup does not keep the first device from failing: write it at the next gate, whose threat it stops, such as the water getting cold.";
   static UNREGISTERED = "unregistered";
 
   /**
@@ -1982,14 +1982,27 @@ export class PrescriptionRules {
     }
     // A worst case titled with its final gate's words and more ("..., resulting in death, serious
     // injury or financial ruin") adds harm the gate does not name: keep the gate's own words.
+    const shortened = new Set();
     for (const item of copy.worst_cases) {
       const via = /\s*\(via [^)]*\)\s*$/i.exec(String(item?.description || ""))?.[0] || "";
       const gate = item && gates.find((one) => one.is_final && plain(one.description) && plain(item.description) !== plain(one.description)
         && plain(item.description).startsWith(`${plain(one.description)} `));
       if (gate) {
         item.description = `${String(gate.description).trim()}${via}`;
+        shortened.add(item);
       }
     }
+    // Two worst cases that now have the same words ("..., resulting in death" and "..., resulting in
+    // permanent disability") are one: keep the first, with the shields of both.
+    copy.worst_cases = copy.worst_cases.filter((item, index, all) => {
+      const first = all.slice(0, index).find((other) => plain(other?.description) === plain(item?.description));
+      if (!first || !(shortened.has(first) || shortened.has(item))) {
+        return true;
+      }
+      const names = new Set((first.shields || []).map((shield) => PrescriptionRules.nameKey(shield?.name)));
+      first.shields = [...(first.shields || []), ...(item.shields || []).filter((shield) => !names.has(PrescriptionRules.nameKey(shield?.name)))];
+      return false;
+    });
     // "(via Gate D)" when the map has no Gate D: with one final gate it means that gate; otherwise
     // the note is dropped, since it would name a gate the visitor cannot find.
     const gateIds = new Set(gates.map((gate) => gate.id));

@@ -230,6 +230,7 @@ function usage(trace) {
 async function runOne(text) {
   App.page.clearPrescription();
   App.page.refused = 0;
+  App.page.askedGate = false;
   App.page.askedStart = "";
   lastRefusal = "";
   refusedTotal = 0;
@@ -268,6 +269,7 @@ async function runOne(text) {
 function replayOne(saved) {
   App.page.clearPrescription();
   App.page.refused = 0;
+  App.page.askedGate = false;
   App.page.askedStart = "";
   lastRefusal = "";
   refusedTotal = 0;
