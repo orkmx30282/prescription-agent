@@ -180,7 +180,7 @@ test("another site gets every registered worry's prescription as the text this p
   for (const id of PrescriptionRules.categoryIds()) {
     let served = 0;
     for (const audience of ["individual", "organization"]) {
-      const result = get({ category: id, audience, starting_points: ["usual"] });
+      const result = get({ category: id, audience, starting_points: [] });
       if (!result.ok) {
         assert.ok(result.reason, `${id} for an ${audience} gives no reason.`);
         continue;
@@ -199,13 +199,14 @@ test("another site gets every registered worry's prescription as the text this p
   }
   const one = get({ category: "phone_scam", audience: "individual", starting_points: ["A1"] });
   assert.deepEqual(one.starting_points, ["A1"]);
-  const asked = get({ category: "phone_scam", audience: "individual", starting_points: [] });
-  assert.equal(asked.ok, false);
-  assert.match(asked.reason, /A1 \(.*A2 \(/);
-  assert.match(asked.reason, /same call again only brings the same list/);
-  assert.match(asked.reason, /at least one of "A1", "A2", "A3"/);
-  assert.equal(get({ category: "phone_scam", audience: "individual", starting_points: ["all"] }).ok, false);
-  assert.equal(get({ category: "phone_scam", audience: "individual", starting_points: ["A99"] }).ok, false);
+  // It never asks back: without a usable id, the worry's usual causes are drawn, as from the page's list.
+  const usual = PrescriptionRules.usualStarts("malware_infection", "individual").map((point) => point.id);
+  for (const starting_points of [undefined, [], ["all"], ["usual"], ["A99"], ["fake downloads on my PC"]]) {
+    const result = get({ category: "malware_infection", audience: "individual", ...(starting_points ? { starting_points } : {}) });
+    assert.equal(result.ok, true, String(starting_points));
+    assert.deepEqual(result.starting_points, usual, String(starting_points));
+  }
+  assert.deepEqual(get({ category: "malware_infection", audience: "individual", starting_points: ["A1", "A99"] }).starting_points, ["A1"]);
 });
 
 test("knowledge-base shield lines split into via, type, actor, name and summary", () => {

@@ -67,11 +67,11 @@ class BridgeActions {
       inputSchema: {
         type: "object",
         additionalProperties: false,
-        required: ["category", "audience", "starting_points"],
+        required: ["category", "audience"],
         properties: {
           category: { type: "string", enum: PrescriptionRules.categoryIds(), description: "Category id from website_list_categories." },
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
-          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 8 }, description: "The ids, such as [\"A1\"], of every cause the worry names. Each worry has its own list: send [] once to read it, then call again with ids from it. Never send [] twice for the same worry." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 200 }, description: "Optional. The ids, such as [\"A1\"], of the causes the worry names, from website_get_category. Left out, the prescription covers the worry's usual causes, as this site's own list does." },
         },
       },
       execute: BridgeActions.getPrescription,
@@ -81,23 +81,21 @@ class BridgeActions {
   /**
    * Build a registered worry's prescription and write it as text.
    *
-   * :param args: {category, audience, starting_points}.
+   * It never asks back for the causes. In real-model runs, an agent that was sent a list to choose
+   * from often sent the same call again until its steps ran out, and the visitor got nothing. The
+   * bridge opens a new frame for every call, so nothing here can count the calls either. An id this
+   * worry does not have is left out; with none left, the usual causes are drawn.
+   *
+   * :param args: {category, audience, starting_points}. starting_points may be left out.
    * :return: {ok: true, category, audience, starting_points, how_to_reply, reply} or
-   *     {ok: false, reason}.
+   *     {ok: false, reason} for an audience the worry has no prescription for.
    */
   static getPrescription(args) {
-    const built = PrescriptionRules.assemble(args);
+    const points = PrescriptionRules.startingPoints(args.category, args.audience).map((point) => point.id);
+    const asked = (args.starting_points || []).flatMap((item) => item.match(/\bA[0-9]*\b/g) || []);
+    const built = PrescriptionRules.assemble({ ...args, starting_points: asked.filter((id) => points.includes(id)) });
     if (!built.ok) {
       return { ok: false, reason: built.reason };
-    }
-    const points = PrescriptionRules.startingPoints(args.category, args.audience);
-    // Asked for all causes at once, a model skips choosing and the visitor gets shields for causes
-    // they never named. "usual" is offered only here, after the list has been read. The bridge opens a
-    // new frame for every call, so nothing here can remember an earlier one: the answer itself has to
-    // say that the same call brings the same list, or a model may send [] until its steps run out.
-    const named = (args.starting_points || []).some((item) => /\bA[0-9]*\b|^\s*usual\s*$/.test(item));
-    if (!named && points.length > 1) {
-      return { ok: false, reason: `This is the list you asked for, not the prescription yet; the same call again only brings the same list. Causes: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Now call it with starting_points holding at least one of ${points.map((point) => `"${point.id}"`).join(", ")}: the ids of every cause the visitor's words name or describe, and no other. What the visitor fears will happen counts as a cause when this list has it. Send ["usual"] only when their words fit none of these.` };
     }
     return {
       ok: true,
