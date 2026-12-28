@@ -1782,7 +1782,8 @@ export class PrescriptionRules {
   /**
    * Find the gate shields of a draft whose own words show they do not keep their gate's threat from
    * happening: a backup that starts once the first device has failed, listed at a gate that is that
-   * failure, and a shield that only makes the harm smaller.
+   * failure, and a shield that only makes the harm smaller. One that "reduces the risk of injury" makes
+   * the threat less likely, so it is not one of these.
    *
    * :param map: The prescription map.
    * :return: [{gate, shield, why}], why being "backup" or "smaller".
@@ -1801,7 +1802,7 @@ export class PrescriptionRules {
           && /\b(?:if|when|once|after)\b[^.]*\b(?:fails?|stops?|breaks? down|malfunctions?)\b/i.test(summary)
           && /\b(?:fails?|stops?|breaks? down|malfunctions?|shuts? (?:down|off))\b/i.test(String(gate.description || ""))) {
           found.push({ gate, shield, why: "backup" });
-        } else if (/\b(?:limits?|reduces?|minimi[sz]es?|lessens?|mitigates?)\b[^.,]*\b(?:damage|harm|loss(?:es)?|injur(?:y|ies)|severity|impact)\b/i.test(summary)) {
+        } else if (/\b(?:limits?|reduces?|minimi[sz]es?|lessens?|mitigates?)\b(?![^.,]*\b(?:risks?|chances?|likelihood|probability|odds)\b)[^.,]*\b(?:damage|harm|loss(?:es)?|injur(?:y|ies)|severity|impact)\b/i.test(summary)) {
           found.push({ gate, shield, why: "smaller" });
         }
       }
