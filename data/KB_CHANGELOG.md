@@ -3685,3 +3685,7 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - The example in a refusal is no longer cut into broken grammar ("liable for sustains a loss").
 - "A blade or component suffers a failure" is no longer read as two outcomes.
 - No knowledge-base category changed. Not yet tested on a real model.
+
+## 2026-12-28 (workplace_injury: not for escaped animals; other sites get the finished prescription)
+- workplace_injury, note: "Not for an animal that escapes from its enclosure and hurts people (a zoo, a farm): that is unregistered too." In real-model runs (12/28 21:57) the zoo worry (u-6) was sent as a workplace injury and two of three runs drew nothing.
+- Bridge: a fourth read, get_prescription, gives another site's agent the finished prescription as text, built from the knowledge base. In the first real-model run (12/28 21:59) the agent got it but cut it to three to five lines in all five cases; the instructions now ask for every line, and for the causes first.
