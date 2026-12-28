@@ -2,13 +2,15 @@
 // The build names this file in bridge/agent-manifest.json. When another site's assistant
 // calls this site, the bridge loads it in a hidden frame on this site's origin, which has
 // no page. Only the names in the manifest's "actions.agentTools" reach a partner's agents.
-// It imports only js/rules.js and the knowledge base, which never touch the page.
+// It imports only js/rules.js, js/prescription-text.js and the knowledge base, which never
+// touch the page.
 import { PrescriptionRules } from "../js/rules.js";
+import { PrescriptionText } from "../js/prescription-text.js";
 
 /**
- * Shares the knowledge-base reads with every agent site. They return only what this
- * site publishes anyway (the knowledge base and axioms are CC BY 4.0), so the owner
- * chose "*" for them. Drawing the map stays on this site's own page.
+ * Shares the knowledge-base reads and the finished prescription, as text, with every agent
+ * site. They return only what this site publishes anyway (the knowledge base and axioms are
+ * CC BY 4.0), so the owner chose "*" for them. Drawing on the page stays on this site.
  */
 class BridgeActions {
   /**
@@ -56,6 +58,47 @@ class BridgeActions {
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => PrescriptionRules.getAxioms(),
     });
+    actions.register({
+      name: "get_prescription",
+      description: "Get the finished prescription for a registered worry, as text: what to do if it is happening now, the root cause, every gate with the shields that keep it from happening, and the worst cases. This site builds it from its knowledge base; no model writes any of it. Pick the category from website_list_categories first. Give the visitor its text word for word.",
+      effect: "read",
+      availability: "bridge",
+      callerOrigins: BridgeActions.EVERY_SITE,
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["category", "audience"],
+        properties: {
+          category: { type: "string", enum: PrescriptionRules.categoryIds(), description: "Category id from website_list_categories." },
+          audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Only the causes the worry names, such as [\"A1\"]. Leave it out for the usual ones; the result lists all of them." },
+        },
+      },
+      execute: BridgeActions.getPrescription,
+    });
+  }
+
+  /**
+   * Build a registered worry's prescription and write it as text.
+   *
+   * :param args: {category, audience, starting_points}.
+   * :return: {ok: true, category, audience, starting_points, all_starting_points, text} or
+   *     {ok: false, reason}.
+   */
+  static getPrescription(args) {
+    const built = PrescriptionRules.assemble(args);
+    if (!built.ok) {
+      return { ok: false, reason: built.reason };
+    }
+    const points = PrescriptionRules.startingPoints(args.category, args.audience);
+    return {
+      ok: true,
+      category: args.category,
+      audience: args.audience,
+      starting_points: built.starting_points,
+      all_starting_points: points.map((point) => `${point.id}: ${point.words}`),
+      text: PrescriptionText.asText(built.map),
+    };
   }
 }
 

@@ -44,12 +44,17 @@ catalogue. The page shows that such a prescription is not checked against the kn
 | `draw_prescription` | write | `App.page.drawRegistered`: the agent only chooses the worry, the audience and the starting points, and names the gate whose threat the visitor fears (`feared_harm`); a worry without such a gate is not drawn, so a worry is not chosen for a word it only shares with the cause; `PrescriptionRules.assemble` builds every gate, shield and worst case from the knowledge base. The visitor can change the starting points or the worry on the page, without a model |
 | `show_prescription` | write | `App.page.showPrescription`: for a worry that is not registered, checks the map the agent drafted (`PrescriptionRules.check`), refuses with `ok: false`, else draws it, marked as an AI-generated draft not yet reviewed by a person |
 
-The bridge (`bridge/bridge-actions.js`) shares the three knowledge-base reads with every
-agent site (`callerOrigins: ["*"]`). Drawing the prescription stays on this page.
+The bridge (`bridge/bridge-actions.js`) shares four reads with every agent site
+(`callerOrigins: ["*"]`): `list_categories`, `get_category`, `get_axioms` and `get_prescription`.
+`get_prescription` takes a registered worry's category and the audience, and returns the finished
+prescription as text, the same text this page's "Copy as text" gives (`js/prescription-text.js`).
+`PrescriptionRules.assemble` builds it from the knowledge base; no model writes any of it. Drawing
+on the page stays on this page. `node tools/run_kb_tests.mjs --other-site` asks a real model as
+another site's visitor does, and checks that the text arrives word for word.
 
 ## Files
 
-- `index.html`, `styles.css`, `js/app.js` (page), `js/rules.js` (rules), `js/kb-data.js` (generated)
+- `index.html`, `styles.css`, `js/app.js` (page), `js/prescription-text.js` (a prescription as words), `js/rules.js` (rules), `js/kb-data.js` (generated)
 - `data/knowledge_base_en.json`: the knowledge base. After changing it, run `node tools/build_kb.mjs`
 - `data/shield_catalogue.json`: the shield catalogue (72 general shields)
 - `tools/check_kb.mjs`: lists what in the knowledge base is due for review and structure problems such as shield names over the 400-character limit of the map (writes `data/kb_review.md`)

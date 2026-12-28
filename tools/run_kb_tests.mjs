@@ -18,6 +18,9 @@
 //   --mock                          check the harness without a model or a key
 //   --replay [file]                 draw the saved drafts again with this version of the site and
 //                                   judge them; no model, no key, no cost
+//   --other-site                    ask as another site's visitor does: the assistant gets only what the
+//                                   bridge shares (bridge/bridge-actions.js), and must answer with the
+//                                   finished prescription word for word. For registered worries only.
 // A case passes only when it reaches the expected category for the right audience AND the
 // prescription itself is sound (tools/map_quality.mjs). The model's own drafts are saved in
 // tools/out/kb_test_drafts.json, so a later change to the site or the knowledge base can be
@@ -47,6 +50,7 @@ function option(name, fallback) {
 
 const mock = process.argv.includes("--mock");
 const replay = process.argv.includes("--replay");
+const otherSite = process.argv.includes("--other-site");
 const key = mock || replay ? "mock" : process.env.OPENROUTER_API_KEY || "";
 if (!key) {
   console.error("Set OPENROUTER_API_KEY first, for example in PowerShell:  $env:OPENROUTER_API_KEY = \"sk-or-...\"");
@@ -129,7 +133,8 @@ const { AgentNetwork } = await import("../runtime/kernel.js");
 const { runAgent } = await import("../runtime/runner.js");
 const { TraceBus } = await import("../runtime/trace.js");
 const { LlmClient } = await import("../runtime/llm.js");
-const { registerActions } = await import("../site-actions.js");
+const { registerActions } = await import(otherSite ? "../bridge/bridge-actions.js" : "../site-actions.js");
+const { PrescriptionRules } = await import("../js/rules.js");
 const { App } = await import("../js/app.js");
 const { MapQuality } = await import("./map_quality.mjs");
 const { KB } = await import("../js/kb-data.js");
@@ -139,7 +144,20 @@ const manifest = JSON.parse(await readFile(join(root, "agent-manifest.json"), "u
 const network = new AgentNetwork(config, NETWORK_NAME);
 const scope = { base: BASE, network: NETWORK_NAME };
 const registry = new ActionRegistry();
-await registerActions({ register: registry.register.bind(registry, scope) });
+// The last prescription another site was given: {map, text}.
+let served = null;
+await registerActions({
+  register: (action) => {
+    if (!otherSite) return registry.register(scope, action);
+    const execute = action.name !== "get_prescription" ? action.execute : (args) => {
+      const result = action.execute(args);
+      if (result.ok) served = { map: PrescriptionRules.assemble(args).map, text: result.text };
+      return result;
+    };
+    // There is no second site here, so the shared actions stand in for this page's own.
+    return registry.register(scope, { ...action, execute, availability: "local-only", callerOrigins: [] });
+  },
+});
 
 /**
  * Run one worry through the assistant.
@@ -228,6 +246,7 @@ function usage(trace) {
 }
 
 async function runOne(text) {
+  served = null;
   App.page.clearPrescription();
   App.page.refused = 0;
   App.page.askedGate = false;
@@ -254,7 +273,7 @@ async function runOne(text) {
   };
   try {
     const result = await runAgent(ctx, ctx.frontMan, text, null, []);
-    return { map: App.page.prescription, reply: String(result?.text || ""), refused: App.page.refused, why: lastRefusal, error: "", ...usage(trace) };
+    return { map: otherSite ? served?.map : App.page.prescription, reply: String(result?.text || ""), refused: App.page.refused, why: lastRefusal, error: "", ...usage(trace) };
   } catch (err) {
     return { map: App.page.prescription, reply: "", refused: App.page.refused, error: String(err?.message || err).slice(0, 300), ...usage(trace) };
   }
@@ -297,6 +316,14 @@ function judge(item, run) {
   }
   if (!drawn) return ["fail", `no map drawn${run.refused ? ` (${run.refused} drafts refused)` : ""}${run.why ? `; last refusal: ${run.why.slice(0, 300)}` : ""}`];
   const faults = MapQuality.problems(run.map);
+  if (otherSite) {
+    // Every line of the prescription must reach the other site as this site wrote it.
+    const plain = (text) => text.replace(/[*_`#>\\]/g, "").replace(/^\s*[-•]\s+/gm, "").replace(/\s+/g, " ").trim();
+    const reply = plain(run.reply);
+    const lines = served.text.split("\n").map(plain).filter(Boolean);
+    const lost = lines.filter((line) => !reply.includes(line));
+    if (lost.length) faults.push(`${lost.length} of ${lines.length} lines did not arrive word for word, such as "${lost[0].slice(0, 120)}"`);
+  }
   const sound = (text) => (faults.length ? ["fail", `${text}, but ${faults.join("; ")}`] : ["pass", text]);
   if (item.expect === "unregistered" && drawn !== "unregistered") return ["fail", `drew ${drawn}, expected unregistered`];
   if (item.expect === "unregistered") return sound(`drew ${drawn}`);
@@ -430,7 +457,7 @@ for (const [index, item] of chosen.entries()) {
   await writeResults();
   const lines = [``, `=== [${index + 1}/${chosen.length}] ${item.id} ${item.audience}: ${verdict.toUpperCase()} — ${seconds}s [${cost}]`, `Input: ${item.input}`, `Result: ${reason}`];
   (run.refusals || []).forEach((why, n) => lines.push(`Refusal ${n + 1}: ${why}`));
-  if (run.reply) lines.push(`Reply: ${run.reply.replace(/\s+/g, " ").slice(0, 400)}`);
+  if (run.reply) lines.push(otherSite ? `Reply:\n${run.reply}` : `Reply: ${run.reply.replace(/\s+/g, " ").slice(0, 400)}`);
   // Failed cases, and passed ones that were refused on the way, show every tool call.
   if (verdict !== "pass" || run.refusedTotal) (run.tools || []).forEach((step, n) => lines.push(`Tool ${n + 1}: ${step}`));
   if (verdict !== "pass" || run.refusedTotal) (run.raws || []).forEach((raw, n) => lines.push(`Model ${n + 1}: ${raw}`));
