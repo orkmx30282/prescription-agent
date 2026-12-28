@@ -365,7 +365,7 @@ export class App {
     empty: "Write a few words first, for example: scam call from my bank.",
     language: "Please write your worry in English here. The assistant below reads any language.",
     medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
-    none: "We have no prescription close to these words. Try other words, or have one written for you below.",
+    none: "This one needs a prescription of its own. We can make it for you: see \"A prescription made for your own worry\" below. Or try other words here.",
     found: "Choose the one closest to your worry to get its prescription.",
   };
 
