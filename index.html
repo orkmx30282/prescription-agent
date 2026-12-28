@@ -20,7 +20,7 @@
 <main>
     <section class="panel" aria-labelledby="map-heading">
         <h2 id="map-heading">Your prescription</h2>
-        <p id="map-empty">No prescription yet. Ask the assistant below, for example: "a scam call pretending to be my bank".</p>
+        <p id="map-empty">No prescription yet. Ask the assistant below, for example: "a scam call pretending to be my bank". No AI key? <a href="#kb-heading">Choose a worry from the knowledge base</a> and draw its prescription.</p>
         <p id="map-banner" class="banner" hidden><strong>AI-generated draft. Not yet reviewed by a person.</strong> This worry is not in the knowledge base. The prescription follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
         <section id="map-choice" class="map-choice" aria-label="What this prescription assumes" hidden>
             <fieldset id="map-choice-points">
@@ -50,6 +50,7 @@
         <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing on this site can be bought, booked or sent: the assistant only reads the knowledge base and draws the prescription.</p>
         <details class="start-guide" open>
           <summary>How to start</summary>
+          <p class="start-note"><strong>To try it without an AI service or key:</strong> <a href="#kb-heading">choose a worry from the knowledge base</a> and press <strong>Draw this prescription</strong>. To describe a worry in your own words, connect the assistant as below.</p>
           <p class="start-note">This site is free. The assistant runs on an AI service that you connect yourself, and your key stays in this browser.</p>
           <h3>1. Try it free</h3>
           <p>Open <strong>⚙ AI model settings</strong> below, press <strong>Connect with OpenRouter</strong> and approve. That is all.</p>
@@ -94,7 +95,7 @@
 
     <section class="panel" aria-labelledby="kb-heading">
         <h2 id="kb-heading">Browse the knowledge base</h2>
-        <p>Each registered worry has gates from the root cause to the worst case, and the shields placed at each gate. A person's own medical and health worries are not covered, but the safety of organizations, including hospitals, is.</p>
+        <p>Each registered worry has gates from the root cause to the worst case, and the shields placed at each gate. A person's own medical and health worries are not covered, but the safety of organizations, including hospitals, is. Choose a worry to see its shields and draw its prescription.</p>
         <label for="category-select">Worry</label>
         <select id="category-select">
             <option value="">Choose a worry…</option>

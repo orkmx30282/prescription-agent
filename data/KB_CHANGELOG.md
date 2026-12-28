@@ -3668,3 +3668,8 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - Real-model run of #287 (12/28 19:28, five cases): u-3, u-9 and u-10 have their shields at the right gates. In 4-3 the page asked about controlled access zones, which "reduce the risk of injury", as if they only made the harm smaller, and the agent dropped a right shield.
 - Page: a shield that lowers the risk, chance or likelihood is no longer asked about.
 - No knowledge-base category changed. Not yet tested on a real model.
+
+## 2026-12-28 (page: draw without a key, and the knowledge-base browser's shields at their own gate)
+- Page: "Browse the knowledge base" has a button that draws the chosen worry's prescription from the knowledge base, with no model and no key; two buttons when the worry has a prescription for individuals and for organizations.
+- Page: the browser listed each shield at the gate before the one it protects (122 of 133 categories showed shields at Gate A). It now lists a shield at the gate whose threat it keeps from happening, as the prescription does, and also shows the last gates.
+- No knowledge-base category changed.

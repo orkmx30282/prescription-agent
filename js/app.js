@@ -245,20 +245,20 @@ export class App {
       stop.textContent = `Root cause (STOP Rule): ${data.structure.stop_rule}`;
       nodes.push(stop);
     }
-    for (const gate of data.gates) {
+    nodes.push(this.drawButtons(id));
+    for (const gate of App.gatesToBrowse(data)) {
       const block = document.createElement("div");
       block.className = "kb-gate";
       const title = document.createElement("h4");
       title.textContent = gate.gate;
-      block.append(title);
       const list = document.createElement("ul");
       gate.shields.forEach((shield, index) => list.append(App.shieldItem(shield, index + 1)));
       if (!gate.shields.length) {
         const item = document.createElement("li");
-        item.textContent = "No effective shield exists for this gate.";
+        item.textContent = App.gateNote([], !gate.id.startsWith("Gate A"));
         list.append(item);
       }
-      block.append(list);
+      block.append(title, list);
       nodes.push(block);
     }
     if (data.worst_case_shields.length) {
@@ -270,6 +270,78 @@ export class App {
     }
     this.kbPanel.replaceChildren(...nodes);
     return { ok: true, browsing: id };
+  }
+
+  /**
+   * A category's gates with each shield at the gate it keeps from happening, as the prescription
+   * shows them. The knowledge base stores a shield at the gate before.
+   *
+   * :param data: PrescriptionRules.getCategory's answer.
+   * :return: [{id, gate, shields}] in order, gate being the ID and the threat.
+   */
+  static gatesToBrowse(data) {
+    const links = PrescriptionRules.chainLinks(data.id) || new Map();
+    const words = new Map(data.gates.map((gate) => [String(gate.gate).split(":")[0].trim(), gate]));
+    const ids = [...new Set([...words.keys(), ...links.keys(), ...[...links.values()].flat()])];
+    const place = (id) => PrescriptionRules.parseId(id) || { letter: "Z", number: "" };
+    ids.sort((one, two) => place(one).letter.localeCompare(place(two).letter) || Number(place(one).number || 0) - Number(place(two).number || 0));
+    const main = PrescriptionRules.mainAudience(data.id);
+    const audiences = [main, main === "organization" ? "individual" : "organization"];
+    const wordsOf = (id) => {
+      for (const audience of audiences) {
+        const found = PrescriptionRules.gateWords(data.id, id, audience)
+          || PrescriptionRules.firstGates(data.id, audience).find((point) => `Gate ${point.id}` === id)?.words;
+        if (found) return found;
+      }
+      return "";
+    };
+    const stoppedBy = App.shieldsByGate({ threats: ids.map((id) => ({ id, shields: words.get(id)?.shields || [], next_threats: links.get(id) || [] })) });
+    return ids.map((id) => ({
+      id,
+      gate: words.get(id)?.gate || `${id}: ${wordsOf(id)}`,
+      shields: stoppedBy.get(id) || [],
+    }));
+  }
+
+  /**
+   * Buttons that draw a registered worry's prescription with no model and no key: one, or one for
+   * each audience when the worry has a prescription for both.
+   *
+   * :param id: The category ID.
+   * :return: The element with the buttons.
+   */
+  drawButtons(id) {
+    const audiences = Object.keys(PrescriptionRules.AUDIENCES)
+      .filter((audience) => PrescriptionRules.assemble({ category: id, audience, starting_points: [] }).ok);
+    const box = document.createElement("div");
+    box.className = "kb-draw";
+    const row = document.createElement("div");
+    row.className = "kb-draw-row";
+    for (const audience of audiences) {
+      const button = document.createElement("button");
+      button.setAttribute("type", "button");
+      button.textContent = audiences.length > 1
+        ? `Draw this prescription for ${audience === "organization" ? "an organization" : "an individual or family"}`
+        : "Draw this prescription";
+      button.addEventListener("click", () => this.drawFromKb(id, audience));
+      row.append(button);
+    }
+    const note = document.createElement("p");
+    note.textContent = "No AI service or key is needed: the page builds it from the knowledge base.";
+    box.append(row, note);
+    return box;
+  }
+
+  /**
+   * Draw a registered worry from its usual starting points, as the visitor asked on the page.
+   *
+   * :param id: The category ID.
+   * :param audience: "individual" or "organization".
+   * :return: {ok: true, ...} or {ok: false, reason}.
+   */
+  drawFromKb(id, audience) {
+    const starts = PrescriptionRules.usualStarts(id, audience).map((point) => point.id);
+    return this.drawRegistered({ category: id, audience, subject: "", protect: "", starting_points: starts }, { checkFit: false });
   }
 
   /**
