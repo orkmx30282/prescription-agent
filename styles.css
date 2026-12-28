@@ -31,6 +31,9 @@ button { background: #fff; cursor: pointer; }
 footer { color: var(--muted); font-size: .85rem; padding: 32px 20px; }
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
 .assistant { margin-top: 48px; }
+.paid-bar { display: flex; gap: 12px; align-items: center; margin: 16px 0 12px; padding: 10px 14px; background: #fef3c7; border: 2px solid #b45309; border-radius: 8px; color: #451a03; }
+.paid-bar strong { background: #b45309; color: #fff; padding: 4px 12px; border-radius: 6px; letter-spacing: .06em; }
+.assistant #ns-send:not(.ns-send-steering) { background: #b45309; border-color: #b45309; }
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
@@ -56,9 +59,9 @@ footer { color: var(--muted); font-size: .85rem; padding: 32px 20px; }
   margin-top: 16px;
 }
 
-/* Set the height once the runtime has mounted the chat, so a failed load leaves no
-   empty box. */
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* Start small, so the box to write in is right under the greeting. The chat grows with the
+   messages up to 720px, then scrolls inside. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { height: auto; min-height: 0; max-height: 720px; }
 /* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
    --ns-bg, or bot replies lose their bubble. */
 #agent-app .ns-chat { background: var(--ns-bg); }
@@ -130,6 +133,8 @@ body > dialog button { margin-right: 8px; }
 .start-guide h3 { font-size: 16px; margin: 14px 0 4px; }
 .start-guide ol { margin: 4px 0; padding-left: 22px; }
 .start-guide li { margin: 4px 0; }
+.start-steps li { margin: 10px 0; }
+#start-connect { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; margin-top: 4px; }
 .start-guide p { margin: 4px 0; font-size: 15px; }
 .start-guide .start-note { font-size: 14px; color: #374151; }
 .start-tag { font-size: 13px; font-weight: 400; color: #1d4ed8; margin-left: 6px; }

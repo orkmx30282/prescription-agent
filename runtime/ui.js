@@ -29,7 +29,6 @@ import { reviewActions, setActionWindowPrompt } from "./action-transport.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
 import { OtariConnect } from "./otari-connect.js";
 import { InUseLine } from "./in-use-line.js";
-import { EnterKey } from "./enter-key.js";
 import { isPublisherFundedRouter } from "./engine.js";
 
 export const AI_MODEL_SETTINGS_LABEL = "AI model settings";
@@ -83,7 +82,7 @@ export const API_KEY_PROVIDERS = [
     router: OpenRouterConnect.ROUTER,
     model: OpenRouterConnect.MODEL,
     keyPrefixes: [OpenRouterConnect.KEY_PREFIX],
-    accessNote: "Free tier",
+    accessNote: "Paid, credit needed",
   },
   {
     name: "OpenAI",
@@ -393,7 +392,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         <button id="ns-connect-openrouter" type="button">Connect with OpenRouter</button>` : ""}
       </div>
       ${canConnectOtari ? `<div class="ns-hint">Connect with Otari: sign in to otari.ai and approve a key for this site, with nothing to copy. You choose its spending limit and when it expires.</div>` : ""}
-      ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It uses a free model, which has a daily limit.</div>` : ""}
+      ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It is paid from your OpenRouter credit.</div>` : ""}
       <details class="ns-settings-advanced">
         <summary>Advanced settings (optional)</summary>
         <div class="ns-settings-advanced-body">
@@ -432,12 +431,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const chatHtml = `
     <div class="ns-chat">
       <div class="ns-msgs" id="ns-msgs">
-        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? setupMessage : "Ask me anything to see the web of agents in action.")}</div>
+        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, follow the steps under \"How it works\" above. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Type a request… (Shift+Enter for a new line)"></textarea>
-        <button id="ns-send" class="ns-send">Send</button>
+        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here, then press Send."></textarea>
+        <button id="ns-send" class="ns-send">Send (paid)</button>
         <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
       </div>
     </div>`;
@@ -620,12 +619,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   let activeTurnStream = null;
   engine.onActionConfirm = items => reviewActions(items);
   let actionSubmissionBusy = false;
-  const idlePlaceholder = input.getAttribute("placeholder") || "Type a request…";
+  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here, then press Send.";
   function setTurnInputState(active) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
     sendBtn.classList.toggle("ns-send-steering", active);
-    sendBtn.textContent = active ? "Update" : "Send";
+    sendBtn.textContent = active ? "Update" : "Send (paid)";
     sendBtn.title = active ? "Add guidance to the running turn" : "Send a new request";
     input.placeholder = active ? "Add guidance while the agents work…" : idlePlaceholder;
     newChatBtn.disabled = active;
@@ -699,14 +698,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   };
 
   sendBtn.addEventListener("click", send);
-  input.addEventListener("keydown", (e) => {
-    // Not the Enter that confirms Japanese, Chinese or Korean input (enter-key.js).
-    // Shift+Enter adds a new line in the message box.
-    if (EnterKey.sendsMessage(e) && !e.shiftKey) {
-      e.preventDefault();
-      send();
-    }
-  });
+  // Enter adds a new line and sends nothing: each message costs the visitor money, so only
+  // the Send button sends it.
   newChatBtn.addEventListener("click", () => {
     engine.resetHistory();
     currentBot = null;
@@ -1530,10 +1523,13 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
  */
 function plainError(message) {
   const text = String(message || "");
+  if (/LLM HTTP 402/.test(text)) {
+    return "Your OpenRouter account has no credit for this. Add credit at openrouter.ai/settings/credits, then send your worry again.";
+  }
   if (/LLM HTTP 429/.test(text)) {
     const free = /:free\b/.test(text);
     return free
-      ? "The free model is busy right now (too many requests). Wait a minute and send your worry again, or open ⚙ AI model settings and choose the paid setup (about 1 US cent a question)."
+      ? "The free model is busy right now (too many requests). Wait a minute and send your worry again, or open ⚙ AI model settings and connect again to use the paid model."
       : "The AI service is busy right now (too many requests). Wait a minute and send your worry again.";
   }
   return text;
