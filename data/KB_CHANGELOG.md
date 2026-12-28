@@ -3600,3 +3600,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - school_safety: Gate D is renamed D1, beside D2. The gate's words did not change.
 - antisocial_dealings: D1 / D2 / D3 → E (business bankruptcy or closure).
 - Not yet tested on a real model.
+
+## 2026-12-28 (one threat per gate: the last eight gates, and school_safety)
+- account_takeover: D3 → E3 (lost trust). For an organization, E4 "attackers steal and encrypt data and demand a ransom" becomes E4 (confidential data is stolen) / E5 (data is encrypted) → F4 (a ransom is demanded) → G4 (operations stay down for a long period) → H4 (the business cannot continue), and F4 → G5 (the stolen data is published). EDR that stops encryption is at E5, encryption with outside keys at F4, immutable backups at G4 (moved from the worst case, as in ransomware), and cyber insurance at the worst case of H4.
+- animal_disease: D1 (the flock is culled) → E1 (the business cannot continue). sns_leakage: D1 (the post spreads) → E1 / E3 (trust in the organization is lost). malware_infection, individual: D1 (accounts are taken over) → E1 (money is stolen), with the low transfer limits at E1. fake_ai_tool: D2 → E2. staff_shortage and child_support_unpaid: D → E.
+- school_safety: C (the child is seriously harmed) is a last gate, so the children's accident insurance is at its worst case and not under closure. The liability route is C3 / C4 → D (closure).
+- Apart from the gate each shield names, no shield text changed.
+- Not yet tested on a real model.
