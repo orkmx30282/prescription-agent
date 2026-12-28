@@ -1775,22 +1775,24 @@ export const KB = {
    "definition": "A livestock or poultry disease reaches a farm from wild birds or a nearby infected farm, and the animals are culled and the business is put at risk, or rumours stop buyers taking even healthy produce.",
    "stop_rule_type": "multi",
    "max_depth": "E",
-   "note": "Multi type. When one bird is confirmed infected, government rules generally require the whole flock on the premises to be culled. STOP Rule: animal disease viruses in wild birds, wild animals and the environment, and outbreaks at nearby farms (cannot be controlled). [Structure] A1 (wild birds bring the virus to the area) → B1 (vehicles) / B2 (people) / B3 (wild animals and rodents) → C (birds are exposed and infected, converge) → D1 (the flock is culled) → E1 (the business cannot continue: final threat). A2 (an outbreak at a nearby farm, with vehicles, people and equipment moving between farms) → B1 / B2, and A2 → B4 (buyers shun the farm's products because of rumours, even though its birds are not infected: final threat). The worst cases are E1 and B4; state '(via Gate E1)' or '(via Gate B4)'. Gate A2 stays empty: the farm cannot stop an outbreak at another farm; its vehicles and people are stopped at B1 and B2. Gate B4 stays empty: no scheme the farm can join pays for lost sales from rumours. Place several early-detection shields at C. Draw A2 when the worry names a nearby outbreak or another farm, A1 for wild birds, both if it names neither. For farmed fish or shellfish killed by a red tide or warm sea water, use aquaculture_loss.",
+   "note": "Multi type. When one bird is confirmed infected, government rules generally require the whole flock on the premises to be culled. STOP Rule: animal disease viruses in wild birds, wild animals and the environment, and outbreaks at nearby farms (cannot be controlled). [Structure] A1 (wild birds bring the virus to the area) → B1 (vehicles) / B2 (people) / B3 (wild birds, other wild animals and rodents) → C (birds are exposed and infected, converge) → D1 (the flock is culled) → E1 (the business cannot continue: final threat). A2 (an outbreak at a nearby farm, with vehicles, people and equipment moving between farms) → B1 / B2, and A2 → B4 (buyers shun the farm's products because of rumours, even though its birds are not infected: final threat). The worst cases are E1 and B4; state '(via Gate E1)' or '(via Gate B4)'. Gate A2 stays empty: the farm cannot stop an outbreak at another farm; its vehicles and people are stopped at B1 and B2. Gate B4 stays empty: no scheme the farm can join pays for lost sales from rumours. Place several early-detection shields at C. Draw A2 when the worry names a nearby outbreak or another farm, A1 for wild birds, both if it names neither. For farmed fish or shellfish killed by a red tide or warm sea water, use aquaculture_loss.",
    "key_shields": {
     "Gate A1: wild and migratory birds bring the virus to the area": [
-     "[Deterrence][Organization] Closed poultry houses with bird-proof netting (mesh 1 cm or smaller) on every opening: Wild birds are kept out of the houses, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Removing standing water and feed spills around houses and fencing ponds: Wild birds are not drawn to the farm, which breaks the chain to Gate C."
+     "[Deterrence][Organization] Vehicle wash and disinfection station that every vehicle must pass: Tires and wheel arches are disinfected at the farm entrance, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] Shower-in/shower-out or a Danish entry with farm-only clothing and boots: Outside clothing and boots never cross the line into the bird area, which breaks the chain to Gate B2.",
+     "[Deterrence][Organization] Boot-dip and boot-wash stations at every house entrance: Footwear is cleaned and disinfected before entry, which breaks the chain to Gate B2.",
+     "[Deterrence][Organization] Closed poultry houses with bird-proof netting (mesh 1 cm or smaller) on every opening: Wild birds are kept out of the houses, which breaks the chain to Gate B3.",
+     "[Deterrence][Organization] Removing standing water and feed spills around houses and fencing ponds: Wild birds are not drawn to the farm, which breaks the chain to Gate B3.",
+     "[Deterrence][Organization] Rodent-proofing (buried wire mesh around foundations, sealed gaps) and a professional pest-control contract: Rats and other animals cannot get into the houses, which breaks the chain to Gate B3."
     ],
-    "Gate A2: an outbreak at a nearby farm, with vehicles, people and equipment moving between farms": [],
-    "Gate B1: vehicles bring the virus onto the farm": [
-     "[Deterrence][Organization] Vehicle wash and disinfection station that every vehicle must pass: Tires and wheel arches are disinfected at the farm entrance, which breaks the chain to Gate C."
+    "Gate A2: an outbreak at a nearby farm, with vehicles, people and equipment moving between farms": [
+     "[Deterrence][Organization] Vehicle wash and disinfection station that every vehicle must pass: Tires and wheel arches are disinfected at the farm entrance, which breaks the chain to Gate B1.",
+     "[Deterrence][Organization] Shower-in/shower-out or a Danish entry with farm-only clothing and boots: Outside clothing and boots never cross the line into the bird area, which breaks the chain to Gate B2.",
+     "[Deterrence][Organization] Boot-dip and boot-wash stations at every house entrance: Footwear is cleaned and disinfected before entry, which breaks the chain to Gate B2."
     ],
-    "Gate B2: workers or visitors bring the virus in": [
-     "[Deterrence][Organization] Shower-in/shower-out or a Danish entry with farm-only clothing and boots: Outside clothing and boots never cross the line into the bird area, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Boot-dip and boot-wash stations at every house entrance: Footwear is cleaned and disinfected before entry, which breaks the chain to Gate C."
-    ],
-    "Gate B3: wild animals and rodents bring the virus in": [
-     "[Deterrence][Organization] Rodent-proofing (buried wire mesh around foundations, sealed gaps) and a professional pest-control contract: Rats and other animals cannot get into the houses, which breaks the chain to Gate C.",
+    "Gate B1: vehicles bring the virus onto the farm": [],
+    "Gate B2: workers or visitors bring the virus in": [],
+    "Gate B3: wild birds, other wild animals and rodents bring the virus in": [
      "[Detection][Organization] Remote-monitored bait stations and rodent sensors (e.g. Rentokil PestConnect): rodent activity is reported by radio as it happens, so gaps can be fixed early, which breaks the chain to Gate C. Limit: it detects rodents but not wild birds. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: birds are exposed to the virus and infected": [
@@ -9557,13 +9559,13 @@ export const KB = {
    "max_depth": "D",
    "subject_type": "individual",
    "entry_routes": [
-    "A1: on a cold night, people want to heat a tent, a camper van or a small room → B1 (a heater, a stove or a barbecue burns inside the closed space) → C (carbon monoxide builds up, and no one notices: starting threat)",
+    "A1: on a cold night, people want to heat a tent, a camper van or a small room → B1 (a heater, a stove or a barbecue burns inside the closed space) → C (carbon monoxide builds up: starting threat)",
     "A2: a boiler, a gas heater or its flue develops a hidden fault at home → C"
    ],
-   "note": "Multi type. [Subject] An individual or household. For a generator or a heater during a power cut, use home_lifeline_outage; for a car stuck in snow, use stranded_away_from_home; for staff who work in tanks and pits, use workplace_injury; for a fire, use home_fire. STOP Rule: cold nights, hidden faults, and a gas that no one can see or smell (cannot be controlled). Never use 'careless campers' as the STOP Rule. A1 (on a cold night, people want to heat a tent, a camper van or a small room) → B1 (a heater, a stove or a barbecue burns inside the closed space); B1 and A2 (a boiler, a gas heater or its flue develops a hidden fault at home) → C (carbon monoxide builds up, and no one notices: starting threat) → D (people are poisoned and die or are left with a lasting injury: final threat). The worst case is D; state '(via Gate D)'. Opening the tent a little and waking up to check depend on people and are not shields. The reply says first: never burn anything inside a tent, even with the flaps open, and an alarm does not make it safe. Draw A1 for a tent, a vehicle or a brazier, A2 for a boiler or a fixed heater; both if the worry names no source.",
+   "note": "Multi type. [Subject] An individual or household. For a generator or a heater during a power cut, use home_lifeline_outage; for a car stuck in snow, use stranded_away_from_home; for staff who work in tanks and pits, use workplace_injury; for a fire, use home_fire. STOP Rule: cold nights, hidden faults, and a gas that no one can see or smell (cannot be controlled). Never use 'careless campers' as the STOP Rule. A1 (on a cold night, people want to heat a tent, a camper van or a small room) → B1 (a heater, a stove or a barbecue burns inside the closed space); B1 and A2 (a boiler, a gas heater or its flue develops a hidden fault at home) → C (carbon monoxide builds up: starting threat) → D (people are poisoned and die or are left with a lasting injury: final threat). The worst case is D; state '(via Gate D)'. Opening the tent a little and waking up to check depend on people and are not shields. The reply says first: never burn anything inside a tent, even with the flaps open, and an alarm does not make it safe. Draw A1 for a tent, a vehicle or a brazier, A2 for a boiler or a fixed heater; both if the worry names no source.",
    "structure": {
     "stop_rule": "Cold nights, hidden faults, and a gas that no one can see or smell (cannot be controlled)",
-    "start_threat": "Carbon monoxide builds up, and no one notices",
+    "start_threat": "Carbon monoxide builds up",
     "threat_chain": "A1 → B1 → C (starting threat) → D; A2 → C",
     "gates_without_shields": {
      "D": "people are poisoned and die or are left with a lasting injury"
@@ -9590,7 +9592,7 @@ export const KB = {
     ],
     "Gate B1: a heater, a stove or a barbecue burns inside the closed space": [],
     "Gate A2: a boiler, a gas heater or its flue develops a hidden fault at home": [],
-    "Gate C: carbon monoxide builds up, and no one notices (starting threat)": [
+    "Gate C: carbon monoxide builds up (starting threat)": [
      "[Detection][Individual] Carbon monoxide alarm that sounds by itself, in the tent, the vehicle and any room with a fuel-burning appliance (Japan: e.g. New Cosmos COALAN CL-725, which sounds at once at 100 ppm and works from -10°C): The alarm wakes people before they are too weak to get out, which breaks the chain to Gate D. The final decision and action rest with whoever receives the alert."
     ]
    },
