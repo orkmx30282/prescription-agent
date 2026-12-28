@@ -202,6 +202,8 @@ test("another site gets every registered worry's prescription as the text this p
   const asked = get({ category: "phone_scam", audience: "individual", starting_points: [] });
   assert.equal(asked.ok, false);
   assert.match(asked.reason, /A1 \(.*A2 \(/);
+  assert.match(asked.reason, /same call again only brings the same list/);
+  assert.match(asked.reason, /at least one of "A1", "A2", "A3"/);
   assert.equal(get({ category: "phone_scam", audience: "individual", starting_points: ["all"] }).ok, false);
   assert.equal(get({ category: "phone_scam", audience: "individual", starting_points: ["A99"] }).ok, false);
 });

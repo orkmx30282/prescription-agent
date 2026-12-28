@@ -71,7 +71,7 @@ class BridgeActions {
         properties: {
           category: { type: "string", enum: PrescriptionRules.categoryIds(), description: "Category id from website_list_categories." },
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
-          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 8 }, description: "Every starting point whose cause the worry names, such as [\"A1\"]. If you do not know the ids, send [] and the answer lists them." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 8 }, description: "The ids, such as [\"A1\"], of every cause the worry names. Each worry has its own list: send [] once to read it, then call again with ids from it. Never send [] twice for the same worry." },
         },
       },
       execute: BridgeActions.getPrescription,
@@ -92,10 +92,12 @@ class BridgeActions {
     }
     const points = PrescriptionRules.startingPoints(args.category, args.audience);
     // Asked for all causes at once, a model skips choosing and the visitor gets shields for causes
-    // they never named. "usual" is offered only here, after the list has been read.
+    // they never named. "usual" is offered only here, after the list has been read. The bridge opens a
+    // new frame for every call, so nothing here can remember an earlier one: the answer itself has to
+    // say that the same call brings the same list, or a model may send [] until its steps run out.
     const named = (args.starting_points || []).some((item) => /\bA[0-9]*\b|^\s*usual\s*$/.test(item));
     if (!named && points.length > 1) {
-      return { ok: false, reason: `Choose the starting points first: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Call it again with the ids of every cause the visitor's words name or describe, and no other. What the visitor fears will happen counts as a cause when this list has it. Send ["usual"] only when their words fit none of these.` };
+      return { ok: false, reason: `This is the list you asked for, not the prescription yet; the same call again only brings the same list. Causes: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Now call it with starting_points holding at least one of ${points.map((point) => `"${point.id}"`).join(", ")}: the ids of every cause the visitor's words name or describe, and no other. What the visitor fears will happen counts as a cause when this list has it. Send ["usual"] only when their words fit none of these.` };
     }
     return {
       ok: true,
