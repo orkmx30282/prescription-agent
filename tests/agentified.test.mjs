@@ -1151,6 +1151,14 @@ test("a refusal of two outcomes joined by \"or\" shows one of them as an example
   assert.ok(PrescriptionRules.check(map).problems.some((line) => line.includes('Write one, for example: "The animal injures a person".')));
 });
 
+test("the full list shows every worry once, in a named group", async () => {
+  const { App } = await import("../js/app.js");
+  const groups = App.groups();
+  const ids = groups.flatMap(([, list]) => list);
+  assert.deepEqual([...ids].sort(), [...PrescriptionRules.categoryIds()].sort());
+  assert.ok(!groups.some(([name]) => name === "Other"), `Put these in App.GROUPS: ${groups.at(-1)[1]}`);
+});
+
 test("the page finds the closest worries in the visitor's own words, with no request", async () => {
   const { App } = await import("../js/app.js");
   const page = App.page;
