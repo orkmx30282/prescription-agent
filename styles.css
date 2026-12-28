@@ -14,6 +14,7 @@ button { background: #fff; cursor: pointer; }
 #find-form label { font-weight: 700; }
 #find-text { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 6px; width: 100%; box-sizing: border-box; resize: vertical; }
 #find-form button { justify-self: start; background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; padding: 8px 16px; }
+.find-help { font-size: 0.92rem; color: var(--ink); background: #f6f8fa; border-left: 4px solid var(--blue); padding: 8px 12px; margin: 12px 0 0; max-width: 760px; }
 #find-status { font-weight: 600; margin: 14px 0 0; }
 #find-status:empty { display: none; }
 #find-list { list-style: none; margin: 0; padding: 0; }

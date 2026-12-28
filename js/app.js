@@ -362,7 +362,7 @@ export class App {
    */
   static FIND_NOTES = {
     crisis: "This site cannot help with this, but people can, and you deserve their support. If you are in danger now, call 911 (US), 999 (UK) or 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland), or call Lifeline on 13 11 14 (Australia).",
-    empty: "Write your worry first, for example: a scam call pretending to be my bank.",
+    empty: "Write a few words first, for example: scam call from my bank.",
     language: "This search reads English only. Write your worry in English, or connect the AI assistant below: it reads any language.",
     medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
     none: "Nothing in the knowledge base is close to these words. Try other words, or connect the AI assistant below: it can draft a prescription for a worry that is not registered.",

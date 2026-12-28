@@ -25,12 +25,12 @@ export class WorrySearch {
    * Everyday words that the knowledge base does not use for these worries.
    */
   static EVERYDAY = {
-    phone_scam: "grandma grandmother grandpa grandfather grandson nephew scammer scammed stranger called caller arrested bail voicemail",
+    phone_scam: "pin grandma grandmother grandpa grandfather grandson nephew scammer scammed stranger called caller arrested bail voicemail",
     account_takeover: "hacked hacker hackers unauthorized password login identity",
     data_leak_org: "confidential leak leaked leaks breach unauthorized wrong recipient",
     ransomware: "breach unauthorized stolen hackers locked files bitcoin encrypted",
     malware_infection: "hacked hacker hackers virus spyware popup infected",
-    phishing: "phishing email link clicked typed password netflix paypal",
+    phishing: "phishing email confirm details link clicked typed password netflix paypal",
     smishing: "text message parcel package delivery link toll sms",
     impersonation_combined: "amazon microsoft support callback refund",
     romance_fraud: "tinder dating boyfriend girlfriend gift cards met online lover",
@@ -41,14 +41,14 @@ export class WorrySearch {
     rental_marketplace_scam: "craigslist apartment listing tickets buyer seller deposit",
     fake_job_scam: "recruiter training fee home typing hired",
     advance_fee_scam: "lottery prize won inheritance tax fee first",
-    fake_demand_notice: "collector debt letter loan never took bill invoice court",
+    fake_demand_notice: "collector debt letter loan never took bill invoice court order",
     money_mule: "receive transfer pass account commission",
     doorstep_scam: "door roofer contractor salesman knocked knocks repairman",
     deepfake_scam: "voice clone cloned sounded",
     sns_investment_fraud: "whatsapp group stock tips guaranteed returns celebrity",
     crypto_asset_loss: "bitcoin crypto wallet exchange coins",
     speculative_loss: "gambling casino betting trading addicted stocks",
-    home_invasion: "broken burglar burglars burglary burgled robbed robber intruder thief thieves house",
+    home_invasion: "climb window broken burglar burglars burglary burgled robbed robber intruder thief thieves house",
     vacant_house: "inherited empty abandoned old house squatters",
     car_theft: "car truck stolen thief thieves drive keyless catalytic converter carjack",
     bicycle_theft: "bike ebike scooter lock",
@@ -62,7 +62,7 @@ export class WorrySearch {
     bullying: "bully bullies bullied pick picked kids mean classmates",
     child_social_media: "teenager teen tiktok instagram screen gaming fortnite youtube addicted phone",
     school_safety: "daycare teacher classroom nursery school bus",
-    family_care: "alzheimer dementia wandering wanders dad mom parent ageing aging elderly caregiver",
+    family_care: "forgets forgetful grandpa grandma alzheimer dementia wandering wanders dad mom parent ageing aging elderly caregiver",
     financial_elderly: "savings retirement retire pension outlive run out money old",
     home_accident: "slip shower stairs toddler swallowed choke battery bathtub burn",
     home_fire: "fire stove candle burning outlet smoke heater wiring kitchen",
@@ -90,7 +90,7 @@ export class WorrySearch {
     dog_bite: "dog bites bit bite",
     bear_damage: "bear bears",
     wasp_nest: "wasps hornets bees nest sting",
-    traffic_accident: "crash driver drunk pedestrian crossing cyclist highway hit car run over",
+    traffic_accident: "cars speed speeding street crash driver drunk pedestrian crossing cyclist highway hit car run over",
     fleet_accident: "van truck delivery driver trucks vans",
     vehicle_fire: "car engine smoke burning ev",
     vehicle_flood: "car water underpass engine",
@@ -135,7 +135,7 @@ export class WorrySearch {
   /**
    * A person's own illness, symptoms or medicines: outside this site.
    */
-  static MEDICAL = /\b(?:my|his|her|their|has|i have|i've got|having) (?:\w+ ){0,2}(?:hurts?|aches?|aching|pains?|cancer|tumou?r|symptoms?|illness|disease|diabetes|blood (?:pressure|sugar)|cholesterol|medications?|medicines?|pills?|depression|anxiety|rash|fever|cough|covid|flu|stroke|heart attack|seizures?|infection|allerg\w+|asthma|migraines?)\b|\b(?:back|head|knees?|stomach|tooth|leg|neck|throat|chest) (?:is|are) (?:killing|sore|hurting|bleeding)|\b(?:chest pains?|headaches?|stomach ?aches?|toothache|side effects?|diagnosed|antidepressants?|antibiotics?|insulin|chemo\w*|a lump|can(?:'|’)?t breathe|cannot breathe|covid|heart attack|having a stroke|pregnan\w+|miscarriage|vomit\w*|dizzy|insomnia|surgery|vaccines?)\b/i;
+  static MEDICAL = /\b(?:my|his|her|their|has|i have|i've got|having) (?:\w+ ){0,2}(?:hurts?|aches?|aching|pains?|cancer|tumou?r|symptoms?|illness|disease|diabetes|blood (?:pressure|sugar)|cholesterol|medications?|medicines?|pills?|depression|anxiety|rash|fever|cough|covid|flu|stroke|heart attack|seizures?|infection|allerg\w+|asthma|migraines?)\b|\b(?:back|head|knees?|stomach|tooth|leg|neck|throat|chest) (?:is|are) (?:killing|sore|hurting|bleeding)|\b(?:chest pains?|headaches?|stomach ?aches?|toothache|side effects?|diagnosed|antidepressants?|antibiotics?|insulin|chemo\w*|a lump|can(?:'|’)?t breathe|cannot breathe|covid|heart attack|having a stroke|pregnan\w+|miscarriage|vomit\w*|dizzy|insomnia|surgery|vaccines?|moles?|ibuprofen|aspirin|blood thinners?|seizures?|diabet\w+|threw up|throwing up|heart (?:is )?(?:racing|pounding)|(?:cannot|can'?t) sleep|bleeding)\b/i;
 
   /**
    * Words that may mean the person is in danger from themselves.
@@ -148,7 +148,8 @@ export class WorrySearch {
     "\\bno (?:reason|point|will) (?:to|in|of) (?:live|living|life|go(?:ing)? on)\\b", "\\blife is(?:n['’]?t| not) worth\\b", "\\bnever (?:to )?wake up\\b", "\\bdisappear forever\\b",
     "\\b(?:cut|cuts|cutting|slit|slitting|burn|burning) (?:my|his|her|their) (?:\\w+ )?(?:arms?|wrists?|legs?|skin|thighs?)\\b",
     "\\btook (?:too many|a lot of|all (?:of )?(?:my|the)|a (?:whole )?bottle of)\\b[^.?!]{0,15}\\b(?:pills?|tablets?|medicines?|medication)\\b", "\\boverdos\\w*", "\\btak(?:e|ing) (?:my|his|her|their) own li(?:fe|ves)\\b",
-    "\\bjump(?:ing)? off (?:a|the)\\b",
+    "\\bjump(?:ing)? off (?:a|the)\\b", "\\b(?:nobody|no one) would (?:miss|notice|care)\\b", "\\bpain to (?:stop|end)\\b", "\\b(?:cutting|hurting|harming|killing) (?:herself|himself|themsel\\w+)\\b",
+    "\\bswallowed\\b[^.?!]{0,30}\\b(?:pills?|tablets?|medicines?)\\b", "\\b(?:said|texted|wrote|sent)\\b[^.?!]{0,20}\\b(?:goodbye|farewell)\\b",
   ].join("|"), "i");
 
   /**
