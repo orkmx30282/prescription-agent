@@ -71,7 +71,7 @@ class BridgeActions {
         properties: {
           category: { type: "string", enum: PrescriptionRules.categoryIds(), description: "Category id from website_list_categories." },
           audience: { type: "string", enum: ["individual", "organization"], description: "individual: a person or family. organization: a company, school or group." },
-          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 4 }, description: "Every starting point whose cause the worry names, such as [\"A1\"]. If you do not know the ids, send [] and the answer lists them. [\"all\"] only when the worry names no cause at all." },
+          starting_points: { type: "array", maxItems: 12, items: { type: "string", maxLength: 8 }, description: "Every starting point whose cause the worry names, such as [\"A1\"]. If you do not know the ids, send [] and the answer lists them." },
         },
       },
       execute: BridgeActions.getPrescription,
@@ -91,9 +91,11 @@ class BridgeActions {
       return { ok: false, reason: built.reason };
     }
     const points = PrescriptionRules.startingPoints(args.category, args.audience);
-    const named = (args.starting_points || []).some((item) => /\bA[0-9]*\b/.test(item) || /^\s*all\s*$/i.test(item));
+    // Asked for all causes at once, a model skips choosing and the visitor gets shields for causes
+    // they never named. "usual" is offered only here, after the list has been read.
+    const named = (args.starting_points || []).some((item) => /\bA[0-9]*\b|^\s*usual\s*$/.test(item));
     if (!named && points.length > 1) {
-      return { ok: false, reason: `Choose the starting points first. Send the ids of every cause the visitor's words name, and no other: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Send ["all"] only when the words name no cause at all.` };
+      return { ok: false, reason: `Choose the starting points first: ${points.map((point) => `${point.id} (${point.words.slice(0, 110)})`).join("; ")}. Call it again with the ids of every cause the visitor's words name or describe, and no other. A thing that stops or is lost counts as a cause: "without water" is the one whose words say the water stops. Send ["usual"] only when their words fit none of these.` };
     }
     return {
       ok: true,
