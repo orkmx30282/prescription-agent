@@ -441,18 +441,27 @@ export class App {
 
   /**
    * Ask once about defense shields that sit at one gate and name the next, the worst case or no gate:
-   * one that prevents the first threat and one that stops the second look the same. It is not counted as a refused draft.
+   * one that prevents the first threat and one that stops the second look the same. The same question
+   * covers shields whose own words show they come after their gate's threat (PrescriptionRules.shieldsAfterThreat).
+   * It is not counted as a refused draft.
    *
    * :param map: The draft.
    * :return: {ok: false, reason} the first time a draft has such shields, else null.
    */
   askWhichGate(map) {
     const unsure = PrescriptionRules.shieldsNamingNext(map).filter((item) => item.kind === "defense");
-    if (map?.category !== PrescriptionRules.UNREGISTERED || !unsure.length || this.askedGate) {
+    const late = PrescriptionRules.shieldsAfterThreat(map).filter((item) => !unsure.some((other) => other.shield === item.shield));
+    if (map?.category !== PrescriptionRules.UNREGISTERED || !(unsure.length || late.length) || this.askedGate) {
       return null;
     }
     this.askedGate = true;
     const lines = unsure.map(({ gate, shield, target }) => `"${String(shield.name || "").slice(0, 60)}" is listed at ${gate.id} (${gate.description}) but ${target ? `names ${target}` : "names no gate"}. If it keeps ${gate.id}'s threat from happening, name ${gate.id}. If it works only after ${gate.id} has happened, list it at the later gate whose threat it stops and name that gate.`);
+    for (const { gate, shield, why } of late) {
+      const name = `"${String(shield.name || "").slice(0, 60)}"`;
+      lines.push(why === "backup"
+        ? `${name} is listed at ${gate.id} (${gate.description}), but it works only after that has happened. List it at the later gate whose threat it stops, and name that gate.`
+        : `${name} only makes the harm smaller; it does not keep ${gate.id}'s threat from happening. Leave it out, or replace it with a shield that does.`);
+    }
     return { ok: false, reason: `Nothing is drawn yet. ${lines.join(" ")} Then call show_prescription again.` };
   }
 

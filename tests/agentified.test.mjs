@@ -1030,6 +1030,67 @@ test("a deterrence shield of a draft is filed at the gate it is listed at; a def
   page.clearPrescription();
 });
 
+test("a draft's backup at the failure it follows, and a shield that only limits the harm, are asked about once", async () => {
+  const { App } = await import("../js/app.js");
+  const page = App.page;
+  const draft = (gate, name, summary) => {
+    const gates = [["Gate A", "A hidden fault develops in the heater"], ["Gate B", "The heater stops heating the water"], ["Gate C", "The water gets too cold for the fish"]]
+      .map(([id, description], index) => ({ id, description, next_threats: index < 2 ? [`Gate ${"BC"[index]}`] : [], is_final: index === 2, shields: [] }));
+    gates.find((item) => item.id === gate).shields.push({ type: "defense", actor: "individual", new: true, name, summary: `${summary}, which breaks the chain to ${gate}.` });
+    return {
+      category: "unregistered", audience: "individual", subject: "You", protect: "Your fish",
+      stop_rule: "Hidden faults in heaters (cannot be controlled)", start_threat: "The heater develops a fault",
+      threats: gates, worst_cases: [{ description: "The fish die", shields: [] }],
+    };
+  };
+  const backup = (gate) => draft(gate, "A backup heater", "A secondary heater keeps the temperature if the primary fails");
+  const smaller = draft("Gate C", "Insulated tank", "Insulation limits the damage from the cold");
+  page.clearPrescription();
+  page.refused = 0;
+  for (const [map, words] of [[backup("Gate B"), /"A backup heater" is listed at Gate B .*works only after that has happened/], [smaller, /"Insulated tank" only makes the harm smaller/]]) {
+    page.askedGate = false;
+    const asked = page.showPrescription(structuredClone(map));
+    assert.equal(asked.ok, false);
+    assert.match(asked.reason, words);
+    assert.equal(page.refused, 0, "Asking is not a refusal.");
+    assert.equal(page.showPrescription(structuredClone(map)).ok, true, "The second time the agent's own answer stands.");
+  }
+  // At the gate whose threat it stops, the backup is not asked about.
+  page.askedGate = false;
+  const right = page.showPrescription(backup("Gate C"));
+  assert.equal(right.ok, true, right.reason);
+  page.clearPrescription();
+});
+
+test("a draft keeps one shield at two gates side by side, not at two gates in a row", async () => {
+  const { App } = await import("../js/app.js");
+  const zone = (id) => ({ type: "defense", actor: "organization", new: true, name: "Exclusion zone", summary: `Barriers keep people away from the turbine, which breaks the chain to ${id}.` });
+  const map = {
+    category: "unregistered", audience: "organization", subject: "Your company", protect: "Your staff",
+    stop_rule: "Extreme weather (cannot be controlled)", start_threat: "A storm hits the turbine",
+    threats: [
+      { id: "Gate A", description: "A storm hits the turbine", next_threats: ["Gate B"], is_final: false, shields: [] },
+      { id: "Gate B", description: "A blade breaks off", next_threats: ["Gate C1", "Gate C2"], is_final: false, shields: [] },
+      { id: "Gate C1", description: "Staff are struck by debris", next_threats: [], is_final: true, shields: [zone("Gate C1")] },
+      { id: "Gate C2", description: "Staff are killed by debris", next_threats: [], is_final: true, shields: [zone("Gate C2")] },
+    ],
+    worst_cases: [{ description: "Staff are struck by debris (via Gate C1)", shields: [] }, { description: "Staff are killed by debris (via Gate C2)", shields: [] }],
+  };
+  App.page.clearPrescription();
+  App.page.refused = 0;
+  App.page.askedGate = false;
+  const shown = App.page.showPrescription(structuredClone(map));
+  assert.equal(shown.ok, true, shown.reason);
+  assert.equal(App.asText(App.page.prescription).match(/Exclusion zone/g).length, 2);
+  // The knowledge base, a gate in a row and the same gate twice: the first copy only.
+  const count = (category, ids) => PrescriptionRules.dedupeShields({ category, threats: ids.map((id) => ({ id, shields: [zone(id)] })) }).threats.map((gate) => gate.shields.length);
+  assert.deepEqual(count("unregistered", ["Gate B", "Gate C"]), [1, 0]);
+  assert.deepEqual(count("smishing", ["Gate C1", "Gate C2"]), [1, 0]);
+  const twice = { category: "unregistered", threats: [{ id: "Gate B", shields: [zone("Gate C1"), zone("Gate C1")] }] };
+  assert.equal(PrescriptionRules.dedupeShields(twice).threats[0].shields.length, 1);
+  App.page.clearPrescription();
+});
+
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
   const { App } = await import("../js/app.js");
   App.page.drawRegistered(structuredClone(CHOICE));

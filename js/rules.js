@@ -1492,24 +1492,43 @@ export class PrescriptionRules {
   }
 
   /**
+   * The gate whose threat a shield says it stops, or the gate it is listed at when it names none.
+   */
+  static stopsAt(shield, gate) {
+    return /breaks the chain to (Gate [A-Z][0-9]*)/.exec(String(shield?.summary || ""))?.[1] || String(gate?.id || "");
+  }
+
+  /**
+   * Whether a gate is on the same level as the earlier ones and is none of them, such as Gate C2 beside Gate C1.
+   */
+  static sideBySide(target, earlier) {
+    const letter = PrescriptionRules.parseId(target)?.letter;
+    return Boolean(letter) && earlier.every((id) => id !== target && PrescriptionRules.parseId(id)?.letter === letter);
+  }
+
+  /**
    * Keep only the first copy of a shield that a map puts at several gates under the same name. The
    * check refuses a repeated name; the knowledge base never repeats one, so a repeat is the
    * model's. Run after placeShieldsFromKb, which puts knowledge-base shields at their own gate.
+   *
+   * In a draft for an unregistered worry, one shield may protect gates side by side (struck, killed).
    *
    * :param map: The prescription map.
    * :return: A copy of the map without repeated shield names across gates.
    */
   static dedupeShields(map) {
     const copy = structuredClone(map);
-    const seen = new Set();
+    const seen = new Map();
     for (const gate of Array.isArray(copy?.threats) ? copy.threats : []) {
       if (gate && Array.isArray(gate.shields)) {
         gate.shields = gate.shields.filter((shield) => {
           const name = String(shield?.name ?? "").trim();
-          if (seen.has(name)) {
+          const earlier = seen.get(name) || [];
+          const target = PrescriptionRules.stopsAt(shield, gate);
+          if (earlier.length && !(copy.category === PrescriptionRules.UNREGISTERED && PrescriptionRules.sideBySide(target, earlier))) {
             return false;
           }
-          seen.add(name);
+          seen.set(name, [...earlier, target]);
           return true;
         });
       }
@@ -1755,6 +1774,36 @@ export class PrescriptionRules {
         const words = `${shield.name || ""} ${summary}`;
         const kind = String(shield.type || PrescriptionRules.inferType(words) || "defense").trim().toLowerCase();
         found.push({ gate, shield, kind, target });
+      }
+    }
+    return found;
+  }
+
+  /**
+   * Find the gate shields of a draft whose own words show they do not keep their gate's threat from
+   * happening: a backup that starts once the first device has failed, listed at a gate that is that
+   * failure, and a shield that only makes the harm smaller.
+   *
+   * :param map: The prescription map.
+   * :return: [{gate, shield, why}], why being "backup" or "smaller".
+   */
+  static shieldsAfterThreat(map) {
+    const found = [];
+    for (const gate of Array.isArray(map?.threats) ? map.threats : []) {
+      const letter = PrescriptionRules.parseId(gate?.id)?.letter;
+      if (!letter || letter === "A") {
+        continue;
+      }
+      for (const shield of Array.isArray(gate.shields) ? gate.shields : []) {
+        const summary = String(shield?.summary || "");
+        const words = `${shield?.name || ""} ${summary}`;
+        if (/\b(?:back-?up|secondary|spare|redundant|standby|second)\b/i.test(words)
+          && /\b(?:if|when|once|after)\b[^.]*\b(?:fails?|stops?|breaks? down|malfunctions?)\b/i.test(summary)
+          && /\b(?:fails?|stops?|breaks? down|malfunctions?|shuts? (?:down|off))\b/i.test(String(gate.description || ""))) {
+          found.push({ gate, shield, why: "backup" });
+        } else if (/\b(?:limits?|reduces?|minimi[sz]es?|lessens?|mitigates?)\b[^.,]*\b(?:damage|harm|loss(?:es)?|injur(?:y|ies)|severity|impact)\b/i.test(summary)) {
+          found.push({ gate, shield, why: "smaller" });
+        }
       }
     }
     return found;
@@ -2359,6 +2408,7 @@ export class PrescriptionRules {
       problems.push("The map has no worst case.");
     }
     const seen = new Map();
+    const stops = new Map();
     const known = KB.categories[map?.category] ? PrescriptionRules.knownShields(map.category) : null;
     const places = gates.map((gate) => [gate.id, gate.shields || []]);
     worst.forEach((item, index) => places.push([`Worst case ${index + 1}`, item.shields || []]));
@@ -2370,7 +2420,10 @@ export class PrescriptionRules {
           problems.push(`A shield at ${where} has no name or summary.`);
           continue;
         }
-        if (where.startsWith("Gate") && seen.has(name)) {
+        const target = PrescriptionRules.stopsAt(shield, { id: where });
+        const beside = map?.category === PrescriptionRules.UNREGISTERED && PrescriptionRules.sideBySide(target, stops.get(name) || [""]);
+        stops.set(name, [...(stops.get(name) || []), target]);
+        if (where.startsWith("Gate") && seen.has(name) && !beside) {
           problems.push(`"${name}" is at ${seen.get(name)} and ${where}. Name it "Product (its function at that gate)" so each name differs.`);
         }
         seen.set(name, where);
