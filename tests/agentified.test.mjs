@@ -779,6 +779,9 @@ async function testWholeTurnWithReviewer() {
   const loaded = await AgentifiedSiteTest.load();
   const registry = await AgentifiedSiteTest.registry();
   const map = MapFixtures.asUnregistered(MapFixtures.phoneScam());
+  // The fixture lists its shields one gate early, as the knowledge base stores them; the page would file those anew.
+  const early = new Set(PrescriptionRules.shieldsNamingNext(map).map((item) => item.shield));
+  map.threats.forEach((gate) => { gate.shields = (gate.shields || []).filter((shield) => !early.has(shield)); });
   const model = new ScriptedModel([
     { tool: "website_list_categories", arguments: {} },
     { tool: "website_get_category", arguments: { id: "phone_scam" } },
@@ -945,6 +948,8 @@ test("a draft whose shields have no type is drawn with inferred types, marked as
     return map;
   };
   App.page.clearPrescription();
+  // The fixture is written as the knowledge base stores its shields: at the gate before the one they stop.
+  App.page.askGate = false;
   // Words that name no type: a gate shield keeps the next threat from happening, so it is shown
   // as defense, inferred, with no refusal.
   App.page.refused = 0;
@@ -983,6 +988,46 @@ test("a draft whose shields have no type is drawn with inferred types, marked as
   assert.equal(third.ok, true, third.reason);
   assert.doesNotMatch(App.asText(App.page.prescription), /\[Type not given\]|\[Detection\] \[Detection\]/);
   App.page.clearPrescription();
+  App.page.askGate = true;
+});
+
+test("a deterrence shield of a draft is filed at the gate it is listed at; a defense shield is asked about once", async () => {
+  const { App } = await import("../js/app.js");
+  const draft = (type, listed, named) => {
+    const gates = [["Gate A", "Wild birds are drawn to the fruit"], ["Gate B", "Birds land on the branches"], ["Gate C", "The birds eat the fruit"]]
+      .map(([id, description], index) => ({ id, description, next_threats: index < 2 ? [`Gate ${"BC"[index]}`] : [], is_final: index === 2, shields: [] }));
+    gates.find((gate) => gate.id === listed).shields.push({
+      type, actor: "individual", new: true, name: "Bird netting", summary: `A net covers the tree, which breaks the chain to ${named}.`,
+    });
+    return {
+      category: "unregistered", audience: "individual", subject: "You", protect: "Your fruit",
+      stop_rule: "Wild birds look for food (cannot be controlled)", start_threat: "Wild birds are drawn to the fruit",
+      threats: gates, worst_cases: [{ description: "The whole harvest is lost", from_gates: ["Gate C"], shields: [] }],
+    };
+  };
+  const shownAt = () => /breaks the chain to (Gate [A-Z]|the worst case)/.exec(JSON.stringify(App.page.prescription))?.[1];
+  const page = App.page;
+  page.clearPrescription();
+  page.refused = 0;
+  page.askedGate = false;
+  for (const [type, listed, named, expected] of [
+    ["deterrence", "Gate B", "Gate C", "Gate B"],
+    ["deterrence", "Gate C", "the worst case", "Gate C"],
+    ["deterrence", "Gate A", "Gate B", "Gate B"],
+    ["defense", "Gate B", "Gate B", "Gate B"],
+    ["detection", "Gate B", "Gate C", "Gate C"],
+  ]) {
+    const result = page.showPrescription(draft(type, listed, named));
+    assert.equal(result.ok, true, `${type} ${listed} ${named}: ${result.reason}`);
+    assert.equal(shownAt(), expected, `${type} listed at ${listed}, naming ${named}`);
+  }
+  const asked = page.showPrescription(draft("defense", "Gate B", "Gate C"));
+  assert.equal(asked.ok, false);
+  assert.match(asked.reason, /"Bird netting" is listed at Gate B \(Birds land on the branches\) but names Gate C/);
+  assert.equal(page.refused, 0, "Asking is not a refusal.");
+  assert.equal(page.showPrescription(draft("defense", "Gate B", "Gate C")).ok, true, "The second time the agent's own answer stands.");
+  assert.equal(shownAt(), "Gate C");
+  page.clearPrescription();
 });
 
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
@@ -1061,7 +1106,7 @@ test("a call that arrives as punctuation is told it is broken twice, then drawn 
 test("an empty choice of starting points is asked about once, with the points to pick from", async () => {
   const { App } = await import("../js/app.js");
   App.page.clearPrescription();
-  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", feared_harm: "D", starting_points });
+  const choice = (starting_points) => ({ category: "school_safety", audience: "organization", subject: ":", protect: ":", feared_harm: "C3", starting_points });
   const refused = App.page.refused;
   for (const empty of [[], ["C2"]]) {
     App.page.askedStart = "";
@@ -1167,4 +1212,30 @@ test("recovery measures that two worst cases share are written out once", async 
   assert.match(text, /\(via Gate E\)\n- The same 6 measures as above, under ".*\(via Gate D2\)"/);
   const other = PrescriptionRules.assemble({ category: "workplace_violence", audience: "organization", starting_points: ["A4"] }).map;
   assert.doesNotMatch(App.asText(other), /The same/);
+});
+
+test("worst cases of a draft that the page shortens to the same words become one, with the shields of both", async () => {
+  const { App } = await import("../js/app.js");
+  // From a live run (u-6): the page kept only the last gate's words, so the same worst case was shown twice.
+  const recovery = (name) => ({ type: "recovery", actor: "organization", new: true, name, summary: "Insurance pays for the loss, which breaks the chain to the worst case." });
+  App.page.clearPrescription();
+  const result = App.page.showPrescription({
+    category: "unregistered", audience: "organization", subject: "Your zoo", protect: "Your visitors",
+    stop_rule: "The behavior of captive animals (cannot be controlled)", start_threat: "An animal tries to escape",
+    threats: [
+      { id: "Gate A", description: "An animal tries to escape", next_threats: ["Gate B"], is_final: false, shields: [] },
+      { id: "Gate B", description: "The animal attacks a visitor", next_threats: [], is_final: true, shields: [] },
+    ],
+    worst_cases: [
+      { description: "The animal attacks a visitor, resulting in death", shields: [recovery("Public liability insurance")] },
+      { description: "The animal attacks a visitor, resulting in permanent disability", shields: [recovery("Visitor accident insurance")] },
+      { description: "The zoo goes bankrupt", shields: [] },
+    ],
+  });
+  assert.equal(result.ok, true, result.reason);
+  const cases = App.page.prescription.worst_cases;
+  assert.equal(cases.filter((item) => /attacks a visitor/.test(item.description)).length, 1);
+  assert.equal(cases.length, 2);
+  assert.deepEqual(cases[0].shields.map((shield) => shield.name), ["Public liability insurance", "Visitor accident insurance"]);
+  App.page.clearPrescription();
 });

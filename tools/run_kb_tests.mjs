@@ -230,6 +230,7 @@ function usage(trace) {
 async function runOne(text) {
   App.page.clearPrescription();
   App.page.refused = 0;
+  App.page.askedGate = false;
   App.page.askedStart = "";
   lastRefusal = "";
   refusedTotal = 0;
@@ -268,6 +269,7 @@ async function runOne(text) {
 function replayOne(saved) {
   App.page.clearPrescription();
   App.page.refused = 0;
+  App.page.askedGate = false;
   App.page.askedStart = "";
   lastRefusal = "";
   refusedTotal = 0;
@@ -370,8 +372,9 @@ if (!resume) {
 }
 let savedDrafts = [];
 if (replay) {
-  // Nobody is there to answer which starting points the worry describes.
+  // Nobody is there to answer which starting points the worry describes, or which gate a shield is for.
   App.page.askStart = false;
+  App.page.askGate = false;
   const named = process.argv[process.argv.indexOf("--replay") + 1];
   const file = named && !named.startsWith("--") ? named : draftsFile;
   try {

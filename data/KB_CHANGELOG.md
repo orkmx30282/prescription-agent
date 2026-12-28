@@ -3585,3 +3585,75 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - home_water_leak: "the person or organization is held liable" is removed from D2, because E2 (compensation claims) already says it.
 - The liability insurance shields did not change; they are written at the worst case after the new last gates. No shield in the knowledge base fits the new gates, so they show none.
 - Not yet tested on a real model.
+
+## 2026-12-28 (one threat per gate: liability, penalties, lost trust and stoppages)
+- Gates that held two or more threats are split in 17 categories. No shield text changed.
+- Lost trust is a gate of its own: data_leak_org (E → F1 / F2), it_vendor_risk (D3 → E1 / E2), sexual_offence (D1 / D2), website_compromise (D1 / D2), fake_remote_hire (D2 → E2), fraudulent_claims (D1 / D2), workplace_harassment (C2; C3 → D2 / D3).
+- Liability, lost trust or a stoppage, then closure: care_safety (D2 / D3 → E), school_safety (D / D2 → E), embezzlement (D1 / D2 → E), public_transport_accident (C2 / C4 → D), workplace_injury (C2 / C3 → D), building_equipment (C2 / C3 → D), attraction_accident (C2 → D), industrial_major_accident (D1 / D2 → E1 / E2 → F; for a household D2 → E3).
+- workplace_violence: C2 (staff leave) → D, and C3 (the organization is held liable). antisocial_dealings: D1 / D2 / D3.
+- Insurance follows the gate it pays for: liability cover is at the worst case of the liability gate, or of the closure it leads to. Employer's liability insurance in workplace_violence moved from D to C3.
+- The new gates of lost trust show no shield, because the knowledge base holds none that fits.
+- Not yet tested on a real model.
+
+## 2026-12-28 (insurance for lost trust; school and antisocial dealings)
+- data_leak_org (F2), it_vendor_risk (E2), website_compromise (D2): added the worst-case shield "Cyber insurance that covers crisis management and public relations", as ransomware already has cover for reputation recovery. Source: FTC (US), cyber insurance for small businesses, first-party coverage (https://www.ftc.gov/business-guidance/small-businesses/cybersecurity/cyber-insurance), read on 2026-12-28.
+- school_safety: Gate D is renamed D1, beside D2. The gate's words did not change.
+- antisocial_dealings: D1 / D2 / D3 → E (business bankruptcy or closure).
+- Not yet tested on a real model.
+
+## 2026-12-28 (one threat per gate: the last eight gates, and school_safety)
+- account_takeover: D3 → E3 (lost trust). For an organization, E4 "attackers steal and encrypt data and demand a ransom" becomes E4 (confidential data is stolen) / E5 (data is encrypted) → F4 (a ransom is demanded) → G4 (operations stay down for a long period) → H4 (the business cannot continue), and F4 → G5 (the stolen data is published). EDR that stops encryption is at E5, encryption with outside keys at F4, immutable backups at G4 (moved from the worst case, as in ransomware), and cyber insurance at the worst case of H4.
+- animal_disease: D1 (the flock is culled) → E1 (the business cannot continue). sns_leakage: D1 (the post spreads) → E1 / E3 (trust in the organization is lost). malware_infection, individual: D1 (accounts are taken over) → E1 (money is stolen), with the low transfer limits at E1. fake_ai_tool: D2 → E2. staff_shortage and child_support_unpaid: D → E.
+- school_safety: C (the child is seriously harmed) is a last gate, so the children's accident insurance is at its worst case and not under closure. The liability route is C3 / C4 → D (closure).
+- Apart from the gate each shield names, no shield text changed.
+- Not yet tested on a real model.
+
+## 2026-12-28 (account_takeover: Gate H5)
+- account_takeover, organization: G5 (the stolen data is published) → H5 (trust in the organization is lost because the stolen data was published). The reason is part of the words because E3 already says "trust in the organization is lost", and one prescription cannot hold two gates with the same words.
+- Not yet tested on a real model.
+
+## 2026-12-28 (limits and payment alerts that do not keep the threat from happening)
+- Rule, as for fake_online_shop on 2026-12-27: a limit or a payment alert is a shield only when it keeps the next threat from happening. It cannot keep "the money is lost" from happening; it can keep bankruptcy, the loss of the savings or an emptied balance from happening.
+- Removed (9): account_takeover (payment alerts, low limits, AI spending cap), malware_infection (low limits), belongings_theft (lower daily limits), ai_agent_hijack (low limits, payment alerts), advance_fee_scam and fake_demand_notice (real-time alerts with a trusted contact).
+- Rewritten to keep only the part that prevents (3): smishing (card controls that block online or overseas use, now at E1), card_skimming (cash withdrawals and magnetic-stripe use abroad turned off), ai_agent_hijack (virtual card locked to one merchant, now at C2).
+- Kept: service_breach (limits and alerts), mail_check_fraud (alerts), fake_ai_tool (spending limit), and limits before bankruptcy or lost savings.
+- Not yet tested on a real model.
+
+## 2026-12-28 (animal_disease and carbon_monoxide: shields at the gate they protect)
+- animal_disease: six shields were written at Gate C (birds are infected) although they keep the virus from being brought in. The vehicle wash is now at B1; shower-in / shower-out and boot dips at B2; bird-proof netting, no standing water or feed spills, and rodent-proofing at B3. The rodent sensors stay at C, because they find rodents after they have come in. B3 now names wild birds too. Two outside reviews by other AIs pointed at the empty gates.
+- carbon_monoxide: Gate C is "carbon monoxide builds up" (one threat). The alarm stays at D.
+- Not yet tested on a real model.
+
+## 2026-12-28 (shields one gate off, and limits that do not keep the threat from happening)
+- Moved to the gate they protect: phishing, encryption of stored data (G231 → F231); overseas_crisis, trip registration and traveller tracking (C1 → B); digital_legacy, emergency access in a password manager (C1 and C2 → B).
+- Removed, by the rule on limits and alerts of the same day: smishing (instant card alerts, F1), belongings_theft (instant card alerts, D2), bec_fraud (bank transfer limits, H), doorstep_scam (card controls and low ATM limits, E). service_breach keeps its card alerts at C2, because the card can be locked and the charge disputed before it is billed.
+- Not yet tested on a real model.
+
+## 2026-12-28 (fake_demand_notice: a shield for organizations at D2)
+- fake_demand_notice, organization, D2: added a fraud alert on the organization's business credit reports (US). An outside review by another AI pointed at the empty gate.
+- Not added: a consumer backup line for comms_outage C2. The carriers' consumer service in Japan ended on 2026-08-31 (au), as the note of the category already says.
+- Not yet tested on a real model.
+
+## 2026-12-28 (shields at gates that had none)
+- account_takeover C2: dual approval in the payment system (organization); the AI spending cap is back, now at C2, because it keeps charges from being run up (it was removed from D2 the same day, where it could not keep the money from being lost).
+- fake_ai_tool D2: passkeys or two-step verification, as in malware_infection D1.
+- carbon_monoxide C: gas room heater with an oxygen depletion sensor, written for the route of a fixed heater at home (A2) only, not for a tent or a vehicle. Source: US CPSC (https://www.cpsc.gov/Newsroom/News-Releases/2002/CPSC-Alerts-Outdoor-Enthusiasts-New-Portable-Heaters-Can-Save-Campers-Lives-ODS-technology-will-help-prevent-CO-poisoning-deaths).
+- smishing B, organization: the carrier's scam-text blocking on company phones.
+- ransomware D2, individual: separate home networks set on the router. Source: US NSA, Best Practices for Securing Your Home Network (February 2023).
+- comms_outage C2, individual: a spare SIM or eSIM from another carrier.
+- sns_leakage: the private account names D1 as well as D2.
+- animal_disease, worst case of B4: public loan for farms whose sales have fallen.
+- Proposed after outside reviews by other AIs and approved by the author. Not yet tested on a real model.
+
+## 2026-12-28 (drafts for worries outside the KB: shields at the gate they protect)
+- Axioms (shield_rules): "An indirect-deterrence shield is written at the later gate whose threat it stops, and names that gate." and "Place the most shields upstream (the first gates after the A gates)." The former wording led agents to write a shield one gate early.
+- New axiom (gate_structure.gate_a), also in the reviewer's instructions and in the refusal of a shield that names Gate A: Gate A is the outside cause itself; an event that a device, a setting or a contract can keep from happening is Gate B.
+- Page: in a draft, a deterrence shield at Gate B or later is filed at the gate it is listed at. A defense shield that names a later gate, the worst case or no gate is asked about once; the agent's second answer stands. Detection and recovery shields are not changed.
+- Known limit: a deterrence shield that the agent lists one gate early but names correctly is filed at the earlier gate. None of the recorded drafts did this.
+- No knowledge-base category changed. Not yet tested on a real model.
+
+## 2026-12-28 (drafts for worries outside the KB: backups, and a worst case shown twice)
+- Added to the text on Gate A (axioms, reviewer's instructions, refusal): "A backup does not keep the first device from failing: write it at the next gate, whose threat it stops, such as the water getting cold." In a real-model run a backup heater was written at "the heater fails" (u-3).
+- Page: two worst cases that the page shortens to the same last-gate words become one, with the shields of both (u-6).
+- Test tool: whether the agent was already asked about a defense shield is forgotten between worries.
+- Not yet tested on a real model.
