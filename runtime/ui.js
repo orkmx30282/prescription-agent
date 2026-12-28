@@ -432,7 +432,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const chatHtml = `
     <div class="ns-chat">
       <div class="ns-msgs" id="ns-msgs">
-        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? setupMessage : "Ask me anything to see the web of agents in action.")}</div>
+        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, follow the steps under \"How it works\" above. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">

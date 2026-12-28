@@ -12,7 +12,7 @@ select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1
 button { background: #fff; cursor: pointer; }
 #find-form { display: grid; gap: 8px; max-width: 760px; }
 #find-form label { font-weight: 700; }
-#find-text { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 6px; width: 100%; box-sizing: border-box; resize: vertical; }
+#find-text { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 6px; width: 100%; box-sizing: border-box; resize: vertical; min-height: 3.6em; max-height: 13em; field-sizing: content; }
 .find-lead { max-width: 760px; }
 .find-steps { margin: 0 0 8px; padding-left: 22px; max-width: 760px; }
 .find-steps li { margin: 4px 0; }
