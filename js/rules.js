@@ -1691,6 +1691,23 @@ export class PrescriptionRules {
   }
 
   /**
+   * One of two outcomes joined by "or", as an example for the agent: "attacks or injures a person"
+   * gives "injures a person", and "cold stress or temperature shock" gives "cold stress".
+   *
+   * :param text: The worst case.
+   * :return: The text with one outcome, or "" when it still joins two.
+   */
+  static oneOutcome(text) {
+    const joins = (words) => /\bor\b/i.test(PrescriptionRules.withoutAllowedOr(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(words))));
+    let rest = String(text || "").replace(/\s*\(via [^)]*\)\s*$/i, "").trim();
+    rest = rest.replace(/\b(\w+(s|ed|en|ing)) or (\w+)\b/gi, (all, first, ending, second) => (second.toLowerCase().endsWith(ending.toLowerCase()) ? second : all));
+    if (joins(rest)) {
+      rest = rest.slice(0, rest.toLowerCase().lastIndexOf(" or ")).trim();
+    }
+    return rest.split(/\s+/).length >= 3 && !joins(rest) ? rest : "";
+  }
+
+  /**
    * The pairs of words joined by "or" in the knowledge base's own final threats, such as
    * ["bankruptcy", "closure"].
    *
@@ -2291,7 +2308,8 @@ export class PrescriptionRules {
     }
     (map?.category === PrescriptionRules.UNREGISTERED && Array.isArray(map?.worst_cases) ? map.worst_cases : []).forEach((item, index) => {
       if (/\bor\b/i.test(PrescriptionRules.withoutAllowedOr(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(item?.description))))) {
-        problems.push(`Worst case ${index + 1} ("${String(item.description).slice(0, 60)}") joins outcomes with "or". Give one realistic outcome per worst case; split it if both are real.`);
+        const example = PrescriptionRules.oneOutcome(item.description);
+        problems.push(`Worst case ${index + 1} ("${String(item.description).slice(0, 60)}") joins outcomes with "or". Give one realistic outcome per worst case; split it if both are real.${example ? ` Write one, for example: "${example}".` : ""}`);
       }
     });
     const worstList = Array.isArray(map?.worst_cases) ? map.worst_cases : [];
