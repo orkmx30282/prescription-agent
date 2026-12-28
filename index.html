@@ -70,40 +70,21 @@
     <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Have AI make your prescription (paid)</h2>
         <p>For a worry we have no prescription ready for. Tell the AI what worries you, in any language. One AI agent makes the prescription and a second one checks it against our rules. It is marked as a draft, because no person has reviewed it yet.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing on this site can be bought, booked or sent: the assistant only reads the knowledge base and draws the prescription.</p>
-        <details class="start-guide" open>
-          <summary>How to start</summary>
-          <p class="start-note"><strong>Try <a href="#find-heading">the top of the page</a> first:</strong> it is free and needs no setup. This part runs on an AI service that you connect and pay yourself. We receive none of that money, and your key stays in this browser.</p>
-          <h3>1. Connect an AI service</h3>
-          <p>Open <strong>⚙ AI model settings</strong> below, press <strong>Connect with OpenRouter</strong> and approve.</p>
-          <p>This starts with a free model, which often does not finish: a free account is limited to 50 requests a day, one worry can take 12, and the model is often too busy to answer.</p>
-          <h3>2. Switch to a low-cost model (recommended)</h3>
-          <p>It usually costs 1 or 2 US cents per prescription, paid from a small credit on your OpenRouter account.</p>
-          <details class="start-credit">
-            <summary>No credit on OpenRouter yet? Here is how to add some (about 3 minutes)</summary>
-            <ol>
-              <li>Open the <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">OpenRouter Credits page</a>. Sign in with the same account you used for <strong>Connect with OpenRouter</strong>.</li>
-              <li>Press <strong>Add Credits</strong> and enter an amount. A small amount is enough: for example, $5 covers hundreds of questions on this site.</li>
-              <li>Pay with a credit card (AliPay and USDC also work). OpenRouter adds a fee of 5.5%, at least $0.80, so $5 of credit costs about $5.80.</li>
-              <li>Leave <strong>auto top-up</strong> off, so nothing is charged again without you.</li>
-              <li>Come back to this page and follow the steps below.</li>
-            </ol>
-            <p class="start-note">Good to know: when you approve <strong>Connect with OpenRouter</strong>, you can set a <strong>Credit limit</strong> such as 1, so this site's key can never spend more than $1. Unused credit can be refunded within 24 hours of buying it (the fee is not refunded), and OpenRouter may expire unused credit a year after purchase. See the <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">OpenRouter FAQ</a>.</p>
-          </details>
-          <ol>
-            <li>After step 1, open <strong>Advanced settings</strong> and fill in:
-              <table class="start-fields">
-                <tr><th>Setup name</th><td><code>OpenRouter paid</code></td></tr>
-                <tr><th>Model</th><td><code>google/gemma-4-31b-it</code> (type it; do not pick from the list)</td></tr>
-                <tr><th>Provider URL</th><td><code>https://openrouter.ai/api/v1</code></td></tr>
-              </table>
-            </li>
-            <li>Press <strong>Save and start</strong>. "In use" should show <code>google/gemma-4-31b-it</code>.</li>
+        <div class="start-guide">
+          <h3>How it works</h3>
+          <ol class="start-steps">
+            <li><strong>Sign up at OpenRouter</strong>, the service that runs the AI. <a href="https://openrouter.ai/" target="_blank" rel="noopener">Open OpenRouter</a></li>
+            <li><strong>Add credit there.</strong> $5 is enough for hundreds of prescriptions; with the fee, you pay about $5.80. Leave auto top-up off, so nothing is charged again without you. <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credit</a></li>
+            <li><strong>Connect this site to your account</strong> and approve. You can set a limit, such as $1, that this site can never go over. <button id="start-connect" type="button">Connect with OpenRouter</button></li>
+            <li><strong>Write your worry</strong> in the chat box below. The prescription appears at the top of the page.</li>
           </ol>
-          <h3>Already have an Anthropic or OpenAI key?</h3>
-          <p>Paste it into <strong>API key</strong> and press <strong>Save and start</strong>. The model is chosen for you.</p>
-          <p class="start-note">Works well with mid-size models such as <code>google/gemma-4-31b-it</code> and <code>claude-sonnet-4-6</code>. Small models may not finish the prescription: <code>qwen/qwen3.5-9b</code> did not. Avoid models whose names end in a small size such as 8b or 9b, or contain mini, nano or lite.</p>
-        </details>
+          <p class="start-note">You pay OpenRouter, not us. What you write in the chat box is sent to OpenRouter and the AI model, so leave out names and account numbers.</p>
+          <details>
+            <summary>More about paying, and using a key you already have</summary>
+            <p class="start-note">OpenRouter takes credit cards, AliPay and USDC, and adds a fee of 5.5%, at least $0.80. Unused credit can be refunded within 24 hours of buying it (the fee is not refunded), and may expire a year after purchase. See the <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">OpenRouter FAQ</a>.</p>
+            <p class="start-note">Already have an Anthropic or OpenAI key? Open <strong>⚙ AI model settings</strong> below, paste it into <strong>API key</strong> and press <strong>Save and start</strong>. Mid-size models such as <code>google/gemma-4-31b-it</code> and <code>claude-sonnet-4-6</code> work well. Small ones, whose names end in 8b or 9b or contain mini, nano or lite, may not finish a prescription.</p>
+          </details>
+        </div>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the knowledge base below.</p>
         <div id="agent-app">
             <div data-ns-slot="header"></div>

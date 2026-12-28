@@ -48,12 +48,13 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "Not connected yet. Follow the steps above."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
       }
       AssistantMount.clearMapOnNewChat();
+      AssistantMount.connectFromTheSteps();
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -61,6 +62,18 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * The button in the page's own steps starts the same sign-in as the one in the settings panel. It
+   * is hidden where that sign-in cannot work.
+   */
+  static connectFromTheSteps() {
+    const button = document.getElementById("start-connect");
+    const connect = document.getElementById("ns-connect-openrouter");
+    if (!button) return;
+    button.hidden = !connect;
+    button.addEventListener("click", () => connect?.click());
   }
 
   /**

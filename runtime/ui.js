@@ -393,7 +393,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         <button id="ns-connect-openrouter" type="button">Connect with OpenRouter</button>` : ""}
       </div>
       ${canConnectOtari ? `<div class="ns-hint">Connect with Otari: sign in to otari.ai and approve a key for this site, with nothing to copy. You choose its spending limit and when it expires.</div>` : ""}
-      ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It uses a free model, which has a daily limit.</div>` : ""}
+      ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It is paid from your OpenRouter credit.</div>` : ""}
       <details class="ns-settings-advanced">
         <summary>Advanced settings (optional)</summary>
         <div class="ns-settings-advanced-body">
@@ -1530,10 +1530,13 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
  */
 function plainError(message) {
   const text = String(message || "");
+  if (/LLM HTTP 402/.test(text)) {
+    return "Your OpenRouter account has no credit for this. Add credit at openrouter.ai/settings/credits, then send your worry again.";
+  }
   if (/LLM HTTP 429/.test(text)) {
     const free = /:free\b/.test(text);
     return free
-      ? "The free model is busy right now (too many requests). Wait a minute and send your worry again, or open ⚙ AI model settings and choose the paid setup (about 1 US cent a question)."
+      ? "The free model is busy right now (too many requests). Wait a minute and send your worry again, or open ⚙ AI model settings and connect again to use the paid model."
       : "The AI service is busy right now (too many requests). Wait a minute and send your worry again.";
   }
   return text;
