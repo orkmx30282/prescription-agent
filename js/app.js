@@ -1024,12 +1024,48 @@ export class App {
         await navigator.clipboard.writeText(text);
       }
     } catch {
-      copied = false;
+      copied = App.copyOldWay(App.asText(this.prescription), textOnly ? "" : App.asHtml(this.prescription));
     }
     if (this.copyStatus) {
       this.copyStatus.textContent = copied ? "Copied. You can paste it anywhere." : "The browser did not allow copying. Select the prescription and press Ctrl+C.";
     }
     return copied;
+  }
+
+  /**
+   * Copy without the clipboard API, which a page shown inside another page or an older browser may
+   * not be allowed to use.
+   *
+   * :param text: The plain text.
+   * :param html: The same with boxes and colors, or "" for text only.
+   * :return: Whether the browser copied it.
+   */
+  static copyOldWay(text, html) {
+    if (typeof document.execCommand !== "function") return false;
+    let set = false;
+    const fill = (event) => {
+      event.preventDefault();
+      event.clipboardData.setData("text/plain", text);
+      if (html) event.clipboardData.setData("text/html", html);
+      set = true;
+    };
+    // Some browsers copy only when something is selected.
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    const focused = document.activeElement;
+    document.body.append(box);
+    box.select();
+    document.addEventListener("copy", fill);
+    try {
+      return document.execCommand("copy") && set;
+    } catch {
+      return false;
+    } finally {
+      document.removeEventListener("copy", fill);
+      box.remove();
+      focused?.focus?.();
+    }
   }
 
   /**
