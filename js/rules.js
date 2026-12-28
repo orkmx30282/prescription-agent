@@ -1686,7 +1686,7 @@ export class PrescriptionRules {
     // "Staff or visitors are killed": "or" before the verb joins the people it happens to, not two
     // outcomes.
     const verb = /\b(?:is|are|was|were|be|been|becomes?|gets?|got|loses?|lost|dies?|died|can|cannot|must|has|have|had|goes|go|went|falls?|fell|faces?|faced|suffers?|suffered|pays?|paid|stops?|stopped|closes?|closed|fails?|failed)\b/i.exec(rest);
-    if (verb) rest = rest.slice(0, verb.index).replace(/\bor\b/gi, "OR-SUBJECT") + rest.slice(verb.index);
+    if (verb) rest = rest.slice(0, verb.index).replace(/\bor\b/gi, "JOINED") + rest.slice(verb.index);
     return rest;
   }
 
@@ -1698,9 +1698,11 @@ export class PrescriptionRules {
    * :return: The text with one outcome, or "" when it still joins two.
    */
   static oneOutcome(text) {
-    const joins = (words) => /\bor\b/i.test(PrescriptionRules.withoutAllowedOr(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(words))));
+    const joins = PrescriptionRules.joinsOutcomes;
     let rest = String(text || "").replace(/\s*\(via [^)]*\)\s*$/i, "").trim();
-    rest = rest.replace(/\b(\w+(s|ed|en|ing)) or (\w+)\b/gi, (all, first, ending, second) => (second.toLowerCase().endsWith(ending.toLowerCase()) ? second : all));
+    // Not after "for", "of" and the like: "liable for injuries or sustains a loss" joins a noun and a verb.
+    rest = rest.replace(/(\w+ )?\b(\w+(s|ed|en|ing)) or (\w+)\b/gi, (all, before = "", first, ending, second) => (
+      second.toLowerCase().endsWith(ending.toLowerCase()) && !/^(?:for|of|from|by|with|to|in|on|at) $/i.test(before) ? `${before}${second}` : all));
     if (joins(rest)) {
       rest = rest.slice(0, rest.toLowerCase().lastIndexOf(" or ")).trim();
     }
@@ -1825,6 +1827,56 @@ export class PrescriptionRules {
       }
     }
     return found;
+  }
+
+  /**
+   * Find the gates of a draft that look wrong in themselves: a Gate A that is an event a device, a
+   * setting or a contract might keep from happening ("an animal escapes its enclosure"), and a gate
+   * that joins two threats ("is hurt or the plant is damaged").
+   *
+   * :param map: The prescription map.
+   * :return: [{gate, why}], why being "preventable" or "two".
+   */
+  static doubtfulGates(map) {
+    const found = [];
+    for (const gate of Array.isArray(map?.threats) ? map.threats : []) {
+      const letter = PrescriptionRules.parseId(gate?.id)?.letter;
+      const words = String(gate?.description || "");
+      if (letter === "A" && PrescriptionRules.OWN_FAILURE.test(words) && !/\b(?:tries|try|trying|attempts?|attempting) to\b/i.test(words)) {
+        found.push({ gate, why: "preventable" });
+      } else if (letter && letter !== "A" && PrescriptionRules.twoThreats(words)) {
+        found.push({ gate, why: "two" });
+      }
+    }
+    return found;
+  }
+
+  /**
+   * Something of the subject's own that fails or gets out, rather than an outside cause.
+   */
+  static OWN_FAILURE = /\b(?:escap(?:e|es|ed|ing)|fails?|failed|failure|breaks?|broken|breaking|malfunctions?|leaks?|leaking|collapses?|cracks?|(?:un|not )detected|unnoticed)\b/i;
+
+  /**
+   * Whether a gate's words hold two threats. One harm to two things ("damage to the tower or nearby
+   * equipment") and one harm to two groups ("staff and visitors are struck") are one threat.
+   */
+  static twoThreats(text) {
+    const words = String(text || "").replace(/\b(to|of|with|by|from|against) (?:[\w-]+ ){1,4}or (?!\w+s (?:to|the|a|an|on|into|off)\b)(?!.*\bto be\b)(?:[\w-]+ ){0,3}[\w-]+$/i, "$1 THINGS");
+    const and = /\band (?:[\w-]+ ){0,4}?(?:is|are|causes?|injures?|kills?|destroys?|damages?|faces?|loses?|closes?|attacks?)\b/i.exec(words);
+    return PrescriptionRules.joinsOutcomes(words) || (Boolean(and) && words.slice(0, and.index).trim().split(/\s+/).length >= 3)
+      || PrescriptionRules.AND_THEN.test(words);
+  }
+
+  /**
+   * A loss that leads to two others: "destroyed, leading to a total loss and business bankruptcy".
+   */
+  static AND_THEN = /\bleading to\b.*\band\b/i;
+
+  /**
+   * Whether a text joins two outcomes with "or", apart from the pairs the knowledge base uses as one.
+   */
+  static joinsOutcomes(text) {
+    return /\bor\b/i.test(PrescriptionRules.withoutAllowedOr(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(text))));
   }
 
   /**
@@ -2307,7 +2359,7 @@ export class PrescriptionRules {
       }
     }
     (map?.category === PrescriptionRules.UNREGISTERED && Array.isArray(map?.worst_cases) ? map.worst_cases : []).forEach((item, index) => {
-      if (/\bor\b/i.test(PrescriptionRules.withoutAllowedOr(PrescriptionRules.withoutListOr(PrescriptionRules.withoutSeverityRange(item?.description))))) {
+      if (PrescriptionRules.joinsOutcomes(item?.description)) {
         const example = PrescriptionRules.oneOutcome(item.description);
         problems.push(`Worst case ${index + 1} ("${String(item.description).slice(0, 60)}") joins outcomes with "or". Give one realistic outcome per worst case; split it if both are real.${example ? ` Write one, for example: "${example}".` : ""}`);
       }
