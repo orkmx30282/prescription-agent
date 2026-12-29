@@ -1180,6 +1180,69 @@ test("a draft is asked about once when Gate A could be kept from happening or a 
   assert.equal(PrescriptionRules.oneOutcome("The organization is held liable for injuries or sustains critical equipment loss"), "The organization is held liable for injuries");
 });
 
+test("a visitor meets the free way before the paid one, from the top of the page", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const at = (text) => { assert.ok(html.includes(text), `Missing on the page: ${text}`); return html.indexOf(text); };
+  const paid = at('id="assistant"');
+  assert.ok(at('id="find-form"') < paid, "The free box to write a worry must come before the paid section.");
+  assert.ok(at("Get my prescription (free)") < paid);
+  assert.ok(at('id="map-heading"') < paid);
+  assert.ok(at('id="category-select"') > 0);
+});
+
+test("the full list shows every worry once, in a named group", async () => {
+  const { App } = await import("../js/app.js");
+  const groups = App.groups();
+  const ids = groups.flatMap(([, list]) => list);
+  assert.deepEqual([...ids].sort(), [...PrescriptionRules.categoryIds()].sort());
+  assert.ok(!groups.some(([name]) => name === "Other"), `Put these in App.GROUPS: ${groups.at(-1)[1]}`);
+});
+
+test("the page finds the closest worries in the visitor's own words, with no request", async () => {
+  const { App } = await import("../js/app.js");
+  const page = App.page;
+  const before = globalThis.fetch;
+  globalThis.fetch = () => assert.fail("The search sent a request.");
+  try {
+    for (const [text, id] of [["A scam call pretending to be my bank", "phone_scam"], ["my dog ran away", "lost_pet"], ["fire", "home_fire"], ["my car could be stolen", "car_theft"], ["ransomware", "ransomware"], ["Confidential company information is leaked due to unauthorized access", "data_leak_org"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, "found", text);
+      assert.ok(found.ids.slice(0, 5).includes(id), `${text}: ${found.ids}`);
+      assert.equal(page.findList.children.length, found.ids.length);
+    }
+    for (const [text, kind] of [["", "empty"], ["aliens", "none"], ["地震が心配", "language"], ["My knee hurts when I climb stairs", "medical"], ["I want to kill myself", "crisis"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, kind, text);
+      assert.equal(page.findList.children.length, 0, text);
+      assert.equal(page.findStatus.textContent, App.FIND_NOTES[kind]);
+    }
+  } finally {
+    globalThis.fetch = before;
+  }
+  // Clear empties the box and the list, and keeps the prescription.
+  page.findWorry("my dog ran away");
+  page.findText.value = "my dog ran away";
+  document.getElementById("find-clear").dispatch("click");
+  assert.equal(page.findText.value, "");
+  assert.equal(page.findList.children.length, 0);
+  assert.equal(page.findStatus.textContent, "");
+  // The other suggestions are offered beside the prescription.
+  const { ids } = page.findWorry("my house could flood");
+  assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);
+  assert.ok(page.choice.other_worries.length > 0);
+  page.clearPrescription();
+});
+
+test("the right worry is among the first five for at least 95% of the English test worries", async () => {
+  const { WorrySearch } = await import("../js/worry-search.js");
+  const { App } = await import("../js/app.js");
+  const search = new WorrySearch(Object.fromEntries(PrescriptionRules.categoryIds().map((id) => [id, App.label(id)])));
+  const cases = JSON.parse(await readFile(new URL("../data/kb_test_cases.json", import.meta.url), "utf8")).cases
+    .filter((item) => !/[ぁ-ん一-龥]/.test(item.input) && [].concat(item.expect).some((id) => PrescriptionRules.categoryIds().includes(id)));
+  const hits = cases.filter((item) => search.find(item.input).ids.some((id) => [].concat(item.expect).includes(id)));
+  assert.ok(hits.length / cases.length >= 0.95, `${hits.length} of ${cases.length}`);
+});
+
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
   const { App } = await import("../js/app.js");
   App.page.drawRegistered(structuredClone(CHOICE));

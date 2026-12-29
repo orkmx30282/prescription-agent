@@ -10,6 +10,22 @@ section.panel { background: #fff; border: 1px solid var(--line); border-radius: 
 label { font-weight: 600; margin-right: 8px; }
 select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); }
 button { background: #fff; cursor: pointer; }
+#find-form { display: grid; gap: 8px; max-width: 760px; }
+#find-form label { font-weight: 700; }
+#find-text { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 6px; width: 100%; box-sizing: border-box; resize: vertical; min-height: 3.6em; max-height: 13em; field-sizing: content; }
+.find-lead { max-width: 760px; }
+.find-steps { margin: 0 0 8px; padding-left: 22px; max-width: 760px; }
+.find-steps li { margin: 4px 0; }
+.find-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.find-buttons button { padding: 8px 16px; }
+#find-form button[type="submit"] { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; padding: 8px 16px; }
+.find-help { font-size: 0.92rem; color: var(--ink); background: #f6f8fa; border-left: 4px solid var(--blue); padding: 8px 12px; margin: 12px 0 0; max-width: 760px; }
+#find-status { font-weight: 600; margin: 14px 0 0; }
+#find-status:empty { display: none; }
+#find-list { list-style: none; margin: 0; padding: 0; }
+#find-list li { border-top: 1px solid var(--line); padding: 14px 0 4px; margin-top: 12px; }
+#find-list h3 { margin: 0; font-size: 1.05rem; }
+#find-list p { margin: 4px 0 0; }
 .kb-draw { margin: 12px 0; }
 .kb-draw-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .kb-draw button { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; }

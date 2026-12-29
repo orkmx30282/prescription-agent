@@ -18,9 +18,32 @@
     <p class="lead">A threat is not a single event. Like falling dominoes, one threat sets off the next, all the way to the worst case. The first few are beyond our control: an earthquake strikes, the ground shakes hard. We trace the causes back to these and stop there, because we cannot prevent them. We call this the <strong>STOP Rule</strong>: accept that they will happen, and do not blame yourself for them. From the point where our own home shakes, the dominoes are ours to keep standing. A shield keeps one of them from falling, so the ones behind it stay standing too. The same structure covers scams, earthquakes and a lost pet.</p>
 </header>
 <main>
+    <section class="panel" aria-labelledby="find-heading">
+        <h2 id="find-heading">What are you worried about?</h2>
+        <p class="find-lead"><strong>If we have a prescription ready for your worry, you get it right away, for free.</strong> If we do not, AI can make one for you. That is a paid option: you pay the AI service, not us, usually 1 or 2 US cents per prescription. If you would like that, <a href="#assistant">see how it works</a>.</p>
+        <ol class="find-steps">
+            <li>Write your worry in English. A few words are enough, such as "scam call" or "my house could flood".</li>
+            <li>Press <strong>Get my prescription (free)</strong>.</li>
+            <li>Choose the match closest to your worry. The prescription shows what could happen next and what stops it.</li>
+        </ol>
+        <p>No sign-up. <strong>The worry you write here stays within this site only. It is never sent outside.</strong></p>
+        <form id="find-form">
+            <label for="find-text">Your worry</label>
+            <textarea id="find-text" rows="2" maxlength="600" placeholder="For example: scam call from my bank"></textarea>
+            <div class="find-buttons">
+                <button type="submit">Get my prescription (free)</button>
+                <button id="find-clear" type="button">Clear</button>
+            </div>
+        </form>
+        <p class="find-help"><strong>In danger, or thinking about hurting yourself?</strong> This page cannot help, but people can. Emergency: 911 (US), 999 (UK), 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland) or Lifeline on 13 11 14 (Australia). For your own illness or symptoms, ask a doctor or pharmacist.</p>
+        <p id="find-status" role="status" aria-live="polite"></p>
+        <ul id="find-list"></ul>
+        <p id="find-more" hidden>Is your worry a different one? AI can make a prescription for it (paid). <a href="#assistant">See how it works</a>.</p>
+    </section>
+
     <section class="panel" aria-labelledby="map-heading">
         <h2 id="map-heading">Your prescription</h2>
-        <p id="map-empty">No prescription yet. Ask the assistant below, for example: "a scam call pretending to be my bank". No AI key? <a href="#kb-heading">Choose a worry from the knowledge base</a> and draw its prescription.</p>
+        <p id="map-empty">Your prescription will appear here.</p>
         <p id="map-banner" class="banner" hidden><strong>AI-generated draft. Not yet reviewed by a person.</strong> This worry is not in the knowledge base. The prescription follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
         <section id="map-choice" class="map-choice" aria-label="What this prescription assumes" hidden>
             <fieldset id="map-choice-points">
@@ -47,7 +70,6 @@
     <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Have AI make your prescription (paid)</h2>
         <p>For a worry we have no prescription ready for. Tell the AI what worries you, in any language. One AI agent makes the prescription and a second one checks it against our rules. It is marked as a draft, because no person has reviewed it yet.</p>
-        <p><strong>Free, with no sign-up:</strong> <a href="#kb-heading">choose a worry from the list below</a> and press <strong>Draw this prescription</strong>. The steps here are only for a worry that is not in the list.</p>
         <div class="start-guide">
           <h3>How it works</h3>
           <ol class="start-steps">
@@ -76,8 +98,8 @@
     </section>
 
     <section class="panel" aria-labelledby="kb-heading">
-        <h2 id="kb-heading">Browse the knowledge base</h2>
-        <p>Each registered worry has gates from the root cause to the worst case, and the shields placed at each gate. A person's own medical and health worries are not covered, but the safety of organizations, including hospitals, is. Choose a worry to see its shields and draw its prescription.</p>
+        <h2 id="kb-heading">See all our prescriptions</h2>
+        <p>Choose a worry to see what could happen, step by step, and what stops each step. We do not cover a person's own illness or health, but we do cover safety in organizations, including hospitals.</p>
         <label for="category-select">Worry</label>
         <select id="category-select">
             <option value="">Choose a worry…</option>
@@ -87,7 +109,7 @@
     </section>
 </main>
 <footer>
-    <p>Code: MIT. Knowledge base and axioms (<a href="data/knowledge_base_en.json">knowledge_base_en.json</a>): CC BY 4.0, Norihiko Omiya and Yoshihiro Mizota. Not medical, legal or financial advice. In an emergency call 911 (US), 999 (UK) or 000 (Australia).</p>
+    <p>Code: MIT. Knowledge base and axioms (<a href="data/knowledge_base_en.json">knowledge_base_en.json</a>): CC BY 4.0, Norihiko Omiya and Yoshihiro Mizota. Not medical, legal or financial advice. In an emergency call 911 (US), 999 (UK), 000 (Australia) or your local emergency number.</p>
 </footer>
 </body>
 </html>
