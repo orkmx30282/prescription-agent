@@ -2,6 +2,13 @@
 
 Each entry says what changed, in which category, and why. The date of each check is also kept in the category's `last_checked`. To see what is due for review, run `node tools/check_kb.mjs`, which writes `data/kb_review.md`.
 
+## 2026-12-29 (phone scam: the same call shields for every way in)
+
+- Why: another AI reviewed two phone scam prescriptions and found the same shield under two names, and one sentence printed twice. The author approved the changes.
+- phone_scam: silencing unknown callers, carrier blocking, a call blocker, blocking international calls and in-call scam detection work whoever the caller poses as, so the same five now stand at A1, A2 and A3 (A3 also keeps the browser scareware blocker). A prescription with all three ways in shows 6 shields at Gate B instead of 9. Google's own example of Scam Detection is a call posing as a bank: https://blog.google/security/staying-one-step-ahead-strengthening-androids-lead-in-scam-protection/
+- phone_scam: "harder for a fake technician to take control" is now "harder for a scammer to take control".
+- phone_scam, rental_marketplace_scam: advice that holds for every starting point is in the new field `structure.if_happening_now_end`, so it is said once, at the end.
+
 ## 2026-12-23 (source checks: texts corrected, with the words before and after)
 
 - Why: every entry of `data/SOURCE_CHECKS.csv` was compared with its sources. The texts below named a product that was renamed or withdrawn, claimed more than the source says (for example "blocked" where the browser only warns), or were out of date. The author approved every change.

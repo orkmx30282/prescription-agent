@@ -362,7 +362,7 @@ test("twin worst cases are merged and a shield never points back", () => {
   map.worst_cases.push({ ...structuredClone(map.worst_cases[0]), description: "The person loses their savings again (via Gate E)" });
   assert.match(PrescriptionRules.check(map).reason, /Merge them into one worst case/);
   const back = MapFixtures.asUnregistered(MapFixtures.phoneScam());
-  back.threats[1].shields[0].summary = "It blocks scam ads, which breaks the chain to Gate A.";
+  back.threats[2].shields[0].summary = "It blocks scam ads, which breaks the chain to Gate A.";
   assert.match(PrescriptionRules.check(back).reason, /an earlier gate\. List each shield at the gate whose threat it keeps from happening/);
 });
 
@@ -1254,7 +1254,7 @@ test("a shield names a gate the map has, and every final gate has its worst case
   // From live run 5: a dog's GPS collar broke "the chain to Gate D" with no Gate D, and a cat's map
   // had a worst case for the fall (Gate C1) but none for being hit by a car (Gate C2).
   const ghost = MapFixtures.asUnregistered(MapFixtures.phoneScam());
-  ghost.threats[1].shields[0].summary = "It blocks scam ads, which breaks the chain to Gate F.";
+  ghost.threats[2].shields[0].summary = "It blocks scam ads, which breaks the chain to Gate F.";
   assert.match(PrescriptionRules.check(ghost).reason, /the map has no Gate F/);
   const two = MapFixtures.asUnregistered(MapFixtures.phoneScam());
   const last = two.threats.find((gate) => gate.id === "Gate E");

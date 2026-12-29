@@ -158,6 +158,18 @@ export class WorrySearch {
   static ORGANIZATION = /\b(?:compan(?:y|ies)|company's|organi[sz]ations?|employees?|staff|our (?:business|shop|store|office|customers|clients|hospital|factory|school))\b/i;
 
   /**
+   * Words of someone who writes for an organization they run, such as "We run a hotel".
+   */
+  static RUNS = /\bwe (?:also )?(?:run|operate|own|sell|make|manage|provide|employ|serve|produce|import|export|rent out|organi[sz]e)\b|\b(?:our|my) (?:small |local |family |nursing |care )?(?:hotel|inn|resort|restaurant|cafe|clinic|school|nursing home|care home|plant|warehouse|farm|supermarket|bakery|salon|agency|firm|startup|workers|patients|guests|passengers|suppliers?|online store)\b/i;
+
+  /**
+   * Who a text is about: an organization, or else an individual.
+   */
+  static audience(text) {
+    return WorrySearch.ORGANIZATION.test(text) || WorrySearch.RUNS.test(text) ? "organization" : "individual";
+  }
+
+  /**
    * :param names: {category ID: the name the page shows}.
    */
   constructor(names = {}) {

@@ -297,7 +297,8 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 - PR の作成とマージには gh REST API を使う。push は `git -c push.negotiate=true push`。
 - テスト事例の entries:始点が2つ以上ある分類には必須。「?」は、あってもなくてもよい始点。
 - 「all」の回数は app.js の `askedAll`(分類ごとに数える)。描画(draw)で 0 に戻る。
-- 「いま起きている場合」は、`if_happening_now_by_entry` があれば描いた始点の文をつなげて出し、なければ `if_happening_now` を使う(`if_happening_now_for` の絞り込みは先に働く)。
+- 「いま起きている場合」は、`if_happening_now_by_entry` があれば描いた始点の文をつなげて出し、なければ `if_happening_now` を使う(`if_happening_now_for` の絞り込みは先に働く)。どの始点にも共通の文は `if_happening_now_end` に書く(最後に1回だけ出る。12/29)。
+- 画面(12/29):どのアドレスで開いても左端のタブから始まる。Without AI はボタンを押すと一番近い処方箋をすぐ描き(候補の一覧は出さない)、ほかの候補は処方箋の一番上の「Not your worry?」から開く。始点の選択欄は処方箋の下。
 
 ## 7. 公開の手順(GitHub と Netlify。2026-12-26 から)
 

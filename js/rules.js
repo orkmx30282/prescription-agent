@@ -613,7 +613,8 @@ export class PrescriptionRules {
       const forAudience = (item) => (item && typeof item === "object" ? item[audience] : item);
       const texts = [...new Set(entries.map((entry) => forAudience(byEntry[entry])).filter(Boolean))];
       if (texts.length) {
-        return texts.join(" ");
+        // What holds for every starting point is said once, at the end.
+        return [...texts, structure.if_happening_now_end].filter(Boolean).join(" ");
       }
     }
     const text = structure?.if_happening_now || "";
