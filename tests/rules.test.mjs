@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { KB } from "../js/kb-data.js";
 import { PrescriptionRules } from "../js/rules.js";
+import { PrescriptionText } from "../js/prescription-text.js";
 import { registerActions as registerBridge } from "../bridge/bridge-actions.js";
 import { MapFixtures } from "./map_fixtures.mjs";
 
@@ -159,10 +160,10 @@ test("a court order stays a shield", () => {
   assert.equal(result.ok, true, result.reason);
 });
 
-test("the bridge shares the three knowledge-base reads with every site, and nothing else", async () => {
+test("the bridge shares the three knowledge-base reads and the finished prescription with every site, and nothing else", async () => {
   const shared = [];
   await registerBridge({ register: shared.push.bind(shared) });
-  assert.deepEqual(shared.map((item) => item.name), ["list_categories", "get_category", "get_axioms"]);
+  assert.deepEqual(shared.map((item) => item.name), ["list_categories", "get_category", "get_axioms", "get_prescription"]);
   for (const item of shared) {
     assert.equal(item.effect, "read");
     assert.equal(item.availability, "bridge");
@@ -170,6 +171,42 @@ test("the bridge shares the three knowledge-base reads with every site, and noth
   }
   assert.equal((await shared[0].execute({})).count, 133);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
+});
+
+test("another site gets every registered worry's prescription as the text this page shows", async () => {
+  const shared = {};
+  await registerBridge({ register: (item) => { shared[item.name] = item; } });
+  const get = shared.get_prescription.execute;
+  for (const id of PrescriptionRules.categoryIds()) {
+    let served = 0;
+    for (const audience of ["individual", "organization"]) {
+      const result = get({ category: id, audience, starting_points: [] });
+      if (!result.ok) {
+        assert.ok(result.reason, `${id} for an ${audience} gives no reason.`);
+        continue;
+      }
+      served += 1;
+      const map = PrescriptionRules.assemble({ category: id, audience }).map;
+      assert.equal(result.reply, PrescriptionText.asText(map));
+      for (const gate of map.threats) {
+        assert.ok(result.reply.includes(`: ${gate.description}`), `${id}: ${gate.id} is missing.`);
+      }
+      for (const shield of [...map.threats, ...map.worst_cases].flatMap((item) => item.shields || [])) {
+        assert.ok(result.reply.includes(shield.summary), `${id}: ${shield.name} is missing.`);
+      }
+    }
+    assert.ok(served, `${id} has no prescription for anyone.`);
+  }
+  const one = get({ category: "phone_scam", audience: "individual", starting_points: ["A1"] });
+  assert.deepEqual(one.starting_points, ["A1"]);
+  // It never asks back: without a usable id, the worry's usual causes are drawn, as from the page's list.
+  const usual = PrescriptionRules.usualStarts("malware_infection", "individual").map((point) => point.id);
+  for (const starting_points of [undefined, [], ["all"], ["usual"], ["A99"], ["fake downloads on my PC"]]) {
+    const result = get({ category: "malware_infection", audience: "individual", ...(starting_points ? { starting_points } : {}) });
+    assert.equal(result.ok, true, String(starting_points));
+    assert.deepEqual(result.starting_points, usual, String(starting_points));
+  }
+  assert.deepEqual(get({ category: "malware_infection", audience: "individual", starting_points: ["A1", "A99"] }).starting_points, ["A1"]);
 });
 
 test("knowledge-base shield lines split into via, type, actor, name and summary", () => {
