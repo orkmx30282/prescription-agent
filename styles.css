@@ -212,3 +212,7 @@ select { max-width: 100%; }
 .no-ai[hidden] { display: none; }
 .kb-for { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .kb-for p { margin: 0; }
+.suggest { margin-top: 16px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.suggest summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+.suggest textarea { display: block; box-sizing: border-box; width: 100%; margin: 6px 0 10px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
+#suggest-send { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; padding: 8px 16px; }
