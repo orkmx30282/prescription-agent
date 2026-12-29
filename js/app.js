@@ -1,6 +1,7 @@
 // The page script. It keeps one page object, App.page, which the page's own controls,
 // the assistant's actions (site-actions.js) and the mount (site.js) all use.
 import { PrescriptionRules } from "./rules.js";
+import { WorrySearch } from "./worry-search.js";
 
 /**
  * The page: a knowledge-base browser and the prescription map panel.
@@ -25,6 +26,12 @@ export class App {
     this.copyButton = document.getElementById("copy-map");
     this.copyTextButton = document.getElementById("copy-map-text");
     this.copyStatus = document.getElementById("copy-status");
+    this.findForm = document.getElementById("find-form");
+    this.findText = document.getElementById("find-text");
+    this.findStatus = document.getElementById("find-status");
+    this.findList = document.getElementById("find-list");
+    this.findMore = document.getElementById("find-more");
+    this.search = null;
     this.prescription = null;
     this.version = 0;
     this.refused = 0;
@@ -46,10 +53,39 @@ export class App {
     this.choiceShown = "";
     this.choiceBoxes = new Map();
     this.browsing = "";
-    for (const entry of PrescriptionRules.listCategories().categories) {
-      this.select.append(new Option(App.label(entry.id), entry.id));
+    for (const [name, ids] of App.groups()) {
+      const group = document.createElement("optgroup");
+      group.setAttribute("label", name);
+      ids.forEach((id) => group.append(new Option(App.label(id), id)));
+      this.select.append(group);
     }
     this.renderMap();
+  }
+
+  /**
+   * The worries of the full list by subject, so that a visitor can find one among more than a hundred.
+   */
+  static GROUPS = {
+    "Scams and fraud": "phishing smishing impersonation_combined phone_scam romance_fraud sns_investment_fraud money_mule doorstep_scam fake_online_shop subscription_trap deepfake_scam fake_job_scam rental_marketplace_scam advance_fee_scam fake_demand_notice mail_check_fraud card_skimming online_extortion telecom_mis_selling",
+    "Online accounts, devices and data": "service_breach sns_leakage account_takeover malware_infection online_defamation comms_outage account_suspension payment_outage crypto_asset_loss file_sharing_claim digital_legacy ai_agent_hijack fake_ai_tool slopsquatting ai_loss_of_control gnss_space_disruption",
+    "Crime and personal safety": "car_theft bicycle_theft belongings_theft home_invasion stalker domestic_abuse sexual_offence child_safety bullying school_safety",
+    "Disasters and weather": "natural_disaster storm_wind storm_flood landslide earthquake_shaking earthquake_collapse earthquake_fire mega_earthquake volcanic_eruption extreme_weather wildfire avalanche lightning_strike stranded_away_from_home vehicle_flood overseas_crisis nuclear_accident environmental_pollution",
+    "Accidents and animals": "traffic_accident home_fire vehicle_fire home_accident carbon_monoxide water_accident public_transport_accident building_equipment attraction_accident crowd_crush drone_accident stroller_fall wall_collapse road_collapse lost_outdoors product_recall bear_damage wasp_nest dog_bite lost_pet",
+    "Home, family and money": "family_care financial_elderly child_social_media child_support_unpaid inheritance_dispute neighbor_dispute home_lifeline_outage home_water_leak home_defect vacant_house eviction_no_home rental_deposit_dispute cost_of_living debt_spiral job_loss speculative_loss prepaid_supplier_failure",
+    "Work, business and organizations": "ransomware bec_fraud data_leak_org it_vendor_risk service_outage website_compromise fake_remote_hire fraudulent_claims embezzlement business_theft antisocial_dealings business_disaster workplace_fire industrial_major_accident workplace_injury workplace_harassment workplace_violence fleet_accident tractor_rollover care_safety outbreak_business staff_shortage customer_bankruptcy client_nonpayment business_cost_rise business_succession booking_no_show event_cancellation wind_blown_structure artwork_damage trademark_conflict animal_disease aquaculture_loss",
+  };
+
+  /**
+   * The groups with their category IDs in alphabetical order of name. A category that no group names
+   * comes last, under "Other".
+   *
+   * :return: [[name, [id]]].
+   */
+  static groups() {
+    const all = new Set(PrescriptionRules.categoryIds());
+    const byName = (one, two) => App.label(one).localeCompare(App.label(two), "en");
+    const rows = Object.entries(App.GROUPS).map(([name, ids]) => [name, ids.split(" ").filter((id) => all.delete(id)).sort(byName)]);
+    return [...rows, ["Other", [...all].sort(byName)]].filter(([, ids]) => ids.length);
   }
 
   /**
@@ -308,9 +344,11 @@ export class App {
    * each audience when the worry has a prescription for both.
    *
    * :param id: The category ID.
+   * :param others: The next closest worries, passed on to the prescription.
+   * :param explain: Whether to say that no AI service is needed.
    * :return: The element with the buttons.
    */
-  drawButtons(id) {
+  drawButtons(id, others = [], explain = true) {
     const audiences = Object.keys(PrescriptionRules.AUDIENCES)
       .filter((audience) => PrescriptionRules.assemble({ category: id, audience, starting_points: [] }).ok);
     const box = document.createElement("div");
@@ -321,14 +359,17 @@ export class App {
       const button = document.createElement("button");
       button.setAttribute("type", "button");
       button.textContent = audiences.length > 1
-        ? `Draw this prescription for ${audience === "organization" ? "an organization" : "an individual or family"}`
-        : "Draw this prescription";
-      button.addEventListener("click", () => this.drawFromKb(id, audience));
+        ? `Get this prescription for ${audience === "organization" ? "an organization" : "an individual or family"}`
+        : "Get this prescription";
+      button.addEventListener("click", () => this.drawFromKb(id, audience, others));
       row.append(button);
     }
-    const note = document.createElement("p");
-    note.textContent = "No AI service or key is needed: the page builds it from the knowledge base.";
-    box.append(row, note);
+    box.append(row);
+    if (explain) {
+      const note = document.createElement("p");
+      note.textContent = "Free, with no sign-up.";
+      box.append(note);
+    }
     return box;
   }
 
@@ -337,11 +378,61 @@ export class App {
    *
    * :param id: The category ID.
    * :param audience: "individual" or "organization".
+   * :param others: The next closest worries, which the page offers under "Not your worry?".
    * :return: {ok: true, ...} or {ok: false, reason}.
    */
-  drawFromKb(id, audience) {
+  drawFromKb(id, audience, others = []) {
     const starts = PrescriptionRules.usualStarts(id, audience).map((point) => point.id);
-    return this.drawRegistered({ category: id, audience, subject: "", protect: "", starting_points: starts }, { checkFit: false });
+    return this.drawRegistered({ category: id, audience, subject: "", protect: "", starting_points: starts, other_worries: others }, { checkFit: false });
+  }
+
+  /**
+   * What the page says when a search has no list of worries to offer, or needs a word first.
+   */
+  static FIND_NOTES = {
+    crisis: "This page cannot help with this, but people can, and you deserve their support. If you are in danger now, call 911 (US), 999 (UK) or 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland), or call Lifeline on 13 11 14 (Australia).",
+    empty: "Write a few words first, for example: scam call from my bank.",
+    language: "Please write your worry in English here. The assistant below reads any language.",
+    medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
+    none: "We do not have a prescription ready for this one. Try other words, or have AI make one for you (paid): see below.",
+    found: "Choose the match closest to your worry to get its prescription.",
+  };
+
+  /**
+   * Empty the worry box and its list, ready for another worry. The prescription stays.
+   */
+  clearFind() {
+    this.findText.value = "";
+    this.findStatus.textContent = "";
+    this.findList.replaceChildren();
+    this.findMore.hidden = true;
+    this.findText.focus?.();
+  }
+
+  /**
+   * Show the registered worries closest to the visitor's words, each with its draw buttons.
+   * No model is called and no request is sent.
+   *
+   * :param text: The worry.
+   * :return: {kind, ids} from WorrySearch.find.
+   */
+  findWorry(text) {
+    this.search = this.search || new WorrySearch(Object.fromEntries(PrescriptionRules.categoryIds().map((id) => [id, App.label(id)])));
+    const found = this.search.find(text);
+    this.findStatus.textContent = App.FIND_NOTES[found.kind];
+    const ids = found.kind === "found" ? found.ids : [];
+    const items = ids.map((id) => {
+      const item = document.createElement("li");
+      const name = document.createElement("h3");
+      name.textContent = App.label(id);
+      const words = document.createElement("p");
+      words.textContent = PrescriptionRules.getCategory(id).definition || "";
+      item.append(name, words, this.drawButtons(id, ids.filter((other) => other !== id), false));
+      return item;
+    });
+    this.findList.replaceChildren(...items);
+    this.findMore.hidden = !ids.length;
+    return found;
   }
 
   /**
@@ -980,12 +1071,48 @@ export class App {
         await navigator.clipboard.writeText(text);
       }
     } catch {
-      copied = false;
+      copied = App.copyOldWay(App.asText(this.prescription), textOnly ? "" : App.asHtml(this.prescription));
     }
     if (this.copyStatus) {
       this.copyStatus.textContent = copied ? "Copied. You can paste it anywhere." : "The browser did not allow copying. Select the prescription and press Ctrl+C.";
     }
     return copied;
+  }
+
+  /**
+   * Copy without the clipboard API, which a page shown inside another page or an older browser may
+   * not be allowed to use.
+   *
+   * :param text: The plain text.
+   * :param html: The same with boxes and colors, or "" for text only.
+   * :return: Whether the browser copied it.
+   */
+  static copyOldWay(text, html) {
+    if (typeof document.execCommand !== "function") return false;
+    let set = false;
+    const fill = (event) => {
+      event.preventDefault();
+      event.clipboardData.setData("text/plain", text);
+      if (html) event.clipboardData.setData("text/html", html);
+      set = true;
+    };
+    // Some browsers copy only when something is selected.
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    const focused = document.activeElement;
+    document.body.append(box);
+    box.select();
+    document.addEventListener("copy", fill);
+    try {
+      return document.execCommand("copy") && set;
+    } catch {
+      return false;
+    } finally {
+      document.removeEventListener("copy", fill);
+      box.remove();
+      focused?.focus?.();
+    }
   }
 
   /**
@@ -1089,6 +1216,11 @@ export class App {
    */
   bind() {
     this.select.addEventListener("change", () => this.browseCategory(this.select.value));
+    this.findForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      this.findWorry(this.findText.value);
+    });
+    document.getElementById("find-clear")?.addEventListener("click", () => this.clearFind());
     this.clearButton.addEventListener("click", () => this.clearPrescription());
     this.copyButton?.addEventListener("click", () => this.copyPrescription());
     this.copyTextButton?.addEventListener("click", () => this.copyPrescription(true));

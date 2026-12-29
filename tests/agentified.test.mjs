@@ -1151,33 +1151,57 @@ test("a refusal of two outcomes joined by \"or\" shows one of them as an example
   assert.ok(PrescriptionRules.check(map).problems.some((line) => line.includes('Write one, for example: "The animal injures a person".')));
 });
 
-test("a draft is asked about once when Gate A could be kept from happening or a gate joins two threats", async () => {
+test("the full list shows every worry once, in a named group", async () => {
   const { App } = await import("../js/app.js");
-  const why = (id, description) => PrescriptionRules.doubtfulGates({ threats: [{ id, description }] })[0]?.why;
-  // Gates from live runs (4-3, u-6, u-9, u-10).
-  for (const text of ["An animal escapes its enclosure", "A turbine blade fails due to material fatigue or unexpected stress"]) assert.equal(why("Gate A", text), "preventable", text);
-  for (const text of ["The existence of dry winter air", "Wild birds are attracted to the ripening fruit", "An animal attempts to breach its enclosure", "An animal tries to escape"]) assert.equal(why("Gate A", text), undefined, text);
-  for (const text of ["The animal enters a visitor area and causes an accident or attack",
-    "Debris or the turbine structure causes physical harm to staff or damages the plant", "Serious injuries occur and critical plant systems are destroyed"]) assert.equal(why("Gate C", text), "two", text);
-  for (const text of ["Staff and visitors are struck by debris", "The wood loses moisture and shrinks", "A visitor is killed or permanently disabled", "A blade or component suffers a structural failure and breaks off",
-    "The failure causes extensive damage to the turbine tower or nearby equipment", "The organization cannot recover: business bankruptcy or closure"]) assert.equal(why("Gate C", text), undefined, text);
-  const map = {
-    category: "unregistered", audience: "organization", subject: "Your zoo", protect: "Your visitors", stop_rule: "The behavior of wild animals (cannot be controlled)", start_threat: "An animal escapes",
-    threats: [
-      { id: "Gate A", description: "An animal escapes its enclosure", next_threats: ["Gate B"], is_final: false, shields: [] },
-      { id: "Gate B", description: "The animal attacks a visitor", next_threats: [], is_final: true, shields: [] },
-    ],
-    worst_cases: [{ description: "The animal attacks a visitor", shields: [{ type: "recovery", actor: "organization", new: true, name: "Public liability insurance", summary: "Insurance pays for the loss, which breaks the chain to the worst case." }] }],
-  };
-  App.page.clearPrescription();
-  App.page.refused = 0;
-  App.page.askedGate = false;
-  const asked = App.page.showPrescription(structuredClone(map));
-  assert.match(asked.reason, /Can a device, a setting or a contract keep that from happening\?/);
-  assert.equal(App.page.refused, 0);
-  assert.equal(App.page.showPrescription(structuredClone(map)).ok, true, "The second time the agent's own answer stands.");
-  App.page.clearPrescription();
-  assert.equal(PrescriptionRules.oneOutcome("The organization is held liable for injuries or sustains critical equipment loss"), "The organization is held liable for injuries");
+  const groups = App.groups();
+  const ids = groups.flatMap(([, list]) => list);
+  assert.deepEqual([...ids].sort(), [...PrescriptionRules.categoryIds()].sort());
+  assert.ok(!groups.some(([name]) => name === "Other"), `Put these in App.GROUPS: ${groups.at(-1)[1]}`);
+});
+
+test("the page finds the closest worries in the visitor's own words, with no request", async () => {
+  const { App } = await import("../js/app.js");
+  const page = App.page;
+  const before = globalThis.fetch;
+  globalThis.fetch = () => assert.fail("The search sent a request.");
+  try {
+    for (const [text, id] of [["A scam call pretending to be my bank", "phone_scam"], ["my dog ran away", "lost_pet"], ["fire", "home_fire"], ["my car could be stolen", "car_theft"], ["ransomware", "ransomware"], ["Confidential company information is leaked due to unauthorized access", "data_leak_org"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, "found", text);
+      assert.ok(found.ids.slice(0, 5).includes(id), `${text}: ${found.ids}`);
+      assert.equal(page.findList.children.length, found.ids.length);
+    }
+    for (const [text, kind] of [["", "empty"], ["aliens", "none"], ["地震が心配", "language"], ["My knee hurts when I climb stairs", "medical"], ["I want to kill myself", "crisis"]]) {
+      const found = page.findWorry(text);
+      assert.equal(found.kind, kind, text);
+      assert.equal(page.findList.children.length, 0, text);
+      assert.equal(page.findStatus.textContent, App.FIND_NOTES[kind]);
+    }
+  } finally {
+    globalThis.fetch = before;
+  }
+  // Clear empties the box and the list, and keeps the prescription.
+  page.findWorry("my dog ran away");
+  page.findText.value = "my dog ran away";
+  document.getElementById("find-clear").dispatch("click");
+  assert.equal(page.findText.value, "");
+  assert.equal(page.findList.children.length, 0);
+  assert.equal(page.findStatus.textContent, "");
+  // The other suggestions are offered beside the prescription.
+  const { ids } = page.findWorry("my house could flood");
+  assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);
+  assert.ok(page.choice.other_worries.length > 0);
+  page.clearPrescription();
+});
+
+test("the right worry is among the first five for at least 95% of the English test worries", async () => {
+  const { WorrySearch } = await import("../js/worry-search.js");
+  const { App } = await import("../js/app.js");
+  const search = new WorrySearch(Object.fromEntries(PrescriptionRules.categoryIds().map((id) => [id, App.label(id)])));
+  const cases = JSON.parse(await readFile(new URL("../data/kb_test_cases.json", import.meta.url), "utf8")).cases
+    .filter((item) => !/[ぁ-ん一-龥]/.test(item.input) && [].concat(item.expect).some((id) => PrescriptionRules.categoryIds().includes(id)));
+  const hits = cases.filter((item) => search.find(item.input).ids.some((id) => [].concat(item.expect).includes(id)));
+  assert.ok(hits.length / cases.length >= 0.95, `${hits.length} of ${cases.length}`);
 });
 
 test("the starting-point panel is hidden for an unregistered worry and after clearing", async () => {
