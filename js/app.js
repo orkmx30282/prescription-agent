@@ -105,116 +105,55 @@ export class App extends PrescriptionText {
   }
 
   /**
-   * Show one registered category's gates and shields in the knowledge-base browser.
+   * Draw the prescription of the worry chosen in the full list, for the audience chosen before when
+   * it has one. The page does not scroll: the prescription is just below, and the arrow keys go
+   * through the list.
    *
-   * :param id: The category ID.
+   * :param id: The category ID, or "" to empty the choice.
+   * :param audience: The audience the visitor asked for, if any.
    * :return: {ok: true, browsing} or {ok: false, reason}.
    */
-  browseCategory(id) {
-    const data = PrescriptionRules.getCategory(id);
-    if (!data.ok) {
-      return data;
+  browseCategory(id, audience = "") {
+    if (!id) {
+      this.browsing = "";
+      this.kbPanel.replaceChildren();
+      this.clearPrescription();
+      return { ok: true, browsing: "" };
+    }
+    const audiences = App.audiences(id);
+    if (!audiences.length) {
+      return PrescriptionRules.getCategory(id);
     }
     this.browsing = id;
     this.select.value = id;
-    const nodes = [];
-    const head = document.createElement("h3");
-    head.textContent = App.label(id);
-    nodes.push(head);
-    if (data.structure?.stop_rule) {
-      const stop = document.createElement("p");
-      stop.textContent = `Root cause (STOP Rule): ${data.structure.stop_rule}`;
-      nodes.push(stop);
-    }
-    nodes.push(this.drawButtons(id));
-    for (const gate of App.gatesToBrowse(data)) {
-      const block = document.createElement("div");
-      block.className = "kb-gate";
-      const title = document.createElement("h4");
-      title.textContent = gate.gate;
-      const list = document.createElement("ul");
-      gate.shields.forEach((shield, index) => list.append(App.shieldItem(shield, index + 1)));
-      if (!gate.shields.length) {
-        const item = document.createElement("li");
-        item.textContent = App.gateNote([], !gate.id.startsWith("Gate A"));
-        list.append(item);
+    this.browseFor = audience || this.browseFor;
+    const row = document.createElement("div");
+    row.className = "kb-for";
+    this.browseButtons = new Map();
+    if (audiences.length > 1) {
+      for (const name of audiences) {
+        const button = document.createElement("button");
+        button.setAttribute("type", "button");
+        button.textContent = `For ${App.audienceName(name)}`;
+        button.addEventListener("click", () => this.browseCategory(id, name));
+        this.browseButtons.set(name, button);
+        row.append(button);
       }
-      block.append(title, list);
-      nodes.push(block);
+    } else {
+      const only = document.createElement("p");
+      only.textContent = `This prescription is for ${App.audienceName(audiences[0])}.`;
+      row.append(only);
     }
-    if (data.worst_case_shields.length) {
-      const title = document.createElement("h4");
-      title.textContent = "Last lines of defence";
-      const list = document.createElement("ul");
-      data.worst_case_shields.forEach((shield, index) => list.append(App.shieldItem(shield, index + 1)));
-      nodes.push(title, list);
-    }
-    this.kbPanel.replaceChildren(...nodes);
+    this.kbPanel.replaceChildren(row);
+    this.drawFromKb(id, App.audienceFor(id, this.browseFor || PrescriptionRules.mainAudience(id)), [], false);
     return { ok: true, browsing: id };
   }
 
   /**
-   * A category's gates with each shield at the gate it keeps from happening, as the prescription
-   * shows them. The knowledge base stores a shield at the gate before.
-   *
-   * :param data: PrescriptionRules.getCategory's answer.
-   * :return: [{id, gate, shields}] in order, gate being the ID and the threat.
+   * An audience in the page's words.
    */
-  static gatesToBrowse(data) {
-    const links = PrescriptionRules.chainLinks(data.id) || new Map();
-    const words = new Map(data.gates.map((gate) => [String(gate.gate).split(":")[0].trim(), gate]));
-    const ids = [...new Set([...words.keys(), ...links.keys(), ...[...links.values()].flat()])];
-    const place = (id) => PrescriptionRules.parseId(id) || { letter: "Z", number: "" };
-    ids.sort((one, two) => place(one).letter.localeCompare(place(two).letter) || Number(place(one).number || 0) - Number(place(two).number || 0));
-    const main = PrescriptionRules.mainAudience(data.id);
-    const audiences = [main, main === "organization" ? "individual" : "organization"];
-    const wordsOf = (id) => {
-      for (const audience of audiences) {
-        const found = PrescriptionRules.gateWords(data.id, id, audience)
-          || PrescriptionRules.firstGates(data.id, audience).find((point) => `Gate ${point.id}` === id)?.words;
-        if (found) return found;
-      }
-      return "";
-    };
-    const stoppedBy = App.shieldsByGate({ threats: ids.map((id) => ({ id, shields: words.get(id)?.shields || [], next_threats: links.get(id) || [] })) });
-    return ids.map((id) => ({
-      id,
-      gate: words.get(id)?.gate || `${id}: ${wordsOf(id)}`,
-      shields: stoppedBy.get(id) || [],
-    }));
-  }
-
-  /**
-   * Buttons that draw a registered worry's prescription with no model and no key: one, or one for
-   * each audience when the worry has a prescription for both.
-   *
-   * :param id: The category ID.
-   * :param others: The next closest worries, passed on to the prescription.
-   * :param explain: Whether to say that no AI service is needed.
-   * :return: The element with the buttons.
-   */
-  drawButtons(id, others = [], explain = true) {
-    const audiences = App.audiences(id);
-    const box = document.createElement("div");
-    box.className = "kb-draw";
-    const row = document.createElement("div");
-    row.className = "kb-draw-row";
-    for (const audience of audiences) {
-      const button = document.createElement("button");
-      button.setAttribute("type", "button");
-      button.textContent = audiences.length > 1
-        ? `Get this prescription for ${audience === "organization" ? "an organization" : "an individual or family"}`
-        : "Get this prescription";
-      button.addEventListener("click", () => this.drawFromKb(id, audience, others));
-      row.append(button);
-    }
-    box.append(row);
-    if (explain) {
-      const note = document.createElement("p");
-      note.textContent = "Free, with no sign-up.";
-      box.append(note);
-    }
-    return box;
+  static audienceName(audience) {
+    return audience === "organization" ? "an organization" : "an individual or family";
   }
 
   /**
@@ -238,11 +177,12 @@ export class App extends PrescriptionText {
    * :param id: The category ID.
    * :param audience: "individual" or "organization".
    * :param others: The next closest worries, which the page offers under "Not your worry?".
+   * :param scroll: Whether to bring the prescription into view.
    * :return: {ok: true, ...} or {ok: false, reason}.
    */
-  drawFromKb(id, audience, others = []) {
+  drawFromKb(id, audience, others = [], scroll = true) {
     const starts = PrescriptionRules.usualStarts(id, audience).map((point) => point.id);
-    return this.drawRegistered({ category: id, audience, subject: "", protect: "", starting_points: starts, other_worries: others }, { checkFit: false });
+    return this.drawRegistered({ category: id, audience, subject: "", protect: "", starting_points: starts, other_worries: others }, { checkFit: false, scroll });
   }
 
   /**
@@ -299,7 +239,7 @@ export class App extends PrescriptionText {
    * :param choice: {category, audience, subject, protect, starting_points, other_worries}.
    * :return: {ok: true, version, ...what the agent needs for its reply} or {ok: false, reason}.
    */
-  drawRegistered(choice, { checkFit = true } = {}) {
+  drawRegistered(choice, { checkFit = true, scroll = true } = {}) {
     // A call that arrives as scraps of punctuation (feared_harm ":" or "),],", no starting point) is
     // not a choice to talk about: say it came through broken and show the plain form, twice. A third
     // broken call is drawn from the worry's usual starting points, so the agent cannot go round in
@@ -384,7 +324,7 @@ export class App extends PrescriptionText {
     this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, ...(feared ? { feared_harm: feared } : {}), starting_points: built.starting_points, other_worries: others };
     // The worries on offer stay the same, in the same order, however often the visitor switches.
     this.offered = [choice.category, ...others];
-    this.draw(built.map);
+    this.draw(built.map, scroll);
     const names = (list) => (list || []).map((shield) => shield.name);
     const now = PrescriptionRules.ifHappeningNow(choice.category, choice.audience, built.starting_points);
     // Tell the agent what the visitor can change on the page, so that it does not offer a choice of
@@ -420,7 +360,7 @@ export class App extends PrescriptionText {
     this.version += 1;
     this.renderMap();
     if (this.choiceStatus) {
-      this.choiceStatus.textContent = "The prescription above has been updated.";
+      this.choiceStatus.textContent = "The prescription below has been updated.";
     }
   }
 
@@ -512,8 +452,9 @@ export class App extends PrescriptionText {
    * Put a checked map on the page and bring it into view.
    *
    * :param map: The map.
+   * :param scroll: Whether to bring it into view.
    */
-  draw(map) {
+  draw(map, scroll = true) {
     this.refused = 0;
     this.askedGate = false;
     this.askedStart = "";
@@ -523,7 +464,9 @@ export class App extends PrescriptionText {
     this.prescription = map;
     this.version += 1;
     this.renderMap();
-    App.showMapHeading();
+    if (scroll) {
+      App.showMapHeading();
+    }
   }
 
   /**
@@ -535,6 +478,10 @@ export class App extends PrescriptionText {
       return;
     }
     const choice = this.prescription && this.choice;
+    // The full list's buttons show which audience is drawn, also after a switch at the prescription's top.
+    for (const [audience, button] of this.browseButtons || []) {
+      button.setAttribute("aria-pressed", String(choice?.category === this.browsing && choice.audience === audience));
+    }
     const points = choice ? PrescriptionRules.startingPoints(choice.category, choice.audience) : [];
     const several = points.length > 1;
     this.choicePanel.hidden = !several;
@@ -585,7 +532,7 @@ export class App extends PrescriptionText {
    * A worry's name in the list of worries on offer, with the audience when it has a prescription for both.
    */
   static offerName(id, audience) {
-    return `${App.label(id)}${App.audiences(id).length > 1 ? `, for ${audience === "organization" ? "an organization" : "an individual or family"}` : ""}`;
+    return `${App.label(id)}${App.audiences(id).length > 1 ? `, for ${App.audienceName(audience)}` : ""}`;
   }
 
   /**

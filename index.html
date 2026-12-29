@@ -37,13 +37,14 @@
         <div class="ways">
           <section class="way" aria-labelledby="way-free">
             <h4 id="way-free"><span class="tag tag-free">FREE TIER</span> Google AI Studio</h4>
+            <p class="start-note where"><strong>Not for people in the EU, Iceland, Liechtenstein, Norway, Switzerland or the UK.</strong> Google's terms do not let this site offer the free tier there. Some other countries are <a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener">not on Google's list</a> either. You can use OpenRouter, or <a href="#find-heading">get a ready prescription without AI</a>, free.</p>
             <ol>
               <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create a key at Google AI Studio</a>. Do not turn on billing there.</li>
               <li>Copy the key, paste it here and press Start.
                 <form id="google-form"><label for="google-key">Google key</label> <input id="google-key" type="password" autocomplete="off" placeholder="Paste your key"> <button type="submit">Start</button></form>
                 <p id="google-status" role="status"></p></li>
             </ol>
-            <p class="start-note">It can be too busy to answer. Under Google's terms, people read some of what is sent on the free tier and Google uses it to improve its products, so write nothing personal. For people aged 18 or older, outside the European Economic Area, Switzerland and the UK.</p>
+            <p class="start-note">It can be too busy to answer. Under Google's terms, people read some of what is sent on the free tier and Google uses it to improve its products, so write nothing personal. You must be 18 or older.</p>
           </section>
           <section class="way" aria-labelledby="way-paid">
             <h4 id="way-paid"><span class="tag tag-paid">PAID</span> OpenRouter</h4>
@@ -113,10 +114,6 @@
             <p>See it as:</p>
             <div id="map-choice-other-list"></div>
         </details>
-        <div id="map-meta"></div>
-        <div id="map-gates"></div>
-        <h3 id="map-worst-heading" hidden>💀 Worst cases</h3>
-        <div id="map-worst"></div>
         <section id="map-choice" class="map-choice" aria-label="What this prescription assumes" hidden>
             <fieldset id="map-choice-points">
                 <legend>This prescription assumes it starts with:</legend>
@@ -125,6 +122,10 @@
             </fieldset>
             <p id="map-choice-status" role="status" aria-live="polite"></p>
         </section>
+        <div id="map-meta"></div>
+        <div id="map-gates"></div>
+        <h3 id="map-worst-heading" hidden>💀 Worst cases</h3>
+        <div id="map-worst"></div>
         <button id="copy-map" type="button" hidden>Copy the prescription</button>
         <button id="copy-map-text" type="button" hidden>Copy as text</button>
         <button id="clear-map" type="button" hidden>Clear the prescription</button>
