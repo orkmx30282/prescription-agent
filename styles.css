@@ -22,10 +22,6 @@ button { background: #fff; cursor: pointer; }
 .find-help { font-size: 0.92rem; color: var(--ink); background: #f6f8fa; border-left: 4px solid var(--blue); padding: 8px 12px; margin: 12px 0 0; max-width: 760px; }
 #find-status { font-weight: 600; margin: 14px 0 0; }
 #find-status:empty { display: none; }
-#find-list { list-style: none; margin: 0; padding: 0; }
-#find-list li { border-top: 1px solid var(--line); padding: 14px 0 4px; margin-top: 12px; }
-#find-list h3 { margin: 0; font-size: 1.05rem; }
-#find-list p { margin: 4px 0 0; }
 .kb-draw { margin: 12px 0; }
 .kb-draw-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .kb-draw button { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; }
@@ -181,12 +177,15 @@ body > dialog button { margin-right: 8px; }
 .shield-new { color: #92400e; font-size: .85rem; }
 .map-choice { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 10px 14px; margin: 16px 0 12px; }
 .map-choice fieldset { border: 0; margin: 0; padding: 0; }
-.map-choice legend, #map-choice-others p { font-weight: 700; padding: 0; margin: 0; }
+.map-choice legend { font-weight: 700; padding: 0; margin: 0; }
 #map-choice-hint { color: var(--muted); margin: 2px 0 6px; }
 select { max-width: 100%; }
 #map-choice-list label { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
 #map-choice-list input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; }
-#map-choice-others { margin-top: 8px; }
+#map-choice-others { margin: 0 0 12px; }
+#map-choice-others summary { cursor: pointer; font-size: 1.05rem; }
+#map-choice-others summary span { color: var(--blue); text-decoration: underline; }
+#map-choice-others p { margin: 8px 0 0; }
 #map-choice-other-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 #map-choice-status { margin: 6px 0 0; color: var(--blue); font-weight: 600; }
 #map-choice-status:empty { display: none; }

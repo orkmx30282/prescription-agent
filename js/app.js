@@ -31,7 +31,6 @@ export class App extends PrescriptionText {
     this.findForm = document.getElementById("find-form");
     this.findText = document.getElementById("find-text");
     this.findStatus = document.getElementById("find-status");
-    this.findList = document.getElementById("find-list");
     this.findMore = document.getElementById("find-more");
     this.search = null;
     this.prescription = null;
@@ -43,6 +42,7 @@ export class App extends PrescriptionText {
     this.choiceHint = document.getElementById("map-choice-hint");
     this.choiceOthers = document.getElementById("map-choice-others");
     this.choiceOtherList = document.getElementById("map-choice-other-list");
+    this.choiceName = document.getElementById("map-choice-name");
     this.choiceStatus = document.getElementById("map-choice-status");
     this.choice = null;
     this.askStart = true;
@@ -194,8 +194,7 @@ export class App extends PrescriptionText {
    * :return: The element with the buttons.
    */
   drawButtons(id, others = [], explain = true) {
-    const audiences = Object.keys(PrescriptionRules.AUDIENCES)
-      .filter((audience) => PrescriptionRules.assemble({ category: id, audience, starting_points: [] }).ok);
+    const audiences = App.audiences(id);
     const box = document.createElement("div");
     box.className = "kb-draw";
     const row = document.createElement("div");
@@ -216,6 +215,21 @@ export class App extends PrescriptionText {
       box.append(note);
     }
     return box;
+  }
+
+  /**
+   * The audiences a registered worry has a prescription for.
+   */
+  static audiences(id) {
+    return Object.keys(PrescriptionRules.AUDIENCES).filter((audience) => PrescriptionRules.assemble({ category: id, audience, starting_points: [] }).ok);
+  }
+
+  /**
+   * The wanted audience if the worry has a prescription for it, or else the one it has.
+   */
+  static audienceFor(id, wanted) {
+    const has = App.audiences(id);
+    return has.includes(wanted) ? wanted : has[0];
   }
 
   /**
@@ -240,7 +254,7 @@ export class App extends PrescriptionText {
     language: "Please write your worry in English here. Our AI agents read any language.",
     medical: "This site does not cover a person's own illness, symptoms or medicines. Please ask a doctor or pharmacist.",
     none: "We do not have a prescription ready for this one. Try other words, or ask our AI agents.",
-    found: "Choose the match closest to your worry to get its prescription.",
+    found: "",
   };
 
   /**
@@ -250,14 +264,14 @@ export class App extends PrescriptionText {
   clearFind() {
     this.findText.value = "";
     this.findStatus.textContent = "";
-    this.findList.replaceChildren();
     this.findMore.hidden = true;
     this.clearPrescription();
     this.findText.focus?.();
   }
 
   /**
-   * Show the registered worries closest to the visitor's words, each with its draw buttons.
+   * Draw the prescription of the registered worry closest to the visitor's words. The next closest
+   * ones are offered at the top of the prescription.
    * No model is called and no request is sent.
    *
    * :param text: The worry.
@@ -267,18 +281,14 @@ export class App extends PrescriptionText {
     this.search = this.search || new WorrySearch(Object.fromEntries(PrescriptionRules.categoryIds().map((id) => [id, App.label(id)])));
     const found = this.search.find(text);
     this.findStatus.textContent = App.FIND_NOTES[found.kind];
-    const ids = found.kind === "found" ? found.ids : [];
-    const items = ids.map((id) => {
-      const item = document.createElement("li");
-      const name = document.createElement("h3");
-      name.textContent = App.label(id);
-      const words = document.createElement("p");
-      words.textContent = PrescriptionRules.getCategory(id).definition || "";
-      item.append(name, words, this.drawButtons(id, ids.filter((other) => other !== id), false));
-      return item;
-    });
-    this.findList.replaceChildren(...items);
-    this.findMore.hidden = !ids.length;
+    const [best, ...others] = found.kind === "found" ? found.ids : [];
+    this.findMore.hidden = !best;
+    if (best) {
+      this.findStatus.textContent = `Your prescription is below: ${App.label(best)}.`;
+      this.drawFromKb(best, App.audienceFor(best, WorrySearch.audience(text)), others);
+    } else {
+      this.clearPrescription();
+    }
     return found;
   }
 
@@ -370,7 +380,7 @@ export class App extends PrescriptionText {
       return this.refuse(built);
     }
     const others = (choice.other_worries || []).filter((id, index, list) => id !== choice.category && list.indexOf(id) === index
-      && PrescriptionRules.assemble({ ...choice, category: id, starting_points: [] }).ok).slice(0, 2);
+      && (checkFit ? PrescriptionRules.assemble({ ...choice, category: id, starting_points: [] }).ok : App.audiences(id).length)).slice(0, checkFit ? 2 : 4);
     this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, ...(feared ? { feared_harm: feared } : {}), starting_points: built.starting_points, other_worries: others };
     this.draw(built.map);
     const names = (list) => (list || []).map((shield) => shield.name);
@@ -525,13 +535,14 @@ export class App extends PrescriptionText {
     const choice = this.prescription && this.choice;
     const points = choice ? PrescriptionRules.startingPoints(choice.category, choice.audience) : [];
     const several = points.length > 1;
-    this.choicePanel.hidden = !(several || choice?.other_worries.length);
+    this.choicePanel.hidden = !several;
+    const other = choice && App.audiences(choice.category).find((audience) => audience !== choice.audience);
     if (this.choiceStatus) {
       this.choiceStatus.textContent = "";
     }
     this.choicePoints.hidden = !several;
-    this.choiceOthers.hidden = !choice?.other_worries.length;
-    const shown = choice ? `${choice.category}|${choice.audience}` : "";
+    this.choiceOthers.hidden = !(choice?.other_worries.length || other);
+    const shown = choice ? `${choice.category}|${choice.audience}|${choice.other_worries}` : "";
     // The same boxes stay in place, so the keyboard focus is not lost when the map is redrawn.
     if (shown !== this.choiceShown) {
       this.choiceShown = shown;
@@ -552,13 +563,19 @@ export class App extends PrescriptionText {
         const button = document.createElement("button");
         button.setAttribute("type", "button");
         button.textContent = App.label(id);
-        button.addEventListener("click", () => {
-          this.changeChoice({ category: id, starting_points: [], other_worries: [this.choice.category, ...this.choice.other_worries.filter((other) => other !== id)] });
-          App.showMapHeading();
-        });
+        button.addEventListener("click", () => this.seeAs(id));
         return button;
       });
+      if (other) {
+        const button = document.createElement("button");
+        button.setAttribute("type", "button");
+        button.textContent = `${App.label(choice.category)}, for ${other === "organization" ? "an organization" : "an individual or family"}`;
+        button.addEventListener("click", () => this.drawFromKb(this.choice.category, other, this.choice.other_worries));
+        others.push(button);
+      }
       this.choiceOtherList.replaceChildren(...others);
+      this.choiceOthers.open = false;
+      this.choiceName.textContent = choice ? `${App.label(choice.category)}${other ? `, for ${choice.audience === "organization" ? "an organization" : "an individual or family"}` : ""}.` : "";
     }
     for (const [id, box] of this.choiceBoxes) {
       box.checked = Boolean(choice?.starting_points.includes(id));
@@ -567,6 +584,22 @@ export class App extends PrescriptionText {
     this.choiceHint.textContent = broad || (several && choice.starting_points.length === points.length)
       ? "Several causes are drawn. Keep only the ones that apply to you, or add another."
       : "Change this if it is not what you meant. The prescription is redrawn at once, without another AI call.";
+  }
+
+  /**
+   * Draw another worry the visitor picked at the top of the prescription.
+   *
+   * :param id: The category ID.
+   */
+  seeAs(id) {
+    const { category, audience, other_worries: listed } = this.choice;
+    const others = [category, ...listed.filter((other) => other !== id)];
+    if (App.audienceFor(id, audience) === audience) {
+      this.changeChoice({ category: id, starting_points: [], other_worries: others });
+      App.showMapHeading();
+    } else {
+      this.drawFromKb(id, App.audienceFor(id, audience), others);
+    }
   }
 
   /**

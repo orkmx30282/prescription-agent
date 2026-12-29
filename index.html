@@ -77,7 +77,7 @@
         <ol class="find-steps">
             <li>Write your worry in English. A few words are enough, such as "scam call" or "my house could flood".</li>
             <li>Press <strong>Get my prescription</strong>.</li>
-            <li>Choose the match closest to your worry. The prescription shows what could happen next and what stops it.</li>
+            <li>Your prescription appears at once. It shows what could happen next and what stops it. Not your worry? Choose another at its top.</li>
         </ol>
         <p>No sign-up. <strong>The worry you write here stays within this site only. It is never sent outside.</strong></p>
         <form id="find-form">
@@ -89,7 +89,6 @@
             </div>
         </form>
         <p id="find-status" role="status" aria-live="polite"></p>
-        <ul id="find-list"></ul>
         <p id="find-more" hidden>Is your worry a different one? <a href="#assistant-heading">Ask our AI agents</a> to make a prescription for it.</p>
     </section>
     <section id="all" class="way-panel" role="tabpanel" aria-labelledby="kb-heading">
@@ -109,6 +108,11 @@
         <h2 id="map-heading">Your prescription</h2>
         <p id="map-empty">Your prescription will appear here, whichever way you choose.</p>
         <p id="map-banner" class="banner" hidden><strong>AI-generated draft. Not yet reviewed by a person.</strong> This worry is not in the knowledge base. The prescription follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
+        <details id="map-choice-others" hidden>
+            <summary><strong id="map-choice-name"></strong> <span>Not your worry?</span></summary>
+            <p>See it as:</p>
+            <div id="map-choice-other-list"></div>
+        </details>
         <div id="map-meta"></div>
         <div id="map-gates"></div>
         <h3 id="map-worst-heading" hidden>💀 Worst cases</h3>
@@ -119,10 +123,6 @@
                 <p id="map-choice-hint"></p>
                 <div id="map-choice-list"></div>
             </fieldset>
-            <div id="map-choice-others">
-                <p>Not your worry? See it as:</p>
-                <div id="map-choice-other-list"></div>
-            </div>
             <p id="map-choice-status" role="status" aria-live="polite"></p>
         </section>
         <button id="copy-map" type="button" hidden>Copy the prescription</button>

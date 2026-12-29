@@ -1210,12 +1210,13 @@ test("the page finds the closest worries in the visitor's own words, with no req
       const found = page.findWorry(text);
       assert.equal(found.kind, "found", text);
       assert.ok(found.ids.slice(0, 5).includes(id), `${text}: ${found.ids}`);
-      assert.equal(page.findList.children.length, found.ids.length);
+      // The prescription of the closest worry is drawn at once; the others wait at its top.
+      assert.equal(page.choice.category, found.ids[0], text);
     }
     for (const [text, kind] of [["", "empty"], ["aliens", "none"], ["地震が心配", "language"], ["My knee hurts when I climb stairs", "medical"], ["I want to kill myself", "crisis"]]) {
       const found = page.findWorry(text);
       assert.equal(found.kind, kind, text);
-      assert.equal(page.findList.children.length, 0, text);
+      assert.equal(page.prescription, null, text);
       assert.equal(page.findStatus.textContent, App.FIND_NOTES[kind]);
     }
   } finally {
@@ -1227,7 +1228,6 @@ test("the page finds the closest worries in the visitor's own words, with no req
   page.findText.value = "my dog ran away";
   document.getElementById("find-clear").dispatch("click");
   assert.equal(page.findText.value, "");
-  assert.equal(page.findList.children.length, 0);
   assert.equal(page.findStatus.textContent, "");
   assert.equal(page.prescription, null);
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
@@ -1240,6 +1240,16 @@ test("the page finds the closest worries in the visitor's own words, with no req
   const { ids } = page.findWorry("my house could flood");
   assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);
   assert.ok(page.choice.other_worries.length > 0);
+  // One press draws the next closest worry, and the first one stays on offer.
+  const [next] = page.choice.other_worries;
+  page.seeAs(next);
+  assert.equal(page.choice.category, next);
+  assert.equal(page.choice.other_worries[0], ids[0]);
+  // A visitor who writes for an organization gets its prescription, and can switch to the other one.
+  page.findWorry("We run a warehouse and hackers could lock our files with ransomware");
+  assert.deepEqual([page.choice.category, page.choice.audience], ["ransomware", "organization"]);
+  document.getElementById("map-choice-other-list").children.at(-1).dispatch("click");
+  assert.equal(page.choice.audience, "individual");
   page.clearPrescription();
 });
 
