@@ -43,7 +43,7 @@
 
 ### Devpost を保存する手順
 Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-mind/edit を開く。前の文を控え、必要な所だけを変え、大宮さんが承認した全文とハッシュが一致した時だけ「Save」を押す。保存の後、編集画面と公開ページの両方を読んで確かめる。
-- 数の書き方:分類は133(「+」を付けない)、処方箋は400+。
+- 数の書き方:分類は130+、処方箋は400+、公開の事故記録は1,400+(分類は増えるので、12/29 に「133」から変えた)。
 
 ### 公式仕様との照合(12/28)
 - 仕様:https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md
