@@ -1180,6 +1180,16 @@ test("a draft is asked about once when Gate A could be kept from happening or a 
   assert.equal(PrescriptionRules.oneOutcome("The organization is held liable for injuries or sustains critical equipment loss"), "The organization is held liable for injuries");
 });
 
+test("a visitor meets the free way before the paid one, from the top of the page", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const at = (text) => { assert.ok(html.includes(text), `Missing on the page: ${text}`); return html.indexOf(text); };
+  const paid = at('id="assistant"');
+  assert.ok(at('id="find-form"') < paid, "The free box to write a worry must come before the paid section.");
+  assert.ok(at("Get my prescription (free)") < paid);
+  assert.ok(at('id="map-heading"') < paid);
+  assert.ok(at('id="category-select"') > 0);
+});
+
 test("the full list shows every worry once, in a named group", async () => {
   const { App } = await import("../js/app.js");
   const groups = App.groups();
