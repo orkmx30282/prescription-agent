@@ -59,9 +59,13 @@ export class AssistantMount {
       if (needsKey) {
         // The steps above say how to connect, so the long settings panel starts closed.
         document.querySelector(".ns-settings")?.removeAttribute("open");
+        // Step 1 comes first: the worry box opens once a service is connected (the page then reloads).
+        document.getElementById("ns-input").disabled = true;
+        document.getElementById("ns-send").disabled = true;
       } else {
         const step = document.getElementById("connect-step");
         step.removeAttribute("open");
+        document.querySelector(".no-ai").hidden = true;
         step.querySelector("summary").textContent = "Step 1. Connected. Open to change the AI service";
       }
       AssistantMount.startWithGoogle(providerForApiKey);

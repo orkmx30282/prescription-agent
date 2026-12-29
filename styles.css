@@ -210,3 +210,7 @@ select { max-width: 100%; }
 .connect-step { margin: 16px 0; }
 .connect-step > summary, .step { font-size: 1.1rem; }
 .connect-step .ways { margin-top: 12px; }
+/* Before Step 1 the worry box is closed. */
+#agent-app .ns-input:disabled { background: #f3f4f6; }
+#agent-app #ns-send:disabled { background: #6b7280; opacity: .6; cursor: not-allowed; }
+.no-ai[hidden] { display: none; }
