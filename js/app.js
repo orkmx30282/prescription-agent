@@ -408,7 +408,7 @@ export class App extends PrescriptionText {
     this.version += 1;
     this.renderMap();
     if (this.choiceStatus) {
-      this.choiceStatus.textContent = "The prescription below has been updated.";
+      this.choiceStatus.textContent = "The prescription above has been updated.";
     }
   }
 
@@ -552,7 +552,10 @@ export class App extends PrescriptionText {
         const button = document.createElement("button");
         button.setAttribute("type", "button");
         button.textContent = App.label(id);
-        button.addEventListener("click", () => this.changeChoice({ category: id, starting_points: [], other_worries: [this.choice.category, ...this.choice.other_worries.filter((other) => other !== id)] }));
+        button.addEventListener("click", () => {
+          this.changeChoice({ category: id, starting_points: [], other_worries: [this.choice.category, ...this.choice.other_worries.filter((other) => other !== id)] });
+          App.showMapHeading();
+        });
         return button;
       });
       this.choiceOtherList.replaceChildren(...others);

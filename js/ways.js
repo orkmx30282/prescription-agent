@@ -6,7 +6,7 @@
  */
 export class Ways {
   /**
-   * Turn the panels into tabs and open the one the address asks for, or the first.
+   * Turn the panels into tabs and open the first.
    */
   static start() {
     const list = document.getElementById("ways-tabs");
@@ -29,22 +29,32 @@ export class Ways {
       if (link) Ways.open(tabs, link.hash);
     }, true);
     window.addEventListener("hashchange", () => Ways.open(tabs, location.hash));
+    // The page always opens on the first tab, even from an old bookmark such as "#kb-heading".
     Ways.show(tabs, 0);
-    if (Ways.open(tabs, location.hash)) document.querySelector(location.hash).scrollIntoView();
+    if (Ways.find(tabs, location.hash) >= 0) {
+      history.replaceState(null, "", location.pathname + location.search);
+      window.scrollTo(0, 0);
+    }
   }
 
   /**
-   * Open the tab whose panel holds an element.
+   * The tab whose panel holds an element.
    *
    * :param tabs: The tab buttons.
    * :param hash: The element's address on this page, such as "#kb-heading".
-   * :return: True when a tab holds it.
+   * :return: The tab's index, or -1.
+   */
+  static find(tabs, hash) {
+    const target = /^#[\w-]+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
+    return target ? tabs.findIndex((tab) => document.getElementById(tab.getAttribute("aria-controls")).contains(target)) : -1;
+  }
+
+  /**
+   * Open the tab whose panel holds an element, if there is one.
    */
   static open(tabs, hash) {
-    const target = /^#[\w-]+$/.test(hash) ? document.querySelector(hash) : null;
-    const index = target ? tabs.findIndex((tab) => document.getElementById(tab.getAttribute("aria-controls")).contains(target)) : -1;
+    const index = Ways.find(tabs, hash);
     if (index >= 0) Ways.show(tabs, index);
-    return index >= 0;
   }
 
   /**
