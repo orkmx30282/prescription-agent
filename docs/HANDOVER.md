@@ -4,19 +4,19 @@
 
 最終更新:2026-12-29
 
-## 0. 今の作業状況(2026-12-29 20:50 の時点)
+## 0. 今の作業状況(2026-12-29 21:20 の時点)
 新しい作業の回は、ここを最初に読む。作業が進んだら、この節を書き直す。
 
-**一言でいうと:応募に必要なことは、すべて終わっている。** Devpost は提出済みで、このまま何もしなくても応募は有効。残りは、任意の仕上げと、溝田さんの意見や利用者の提案が届いた時の対応。
+**一言でいうと:応募に必要なことは、すべて終わっている。** Devpost は提出済みで、このまま何もしなくても応募は有効。残りは、溝田さんの意見や利用者の提案が届いた時の対応。
 
-### 反映の状態(12/29 20:50 に GitHub・公開サイト・Devpost を読んで確かめた)
+### 反映の状態(12/29 21:20 に GitHub・公開サイト・Devpost を読んで確かめた)
 | 場所 | 版 |
 |---|---|
-| GitHub の main | #308 の次に、この資料の PR(#309) |
+| GitHub の main | #310 の次に、この資料の PR |
 | 公開サイト | #307 の版(12/29 15:49 に反映)。プログラムと知識ベースは main と一致 |
-| 次の公開に入れるもの | この資料(docs/HANDOVER.md)だけ。急がない |
-| Devpost | 12/29 15:52 に保存した版。約48,000文字(上限5万)。動画、「130+」、提案ボタンの説明が入っている |
-| 応募の動画 | https://youtu.be/wYFK9vW5zpI(1分54秒、英語字幕つき、公開)。前の 5dklYwPLAJg は非公開 |
+| 次の公開に入れるもの | この資料と docs/EXTERNAL_REVIEWS.md(#310)だけ。急がない |
+| Devpost | 12/29 21:19 に保存した版。約47,500文字(上限5万)。画像6枚のうち、2・4・5・6は12/29 夜に差し替えた |
+| 応募の動画 | https://youtu.be/wYFK9vW5zpI(1分54秒、英語字幕つき、公開)。表紙は `thumbnail.jpg`(12/29 夜に差し替えた)。前の 5dklYwPLAJg は非公開 |
 | 開いている PR、GitHub の Issues | どちらも0件 |
 
 ### 今の画面(正本は公開サイト)
@@ -31,19 +31,14 @@
 1. **溝田さんの意見。** 12/29 に、見ていただくための URL とお送りする文の案を大宮さんに渡した(送ったかは未確認)。手法の説明、関門と盾の並び、お名前の英語表記(Yoshihiro Mizota)を見ていただく。直しは大宮さんの承認の後、1/4 ごろまで。
 2. **利用者の提案。** https://github.com/orkmx30282/prescription-agent/issues に「Suggested worry」で届く。扱い方は上の「今の画面」の5。知らせのメールの設定(Watching はメールあり)は確かめた。リポジトリの「Watch」が All Activity か Custom の Issues になっているかは未確認。
 
-**任意の仕上げ(しなくても応募に影響しない)**
-
-3. **YouTube の表紙。** 12/29 20:50 の時点で、まだ自動で選ばれた画面。大宮さんが YouTube Studio で `thumbnail.jpg`(控えのフォルダにある)を選ぶ。
-4. Devpost の画像6枚が、12/29 に変えた画面と食い違っていないかを見る(説明文は読んだ。画像はまだ見ていない)。
-
 **締切の後に回してよいこと(危険な誤りでない限り)**
 
-5. Without AI の検索:一番目が正しいのは、手元の30件で27件、テスト事例403件で346件。5つまで含めると29件と393件(どちらも検索を直す時に見た文なので、本当の力はこれより低いと見る)。まだ見ていない60件での試験は、していない。
-6. KB にない不安の下書きの質:防げる出来事が A に残ることがある(動物園の u-6 など)。無料枠のバイオリンでは保険の盾が誤っていた。12/29 の鳥の害では、無料(Google)で回復の盾が不自然、説明が名前の繰り返し、関門が「B1」。有料(Gemma)では整っていたが、作物の保険は家庭の果樹では入れないことがある。盾の位置は、どちらも正しかった。
-7. 1つの関門に脅威が2つ残る KB の関門(debt_spiral D1、job_loss D、client_nonpayment E、malware_infection D2、fake_job_scam D2、family_care D など)。
-8. 手前の盾だけで支える32の関門に【回復】を置けるか(CSV「盾なしの関門一覧」は大宮さんの手元にある)。
-9. 停電と断水の両方が選ばれる(10-3 個人)など、原因の選びすぎ。
-10. GitHub のアカウントがない人も提案できる方法(匿名のフォームは、いたずら対策と個人情報の管理が要る)。
+3. Without AI の検索:一番目が正しいのは、手元の30件で27件、テスト事例403件で346件。5つまで含めると29件と393件(どちらも検索を直す時に見た文なので、本当の力はこれより低いと見る)。まだ見ていない60件での試験は、していない。
+4. KB にない不安の下書きの質:防げる出来事が A に残ることがある(動物園の u-6 など)。無料枠のバイオリンでは保険の盾が誤っていた。12/29 の鳥の害では、無料(Google)で回復の盾が不自然、説明が名前の繰り返し、関門が「B1」。有料(Gemma)では整っていたが、作物の保険は家庭の果樹では入れないことがある。盾の位置は、どちらも正しかった。
+5. 1つの関門に脅威が2つ残る KB の関門(debt_spiral D1、job_loss D、client_nonpayment E、malware_infection D2、fake_job_scam D2、family_care D など)。
+6. 手前の盾だけで支える32の関門に【回復】を置けるか(CSV「盾なしの関門一覧」は大宮さんの手元にある)。
+7. 停電と断水の両方が選ばれる(10-3 個人)など、原因の選びすぎ。
+8. GitHub のアカウントがない人も提案できる方法(匿名のフォームは、いたずら対策と個人情報の管理が要る)。
 
 ### やめたこと
 - 主催者への質問(LLM は必須か、審査員が無料で試せるか):送らない(12/29)。無料枠の AI と、AI なしの両方で試せるようになったため。
@@ -70,6 +65,8 @@
 ### Devpost を保存する手順
 Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-mind/edit を開く。前の文を控え、必要な所だけを変え、大宮さんが承認した全文とハッシュが一致した時だけ「Save」を押す。保存の後、編集画面と公開ページの両方を読んで確かめる。
 - 数の書き方:分類は130+、処方箋は400+、公開の事故記録は1,400+(分類は増えるので、12/29 に「133」から変えた)。
+- 画像の差し替え(12/29 に分かったこと):新しい画像は最後に付き、保存しても前の順番にはならない。順番は、編集画面で左の印をマウスで動かした時だけ反映される。保存の後、公開ページで順番と説明文を確かめる。
+- 画像4〜6は、公開サイトの処方箋の画面(電話詐欺は「銀行など」だけ、ランサムウェアは「ソフトの弱点」だけを選んだもの)。知識ベースや画面を大きく変えた時は、食い違いを見る。
 
 ### 公式仕様との照合(12/28)
 - 仕様:https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md
@@ -107,6 +104,11 @@ Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-min
 - #301、#302:3つ目のタブの文を「130+ categories, 400+ prescriptions」に。
 - #303〜#306、#308:この資料、README、動画のリンク。
 - #307:AI の下書きから不安を提案するボタン(js/suggest-worry.js)。
+- #309:この資料。
+- #310:応募ページへの、他の AI の評価の仕分けの記録。
+- YouTube の表紙を `thumbnail.jpg` に差し替えた。大宮さんが電話番号の確認を済ませたので、次からも自分の画像を使える。
+- Devpost の画像2(「physical」を足した)と、画像4〜6(12/16 ごろの古い画面だった)を差し替えた。
+- Devpost の文を3か所直した:出典の一覧は「950+」(12/29 の時点で964件)、12月に点検した750+件は「then listed」、AI なしの案内は「You can use it for free」(「still free」は、今だけ無料とも読めるため)。
 
 ### 12/27〜12/28 に済んだこと
 - #260〜#263:EDR などの盾の位置と種類を、論文の定義に合わせた。偽通販の2つの盾(カードの限度額・利用通知)を外した。
@@ -175,7 +177,7 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 - キー、パスワード、2段階認証の復旧コードは、この文書にもチャットにも書かない。大宮さんが PC の外で保管する。
 
 ### 控え(OneDrive)
-`C:\Users\orkmx\OneDrive\ドキュメント\処方箋マップ_控え` に、この資料、作業道具、動画と字幕と表紙、Devpost の本文(`Devpost_current.md`)と題名などの一覧(`Devpost_info.md`)、実モデルテストの結果、リポジトリの丸ごとの控え(`prescription-agent_repo.bundle`。`git clone prescription-agent_repo.bundle` で戻せる)がある。
+`C:\Users\orkmx\OneDrive\ドキュメント\処方箋マップ_控え` に、この資料、作業道具、動画と字幕と表紙、Devpost の本文(`Devpost_current.md`)と題名などの一覧(`Devpost_info.md`)、実モデルテストの結果、リポジトリの丸ごとの控え(`prescription-agent_repo.bundle`。`git clone prescription-agent_repo.bundle` で戻せる)がある。Devpost の本文の控えは、12/29 21時台の直しと画像の差し替えより前のもの。
 
 ## 1. 基本情報
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
@@ -315,7 +317,7 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 - KB の古さの判定(90日/365日、法令・制度・製品の語)は js/rules.js の PrescriptionRules.reviewState が正本。tools/check_kb.mjs もこれを使う。
 - KB を変えた後の手順:
   1. `node tools/build_kb.mjs`
-  2. `node tools/check_kb.mjs`(Structure checks は 12/26 の時点で 46。減った・増えた場合は理由を確かめる)
+  2. `node tools/check_kb.mjs`(Structure checks は 12/29 の時点で 66。12/26 の 46 から増えたのは、主に、同じ盾をそれが守る複数の関門に書いたため。誤りではない。減った・増えた場合は理由を確かめる)
   3. `git checkout -- data/kb_review.md`
   4. `node tools/list_source_checks.mjs`
   5. `node tools/list_shield_placement.mjs`
