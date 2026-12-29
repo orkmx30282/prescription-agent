@@ -48,7 +48,7 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Not connected yet. Choose one of the two services above."
+        ? "Not connected yet. Do Step 1 first."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
@@ -59,6 +59,10 @@ export class AssistantMount {
       if (needsKey) {
         // The steps above say how to connect, so the long settings panel starts closed.
         document.querySelector(".ns-settings")?.removeAttribute("open");
+      } else {
+        const step = document.getElementById("connect-step");
+        step.removeAttribute("open");
+        step.querySelector("summary").textContent = "Step 1. Connected. Open to change the AI service";
       }
       AssistantMount.startWithGoogle(providerForApiKey);
       return booted.engine;

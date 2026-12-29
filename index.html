@@ -8,21 +8,32 @@
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
+    <script type="module" src="js/ways.js"></script>
 </head>
 <body>
 <header>
     <h1>🛡️ Prescriptions for Peace of Mind</h1>
-    <p class="lead">Until now, risk management has largely been the domain of experts. By implementing our risk management method through AI agents, we make it accessible to everyone.</p>
     <p class="lead">Simply enter your worry, and AI visualizes the chain of threats that could lead to harm, along with practical ways to break that chain.</p>
-    <p class="lead">What makes this approach different is its rejection of advice such as "be careful" or "stay alert." Instead, it focuses exclusively on technical, physical, or institutional safeguards that continue working without relying on an individual's knowledge, experience, or constant vigilance. It follows the method of the paper by Norihiko Omiya and Yoshihiro Mizota (Risk Management Today, 2026).</p>
-    <p class="lead">A threat is not a single event. Like falling dominoes, one threat sets off the next, all the way to the worst case. The first few are beyond our control: an earthquake strikes, the ground shakes hard. We trace the causes back to these and stop there, because we cannot prevent them. We call this the <strong>STOP Rule</strong>: accept that they will happen, and do not blame yourself for them. From the point where our own home shakes, the dominoes are ours to keep standing. A shield keeps one of them from falling, so the ones behind it stay standing too. The same structure covers scams, earthquakes and a lost pet.</p>
+    <details class="method">
+        <summary>How our method works</summary>
+        <p class="lead">Until now, risk management has largely been the domain of experts. By implementing our risk management method through AI agents, we make it accessible to everyone.</p>
+        <p class="lead">What makes this approach different is its rejection of advice such as "be careful" or "stay alert." Instead, it focuses exclusively on technical, physical, or institutional safeguards that continue working without relying on an individual's knowledge, experience, or constant vigilance. It follows the method of the paper by Norihiko Omiya and Yoshihiro Mizota (Risk Management Today, 2026).</p>
+        <p class="lead">A threat is not a single event. Like falling dominoes, one threat sets off the next, all the way to the worst case. The first few are beyond our control: an earthquake strikes, the ground shakes hard. We trace the causes back to these and stop there, because we cannot prevent them. We call this the <strong>STOP Rule</strong>: accept that they will happen, and do not blame yourself for them. From the point where our own home shakes, the dominoes are ours to keep standing. A shield keeps one of them from falling, so the ones behind it stay standing too. The same structure covers scams, earthquakes and a lost pet.</p>
+    </details>
 </header>
 <main>
-    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+    <section class="panel" aria-label="Three ways to get a prescription">
+    <div id="ways-tabs" class="ways-tabs" role="tablist" aria-label="Three ways to get a prescription" hidden>
+        <button type="button" role="tab" id="tab-ai" aria-controls="assistant" aria-selected="true"><strong>Ask our AI agents</strong> <span>Any worry, in any language</span></button>
+        <button type="button" role="tab" id="tab-ready" aria-controls="ready" aria-selected="false"><strong>Get a ready prescription</strong> <span>Free, at once, no AI account</span></button>
+        <button type="button" role="tab" id="tab-all" aria-controls="all" aria-selected="false"><strong>See all our prescriptions</strong> <span>Choose from 133 worries</span></button>
+    </div>
+    <section id="assistant" class="assistant way-panel" role="tabpanel" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Tell our AI agents what worries you</h2>
         <p class="find-lead"><strong>Write any worry, in any language.</strong> One AI agent works out which threat you face and how it starts, and has this page draw your prescription. If your worry is new to us, that agent writes a draft and a second agent checks it against our rules.</p>
         <p class="no-ai"><strong>In a hurry, or no AI account?</strong> <a href="#find-heading">Get a ready prescription without AI</a>: free, at once, with no sign-up.</p>
-        <h3>Connect an AI service once, then write your worry</h3>
+        <details id="connect-step" class="connect-step" open>
+        <summary>Step 1. Connect an AI service, once</summary>
         <div class="ways">
           <section class="way" aria-labelledby="way-free">
             <h4 id="way-free"><span class="tag tag-free">FREE TIER</span> Google AI Studio</h4>
@@ -48,6 +59,8 @@
             <p class="start-note">OpenRouter takes credit cards, Alipay and USDC, and adds a 5.5% fee (at least $0.80). Unused credit can be refunded within 24 hours of buying it (the fee is not refunded), and may expire a year after purchase. See the <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">OpenRouter FAQ</a>.</p>
             <p class="start-note">Already have an OpenRouter, Anthropic or OpenAI key? Open <strong>⚙ AI model settings</strong> below, paste it into <strong>API key</strong> and press <strong>Save and start</strong>. The page recognizes most keys and fills in a model for you. If you choose another model, avoid small ones, whose names end in 8b or 9b or contain mini, nano or lite. They may not finish a prescription.</p>
         </details>
+        </details>
+        <h3 class="step">Step 2. Write your worry</h3>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still get a ready prescription below.</p>
         <div id="agent-app">
             <div data-ns-slot="header"></div>
@@ -58,10 +71,9 @@
             <div data-ns-slot="settings"></div>
         </div>
     </section>
-
-    <section class="panel" aria-labelledby="find-heading">
+    <section id="ready" class="way-panel" role="tabpanel" aria-labelledby="find-heading">
         <h2 id="find-heading">Get a ready prescription, without AI</h2>
-        <p class="find-lead"><strong>If we have a prescription ready for your worry, you get it right away, for free.</strong> If we do not, <a href="#assistant-heading">ask our AI agents</a> above.</p>
+        <p class="find-lead"><strong>If we have a prescription ready for your worry, you get it right away, for free.</strong> If we do not, <a href="#assistant-heading">ask our AI agents</a>.</p>
         <ol class="find-steps">
             <li>Write your worry in English. A few words are enough, such as "scam call" or "my house could flood".</li>
             <li>Press <strong>Get my prescription</strong>.</li>
@@ -76,15 +88,26 @@
                 <button id="find-clear" type="button">New worry</button>
             </div>
         </form>
-        <p class="find-help"><strong>In danger, or thinking about hurting yourself?</strong> This page cannot help, but people can. Emergency: 911 (US), 999 (UK), 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland) or Lifeline on 13 11 14 (Australia). For your own illness or symptoms, ask a doctor or pharmacist.</p>
         <p id="find-status" role="status" aria-live="polite"></p>
         <ul id="find-list"></ul>
         <p id="find-more" hidden>Is your worry a different one? <a href="#assistant-heading">Ask our AI agents</a> to make a prescription for it.</p>
     </section>
+    <section id="all" class="way-panel" role="tabpanel" aria-labelledby="kb-heading">
+        <h2 id="kb-heading">See all our prescriptions</h2>
+        <p>Choose a worry to see what could happen, step by step, and what stops each step. We do not cover a person's own illness or health, but we do cover safety in organizations, including hospitals.</p>
+        <label for="category-select">Worry</label>
+        <select id="category-select">
+            <option value="">Choose a worry…</option>
+        </select>
+        <div id="kb-panel"></div>
+        <noscript><p>Please turn on JavaScript to browse the knowledge base. The raw file is <a href="data/knowledge_base_en.json">knowledge_base_en.json</a>.</p></noscript>
+    </section>
+        <p class="find-help"><strong>In danger, or thinking about hurting yourself?</strong> This page cannot help, but people can. Emergency: 911 (US), 999 (UK), 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland) or Lifeline on 13 11 14 (Australia). For your own illness or symptoms, ask a doctor or pharmacist.</p>
+    </section>
 
     <section class="panel" aria-labelledby="map-heading">
         <h2 id="map-heading">Your prescription</h2>
-        <p id="map-empty">Your prescription will appear here.</p>
+        <p id="map-empty">Your prescription will appear here, whichever way you choose.</p>
         <p id="map-banner" class="banner" hidden><strong>AI-generated draft. Not yet reviewed by a person.</strong> This worry is not in the knowledge base. The prescription follows the axioms and uses general shields from the shield catalogue, drawn from the knowledge base. Shields marked "not in the shield catalogue" are the assistant's own: check them before you rely on them.</p>
         <section id="map-choice" class="map-choice" aria-label="What this prescription assumes" hidden>
             <fieldset id="map-choice-points">
@@ -108,16 +131,6 @@
         <p id="copy-status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="panel" aria-labelledby="kb-heading">
-        <h2 id="kb-heading">See all our prescriptions</h2>
-        <p>Choose a worry to see what could happen, step by step, and what stops each step. We do not cover a person's own illness or health, but we do cover safety in organizations, including hospitals.</p>
-        <label for="category-select">Worry</label>
-        <select id="category-select">
-            <option value="">Choose a worry…</option>
-        </select>
-        <div id="kb-panel"></div>
-        <noscript><p>Please turn on JavaScript to browse the knowledge base. The raw file is <a href="data/knowledge_base_en.json">knowledge_base_en.json</a>.</p></noscript>
-    </section>
 </main>
 <footer>
     <p>Code: MIT. Knowledge base and axioms (<a href="data/knowledge_base_en.json">knowledge_base_en.json</a>): CC BY 4.0, Norihiko Omiya and Yoshihiro Mizota. Not medical, legal or financial advice. In an emergency call 911 (US), 999 (UK), 000 (Australia) or your local emergency number.</p>

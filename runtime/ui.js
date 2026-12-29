@@ -435,12 +435,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const chatHtml = `
     <div class="ns-chat">
       <div class="ns-msgs" id="ns-msgs">
-        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, connect one of the two services above. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
+        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, connect an AI service in Step 1. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
         <label class="ns-input-label" for="ns-input">Your worry</label>
-        <textarea id="ns-input" class="ns-input" rows="2" placeholder="For example: our violins may crack in dry winter air"></textarea>
+        <textarea id="ns-input" class="ns-input" rows="2" placeholder="For example: scam call from my bank"></textarea>
         <button id="ns-send" class="ns-send">Get my prescription</button>
         <button id="ns-newchat" title="Clear this chat and the prescription" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New worry</button>
       </div>
@@ -624,7 +624,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   let activeTurnStream = null;
   engine.onActionConfirm = items => reviewActions(items);
   let actionSubmissionBusy = false;
-  const idlePlaceholder = input.getAttribute("placeholder") || "For example: our violins may crack in dry winter air";
+  const idlePlaceholder = input.getAttribute("placeholder") || "For example: scam call from my bank";
   function setTurnInputState(active) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
@@ -795,7 +795,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const networkNameOf = (u) => u.pathname.split("/").filter(Boolean).pop() || u.host;
   {
     const b = splitBrand(manifest?.brand || net?.name);
-    nodeMeta.set(localHost, { label: b.label || net?.name, role: "your concierge", icon: b.icon, kind: "local" });
+    // This site has two agents, so the panel says what they do instead of repeating the site name.
+    nodeMeta.set(localHost, { label: "Our two AI agents", role: "one makes it, one checks drafts", icon: b.icon, kind: "local" });
   }
   const frontSpec = net?.getAgentSpec(net.findFrontMan());
   for (const ref of frontSpec?.tools || []) {
