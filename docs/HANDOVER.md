@@ -4,16 +4,16 @@
 
 最終更新:2026-12-29
 
-## 0. 今の作業状況(2026-12-29 22:10 の時点)
+## 0. 今の作業状況(2026-12-29 22:45 の時点)
 新しい作業の回は、ここを最初に読む。作業が進んだら、この節を書き直す。
 
 **一言でいうと:応募に必要なことは、すべて終わっている。** Devpost は提出済みで、このまま何もしなくても応募は有効。残りは、溝田さんの意見や利用者の提案が届いた時の対応。
 
-### 反映の状態(12/29 22:10 に GitHub・公開サイト・Devpost を読んで確かめた)
+### 反映の状態(12/29 22:45。GitHub と公開サイトは読んで確かめた。Devpost は 22:10 に確かめた)
 | 場所 | 版 |
 |---|---|
-| GitHub の main | #313 の次に、案内文の直しとこの資料の PR |
-| 公開サイト | 上と同じ版(12/29 22時台に反映)。知識ベースは #307 の版から変わっていない |
+| GitHub の main | #315(Otari の既定のモデルを Gemma に。この資料も) |
+| 公開サイト | 上と同じ版(12/29 夜に反映)。知識ベースは #307 の版から変わっていない |
 | 次の公開に入れるもの | なし |
 | Devpost | 12/29 21:57 に保存した版。説明文は約47,500文字(上限5万)。画像6枚のうち、2・4・5・6は12/29 夜に差し替えた。応募フォームの動画と画面の写しも新しいものに直した |
 | 応募の動画 | https://youtu.be/wYFK9vW5zpI(1分54秒、英語字幕つき、公開)。表紙は `thumbnail.jpg`(12/29 夜に差し替えた)。前の 5dklYwPLAJg は非公開 |
@@ -28,12 +28,8 @@
 
 ### 残っていること
 **待っていること(来たら対応する)**
-1. **溝田さんの意見。** 12/29 に、見ていただくための URL とお送りする文の案を大宮さんに渡した(送ったかは未確認)。手法の説明、関門と盾の並び、お名前の英語表記(Yoshihiro Mizota)を見ていただく。直しは大宮さんの承認の後、1/4 ごろまで。
-2. **利用者の提案。** https://github.com/orkmx30282/prescription-agent/issues に「Suggested worry」で届く。扱い方は上の「今の画面」の5。知らせのメールの設定(Watching はメールあり)は確かめた。リポジトリの「Watch」が All Activity か Custom の Issues になっているかは未確認。
-
-**任意(しなくても応募に影響しない)**
-
-- Otari の試験の3件目:知識ベースにない不安(`Birds strip my fruit trees every year just before the harvest.`)。Google と Gemma の結果と比べられる。Otari の残高は約 $6.99。
+1. **溝田さんの意見。** 12/29 に、見ていただくための URL とお送りする文の案を大宮さんに渡した(大宮さんが送付済み。12/29 に確認)。手法の説明、関門と盾の並び、お名前の英語表記(Yoshihiro Mizota)を見ていただく。直しは大宮さんの承認の後、1/4 ごろまで。
+2. **利用者の提案。** https://github.com/orkmx30282/prescription-agent/issues に「Suggested worry」で届く。扱い方は上の「今の画面」の5。知らせのメールの設定(Watching はメールあり)は確かめた。リポジトリの「Watch」の設定も、大宮さんが確かめた(12/29)。
 
 **締切の後に回してよいこと(危険な誤りでない限り)**
 
@@ -91,10 +87,11 @@ Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-min
 ### OpenRouter と Otari
 - Otari は主催側の Mozilla の製品。大会の規則では任意。サイトの既定のルーターは Otari で、利用者は OpenRouter も選べる。実モデルテストは OpenRouter の有料モデル `google/gemma-4-31b-it` で行っている。
 - OpenRouter の最低の入金は5ドル(手数料込みで約5.80ドル)。Otari も5ドルから。入金の手数料は4.5%。
-- **Otari の接続(12/29 に通しで確かめた):** 「Connect with Otari (US)」でサインインし、既定のモデル `alibaba/qwen3.8-flash` で処方箋を2件描けた。それまでは、Otari が受付の住所を otari.ai から api.otari.ai に移したため、ボタンがエラー(wrong_host)で止まっていた。#312 で大会の公式の最新版に合わせて直した。
+- **Otari の接続(12/29 に通しで確かめた):** 「Connect with Otari (US)」でサインインし、当時の既定のモデル `alibaba/qwen3.8-flash` で処方箋を2件描けた。それまでは、Otari が受付の住所を otari.ai から api.otari.ai に移したため、ボタンがエラー(wrong_host)で止まっていた。#312 で大会の公式の最新版に合わせて直した。
+- **Otari の既定のモデルは `google/gemma-4-31b-it`(12/29 夜、#315)。** 前の `alibaba/qwen3.8-flash` は、答える前に長く考えるため、知識ベースにない不安に約4分かかった。Gemma は同じ不安が25秒。直した所は `runtime/otari-connect.js`、`prescription_map.hocon`、`prescription_map.network.json` の3か所。`otari-connect.js` を大会の公式の版に合わせ直す時は、モデルを Gemma に戻す。Otari で使えるモデルの一覧は https://api.otari.ai/api/v1/catalog/models で読める。
 - 許可の画面の「Spending limit (USD)」は使える額の上限で、入金ではない。入金は請求の画面の「Add funds」。「Subscribe」は月額の契約。
 - 残高不足(402)の案内文は、使っているサービスごとに分けた(12/29、runtime/plain-error.js)。それまでは、どのサービスでも OpenRouter と出ていた。返事の原文は「⚙ Developer」で見られる。
-- 費用の実績(12/29):Otari の既定のモデルで、知識ベースにある不安2件が合わせて約1セント(残高 $7.00 → $6.99)。初回の入金5ドルに、特典の2ドルが付いた。
+- 費用の実績(12/29):Otari の当時の既定のモデル(Qwen)で、知識ベースにある不安2件が合わせて約1セント(残高 $7.00 → $6.99)。初回の入金5ドルに、特典の2ドルが付いた。
 - 使った金額は https://openrouter.ai/activity 、残高は https://openrouter.ai/settings/credits 。
 
 ### 作業道具(リポジトリの外)
@@ -123,6 +120,7 @@ Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-min
 - #312:「Connect with Otari」を新しい受付に直し、US と EU のボタンに分けた。
 - 応募フォームの動画と画面の写し(今のサイトの一番上)を直し、Additional info に Otari の文を足した。
 - 残高不足の案内文を、サービスごとに分けた。
+- #315:Otari の既定のモデルを、遅い Qwen から Gemma に替えた。
 - Devpost の文を3か所直した:出典の一覧は「950+」(12/29 の時点で964件)、12月に点検した750+件は「then listed」、AI なしの案内は「You can use it for free」(「still free」は、今だけ無料とも読めるため)。
 
 ### 12/27〜12/28 に済んだこと
@@ -210,7 +208,9 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 | 12/1 | 同 `models/gemini-3.5-flash-lite` | 設定したが、結果を確かめないまま有料の Gemma に決めた |
 | 12/29 | 同 `models/gemini-3.8-flash`、`models/gemma-4-31b-it` | 混雑(503) |
 | 12/29 | 同 `models/gemini-3.5-flash-lite` | **すぐ描けた**(電話の詐欺。中身は知識ベースと一致)。一覧にないバイオリンの不安も描けたが、保険の盾が誤っていた |
-| 12/29 | Otari の有料 `alibaba/qwen3.8-flash` | **2件とも描けた。** 電話詐欺(英語、個人)と VPN からのランサムウェア(日本語、組織)で、分類、対象、原因が正しい。関門と盾は知識ベースと一字も違わない。知識ベースにない不安は、まだ試していない |
+| 12/29 | Otari の有料 `alibaba/qwen3.8-flash` | **2件とも描けた。** 電話詐欺(英語、個人)と VPN からのランサムウェア(日本語、組織)で、分類、対象、原因が正しい。関門と盾は知識ベースと一字も違わない |
+| 12/29 | 同 `alibaba/qwen3.8-flash`(知識ベースにない鳥の害) | 2回試し、1回目は遅いため F5 で止めた。**2回目は描けた。** 盾の位置は正しい。約3分半〜4分かかった(点検役だけで1分54秒)。費用は2回で約2セント(残高 $6.99 → $6.97)。「電気の止まり木」は実在が疑わしい。2回目の点検は時間切れで省かれた |
+| 12/29 | Otari の有料 `google/gemma-4-31b-it`(同じ鳥の害) | **描けた。25秒。** 盾の位置は正しい。費用は約1セント(残高 $6.96)。点検役は1秒足らずで「問題なし」とし、反射テープ・偽の天敵(鳥が慣れやすい)と、網・袋の種類(【防備】とあるが【抑止】が正しい)を見逃した。この後、Otari の既定のモデルにした |
 
 - Groq の無料枠は1分に約8,000トークンで、不安の一覧(約15,000トークン)を読めないので使えない見込み。
 - Google の新しいキー(`AQ.` で始まる)は、#294 からサイトが見分けられる。
