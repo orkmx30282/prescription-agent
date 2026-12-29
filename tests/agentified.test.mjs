@@ -1234,6 +1234,8 @@ test("the page finds the closest worries in the visitor's own words, with no req
   const ui = await readFile(new URL("../runtime/ui.js", import.meta.url), "utf8");
   assert.match(html, /id="find-clear"[^>]*>New worry</);
   assert.match(ui, /id="ns-newchat"[^>]*>New worry</);
+  assert.match(html, /<label for="find-text">Your worry</);
+  assert.match(ui, /<label class="ns-input-label" for="ns-input">Your worry</);
   // The other suggestions are offered beside the prescription.
   const { ids } = page.findWorry("my house could flood");
   assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);

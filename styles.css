@@ -197,3 +197,7 @@ select { max-width: 100%; }
 #map-choice-status { margin: 6px 0 0; color: var(--blue); font-weight: 600; }
 #map-choice-status:empty { display: none; }
 [hidden] { display: none !important; }
+/* The assistant's worry box looks like the one that works without AI: label, box, then buttons. */
+#agent-app .ns-input-label { flex: 1 1 100%; margin: 0; font-weight: 700; font-size: 16px; }
+#agent-app .ns-inputbar .ns-input { flex: 1 1 100%; box-sizing: border-box; padding: 10px; font-size: 16px; min-height: 3.6em; }
+#agent-app .ns-inputbar button { font-size: 16px; }

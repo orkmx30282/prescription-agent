@@ -447,7 +447,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here"></textarea>
+        <label class="ns-input-label" for="ns-input">Your worry</label>
+        <textarea id="ns-input" class="ns-input" rows="2" placeholder="For example: our violins may crack in dry winter air"></textarea>
         <button id="ns-send" class="ns-send">${sendLabel}</button>
         <button id="ns-newchat" title="Clear this chat and the prescription" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New worry</button>
       </div>
@@ -631,7 +632,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   let activeTurnStream = null;
   engine.onActionConfirm = items => reviewActions(items);
   let actionSubmissionBusy = false;
-  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here";
+  const idlePlaceholder = input.getAttribute("placeholder") || "For example: our violins may crack in dry winter air";
   function setTurnInputState(active) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
@@ -715,6 +716,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   newChatBtn.addEventListener("click", () => {
     engine.resetHistory();
     currentBot = null;
+    input.value = "";
     [...msgs.children].forEach((el) => { if (el !== msgs.firstElementChild && el.dataset.welcome !== "true") el.remove(); });
     const welcome = msgs.querySelector('[data-welcome="true"]');
     if (welcome) lockWidget(welcome, false);
