@@ -52,8 +52,9 @@ Edited files. Each one has a line near its top saying that it was changed:
   the template's default router, and fills in its settings for a key that starts with
   `otk_`. A key that starts with `otk_v1_eu_` gets the EU gateway,
   `https://eu.api.otari.ai/api/v1`, because the default gateway refuses it with HTTP 421.
-  The panel has a Connect with Otari button, and where it works Otari is not also listed
-  with the other providers. For an otari.ai key it links to the keys page on
+  The panel has Connect with Otari (US) and Connect with Otari (EU) buttons, one for each
+  region an account can be in, and where they work Otari is not also listed with the
+  other providers. For an otari.ai key it links to the keys page on
   otari.ai.
   The Google AI Studio model is `models/gemini-3.8-flash`, the name Google's model
   list uses, so the panel's model check accepts it. The panel also has a Connect with
