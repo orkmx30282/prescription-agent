@@ -2,72 +2,56 @@
 
 この文書が引き継ぎの正本です(docs/SUSTAINABILITY.md の手順4)。新しい作業の回は、ここから読み始めます。作業の終わりに、この文書を更新する PR を出します。
 
-最終更新:2026-12-28
+最終更新:2026-12-29
 
-## 0. 今の作業状況(2026-12-28 22:15 の時点)
+## 0. 今の作業状況(2026-12-29 昼の時点)
 新しい作業の回は、ここを最初に読む。作業が進んだら、この節を書き直す。
 
 ### 反映の状態
 | 場所 | 版 |
 |---|---|
-| GitHub の main | #291 まで |
-| 公開サイト | #290 まで(12/28 21:22 に反映し、確かめた) |
-| まだ公開していないもの | #291(AI の下書き:防げる出来事が A にある時と、1つの関門に脅威が2つある時の聞き返し) |
-| 枝 `prescription-as-text`(push 済み、PR なし) | 案C(他のサイトに完成した処方箋を文章で渡す)、「職場のけが」の注記、この資料。main #291 から作った |
-| 枝 `find-your-worry`(push 済み、PR なし) | 入口の画面(無料の検索)と有料の案内(案G)。#290 から作ったので、main と合わせる必要がある |
-| 大宮さんの PC の C:\work\pa | 枝 `prescription-as-text` の試験用の版(main の版ではない) |
-| Devpost | 12/28 22:03 に「At a Glance」の先頭へ「Free to use, with no sign-up …」の2段落を保存した |
+| GitHub の main | #296 の次に、この資料と記録の PR |
+| 公開サイト | #296(12/29 12:57 に反映し、23ファイルを照合した) |
+| 次の公開に入れるもの | 「Not your worry?」を開いた時の下の余白と線(承認済み)、この資料と記録 |
+| Devpost | 12/29 12:35 に保存した版。47,745文字(上限5万。改行は2文字と数える)。公開サイトの動きと合っている |
+| 開いている PR と、使う枝 | なし |
 
-**どちらの枝も、マージと公開の承認はまだない。**
+### 今の画面(正本は公開サイト)
+1. 3つのタブ:「Ask our AI agents」「Get a ready prescription」「See all our prescriptions」。どのアドレスで開いても左端から始まる(js/ways.js)。
+2. AI:Google AI Studio の無料枠(`models/gemini-3.5-flash-lite`)と、OpenRouter の有料モデルの2つを案内する。
+3. Without AI:ボタンを押すと、一番近い処方箋をすぐ描く。外れた時は、処方箋の一番上の「Not your worry?」から選び直す。
+4. 始点の選択欄は、処方箋の下。
 
-### 次の作業(この順)
-1. **案C の仕上げ(枝 `prescription-as-text`)。** 橋渡しの4つ目の読み取り `get_prescription`(bridge/bridge-actions.js)が、画面の「Copy as text」と同じ文章(js/prescription-text.js)を返す。
-   - 手元の2サイトと本物のブラウザ(AI は台本)では、一字も変わらずに届いた。相手のキーと秘密の情報は、こちらに届かない。
-   - 実モデル(`--other-site`)の結果は、下の表のとおり。**最後の回は9件中5件が合格。残りの4件は:**
-     - 9-2 個人:空の `[]` を12回送り続け、処方箋を受け取れなかった。**これが一番の問題。** 説明の「id が分からなければ [] を送る」が原因と見られる。案:2回目からは、よくある原因(usualStarts)で組み立てて返す。または get_category を先に読ませ、[] を勧めない。
-     - 8-2a 個人、9-2 組織:1行だけ違った。「e.g.」が「e.g.,」に、「Association's」が「Association'」になっただけで、意味は同じ。Devpost に「一字も変わらず届く」とは書かない(道具が返す文章はいつも同じ、とは書ける)。
-     - 10-3 個人:「停電で水道が止まった」に A1(停電)と A2(断水)が選ばれた。前からある課題(「4. 未対応の課題」の2)と同じ。
-   - 直したら、大宮さんに `--other-site --only "8-2a,9-2,10-3,10-1,5-1,6-1"` をもう一度頼む。相手のサイトの AI が、その先で短くまとめることは止められない。
-   - 合格したら、マージ、公開、Devpost の追記(下の文案)をまとめて承認を求める。
-2. **KB にない不安の下書き。** #291 の後、描けた4枚では、防げる出来事が A にあるものが4/6から0/4に、1つの関門に脅威が2つが4/6から1/4に減った。ただし u-6(動物園)が3回中2回描けなかった(「職場のけが」に当てはめようとした)。「職場のけが」の注記に動物の1文を足した後(大宮さんが 12/28 に承認)は、3回中2回描け、「職場のけが」は選ばれなくなった。
-   - 残る誤り:描けた2枚とも、聞き返しの後も「動物が囲いから出る」が A のまま。囲いで防げるので B が正しい。1枚は、聞き返しで「leaves its primary enclosure」と言い換えただけだった。
-   - 3回目は、描く道具を呼ばずに文章で答えた。
-3. **入口の画面(枝 `find-your-worry`)。** 公開してよいかは、このサイトを見ていない別の AI が作る「普通の人の不安」60件で決める(大宮さんが他の AI に頼む。まだ届いていない)。検索を変えずに一度だけ測り、選ぶべき不安が候補(最大5つ)に出るのが54件以上なら合格。KB にない不安は分けて数える。届かなければ、検索は入れず、KB の一覧のボタン(#289)だけにする。測る道具は「作業道具」の「検索の点検」にある。
-   - 有料の案内と一覧の文は、大宮さんと決めた(12/28 21:27)。その後に承認を得て変えたもの:入力欄の文字「Write your worry here, then press Send.」、送信は「Send (paid)」ボタンだけ(Enter は改行)、オレンジの「PAID」の帯、最初の案内(バイオリンの例)、枠が文に合わせて伸びること、チャット欄を小さく始めること、OpenRouter を一覧で有料と示すこと。
-   - main と合わせる時、js/app.js と tests/agentified.test.mjs が衝突する(`prescription-as-text` が、文章化の部品を js/prescription-text.js へ移したため)。
-   - 「下書き」の印は残す(大宮さんは見本の説明文だけを不要とした)。印そのものを外すかは、確かめていない。
-4. **公開の後に、有料の流れを通しで試す。** 大宮さんのアカウントで、「Connect with OpenRouter」を押し、処方箋が出るまでを一度。**今の公開サイトのボタンは無料のモデル(:free)につながり、混雑で使えない。** 大宮さんは「OpenRouterPaid」という設定で使っているので、公開までは今のボタンを押さないよう伝えてある。有料モデルが書いた文を学習に使うかは、まだ確かめていない。
-5. **費用の確認。** サイトと Devpost に「処方箋1つにつき1〜2セント」と書いた。大宮さんに、テストの後の OpenRouter の Activity(https://openrouter.ai/activity)の合計金額と回数を頼んである。
-6. **1つの関門に脅威が2つ残る KB の関門**(debt_spiral D1、job_loss D、client_nonpayment E、malware_infection D2、fake_job_scam D2、family_care D など)の一覧と、分ける案。debt_spiral の B の盾は日本の制度だけなので、米国・英国の制度も調べる。
-7. **盾のない関門の一覧**(大宮さんに渡した CSV「盾なしの関門一覧」、#282 の版、291行)のうち、「手前の盾だけで支える(【回復】なし)」の32の関門に【回復】を置けるかを見る。CSV はリポジトリにない。
-8. **記録の追記(大宮さんの承認がまだ)。** data/TEST_RUNS.csv に 12/27 20:37 と、12/28 の 13:33 から後のすべて(下の表)。docs/EXTERNAL_REVIEWS.md に、12/28 夜の他の AI の点検(英文、有料の手順、キーの案内、一覧の7グループ、Devpost の文)。
+### 残っていること(急ぐ順)
+1. **応募の動画**(https://youtu.be/5dklYwPLAJg)に前の画面が写っている。撮り直しが要るかを見る。説明の声が大宮さんご本人かも確かめる(大会の要件)。
+2. **「Connect with OpenRouter」(有料)を、公開サイトで通しで試していない。** ボタンが接続画面へ移る所までは確かめた。
+3. Without AI の検索:一番目が正しいのは、手元の30件で27件、テスト事例403件で346件。5つまで含めると29件と393件(どちらも検索を直す時に見た文なので、本当の力はこれより低いと見る)。まだ見ていない60件での試験は、していない。
+4. KB にない不安の下書き:防げる出来事が A に残ることがある(動物園の u-6 など)。Google の無料枠で作ったバイオリンの処方箋では、保険の盾が誤っていた(乾燥や湿度は、ふつう保険の対象外)。
+5. 1つの関門に脅威が2つ残る KB の関門(debt_spiral D1、job_loss D、client_nonpayment E、malware_infection D2、fake_job_scam D2、family_care D など)。
+6. 手前の盾だけで支える32の関門に【回復】を置けるか(CSV「盾なしの関門一覧」は大宮さんの手元にある)。
+7. 停電と断水の両方が選ばれる(10-3 個人)など、原因の選びすぎ。
 
-### Devpost の追記の文案(案C を公開した後。まだ保存していない)
-「Open for others」の2番を、次の文に置き換える(12/28 22:20 に他の AI の点検を受けて直した案)。
-> **2. A bridge for other agentic websites.**
-> Other agentic websites can use four read-only actions (`list_categories`, `get_category`, `get_axioms` and `get_prescription`) through our bridge. This allows their agents to use the same risk management knowledge without rebuilding it from scratch.
-> With `get_prescription`, they can also ask for a finished prescription. They name one of the 133 worry categories and say whether it is for an individual or an organization. Our program builds the prescription from our knowledge base and returns it as text; no AI model writes any of it.
->
-> (他のエージェントのサイトは、橋渡しを通して4つの読み取り専用の道具を使えます。同じリスク管理の知識を、一から作り直さずに使えます。`get_prescription` では、完成した処方箋も受け取れます。133の不安の分類の1つと、個人か組織かを伝えると、こちらのプログラムが知識ベースから処方箋を組み立てて文章で返します。その文章を AI モデルが書くことはありません)
+3〜7は、危険な誤りでなければ、締切の後に回してよい。
 
-- 「reviewed knowledge base」とは書かない(同じ節に、まだ確かめていない項目があると書いてあるため)。
-- 「three」の道具の名前が他の節(審査基準、成果など)にもあるので、保存の前に全部さがして4つにそろえる。
-- 同じ節の「about 170 entries still have details to confirm」が、今の data/SOURCE_CHECKS.csv の数と合うかを、保存の前に確かめる。
-- 実モデルの結果を1文加えて、もう一度見せる。
-- 入口の画面を公開したら、「At a Glance」の「Choose your worry」を「不安を書くか、一覧から選ぶ」に直す案を出す。
-- 数の書き方:**分類は133(「+」を付けない)、処方箋は400+**(分類・個人か組織か・原因1つごとに数えて406通り)。
-- Devpost の編集は Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-mind/edit を開き、「About the project」の欄の必要な所だけを変えて「Save」を押す。保存の後、公開ページを読んで確かめる。
+### やめたこと
+- 主催者への質問(LLM は必須か、審査員が無料で試せるか):送らない(12/29)。無料枠の AI と、AI なしの両方で試せるようになったため。
+
+### Google AI Studio の無料枠(12/29 に調べた)
+- `gemini-3.5-flash-lite`:1分15回、1分25万トークン、1日500回。Google の公式ページに数字はなく、第三者が AI Studio の画面で確かめた値。自分の上限は https://aistudio.google.com/rate-limit で見る。
+- キーごとではなく、プロジェクトごとに数える。1日の回数は太平洋時間の0時(冬は日本時間17時)に戻る。
+- 入力は製品の改善に使われ、人が読むことがある。18歳以上。EEA・スイス・英国の人に出せるのは有料枠だけ。
+
+### Devpost を保存する手順
+Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-mind/edit を開く。前の文を控え、必要な所だけを変え、大宮さんが承認した全文とハッシュが一致した時だけ「Save」を押す。保存の後、編集画面と公開ページの両方を読んで確かめる。
+- 数の書き方:分類は133(「+」を付けない)、処方箋は400+。
 
 ### 公式仕様との照合(12/28)
 - 仕様:https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md
 - 必須の公開ファイル(agent-manifest.json、prescription_map.network.json、links.json)は、公開サイトにあり、別のサイト(example.com)から読めた。
-- 公開サイトの橋渡しは3つの読み取り(list_categories、get_category、get_axioms)。example.com から実際に呼べた。公開していない draw_prescription は、断られた。
+- 公開サイトの橋渡しは4つの読み取り(list_categories、get_category、get_axioms、get_prescription。4つ目は12/29から)。example.com から実際に呼べた。`get_prescription` は電話詐欺の全文を返した。公開していない draw_prescription は、断られた。
 - このサイトから他のサイトを呼ぶことは、設定で止めている(peer_policy は closed)。
 - ChatGPT などの一般の AI から MCP で直接呼ぶことはできない(静的なサイトのため。agent-manifest.json の agent_mcp は available: false)。
 - 確かめていないこと:実在する他のサイトから実モデルで呼ぶこと、仕様の6節の点検を全部動かすこと。
-
-### 大宮さんに確かめてもらうこと
-- 応募の動画の説明が、大宮さんご自身の声になっているか(大会の要件:応募者本人の説明で、AI で作ったものは不可)。
 
 ### 期限
 - 応募の締切は日本時間 2027-01-12 01:00。審査は 1/12 03:00〜1/19 10:00。締切の後は、作品ページ、サイト、リポジトリを変えない。審査が終わるまで、サイトを見られるままにする。
@@ -85,6 +69,13 @@
 - 「他のサイトの試験」:手元の2サイトとブラウザで橋渡しを試す(srv2.py、exp.mjs)。チャット欄を台本の AI で動かす(turn_C.py)。
 - 「検索の点検」:60件が届いたら、blind1.json と同じ形に直して `node run.mjs <ファイル>`。blind1・blind2 は、結果を見て検索を直したので、合格の根拠にしない。
 
+### 12/29 に済んだこと
+- #292:「Connect with OpenRouter」を有料のモデルにつなぎ、有料と分かるようにした。
+- #293:無料の検索の画面と、画面を変える時の決まり。
+- #294:3つのタブ。AI エージェントを前に出し、Google の無料枠を加えた。
+- #295:他のサイトに処方箋を文章で渡す `get_prescription`。聞き返さずに必ず渡す。
+- #296:Without AI はすぐ処方箋を描く。電話詐欺の盾の重複をなくした。
+
 ### 12/27〜12/28 に済んだこと
 - #260〜#263:EDR などの盾の位置と種類を、論文の定義に合わせた。偽通販の2つの盾(カードの限度額・利用通知)を外した。
 - #264〜#268:この文書の「関門と最悪の事態の正しい理解」と、盾の一覧。#267 で KB の公理にも、最後の関門と最悪の事態の盾の置き方を入れた。
@@ -101,7 +92,7 @@
 - #290:「災害・供給停止」の注記(自分で壊れる設備には使わない)と、断る時の例文。
 - #291:A に防げる出来事がある時と、1つの関門に脅威が2つある時の聞き返し。
 
-### 実モデルテストの結果(12/28)
+### 実モデルテストの結果(12/28〜12/29。すべての回は data/TEST_RUNS.csv)
 | 時刻 | 版 | 件数 | 結果 |
 |---|---|---|---|
 | 13:33 | #270 | 16 | 15件が合格。u-4 は処方箋を描かず文章で答えた |
@@ -116,7 +107,9 @@
 | 21:59 | 案C の最初の版 | 他のサイトの形 5 | 0件。分類は5件とも正しく、処方箋も受け取ったが、3〜5行に縮めた |
 | 22:03 | 案C の2つ目の版 | 他のサイトの形 5 | 3件が合格。5件とも全文が一字も変わらず届いた。10-3 の2件は ["all"] を送り、余分な原因が入った |
 | 22:05〜22:06 | 案C の3つ目の版(動物の注記を含む) | u-6 を3回 | 2回が合格。2枚とも「囲いから出る」が A。3回目は描かずに文章で答えた |
-| 22:07〜22:08 | 案C の3つ目の版 | 他のサイトの形 9 | 5件が合格。上の「次の作業」の1に、残りの4件の理由 |
+| 22:07〜22:08 | 案C の3つ目の版 | 他のサイトの形 9 | 5件が合格。9-2 個人は、空の [] を送り続けて処方箋を受け取れなかった |
+| 22:17 | 案C の4つ目の版 | 他のサイトの形 9 | 4件が合格。3件が処方箋を受け取れなかった。説明の文を直すだけでは悪くなった |
+| 12/29 10:22 | 案C の最後の版(#295) | 他のサイトの形 9 | 画面では4件が合格。**9件すべてに正しい分類の処方箋が届き、関門と盾の抜けはなかった。** 余分な原因が入ったのが4件、最後の「Made with」の行が欠けたのが1件 |
 
 - 合格は、分類が合い、形が整っているという意味。盾の位置は、処方箋を1つずつ読んで確かめる。
 - 時間の目安:KB にある不安は1件3〜4秒、KB にない不安は10〜46秒。
@@ -142,7 +135,7 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 作業に必要なファイルは、すべて GitHub の `orkmx30282/prescription-agent` にある。元の PC のファイルがなくても再開できる。
 1. 新しい PC に、Chrome、Claude のデスクトップアプリ、Chrome の Claude 拡張機能、Node.js(22)を入れる。
 2. Claude に、いつもと同じアカウントでサインインする。前のチャットも、そのまま開ける。
-3. 前のチャットを続けるか、新しいチャットにこの資料(HANDOVER.md)と「引き継ぎ用の作業道具.zip」を添付して「続きから始めてください」と書く。資料が手元になければ「GitHub の orkmx30282/prescription-agent の docs/HANDOVER.md を読んで」と書く(枝 `prescription-as-text` をマージするまでは、その枝の資料が新しい)。
+3. 前のチャットを続けるか、新しいチャットにこの資料(HANDOVER.md)と「引き継ぎ用の作業道具.zip」を添付して「続きから始めてください」と書く。資料が手元になければ「GitHub の orkmx30282/prescription-agent の docs/HANDOVER.md を読んで」と書く。
 4. Claude が GitHub の書き込みの許可(add_repo)を求めたら、許可する。
 5. 公開サイトへの反映の時は、Chrome で Netlify に「Continue with Google」でサインインする。
 6. 実モデルテストの時は、Claude が zip を作り直して渡す。「2. 作業の決まり」の手順で `C:\work\pa` に展開する。フォルダがなければ、展開の時に作られる。OpenRouter のキーが手元になければ、OpenRouter のサイトで新しく作る。
@@ -153,7 +146,7 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
 - サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。今の版は、公開サイトのファイルを main と比べて確かめる。手順は「7. 公開の手順」)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
-- KB:133分類、処方箋 406通り(原因1つごと)、テスト事例 416件。台本テスト(実モデルなし)は main で190件、枝 `prescription-as-text` で191件(12/28 の時点)。
+- KB:133分類、処方箋 406通り(原因1つごと)、テスト事例 416件。台本テスト(実モデルなし)は195件(12/29 の時点)。
 
 ### AI の提供元を試した記録(公開サイトの有料の欄。試すたびに1行足す)
 | 日 | 提供元とモデル | 結果 |
@@ -164,10 +157,10 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 | 12/1 | 同 `models/gemini-2.5-flash` | 新しい利用者には提供していない(404) |
 | 12/1 | 同 `models/gemini-3.5-flash-lite` | 設定したが、結果を確かめないまま有料の Gemma に決めた |
 | 12/29 | 同 `models/gemini-3.8-flash`、`models/gemma-4-31b-it` | 混雑(503) |
-| 12/29 | 同 `models/gemini-3.5-flash-lite` | **すぐ描けた**(電話の詐欺。中身は知識ベースと一致)。一覧にない不安は、まだ試していない |
+| 12/29 | 同 `models/gemini-3.5-flash-lite` | **すぐ描けた**(電話の詐欺。中身は知識ベースと一致)。一覧にないバイオリンの不安も描けたが、保険の盾が誤っていた |
 
 - Groq の無料枠は1分に約8,000トークンで、不安の一覧(約15,000トークン)を読めないので使えない見込み。
-- Google の新しいキー(`AQ.` で始まる)は、サイトが見分けられず Otari に送ってしまう。Provider URL に `https://generativelanguage.googleapis.com/v1beta/openai` を手で入れる。
+- Google の新しいキー(`AQ.` で始まる)は、#294 からサイトが見分けられる。
 - 12/16 から、一覧にある不安では AI は選ぶだけになった。それより前の「軽いモデルは使えない」という結論は、そのまま信じずに試し直す。
 
 ## 2. 作業の決まり(継続)

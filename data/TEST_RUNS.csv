@@ -58,3 +58,19 @@
 2026-12-27 11:47,d63acdf,127,403,real model,9,9,0,0,0,,pa/kb_test_results.md
 2026-12-27 13:42,5cfc895,128,407,real model,9,9,0,0,0,,pa/kb_test_results.md
 2026-12-27 15:01,4a501b2,130,412,real model,16,16,0,0,0,,pa/kb_test_results.md
+2026-12-27 20:37,5fe5294,133,416,real model,11,11,0,1,1,,pa/kb_test_results.md
+2026-12-28 13:33,b2e45cd,133,416,real model,16,15,0,,,u-4,pa/kb_test_results.md
+2026-12-28 16:41,b2e45cd,133,416,real model,17,17,0,,,,pa/kb_test_results.md
+2026-12-28 17:03,9e96e3b,133,416,real model,23,23,0,,,,pa/kb_test_results.md
+2026-12-28 17:30,a2d22ab,133,416,real model,13,12,0,8,7,u-6,pa/kb_test_results.md
+2026-12-28 19:16,764139f,133,416,real model,3,3,0,3,3,,pa/kb_test_results.md
+2026-12-28 19:28,8902f11,133,416,real model,5,5,0,5,5,,pa/kb_test_results.md
+2026-12-28 20:07,8f00b0d,133,416,real model,2,0,0,2,0,4-3 u-6,pa/kb_test_results.md
+2026-12-28 21:13,e31688c,133,416,real model,6,5,0,6,5,one of 4-3 or u-6 (each run 3 times),pa/kb_test_results.md
+2026-12-28 21:58,726f5f1,133,416,real model,6,4,0,6,4,u-6 u-6,pa/kb_test_results.md (4-3 and u-6 3 times each)
+2026-12-28 21:59,726f5f1,133,416,real model (another site asks),5,0,0,0,0,all 5: the text was shortened,pa/kb_test_results_other_site.md
+2026-12-28 22:03,0e7ac48,133,416,real model (another site asks),5,3,0,0,0,10-3 10-3,pa/kb_test_results_other_site.md
+2026-12-28 22:06,22546ab,133,416,real model,3,2,0,3,2,u-6,pa/kb_test_results.md (u-6 3 times)
+2026-12-28 22:08,22546ab,133,416,real model (another site asks),9,5,0,0,0,8-2a 9-2 9-2 10-3,pa/kb_test_results_other_site.md
+2026-12-28 22:17,204dc69,133,416,real model (another site asks),9,4,0,0,0,9-2 10-1 10-3 and 2 not recorded,pa/kb_test_results_other_site.md
+2026-12-29 10:22,8a0ad22,133,416,real model (another site asks),9,4,0,0,0,6-1 9-2 9-2 10-1 10-3 (all got the full prescription; 4 with an extra cause; 1 lost the last credit line),pa/kb_test_results_other_site.md
