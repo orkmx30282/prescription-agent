@@ -20,7 +20,7 @@
 1. 3つのタブ:「Ask our AI agents」「Get a ready prescription」「See all our prescriptions」。どのアドレスで開いても左端から始まる(js/ways.js)。
 2. AI:Google AI Studio の無料枠(`models/gemini-3.5-flash-lite`)と、OpenRouter の有料モデルの2つを案内する。
 3. Without AI:ボタンを押すと、一番近い処方箋をすぐ描く。外れた時は、処方箋の一番上の「Not your worry?」から選び直す。
-4. 始点の選択欄は、処方箋の下。
+4. 始点の選択欄は、処方箋の先頭。
 
 ### 残っていること(急ぐ順)
 1. **応募の動画**(https://youtu.be/5dklYwPLAJg)に前の画面が写っている。撮り直しが要るかを見る。説明の声が大宮さんご本人かも確かめる(大会の要件)。
@@ -291,7 +291,7 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 - テスト事例の entries:始点が2つ以上ある分類には必須。「?」は、あってもなくてもよい始点。
 - 「all」の回数は app.js の `askedAll`(分類ごとに数える)。描画(draw)で 0 に戻る。
 - 「いま起きている場合」は、`if_happening_now_by_entry` があれば描いた始点の文をつなげて出し、なければ `if_happening_now` を使う(`if_happening_now_for` の絞り込みは先に働く)。どの始点にも共通の文は `if_happening_now_end` に書く(最後に1回だけ出る。12/29)。
-- 画面(12/29):どのアドレスで開いても左端のタブから始まる。Without AI はボタンを押すと一番近い処方箋をすぐ描き(候補の一覧は出さない)、ほかの候補は処方箋の一番上の「Not your worry?」から開く。始点の選択欄は処方箋の下。
+- 画面(12/29):どのアドレスで開いても左端のタブから始まる。Without AI はボタンを押すと一番近い処方箋をすぐ描き(候補の一覧は出さない)、ほかの候補は処方箋の一番上の「Not your worry?」から開く。始点の選択欄は処方箋の先頭。
 
 ## 7. 公開の手順(GitHub と Netlify。2026-12-26 から)
 
