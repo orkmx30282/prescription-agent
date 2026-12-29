@@ -47,9 +47,9 @@ test("a worst case's shield in a draft does not say that it breaks the chain", (
   assert.doesNotMatch(text, /breaks the chain/);
 });
 
-test("the list has the 133 non-medical worries and no medical ones", () => {
+test("the list has the 134 non-medical worries and no medical ones", () => {
   const list = PrescriptionRules.listCategories();
-  assert.equal(list.count, 133);
+  assert.equal(list.count, 134);
   const ids = list.categories.map((entry) => entry.id);
   for (const id of MEDICAL) {
     assert.ok(!ids.includes(id), `${id} should not be listed.`);
@@ -169,7 +169,7 @@ test("the bridge shares the three knowledge-base reads and the finished prescrip
     assert.equal(item.availability, "bridge");
     assert.deepEqual(item.callerOrigins, ["*"]);
   }
-  assert.equal((await shared[0].execute({})).count, 133);
+  assert.equal((await shared[0].execute({})).count, 134);
   assert.equal((await shared[1].execute({ id: "phone_scam" })).ok, true);
 });
 

@@ -3696,3 +3696,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 ## 2026-12-28 (workplace_injury: not for escaped animals; other sites get the finished prescription)
 - workplace_injury, note: "Not for an animal that escapes from its enclosure and hurts people (a zoo, a farm): that is unregistered too." In real-model runs (12/28 21:57) the zoo worry (u-6) was sent as a workplace injury and two of three runs drew nothing.
 - Bridge: a fourth read, get_prescription, gives another site's agent the finished prescription as text, built from the knowledge base. In the first real-model run (12/28 21:59) the agent got it but cut it to three to five lines in all five cases; the instructions now ask for every line. Later runs that asked the agent to choose the causes first left it with no prescription in 1 of 9 cases (12/28 22:07) and 3 of 9 (22:17), because it sent the same call again and again. get_prescription now never asks back: without the causes it returns the worry's usual ones, as this page's own list does.
+
+## 2026-12-30 (a new worry: a home or village cut off; what to do when trains stop)
+- cut_off_community (new, for individuals and for residents' associations and municipalities): heavy rain, an earthquake or heavy snow (A) → every road to the home is cut (B) → essential supplies run out (C1), or nobody outside can be called (C2) → a sick or injured person dies because no treatment arrives (D). Incidents behind it: the 2024 Noto Peninsula earthquake (33 districts, up to 3,345 people cut off) and the mountain roads of North Carolina after Hurricane Helene.
+- Gate D has no shield for an individual: none was found that a household can set up by itself. Leaving early, checking on neighbours and rotating food are actions, not shields.
+- stranded_away_from_home: "If it is happening now" for stopped trains and buses (A1), one text for individuals and one for organizations. Until now only a car stuck in snow (A2) had one.
+- Four test cases: cutoff-home, cutoff-org, cutoff-ja, stranded-train-rain.
+- Not yet tested on a real model.

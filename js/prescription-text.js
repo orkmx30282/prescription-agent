@@ -99,6 +99,7 @@ export class PrescriptionText {
     earthquake_fire: "Fire after an earthquake",
     mega_earthquake: "Major earthquake",
     stranded_away_from_home: "Stranded away from home",
+    cut_off_community: "Home or village cut off",
     fake_online_shop: "Fake online shop",
     subscription_trap: "Subscription trap",
     malware_infection: "Malware (stolen passwords, spyware, botnets)",

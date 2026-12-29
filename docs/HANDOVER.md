@@ -197,7 +197,7 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
 - サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。今の版は、公開サイトのファイルを main と比べて確かめる。手順は「7. 公開の手順」)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
-- KB:133分類、処方箋 406通り(原因1つごと)、テスト事例 416件。台本テスト(実モデルなし)は199件(12/29 の時点)。
+- KB:134分類、処方箋 408通り(原因1つごと)、テスト事例 420件(12/30 に「孤立」を足した)。台本テスト(実モデルなし)は199件(12/29 の時点)。
 
 ### AI の提供元を試した記録(公開サイトの有料の欄。試すたびに1行足す)
 | 日 | 提供元とモデル | 結果 |

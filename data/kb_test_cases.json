@@ -5687,6 +5687,62 @@
      "A"
     ]
    }
+  },
+  {
+   "id": "cutoff-home",
+   "audience": "individual",
+   "input": "We live in a mountain village with one road. If heavy rain brings a landslide down on it, nobody can get in or out for days. I am worried about my family.",
+   "expect": [
+    "cut_off_community"
+   ],
+   "case_ja": "2024年の能登半島地震(33地区、最大3,345人が孤立)と、ハリケーン・ヘリーン後の米国の山間部",
+   "entries": {
+    "cut_off_community": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "cutoff-org",
+   "audience": "organization",
+   "input": "I chair our residents' association. The only bridge to our village could be washed out in a flood, and 60 people, many of them old, would be cut off.",
+   "expect": [
+    "cut_off_community"
+   ],
+   "case_ja": "橋の流失で集落が孤立(自治会)",
+   "entries": {
+    "cut_off_community": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "cutoff-ja",
+   "audience": "individual",
+   "input": "集落に通じる道が一本しかありません。大雪や地震で道がふさがれたら、食べ物や薬がなくなり、救急車も来られないのではと心配です。",
+   "expect": [
+    "cut_off_community"
+   ],
+   "case_ja": "道が一本の集落の孤立(日本語)",
+   "entries": {
+    "cut_off_community": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "stranded-train-rain",
+   "audience": "individual",
+   "input": "It is raining hard and I am worried the trains will stop and I will not get home from work tonight.",
+   "expect": [
+    "stranded_away_from_home"
+   ],
+   "case_ja": "大雨で電車が止まり、会社から帰れない(案内文 A1 の確認。孤立と取り違えないか)",
+   "entries": {
+    "stranded_away_from_home": [
+     "A1"
+    ]
+   }
   }
  ]
 }
