@@ -700,14 +700,27 @@ class PageTest {
     select.value = "car_theft";
     select.dispatch("change");
     const panel = document.getElementById("kb-panel");
-    assert.equal(panel.children[0].textContent, "Car theft");
-    assert.ok(panel.children.some((child) => child.className === "kb-gate" && child.children[0].textContent.startsWith("Gate A1")));
-    // Shields show their type tag and name, not the raw knowledge-base line.
-    const blocks = panel.children.filter((child) => child.className === "kb-gate");
-    // Gate A comes from the root cause: no shield is listed there.
-    assert.match(blocks[0].children[1].children[0].textContent, /outside your control/);
-    const firstShield = blocks.find((child) => child.children[0].textContent.startsWith("Gate B")).children[1].children[0];
-    assert.equal(firstShield.children[0].textContent, "[Deterrence]");
+    // The prescription is drawn at once, and the page says whom it is for.
+    assert.equal(App.page.prescription.category, "car_theft");
+    assert.match(panel.children[0].children[0].textContent, /^This prescription is for an individual or family\.$/);
+    // A worry with a prescription for both: two buttons, the drawn one marked, also after a switch at
+    // the top of the prescription.
+    select.value = "phishing";
+    select.dispatch("change");
+    const marked = () => panel.children[0].children.filter((button) => button.getAttribute("aria-pressed") === "true").map((button) => button.textContent);
+    assert.deepEqual(marked(), ["For an individual or family"]);
+    panel.children[0].children[1].dispatch("click");
+    assert.equal(App.page.prescription.audience, "organization");
+    assert.deepEqual(marked(), ["For an organization"]);
+    App.page.seeAs("phishing", "individual");
+    assert.deepEqual(marked(), ["For an individual or family"]);
+    App.page.browseFor = "";
+    select.value = "";
+    select.dispatch("change");
+    assert.equal(App.page.prescription, null);
+    assert.equal(panel.children.length, 0);
+    select.value = "car_theft";
+    select.dispatch("change");
     assert.equal(App.page.getState().browsing, "car_theft");
     App.page.showPrescription(MapFixtures.phoneScam());
     // The copy button's text holds the whole prescription.
@@ -1099,28 +1112,6 @@ test("a draft keeps one shield at two gates side by side, not at two gates in a 
   App.page.clearPrescription();
 });
 
-test("the knowledge-base browser lists each shield at the gate it keeps from happening", async () => {
-  const { App } = await import("../js/app.js");
-  const names = (shields) => new Set(shields.map((shield) => shield.name));
-  for (const id of PrescriptionRules.categoryIds()) {
-    const data = PrescriptionRules.getCategory(id);
-    const gates = App.gatesToBrowse(data);
-    for (const gate of gates) {
-      assert.ok(gate.gate.length > gate.id.length + 3 && !/undefined|null/.test(gate.gate), `${id} ${gate.id}: no words`);
-    }
-    // No shield is lost, and what the prescription shows at a gate is listed at that gate.
-    assert.deepEqual([...names(gates.flatMap((gate) => gate.shields))].sort(), [...names(data.gates.flatMap((gate) => gate.shields))].sort(), id);
-    for (const audience of ["individual", "organization"]) {
-      const built = PrescriptionRules.assemble({ category: id, audience, starting_points: [] });
-      if (!built.ok) continue;
-      for (const [gate, shields] of App.shieldsByGate(built.map)) {
-        const listed = names(gates.find((item) => item.id === gate).shields);
-        shields.forEach((shield) => assert.ok(listed.has(shield.name), `${id} ${audience} ${gate}: ${shield.name}`));
-      }
-    }
-  }
-});
-
 test("every registered worry can be drawn from the knowledge-base browser, with no model", async () => {
   const { App } = await import("../js/app.js");
   const page = App.page;
@@ -1128,7 +1119,9 @@ test("every registered worry can be drawn from the knowledge-base browser, with 
   for (const id of PrescriptionRules.categoryIds()) {
     const audiences = ["individual", "organization"].filter((audience) => PrescriptionRules.assemble({ category: id, audience, starting_points: [] }).ok);
     assert.ok(audiences.length, `${id} has no prescription to draw.`);
-    assert.equal(page.drawButtons(id).children[0].children.length, audiences.length, id);
+    page.browseCategory(id);
+    assert.equal(document.getElementById("kb-panel").children[0].children.length, audiences.length, id);
+    assert.equal(page.prescription.category, id);
     for (const audience of audiences) {
       page.clearPrescription();
       const result = page.drawFromKb(id, audience);
