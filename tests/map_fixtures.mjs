@@ -43,9 +43,12 @@ export class MapFixtures {
   static phoneScam() {
     const kb = PrescriptionRules.getCategory("phone_scam");
     // The shields of one knowledge-base gate, found by the start of its key.
+    // A shield that several ways in share is written at the first of them only.
+    const placed = new Set();
     const at = (prefix, count = 99) => {
       const gate = kb.gates.find((item) => item.gate.startsWith(prefix));
-      return structuredClone(gate.shields.slice(0, count)).map(({ via, ...shield }) => shield);
+      return structuredClone(gate.shields.slice(0, count)).map(({ via, ...shield }) => shield)
+        .filter((shield) => !placed.has(shield.name) && placed.add(shield.name));
     };
     return {
       category: "phone_scam",
