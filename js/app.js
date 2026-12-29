@@ -360,7 +360,7 @@ export class App extends PrescriptionText {
     this.version += 1;
     this.renderMap();
     if (this.choiceStatus) {
-      this.choiceStatus.textContent = "The prescription above has been updated.";
+      this.choiceStatus.textContent = "The prescription below has been updated.";
     }
   }
 
