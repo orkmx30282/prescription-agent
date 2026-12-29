@@ -4,18 +4,18 @@
 
 最終更新:2026-12-29
 
-## 0. 今の作業状況(2026-12-29 22:00 の時点)
+## 0. 今の作業状況(2026-12-29 22:10 の時点)
 新しい作業の回は、ここを最初に読む。作業が進んだら、この節を書き直す。
 
 **一言でいうと:応募に必要なことは、すべて終わっている。** Devpost は提出済みで、このまま何もしなくても応募は有効。残りは、溝田さんの意見や利用者の提案が届いた時の対応。
 
-### 反映の状態(12/29 22:00 に GitHub・公開サイト・Devpost を読んで確かめた)
+### 反映の状態(12/29 22:10 に GitHub・公開サイト・Devpost を読んで確かめた)
 | 場所 | 版 |
 |---|---|
-| GitHub の main | #312 の次に、この資料の PR |
-| 公開サイト | #312 の版(12/29 21:27 に反映)。27ファイルを読んで main と一致。知識ベースは #307 の版から変わっていない |
-| 次の公開に入れるもの | この資料。急がない |
-| Devpost | 12/29 21:57 に保存した版。説明文は約47,500文字(上限5万)。画像6枚のうち、2・4・5・6は12/29 夜に差し替えた。応募フォームの動画も新しいものに直した |
+| GitHub の main | #313 の次に、案内文の直しとこの資料の PR |
+| 公開サイト | 上と同じ版(12/29 22時台に反映)。知識ベースは #307 の版から変わっていない |
+| 次の公開に入れるもの | なし |
+| Devpost | 12/29 21:57 に保存した版。説明文は約47,500文字(上限5万)。画像6枚のうち、2・4・5・6は12/29 夜に差し替えた。応募フォームの動画と画面の写しも新しいものに直した |
 | 応募の動画 | https://youtu.be/wYFK9vW5zpI(1分54秒、英語字幕つき、公開)。表紙は `thumbnail.jpg`(12/29 夜に差し替えた)。前の 5dklYwPLAJg は非公開 |
 | 開いている PR、GitHub の Issues | どちらも0件 |
 
@@ -30,6 +30,10 @@
 **待っていること(来たら対応する)**
 1. **溝田さんの意見。** 12/29 に、見ていただくための URL とお送りする文の案を大宮さんに渡した(送ったかは未確認)。手法の説明、関門と盾の並び、お名前の英語表記(Yoshihiro Mizota)を見ていただく。直しは大宮さんの承認の後、1/4 ごろまで。
 2. **利用者の提案。** https://github.com/orkmx30282/prescription-agent/issues に「Suggested worry」で届く。扱い方は上の「今の画面」の5。知らせのメールの設定(Watching はメールあり)は確かめた。リポジトリの「Watch」が All Activity か Custom の Issues になっているかは未確認。
+
+**任意(しなくても応募に影響しない)**
+
+- Otari の試験の3件目:知識ベースにない不安(`Birds strip my fruit trees every year just before the harvest.`)。Google と Gemma の結果と比べられる。Otari の残高は約 $6.99。
 
 **締切の後に回してよいこと(危険な誤りでない限り)**
 
@@ -89,13 +93,15 @@ Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-min
 - OpenRouter の最低の入金は5ドル(手数料込みで約5.80ドル)。Otari も5ドルから。入金の手数料は4.5%。
 - **Otari の接続(12/29 に通しで確かめた):** 「Connect with Otari (US)」でサインインし、既定のモデル `alibaba/qwen3.8-flash` で処方箋を2件描けた。それまでは、Otari が受付の住所を otari.ai から api.otari.ai に移したため、ボタンがエラー(wrong_host)で止まっていた。#312 で大会の公式の最新版に合わせて直した。
 - 許可の画面の「Spending limit (USD)」は使える額の上限で、入金ではない。入金は請求の画面の「Add funds」。「Subscribe」は月額の契約。
-- **直していない誤り:** 残高不足(402)の時、どのサービスでも「Your OpenRouter account has no credit」と出る(runtime/ui.js の plainError。#292 で入れた)。Otari の返事の原文は「⚙ Developer」で見られる。直す文を大宮さんにお見せし、承認の後に直す。
+- 残高不足(402)の案内文は、使っているサービスごとに分けた(12/29、runtime/plain-error.js)。それまでは、どのサービスでも OpenRouter と出ていた。返事の原文は「⚙ Developer」で見られる。
+- 費用の実績(12/29):Otari の既定のモデルで、知識ベースにある不安2件が合わせて約1セント(残高 $7.00 → $6.99)。初回の入金5ドルに、特典の2ドルが付いた。
 - 使った金額は https://openrouter.ai/activity 、残高は https://openrouter.ai/settings/credits 。
 
 ### 作業道具(リポジトリの外)
 「引き継ぎ用の作業道具.zip」に入っている(12/29 夜に「動画を作る」を足した)。新しいチャットに、この資料と一緒に添付してもらう。なくても作業は続けられる。中の台本は、枝の作業場所が /home/claude/trial にある前提。
 - 「試用版を作る」:1つのファイルで動く試用版(検索の画面)を作る。枝 `find-your-worry` を開き、`npm install` の後に `npx esbuild e.js --bundle --format=iife --minify --charset=utf8 --outfile=o.js`、`python3 mk.py`、`python3 t.py`。
 - 「他のサイトの試験」:手元の2サイトとブラウザで橋渡しを試す(srv2.py、exp.mjs)。チャット欄を台本の AI で動かす(turn_C.py)。
+- 「画像を作る」(12/29 夜に足した):Devpost の画像2(fig.py)、画像4〜6(shot.py)、応募フォームの画面の写し(top.py)、残高不足の案内文の再現(err.py)。作業場所は /home/claude/prescription-agent と /home/claude/img の前提。
 - 「検索の点検」:60件が届いたら、blind1.json と同じ形に直して `node run.mjs <ファイル>`。blind1・blind2 は、結果を見て検索を直したので、合格の根拠にしない。
 
 ### 12/29 に済んだこと
@@ -115,7 +121,8 @@ Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-min
 - YouTube の表紙を `thumbnail.jpg` に差し替えた。大宮さんが電話番号の確認を済ませたので、次からも自分の画像を使える。
 - Devpost の画像2(「physical」を足した)と、画像4〜6(12/16 ごろの古い画面だった)を差し替えた。
 - #312:「Connect with Otari」を新しい受付に直し、US と EU のボタンに分けた。
-- 応募フォームの動画を直し、Additional info に Otari の文を足した。
+- 応募フォームの動画と画面の写し(今のサイトの一番上)を直し、Additional info に Otari の文を足した。
+- 残高不足の案内文を、サービスごとに分けた。
 - Devpost の文を3か所直した:出典の一覧は「950+」(12/29 の時点で964件)、12月に点検した750+件は「then listed」、AI なしの案内は「You can use it for free」(「still free」は、今だけ無料とも読めるため)。
 
 ### 12/27〜12/28 に済んだこと
@@ -191,7 +198,7 @@ threat_chain、gates_without_shields、words_by_audience、final_gates、max_dep
 - リポジトリ:`orkmx30282/prescription-agent`(main は GitHub で確認する)
 - サイト:https://prescriptions-peace-of-mind.netlify.app(main からの zip を、大宮さんの承認の後に Claude が Chrome で反映する。Netlify のサインインは大宮さんが行う。今の版は、公開サイトのファイルを main と比べて確かめる。手順は「7. 公開の手順」)
 - Devpost:https://devpost.com/software/prescriptions-for-peace-of-mind(アプリ版ページ …-gjldcf は触らない)
-- KB:133分類、処方箋 406通り(原因1つごと)、テスト事例 416件。台本テスト(実モデルなし)は196件(12/29 の時点)。
+- KB:133分類、処方箋 406通り(原因1つごと)、テスト事例 416件。台本テスト(実モデルなし)は199件(12/29 の時点)。
 
 ### AI の提供元を試した記録(公開サイトの有料の欄。試すたびに1行足す)
 | 日 | 提供元とモデル | 結果 |

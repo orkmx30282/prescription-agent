@@ -29,6 +29,7 @@ import { reviewActions, setActionWindowPrompt } from "./action-transport.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
 import { OtariConnect } from "./otari-connect.js";
 import { InUseLine } from "./in-use-line.js";
+import { plainError } from "./plain-error.js";
 import { isPublisherFundedRouter } from "./engine.js";
 
 export const AI_MODEL_SETTINGS_LABEL = "AI model settings";
@@ -679,7 +680,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; });
     } catch (err) {
       turnStatusController.clear();
-      addBubble(msgs, "bot", "⚠️ " + plainError(err.message));
+      addBubble(msgs, "bot", "⚠️ " + plainError(err.message, engine.top?.llm?.baseUrl));
     } finally {
       turnStatusController.clear();
       if (activeTurnStream === stream) activeTurnStream = null;
@@ -1525,33 +1526,6 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     const welcome = renderWidget(msgs, { ...manifest.welcome.widget, id: "welcome" }, runUserTurn, "welcome");
     welcome.dataset.welcome = "true";
   }
-}
-
-/**
- * Turn a model router's raw error into words a visitor can act on. A busy free model
- * (HTTP 429) is the usual case; other errors are shown as they are.
- *
- * :param message: The error message.
- * :return: The message to show.
- */
-function plainError(message) {
-  const text = String(message || "");
-  if (/LLM HTTP 402/.test(text)) {
-    return "Your OpenRouter account has no credit for this. Add credit at openrouter.ai/settings/credits, then send your worry again.";
-  }
-  if (/LLM HTTP 503/.test(text)) {
-    return "The AI service is busy right now. Wait a few minutes and send your worry again.";
-  }
-  if (/LLM HTTP 400/.test(text) && /valid API key|Invalid Auth key/i.test(text)) {
-    return "The AI service did not accept this key. Copy the whole key again, paste it into API key in ⚙ AI model settings, and press Save and start.";
-  }
-  if (/LLM HTTP 429/.test(text)) {
-    const free = /:free\b/.test(text);
-    return free
-      ? "The free model is busy right now (too many requests). Wait a minute and send your worry again, or open ⚙ AI model settings and connect again to use the paid model."
-      : "The AI service is busy right now (too many requests). Wait a minute and send your worry again.";
-  }
-  return text;
 }
 
 function addBubble(msgs, cls, text) {
