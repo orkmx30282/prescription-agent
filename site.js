@@ -55,6 +55,7 @@ export class AssistantMount {
       }
       AssistantMount.clearMapOnNewChat();
       AssistantMount.connectFromTheSteps();
+      AssistantMount.showCost((await import("./runtime/ui.js")).usesGoogleKey(booted.engine));
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -62,6 +63,18 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Say what a message costs with the key in use. The page says "PAID" until a Google AI Studio key,
+   * which has a free tier, is in use.
+   *
+   * :param google: Whether the chat uses a Google AI Studio key.
+   */
+  static showCost(google) {
+    document.getElementById("cost-paid").hidden = google;
+    document.getElementById("cost-google").hidden = !google;
+    document.getElementById("assistant").classList.toggle("free-tier", google);
   }
 
   /**

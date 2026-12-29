@@ -83,10 +83,12 @@
             <summary>More about paying, and using a key you already have</summary>
             <p class="start-note">OpenRouter takes credit cards, Alipay and USDC, and adds a 5.5% fee (at least $0.80). Unused credit can be refunded within 24 hours of buying it (the fee is not refunded), and may expire a year after purchase. See the <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">OpenRouter FAQ</a>.</p>
             <p class="start-note">Already have an OpenRouter, Anthropic or OpenAI key? Open <strong>⚙ AI model settings</strong> below, paste it into <strong>API key</strong> and press <strong>Save and start</strong>. The page recognizes most keys and fills in a model for you. If you choose another model, avoid small ones, whose names end in 8b or 9b or contain mini, nano or lite. They may not finish a prescription.</p>
+            <p class="start-note"><strong>Trying the AI at no cost:</strong> a Google AI Studio key has a free tier. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create a key</a> without turning on billing, paste it into <strong>API key</strong> as above and press <strong>Save and start</strong>. It can be too busy to answer. Under Google's terms, people read some of what is sent on the free tier and Google uses it to improve its products, so send nothing personal. You must be 18 or older, and the free tier is not for use in the European Economic Area, Switzerland or the UK.</p>
           </details>
         </div>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the knowledge base below.</p>
-        <p class="paid-bar"><strong>PAID</strong> <span>Each message you send here costs money, usually 1 or 2 US cents, from your own AI service account.</span></p>
+        <p id="cost-paid" class="paid-bar"><strong>PAID</strong> <span>Each message you send here costs money, usually 1 or 2 US cents, from your own AI service account.</span></p>
+        <p id="cost-google" class="paid-bar free-bar" hidden><strong>GOOGLE KEY</strong> <span>You are using your own Google AI Studio key. It costs nothing on Google's free tier, but Google charges you if you turned on billing there.</span></p>
         <div id="agent-app">
             <div data-ns-slot="header"></div>
             <div class="assistant-panels">

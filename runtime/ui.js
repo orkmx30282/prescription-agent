@@ -62,8 +62,10 @@ export const API_KEY_PROVIDERS = [
     name: "Google AI Studio",
     keyUrl: "https://aistudio.google.com/apikey",
     router: "https://generativelanguage.googleapis.com/v1beta/openai",
-    model: "models/gemini-3.8-flash",
-    keyPrefixes: ["AIza"],
+    // Changed for this site: 3.8 Flash was too busy on the free tier each time we tried it (HTTP 503);
+    // Flash-Lite answered at once. New keys start with "AQ.".
+    model: "models/gemini-3.5-flash-lite",
+    keyPrefixes: ["AIza", "AQ."],
     accessNote: "Free tier",
   },
   {
@@ -73,6 +75,8 @@ export const API_KEY_PROVIDERS = [
     model: "openai/gpt-oss-120b",
     keyPrefixes: ["gsk_"],
     accessNote: "Free tier",
+    // Changed for this site: the free plan's 8,000 tokens a minute cannot hold the list of worries.
+    button: false,
   },
   // The Connect with OpenRouter button (openrouter-connect.js) gets a key without pasting.
   // This entry is for a pasted OpenRouter key, and it lets the panel recognize either one.
@@ -117,6 +121,12 @@ export function providerForApiKey(apiKey) {
     }
   }
   return match;
+}
+
+// True when the chat sends the visitor's messages to Google AI Studio.
+export function usesGoogleKey(engine) {
+  const google = API_KEY_PROVIDERS.find((provider) => provider.name === "Google AI Studio");
+  return Boolean(engine?.byokKey) && String(engine?.top?.llm?.baseUrl || "").replace(/\/$/, "") === google.router;
 }
 
 // The providers shown as buttons in the settings panel.
@@ -340,6 +350,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const net = engine.top?.network;
   const title = manifest?.networks?.[0]?.description || net?.name || "Agent network";
   const needsByok = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
+  // A Google AI Studio key has a free tier, so its button does not say "paid".
+  const sendLabel = usesGoogleKey(engine) ? "Send" : "Send (paid)";
   // The Connect buttons need an https page (or this computer's own address) in its own tab.
   const canConnect = OpenRouterConnect.isAvailable();
   const canConnectOtari = OtariConnect.isAvailable();
@@ -436,7 +448,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
         <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here, then press Send."></textarea>
-        <button id="ns-send" class="ns-send">Send (paid)</button>
+        <button id="ns-send" class="ns-send">${sendLabel}</button>
         <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
       </div>
     </div>`;
@@ -624,7 +636,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
     sendBtn.classList.toggle("ns-send-steering", active);
-    sendBtn.textContent = active ? "Update" : "Send (paid)";
+    sendBtn.textContent = active ? "Update" : sendLabel;
     sendBtn.title = active ? "Add guidance to the running turn" : "Send a new request";
     input.placeholder = active ? "Add guidance while the agents work…" : idlePlaceholder;
     newChatBtn.disabled = active;
@@ -1525,6 +1537,12 @@ function plainError(message) {
   const text = String(message || "");
   if (/LLM HTTP 402/.test(text)) {
     return "Your OpenRouter account has no credit for this. Add credit at openrouter.ai/settings/credits, then send your worry again.";
+  }
+  if (/LLM HTTP 503/.test(text)) {
+    return "The AI service is busy right now. Wait a few minutes and send your worry again.";
+  }
+  if (/LLM HTTP 400/.test(text) && /valid API key|Invalid Auth key/i.test(text)) {
+    return "The AI service did not accept this key. Copy the whole key again, paste it into API key in ⚙ AI model settings, and press Save and start.";
   }
   if (/LLM HTTP 429/.test(text)) {
     const free = /:free\b/.test(text);
