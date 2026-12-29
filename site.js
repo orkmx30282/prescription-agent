@@ -48,13 +48,27 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Not connected yet. Follow the steps above."
+        ? "Not connected yet. Do Step 1 first."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
       }
       AssistantMount.clearMapOnNewChat();
       AssistantMount.connectFromTheSteps();
+      const { providerForApiKey } = await import("./runtime/ui.js");
+      if (needsKey) {
+        // The steps above say how to connect, so the long settings panel starts closed.
+        document.querySelector(".ns-settings")?.removeAttribute("open");
+        // Step 1 comes first: the worry box opens once a service is connected (the page then reloads).
+        document.getElementById("ns-input").disabled = true;
+        document.getElementById("ns-send").disabled = true;
+      } else {
+        const step = document.getElementById("connect-step");
+        step.removeAttribute("open");
+        document.querySelector(".no-ai").hidden = true;
+        step.querySelector("summary").textContent = "Step 1. Connected. Open to change the AI service";
+      }
+      AssistantMount.startWithGoogle(providerForApiKey);
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -62,6 +76,33 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * The key box in the page's own steps fills in the settings panel for Google AI Studio and starts.
+   * A key of another service is not sent anywhere.
+   *
+   * :param providerForApiKey: Finds the provider a key belongs to, or null.
+   */
+  static startWithGoogle(providerForApiKey) {
+    const form = document.getElementById("google-form");
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const box = document.getElementById("google-key");
+      const key = box.value.trim();
+      if (providerForApiKey(key)?.name !== "Google AI Studio") {
+        document.getElementById("google-status").textContent = "This does not look like a Google AI Studio key. Use the copy button beside the key there, then paste it again.";
+        return;
+      }
+      const field = document.getElementById("ns-key");
+      field.value = "";
+      field.dispatchEvent(new Event("input"));
+      field.value = key;
+      field.dispatchEvent(new Event("input"));
+      box.value = "";
+      document.getElementById("google-status").textContent = "Starting…";
+      document.getElementById("ns-apply").click();
+    });
   }
 
   /**
@@ -77,7 +118,7 @@ export class AssistantMount {
   }
 
   /**
-   * Make the runtime's "New chat" button also clear the prescription map, so a new worry
+   * Make the runtime's "New worry" button also clear the prescription map, so a new worry
    * starts on an empty page.
    */
   static clearMapOnNewChat() {
@@ -91,7 +132,7 @@ export class AssistantMount {
   }
 
   /**
-   * Replace the runtime's general first chat message with GREETING. "New chat" keeps the
+   * Replace the runtime's general first chat message with GREETING. "New worry" keeps the
    * first message, so the greeting stays for the whole visit.
    */
   static greet() {

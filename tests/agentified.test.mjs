@@ -1180,14 +1180,16 @@ test("a draft is asked about once when Gate A could be kept from happening or a 
   assert.equal(PrescriptionRules.oneOutcome("The organization is held liable for injuries or sustains critical equipment loss"), "The organization is held liable for injuries");
 });
 
-test("a visitor meets the free way before the paid one, from the top of the page", async () => {
+test("from the top of the page, a visitor meets the free ways before the paid service", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const at = (text) => { assert.ok(html.includes(text), `Missing on the page: ${text}`); return html.indexOf(text); };
-  const paid = at('id="assistant"');
-  assert.ok(at('id="find-form"') < paid, "The free box to write a worry must come before the paid section.");
-  assert.ok(at("Get my prescription (free)") < paid);
-  assert.ok(at('id="map-heading"') < paid);
-  assert.ok(at('id="category-select"') > 0);
+  // The author put the AI agents first (2026-12-29), so the way without AI is offered at their top.
+  const paid = at('id="way-paid"');
+  assert.ok(at('id="assistant-heading"') < at('class="no-ai"'));
+  assert.ok(at('<a href="#find-heading">Get a ready prescription without AI</a>') < paid);
+  assert.ok(at('id="way-free"') < paid);
+  assert.ok(at('id="find-form"') < at('id="category-select"'));
+  at("Get my prescription</button>");
 });
 
 test("the full list shows every worry once, in a named group", async () => {
@@ -1219,13 +1221,21 @@ test("the page finds the closest worries in the visitor's own words, with no req
   } finally {
     globalThis.fetch = before;
   }
-  // Clear empties the box and the list, and keeps the prescription.
+  // "New worry" empties the box, the list and the prescription, as it does in the assistant's chat.
   page.findWorry("my dog ran away");
+  assert.equal(page.drawFromKb("lost_pet", "individual").ok, true);
   page.findText.value = "my dog ran away";
   document.getElementById("find-clear").dispatch("click");
   assert.equal(page.findText.value, "");
   assert.equal(page.findList.children.length, 0);
   assert.equal(page.findStatus.textContent, "");
+  assert.equal(page.prescription, null);
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const ui = await readFile(new URL("../runtime/ui.js", import.meta.url), "utf8");
+  assert.match(html, /id="find-clear"[^>]*>New worry</);
+  assert.match(ui, /id="ns-newchat"[^>]*>New worry</);
+  assert.match(html, /<label for="find-text">Your worry</);
+  assert.match(ui, /<label class="ns-input-label" for="ns-input">Your worry</);
   // The other suggestions are offered beside the prescription.
   const { ids } = page.findWorry("my house could flood");
   assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);

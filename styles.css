@@ -46,10 +46,23 @@ button { background: #fff; cursor: pointer; }
 #map-worst-heading { color: var(--red); }
 footer { color: var(--muted); font-size: .85rem; padding: 32px 20px; }
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
-.assistant { margin-top: 48px; }
-.paid-bar { display: flex; gap: 12px; align-items: center; margin: 16px 0 12px; padding: 10px 14px; background: #fef3c7; border: 2px solid #b45309; border-radius: 8px; color: #451a03; }
-.paid-bar strong { background: #b45309; color: #fff; padding: 4px 12px; border-radius: 6px; letter-spacing: .06em; }
-.assistant #ns-send:not(.ns-send-steering) { background: #b45309; border-color: #b45309; }
+.assistant { margin-top: 24px; }
+.no-ai { background: #f6f8fa; border-left: 4px solid var(--blue); padding: 10px 14px; margin: 14px 0; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.way { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.way h4 { margin: 0 0 6px; font-size: 1.05rem; }
+.way ol { margin: 0; padding-left: 20px; }
+.way li { margin: 8px 0; }
+.way .start-note { font-size: 14px; color: #374151; margin: 8px 0 0; }
+.tag { color: #fff; font-size: 13px; padding: 3px 9px; border-radius: 5px; letter-spacing: .04em; margin-right: 6px; }
+.tag-free { background: #166534; }
+.tag-paid { background: #b45309; }
+#google-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+#google-key { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; min-width: 0; flex: 1 1 140px; }
+#google-form button { background: #166534; color: #fff; border-color: #166534; font-weight: 600; }
+#google-status { margin: 4px 0 0; color: #991b1b; }
+#google-status:empty { display: none; }
+.more-keys { margin-top: 12px; }
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
@@ -178,3 +191,26 @@ select { max-width: 100%; }
 #map-choice-status { margin: 6px 0 0; color: var(--blue); font-weight: 600; }
 #map-choice-status:empty { display: none; }
 [hidden] { display: none !important; }
+/* The assistant's worry box looks like the one that works without AI: label, box, then buttons. */
+#agent-app .ns-input-label { flex: 1 1 100%; margin: 0; font-weight: 700; font-size: 16px; }
+#agent-app .ns-inputbar .ns-input { flex: 1 1 100%; box-sizing: border-box; padding: 10px; font-size: 16px; min-height: 3.6em; }
+#agent-app .ns-inputbar button { font-size: 16px; }
+/* The three ways to a prescription, as tabs over one card. */
+.ways-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.ways-tabs[hidden], .way-panel[hidden] { display: none; }
+.ways-tabs button { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border: 2px solid var(--line); border-radius: 8px; color: var(--ink); }
+.ways-tabs button span { font-size: 14px; color: var(--muted); }
+.ways-tabs button[aria-selected="true"] { border-color: var(--blue); background: #eff6ff; }
+.ways-tabs button[aria-selected="true"] strong { color: var(--blue); }
+@media (max-width: 640px) { .ways-tabs { grid-template-columns: 1fr; } }
+.way-panel { margin: 0; }
+.way-panel h2 { margin-top: 0; }
+.method { max-width: 760px; margin: 8px 0; }
+.method summary, .connect-step > summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+.connect-step { margin: 16px 0; }
+.connect-step > summary, .step { font-size: 1.1rem; }
+.connect-step .ways { margin-top: 12px; }
+/* Before Step 1 the worry box is closed. */
+#agent-app .ns-input:disabled { background: #f3f4f6; }
+#agent-app #ns-send:disabled { background: #6b7280; opacity: .6; cursor: not-allowed; }
+.no-ai[hidden] { display: none; }

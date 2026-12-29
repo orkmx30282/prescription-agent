@@ -62,8 +62,10 @@ export const API_KEY_PROVIDERS = [
     name: "Google AI Studio",
     keyUrl: "https://aistudio.google.com/apikey",
     router: "https://generativelanguage.googleapis.com/v1beta/openai",
-    model: "models/gemini-3.8-flash",
-    keyPrefixes: ["AIza"],
+    // Changed for this site: 3.8 Flash was too busy on the free tier each time we tried it (HTTP 503);
+    // Flash-Lite answered at once. New keys start with "AQ.".
+    model: "models/gemini-3.5-flash-lite",
+    keyPrefixes: ["AIza", "AQ."],
     accessNote: "Free tier",
   },
   {
@@ -73,6 +75,8 @@ export const API_KEY_PROVIDERS = [
     model: "openai/gpt-oss-120b",
     keyPrefixes: ["gsk_"],
     accessNote: "Free tier",
+    // Changed for this site: the free plan's 8,000 tokens a minute cannot hold the list of worries.
+    button: false,
   },
   // The Connect with OpenRouter button (openrouter-connect.js) gets a key without pasting.
   // This entry is for a pasted OpenRouter key, and it lets the panel recognize either one.
@@ -424,20 +428,21 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         ? `<div class="ns-llmbadge mock" title="The default router is a deterministic mock — it ignores the model name. Add a real key + router in ⚙ settings.">⚠ MOCK LLM — no real model</div>`
         : needsByok
           ? `<div class="ns-llmbadge error" title="${escapeHtml(setupMessage)}">API key required</div>`
-        : `<div class="ns-llmbadge pending" title="Configured router: ${escapeHtml(engine.top?.llm?.baseUrl || "")}. It will be verified by the first response.">LLM configured — awaiting verification</div>`}
+        : `<div class="ns-llmbadge pending" title="Configured router: ${escapeHtml(engine.top?.llm?.baseUrl || "")}. It will be verified by the first response.">Ready</div>`}
       <div class="ns-breadcrumb" id="ns-breadcrumb">${escapeHtml(location.host)}</div>
       <button class="ns-devtoggle" id="ns-devtoggle" title="Show the technical execution trace">⚙ Developer</button>
     </div>`;
   const chatHtml = `
     <div class="ns-chat">
       <div class="ns-msgs" id="ns-msgs">
-        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, follow the steps under \"How it works\" above. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
+        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, connect an AI service in Step 1. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here, then press Send."></textarea>
-        <button id="ns-send" class="ns-send">Send (paid)</button>
-        <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
+        <label class="ns-input-label" for="ns-input">Your worry</label>
+        <textarea id="ns-input" class="ns-input" rows="2" placeholder="For example: scam call from my bank"></textarea>
+        <button id="ns-send" class="ns-send">Get my prescription</button>
+        <button id="ns-newchat" title="Clear this chat and the prescription" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New worry</button>
       </div>
     </div>`;
   const agentsHtml = `
@@ -619,12 +624,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   let activeTurnStream = null;
   engine.onActionConfirm = items => reviewActions(items);
   let actionSubmissionBusy = false;
-  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here, then press Send.";
+  const idlePlaceholder = input.getAttribute("placeholder") || "For example: scam call from my bank";
   function setTurnInputState(active) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
     sendBtn.classList.toggle("ns-send-steering", active);
-    sendBtn.textContent = active ? "Update" : "Send (paid)";
+    sendBtn.textContent = active ? "Update" : "Get my prescription";
     sendBtn.title = active ? "Add guidance to the running turn" : "Send a new request";
     input.placeholder = active ? "Add guidance while the agents work…" : idlePlaceholder;
     newChatBtn.disabled = active;
@@ -703,6 +708,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   newChatBtn.addEventListener("click", () => {
     engine.resetHistory();
     currentBot = null;
+    input.value = "";
     [...msgs.children].forEach((el) => { if (el !== msgs.firstElementChild && el.dataset.welcome !== "true") el.remove(); });
     const welcome = msgs.querySelector('[data-welcome="true"]');
     if (welcome) lockWidget(welcome, false);
@@ -789,7 +795,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const networkNameOf = (u) => u.pathname.split("/").filter(Boolean).pop() || u.host;
   {
     const b = splitBrand(manifest?.brand || net?.name);
-    nodeMeta.set(localHost, { label: b.label || net?.name, role: "your concierge", icon: b.icon, kind: "local" });
+    // This site has two agents, so the panel says what they do instead of repeating the site name.
+    nodeMeta.set(localHost, { label: "Our two AI agents", role: "one makes it, one checks drafts", icon: b.icon, kind: "local" });
   }
   const frontSpec = net?.getAgentSpec(net.findFrontMan());
   for (const ref of frontSpec?.tools || []) {
@@ -1525,6 +1532,12 @@ function plainError(message) {
   const text = String(message || "");
   if (/LLM HTTP 402/.test(text)) {
     return "Your OpenRouter account has no credit for this. Add credit at openrouter.ai/settings/credits, then send your worry again.";
+  }
+  if (/LLM HTTP 503/.test(text)) {
+    return "The AI service is busy right now. Wait a few minutes and send your worry again.";
+  }
+  if (/LLM HTTP 400/.test(text) && /valid API key|Invalid Auth key/i.test(text)) {
+    return "The AI service did not accept this key. Copy the whole key again, paste it into API key in ⚙ AI model settings, and press Save and start.";
   }
   if (/LLM HTTP 429/.test(text)) {
     const free = /:free\b/.test(text);
