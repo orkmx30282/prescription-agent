@@ -130,6 +130,14 @@
         <button id="copy-map-text" type="button" hidden>Copy as text</button>
         <button id="clear-map" type="button" hidden>Clear the prescription</button>
         <p id="copy-status" role="status" aria-live="polite"></p>
+        <details id="suggest-worry" class="suggest" hidden>
+            <summary>Suggest this worry for our knowledge base</summary>
+            <p>We do not receive this draft. If you share it, the author can check it, correct it and add it, so the next person with this worry gets a checked prescription.</p>
+            <label for="suggest-text">What you will share. Take out names and anything private.</label>
+            <textarea id="suggest-text" rows="10"></textarea>
+            <button id="suggest-send" type="button">Continue on GitHub</button>
+            <p class="start-note">You need a GitHub account. The button sends this text to GitHub, where you can still change it. It becomes public when you submit it there.</p>
+        </details>
     </section>
 
 </main>

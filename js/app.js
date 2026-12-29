@@ -3,6 +3,7 @@
 import { PrescriptionRules } from "./rules.js";
 import { WorrySearch } from "./worry-search.js";
 import { PrescriptionText } from "./prescription-text.js";
+import { SuggestWorry } from "./suggest-worry.js";
 
 /**
  * The page: a knowledge-base browser and the prescription map panel.
@@ -782,7 +783,9 @@ export class App extends PrescriptionText {
     if (this.copyStatus) {
       this.copyStatus.textContent = "";
     }
-    this.mapBanner.hidden = !(map && map.category === PrescriptionRules.UNREGISTERED);
+    const draft = Boolean(map && map.category === PrescriptionRules.UNREGISTERED);
+    this.mapBanner.hidden = !draft;
+    SuggestWorry.show(draft ? App.asText(map) : "");
     this.mapWorstHeading.hidden = !map;
     this.renderChoice();
     if (!map) {
@@ -880,3 +883,4 @@ export class App extends PrescriptionText {
 
 App.page = new App();
 App.page.bind();
+SuggestWorry.bind();
