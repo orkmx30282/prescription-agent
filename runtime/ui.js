@@ -351,7 +351,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const title = manifest?.networks?.[0]?.description || net?.name || "Agent network";
   const needsByok = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
   // A Google AI Studio key has a free tier, so its button does not say "paid".
-  const sendLabel = usesGoogleKey(engine) ? "Send" : "Send (paid)";
+  const sendLabel = needsByok || usesGoogleKey(engine) ? "Send" : "Send (paid)";
   // The Connect buttons need an https page (or this computer's own address) in its own tab.
   const canConnect = OpenRouterConnect.isAvailable();
   const canConnectOtari = OtariConnect.isAvailable();
@@ -443,7 +443,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const chatHtml = `
     <div class="ns-chat">
       <div class="ns-msgs" id="ns-msgs">
-        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, follow the steps under \"How it works\" above. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
+        <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? "To start, connect one of the two services above. Then write your worry here." : "Ask me anything to see the web of agents in action.")}</div>
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">

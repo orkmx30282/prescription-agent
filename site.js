@@ -48,14 +48,21 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Not connected yet. Follow the steps above."
+        ? "Not connected yet. Choose one of the two services above."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
       }
       AssistantMount.clearMapOnNewChat();
       AssistantMount.connectFromTheSteps();
-      AssistantMount.showCost((await import("./runtime/ui.js")).usesGoogleKey(booted.engine));
+      const { usesGoogleKey, providerForApiKey } = await import("./runtime/ui.js");
+      if (needsKey) {
+        // The steps above say how to connect, so the long settings panel starts closed.
+        document.querySelector(".ns-settings")?.removeAttribute("open");
+      } else {
+        AssistantMount.showCost(usesGoogleKey(booted.engine));
+      }
+      AssistantMount.startWithGoogle(providerForApiKey);
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -66,8 +73,34 @@ export class AssistantMount {
   }
 
   /**
-   * Say what a message costs with the key in use. The page says "PAID" until a Google AI Studio key,
-   * which has a free tier, is in use.
+   * The key box in the page's own steps fills in the settings panel for Google AI Studio and starts.
+   * A key of another service is not sent anywhere.
+   *
+   * :param providerForApiKey: Finds the provider a key belongs to, or null.
+   */
+  static startWithGoogle(providerForApiKey) {
+    const form = document.getElementById("google-form");
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const box = document.getElementById("google-key");
+      const key = box.value.trim();
+      if (providerForApiKey(key)?.name !== "Google AI Studio") {
+        document.getElementById("google-status").textContent = "This does not look like a Google AI Studio key. Use the copy button beside the key there, then paste it again.";
+        return;
+      }
+      const field = document.getElementById("ns-key");
+      field.value = "";
+      field.dispatchEvent(new Event("input"));
+      field.value = key;
+      field.dispatchEvent(new Event("input"));
+      box.value = "";
+      document.getElementById("google-status").textContent = "Starting…";
+      document.getElementById("ns-apply").click();
+    });
+  }
+
+  /**
+   * Say what a message costs with the key in use. A Google AI Studio key has a free tier.
    *
    * :param google: Whether the chat uses a Google AI Studio key.
    */

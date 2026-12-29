@@ -18,9 +18,52 @@
     <p class="lead">A threat is not a single event. Like falling dominoes, one threat sets off the next, all the way to the worst case. The first few are beyond our control: an earthquake strikes, the ground shakes hard. We trace the causes back to these and stop there, because we cannot prevent them. We call this the <strong>STOP Rule</strong>: accept that they will happen, and do not blame yourself for them. From the point where our own home shakes, the dominoes are ours to keep standing. A shield keeps one of them from falling, so the ones behind it stay standing too. The same structure covers scams, earthquakes and a lost pet.</p>
 </header>
 <main>
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Tell our AI agents what worries you</h2>
+        <p class="find-lead"><strong>Write any worry, in any language.</strong> One AI agent works out which threat you face and how it starts, and has this page draw your prescription. If your worry is new to us, that agent writes a draft and a second agent checks it against our rules.</p>
+        <p class="no-ai"><strong>In a hurry, or no AI account?</strong> <a href="#find-heading">Get a ready prescription without AI</a>: free, at once, with no sign-up.</p>
+        <h3>Connect an AI service once, then write your worry</h3>
+        <div class="ways">
+          <section class="way" aria-labelledby="way-free">
+            <h4 id="way-free"><span class="tag tag-free">FREE TIER</span> Google AI Studio</h4>
+            <ol>
+              <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create a key at Google AI Studio</a>. Do not turn on billing there.</li>
+              <li>Copy the key, paste it here and press Start.
+                <form id="google-form"><label for="google-key">Google key</label> <input id="google-key" type="password" autocomplete="off" placeholder="Paste your key"> <button type="submit">Start</button></form>
+                <p id="google-status" role="status"></p></li>
+            </ol>
+            <p class="start-note">It can be too busy to answer. Under Google's terms, people read some of what is sent on the free tier and Google uses it to improve its products, so write nothing personal. For people aged 18 or older, outside the European Economic Area, Switzerland and the UK.</p>
+          </section>
+          <section class="way" aria-labelledby="way-paid">
+            <h4 id="way-paid"><span class="tag tag-paid">PAID</span> OpenRouter</h4>
+            <ol>
+              <li><a href="https://openrouter.ai/" target="_blank" rel="noopener">Sign up at OpenRouter</a> and <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">add credit</a>. The smallest amount is $5 (about $5.80 with its fee). Leave auto top-up off.</li>
+              <li>Press this button, then approve. You can set a limit there, such as $1. <button id="start-connect" type="button">Connect with OpenRouter</button></li>
+            </ol>
+            <p class="start-note">Usually 1 or 2 US cents per prescription. You pay OpenRouter, not us. What you write is sent to OpenRouter and the AI model, so leave out names and account numbers.</p>
+          </section>
+        </div>
+        <details class="start-guide more-keys">
+          <summary>More about paying, and using a key you already have</summary>
+            <p class="start-note">OpenRouter takes credit cards, Alipay and USDC, and adds a 5.5% fee (at least $0.80). Unused credit can be refunded within 24 hours of buying it (the fee is not refunded), and may expire a year after purchase. See the <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">OpenRouter FAQ</a>.</p>
+            <p class="start-note">Already have an OpenRouter, Anthropic or OpenAI key? Open <strong>⚙ AI model settings</strong> below, paste it into <strong>API key</strong> and press <strong>Save and start</strong>. The page recognizes most keys and fills in a model for you. If you choose another model, avoid small ones, whose names end in 8b or 9b or contain mini, nano or lite. They may not finish a prescription.</p>
+        </details>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still get a ready prescription below.</p>
+        <p id="cost-paid" class="paid-bar" hidden><strong>PAID</strong> <span>Each message you send here costs money, usually 1 or 2 US cents, from your own AI service account.</span></p>
+        <p id="cost-google" class="paid-bar free-bar" hidden><strong>GOOGLE KEY</strong> <span>You are using your own Google AI Studio key. It costs nothing on Google's free tier, but Google charges you if you turned on billing there.</span></p>
+        <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+        </div>
+    </section>
+
     <section class="panel" aria-labelledby="find-heading">
-        <h2 id="find-heading">What are you worried about?</h2>
-        <p class="find-lead"><strong>If we have a prescription ready for your worry, you get it right away, for free.</strong> If we do not, AI can make one for you. That is a paid option: you pay the AI service, not us, usually 1 or 2 US cents per prescription. If you would like that, <a href="#assistant">see how it works</a>.</p>
+        <h2 id="find-heading">Get a ready prescription, without AI</h2>
+        <p class="find-lead"><strong>If we have a prescription ready for your worry, you get it right away, for free.</strong> If we do not, <a href="#assistant-heading">ask our AI agents</a> above.</p>
         <ol class="find-steps">
             <li>Write your worry in English. A few words are enough, such as "scam call" or "my house could flood".</li>
             <li>Press <strong>Get my prescription (free)</strong>.</li>
@@ -38,7 +81,7 @@
         <p class="find-help"><strong>In danger, or thinking about hurting yourself?</strong> This page cannot help, but people can. Emergency: 911 (US), 999 (UK), 000 (Australia). To talk to someone at any hour: call or text 988 (US), call Samaritans on 116 123 (UK and Ireland) or Lifeline on 13 11 14 (Australia). For your own illness or symptoms, ask a doctor or pharmacist.</p>
         <p id="find-status" role="status" aria-live="polite"></p>
         <ul id="find-list"></ul>
-        <p id="find-more" hidden>Is your worry a different one? AI can make a prescription for it (paid). <a href="#assistant">See how it works</a>.</p>
+        <p id="find-more" hidden>Is your worry a different one? <a href="#assistant-heading">Ask our AI agents</a> to make a prescription for it.</p>
     </section>
 
     <section class="panel" aria-labelledby="map-heading">
@@ -65,38 +108,6 @@
         <button id="copy-map-text" type="button" hidden>Copy as text</button>
         <button id="clear-map" type="button" hidden>Clear the prescription</button>
         <p id="copy-status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Have AI make your prescription (paid)</h2>
-        <p>For a worry we have no prescription ready for. Tell the AI what worries you, in any language. One AI agent makes the prescription and a second one checks it against our rules. It is marked as a draft, because no person has reviewed it yet.</p>
-        <div class="start-guide">
-          <h3>How it works</h3>
-          <ol class="start-steps">
-            <li><strong>Sign up at OpenRouter</strong>, the service that runs the AI, then come back here. <a href="https://openrouter.ai/" target="_blank" rel="noopener">Open OpenRouter</a></li>
-            <li><strong>Add credit there</strong>, then come back here. The smallest amount OpenRouter accepts is $5 (about $5.80 with its fee). That is enough for hundreds of prescriptions. Leave auto top-up off, so you are never charged again automatically. <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credit</a></li>
-            <li><strong>Press this button, then approve the connection.</strong> On the OpenRouter approval screen, you can set a limit, such as $1, that this site can never go over. <button id="start-connect" type="button">Connect with OpenRouter</button></li>
-            <li><strong>Write your worry</strong> in the chat box below and wait 10 to 50 seconds. The page then moves up to your prescription by itself.</li>
-          </ol>
-          <p class="start-note">You pay OpenRouter, not us. What you write in the chat box is sent to OpenRouter and the AI model, so leave out names and account numbers.</p>
-          <details>
-            <summary>More about paying, and using a key you already have</summary>
-            <p class="start-note">OpenRouter takes credit cards, Alipay and USDC, and adds a 5.5% fee (at least $0.80). Unused credit can be refunded within 24 hours of buying it (the fee is not refunded), and may expire a year after purchase. See the <a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener">OpenRouter FAQ</a>.</p>
-            <p class="start-note">Already have an OpenRouter, Anthropic or OpenAI key? Open <strong>⚙ AI model settings</strong> below, paste it into <strong>API key</strong> and press <strong>Save and start</strong>. The page recognizes most keys and fills in a model for you. If you choose another model, avoid small ones, whose names end in 8b or 9b or contain mini, nano or lite. They may not finish a prescription.</p>
-            <p class="start-note"><strong>Trying the AI at no cost:</strong> a Google AI Studio key has a free tier. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create a key</a> without turning on billing, paste it into <strong>API key</strong> as above and press <strong>Save and start</strong>. It can be too busy to answer. Under Google's terms, people read some of what is sent on the free tier and Google uses it to improve its products, so send nothing personal. You must be 18 or older, and the free tier is not for use in the European Economic Area, Switzerland or the UK.</p>
-          </details>
-        </div>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the knowledge base below.</p>
-        <p id="cost-paid" class="paid-bar"><strong>PAID</strong> <span>Each message you send here costs money, usually 1 or 2 US cents, from your own AI service account.</span></p>
-        <p id="cost-google" class="paid-bar free-bar" hidden><strong>GOOGLE KEY</strong> <span>You are using your own Google AI Studio key. It costs nothing on Google's free tier, but Google charges you if you turned on billing there.</span></p>
-        <div id="agent-app">
-            <div data-ns-slot="header"></div>
-            <div class="assistant-panels">
-                <div data-ns-slot="chat"></div>
-                <div data-ns-slot="agents"></div>
-            </div>
-            <div data-ns-slot="settings"></div>
-        </div>
     </section>
 
     <section class="panel" aria-labelledby="kb-heading">
