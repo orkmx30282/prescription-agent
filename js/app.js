@@ -399,13 +399,15 @@ export class App {
   };
 
   /**
-   * Empty the worry box and its list, ready for another worry. The prescription stays.
+   * Start another worry: empty the worry box, its list and the prescription, as "New worry" does in
+   * the assistant's chat.
    */
   clearFind() {
     this.findText.value = "";
     this.findStatus.textContent = "";
     this.findList.replaceChildren();
     this.findMore.hidden = true;
+    this.clearPrescription();
     this.findText.focus?.();
   }
 

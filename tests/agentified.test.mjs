@@ -1221,13 +1221,19 @@ test("the page finds the closest worries in the visitor's own words, with no req
   } finally {
     globalThis.fetch = before;
   }
-  // Clear empties the box and the list, and keeps the prescription.
+  // "New worry" empties the box, the list and the prescription, as it does in the assistant's chat.
   page.findWorry("my dog ran away");
+  assert.equal(page.drawFromKb("lost_pet", "individual").ok, true);
   page.findText.value = "my dog ran away";
   document.getElementById("find-clear").dispatch("click");
   assert.equal(page.findText.value, "");
   assert.equal(page.findList.children.length, 0);
   assert.equal(page.findStatus.textContent, "");
+  assert.equal(page.prescription, null);
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const ui = await readFile(new URL("../runtime/ui.js", import.meta.url), "utf8");
+  assert.match(html, /id="find-clear"[^>]*>New worry</);
+  assert.match(ui, /id="ns-newchat"[^>]*>New worry</);
   // The other suggestions are offered beside the prescription.
   const { ids } = page.findWorry("my house could flood");
   assert.equal(page.drawFromKb(ids[0], "individual", ids.slice(1)).ok, true);

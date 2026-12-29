@@ -351,7 +351,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const title = manifest?.networks?.[0]?.description || net?.name || "Agent network";
   const needsByok = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
   // A Google AI Studio key has a free tier, so its button does not say "paid".
-  const sendLabel = needsByok || usesGoogleKey(engine) ? "Send" : "Send (paid)";
+  const sendLabel = needsByok || usesGoogleKey(engine) ? "Get my prescription" : "Get my prescription (paid)";
   // The Connect buttons need an https page (or this computer's own address) in its own tab.
   const canConnect = OpenRouterConnect.isAvailable();
   const canConnectOtari = OtariConnect.isAvailable();
@@ -447,9 +447,9 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here, then press Send."></textarea>
+        <textarea id="ns-input" class="ns-input" rows="2" placeholder="Write your worry here"></textarea>
         <button id="ns-send" class="ns-send">${sendLabel}</button>
-        <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
+        <button id="ns-newchat" title="Clear this chat and the prescription" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New worry</button>
       </div>
     </div>`;
   const agentsHtml = `
@@ -631,7 +631,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   let activeTurnStream = null;
   engine.onActionConfirm = items => reviewActions(items);
   let actionSubmissionBusy = false;
-  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here, then press Send.";
+  const idlePlaceholder = input.getAttribute("placeholder") || "Write your worry here";
   function setTurnInputState(active) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);

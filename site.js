@@ -123,7 +123,7 @@ export class AssistantMount {
   }
 
   /**
-   * Make the runtime's "New chat" button also clear the prescription map, so a new worry
+   * Make the runtime's "New worry" button also clear the prescription map, so a new worry
    * starts on an empty page.
    */
   static clearMapOnNewChat() {
@@ -137,7 +137,7 @@ export class AssistantMount {
   }
 
   /**
-   * Replace the runtime's general first chat message with GREETING. "New chat" keeps the
+   * Replace the runtime's general first chat message with GREETING. "New worry" keeps the
    * first message, so the greeting stays for the whole visit.
    */
   static greet() {
