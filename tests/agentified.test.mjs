@@ -899,7 +899,8 @@ test("the visitor can change the starting points and the worry on the page, with
   assert.deepEqual(ids(), ["Gate A1"]);
   assert.match(document.getElementById("map-choice-status").textContent, /At least one/);
   // Another worry: its common starting points are drawn, and the visitor is asked to narrow them.
-  document.getElementById("map-choice-other-list").children[0].dispatch("click");
+  const offered = () => document.getElementById("map-choice-other-list").children;
+  offered().find((button) => /^Car.*individual or family/.test(button.textContent)).dispatch("click");
   assert.equal(App.page.prescription.category, "vehicle_fire");
   assert.deepEqual(ids(), ["Gate A1", "Gate A2"]);
   assert.match(document.getElementById("map-choice-hint").textContent, /Keep only the ones/);
@@ -1242,13 +1243,25 @@ test("the page finds the closest worries in the visitor's own words, with no req
   assert.ok(page.choice.other_worries.length > 0);
   // One press draws the next closest worry, and the first one stays on offer.
   const [next] = page.choice.other_worries;
-  page.seeAs(next);
+  page.seeAs(next, App.audienceFor(next, "individual"));
   assert.equal(page.choice.category, next);
   assert.equal(page.choice.other_worries[0], ids[0]);
+  // From the author's test: the list keeps the same worries in the same order after every switch, both
+  // audiences included, and marks the one that is drawn.
+  page.findWorry("A scam call pretending to be my bank");
+  const buttons = () => document.getElementById("map-choice-other-list").children;
+  const names = buttons().map((button) => button.textContent);
+  assert.ok(names.includes("Phone scam") && names.some((name) => /^Callback scam.*for an organization$/.test(name)));
+  for (let index = names.length - 1; index >= 0; index -= 1) {
+    buttons()[index].dispatch("click");
+    assert.deepEqual(buttons().map((button) => button.textContent), names);
+    assert.deepEqual(buttons().filter((button) => button.getAttribute("aria-pressed") === "true").map((button) => button.textContent), [names[index]]);
+    assert.equal(document.getElementById("map-choice-name").textContent, `${names[index]}.`);
+  }
   // A visitor who writes for an organization gets its prescription, and can switch to the other one.
   page.findWorry("We run a warehouse and hackers could lock our files with ransomware");
   assert.deepEqual([page.choice.category, page.choice.audience], ["ransomware", "organization"]);
-  document.getElementById("map-choice-other-list").children.at(-1).dispatch("click");
+  buttons().find((button) => /^Ransomware.*individual/.test(button.textContent)).dispatch("click");
   assert.equal(page.choice.audience, "individual");
   page.clearPrescription();
 });

@@ -382,6 +382,8 @@ export class App extends PrescriptionText {
     const others = (choice.other_worries || []).filter((id, index, list) => id !== choice.category && list.indexOf(id) === index
       && (checkFit ? PrescriptionRules.assemble({ ...choice, category: id, starting_points: [] }).ok : App.audiences(id).length)).slice(0, checkFit ? 2 : 4);
     this.choice = { category: choice.category, audience: choice.audience, subject: built.map.subject, protect: built.map.protect, ...(feared ? { feared_harm: feared } : {}), starting_points: built.starting_points, other_worries: others };
+    // The worries on offer stay the same, in the same order, however often the visitor switches.
+    this.offered = [choice.category, ...others];
     this.draw(built.map);
     const names = (list) => (list || []).map((shield) => shield.name);
     const now = PrescriptionRules.ifHappeningNow(choice.category, choice.audience, built.starting_points);
@@ -536,13 +538,13 @@ export class App extends PrescriptionText {
     const points = choice ? PrescriptionRules.startingPoints(choice.category, choice.audience) : [];
     const several = points.length > 1;
     this.choicePanel.hidden = !several;
-    const other = choice && App.audiences(choice.category).find((audience) => audience !== choice.audience);
     if (this.choiceStatus) {
       this.choiceStatus.textContent = "";
     }
     this.choicePoints.hidden = !several;
-    this.choiceOthers.hidden = !(choice?.other_worries.length || other);
-    const shown = choice ? `${choice.category}|${choice.audience}|${choice.other_worries}` : "";
+    const offers = choice ? this.offered.flatMap((id) => App.audiences(id).map((audience) => ({ id, audience, name: App.offerName(id, audience) }))) : [];
+    this.choiceOthers.hidden = offers.length < 2;
+    const shown = choice ? `${choice.category}|${choice.audience}|${this.offered}` : "";
     // The same boxes stay in place, so the keyboard focus is not lost when the map is redrawn.
     if (shown !== this.choiceShown) {
       this.choiceShown = shown;
@@ -559,23 +561,16 @@ export class App extends PrescriptionText {
         return label;
       });
       this.choiceList.replaceChildren(...rows);
-      const others = (choice?.other_worries || []).map((id) => {
+      this.choiceOtherList.replaceChildren(...offers.map(({ id, audience, name }) => {
         const button = document.createElement("button");
         button.setAttribute("type", "button");
-        button.textContent = App.label(id);
-        button.addEventListener("click", () => this.seeAs(id));
+        button.setAttribute("aria-pressed", String(id === choice.category && audience === choice.audience));
+        button.textContent = name;
+        button.addEventListener("click", () => this.seeAs(id, audience));
         return button;
-      });
-      if (other) {
-        const button = document.createElement("button");
-        button.setAttribute("type", "button");
-        button.textContent = `${App.label(choice.category)}, for ${other === "organization" ? "an organization" : "an individual or family"}`;
-        button.addEventListener("click", () => this.drawFromKb(this.choice.category, other, this.choice.other_worries));
-        others.push(button);
-      }
-      this.choiceOtherList.replaceChildren(...others);
+      }));
       this.choiceOthers.open = false;
-      this.choiceName.textContent = choice ? `${App.label(choice.category)}${other ? `, for ${choice.audience === "organization" ? "an organization" : "an individual or family"}` : ""}.` : "";
+      this.choiceName.textContent = choice ? `${App.offerName(choice.category, choice.audience)}.` : "";
     }
     for (const [id, box] of this.choiceBoxes) {
       box.checked = Boolean(choice?.starting_points.includes(id));
@@ -587,19 +582,32 @@ export class App extends PrescriptionText {
   }
 
   /**
-   * Draw another worry the visitor picked at the top of the prescription.
+   * A worry's name in the list of worries on offer, with the audience when it has a prescription for both.
+   */
+  static offerName(id, audience) {
+    return `${App.label(id)}${App.audiences(id).length > 1 ? `, for ${audience === "organization" ? "an organization" : "an individual or family"}` : ""}`;
+  }
+
+  /**
+   * Draw another worry the visitor picked at the top of the prescription. The list stays open and
+   * unchanged, with the new choice marked.
    *
    * :param id: The category ID.
+   * :param audience: "individual" or "organization".
    */
-  seeAs(id) {
-    const { category, audience, other_worries: listed } = this.choice;
-    const others = [category, ...listed.filter((other) => other !== id)];
-    if (App.audienceFor(id, audience) === audience) {
+  seeAs(id, audience) {
+    const { offered } = this;
+    if (id === this.choice.category && audience === this.choice.audience) return;
+    const others = offered.filter((other) => other !== id);
+    if (audience === this.choice.audience) {
       this.changeChoice({ category: id, starting_points: [], other_worries: others });
-      App.showMapHeading();
     } else {
-      this.drawFromKb(id, App.audienceFor(id, audience), others);
+      this.drawFromKb(id, audience, others);
+      this.offered = offered;
+      this.renderChoice();
     }
+    this.choiceOthers.open = true;
+    App.showMapHeading();
   }
 
   /**
