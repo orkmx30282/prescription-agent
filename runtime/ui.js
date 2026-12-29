@@ -123,12 +123,6 @@ export function providerForApiKey(apiKey) {
   return match;
 }
 
-// True when the chat sends the visitor's messages to Google AI Studio.
-export function usesGoogleKey(engine) {
-  const google = API_KEY_PROVIDERS.find((provider) => provider.name === "Google AI Studio");
-  return Boolean(engine?.byokKey) && String(engine?.top?.llm?.baseUrl || "").replace(/\/$/, "") === google.router;
-}
-
 // The providers shown as buttons in the settings panel.
 export function providerButtons() {
   return API_KEY_PROVIDERS.filter((provider) => provider.button !== false);
@@ -350,8 +344,6 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const net = engine.top?.network;
   const title = manifest?.networks?.[0]?.description || net?.name || "Agent network";
   const needsByok = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
-  // A Google AI Studio key has a free tier, so its button does not say "paid".
-  const sendLabel = needsByok || usesGoogleKey(engine) ? "Get my prescription" : "Get my prescription (paid)";
   // The Connect buttons need an https page (or this computer's own address) in its own tab.
   const canConnect = OpenRouterConnect.isAvailable();
   const canConnectOtari = OtariConnect.isAvailable();
@@ -449,7 +441,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       <div class="ns-inputbar" data-turn-active="false">
         <label class="ns-input-label" for="ns-input">Your worry</label>
         <textarea id="ns-input" class="ns-input" rows="2" placeholder="For example: our violins may crack in dry winter air"></textarea>
-        <button id="ns-send" class="ns-send">${sendLabel}</button>
+        <button id="ns-send" class="ns-send">Get my prescription</button>
         <button id="ns-newchat" title="Clear this chat and the prescription" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New worry</button>
       </div>
     </div>`;
@@ -637,7 +629,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     inputBar.dataset.turnActive = String(active);
     inputBar.classList.toggle("ns-steering-active", active);
     sendBtn.classList.toggle("ns-send-steering", active);
-    sendBtn.textContent = active ? "Update" : sendLabel;
+    sendBtn.textContent = active ? "Update" : "Get my prescription";
     sendBtn.title = active ? "Add guidance to the running turn" : "Send a new request";
     input.placeholder = active ? "Add guidance while the agents work…" : idlePlaceholder;
     newChatBtn.disabled = active;

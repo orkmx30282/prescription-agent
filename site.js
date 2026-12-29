@@ -55,12 +55,10 @@ export class AssistantMount {
       }
       AssistantMount.clearMapOnNewChat();
       AssistantMount.connectFromTheSteps();
-      const { usesGoogleKey, providerForApiKey } = await import("./runtime/ui.js");
+      const { providerForApiKey } = await import("./runtime/ui.js");
       if (needsKey) {
         // The steps above say how to connect, so the long settings panel starts closed.
         document.querySelector(".ns-settings")?.removeAttribute("open");
-      } else {
-        AssistantMount.showCost(usesGoogleKey(booted.engine));
       }
       AssistantMount.startWithGoogle(providerForApiKey);
       return booted.engine;
@@ -97,17 +95,6 @@ export class AssistantMount {
       document.getElementById("google-status").textContent = "Starting…";
       document.getElementById("ns-apply").click();
     });
-  }
-
-  /**
-   * Say what a message costs with the key in use. A Google AI Studio key has a free tier.
-   *
-   * :param google: Whether the chat uses a Google AI Studio key.
-   */
-  static showCost(google) {
-    document.getElementById("cost-paid").hidden = google;
-    document.getElementById("cost-google").hidden = !google;
-    document.getElementById("assistant").classList.toggle("free-tier", google);
   }
 
   /**

@@ -1189,7 +1189,7 @@ test("from the top of the page, a visitor meets the free ways before the paid se
   assert.ok(at('<a href="#find-heading">Get a ready prescription without AI</a>') < paid);
   assert.ok(at('id="way-free"') < paid);
   assert.ok(at('id="find-form"') < at('id="category-select"'));
-  at("Get my prescription (free)");
+  at("Get my prescription</button>");
 });
 
 test("the full list shows every worry once, in a named group", async () => {
