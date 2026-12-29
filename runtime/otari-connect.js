@@ -84,7 +84,7 @@ export class OtariConnect {
   /**
    * The model a connected setup uses. The visitor can pick another one in the panel.
    */
-  static MODEL = "alibaba/qwen3.8-flash";
+  static MODEL = "google/gemma-4-31b-it";
 
   /**
    * The spending limit, in US dollars, the consent screen suggests for the key. The
