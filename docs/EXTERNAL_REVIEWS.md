@@ -5,6 +5,7 @@ finding is sorted is in `docs/SUSTAINABILITY.md` ("Outside reviews"). Newest fir
 
 | Date | Reviewer | What was asked | Already covered | Not taken | Proposed | What changed |
 |---|---|---|---|---|---|---|
+| 2026-12-29 | Another AI (not named) | The submitted Devpost entry: text, six images and video description | 0 | 1: its own wording, "all 750+ entries then listed were checked" (it would drop "at least in part") | 1 | On the Devpost page, "750+ entries ... are listed" is now "950+" (964 today), and the December check covers the 750+ entries "then listed" |
 | 2026-12-29 | Another AI (not named) | The new "Not your worry?" line above a prescription | 0 | 1: "Hang up" said twice in the advice for a phone scam (the second one starts the advice for fake support calls, and is needed when only that cause is chosen) | 1 | More space and a thin line below the open list of other worries |
 | 2026-12-29 | Another AI (not named) | Two phone scam prescriptions: every way in, and calls posing as a bank only | 0 | 0 | 4 | phone_scam: the same call shields at A1, A2 and A3 with one name each; "a scammer" for "a fake technician"; the shared advice is said once (#296) |
 | 2026-12-29 | Other AIs (not named), two reviews | The Devpost text, for repeated explanations | 0 | 3: a new Inspiration text (it would weaken the author's own reason); Accomplishments as a short list (it would drop "at least partly" from the count of checked sources); more cuts with no wording given | 3 | Three repeated passages removed from the Devpost page |
