@@ -79,7 +79,8 @@
       "get_axioms",
       "get_map",
       "get_shield_catalogue",
-      "show_prescription"
+      "show_prescription",
+      "get_prescription"
     ]
   }
 }
