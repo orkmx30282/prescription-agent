@@ -798,6 +798,8 @@ async function testWholeTurnWithReviewer() {
   // The fixture lists its shields one gate early, as the knowledge base stores them; the page would file those anew.
   const early = new Set(PrescriptionRules.shieldsNamingNext(map).map((item) => item.shield));
   map.threats.forEach((gate) => { gate.shields = (gate.shields || []).filter((shield) => !early.has(shield)); });
+  // The page keeps a last gate's shields with the gate before it, and draws them at the last gate: leave them out here.
+  map.threats.at(-1).shields = [];
   const model = new ScriptedModel([
     { tool: "website_list_categories", arguments: {} },
     { tool: "website_get_category", arguments: { id: "phone_scam" } },

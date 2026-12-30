@@ -32,6 +32,15 @@ export class MapFixtures {
    */
   static asUnregistered(map) {
     map.category = "unregistered";
+    // The knowledge base keeps a last gate's shields with the gate before it; a draft lists them at their own gate.
+    const last = map.threats.at(-1);
+    for (const gate of map.threats.slice(0, -1)) {
+      const moved = (gate.shields || []).filter((shield) => shield.type === "defense" && shield.summary.includes(`breaks the chain to ${last.id}.`));
+      if (moved.length) {
+        gate.shields = gate.shields.filter((shield) => !moved.includes(shield));
+        last.shields = [...(last.shields || []), ...moved];
+      }
+    }
     for (const list of map.threats.map((item) => item.shields || []).concat(map.worst_cases.map((item) => item.shields || []))) {
       for (const shield of list) {
         shield.new = true;
@@ -62,12 +71,12 @@ export class MapFixtures {
         { id: "Gate A2", description: "A caller poses as a relative in trouble", is_final: false, next_threats: ["Gate B"], shields: at("Gate A2") },
         { id: "Gate B", description: "The person trusts the caller", is_final: false, next_threats: ["Gate C"], shields: at("Gate B:") },
         { id: "Gate C", description: "The person panics because of urgency and secrecy", is_final: false, next_threats: ["Gate D1", "Gate D2"], shields: at("Gate C:") },
-        { id: "Gate D1", description: "The person sends money by transfer", is_final: false, next_threats: ["Gate E"], shields: at("Gate D1") },
+        { id: "Gate D1", description: "The person sends money", is_final: false, next_threats: ["Gate E"], shields: at("Gate D1") },
         { id: "Gate D2", description: "The person hands a card to a courier", is_final: false, next_threats: ["Gate E"], shields: at("Gate D2") },
-        { id: "Gate E", description: "The money is moved on and cannot be recovered", is_final: true, next_threats: [], shields: [] },
+        { id: "Gate E", description: "The savings are lost", is_final: true, next_threats: [], shields: [] },
       ],
       worst_cases: [
-        { description: "The money is moved on and cannot be recovered (via Gate E)",
+        { description: "The savings are lost (via Gate E)",
           shields: kb.worst_case_shields.map(({ via, ...shield }) => shield) },
       ],
     };
