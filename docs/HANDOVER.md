@@ -2,29 +2,58 @@
 
 この文書が引き継ぎの正本です(docs/SUSTAINABILITY.md の手順4)。新しい作業の回は、ここから読み始めます。作業の終わりに、この文書を更新する PR を出します。
 
-最終更新:2026-12-29
+最終更新:2026-12-30
 
-## 0. 今の作業状況(2026-12-29 22:45 の時点)
+## 0. 今の作業状況(2026-12-30 08:30 の時点)
 新しい作業の回は、ここを最初に読む。作業が進んだら、この節を書き直す。
 
-**一言でいうと:応募に必要なことは、すべて終わっている。** Devpost は提出済みで、このまま何もしなくても応募は有効。残りは、溝田さんの意見や利用者の提案が届いた時の対応。
+**一言でいうと:応募は提出済みで有効。今は、新しい分類「孤立」と、電車が止まった時の案内文(PR #321)の実地テストを待っている。** テストは、次のチャットで大宮さんが行う。
 
-### 反映の状態(12/29 22:45。GitHub と公開サイトは読んで確かめた。Devpost は 22:10 に確かめた)
+### 次にすること(この順で)
+1. **実モデルテスト(大宮さん)。** 下の「PR #321 の実地テスト」の手順で行う。
+2. **結果を読む(Claude)。** `C:\work\pa\tools\out` の kb_test_results.md、kb_test_details.txt、kb_test_prescriptions.txt を読む(フォルダへのアクセスの許可を求めるか、添付してもらう)。合否だけでなく、処方箋を1件ずつ読み、盾の位置と「いま起きている場合」を確かめる。
+3. よければ、結果を `data/TEST_RUNS.csv` に1行足し、**大宮さんの承認の後に**マージして公開サイトに反映する。だめなら、直してもう一度テストする。
+4. **1/4 までに通らなければ、締切の前には入れない**(テストを省かない)。
+
+### PR #321 の実地テスト
+- 枝は `cut-off`。自動点検は合格。**まだマージも公開もしていない。**
+- zip は、12/30 に大宮さんに渡した `prescriptions-peace-of-mind-site.zip`(PR #321 の版)。なければ `git archive --format=zip -o prescriptions-peace-of-mind-site.zip origin/cut-off` で作り直す。
+- PowerShell でキーを設定する:`$env:OPENROUTER_API_KEY = Read-Host "OpenRouter key"`
+- 次の1行を実行する(途中で True と出れば新しい版):
+  `$z = Get-ChildItem "$env:USERPROFILE\Downloads\prescriptions-peace-of-mind-site*.zip" | Sort-Object LastWriteTime | Select-Object -Last 1; if ($z.Name -ne "prescriptions-peace-of-mind-site.zip") { Move-Item -Force $z.FullName "$env:USERPROFILE\Downloads\prescriptions-peace-of-mind-site.zip" }; Expand-Archive -Force "$env:USERPROFILE\Downloads\prescriptions-peace-of-mind-site.zip" C:\work\pa; Select-String -Path C:\work\pa\js\kb-data.js -Pattern "cut_off_community" -Quiet; cd C:\work\pa; node tools/run_kb_tests.mjs --only cutoff-home,cutoff-org,cutoff-ja,stranded-train-rain,10-6,stranded-org,snow-car-co,1-3,1-4,us-helene-landslide,10-1`
+- 新しい4件(cutoff-home、cutoff-org、cutoff-ja、stranded-train-rain)と、帰宅困難・洪水・土砂崩れ・停電が「孤立」と取り違えられないかを見る7件。
+- 見る所:「孤立」は A → B → C1 と B → C2 → D の2本。個人の D は「盾なし」が正しい。電車が止まった時(A1)は「いま起きている場合」の案内が出る。
+
+### 反映の状態(12/30 08:30)
 | 場所 | 版 |
 |---|---|
-| GitHub の main | #315 の後は、資料だけの変更(#316〜) |
+| GitHub の main | #315 の後は、資料だけの変更(#316〜#320 と、この資料の PR) |
 | 公開サイト | #315 の版(12/29 夜に反映)。その後の資料だけの変更は、次の反映に入れる。知識ベースは #307 の版から変わっていない |
-| 次の公開に入れるもの | 資料だけ(急がない) |
-| Devpost | 12/30 朝に保存した版。説明文は約47,800文字(上限5万)。「What's next」の3番に3文を足した。「Additional info」は12/29 夜に、Otari の文を直した。画像6枚のうち、2・4・5・6は12/29 夜に差し替えた。応募フォームの動画と画面の写しも新しいものに直した |
+| 次の公開に入れるもの | PR #321(テストに通り、承認を得た時)と、資料 |
+| Devpost | 12/30 朝に保存した版。説明文は48,082文字(上限5万)。「What's next」の3番に、12/30 に5文を足した。「Additional info」は12/29 夜に、Otari の文を直した。画像6枚のうち、2・4・5・6は12/29 夜に差し替えた。応募フォームの動画と画面の写しも新しいものに直した |
 | 応募の動画 | https://youtu.be/wYFK9vW5zpI(1分54秒、英語字幕つき、公開)。表紙は `thumbnail.jpg`(12/29 夜に差し替えた)。前の 5dklYwPLAJg は非公開 |
-| 開いている PR、GitHub の Issues | どちらも0件 |
+| 開いている PR、GitHub の Issues | PR は #321 だけ。Issues は0件(12/29 22時に確認) |
+
+### 12/30 に決めたこと
+- **知識ベースは、必要なら締切の前でも加えてよい**(大宮さん)。それまでの「1/19 まで変えない」を置き換え。テストと承認は、これまでどおり要る。
+- **本作品に入れるものと What's next の線引き**は、「2. 作業の決まり」にある。
+- 発災中にその場で用意できる盾は、ほとんどない。盾は平時に置くもの。発災中の画面は、①今すぐの行動(盾ではないと明記)、②すでにある盾の確認、③次のための盾、の3つに分ける。
+- 開設中の一時滞在施設は、盾にしない。「今すぐの行動」の行き先として示す。
+- 外の情報で、始点・関門・盾を消したり変えたりしない。足すか、目立たせるだけにする。
+- 「孤立」の D(手当てが届かない)に、個人が置ける盾は見つからなかった。正直に「盾なし」と出す。
+
+### 締切の後に進める構想(What's next に書いたもの)
+他の AI のご意見を受けて、12/30 に検討した。大宮さんは、**自分の住む地域に限った情報で処方箋を具体化すること**を、とても気に入っている。
+1. **発災中の画面。** 「すでに倒れた関門」「今ここ」「まだ立っている関門」を示す。試用版(架空の「みどり川市」のサイトとつなぐ、1つの HTML)を作り、作業道具の「発災中の試用版」に入れた。12通りの順番でたどり、画面のエラーはなかった。**大宮さんの試用の感想は、まだ聞いていない。** 1つのファイルの中で2つのサイトのやり取りをまねたもので、本物の接続は試していない。
+2. **住所ごとの危険(平時)。** 公開サイトのページから、次のデータを直接読めることを確かめた(12/30):J-SHIS(地震、約250m四方)、国土地理院のハザードマップの洪水の画像、米国気象局(NWS)の警報(緯度・経度)。FEMA の洪水区域は読めなかった。土砂災害の地図とキキクルは、まだ試していない。利用条件は確かめていない。
+3. 相手のサイトに `get_prescription` を呼んでもらう。窓口は公開済みで、残っているのは相手探し。
 
 ### 今の画面(正本は公開サイト)
 1. 3つのタブ:「Ask our AI agents」「Get a ready prescription」「See all our prescriptions」。どのアドレスで開いても左端から始まる(js/ways.js)。
 2. AI:Google AI Studio の無料枠(`models/gemini-3.5-flash-lite`)と、OpenRouter の有料モデルの2つを案内する。
 3. Without AI:ボタンを押すと、一番近い処方箋をすぐ描く。外れた時は、処方箋の一番上の「Not your worry?」から選び直す。
 4. 始点の選択欄は、処方箋の先頭。
-5. 提案ボタン(#307、12/29):AI の下書きの下から、利用者が GitHub の Issues に不安を提案できる。届いた提案は `data/CANDIDATE_WORRIES.csv` に記録し、出典を確かめ、大宮さんの承認の後に知識ベースへ加える。審査が終わる 1/19 までは、知識ベースを変えない。
+5. 提案ボタン(#307、12/29):AI の下書きの下から、利用者が GitHub の Issues に不安を提案できる。届いた提案は `data/CANDIDATE_WORRIES.csv` に記録し、出典を確かめ、大宮さんの承認の後に知識ベースへ加える(12/30 から、必要なら締切の前でもよい)。
 
 ### 残っていること
 **待っていること(来たら対応する)**
@@ -35,7 +64,7 @@
 
 3. Without AI の検索:一番目が正しいのは、手元の30件で27件、テスト事例403件で346件。5つまで含めると29件と393件(どちらも検索を直す時に見た文なので、本当の力はこれより低いと見る)。まだ見ていない60件での試験は、していない。
 4. KB にない不安の下書きの質:防げる出来事が A に残ることがある(動物園の u-6 など)。無料枠のバイオリンでは保険の盾が誤っていた。12/29 の鳥の害では、無料(Google)で回復の盾が不自然、説明が名前の繰り返し、関門が「B1」。有料(Gemma)では整っていたが、作物の保険は家庭の果樹では入れないことがある。盾の位置は、どちらも正しかった。
-5. 1つの関門に脅威が2つ残る KB の関門(debt_spiral D1、job_loss D、client_nonpayment E、malware_infection D2、fake_job_scam D2、family_care D など)。
+5. 1つの関門に脅威が2つ残る KB の関門(debt_spiral D1、job_loss D、client_nonpayment E、malware_infection D2、fake_job_scam D2、family_care D、stranded_away_from_home C など)。
 6. 手前の盾だけで支える32の関門に【回復】を置けるか(CSV「盾なしの関門一覧」は大宮さんの手元にある)。
 7. 停電と断水の両方が選ばれる(10-3 個人)など、原因の選びすぎ。
 8. GitHub のアカウントがない人も提案できる方法(匿名のフォームは、いたずら対策と個人情報の管理が要る)。
@@ -96,11 +125,27 @@ Claude in Chrome で https://devpost.com/software/prescriptions-for-peace-of-min
 - 使った金額は https://openrouter.ai/activity 、残高は https://openrouter.ai/settings/credits 。
 
 ### 作業道具(リポジトリの外)
-「引き継ぎ用の作業道具.zip」に入っている(12/29 夜に「動画を作る」を足した)。新しいチャットに、この資料と一緒に添付してもらう。なくても作業は続けられる。中の台本は、枝の作業場所が /home/claude/trial にある前提。
+「引き継ぎ用の作業道具.zip」に入っている(12/30 に「発災中の試用版」と「分類を足す」を足した)。新しいチャットに、この資料と一緒に添付してもらう。なくても作業は続けられる。中の台本は、枝の作業場所が /home/claude/trial にある前提。
 - 「試用版を作る」:1つのファイルで動く試用版(検索の画面)を作る。枝 `find-your-worry` を開き、`npm install` の後に `npx esbuild e.js --bundle --format=iife --minify --charset=utf8 --outfile=o.js`、`python3 mk.py`、`python3 t.py`。
 - 「他のサイトの試験」:手元の2サイトとブラウザで橋渡しを試す(srv2.py、exp.mjs)。チャット欄を台本の AI で動かす(turn_C.py)。
 - 「画像を作る」(12/29 夜に足した):Devpost の画像2(fig.py)、画像4〜6(shot.py)、応募フォームの画面の写し(top.py)、残高不足の案内文の再現(err.py)。作業場所は /home/claude/prescription-agent と /home/claude/img の前提。
 - 「検索の点検」:60件が届いたら、blind1.json と同じ形に直して `node run.mjs <ファイル>`。blind1・blind2 は、結果を見て検索を直したので、合格の根拠にしない。
+
+- 「発災中の試用版」(12/30):`発災中の処方箋_試用版.html` と、全部の場面をたどる tn.py。
+- 「分類を足す」(12/30):「孤立」を足した時の台本(addkb.py)、組み立てた処方箋を読む d2.mjs、AI なしの検索を数える s.mjs、文の案(知識ベース追加の案.md)。分類を足す時は、knowledge_base_en.json、kb_test_cases.json、js/app.js の一覧、js/prescription-text.js の表示名、tests/rules.test.mjs の件数の5か所を直す。
+
+### 12/30 に済んだこと
+- #316、#317、#320:作業の決まりに「計画の立て方」と「線引き」を加えた。
+- #318:外の情報とつなぐ案への、他の AI のご意見の仕分け(docs/EXTERNAL_REVIEWS.md)。その後の4つのご意見(大雨の4つの分岐、地域の情報、発災中、盾の意味)は、まだ記録していない。
+- #319:反映の状態。
+- Devpost の「What's next」の3番に5文を足した(2回に分けて保存)。
+- PR #321:「孤立」(cut_off_community)と、電車が止まった時の案内文。出典は、すべて確かめて SOURCE_CHECKS.csv に書いた。大雨だけを対象にした「屋内にとどまる」の公式の文は見つからず、地震の時のガイドライン(愛知県。地震以外にも有効とある)を根拠にしている。
+
+### 12/30 の誤りから学んだこと(Claude)
+- **処方箋に盾があるかを答える時は、データの欄(gates_without_shields など)だけを見ず、`R.assemble` と `App.shieldsByGate` で組み立てた処方箋を読む。** 帰宅困難の C を「盾なし」と誤って答えた。
+- 待ち時間の目安はモデルごとに違う。Gemma の目安を Otari の Qwen に当てはめ、描ける途中で止めさせてしまった。
+- 他の AI のご意見が貼られただけの時は、承認と数えない。仕分けて返す。
+- 承認を求める質問は、返事の最後に1つにまとめる。
 
 ### 12/29 に済んだこと
 - #292:「Connect with OpenRouter」を有料のモデルにつなぎ、有料と分かるようにした。
