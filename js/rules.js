@@ -1651,6 +1651,13 @@ export class PrescriptionRules {
   }
 
   /**
+   * Shields that stand ready beforehand and keep the threat of their own gate from happening: a
+   * fence, an enclosure, an exclusion zone, a backup, a spare. They are deterrence. A safety net and
+   * a fire barrier work after the fall or the fire, so they are not among them.
+   */
+  static SET_BEFORE = /\b(?:(?<!fire )(?<!fire-rated )barriers?|fences?|fencing|enclosures?|cages?|bird[- ]netting|(?<!safety )netting|exclusion zones?|perimeters?|handrails?|guard ?rails?|back-?ups?|spares?|redundan\w*|standby|second(?:ary)?)\b/i;
+
+  /**
    * Infer the method's type of a shield from its words, for a draft whose model gave none.
    * Recovery, detection and defense are looked for first, by the words that mark them;
    * deterrence by words for keeping the threat from happening. No match gives "".
@@ -1663,6 +1670,7 @@ export class PrescriptionRules {
     const kinds = [
       ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w* (?:from|after|the original|what|lost|data|files|service|access|operations)|reunit\w*|microchip\w*|claim\w*)\b/],
       ["detection", /\b(alert\w*|alarm\w*|notif\w*|detect\w*|monitor\w*|sensor\w*|track\w*|gps|camera\w*|warn\w*)\b/],
+      ["deterrence", PrescriptionRules.SET_BEFORE],
       ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*|soft\w*|cushion\w*|absorb\w*|padd\w*|mat|mats|insulat\w*|buffer\w*|dampen\w*)\b/],
       ["deterrence", /\b(prevent\w*|keep\w*|stop\w*|block\w*|filter\w*|limit\w*|avoid\w*|reduc\w*|calm\w*|sooth\w*|silenc\w*|cancel\w*|muffl\w*|deter\w*|discourag\w*|repel\w*|control\w*|regulat\w*|humidif\w*|automatic\w*|redundan\w*|backup\w*|spare)\b/],
     ];
@@ -2041,6 +2049,19 @@ export class PrescriptionRules {
         // A gate shield keeps the next threat from happening, so with no telling words it is defense.
         shield.type = inferred || "defense";
         shield.inferred = true;
+      }
+    }
+    // Models often call a fence or a backup defense. It stands ready beforehand and keeps the threat of the
+    // gate it is listed at from happening, so it is deterrence. One that names a later gate is asked about.
+    if (copy.category === PrescriptionRules.UNREGISTERED) {
+      for (const gate of gates) {
+        const letter = PrescriptionRules.parseId(gate.id)?.letter || "";
+        for (const shield of Array.isArray(gate.shields) ? gate.shields : []) {
+          const named = PrescriptionRules.parseId(/breaks the chain to (Gate [A-Z][0-9]*)/i.exec(String(shield?.summary || ""))?.[1])?.letter || "";
+          if (shield?.type === "defense" && PrescriptionRules.SET_BEFORE.test(String(shield.name || "")) && named <= letter) {
+            shield.type = "deterrence";
+          }
+        }
       }
     }
     // A recovery shield at a final gate (insurance, a replacement) works after the harm: it belongs
