@@ -10,7 +10,8 @@
    "The subject of a shield must be a technical entity, an institution or a system",
    "Remove all human-dependent or willpower-based wording (be careful, educate, keep in mind, etc.)",
    "Use shields:[] only when no effective shield exists. Inventing a shield to fill the gap is strictly forbidden",
-   "Shields fall into four types: [Deterrence], [Defense], [Detection] and [Recovery]. [Deterrence] (before the threat) is direct deterrence that prevents the threat itself. [Defense] (limits the damage), [Detection] (catches it early) and [Recovery] (restores the original state) work after the threat occurs and break the chain to later threats or to the worst case (indirect deterrence). An indirect-deterrence shield is written at the later gate whose threat it stops, and names that gate. A one-off response that stops neither a later threat nor the worst case is not a shield. Insurance, compensation and public support are [Recovery]",
+   "Shields fall into four types: [Deterrence], [Defense], [Detection] and [Recovery]. [Deterrence] (before the threat) is direct deterrence that prevents the threat itself. [Defense] (limits the damage), [Detection] (catches it early) and [Recovery] (restores the original state) work after the threat occurs and break the chain to later threats or to the worst case (indirect deterrence). An indirect-deterrence shield is written at the later gate whose threat it stops, and names that gate. A one-off response that stops neither a later threat nor the worst case is not a shield. Insurance, compensation and public support are [Recovery]. A stock, a spare or a second way of doing the same thing that is in place beforehand is [Deterrence]: it keeps the threat of its own gate from happening. Decide with two yes-or-no questions. (1) When the shield works as it is set, is the threat of this gate stopped completely, not only made smaller or less likely? It need not catch every case. If yes, it belongs at this gate. (2) If no, does it stop the threat of a later gate? If yes, it belongs at that later gate; if no, it is not a shield. A limit on payments does not stop \"the person sends money\", but it can stop \"the savings are lost\"",
+   "[Detection] notices that an earlier threat has happened, so it works for a gate after that one. Choose first a detection shield that stops the threat by itself once it has found it. One that asks a person to decide is also a shield when their decision leads to stopping the threat. One that only tells, records or leaves evidence is not a shield for the act it records. A camera can be [Deterrence] when the offender notices it before the act and the threat of this gate does not happen if they give up; say that it is not enough alone and use it with other shields. A camera that finds something wrong and sets off an alarm or brings someone who steps in is [Detection]",
    "Adopt [Deterrence] first. Within [Deterrence], consider measures that remove the target, function or entry point the threat acts on (the vulnerability itself) before measures that recognize and block what arrives",
    "Shield owner: a shield must be a measure the subject of the worry can choose to put in place themselves (installing a device, configuring a setting, signing a contract, joining a scheme, registering for a service, etc.). Systems run by companies, local or national government or service providers count as shields only when the subject can join, register or apply for them. Measures by others that the subject cannot choose (an employer's work rules, a city's facilities, a government issuing warnings, a transit operator's decisions, etc.) are not shields",
    "Where a shield goes: a gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate and ends \"..., which breaks the chain to Gate X\" with X that gate. Example: a shield that keeps scam emails from reaching you is written at Gate B (the scam email arrives). Do not place shields with the same function at consecutive gates. The last gate is a gate too and can have shields. The worst case comes after it: the subject falls into it only when the last gate is breached. A [Recovery] shield that then restores what was lost breaks the chain to the worst case, so it is written at the worst case",
@@ -20,7 +21,8 @@
    "Place the most shields upstream (the first gates after the A gates). If the chain is stopped upstream, the downstream gates never happen",
    "Each gate describes only one threat. Mixing several threats in one gate is strictly forbidden",
    "Shields must be technologies, programs or arrangements that actually exist and are sold or operated in the user's country (the United States, the United Kingdom or Australia). Fictitious, futuristic, infeasible or ethically unacceptable technologies are strictly forbidden as shields. Name the country for a program that exists in only one country",
-   "Judge a shield by what it does when it works: it belongs at a gate if, working as designed, it keeps that gate's threat from happening. Do not list conditions under which it might not work, and add no limits for them. A measure that leaves the threat possible even when it works as designed (deleting old messages still leaves recent ones to read) is not a shield; leave that gate empty"
+   "Judge a shield by what it does when it works: it belongs at a gate if, working as designed, it keeps that gate's threat from happening. Do not list conditions under which it might not work, and add no limits for them. A measure that leaves the threat possible even when it works as designed (deleting old messages still leaves recent ones to read) is not a shield; leave that gate empty",
+   "Write each threat so that it can be answered with yes or no: one threat to a gate, short words for who suffers what, no words of degree such as \"large\", \"long\" or \"badly\", and no list of means or examples"
   ],
   "integrity_rules": [
    "Every ID listed in next_threats must exist in the threats array",
@@ -359,14 +361,13 @@
     ],
     "Gate C: follows the attacker's instructions (gives credentials or codes, or makes a transfer)": [
      "[Deterrence][Both] FIDO2 / passkeys (no one-time codes to read out): Sign-in uses passkeys bound to the genuine site, so where only passkeys are accepted, there is no password or code for the caller to learn, which breaks the chain to Gate D.",
-     "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks the payee's name against the account and warns or delays first-time payments, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
-     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the customer can have the limit lifted, or decline it, at some banks online.",
-     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D."
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks the payee's name against the account and warns or delays first-time payments, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning."
     ],
     "Gate D: fraudulent transfer or withdrawal": [
      "[Defense][Both] Lower daily transfer and withdrawal limits: The bank enforces a low daily limit, so a single scam cannot empty the account, which breaks the chain to losing savings (Gate E).",
      "[Detection][Individual] Instant transaction alerts and a trusted contact on the account: Alerts reach you and a family member at once so the account can be frozen quickly, which breaks the chain to losing savings (Gate E). The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): even a transfer the person is talked into cannot move the savings online, which breaks the chain to Gate E."
+     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): even a transfer the person is talked into cannot move the savings online, which breaks the chain to Gate E.",
+     "[Defense][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): the machine refuses anything above the limit even if the person has never set one, so one call cannot empty the account, which breaks the chain to Gate E. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the customer can have the limit lifted, or decline it, at some banks online."
     ]
    },
    "worst_case_shields": [
@@ -408,7 +409,7 @@
     "A2: a scam call from someone posing as a relative or friend in trouble (e.g. grandparent or 'hi mum' scams)",
     "A3: a scam call from someone posing as tech support or a utility"
    ],
-   "note": "[Structure (must follow)] Phone scams in the US, UK and Australia. STOP Rules: scam networks run call centers, spoof caller ID and buy victims' details (cannot be controlled). A1/A2/A3 (parallel scam calls by type of impersonation) all converge on B (the person trusts the caller). B → C (urgency and secrecy cause panic) → D1 (sends money by bank transfer, wire, gift cards or crypto) / D2 (hands over cash, cards or valuables to a courier, or gives remote access) → E (the money is moved on and cannot be recovered). Shield priority: (1) set up in advance, (2) works automatically, (3) brings in a trusted third party. Do not use 'hang up and call back' as a shield: it depends on the person's judgment. A1 includes calls made with an AI voice posing as a bank, the police or an agency; for a cloned voice of someone the person knows, use deepfake_scam.",
+   "note": "[Structure (must follow)] Phone scams in the US, UK and Australia. STOP Rules: scam networks run call centers, spoof caller ID and buy victims' details (cannot be controlled). A1/A2/A3 (parallel scam calls by type of impersonation) all converge on B (the person trusts the caller). B → C (urgency and secrecy cause panic) → D1 (sends money) / D2 (hands over cash, cards or valuables to a courier, or gives remote access) → E (the savings are lost). Shield priority: (1) set up in advance, (2) works automatically, (3) brings in a trusted third party. Do not use 'hang up and call back' as a shield: it depends on the person's judgment. A1 includes calls made with an AI voice posing as a bank, the police or an agency; for a cloned voice of someone the person knows, use deepfake_scam.",
    "key_shields": {
     "Gate A1: a scam call posing as a bank, the police or a government agency": [
      "[Deterrence][Individual] Silencing calls from unknown numbers (iPhone: Screen Unknown Callers set to Silence, or Silence Unknown Callers on older versions; Android: Call Screen): Calls from numbers not in contacts go to voicemail or are screened before the phone rings, so a scammer is less likely to reach you live, which breaks the chain to Gate B.",
@@ -436,18 +437,18 @@
      "[Detection][Individual] For calls posing as your bank, the bank app's call status (UK: Monzo, Starling, Nationwide, Revolut, Barclays): the person opens the app during a call and it shows whether the bank is really calling; Starling shows it on the home and payment screens, Revolut when the app is opened, and Barclays has the caller send a notice to the app: a caller posing as the person's bank can be shown not to be the bank, which breaks the chain to Gate C. Limit: only at banks that offer it, and it says nothing about callers posing as the police or an agency. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: panics because of urgency and secrecy": [
-     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D1.",
      "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D1.",
-     "[Deterrence][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): a large ATM transfer cannot be made on a caller's instructions even if the person has never set a limit, which breaks the chain to Gate D1. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the customer can have the limit lifted, or decline it, at some banks online.",
      "[Deterrence][Individual] Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off): Without remote-access software or permissions, it is harder for a scammer to take control of the computer, which breaks the chain to Gate D2.",
-     "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate D1. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning."
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate D1. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
+     "[Deterrence][Individual] Video doorbell with recording: Someone who comes to collect cash or cards may leave when they notice the camera, and then nothing is handed over, which breaks the chain to Gate D2. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields. The recording does not bring back money already handed over."
     ],
-    "Gate D1: sends money by transfer, wire, gift cards or crypto": [
-     "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member: Alerts let a family member spot the payment and call the bank at once, which breaks the chain to the money being moved on (Gate E). The final decision and action rest with whoever receives the alert."
+    "Gate D1: sends money": [
+     "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member: Alerts let a family member spot the payment and call the bank at once, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Money can still go out up to the limit, but one scam cannot empty the account, which breaks the chain to Gate E.",
+     "[Defense][Individual] ATM transfer and withdrawal limits lowered automatically for older customers (Japan: Osaka Prefecture's ordinance caps ATM transfers at ¥100,000 a day for residents aged 70 or over with no ATM transfer in the past three years, from 1 October 2025, and banks elsewhere in Japan lower limits on their own): the machine refuses anything above the limit even if the person has never set one, so one call cannot empty the account, which breaks the chain to Gate E. Limit: only at banks that do it, a bank-branch counter or online banking can still move money, and the customer can have the limit lifted, or decline it, at some banks online."
     ],
     "Gate D2: hands over cash, cards or valuables, or gives remote access": [
-     "[Deterrence][Individual] Card controls in the banking app (lock the card, set ATM limits): A locked card or a low ATM limit means a handed-over card yields little or nothing, which breaks the chain to Gate E.",
-     "[Deterrence][Individual] Video doorbell with recording: A visible camera puts couriers off, and their face and arrival are recorded automatically, which helps the police trace the money and breaks the chain to Gate E. Limit: the recording does not bring back money already handed over."
+     "[Defense][Individual] Card controls in the banking app (lock the card, set ATM limits): A locked card or a low ATM limit means a handed-over card cannot empty the account, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -463,7 +464,7 @@
     "threat_chain": "A1 / A2 / A3 → B → C → D1 / D2 → E",
     "start_threat": "A scam call comes in",
     "gates_without_shields": {
-     "E": "the money is moved on and cannot be recovered"
+     "E": "the savings are lost"
     },
     "only_for": {
      "Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off)": [
@@ -560,8 +561,8 @@
      "[Detection][Individual] New sign-in notifications: Logins from a new device or place can trigger an email, text or app alert, so unauthorized access can be caught early, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B2: the card details are misused (if card data was in the leak or entered on a fake site)": [
-     "[Defense][Individual] Lower card limit or card controls: A limit suited to everyday use caps how much can be charged, which breaks the chain to a large bill (Gate C2).",
-     "[Detection][Individual] Instant card transaction alerts: Every charge triggers an alert so the card can be locked and the charge disputed before the statement, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert."
+     "[Detection][Individual] Instant card transaction alerts: Every charge triggers an alert so the card can be locked and the charge disputed before the statement, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
+     "[Deterrence][Individual] Card controls that switch off online and overseas use: A stolen card number is refused where that use is switched off, so no charge is billed, which breaks the chain to Gate C2."
     ],
     "Gate B3: credit or contracts are opened in the person's name": [
      "[Detection][Individual] Credit monitoring with alerts for new accounts or searches: New applications on your credit file trigger an alert, so a fraudulent account can be disputed and closed before repayments fall due, which breaks the chain to Gate C3. The final decision and action rest with whoever receives the alert."
@@ -865,7 +866,7 @@
    "definition": "Someone met online with a fake profile builds a relationship and then asks for money, and the person's savings are lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: the existence and organization of scam groups who use fake profiles. The core is getting money through romantic feelings. A (contact from a fake profile) → B (an emotional relationship is built) → C (a request for money or an 'investment') → D (more payments and escalation) → E (savings lost). Shields must not depend on the person's judgment ('don't send money to people you haven't met' is not a shield).",
+   "note": "Single type. STOP Rule: the existence and organization of scam groups who use fake profiles. The core is getting money through romantic feelings. A (contact from a fake profile) → B (an emotional relationship is built) → C (a request for money or an 'investment') → D (the person sends money again) → E (savings lost). Shields must not depend on the person's judgment ('don't send money to people you haven't met' is not a shield).",
    "key_shields": {
     "Gate A: contact from a fake profile": [
      "[Deterrence][Individual] Using dating apps' verified-profile features where available (photo or ID verification): Profiles that passed the app's photo or ID check are marked, and some apps let you limit matches to verified profiles, which breaks the chain to Gate B.",
@@ -874,13 +875,13 @@
     ],
     "Gate B: an emotional relationship is built": [],
     "Gate C: a request for money or an 'investment'": [
-     "[Deterrence][Individual] Low daily transfer limit set in advance in online banking: Large payments are impossible until the limit is raised, which breaks the chain to Gate D.",
      "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee warnings: First-time payees are checked by name and scam warnings are shown before paying, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
      "[Deterrence][Individual] Blocking payments to cryptocurrency platforms where the bank offers it: Card and bank payments to crypto exchanges are refused, so the usual route to an 'investment platform' is closed, which breaks the chain to Gate D."
     ],
-    "Gate D: more payments and escalation": [
+    "Gate D: the person sends money again": [
      "[Detection][Individual] Transaction alerts shared with a trusted family member: Alerts for each payment reach a family member, who can contact the bank before the savings are gone, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): the savings cannot be sent online, so the loss is limited, which breaks the chain to Gate E."
+     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): the savings cannot be sent online, so the loss is limited, which breaks the chain to Gate E.",
+     "[Defense][Individual] Low daily transfer limit set in advance in online banking: Money can still go out up to the limit, but one scam cannot empty the account, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -918,7 +919,7 @@
    "definition": "An ad or message on social media draws the person or organization into a fake investment group or trading app, and the money paid in is lost.",
    "stop_rule_type": "single",
    "max_depth": "E",
-   "note": "Single type. STOP Rule: the existence and organization of scam groups. Entry through social-media ads or celebrity impersonation is the core. A (scam groups run fake investment ads or pose as celebrities on social media) → B (the person is drawn in and moved to a messaging group or a fake trading app: starting threat) → C (small 'profits' build trust, then large payments are requested) → D1 (withdrawals refused and 'fees' demanded) → E (the person keeps paying and loses their savings), or → D2 (the group or the app disappears with the money already paid in, before any withdrawal is tried). The final threats are D2 and E. Checking regulators' warning lists is an action by the person, not a shield.",
+   "note": "Single type. STOP Rule: the existence and organization of scam groups. Entry through social-media ads or celebrity impersonation is the core. A (scam groups run fake investment ads or pose as celebrities on social media) → B (the person is drawn in and moved to a messaging group or a fake trading app: starting threat) → C (small 'profits' build trust, then large payments are requested) → D1 (withdrawals refused and 'fees' demanded) → E (the savings are lost), or → D2 (the group or the app disappears with the money already paid in, before any withdrawal is tried). The final threats are D2 and E. Checking regulators' warning lists is an action by the person, not a shield.",
    "key_shields": {
     "Gate A1: scam groups run fake investment ads or pose as celebrities on social media": [
      "[Deterrence][Individual] Ad blocking or limiting personalized ads in social-media settings: Fewer investment ads are shown, so the scam ad is less likely to reach you, which breaks the chain to Gate B.",
@@ -934,10 +935,10 @@
     "Gate C: small 'profits' build trust, then large payments are requested": [],
     "Gate D1: withdrawals are refused and 'fees' are demanded": [
      "[Detection][Individual] Transaction alerts shared with a trusted family member: Alerts for each payment reach a family member, who can contact the bank before the savings are gone, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Low daily transfer limit and blocking payments to crypto platforms where the bank offers it: Large payments and payments to crypto exchanges are refused unless you change the settings, which breaks the chain to Gate E.",
      "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and scam warnings for new payees: The payee's name is checked and warnings are shown for first-time payments, which breaks the chain to Gate E. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
      "[Detection][Individual] A trusted contact on brokerage accounts (US: FINRA Rule 4512 trusted contact person): The firm can contact a person you named if it suspects exploitation, which breaks the chain to Gate E. Limit: it covers money leaving the brokerage account, not transfers made straight from a bank. The final decision and action rest with whoever is contacted.",
-     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): further 'fees' cannot be paid online from the savings, which breaks the chain to Gate E."
+     "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): further 'fees' cannot be paid online from the savings, which breaks the chain to Gate E.",
+     "[Defense][Individual] Low daily transfer limit and blocking payments to crypto platforms where the bank offers it: Payments to crypto exchanges are refused and other payments stop at the limit, so the account cannot be emptied, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -960,7 +961,7 @@
     "start_threat": "The person is drawn in and moved to a messaging group or a fake trading app",
     "threat_chain": "A1 / A2 → B (starting threat) → C → D1 / D2; D1 → E",
     "gates_without_shields": {
-     "E": "the person keeps paying and loses their savings",
+     "E": "the savings are lost",
      "D2": "the group or the app disappears with the money already paid in"
     },
     "final_gates": [
@@ -1073,7 +1074,7 @@
     ],
     "Gate A4: some staff want to film pranks or bad behaviour at work": [
      "[Deterrence][Organization] Personal phones kept in lockers during shifts, with the locker area and the work area separated by a door: There is no camera at hand in the kitchen or on the shop floor, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate C. Limit: not in changing rooms, toilets or break rooms."
+     "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate C. Limit: not in changing rooms, toilets or break rooms. Some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate C: work or personal information, photos or videos are posted": [
      "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so a post does not spread to them and they cannot collect and combine your details, which breaks the chain to Gates D1 and D2.",
@@ -1225,7 +1226,7 @@
     ],
     "Gate A3: forced entry by breaking glass or forcing the lock": [
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B.",
+     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Detection][Individual] Car alarm with tilt and motion sensors: Tampering triggers the alarm and a phone alert, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A4: thieves cut the catalytic converter or other valuable parts off the parked car": [
@@ -1235,7 +1236,7 @@
      "[Deterrence][Individual] Maker's add-on start lock that arms itself each time the driver gets out (Japan: Toyota's Smart Upgrade Switch Security System, for some Alphard, Vellfire and Land Cruiser models): Once it is set to stay on, the engine starts only with both the smart key and approval in the owner's phone app, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Aftermarket immobilizer needing a PIN or key tag (UK: e.g. Autowatch Ghost, which is TASSA verified): The engine will not start without a PIN code or tag even if the car's own system is bypassed, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B.",
+     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Deterrence][Individual] Maker's start lock set to arm by itself when the doors are locked (Japan: Toyota's My Car Start Lock with the automatic setting, for cars with the T-Connect (25) plan, from December 2025): The engine does not start until the lock is released in the owner's phone app or with a PIN on the car's screen, which breaks the chain to Gate B."
     ],
     "Gate B: the car is driven or carried away": [
@@ -1323,7 +1324,7 @@
     ],
     "Gate B1: home or workplace is identified": [],
     "Gate B2: contact and threats": [
-     "[Deterrence][Individual] Video doorbell and cameras with cloud recording: Visible cameras put a stalker off, and anyone approaching the home is recorded automatically and the footage is kept off-site as evidence, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Video doorbell and cameras with cloud recording: Visible cameras put a stalker off, and anyone approaching the home is recorded automatically and the footage is kept off-site as evidence, which breaks the chain to Gate C. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate C: routines are learned": [
      "[Defense][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order; Japan: a prohibition order under the Anti-Stalking Act, requested through the police): An official order bans contact and approach, and breaching it can be punished, in many places as a crime, which breaks the chain to Gate D.",
@@ -1601,7 +1602,7 @@
    "note": "Single type. STOP Rule: burglars and organized gangs plan and carry out break-ins and robberies at homes (cannot be controlled). Gates run in order: A (burglars look for a home to target) → B (the home is chosen and the intruders prepare to break in) → C (the intruders get in: starting threat) → D1 (the intruders turn violent toward the family) → E1 (someone in the home is seriously hurt or killed: final threat); C → D2 (money and valuables are taken and the home is damaged) → E2 (the family is left with financial loss and lasting fear: final threat). Draw both paths when someone may be at home or the worry does not say; leave out D1 and E1 only when the worry is about an empty home. The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Before the home is chosen (Gate A) is the biggest chance to intervene. After entry (Gate C onward), shields assume no resistance or negotiation: a 'give them everything, don't resist' plan is the protection of life; say it in the reply, not as a shield. Gates D1, D2, E1 and E2 stay empty: their chains are broken at Gate C, and the costs are covered in the worst cases. Never use 'lack of security awareness' or 'forgetting to lock up' as the STOP Rule.",
    "key_shields": {
     "Gate A: burglars look for a home to target": [
-     "[Deterrence][Individual] Visible security cameras with night vision and motion-activated lights: Approaches are recorded and lit automatically, which deters casing and breaks the chain to Gate B.",
+     "[Deterrence][Individual] Visible security cameras with night vision and motion-activated lights: Approaches are recorded and lit automatically, which deters casing and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Deterrence][Individual] Private social-media settings (hide travel and purchases): Posts showing absence or valuables are visible only to approved people, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Parcel locker or delivery box and smart lights on timers: Parcels do not pile up and lights come on as usual, so the house does not look empty, which breaks the chain to Gate B."
     ],
@@ -2645,17 +2646,19 @@
     "A1: heavy rain, snow or a storm suspends the train or bus line the person relies on → B (stranded away from home with no way back)",
     "A2: heavy snow traps the person's car on a closed road → B"
    ],
-   "note": "Multi type. STOP Rule: heavy rain, snow or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services and a road operator's closure cannot be chosen by the person either. A1 (the person's train or bus line is suspended) and A2 (heavy snow traps the person's car on a closed road) → B (stranded away from home, at work, at a station or in a car, with no way back) → C (stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt). B → C2 (the car is buried in snow and, with the engine running, exhaust gas enters and people are poisoned by carbon monoxide) for a petrol, diesel or hybrid car trapped in snow. The final threats are C and C2. Draw A1 for trains and buses, A2 and C2 for a car trapped in snow. When a car is trapped in snow, open the reply by saying: if snow covers the exhaust pipe, switch off the engine at once and get fresh air; keep the area round the exhaust clear before running the engine; a window opened a little is not enough (JAF test, Asahikawa, February 2015: with the exhaust still buried and a window open about 5 cm, carbon monoxide reached the short-term limit of 400 ppm in about 40 minutes; JAF test, Yamagata, February 2021: in a buried petrol car with the air intake also covered, carbon monoxide reached the 50 ppm alarm level in 1 minute 24 seconds and oxygen fell to the safety limit of 18% in about 13 minutes). Carbon monoxide has no colour or smell; its first signs are often headache, dizziness and an upset stomach, and people who are asleep can die before they notice any, so nobody should nap with the engine running. For an electric car, say that it makes no exhaust but its battery drains fast with the heater on, snow can block the doors, and many people in a closed car still raise carbon dioxide, so it also needs fresh air now and then. Clearing snow and switching off the engine are actions and not shields. Scope: a person away from home, or an organization whose staff are stranded at work or cannot travel; keep their shields apart. Flooding of the home itself is storm_flood. Shields for an individual: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. Shields for an organization are the systems it sets up for its staff. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
+   "note": "Multi type. STOP Rule: heavy rain, snow or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services and a road operator's closure cannot be chosen by the person either. A1 (the person's train or bus line is suspended) and A2 (heavy snow traps the person's car on a closed road) → B (stranded away from home, at work, at a station or in a car, with no way back) → C1 (essential supplies run out). B → C2 (the car is buried in snow and, with the engine running, exhaust gas enters and people are poisoned by carbon monoxide) for a petrol, diesel or hybrid car trapped in snow. B → C3 (the person is hurt on a flooded street) when a train or bus line is suspended. The final threats are C1, C2 and C3. Draw A1 and C3 for trains and buses, A2 and C2 for a car trapped in snow, and C1 for both. When a car is trapped in snow, open the reply by saying: if snow covers the exhaust pipe, switch off the engine at once and get fresh air; keep the area round the exhaust clear before running the engine; a window opened a little is not enough (JAF test, Asahikawa, February 2015: with the exhaust still buried and a window open about 5 cm, carbon monoxide reached the short-term limit of 400 ppm in about 40 minutes; JAF test, Yamagata, February 2021: in a buried petrol car with the air intake also covered, carbon monoxide reached the 50 ppm alarm level in 1 minute 24 seconds and oxygen fell to the safety limit of 18% in about 13 minutes). Carbon monoxide has no colour or smell; its first signs are often headache, dizziness and an upset stomach, and people who are asleep can die before they notice any, so nobody should nap with the engine running. For an electric car, say that it makes no exhaust but its battery drains fast with the heater on, snow can block the doors, and many people in a closed car still raise carbon dioxide, so it also needs fresh air now and then. Clearing snow and switching off the engine are actions and not shields. Scope: a person away from home, or an organization whose staff are stranded at work or cannot travel; keep their shields apart. Flooding of the home itself is storm_flood. Shields for an individual: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. Shields for an organization are the systems it sets up for its staff. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
    "structure": {
     "stop_rule": "Heavy rain, snow or a storm occurs (cannot be controlled)",
     "start_threat": "The person is stranded away from home with no way back",
-    "threat_chain": "A1 / A2 → B (starting threat) → C / C2",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 / C3",
     "gates_without_shields": {
-     "C": "stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt"
+     "C1": "essential supplies run out",
+     "C3": "the person is hurt on a flooded street"
     },
     "final_gates": [
-     "C",
-     "C2"
+     "C1",
+     "C2",
+     "C3"
     ],
     "only_for": {
      "Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank)": [
@@ -2665,9 +2668,6 @@
       "A2"
      ],
      "Choosing an electric car when replacing the car": [
-      "A2"
-     ],
-     "Seat and steering-wheel heaters in the car (factory-fitted or added)": [
       "A2"
      ],
      "Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket)": [
@@ -2680,6 +2680,9 @@
     "gates_only_for": {
      "C2": [
       "A2"
+     ],
+     "C3": [
+      "A1"
      ]
     },
     "words_by_audience": {
@@ -2691,6 +2694,12 @@
      },
      "B": {
       "organization": "staff are stranded at work, at a station or in a car, with no way home"
+     },
+     "C1": {
+      "organization": "essential supplies for staff run out"
+     },
+     "C3": {
+      "organization": "staff are hurt on a flooded street"
      }
     },
     "start_threat_organization": "Staff are stranded with no way home",
@@ -2715,21 +2724,20 @@
      "[Detection][Individual] Car navigation that receives traffic information and recalculates the route by itself (Japan: VICS WIDE): the route changes to avoid jams, and heavy-snow traffic restrictions are shown on the screen, which breaks the chain to Gate B. Limit: it works only on roads covered by the traffic information. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: the person is stranded away from home, at work, at a station or in a car, with no way back": [
-     "[Deterrence][Individual] Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket): Once in place, it lets the person wait safely without supplies running out or walking home through floodwater, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Spare supply of essential regular medication kept at work and in the commuting bag: A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff can stay safely overnight and no one has to remember to rotate the stock, which breaks the chain to Gate C.",
-     "[Deterrence][Both] Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank): The person can wait with the engine off and stay warm, so no one has to run the engine for hours, which breaks the chain to Gates C and C2.",
+     "[Deterrence][Individual] Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket): Once in place, it gives the person water, food and warmth, so they can wait where they are and need not walk home through floodwater, which breaks the chain to Gates C1 and C3.",
+     "[Deterrence][Individual] Spare supply of essential regular medication kept at work and in the commuting bag: A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C1.",
+     "[Deterrence][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff have water, food and warmth and can stay overnight, so no one has to walk home through floodwater, and no one has to remember to rotate the stock, which breaks the chain to Gates C1 and C3.",
+     "[Deterrence][Both] Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank): There is water to drink and the person can stay warm with the engine off, so supplies do not run out and no one has to run the engine for hours, which breaks the chain to Gates C1 and C2.",
      "[Detection][Both] Battery-powered carbon monoxide alarm kept in the car: If the alarm is rated for the cold inside a parked car, it sounds before carbon monoxide reaches a dangerous level, so people switch off the engine and get fresh air, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Individual] Choosing an electric car when replacing the car: An electric car makes no exhaust, so a car buried in snow does not fill with carbon monoxide, which breaks the chain to Gate C2; snow can still block the doors.",
-     "[Deterrence][Individual] Seat and steering-wheel heaters in the car (factory-fitted or added): In an electric car they keep people warm on less power than the cabin heater, so the battery lasts longer, which breaks the chain to Gate C. Limit: in a petrol or diesel car, owner manuals (e.g. Honda, Toyota) say not to use them with the engine off, because they can run down the battery, so they do not protect against carbon monoxide."
+     "[Deterrence][Individual] Choosing an electric car when replacing the car: An electric car makes no exhaust, so a car buried in snow does not fill with carbon monoxide, which breaks the chain to Gate C2; snow can still block the doors."
     ],
     "Gate C2: the car is buried in snow and, with the engine running, exhaust gas enters the car and people are poisoned by carbon monoxide": []
    },
    "worst_case_shields": [
-    "(via Gate C) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home.",
-    "(via Gate C) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and part of the lost wages are paid if staff are hurt on the way home by a reasonable route."
+    "(via Gate C3) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home.",
+    "(via Gate C3) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and part of the lost wages are paid if staff are hurt on the way home by a reasonable route."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-30 11:00"
   },
   "cut_off_community": {
    "keywords": [
@@ -3058,8 +3066,7 @@
      "[Deterrence][Individual] Authentication for every purchase (Google Play: 'Require authentication for purchases' set to all purchases on the device; Apple: Media & Purchases password set to Always Require, or Face ID or Touch ID for purchases): a purchase made on the person's device with the saved card needs their password, fingerprint or face each time, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] No payment card saved in the account (the card and linked bank account removed from the service and from the app store account): a signed-in attacker has nothing to pay with, which breaks the chain to Gate C2.",
      "[Deterrence][Individual] Card issuer verification of online payments (EMV 3-D Secure, approved in the issuer's app or with a one-time code; Japan: required of online shops in principle from the end of March 2025 under the Credit Card Security Guidelines): an online payment with the saved card can be held until the person approves it on their own phone, which breaks the chain to Gate C2.",
-     "[Deterrence][Organization] Dual approval enforced in the payment system: Every payment needs a second approver, so an attacker in one account cannot pay alone, which breaks the chain to Gate C2.",
-     "[Defense][Both] A spending cap on AI API accounts (prepaid credits with automatic recharge turned off, e.g. OpenAI prepaid API billing, where requests fail once the balance has run out): stolen API keys or a hijacked account can use up the credit but not keep running after that, though the cutoff can lag and any extra use is taken from the next purchase, which breaks the chain to Gate C2."
+     "[Deterrence][Organization] Dual approval enforced in the payment system: Every payment needs a second approver, so an attacker in one account cannot pay alone, which breaks the chain to Gate C2."
     ],
     "Gate C1: the attacker changes the password and recovery details, and the person is locked out": [
      "[Recovery][Individual] Account recovery contact or recovery key set up in advance (e.g. Apple Account recovery contact or recovery key; recovery phone and email for a Google Account): A trusted person or a saved key can confirm the owner's identity, so the account can be regained after the password is changed, which breaks the chain to Gate D1.",
@@ -3631,13 +3638,13 @@
    "entry_routes": [
     "A: attackers collect voice and video clips of a relative or friend from public posts → B (a call, video call or voice message in that person's cloned voice or face arrives, claiming an emergency: starting threat)"
    ],
-   "note": "Single type. [Subject] An individual. Deepfake executives in company calls are bec_fraud; deepfake celebrity investment ads are sns_investment_fraud; ordinary scam calls without a cloned voice or face are phone_scam. STOP Rule: criminals who clone a person's voice or face with AI from short clips posted online and use it to impersonate them (cannot be controlled). A (clips of a relative or friend are collected from public posts) → B (a call, video call or voice message in the cloned voice or face arrives, claiming an accident, an arrest or a kidnapping: starting threat) → C (the person believes it is their relative and is pushed to pay at once) → D (sends money by bank transfer, wire, gift cards or crypto) → E (the money is moved on and cannot be recovered). The worst case is E; state '(via Gate E)'. A family code word and 'hang up and call the relative back' depend on the person's judgment in the moment and are not shields. Listening for odd tones or word choice is not a shield. Deepfake detection software works only on audio and video played on a computer, not on ordinary phone calls. Content Credentials (C2PA) are not a shield: phone and live video calls carry none, and missing credentials do not prove a fake.",
+   "note": "Single type. [Subject] An individual. Deepfake executives in company calls are bec_fraud; deepfake celebrity investment ads are sns_investment_fraud; ordinary scam calls without a cloned voice or face are phone_scam. STOP Rule: criminals who clone a person's voice or face with AI from short clips posted online and use it to impersonate them (cannot be controlled). A (clips of a relative or friend are collected from public posts) → B (a call, video call or voice message in the cloned voice or face arrives, claiming an accident, an arrest or a kidnapping: starting threat) → C (the person believes it is their relative and is pushed to pay at once) → D (the person sends money) → E (the savings are lost). The worst case is E; state '(via Gate E)'. A family code word and 'hang up and call the relative back' depend on the person's judgment in the moment and are not shields. Listening for odd tones or word choice is not a shield. Deepfake detection software works only on audio and video played on a computer, not on ordinary phone calls. Content Credentials (C2PA) are not a shield: phone and live video calls carry none, and missing credentials do not prove a fake.",
    "structure": {
     "stop_rule": "Criminals who clone a person's voice or face with AI from clips posted online and use it to impersonate them (cannot be controlled)",
     "start_threat": "A call, video call or voice message in a relative's cloned voice or face arrives, claiming an emergency",
     "threat_chain": "A → B (starting threat) → C → D → E",
     "gates_without_shields": {
-     "E": "the money is moved on and cannot be recovered"
+     "E": "the savings are lost"
     },
     "final_gates": [
      "E"
@@ -3655,12 +3662,12 @@
      "[Detection][Individual] AI voice detection on ordinary phone calls (e.g. Hiya AI Voice Detection in Hiya-powered phone apps): a synthetic or cloned voice is flagged during the call, which breaks the chain to Gate C. Limit: detection is not certain, and only in apps or carriers that include it. The final decision and action rest with whoever receives the alert."
     ],
     "Gate C: the person believes it is their relative and is pushed to pay at once": [
-     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Large transfers are impossible until the limit is raised, and raising it takes time or extra checks, so a payment cannot be rushed, which breaks the chain to Gate D.",
      "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D.",
      "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate D. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning."
     ],
-    "Gate D: the person sends money by transfer, wire, gift cards or crypto": [
-     "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member: Alerts let a family member spot the payment and call the bank at once, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert."
+    "Gate D: the person sends money": [
+     "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member: Alerts let a family member spot the payment and call the bank at once, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it (set in advance in online banking): Money can still go out up to the limit, but one scam cannot empty the account, which breaks the chain to Gate E."
     ]
    },
    "worst_case_shields": [
@@ -3904,7 +3911,7 @@
      "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up can be found early and the power to the chargers cut, which breaks the chain to Gate C. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: another vehicle in the car park or on the ship catches fire, or someone means to set the vehicle alight": [
-     "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate C. Limit: some people go on even when they notice the light and the camera, so do not rely on this alone; use it with other shields.",
      "[Defense][Organization] Sprinklers or a deluge system sized for vehicle fires in car parks and on vehicle decks: A burning vehicle is soaked and the fire is held to one bay, so it does not spread to the next vehicle, which breaks the chain to Gate C."
     ],
     "Gate C: the vehicle is on fire (starting threat)": [
@@ -5519,7 +5526,7 @@
     "Gate A1: shoplifters, including organized gangs, take goods while the shop is open": [
      "[Detection][Organization] Electronic article surveillance tags and exit gates (or RFID tags that also count stock): Unpaid goods set off an alarm at the door, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Locked display cases or dispensers for high-value goods, and self-checkouts with weight checks or camera checks: The most-stolen goods cannot be taken without staff, and items not scanned are flagged, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Visible CCTV with public-view monitors at the entrance: People see that they are recorded as they come in, which deters theft and breaks the chain to Gate B."
+     "[Deterrence][Organization] Visible CCTV with public-view monitors at the entrance: People see that they are recorded as they come in, which deters theft and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment)": [
      "[Detection][Organization] Monitored intruder alarm (US: UL-listed central station; UK: NSI or SSAIB-approved; Japan: security company monitoring) with sensors on doors, windows and roofs: A break-in is reported so that a guard or the police can come, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
@@ -5740,13 +5747,13 @@
     "A2: unsolicited messages on LINE, WhatsApp or Telegram offering paid 'tasks' (liking videos, writing reviews) → B",
     "A3: a high-paying job offer abroad (often in Southeast Asia) through social media or a recruiter, with travel paid → C3 (the person travels for the job and is held in a scam compound and forced to work)"
    ],
-   "note": "Multi type. [Subject] An individual. For jobs that move money through the person's account, use money_mule; for investment groups, use sns_investment_fraud. STOP Rules: scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents; and trafficking groups that lure people abroad with fake jobs and hold them in scam compounds (cannot be controlled). Never use 'wanting easy money' as the STOP Rule. A1 and A2 converge on B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat). B → C1 (the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more) → D1 (the money is lost, sometimes with a loan taken out to pay); B → C2 (the person's ID and bank details are handed over) → D2 (accounts and loans are opened in the person's name, or the person is drawn into moving money). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Being wary of offers that sound too good and checking a company's name depend on people and are not shields. Reporting is not a shield. A3 (a high-paying job offer abroad) → C3 (the person travels for the job and is held in a scam compound and forced to work) → D3 (lasting harm, injury or death). Draw A3 only when a job abroad, travel or a scam compound is named; state '(via Gate D3)' for its worst case.",
+   "note": "Multi type. [Subject] An individual. For jobs that move money through the person's account, use money_mule; for investment groups, use sns_investment_fraud. STOP Rules: scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents; and trafficking groups that lure people abroad with fake jobs and hold them in scam compounds (cannot be controlled). Never use 'wanting easy money' as the STOP Rule. A1 and A2 converge on B (the person signs up and is asked to pay or to hand over ID and bank details: starting threat). B → C1 (the person pays the scammer) → D1 (the savings are lost); B → C2 (the person's ID and bank details are handed over) → D2 (accounts and loans are opened in the person's name, or the person is drawn into moving money). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Being wary of offers that sound too good and checking a company's name depend on people and are not shields. Reporting is not a shield. A3 (a high-paying job offer abroad) → C3 (the person travels for the job and is held in a scam compound and forced to work) → D3 (lasting harm, injury or death). Draw A3 only when a job abroad, travel or a scam compound is named; state '(via Gate D3)' for its worst case.",
    "structure": {
     "stop_rule": "Scammers who advertise fake jobs and side jobs to take fees, deposits and identity documents, and trafficking groups that lure people abroad with fake jobs and hold them in scam compounds (cannot be controlled)",
     "start_threat": "The person signs up and is asked to pay or to hand over ID and bank details",
     "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C3 → D3",
     "gates_without_shields": {
-     "D1": "the money is lost, sometimes with a loan taken out to pay",
+     "D1": "the savings are lost",
      "D2": "accounts and loans are opened in the person's name, or the person is drawn into moving money",
      "D3": "lasting harm, injury or death"
     },
@@ -5775,12 +5782,12 @@
      "[Detection][Individual] Messaging app scam warnings for unknown senders (WhatsApp Scam Alert, from December 2026: on-device checks pause chats from strangers that match scam patterns and show where the sender is): a fake job message is flagged before the person replies, which breaks the chain to Gate B. Limit: it works only once turned on in the settings, and at first in countries where English is widely spoken. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: the person signs up and is asked to pay or to hand over ID and bank details (starting threat)": [
-     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking crypto and gift-card purchases on your cards: A large fee or deposit cannot be paid in a hurry, which breaks the chain to Gate C1.",
      "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in your name with your ID, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2."
     ],
-    "Gate C1: the person pays for a course, a 'manual' or a deposit to unlock earnings, and is asked for more": [
+    "Gate C1: the person pays the scammer": [
      "[Deterrence][Individual] Savings kept where online transfers are switched off (an account set to view-only, or a $0/£0 online transfer limit): further 'fees' cannot be paid online from the savings, which breaks the chain to Gate D1.",
-     "[Recovery][Individual] Cooling-off and cancellation rights (Japan: under the Act on Specified Commercial Transactions, contracts sold with the promise of work can be cancelled within 20 days of receiving the contract document, with a full refund; UK and EU: a 14-day right to cancel most online and distance contracts; US: the FTC Cooling-Off Rule for sales made at home or away from the seller's place of business): The contract can be cancelled and the money paid back, under each rule's conditions, which breaks the chain to Gate D1."
+     "[Recovery][Individual] Cooling-off and cancellation rights (Japan: under the Act on Specified Commercial Transactions, contracts sold with the promise of work can be cancelled within 20 days of receiving the contract document, with a full refund; UK and EU: a 14-day right to cancel most online and distance contracts; US: the FTC Cooling-Off Rule for sales made at home or away from the seller's place of business): The contract can be cancelled and the money paid back, under each rule's conditions, which breaks the chain to Gate D1.",
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it, and blocking crypto and gift-card purchases on your cards: Money can still go out up to the limit, but one scam cannot empty the account, which breaks the chain to Gate D1."
     ],
     "Gate C2: the person's ID and bank details are handed over": [],
     "Gate A3: a high-paying job offer abroad (often in Southeast Asia) through social media or a recruiter, with travel paid": [
@@ -6457,13 +6464,13 @@
    },
    "key_shields": {
     "Gate A1: offenders in crowded trains and public places (groping, hidden cameras, upskirting)": [
-     "[Deterrence][Both] Cameras in train carriages and stations, and women-only carriages at peak times where operators run them (Japan: in-car cameras on major lines and women-only cars): Offenders know they are recorded and have fewer chances, which breaks the chain to Gate B.",
+     "[Deterrence][Both] Cameras in train carriages and stations, and women-only carriages at peak times where operators run them (Japan: in-car cameras on major lines and women-only cars): Offenders know they are recorded and have fewer chances, which breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Detection][Organization] Hidden-camera detection sweeps and tamper-evident fittings in toilets and changing rooms, under a contract with a security firm: Hidden cameras are found and removed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: offenders who target people walking alone or who spike drinks": [
      "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): The emergency call starts without dialling and your contacts are sent your location, which breaks the chain to Gate C. Limit: on iPhone the contacts are told after the call ends, and if you cannot speak, texting the emergency number works only in some countries. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Automatic arrival check (iPhone: Check In; Pixel: Safety Check): if the person does not arrive on time and does not respond, the phone sends their location to chosen family or friends by itself, which breaks the chain to Gate C. Limit: it must be started before setting off, and help comes only as fast as those contacts can act. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Lighting and recorded cameras on the paths, car parks and entrances the organization controls: Someone who looks for a person alone in the dark is lit up and recorded, so fewer try, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Lighting and recorded cameras on the paths, car parks and entrances the organization controls: Someone who looks for a person alone in the dark is lit up and recorded, so fewer try, which breaks the chain to Gate B. Limit: some people go on even when they notice the light and the cameras, so do not rely on this alone; use it with other shields."
     ],
     "Gate A3: offenders inside an organization (a workplace, school, club or care setting) who use their position or private spaces": [
      "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system, from 25 December 2026, required of schools and licensed nurseries, and of clubs and cram schools only if they are certified; UK: DBS checks; US: state background checks): People with sexual offence records can be found and kept out of these roles, which breaks the chain to Gate B.",
@@ -6695,7 +6702,7 @@
    "key_shields": {
     "Gate A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff": [
      "[Deterrence][Organization] Counters and reception desks designed with a safe distance or screen and a staff-only exit, and access control to back offices: An angry visitor cannot reach staff, and staff can leave, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Visible cameras and body cameras with notices, and call recording with an announcement at the start of each call: People know they are recorded, which deters abuse and breaks the chain to Gate B.",
+     "[Deterrence][Organization] Visible cameras and body cameras with notices, and call recording with an announcement at the start of each call: People know they are recorded, which deters abuse and breaks the chain to Gate B. Limit: some people go on even when they notice the cameras, so do not rely on this alone; use it with other shields.",
      "[Deterrence][Organization] Phone and chat systems that end a call after a set time or when abuse is flagged, with automated replies for repeat abusers: Abusive callers cannot hold staff on the line, which breaks the chain to Gate B.",
      "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police: Help is called at once, without anyone having to make a phone call, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
@@ -6772,7 +6779,7 @@
    },
    "key_shields": {
     "Gate A: a boss or colleague harasses someone (abusive words, isolation, impossible demands, or pressure over pregnancy, childcare or care leave)": [
-     "[Deterrence][Organization] Automatic recording of calls and online meetings with a notice, and work chat and email kept where users cannot delete them (journaling or legal hold): What is said is on record and everyone knows it, which deters abuse and breaks the chain to Gate B.",
+     "[Deterrence][Organization] Automatic recording of calls and online meetings with a notice, and work chat and email kept where users cannot delete them (journaling or legal hold): What is said is on record and everyone knows it, which deters abuse and breaks the chain to Gate B. Limit: some people go on even when they know of the recording, so do not rely on this alone; use it with other shields.",
      "[Detection][Organization] Automatic detection of abusive language in work chat and email, with alerts sent to a team outside the line management: Repeated abuse is flagged without anyone having to come forward, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Evaluations, transfers and dismissals that one manager cannot decide alone (several reviewers and HR approval built into the HR system): A harasser cannot use ratings or transfers as a weapon, which breaks the chain to Gate B.",
      "[Detection][Individual] A safety app that starts recording on its own when it detects a loud sound or is started by voice, used only where recording is lawful and only for conversations the person takes part in: Abuse can be recorded without the person having to touch the phone at that moment, which breaks the chain to Gate B. Limit: detection is not certain, and such apps are not available on every phone or in every country."
@@ -7208,7 +7215,7 @@
      "[Deterrence][Individual] Browser enhanced protection or security software that blocks scam sites (Chrome Enhanced protection, Microsoft Defender SmartScreen, or the web protection in your security suite): A warning appears in place of a known fake rental site, so the person does not reach it unless they choose to go on, which breaks the chain to Gate B."
     ],
     "Gate B: the person is asked to pay or send goods outside a protected payment (starting threat)": [
-     "[Deterrence][Individual] Low transfer limits and Confirmation of Payee (UK), Verification of Payee (euro area, since 9 October 2025) or payee name checks in the banking app: A large payment to a stranger is slowed and a name mismatch is shown, which breaks the chain to Gate C. Limit: the name check only brings a warning, and a scammer can tell the person to ignore it; the transfer limit still works by itself. The final decision on a warning rests with whoever receives it."
+     "[Detection][Individual] Confirmation of Payee (UK), Verification of Payee (euro area, since 9 October 2025) or payee name checks in the banking app: A name mismatch is shown before the money goes out, which breaks the chain to Gate C. Limit: the name check only brings a warning, and a scammer can tell the person to ignore it. The final decision on a warning rests with whoever receives it."
     ],
     "Gate C: the money or goods are sent": [
      "[Recovery][Individual] Card and platform buyer protection (US: Fair Credit Billing Act; UK: Section 75 and chargeback, and APP fraud reimbursement for bank transfers; platform money-back guarantees): Payments made by card or within the platform can be refunded under each scheme's conditions, which breaks the chain to Gate D.",
@@ -7524,13 +7531,13 @@
     "A2: a stranger gets intimate images of the person, or makes fake ones with AI from public photos → B (the person is threatened with exposure and told to pay: starting threat)",
     "A3: someone makes sexual fake images of the person with AI (for example a classmate using a 'nudify' app) and shares them, with no demand for money → C2 (the images are shared)"
    ],
-   "note": "Multi type. [Subject] An individual, or a parent worried for a child. For fake calls from a relative's cloned voice, use deepfake_scam; for lies or impersonation posted about the person, use online_defamation. STOP Rules: (1) criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled). A1 (a bulk extortion email) and A2 (real or AI-made intimate images) converge on B (the person is threatened with exposure and told to pay: starting threat) → C1 (the person pays) → D1 (the money is lost and the demands keep coming) / C2 (the images are shared) → D2 (lasting harm to the person's reputation and wellbeing). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for an email that claims a hack or quotes an old password, A2 for real or AI-made images; after B, draw C1 and C2 unless the worry names only one. Keep every description plain and non-graphic. Open the reply by saying not to pay, to keep the messages, and to contact the police; for anyone under 18, say this at once and point to Take It Down. 'Do not reply' and 'do not pay' are behaviour and not shields. A3 (sexual fake images made with AI and shared with no demand, often by classmates) leads straight to C2 (the images are shared) → D2; draw it when no one asks for money, and do not draw B or C1 then. For a school worried about such images among its pupils, or about a staff member who made them, use school_safety (A3). Making or sharing such images of a minor is a crime, real or AI-made: the reply says to report to the police and NCMEC's CyberTipline.",
+   "note": "Multi type. [Subject] An individual, or a parent worried for a child. For fake calls from a relative's cloned voice, use deepfake_scam; for lies or impersonation posted about the person, use online_defamation. STOP Rules: (1) criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled). A1 (a bulk extortion email) and A2 (real or AI-made intimate images) converge on B (the person is threatened with exposure and told to pay: starting threat) → C1 (the person pays) → D1 (the savings are lost) / C2 (the images are shared) → D2 (lasting harm to the person's reputation and wellbeing). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Draw A1 for an email that claims a hack or quotes an old password, A2 for real or AI-made images; after B, draw C1 and C2 unless the worry names only one. Keep every description plain and non-graphic. Open the reply by saying not to pay, to keep the messages, and to contact the police; for anyone under 18, say this at once and point to Take It Down. 'Do not reply' and 'do not pay' are behaviour and not shields. A3 (sexual fake images made with AI and shared with no demand, often by classmates) leads straight to C2 (the images are shared) → D2; draw it when no one asks for money, and do not draw B or C1 then. For a school worried about such images among its pupils, or about a staff member who made them, use school_safety (A3). Making or sharing such images of a minor is a crime, real or AI-made: the reply says to report to the police and NCMEC's CyberTipline.",
    "structure": {
     "stop_rule": "(1) Criminals who send mass extortion emails that bluff about hacking; (2) people who obtain or fake intimate images and threaten to share them (both cannot be controlled)",
     "start_threat": "The person is threatened with exposure and told to pay",
     "threat_chain": "A1 / A2 → B (starting threat) → C1 → D1 / C2 → D2; A3 → C2",
     "gates_without_shields": {
-     "D1": "the money is lost and the demands keep coming",
+     "D1": "the savings are lost",
      "D2": "lasting harm to the person's reputation and wellbeing"
     },
     "final_gates": [
@@ -7567,10 +7574,11 @@
      "[Deterrence][Individual] Hash-blocking of intimate images, real or AI-made, before they are posted (adults: StopNCII.org; under 18: NCMEC's Take It Down): a digital fingerprint of the image is made on the person's own device and shared with participating platforms (Facebook, Instagram, TikTok, Reddit, Bing and others), which review matching uploads and remove those that break their rules, which breaks the chain to Gate C2. Limit: only participating platforms, and an edited copy may not match."
     ],
     "Gate B: the person is threatened with exposure and told to pay (starting threat)": [
-     "[Deterrence][Individual] Hash-blocking of intimate images on participating platforms (adults: StopNCII.org; under 18: NCMEC's Take It Down): A digital fingerprint is made on the person's own device and shared, so participating platforms can find matching images and remove those that break their rules, without the images leaving the device, which breaks the chain to Gate C2.",
-     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and gift-card and crypto purchases blocked on the card where the bank offers it: A rushed payment under pressure cannot go out at once, which breaks the chain to Gate C1."
+     "[Deterrence][Individual] Hash-blocking of intimate images on participating platforms (adults: StopNCII.org; under 18: NCMEC's Take It Down): A digital fingerprint is made on the person's own device and shared, so participating platforms can find matching images and remove those that break their rules, without the images leaving the device, which breaks the chain to Gate C2."
     ],
-    "Gate C1: the person pays": [],
+    "Gate C1: the person pays": [
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it, and gift-card and crypto purchases blocked on the card where the bank offers it: Money can still go out up to the limit, but one scam cannot empty the account, which breaks the chain to Gate D1."
+    ],
     "Gate C2: the images are shared": [
      "[Recovery][Individual] Removal requests under the US TAKE IT DOWN Act (covered platforms must remove reported intimate images, real or AI-made, and known identical copies within 48 hours of a valid request; complaints about platforms that fail go to the FTC at TakeItDown.ftc.gov), with hash-blocking through NCMEC's Take It Down for anyone under 18: Covered platforms must take the images down within two days, and copies can be blocked on participating platforms, which breaks the chain to Gate D2."
     ]
@@ -7958,13 +7966,13 @@
     "A2: news of a prize, lottery win, inheritance, relief check or unclaimed money that can be released only after taxes or fees are paid → B",
     "A3: an offer to sell or rent out a timeshare, 'free' travel vouchers, or an expiring car or home warranty that must be renewed now → B"
    ],
-   "note": "Multi type. [Subject] An individual. Advance-fee scams: the person is promised money or a service and must pay first. For fake jobs and paid 'tasks', use fake_job_scam; for investment platforms, use sns_investment_fraud; for callers posing as the bank, police or tax office, use phone_scam; for fake bills and debt-collection threats, use fake_demand_notice. STOP Rule: scammers who promise loans, prizes, inheritances or services in return for fees paid up front (cannot be controlled). Never use 'greed' or 'gullibility' as the STOP Rule. A1, A2 and A3 converge on B (the person is asked to pay up front or to hand over bank and ID details: starting threat). B → C1 (the person pays and is asked for more) → D1 (the money is lost); B → C2 (bank and ID details are handed over) → D2 (accounts and loans are opened in the person's name). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Knowing that real lenders and prize-givers do not charge fees up front, and checking a company's name, depend on people and are not shields. A2 and A3 often arrive by letter or email; Gates A2 and A3 stay empty, and their chains are broken at Gate B. Reporting is not a shield; the reply may add that the FTC (US), Report Fraud (UK) or the consumer hotline 188 (Japan) takes reports.",
+   "note": "Multi type. [Subject] An individual. Advance-fee scams: the person is promised money or a service and must pay first. For fake jobs and paid 'tasks', use fake_job_scam; for investment platforms, use sns_investment_fraud; for callers posing as the bank, police or tax office, use phone_scam; for fake bills and debt-collection threats, use fake_demand_notice. STOP Rule: scammers who promise loans, prizes, inheritances or services in return for fees paid up front (cannot be controlled). Never use 'greed' or 'gullibility' as the STOP Rule. A1, A2 and A3 converge on B (the person is asked to pay up front or to hand over bank and ID details: starting threat). B → C1 (the person pays the scammer) → D1 (the savings are lost); B → C2 (bank and ID details are handed over) → D2 (accounts and loans are opened in the person's name). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Knowing that real lenders and prize-givers do not charge fees up front, and checking a company's name, depend on people and are not shields. A2 and A3 often arrive by letter or email; Gates A2 and A3 stay empty, and their chains are broken at Gate B. Reporting is not a shield; the reply may add that the FTC (US), Report Fraud (UK) or the consumer hotline 188 (Japan) takes reports.",
    "structure": {
     "stop_rule": "Scammers who promise loans, prizes, inheritances or services in return for fees paid up front (cannot be controlled)",
     "start_threat": "The person is asked to pay up front or to hand over bank and ID details",
     "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
     "gates_without_shields": {
-     "D1": "the money is lost",
+     "D1": "the savings are lost",
      "D2": "accounts and loans are opened in the person's name"
     },
     "final_gates": [
@@ -7986,11 +7994,11 @@
     "Gate A2: news of a prize, lottery win, inheritance, relief check or unclaimed money that can be released only after taxes or fees are paid": [],
     "Gate A3: an offer to sell or rent out a timeshare, 'free' travel vouchers, or an expiring car or home warranty that must be renewed now": [],
     "Gate B: the person is asked to pay up front, by gift card, wire, crypto or a payment app, or to hand over bank and ID details (starting threat)": [
-     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: A large 'fee' cannot be paid in a hurry, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2."
+     "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2.",
+     "[Detection][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate C1. Limit: UK sterling payments only, and the bank decides which payments to hold."
     ],
-    "Gate C1: the person pays and is asked for more": [
-     "[Detection][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate D1. Limit: UK sterling payments only, and the bank decides which payments to hold."
+    "Gate C1: the person pays the scammer": [
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: Money can still go out up to the limit, but one scam cannot empty the account, which breaks the chain to Gate D1."
     ],
     "Gate C2: bank and ID details are handed over": []
    },
@@ -8029,13 +8037,13 @@
     "A2: an official-looking letter or email demands a fee or tax (a business registration or annual report fee, property tax, a trademark renewal, a beneficial ownership filing) → B",
     "A3: a website made to look official charges a fee for a government form or application that is free or cheaper on the official site (passports, travel authorisations, vehicle records) → B"
    ],
-   "note": "Multi type. [Subject] An individual, or an organization that receives fake bills and filing notices; keep their shields apart. Fake demands for payment (in Japan, kakuu seikyu): the person is told they owe something they do not. For texts about unpaid tolls or parcels, use smishing; for callers posing as the bank, police or tax office to move savings, use phone_scam; for emails that change a real supplier's bank details, use bec_fraud; for prizes and loans that need a fee, use advance_fee_scam. STOP Rule: scammers who send fake bills, fake debt-collection threats and official-looking notices, and look-alike sites that charge for free government forms (cannot be controlled). A1, A2 and A3 converge on B (the person or organization believes it owes money and is pressed to pay or to confirm personal details: starting threat). B → C1 (the money is paid) → D1 (the money is lost); B → C2 (an SSN, ID or bank details are confirmed to the caller) → D2 (accounts and loans are opened in the person's name). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Checking a demand with the real agency or court depends on people and is not a shield. Gate A2 stays empty, and its chain is broken at Gate B (for an organization, by accounts-payable controls). In the US, a real debt collector must send a written validation notice and must pause collection while a timely written dispute is checked (FDCPA and Regulation F); the reply may say so.",
+   "note": "Multi type. [Subject] An individual, or an organization that receives fake bills and filing notices; keep their shields apart. Fake demands for payment (in Japan, kakuu seikyu): the person is told they owe something they do not. For texts about unpaid tolls or parcels, use smishing; for callers posing as the bank, police or tax office to move savings, use phone_scam; for emails that change a real supplier's bank details, use bec_fraud; for prizes and loans that need a fee, use advance_fee_scam. STOP Rule: scammers who send fake bills, fake debt-collection threats and official-looking notices, and look-alike sites that charge for free government forms (cannot be controlled). A1, A2 and A3 converge on B (the person or organization believes it owes money and is pressed to pay or to confirm personal details: starting threat). B → C1 (the money is paid) → D1 (the savings are lost); B → C2 (an SSN, ID or bank details are confirmed to the caller) → D2 (accounts and loans are opened in the person's name). The worst cases are D1 and D2; state '(via Gate D1)' or '(via Gate D2)'. Checking a demand with the real agency or court depends on people and is not a shield. Gate A2 stays empty, and its chain is broken at Gate B (for an organization, by accounts-payable controls). In the US, a real debt collector must send a written validation notice and must pause collection while a timely written dispute is checked (FDCPA and Regulation F); the reply may say so.",
    "structure": {
     "stop_rule": "Scammers who send fake bills, fake debt-collection threats and official-looking notices, and look-alike sites that charge for free government forms (cannot be controlled)",
     "start_threat": "The person or organization believes it owes money and is pressed to pay or to confirm personal details",
     "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 → D1 / C2 → D2",
     "gates_without_shields": {
-     "D1": "the money is lost",
+     "D1": "the savings are lost",
      "D2": "accounts and loans are opened in the person's name"
     },
     "final_gates": [
@@ -8048,6 +8056,9 @@
      },
      "D2": {
       "organization": "accounts and loans are opened in the organization's name"
+     },
+     "D1": {
+      "organization": "the money is lost"
      }
     },
     "stop_rule_by_entry": {
@@ -8071,13 +8082,13 @@
      "[Deterrence][Individual] Ad blocking in the browser (for example uBlock Origin, or the browser's built-in ad blocker) so that paid search ads do not appear above the official government site: The look-alike service sites that buy those ads are not the first link shown, which breaks the chain to Gate B. Limit: look-alike sites can still appear in normal results."
     ],
     "Gate B: the person or organization believes it owes money and is pressed to pay or to confirm personal details (starting threat)": [
-     "[Deterrence][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: A large 'fee' cannot be paid in a hurry, which breaks the chain to Gate C1.",
-     "[Deterrence][Individual] Low daily limit on ATM withdrawals and transfers (Japan: e.g. Sumitomo Mitsui Banking Corporation, where the limit can be lowered to 0 yen and cannot be raised at an ATM): Someone who hurries to an ATM cannot pay a large sum there, which breaks the chain to Gate C1.",
      "[Deterrence][Individual] Credit freeze at the credit bureaus (US: Equifax, Experian and TransUnion, free; UK: protective registration with Cifas; Japan: if a copy of your ID may have leaked, a notice of your own, 本人申告, at CIC, JICC and the bankers' credit information center): In the US it is much harder to open loans and credit in the person's name with the details handed over, and in the UK Cifas members usually run extra identity checks first, and in Japan a lender sees the notice when it checks your credit record, which breaks the chain to Gate D2.",
-     "[Deterrence][Organization] Accounts-payable controls that pay only approved vendors and agencies, matched to a purchase order or a known filing (a vendor master list and three-way matching in the accounting system): A demand from an unknown 'agency' or registry is not paid, which breaks the chain to Gate C1."
+     "[Deterrence][Organization] Accounts-payable controls that pay only approved vendors and agencies, matched to a purchase order or a known filing (a vendor master list and three-way matching in the accounting system): A demand from an unknown 'agency' or registry is not paid, which breaks the chain to Gate C1.",
+     "[Detection][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate C1. Limit: UK sterling payments only, and the bank decides which payments to hold."
     ],
     "Gate C1: the money is paid": [
-     "[Detection][Individual] Bank holds on suspicious outgoing payments (UK: banks may delay an outbound payment by up to four business days to investigate suspected fraud, Payment Services (Amendment) Regulations 2024, in force since 30 October 2024): a payment that looks like fraud is held by the bank while it checks, without waiting for the person to notice, which breaks the chain to Gate D1. Limit: UK sterling payments only, and the bank decides which payments to hold."
+     "[Defense][Individual] Low daily transfer limit with a waiting period to raise it, and blocking gift-card and crypto purchases on your cards where the bank offers it: Money can still go out up to the limit, but one scam cannot empty the account, which breaks the chain to Gate D1.",
+     "[Defense][Individual] Low daily limit on ATM withdrawals and transfers (Japan: e.g. Sumitomo Mitsui Banking Corporation, where the limit can be lowered to 0 yen and cannot be raised at an ATM): Someone who hurries to an ATM cannot empty the account there, which breaks the chain to Gate D1."
     ],
     "Gate C2: an SSN, ID or bank details are confirmed to the caller": [
      "[Deterrence][Organization] Fraud alert placed on the organization's business credit reports (US: Dun & Bradstreet, Equifax and Experian): Lenders are asked to contact the organization before they open an account in its name, which breaks the chain to Gate D2."
@@ -8802,13 +8813,13 @@
     "A2: criminals publish a malicious extension for a code editor used with AI coding tools → B",
     "A3: criminals publish a malicious MCP server that AI tools connect to → B"
    ],
-   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For other malware, use malware_infection; for a genuine package or update that attackers took over, use it_vendor_risk; for package names that AI coding tools invent, use slopsquatting. STOP Rule: criminals who publish fake or malicious AI apps, browser extensions, code editor extensions and MCP servers posing as genuine AI tools (cannot be controlled). Never use 'installing carelessly' as the STOP Rule. A1 (a fake AI app or browser extension), A2 (a code editor extension) and A3 (an MCP server) converge on B (the fake or malicious tool is installed and runs with the person's access: starting threat). B → C1 (API keys and access tokens for AI and cloud services are stolen) → D1 (the stolen keys run up charges on the person's or organization's accounts: final threat). B → C2 (saved passwords, signed-in sessions and AI chats are stolen) → D2 (accounts are taken over) → E2 (private information is exposed: final threat). The worst cases are D1 and E2; state '(via Gate D1)' or '(via Gate E2)'. Gate A3 stays empty: an allow-list for MCP servers that matches only the server's name still lets a malicious server under an allowed name run. Gates B and C2 stay empty: a tool running with the person's access can read what they can. Reading reviews and checking the publisher depend on people and are not shields. Draw A1 for apps and browser extensions, A2 for code editor extensions, A3 for MCP servers; A1 and A2 if the worry names none.",
+   "note": "Multi type. [Subject] An individual or household, or an organization; keep their shields apart. For other malware, use malware_infection; for a genuine package or update that attackers took over, use it_vendor_risk; for package names that AI coding tools invent, use slopsquatting. STOP Rule: criminals who publish fake or malicious AI apps, browser extensions, code editor extensions and MCP servers posing as genuine AI tools (cannot be controlled). Never use 'installing carelessly' as the STOP Rule. A1 (a fake AI app or browser extension), A2 (a code editor extension) and A3 (an MCP server) converge on B (the fake or malicious tool is installed and runs with the person's access: starting threat). B → C1 (API keys and access tokens for AI and cloud services are stolen) → D1 (a bill arrives for use of the stolen keys: final threat). B → C2 (saved passwords, signed-in sessions and AI chats are stolen) → D2 (accounts are taken over) → E2 (private information is exposed: final threat). The worst cases are D1 and E2; state '(via Gate D1)' or '(via Gate E2)'. Gate A3 stays empty: an allow-list for MCP servers that matches only the server's name still lets a malicious server under an allowed name run. Gates B and C2 stay empty: a tool running with the person's access can read what they can. Reading reviews and checking the publisher depend on people and are not shields. Draw A1 for apps and browser extensions, A2 for code editor extensions, A3 for MCP servers; A1 and A2 if the worry names none.",
    "structure": {
     "stop_rule": "Criminals who publish fake or malicious AI apps, browser extensions, code editor extensions and MCP servers posing as genuine AI tools (cannot be controlled)",
     "start_threat": "The fake or malicious tool is installed and runs with the person's access",
     "threat_chain": "A1 / A2 / A3 → B (starting threat) → C1 / C2; C1 → D1; C2 → D2 → E2",
     "gates_without_shields": {
-     "D1": "the stolen keys run up charges on the person's or organization's accounts",
+     "D1": "a bill arrives for use of the stolen keys",
      "D2": "accounts are taken over",
      "E2": "private information is exposed"
     },
@@ -8839,7 +8850,7 @@
     "Gate A3: criminals publish a malicious MCP server that AI tools connect to": [],
     "Gate B: the fake or malicious tool is installed and runs with the person's access (starting threat)": [],
     "Gate C1: API keys and access tokens for AI and cloud services are stolen": [
-     "[Defense][Both] A hard spending limit on AI and cloud API accounts (prepaid credits with automatic recharge turned off, or a monthly spend limit set in the provider's console where it offers one): stolen keys can use up the credit or the limit but not keep running after that, though the cut-off can lag and charges can go somewhat over it, which breaks the chain to Gate D1."
+     "[Deterrence][Both] Prepaid credits on AI and cloud API accounts, with automatic recharge turned off: Stolen keys stop working once the credit is used up, so no bill arrives, which breaks the chain to Gate D1. Limit: the cut-off can lag, and the small overrun is taken from the next purchase."
     ],
     "Gate C2: saved passwords, signed-in sessions and AI chats are stolen": [
      "[Deterrence][Both] Passkeys, or two-step verification with an authenticator app or security key: A stolen password alone cannot sign in, which breaks the chain to Gate D2. Limit: a stolen signed-in session can still be used until it ends."
@@ -9011,7 +9022,7 @@
      "[Deterrence][Individual] Motion-activated floodlights around the empty house: anyone who comes onto the property after dark is lit up at once, which deters arsonists and breaks the chain to Gate B."
     ],
     "Gate A2: thieves, vandals or squatters pick out the empty house": [
-     "[Deterrence][Individual] Visible security cameras that work without Wi-Fi at the empty house (cellular cameras on 4G LTE, e.g. Arlo Go 2): approaches are recorded even where the house has no internet connection, which can deter thieves and squatters and breaks the chain to Gate B."
+     "[Deterrence][Individual] Visible security cameras that work without Wi-Fi at the empty house (cellular cameras on 4G LTE, e.g. Arlo Go 2): approaches are recorded even where the house has no internet connection, which can deter thieves and squatters and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate A3: storms, rain and age wear out the roof, walls and fences of the empty house": [
      "[Deterrence][Individual] Demolishing the empty house, or selling it to someone who will use it (Japan: some municipalities pay part of the demolition cost): There is no longer an empty building to fall apart, which breaks the chain to Gate C3.",
@@ -9840,7 +9851,7 @@
    "key_shields": {
     "Gate A: noise or another nuisance comes from a neighbor's home day after day": [],
     "Gate B: the neighbors quarrel face to face, and one turns hostile (starting threat)": [
-     "[Deterrence][Individual] Video door phone that records everyone who rings (Japan: e.g. Panasonic's video door phones, which save about 30 seconds for each visitor): The person can answer from behind a locked door, and a neighbor who knows of the recording has a reason to hold back, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Video door phone that records everyone who rings (Japan: e.g. Panasonic's video door phones, which save about 30 seconds for each visitor): The person can answer from behind a locked door, and a neighbor who knows of the recording has a reason to hold back, which breaks the chain to Gate C. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate C: the hostile neighbor comes to the door, threatens or harasses the person": []
    },

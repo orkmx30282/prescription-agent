@@ -1041,8 +1041,8 @@ test("a route reaches every end the knowledge base gives it, for life and for th
   assert.deepEqual(ends("earthquake_shaking", ["A"]), ["Gate C", "Gate D", "Gate D2"]);
   assert.deepEqual(ends("mega_earthquake", ["A2"]), ["Gate C", "Gate C2", "Gate C3"]);
   // Carbon monoxide in a buried car belongs to the car, not to a stopped train.
-  assert.deepEqual(ends("stranded_away_from_home", ["A1"]), ["Gate C"]);
-  assert.deepEqual(ends("stranded_away_from_home", ["A2"]), ["Gate C", "Gate C2"]);
+  assert.deepEqual(ends("stranded_away_from_home", ["A1"]), ["Gate C1", "Gate C3"]);
+  assert.deepEqual(ends("stranded_away_from_home", ["A2"]), ["Gate C1", "Gate C2"]);
 });
 
 test("a choice the knowledge base does not have is refused with the right ones", () => {
@@ -1204,12 +1204,13 @@ test("a shield's type is inferred from its words, and lists joined by or are not
     "A GPS tracker collar: the dog is tracked in real time": "detection",
     "Pet insurance: the cost of the search is paid back": "recovery",
     "A registered microchip: a finder can reunite the dog with you": "recovery",
-    "A secure, reinforced fence: the dog is physically held in": "defense",
+    "A secure, reinforced fence: the dog is physically held in": "deterrence",
+    "Safety netting under the roof: it catches a worker who falls": "defense",
     "Noise-cancelling ear muffs: the sound is muffled, so the dog stays calm": "deterrence",
     "Soft landing surfaces: soft turf below the window absorbs the fall": "defense",
     "A plan set up once, which breaks the chain to Gate C": "defense",
     "Thermal insulation around the tank: insulation slows the temperature drop": "defense",
-    "A redundant backup heater: a second heater keeps the temperature": "defense",
+    "A redundant backup heater: a second heater keeps the temperature": "deterrence",
     "Automatic humidification systems: the system restores moisture to the wood": "deterrence",
     "Offline backups: files are restored from a copy": "recovery",
     "Something set up once: it works": "",
@@ -1219,6 +1220,22 @@ test("a shield's type is inferred from its words, and lists joined by or are not
   }
   assert.doesNotMatch(PrescriptionRules.withoutListOr("The debris strikes staff, visitors, or nearby residents, causing death"), /\bor\b/);
   assert.match(PrescriptionRules.withoutListOr("death or serious injury"), /\bor\b/);
+});
+
+test("a draft's fence or backup called defense is deterrence, unless it names a later gate", () => {
+  // From live runs on 2026-12-30: the aquarium's backup heater, the zoo's fencing, the wind farm's exclusion zone.
+  const typeOf = (name, target) => PrescriptionRules.tidyDraft({ category: "unregistered", stop_rule: "Parts wear out", start_threat: "a", worst_cases: [], threats: [
+    { id: "Gate A", description: "a", next_threats: ["Gate B"], is_final: false, shields: [] },
+    { id: "Gate B", description: "b", next_threats: ["Gate C"], is_final: false, shields: [{ type: "defense", new: true, name, summary: `It works by itself, which breaks the chain to ${target}.` }] },
+    { id: "Gate C", description: "c", next_threats: [], is_final: true, shields: [] },
+  ] }).threats.flatMap((gate) => gate.shields || [])[0].type;
+  for (const name of ["Backup heater", "Secondary perimeter fencing", "Physical exclusion zones", "Physical enclosure barriers"]) {
+    assert.equal(typeOf(name, "Gate B"), "deterrence", name);
+    assert.equal(typeOf(name, "Gate C"), "defense", `${name} naming a later gate`);
+  }
+  for (const name of ["Automatic sprinklers", "Safety netting", "Life jacket"]) {
+    assert.equal(typeOf(name, "Gate B"), "defense", name);
+  }
 });
 
 test("tidyDraft keeps a worst case in its final gate's words and drops gate shields copied under it", () => {
