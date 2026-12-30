@@ -1663,8 +1663,8 @@ export class PrescriptionRules {
     const kinds = [
       ["recovery", /\b(insurance|insured|compensat\w*|refund\w*|reimburs\w*|recover\w*|restor\w* (?:from|after|the original|what|lost|data|files|service|access|operations)|reunit\w*|microchip\w*|claim\w*)\b/],
       ["detection", /\b(alert\w*|alarm\w*|notif\w*|detect\w*|monitor\w*|sensor\w*|track\w*|gps|camera\w*|warn\w*)\b/],
-      ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*|soft\w*|cushion\w*|absorb\w*|padd\w*|mat|mats|insulat\w*|buffer\w*|dampen\w*|redundan\w*|backup\w*|spare)\b/],
-      ["deterrence", /\b(prevent\w*|keep\w*|stop\w*|block\w*|filter\w*|limit\w*|avoid\w*|reduc\w*|calm\w*|sooth\w*|silenc\w*|cancel\w*|muffl\w*|deter\w*|discourag\w*|repel\w*|control\w*|regulat\w*|humidif\w*|automatic\w*)\b/],
+      ["defense", /\b(barrier\w*|fenc\w*|lock\w*|guard\w*|screen\w*|net\w*|enclos\w*|reinforc\w*|confine\w*|wall\w*|cage\w*|cover\w*|shelter\w*|bolt\w*|soft\w*|cushion\w*|absorb\w*|padd\w*|mat|mats|insulat\w*|buffer\w*|dampen\w*)\b/],
+      ["deterrence", /\b(prevent\w*|keep\w*|stop\w*|block\w*|filter\w*|limit\w*|avoid\w*|reduc\w*|calm\w*|sooth\w*|silenc\w*|cancel\w*|muffl\w*|deter\w*|discourag\w*|repel\w*|control\w*|regulat\w*|humidif\w*|automatic\w*|redundan\w*|backup\w*|spare)\b/],
     ];
     // A shield that says only that it breaks the chain to a gate stops the threat there: defense.
     return kinds.find(([, pattern]) => pattern.test(words))?.[0] || (/\bbreaks? the chain\b/.test(words) ? "defense" : "");

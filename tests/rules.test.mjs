@@ -1041,8 +1041,8 @@ test("a route reaches every end the knowledge base gives it, for life and for th
   assert.deepEqual(ends("earthquake_shaking", ["A"]), ["Gate C", "Gate D", "Gate D2"]);
   assert.deepEqual(ends("mega_earthquake", ["A2"]), ["Gate C", "Gate C2", "Gate C3"]);
   // Carbon monoxide in a buried car belongs to the car, not to a stopped train.
-  assert.deepEqual(ends("stranded_away_from_home", ["A1"]), ["Gate C"]);
-  assert.deepEqual(ends("stranded_away_from_home", ["A2"]), ["Gate C", "Gate C2"]);
+  assert.deepEqual(ends("stranded_away_from_home", ["A1"]), ["Gate C1", "Gate C3"]);
+  assert.deepEqual(ends("stranded_away_from_home", ["A2"]), ["Gate C1", "Gate C2"]);
 });
 
 test("a choice the knowledge base does not have is refused with the right ones", () => {
@@ -1209,7 +1209,7 @@ test("a shield's type is inferred from its words, and lists joined by or are not
     "Soft landing surfaces: soft turf below the window absorbs the fall": "defense",
     "A plan set up once, which breaks the chain to Gate C": "defense",
     "Thermal insulation around the tank: insulation slows the temperature drop": "defense",
-    "A redundant backup heater: a second heater keeps the temperature": "defense",
+    "A redundant backup heater: a second heater keeps the temperature": "deterrence",
     "Automatic humidification systems: the system restores moisture to the wood": "deterrence",
     "Offline backups: files are restored from a copy": "recovery",
     "Something set up once: it works": "",

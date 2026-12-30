@@ -3717,3 +3717,11 @@ A check of all 104 definitions and chains for a middle gate that every route mus
 - For the other shields only the type changed.
 - Outside AI systems checked the list twice, first the types, then the types and the gates. All five of their objections to single shields were taken (fraudulent_claims, website_compromise, two in child_social_media, attraction_accident). The author approved the changes.
 - Not yet reviewed in the same way: the shields already called Deterrence, Detection or Recovery.
+
+## 2026-12-30 (stranded away from home: one threat per gate; the general shield list)
+- stranded_away_from_home: the last gate held two threats, so accident insurance read as if it also helped someone who has run out of water. Gate C is now C1 (many hours without water, food, medicine or shelter, and becoming unwell; for trains and for a car in snow) and C3 (trying to walk home through flooded streets and being hurt; for trains only). C2, carbon monoxide in a car buried in snow, did not change.
+- The emergency kit at work and the staff supplies stand at both C1 and C3: with water, food and warmth people do not become unwell, and they can wait instead of walking. The two texts say so now. Accident insurance and workers' compensation are at the worst case of C3. The worst case of C1 has no shield: none was found that makes an unwell person well again.
+- data/shield_catalogue.json, the general shields used for a worry outside the knowledge base: seven moved from Defense to Deterrence (card controls, paying by credit card, backup power, emergency kit, a platform that holds payment, cold-weather kit, heating without mains power), and the automatic water shut-off valve to Detection. The low daily transfer limit stays Defense, and now says that it stops the loss of the savings, not the transfer: a payment under the limit still goes out.
+- common_axioms, the four types: a stock, a spare or a second way of doing the same thing that is in place beforehand is Deterrence.
+- js/rules.js: a draft shield with no type whose words say "backup", "spare" or "redundant" is now read as Deterrence.
+- Two outside reviews found no other error. Not yet tested on a real model.

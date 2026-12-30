@@ -12,7 +12,7 @@ export const KB = {
    "The subject of a shield must be a technical entity, an institution or a system",
    "Remove all human-dependent or willpower-based wording (be careful, educate, keep in mind, etc.)",
    "Use shields:[] only when no effective shield exists. Inventing a shield to fill the gap is strictly forbidden",
-   "Shields fall into four types: [Deterrence], [Defense], [Detection] and [Recovery]. [Deterrence] (before the threat) is direct deterrence that prevents the threat itself. [Defense] (limits the damage), [Detection] (catches it early) and [Recovery] (restores the original state) work after the threat occurs and break the chain to later threats or to the worst case (indirect deterrence). An indirect-deterrence shield is written at the later gate whose threat it stops, and names that gate. A one-off response that stops neither a later threat nor the worst case is not a shield. Insurance, compensation and public support are [Recovery]",
+   "Shields fall into four types: [Deterrence], [Defense], [Detection] and [Recovery]. [Deterrence] (before the threat) is direct deterrence that prevents the threat itself. [Defense] (limits the damage), [Detection] (catches it early) and [Recovery] (restores the original state) work after the threat occurs and break the chain to later threats or to the worst case (indirect deterrence). An indirect-deterrence shield is written at the later gate whose threat it stops, and names that gate. A one-off response that stops neither a later threat nor the worst case is not a shield. Insurance, compensation and public support are [Recovery]. A stock, a spare or a second way of doing the same thing that is in place beforehand is [Deterrence]: it keeps the threat of its own gate from happening",
    "Adopt [Deterrence] first. Within [Deterrence], consider measures that remove the target, function or entry point the threat acts on (the vulnerability itself) before measures that recognize and block what arrives",
    "Shield owner: a shield must be a measure the subject of the worry can choose to put in place themselves (installing a device, configuring a setting, signing a contract, joining a scheme, registering for a service, etc.). Systems run by companies, local or national government or service providers count as shields only when the subject can join, register or apply for them. Measures by others that the subject cannot choose (an employer's work rules, a city's facilities, a government issuing warnings, a transit operator's decisions, etc.) are not shields",
    "Where a shield goes: a gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate and ends \"..., which breaks the chain to Gate X\" with X that gate. Example: a shield that keeps scam emails from reaching you is written at Gate B (the scam email arrives). Do not place shields with the same function at consecutive gates. The last gate is a gate too and can have shields. The worst case comes after it: the subject falls into it only when the last gate is breached. A [Recovery] shield that then restores what was lost breaks the chain to the worst case, so it is written at the worst case",
@@ -2444,17 +2444,19 @@ export const KB = {
     "A1: heavy rain, snow or a storm suspends the train or bus line the person relies on → B (stranded away from home with no way back)",
     "A2: heavy snow traps the person's car on a closed road → B"
    ],
-   "note": "Multi type. STOP Rule: heavy rain, snow or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services and a road operator's closure cannot be chosen by the person either. A1 (the person's train or bus line is suspended) and A2 (heavy snow traps the person's car on a closed road) → B (stranded away from home, at work, at a station or in a car, with no way back) → C (stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt). B → C2 (the car is buried in snow and, with the engine running, exhaust gas enters and people are poisoned by carbon monoxide) for a petrol, diesel or hybrid car trapped in snow. The final threats are C and C2. Draw A1 for trains and buses, A2 and C2 for a car trapped in snow. When a car is trapped in snow, open the reply by saying: if snow covers the exhaust pipe, switch off the engine at once and get fresh air; keep the area round the exhaust clear before running the engine; a window opened a little is not enough (JAF test, Asahikawa, February 2015: with the exhaust still buried and a window open about 5 cm, carbon monoxide reached the short-term limit of 400 ppm in about 40 minutes; JAF test, Yamagata, February 2021: in a buried petrol car with the air intake also covered, carbon monoxide reached the 50 ppm alarm level in 1 minute 24 seconds and oxygen fell to the safety limit of 18% in about 13 minutes). Carbon monoxide has no colour or smell; its first signs are often headache, dizziness and an upset stomach, and people who are asleep can die before they notice any, so nobody should nap with the engine running. For an electric car, say that it makes no exhaust but its battery drains fast with the heater on, snow can block the doors, and many people in a closed car still raise carbon dioxide, so it also needs fresh air now and then. Clearing snow and switching off the engine are actions and not shields. Scope: a person away from home, or an organization whose staff are stranded at work or cannot travel; keep their shields apart. Flooding of the home itself is storm_flood. Shields for an individual: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. Shields for an organization are the systems it sets up for its staff. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
+   "note": "Multi type. STOP Rule: heavy rain, snow or a storm occurs (cannot be controlled); the rail or bus operator's decision to suspend services and a road operator's closure cannot be chosen by the person either. A1 (the person's train or bus line is suspended) and A2 (heavy snow traps the person's car on a closed road) → B (stranded away from home, at work, at a station or in a car, with no way back) → C1 (the person spends many hours without water, food, medicine or shelter and becomes unwell). B → C2 (the car is buried in snow and, with the engine running, exhaust gas enters and people are poisoned by carbon monoxide) for a petrol, diesel or hybrid car trapped in snow. B → C3 (the person tries to walk home through flooded streets and is hurt) when a train or bus line is suspended. The final threats are C1, C2 and C3. Draw A1 and C3 for trains and buses, A2 and C2 for a car trapped in snow, and C1 for both. When a car is trapped in snow, open the reply by saying: if snow covers the exhaust pipe, switch off the engine at once and get fresh air; keep the area round the exhaust clear before running the engine; a window opened a little is not enough (JAF test, Asahikawa, February 2015: with the exhaust still buried and a window open about 5 cm, carbon monoxide reached the short-term limit of 400 ppm in about 40 minutes; JAF test, Yamagata, February 2021: in a buried petrol car with the air intake also covered, carbon monoxide reached the 50 ppm alarm level in 1 minute 24 seconds and oxygen fell to the safety limit of 18% in about 13 minutes). Carbon monoxide has no colour or smell; its first signs are often headache, dizziness and an upset stomach, and people who are asleep can die before they notice any, so nobody should nap with the engine running. For an electric car, say that it makes no exhaust but its battery drains fast with the heater on, snow can block the doors, and many people in a closed car still raise carbon dioxide, so it also needs fresh air now and then. Clearing snow and switching off the engine are actions and not shields. Scope: a person away from home, or an organization whose staff are stranded at work or cannot travel; keep their shields apart. Flooding of the home itself is storm_flood. Shields for an individual: an employer's policy to keep staff on site and public shelters opened by the city cannot be chosen by the person, so they are not shields. Shields for an organization are the systems it sets up for its staff. 'Leave early' and other judgment-based actions are not shields. Do not use travel insurance: it usually does not cover a daily commute.",
    "structure": {
     "stop_rule": "Heavy rain, snow or a storm occurs (cannot be controlled)",
     "start_threat": "The person is stranded away from home with no way back",
-    "threat_chain": "A1 / A2 → B (starting threat) → C / C2",
+    "threat_chain": "A1 / A2 → B (starting threat) → C1 / C2 / C3",
     "gates_without_shields": {
-     "C": "stuck for many hours without supplies or shelter, or tries to walk home through flooded streets and is hurt"
+     "C1": "the person spends many hours without water, food, medicine or shelter and becomes unwell",
+     "C3": "the person tries to walk home through flooded streets and is hurt"
     },
     "final_gates": [
-     "C",
-     "C2"
+     "C1",
+     "C2",
+     "C3"
     ],
     "only_for": {
      "Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank)": [
@@ -2479,6 +2481,9 @@ export const KB = {
     "gates_only_for": {
      "C2": [
       "A2"
+     ],
+     "C3": [
+      "A1"
      ]
     },
     "words_by_audience": {
@@ -2490,6 +2495,12 @@ export const KB = {
      },
      "B": {
       "organization": "staff are stranded at work, at a station or in a car, with no way home"
+     },
+     "C1": {
+      "organization": "staff spend many hours without water, food, medicine or shelter and become unwell"
+     },
+     "C3": {
+      "organization": "staff try to walk home through flooded streets and are hurt"
      }
     },
     "start_threat_organization": "Staff are stranded with no way home",
@@ -2514,21 +2525,21 @@ export const KB = {
      "[Detection][Individual] Car navigation that receives traffic information and recalculates the route by itself (Japan: VICS WIDE): the route changes to avoid jams, and heavy-snow traffic restrictions are shown on the screen, which breaks the chain to Gate B. Limit: it works only on roads covered by the traffic information. The final decision and action rest with whoever receives the alert."
     ],
     "Gate B: the person is stranded away from home, at work, at a station or in a car, with no way back": [
-     "[Deterrence][Individual] Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket): Once in place, it lets the person wait safely without supplies running out or walking home through floodwater, which breaks the chain to Gate C.",
-     "[Deterrence][Individual] Spare supply of essential regular medication kept at work and in the commuting bag: A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff can stay safely overnight and no one has to remember to rotate the stock, which breaks the chain to Gate C.",
-     "[Deterrence][Both] Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank): The person can wait with the engine off and stay warm, so no one has to run the engine for hours, which breaks the chain to Gates C and C2.",
+     "[Deterrence][Individual] Emergency kit kept at the workplace or school (water, snacks, power bank, rain gear, thermal blanket): Once in place, it gives the person water, food and warmth, so they can wait where they are and need not walk home through floodwater, which breaks the chain to Gates C1 and C3.",
+     "[Deterrence][Individual] Spare supply of essential regular medication kept at work and in the commuting bag: A few days' supply away from home means a long delay does not interrupt needed medication, which breaks the chain to Gate C1.",
+     "[Deterrence][Organization] Long-life emergency supplies for all staff kept at the workplace under a contract that replaces them before they expire (5-year water and food, thermal blankets): Stranded staff have water, food and warmth and can stay overnight, so no one has to walk home through floodwater, and no one has to remember to rotate the stock, which breaks the chain to Gates C1 and C3.",
+     "[Deterrence][Both] Winter kit kept in the car all season (blankets, disposable heat packs, a snow shovel, water and a phone power bank): The person can wait with the engine off and stay warm, so no one has to run the engine for hours, which breaks the chain to Gates C1 and C2.",
      "[Detection][Both] Battery-powered carbon monoxide alarm kept in the car: If the alarm is rated for the cold inside a parked car, it sounds before carbon monoxide reaches a dangerous level, so people switch off the engine and get fresh air, which breaks the chain to Gate C2. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Individual] Choosing an electric car when replacing the car: An electric car makes no exhaust, so a car buried in snow does not fill with carbon monoxide, which breaks the chain to Gate C2; snow can still block the doors.",
-     "[Deterrence][Individual] Seat and steering-wheel heaters in the car (factory-fitted or added): In an electric car they keep people warm on less power than the cabin heater, so the battery lasts longer, which breaks the chain to Gate C. Limit: in a petrol or diesel car, owner manuals (e.g. Honda, Toyota) say not to use them with the engine off, because they can run down the battery, so they do not protect against carbon monoxide."
+     "[Deterrence][Individual] Seat and steering-wheel heaters in the car (factory-fitted or added): In an electric car they keep people warm on less power than the cabin heater, so the battery lasts longer, which breaks the chain to Gate C1. Limit: in a petrol or diesel car, owner manuals (e.g. Honda, Toyota) say not to use them with the engine off, because they can run down the battery, so they do not protect against carbon monoxide."
     ],
     "Gate C2: the car is buried in snow and, with the engine running, exhaust gas enters the car and people are poisoned by carbon monoxide": []
    },
    "worst_case_shields": [
-    "(via Gate C) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home.",
-    "(via Gate C) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and part of the lost wages are paid if staff are hurt on the way home by a reasonable route."
+    "(via Gate C3) [Recovery][Individual] Personal accident insurance (a policy that also covers injuries in natural disasters): Treatment and related costs are paid if the person is injured while stranded or on the way home.",
+    "(via Gate C3) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and part of the lost wages are paid if staff are hurt on the way home by a reasonable route."
    ],
-   "last_checked": "2026-12-16 23:30"
+   "last_checked": "2026-12-30 11:00"
   },
   "cut_off_community": {
    "keywords": [
@@ -10523,8 +10534,8 @@ export const KB = {
  }
 };
 export const CATALOGUE = {
- "about": "General kinds of shield for worries that are not in the knowledge base. Each is set up once and then keeps working without the person's judgment. Drawn from the knowledge base and generalised: no product, programme, law or phone number. Checked 2026-11-28.",
- "last_checked": "2026-11-28",
+ "about": "General kinds of shield for worries that are not in the knowledge base. Each is set up once and then keeps working without the person's judgment. Drawn from the knowledge base and generalised: no product, programme, law or phone number. Checked 2026-11-28; types reviewed 2026-12-30.",
+ "last_checked": "2026-12-30",
  "shields": [
   {
    "domain": "calls and messages",
@@ -10727,7 +10738,7 @@ export const CATALOGUE = {
    "name": "A low daily transfer limit for new payees, set in advance",
    "type": "defense",
    "actor": "individual",
-   "stops": "a large transfer to a scammer"
+   "stops": "losing your savings to a scammer"
   },
   {
    "domain": "money and cards",
@@ -10753,7 +10764,7 @@ export const CATALOGUE = {
   {
    "domain": "money and cards",
    "name": "Card controls in the banking app (instant freeze, online and abroad use off)",
-   "type": "defense",
+   "type": "deterrence",
    "actor": "individual",
    "stops": "a lost or stolen card being used"
   },
@@ -10788,7 +10799,7 @@ export const CATALOGUE = {
   {
    "domain": "money and cards",
    "name": "Paying by credit card rather than bank transfer or gift cards, set as the default payment method",
-   "type": "defense",
+   "type": "deterrence",
    "actor": "individual",
    "stops": "a payment that cannot be reversed"
   },
@@ -10921,7 +10932,7 @@ export const CATALOGUE = {
   {
    "domain": "home and property",
    "name": "An automatic water shut-off valve",
-   "type": "defense",
+   "type": "detection",
    "actor": "individual",
    "stops": "a leak causing major water damage"
   },
@@ -10935,7 +10946,7 @@ export const CATALOGUE = {
   {
    "domain": "home and property",
    "name": "A backup power source (power bank, portable power station or generator used outdoors)",
-   "type": "defense",
+   "type": "deterrence",
    "actor": "individual",
    "stops": "losing light, phone and medical or heating power in a power cut"
   },
@@ -10963,7 +10974,7 @@ export const CATALOGUE = {
   {
    "domain": "disaster and travel",
    "name": "An emergency kit with water, food and medicines at home and at work",
-   "type": "defense",
+   "type": "deterrence",
    "actor": "individual",
    "stops": "going without essentials after a disaster"
   },
@@ -10991,7 +11002,7 @@ export const CATALOGUE = {
   {
    "domain": "buying and selling",
    "name": "Buying only through a platform that holds payment until delivery",
-   "type": "defense",
+   "type": "deterrence",
    "actor": "individual",
    "stops": "paying for goods or tickets that never come"
   },
@@ -11019,14 +11030,14 @@ export const CATALOGUE = {
   {
    "domain": "disaster and travel",
    "name": "A cold-weather kit at home (warm bedding, layers, battery lights and radio, food that needs no cooking)",
-   "type": "defense",
+   "type": "deterrence",
    "actor": "individual",
    "stops": "getting dangerously cold or cut off during a long power cut"
   },
   {
    "domain": "disaster and travel",
    "name": "A heat source that needs no mains power, installed and vented for indoor use",
-   "type": "defense",
+   "type": "deterrence",
    "actor": "individual",
    "stops": "the home losing all heat in a long power cut"
   }
