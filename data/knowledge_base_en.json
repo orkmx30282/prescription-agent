@@ -2690,6 +2690,10 @@
     },
     "start_threat_organization": "Staff are stranded with no way home",
     "if_happening_now_by_entry": {
+     "A1": {
+      "individual": "If trains or buses have stopped now, stay inside a safe building, such as your workplace or a station, until it is safe to travel. Do not walk or drive through floodwater: 6 inches (15 cm) of fast-moving water can knock an adult over. If water is rising around the building, go to a higher floor. Tell someone where you are and save your phone's battery. If you are in danger, call for help (US 911, UK 999, Australia 000, Japan 119).",
+      "organization": "If staff cannot get home now, keep them inside the building if it is safe, and open the emergency supplies. Do not send anyone out through floodwater: 6 inches (15 cm) of fast-moving water can knock an adult over. If water is rising around the building, move everyone to a higher floor. If anyone is in danger, call for help (US 911, UK 999, Australia 000, Japan 119)."
+     },
      "A2": "If your car is stuck in snow now, switch off the engine as much as you can and keep warm with blankets and extra clothes. If snow covers the exhaust pipe, switch the engine off at once and get fresh air, and clear the snow around the exhaust before you run it again: a window opened a little is not enough. Report the blocked road (Japan: road emergency line #9910). If anyone has a headache, feels sick or dizzy, or is hard to wake, call an ambulance (US 911, UK 999, Australia 000, Japan 119)."
     }
    },
@@ -2721,6 +2725,73 @@
     "(via Gate C) [Recovery][Organization] Workers' accident compensation insurance that covers commuting (Japan: commuting injuries are covered by workers' accident compensation insurance; elsewhere, employer's personal accident cover for staff): Treatment and part of the lost wages are paid if staff are hurt on the way home by a reasonable route."
    ],
    "last_checked": "2026-12-16 23:30"
+  },
+  "cut_off_community": {
+   "keywords": [
+    "our village could be cut off",
+    "only road to our village",
+    "road to our home washed out",
+    "landslide blocks the only road",
+    "community cut off after a storm",
+    "isolated by floodwater",
+    "bridge washed out and no way out",
+    "snowed in with no open road",
+    "supplies cannot reach our village",
+    "residents' association and a cut-off village",
+    "孤立集落",
+    "道路が寸断されて孤立",
+    "集落に通じる道が一本しかない"
+   ],
+   "definition": "Every road to the home or village is cut by a landslide, a flood or snow, and the people there are left without supplies, contact or medical help.",
+   "stop_rule_type": "single",
+   "max_depth": "D",
+   "entry_routes": [
+    "A: heavy rain, an earthquake or heavy snow strikes the area → B (every road to the home is cut: starting threat) → C1 (essential supplies at home run out) / C2 (nobody outside can be called because the phones are down) → D (a sick or injured person dies because no treatment arrives)"
+   ],
+   "note": "Single type. [Subject] A household whose home is undamaged but whose roads are cut, or the residents' association or municipality of such a village. For someone who cannot get home from work or a trip, use stranded_away_from_home; for a landslide or flood that hits the home itself, use landslide or storm_flood; for a power cut or water outage on its own, use home_lifeline_outage. STOP Rule: heavy rain, an earthquake or heavy snow occurs (cannot be controlled). Never use 'living in a remote place' as the STOP Rule. A (heavy rain, an earthquake or heavy snow strikes the area) → B (every road to the home is cut: starting threat) → C1 (essential supplies at home run out: final threat) and B → C2 (nobody outside can be called because the phones are down) → D (a sick or injured person dies because no treatment arrives: final threat). The worst cases are C1 and D; state '(via Gate C1)' or '(via Gate D)'. For an individual, Gate D stays empty: no measure a household sets up brings treatment in. Leaving early, checking on neighbours and rotating food depend on people's own repeated actions and are not shields.",
+   "structure": {
+    "stop_rule": "Heavy rain, an earthquake or heavy snow occurs (cannot be controlled)",
+    "start_threat": "Every road to the home is cut",
+    "threat_chain": "A → B (starting threat) → C1 / C2; C2 → D",
+    "gates_without_shields": {
+     "C1": "essential supplies at home run out",
+     "D": "a sick or injured person dies because no treatment arrives"
+    },
+    "final_gates": [
+     "C1",
+     "D"
+    ],
+    "words_by_audience": {
+     "B": {
+      "organization": "every road to the village is cut"
+     },
+     "C1": {
+      "organization": "essential supplies in the village run out"
+     }
+    },
+    "start_threat_organization": "Every road to the village is cut",
+    "if_happening_now": "If your roads are cut now, do not walk or drive onto a damaged or flooded road. Tell the emergency services or your local authority where you are, how many people are with you and who needs medicine or treatment. If the phone does not work, try satellite SOS outdoors with a clear view of the sky. If someone's life is in danger, call for help (US 911, UK 999, Australia 000, Japan 119)."
+   },
+   "key_shields": {
+    "Gate A: heavy rain, an earthquake or heavy snow strikes the area": [
+     "[Deterrence][Individual] Choosing a home with two or more separate roads out, away from landslide and flood zones (when moving): If one road is cut, another stays open, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Slope stabilisation works beside the access road (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not fall onto the road, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Scour protection around the piers and abutments of the access bridge (rock riprap or concrete blocks, designed by an engineer): Floodwater does not wash away the ground under the foundations and the bridge stays standing, which breaks the chain to Gate B."
+    ],
+    "Gate B: every road to the home is cut (starting threat)": [
+     "[Defense][Individual] Long-life water and food for at least a week kept at home (for example, 5-year water and food): The household can live on it until a road opens or supplies are flown in, which breaks the chain to Gate C1.",
+     "[Defense][Individual] Spare supply of essential regular medication kept at home: A closed road does not interrupt the medicine, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Community stockpile of water, food, medical supplies and portable toilets kept inside the village: Residents have supplies while the road is closed, which breaks the chain to Gate C1.",
+     "[Defense][Organization] Resupply procedure for cut-off communities agreed in advance (e.g. Australia: the Queensland Resupply Manual): Essential goods can be brought in by air or water, which breaks the chain to Gate C1.",
+     "[Defense][Individual] Phone with SOS by satellite (iPhone 14 or later in the US, UK, Australia and Japan): Emergency services can be reached outdoors even when no mobile network works, which breaks the chain to Gate C2.",
+     "[Defense][Organization] Satellite phone and emergency generator kept in the village: Residents can call out when the ground network and the power are down, which breaks the chain to Gate C2."
+    ],
+    "Gate C2: nobody outside can be called because the phones are down": [
+     "[Defense][Organization] Helicopter landing site designated and kept clear near the village: A sick or injured person can be flown out while the roads are closed, which breaks the chain to Gate D."
+    ]
+   },
+   "worst_case_shields": [],
+   "last_checked": "2026-12-30 09:35"
   },
   "fake_online_shop": {
    "keywords": [
