@@ -2574,7 +2574,8 @@ export const KB = {
    "key_shields": {
     "Gate A: heavy rain, an earthquake or heavy snow strikes the area": [
      "[Deterrence][Individual] Choosing a home with two or more separate roads out, away from landslide and flood zones (when moving): If one road is cut, another stays open, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Slope stabilisation works beside the access road (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not fall onto the road, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Slope stabilisation works beside the access road (drainage, retaining walls, ground anchors, rock netting designed by an engineer): Rainwater drains out and the slope is held, so it does not fall onto the road, which breaks the chain to Gate B.",
+     "[Deterrence][Organization] Scour protection around the piers and abutments of the access bridge (rock riprap or concrete blocks, designed by an engineer): Floodwater does not wash away the ground under the foundations and the bridge stays standing, which breaks the chain to Gate B."
     ],
     "Gate B: every road to the home is cut (starting threat)": [
      "[Defense][Individual] Long-life water and food for at least a week kept at home (for example, 5-year water and food): The household can live on it until a road opens or supplies are flown in, which breaks the chain to Gate C1.",
@@ -2589,7 +2590,7 @@ export const KB = {
     ]
    },
    "worst_case_shields": [],
-   "last_checked": "2026-12-30 08:20"
+   "last_checked": "2026-12-30 09:35"
   },
   "fake_online_shop": {
    "keywords": [
