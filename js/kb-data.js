@@ -13,7 +13,7 @@ export const KB = {
    "Remove all human-dependent or willpower-based wording (be careful, educate, keep in mind, etc.)",
    "Use shields:[] only when no effective shield exists. Inventing a shield to fill the gap is strictly forbidden",
    "Shields fall into four types: [Deterrence], [Defense], [Detection] and [Recovery]. [Deterrence] (before the threat) is direct deterrence that prevents the threat itself. [Defense] (limits the damage), [Detection] (catches it early) and [Recovery] (restores the original state) work after the threat occurs and break the chain to later threats or to the worst case (indirect deterrence). An indirect-deterrence shield is written at the later gate whose threat it stops, and names that gate. A one-off response that stops neither a later threat nor the worst case is not a shield. Insurance, compensation and public support are [Recovery]. A stock, a spare or a second way of doing the same thing that is in place beforehand is [Deterrence]: it keeps the threat of its own gate from happening. Decide with two yes-or-no questions. (1) When the shield works as it is set, is the threat of this gate stopped completely, not only made smaller or less likely? It need not catch every case. If yes, it belongs at this gate. (2) If no, does it stop the threat of a later gate? If yes, it belongs at that later gate; if no, it is not a shield. A limit on payments does not stop \"the person sends money\", but it can stop \"the savings are lost\"",
-   "[Detection] notices that an earlier threat has happened, so it works for a gate after that one. Choose first a detection shield that stops the threat by itself once it has found it. One that asks a person to decide is also a shield when their decision leads to stopping the threat. One that only tells, records or leaves evidence, such as a recording doorbell, is not a shield",
+   "[Detection] notices that an earlier threat has happened, so it works for a gate after that one. Choose first a detection shield that stops the threat by itself once it has found it. One that asks a person to decide is also a shield when their decision leads to stopping the threat. One that only tells, records or leaves evidence is not a shield for the act it records. A camera can be [Deterrence] when the offender notices it before the act and the threat of this gate does not happen if they give up; say that it is not enough alone and use it with other shields. A camera that finds something wrong and sets off an alarm or brings someone who steps in is [Detection]",
    "Adopt [Deterrence] first. Within [Deterrence], consider measures that remove the target, function or entry point the threat acts on (the vulnerability itself) before measures that recognize and block what arrives",
    "Shield owner: a shield must be a measure the subject of the worry can choose to put in place themselves (installing a device, configuring a setting, signing a contract, joining a scheme, registering for a service, etc.). Systems run by companies, local or national government or service providers count as shields only when the subject can join, register or apply for them. Measures by others that the subject cannot choose (an employer's work rules, a city's facilities, a government issuing warnings, a transit operator's decisions, etc.) are not shields",
    "Where a shield goes: a gate is a threat; a shield keeps that gate's threat from happening, so it is written at that gate and ends \"..., which breaks the chain to Gate X\" with X that gate. Example: a shield that keeps scam emails from reaching you is written at Gate B (the scam email arrives). Do not place shields with the same function at consecutive gates. The last gate is a gate too and can have shields. The worst case comes after it: the subject falls into it only when the last gate is breached. A [Recovery] shield that then restores what was lost breaks the chain to the worst case, so it is written at the worst case",
@@ -431,7 +431,8 @@ export const KB = {
     "Gate C: panics because of urgency and secrecy": [
      "[Deterrence][Individual] Blocking gift-card and crypto purchases on your card where the bank offers it: Card purchases of gift cards or crypto are blocked, so the usual untraceable payment methods are unavailable, which breaks the chain to Gate D1.",
      "[Deterrence][Individual] Disabling remote-access tools you do not use (do not install AnyDesk or TeamViewer; Windows Remote Assistance off): Without remote-access software or permissions, it is harder for a scammer to take control of the computer, which breaks the chain to Gate D2.",
-     "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate D1. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning."
+     "[Detection][Individual] Confirmation of Payee (UK and Australia; euro area: Verification of Payee, required for euro transfers since 9 October 2025) and new-payee holds: The bank checks whether the payee name matches the account and warns or delays first-time payments, which breaks the chain to Gate D1. Limit: a name mismatch only brings a warning, and a scammer can tell the person to ignore it; a hold on a first-time payment still delays the money by itself. The final decision rests with whoever receives the warning.",
+     "[Deterrence][Individual] Video doorbell with recording: Someone who comes to collect cash or cards may leave when they notice the camera, and then nothing is handed over, which breaks the chain to Gate D2. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields. The recording does not bring back money already handed over."
     ],
     "Gate D1: sends money": [
      "[Detection][Individual] Instant transaction alerts sent to you and a trusted family member: Alerts let a family member spot the payment and call the bank at once, which breaks the chain to Gate E. The final decision and action rest with whoever receives the alert.",
@@ -470,6 +471,10 @@ export const KB = {
       "A1",
       "A2",
       "A3"
+     ],
+     "Video doorbell with recording": [
+      "A1",
+      "A2"
      ]
     },
     "if_happening_now": "Hang up, and call the bank, agency or relative back on a number you already have. Real police do not show a badge or an arrest warrant on a video call or in a message app, and never ask you to move or send money. If money or card details have gone: call your bank or card issuer at once on the number on your card (UK: dial 159), then the police (Japan: #9110).",
@@ -1061,7 +1066,7 @@ export const KB = {
     ],
     "Gate A4: some staff want to film pranks or bad behaviour at work": [
      "[Deterrence][Organization] Personal phones kept in lockers during shifts, with the locker area and the work area separated by a door: There is no camera at hand in the kitchen or on the shop floor, which breaks the chain to Gate C.",
-     "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate C. Limit: not in changing rooms, toilets or break rooms."
+     "[Deterrence][Organization] Recorded cameras, with a notice, over kitchens, stock rooms and other work areas: Staff know that what they do is on record, which deters pranks and breaks the chain to Gate C. Limit: not in changing rooms, toilets or break rooms. Some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate C: work or personal information, photos or videos are posted": [
      "[Deterrence][Individual] Private social-media account with posts limited to friends: Strangers cannot see your posts and profile, so a post does not spread to them and they cannot collect and combine your details, which breaks the chain to Gates D1 and D2.",
@@ -1213,7 +1218,7 @@ export const KB = {
     ],
     "Gate A3: forced entry by breaking glass or forcing the lock": [
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B.",
+     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Detection][Individual] Car alarm with tilt and motion sensors: Tampering triggers the alarm and a phone alert, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A4: thieves cut the catalytic converter or other valuable parts off the parked car": [
@@ -1223,7 +1228,7 @@ export const KB = {
      "[Deterrence][Individual] Maker's add-on start lock that arms itself each time the driver gets out (Japan: Toyota's Smart Upgrade Switch Security System, for some Alphard, Vellfire and Land Cruiser models): Once it is set to stay on, the engine starts only with both the smart key and approval in the owner's phone app, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Aftermarket immobilizer needing a PIN or key tag (UK: e.g. Autowatch Ghost, which is TASSA verified): The engine will not start without a PIN code or tag even if the car's own system is bypassed, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Locked garage or gated parking: The car is kept where thieves cannot reach it, which breaks the chain to Gate B.",
-     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B.",
+     "[Deterrence][Individual] Dash camera with parking mode or a home security camera covering the driveway: Approaches to the car are recorded continuously, which deters and documents the attempt and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Deterrence][Individual] Maker's start lock set to arm by itself when the doors are locked (Japan: Toyota's My Car Start Lock with the automatic setting, for cars with the T-Connect (25) plan, from December 2025): The engine does not start until the lock is released in the owner's phone app or with a PIN on the car's screen, which breaks the chain to Gate B."
     ],
     "Gate B: the car is driven or carried away": [
@@ -1311,7 +1316,7 @@ export const KB = {
     ],
     "Gate B1: home or workplace is identified": [],
     "Gate B2: contact and threats": [
-     "[Deterrence][Individual] Video doorbell and cameras with cloud recording: Visible cameras put a stalker off, and anyone approaching the home is recorded automatically and the footage is kept off-site as evidence, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Video doorbell and cameras with cloud recording: Visible cameras put a stalker off, and anyone approaching the home is recorded automatically and the footage is kept off-site as evidence, which breaks the chain to Gate C. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate C: routines are learned": [
      "[Defense][Individual] Protection order (US: civil protection or restraining order; UK: non-molestation order; Australia: apprehended violence order or intervention order; Japan: a prohibition order under the Anti-Stalking Act, requested through the police): An official order bans contact and approach, and breaching it can be punished, in many places as a crime, which breaks the chain to Gate D.",
@@ -1589,7 +1594,7 @@ export const KB = {
    "note": "Single type. STOP Rule: burglars and organized gangs plan and carry out break-ins and robberies at homes (cannot be controlled). Gates run in order: A (burglars look for a home to target) → B (the home is chosen and the intruders prepare to break in) → C (the intruders get in: starting threat) → D1 (the intruders turn violent toward the family) → E1 (someone in the home is seriously hurt or killed: final threat); C → D2 (money and valuables are taken and the home is damaged) → E2 (the family is left with financial loss and lasting fear: final threat). Draw both paths when someone may be at home or the worry does not say; leave out D1 and E1 only when the worry is about an empty home. The worst cases are E1 and E2; state '(via Gate E1)' or '(via Gate E2)'. Before the home is chosen (Gate A) is the biggest chance to intervene. After entry (Gate C onward), shields assume no resistance or negotiation: a 'give them everything, don't resist' plan is the protection of life; say it in the reply, not as a shield. Gates D1, D2, E1 and E2 stay empty: their chains are broken at Gate C, and the costs are covered in the worst cases. Never use 'lack of security awareness' or 'forgetting to lock up' as the STOP Rule.",
    "key_shields": {
     "Gate A: burglars look for a home to target": [
-     "[Deterrence][Individual] Visible security cameras with night vision and motion-activated lights: Approaches are recorded and lit automatically, which deters casing and breaks the chain to Gate B.",
+     "[Deterrence][Individual] Visible security cameras with night vision and motion-activated lights: Approaches are recorded and lit automatically, which deters casing and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Deterrence][Individual] Private social-media settings (hide travel and purchases): Posts showing absence or valuables are visible only to approved people, which breaks the chain to Gate B.",
      "[Deterrence][Individual] Parcel locker or delivery box and smart lights on timers: Parcels do not pile up and lights come on as usual, so the house does not look empty, which breaks the chain to Gate B."
     ],
@@ -3705,7 +3710,7 @@ export const KB = {
      "[Detection][Organization] Thermal cameras and gas detection over indoor parking and charging bays, with an isolation switch that cuts power to the chargers in a fire (UK government guidance on covered car parks): a vehicle heating up can be found early and the power to the chargers cut, which breaks the chain to Gate C. Limit: fire can still spread if suppression is not fitted. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A3: another vehicle in the car park or on the ship catches fire, or someone means to set the vehicle alight": [
-     "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate C.",
+     "[Deterrence][Individual] Motion-activated security lights and a camera covering the driveway or parking space: Someone who means to set the car alight is lit up and recorded, so most give up, which breaks the chain to Gate C. Limit: some people go on even when they notice the light and the camera, so do not rely on this alone; use it with other shields.",
      "[Defense][Organization] Sprinklers or a deluge system sized for vehicle fires in car parks and on vehicle decks: A burning vehicle is soaked and the fire is held to one bay, so it does not spread to the next vehicle, which breaks the chain to Gate C."
     ],
     "Gate C: the vehicle is on fire (starting threat)": [
@@ -5320,7 +5325,7 @@ export const KB = {
     "Gate A1: shoplifters, including organized gangs, take goods while the shop is open": [
      "[Detection][Organization] Electronic article surveillance tags and exit gates (or RFID tags that also count stock): Unpaid goods set off an alarm at the door, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Locked display cases or dispensers for high-value goods, and self-checkouts with weight checks or camera checks: The most-stolen goods cannot be taken without staff, and items not scanned are flagged, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Visible CCTV with public-view monitors at the entrance: People see that they are recorded as they come in, which deters theft and breaks the chain to Gate B."
+     "[Deterrence][Organization] Visible CCTV with public-view monitors at the entrance: People see that they are recorded as they come in, which deters theft and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate A2: burglars break into a shop, office, warehouse or construction site when it is closed (stock, cash, tools, copper, IT equipment)": [
      "[Detection][Organization] Monitored intruder alarm (US: UL-listed central station; UK: NSI or SSAIB-approved; Japan: security company monitoring) with sensors on doors, windows and roofs: A break-in is reported so that a guard or the police can come, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
@@ -6258,13 +6263,13 @@ export const KB = {
    },
    "key_shields": {
     "Gate A1: offenders in crowded trains and public places (groping, hidden cameras, upskirting)": [
-     "[Deterrence][Both] Cameras in train carriages and stations, and women-only carriages at peak times where operators run them (Japan: in-car cameras on major lines and women-only cars): Offenders know they are recorded and have fewer chances, which breaks the chain to Gate B.",
+     "[Deterrence][Both] Cameras in train carriages and stations, and women-only carriages at peak times where operators run them (Japan: in-car cameras on major lines and women-only cars): Offenders know they are recorded and have fewer chances, which breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields.",
      "[Detection][Organization] Hidden-camera detection sweeps and tamper-evident fittings in toilets and changing rooms, under a contract with a security firm: Hidden cameras are found and removed, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert."
     ],
     "Gate A2: offenders who target people walking alone or who spike drinks": [
      "[Detection][Individual] Phone emergency SOS set up in advance (pressing the side button several times calls emergency services and shares your location with chosen contacts; Android and iPhone): The emergency call starts without dialling and your contacts are sent your location, which breaks the chain to Gate C. Limit: on iPhone the contacts are told after the call ends, and if you cannot speak, texting the emergency number works only in some countries. The final decision and action rest with whoever receives the alert.",
      "[Detection][Individual] Automatic arrival check (iPhone: Check In; Pixel: Safety Check): if the person does not arrive on time and does not respond, the phone sends their location to chosen family or friends by itself, which breaks the chain to Gate C. Limit: it must be started before setting off, and help comes only as fast as those contacts can act. The final decision and action rest with whoever receives the alert.",
-     "[Deterrence][Organization] Lighting and recorded cameras on the paths, car parks and entrances the organization controls: Someone who looks for a person alone in the dark is lit up and recorded, so fewer try, which breaks the chain to Gate B."
+     "[Deterrence][Organization] Lighting and recorded cameras on the paths, car parks and entrances the organization controls: Someone who looks for a person alone in the dark is lit up and recorded, so fewer try, which breaks the chain to Gate B. Limit: some people go on even when they notice the light and the cameras, so do not rely on this alone; use it with other shields."
     ],
     "Gate A3: offenders inside an organization (a workplace, school, club or care setting) who use their position or private spaces": [
      "[Deterrence][Organization] Criminal record checks before hiring staff who work with children or vulnerable adults (Japan: the Japanese DBS system, from 25 December 2026, required of schools and licensed nurseries, and of clubs and cram schools only if they are certified; UK: DBS checks; US: state background checks): People with sexual offence records can be found and kept out of these roles, which breaks the chain to Gate B.",
@@ -6496,7 +6501,7 @@ export const KB = {
    "key_shields": {
     "Gate A1: a customer, patient, visitor or intruder becomes abusive or violent toward staff": [
      "[Deterrence][Organization] Counters and reception desks designed with a safe distance or screen and a staff-only exit, and access control to back offices: An angry visitor cannot reach staff, and staff can leave, which breaks the chain to Gate B.",
-     "[Deterrence][Organization] Visible cameras and body cameras with notices, and call recording with an announcement at the start of each call: People know they are recorded, which deters abuse and breaks the chain to Gate B.",
+     "[Deterrence][Organization] Visible cameras and body cameras with notices, and call recording with an announcement at the start of each call: People know they are recorded, which deters abuse and breaks the chain to Gate B. Limit: some people go on even when they notice the cameras, so do not rely on this alone; use it with other shields.",
      "[Deterrence][Organization] Phone and chat systems that end a call after a set time or when abuse is flagged, with automated replies for repeat abusers: Abusive callers cannot hold staff on the line, which breaks the chain to Gate B.",
      "[Detection][Organization] Panic buttons at desks and wearable alarms linked to security or the police: Help is called at once, without anyone having to make a phone call, which breaks the chain to Gate C1. The final decision and action rest with whoever receives the alert."
     ],
@@ -6573,7 +6578,7 @@ export const KB = {
    },
    "key_shields": {
     "Gate A: a boss or colleague harasses someone (abusive words, isolation, impossible demands, or pressure over pregnancy, childcare or care leave)": [
-     "[Deterrence][Organization] Automatic recording of calls and online meetings with a notice, and work chat and email kept where users cannot delete them (journaling or legal hold): What is said is on record and everyone knows it, which deters abuse and breaks the chain to Gate B.",
+     "[Deterrence][Organization] Automatic recording of calls and online meetings with a notice, and work chat and email kept where users cannot delete them (journaling or legal hold): What is said is on record and everyone knows it, which deters abuse and breaks the chain to Gate B. Limit: some people go on even when they know of the recording, so do not rely on this alone; use it with other shields.",
      "[Detection][Organization] Automatic detection of abusive language in work chat and email, with alerts sent to a team outside the line management: Repeated abuse is flagged without anyone having to come forward, which breaks the chain to Gate B. The final decision and action rest with whoever receives the alert.",
      "[Deterrence][Organization] Evaluations, transfers and dismissals that one manager cannot decide alone (several reviewers and HR approval built into the HR system): A harasser cannot use ratings or transfers as a weapon, which breaks the chain to Gate B.",
      "[Detection][Individual] A safety app that starts recording on its own when it detects a loud sound or is started by voice, used only where recording is lawful and only for conversations the person takes part in: Abuse can be recorded without the person having to touch the phone at that moment, which breaks the chain to Gate B. Limit: detection is not certain, and such apps are not available on every phone or in every country."
@@ -8816,7 +8821,7 @@ export const KB = {
      "[Deterrence][Individual] Motion-activated floodlights around the empty house: anyone who comes onto the property after dark is lit up at once, which deters arsonists and breaks the chain to Gate B."
     ],
     "Gate A2: thieves, vandals or squatters pick out the empty house": [
-     "[Deterrence][Individual] Visible security cameras that work without Wi-Fi at the empty house (cellular cameras on 4G LTE, e.g. Arlo Go 2): approaches are recorded even where the house has no internet connection, which can deter thieves and squatters and breaks the chain to Gate B."
+     "[Deterrence][Individual] Visible security cameras that work without Wi-Fi at the empty house (cellular cameras on 4G LTE, e.g. Arlo Go 2): approaches are recorded even where the house has no internet connection, which can deter thieves and squatters and breaks the chain to Gate B. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate A3: storms, rain and age wear out the roof, walls and fences of the empty house": [
      "[Deterrence][Individual] Demolishing the empty house, or selling it to someone who will use it (Japan: some municipalities pay part of the demolition cost): There is no longer an empty building to fall apart, which breaks the chain to Gate C3.",
@@ -9645,7 +9650,7 @@ export const KB = {
    "key_shields": {
     "Gate A: noise or another nuisance comes from a neighbor's home day after day": [],
     "Gate B: the neighbors quarrel face to face, and one turns hostile (starting threat)": [
-     "[Deterrence][Individual] Video door phone that records everyone who rings (Japan: e.g. Panasonic's video door phones, which save about 30 seconds for each visitor): The person can answer from behind a locked door, and a neighbor who knows of the recording has a reason to hold back, which breaks the chain to Gate C."
+     "[Deterrence][Individual] Video door phone that records everyone who rings (Japan: e.g. Panasonic's video door phones, which save about 30 seconds for each visitor): The person can answer from behind a locked door, and a neighbor who knows of the recording has a reason to hold back, which breaks the chain to Gate C. Limit: some people go on even when they notice the camera, so do not rely on this alone; use it with other shields."
     ],
     "Gate C: the hostile neighbor comes to the door, threatens or harasses the person": []
    },
