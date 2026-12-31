@@ -3,6 +3,7 @@
 import { PrescriptionRules } from "./rules.js";
 import { WorrySearch } from "./worry-search.js";
 import { PrescriptionText } from "./prescription-text.js";
+import { Feedback } from "./feedback.js";
 import { SuggestWorry } from "./suggest-worry.js";
 
 /**
@@ -786,6 +787,7 @@ export class App extends PrescriptionText {
     const draft = Boolean(map && map.category === PrescriptionRules.UNREGISTERED);
     this.mapBanner.hidden = !draft;
     SuggestWorry.show(draft ? App.asText(map) : "");
+    Feedback.show(map ? `${draft ? "AI draft" : map.category} (${map.audience})` : "");
     this.mapWorstHeading.hidden = !map;
     this.renderChoice();
     if (!map) {
@@ -884,3 +886,4 @@ export class App extends PrescriptionText {
 App.page = new App();
 App.page.bind();
 SuggestWorry.bind();
+Feedback.bind();

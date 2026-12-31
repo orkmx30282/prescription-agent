@@ -216,3 +216,14 @@ select { max-width: 100%; }
 .suggest summary { cursor: pointer; font-weight: 600; color: var(--blue); }
 .suggest textarea { display: block; box-sizing: border-box; width: 100%; margin: 6px 0 10px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
 #suggest-send { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; padding: 8px 16px; }
+.feedback { margin-top: 20px; border: 2px solid var(--blue); border-radius: 8px; padding: 12px 16px; }
+.feedback h3 { margin: 0 0 8px; }
+.feedback fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+.feedback legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.feedback fieldset label { display: inline-block; font-weight: 400; margin: 2px 10px 2px 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.feedback fieldset label:has(input:checked) { border-color: var(--blue); background: #eff6ff; }
+.feedback textarea { display: block; width: 100%; max-width: 760px; margin: 6px 0 10px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
+.feedback-trap { position: absolute; left: -9999px; }
+#feedback-send { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; padding: 8px 24px; }
+#feedback-status { font-weight: 600; margin: 8px 0 0; }
+#feedback-status:empty { display: none; }

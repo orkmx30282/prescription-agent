@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Feedback form</title>
+</head>
+<body>
+<!-- Netlify finds this form at deploy time and keeps what js/feedback.js sends to it. Users fill in
+     the form on the main page, not this one. Keep the field names the same as in js/feedback.js. -->
+<form name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-nsdeploy-ignore hidden>
+    <input name="bot-field">
+    <input name="prescription">
+    <input name="clear">
+    <input name="shield">
+    <textarea name="comment"></textarea>
+</form>
+<p><a href="./">Go to Prescriptions for Peace of Mind</a></p>
+</body>
+</html>

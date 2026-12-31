@@ -130,6 +130,29 @@
         <button id="copy-map-text" type="button" hidden>Copy as text</button>
         <button id="clear-map" type="button" hidden>Clear the prescription</button>
         <p id="copy-status" role="status" aria-live="polite"></p>
+        <section id="feedback" class="feedback" aria-labelledby="feedback-heading" data-nsdeploy-ignore hidden>
+            <h3 id="feedback-heading">Did this prescription help?</h3>
+            <form id="feedback-form" data-nsdeploy-ignore>
+                <fieldset>
+                    <legend>Was it easy to understand?</legend>
+                    <label><input type="radio" name="clear" value="yes"> Yes</label>
+                    <label><input type="radio" name="clear" value="partly"> Partly</label>
+                    <label><input type="radio" name="clear" value="no"> No</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Will you set up one of its shields?</legend>
+                    <label><input type="radio" name="shield" value="yes"> Yes</label>
+                    <label><input type="radio" name="shield" value="not sure"> Not sure</label>
+                    <label><input type="radio" name="shield" value="no"> No</label>
+                </fieldset>
+                <label for="feedback-comment">What was missing or hard to do? (optional)</label>
+                <textarea id="feedback-comment" name="comment" rows="3" maxlength="500"></textarea>
+                <p class="feedback-trap" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                <button id="feedback-send" type="submit">Send</button>
+                <p class="start-note">No sign-up, and nothing is made public. We receive your answers and the name of this prescription, not the worry you wrote. Please leave out names. Netlify, which hosts this site, also records your IP address.</p>
+            </form>
+            <p id="feedback-status" role="status" aria-live="polite"></p>
+        </section>
         <details id="suggest-worry" class="suggest" hidden>
             <summary>Suggest this worry for our knowledge base</summary>
             <p>We do not receive this draft. If you share it, the author can check it, correct it and add it, so the next person with this worry gets a checked prescription.</p>
