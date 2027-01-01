@@ -1,0 +1,9 @@
+id,seconds_to_prescription,result,retried_when_busy
+4-3,8.7,wrong category (industrial_major_accident),no
+u-3,16.4,draft,yes
+u-4,22.6,draft,no
+u-5,,no answer (too many requests twice),yes
+u-6,17.4,draft,no
+u-8,10.4,draft,no
+u-9,14.9,draft,no
+u-10,12.0,draft,no

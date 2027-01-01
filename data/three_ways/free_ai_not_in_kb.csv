@@ -1,0 +1,25 @@
+round,id,result,detail
+1,4-3,wrong category,major industrial accidents (battery fire shields)
+1,u-3,pass,draft
+1,u-4,fail,draft: a last-gate shield is written as cutting off the worst case
+1,u-5,wrong category,wasp nest near the home
+1,u-6,no answer,service busy
+1,u-8,wrong category,artwork broken in an exhibition (earthquake shields)
+1,u-9,pass,draft
+1,u-10,fail,draft: a last-gate shield is written as cutting off the worst case
+2,4-3,wrong category,"disaster, supply stop, war or sanctions"
+2,u-3,fail,no prescription drawn
+2,u-4,fail,draft: a last-gate shield is written as cutting off the worst case
+2,u-5,wrong category,wasp nest near the home
+2,u-6,wrong category,guest hurt on an attraction (zip line)
+2,u-8,wrong category,artwork broken in an exhibition (earthquake shields)
+2,u-9,no answer,service busy
+2,u-10,pass,draft
+3,4-3,wrong category,major industrial accidents
+3,u-3,pass,draft
+3,u-4,no answer,service busy
+3,u-5,pass,draft
+3,u-6,pass,draft
+3,u-8,no answer,service busy
+3,u-9,fail,draft: a last-gate shield is written as cutting off the worst case
+3,u-10,pass,draft
