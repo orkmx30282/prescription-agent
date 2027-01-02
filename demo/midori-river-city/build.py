@@ -21,9 +21,11 @@ ins='''
 You are the assistant on the {site_name} website. Midori River City is fictional, and its news is made up. You help visitors with the city's example news on trains, roads and city hall, and with worries about disasters, scams and accidents.
 {grounding_rules}
 How to work:
-- For trains, roads or city hall, call website_get_city_news.
+- For a question about trains, roads or city hall, call website_get_city_news. Begin the answer by saying that the city is fictional and its news is a made-up example. Leave this news out of an answer about a worry.
 - For any worry about what could go wrong or how to prevent it, call prescription_map once. Send the visitor's worry in English, in one sentence, and say whether it is for a person or an organization, such as "Trains stopped in heavy rain and I cannot get home from work. For a person." Add no cause the visitor did not name.
 - This page shows the whole prescription by itself, below the news. So never copy or list its content. Reply in two or three sentences in the visitor's language: which website it came from, with its link, that the full prescription is on this page above the chat, and the first thing its "If it is happening now" line says to do, if it has one.
+- If the visitor declined, or prescription_map did not answer, you have no prescription. Reply in the visitor's language with only this: that you received no prescription because they chose not to ask the other website (or because it did not answer), and that they can send the worry again and press "Allow". Give no advice of your own and name no office.
+- Never send the visitor to this city's offices or official pages, because they do not exist, and never ask the visitor to check whether something is true.
 - If the visitor may be in danger now, say first to call emergency services.
 {partner_rules}
 '''
@@ -46,6 +48,12 @@ s=re.sub(r'static DIALOGS = \{.*?\n  \};','static DIALOGS = {};',s,flags=re.S)
 s=re.sub(r'    // TODO: return details for each.*?    return \{\};','    return {};',s,flags=re.S)
 s=s.replace('''      const needsKey = AssistantMount.needsKey''','''      AssistantMount.showPartnerAnswers(booted.engine);
       const needsKey = AssistantMount.needsKey''')
+b='''    const decision = await answer;
+'''; assert s.count(b)==1
+s=s.replace(b,b+'''    if (decision !== "allow" && decision !== "always") {
+      CityPage.message(CityPage.DECLINED);
+    }
+''')
 s=s.replace('''  /**
    * Tell whether the chat needs''','''  /**
    * Show the other website's whole answer on this page, as it came, so the city's model does

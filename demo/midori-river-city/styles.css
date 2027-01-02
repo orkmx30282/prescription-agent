@@ -12,6 +12,8 @@ h1 { font-size: 26px; margin: 0 0 4px; }
 h2 { font-size: 22px; margin: 0 0 8px; }
 p { margin: 0 0 12px; }
 a { color: #0b5a3a; }
+.steps { margin: 0 0 14px; padding-left: 24px; }
+.steps li { margin-bottom: 4px; }
 .news { border-left: 6px solid #b45309; padding: 2px 0 2px 18px; }
 .news > p { color: #59636e; font-size: 15px; }
 .news dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }

@@ -17,6 +17,11 @@ export class CityPage {
   };
 
   /**
+   * What the page says when the visitor does not agree. The page says it, not the AI model.
+   */
+  static DECLINED = "You chose not to ask the other website, so nothing was sent.";
+
+  /**
    * The worries on the buttons, with the category and causes asked for, and the same in plain words (sent).
    */
   static WORRIES = [
@@ -59,7 +64,7 @@ export class CityPage {
   static async choose(worry, button) {
     const args = { category: worry.category, audience: "individual", starting_points: worry.starting_points };
     if (!await CityPage.ask(worry.sent)) {
-      CityPage.message("You chose not to ask the other website, so nothing was sent.");
+      CityPage.message(CityPage.DECLINED);
       return;
     }
     button.disabled = true;
