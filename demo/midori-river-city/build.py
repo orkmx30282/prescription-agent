@@ -9,7 +9,8 @@ shutil.rmtree(out,ignore_errors=True); shutil.copytree(here,out,ignore=shutil.ig
 for f in os.listdir(out+'/runtime'):
     if f.endswith('.js'):
         q=f'{out}/runtime/{f}'; x=open(q).read()
-        if 'alibaba/qwen3.8-flash' in x: open(q,'w').write(x.replace('alibaba/qwen3.8-flash','google/gemma-4-31b-it')); print('default model changed in',f)
+        y=x.replace('alibaba/qwen3.8-flash','google/gemma-4-31b-it').replace('model: "models/gemini-3.8-flash"','model: "models/gemini-3.5-flash-lite"')
+        if y!=x: open(q,'w').write(y); print('default model changed in',f)
 w=lambda f,t: open(f'{out}/{f}','w').write(t)
 w('partner.js','// The other website this page asks. build.py writes this file.\nexport const PARTNER = '+json.dumps({'label':label,'base':base,'host':u.netloc},indent=2)+';\n')
 t=open(S+'/templates/network.hocon').read()
