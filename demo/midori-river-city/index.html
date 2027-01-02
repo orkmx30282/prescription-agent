@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midori River City (fictional) — demonstration of two linked agentic websites</title>
+<meta name="description" content="A fictional city website that gets prescriptions from another website, Prescriptions for Peace of Mind, after asking the visitor.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<p class="demo"><strong>Demonstration.</strong> Midori River City does not exist, and its train and road news is made up. The prescriptions are real: they come from another website, <a href="https://prescriptions-peace-of-mind.netlify.app/">Prescriptions for Peace of Mind</a>.</p>
+<header class="top">
+  <p class="city">Midori River City</p>
+  <p class="sub">City information for residents and visitors</p>
+</header>
+<main>
+  <section class="news" aria-labelledby="news-h">
+    <h1 id="news-h">Heavy rain this evening</h1>
+    <p>Example news, always the same on this page.</p>
+    <dl id="news"></dl>
+  </section>
+
+  <section aria-labelledby="worry-h">
+    <h2 id="worry-h">What are you worried about?</h2>
+    <p>This city has no advice of its own on these worries. Choose one, and this page will ask the other website for its prescription: what could happen step by step, and what can stop each step. No AI and no sign-up are needed.</p>
+    <div id="worries" class="worries"></div>
+  </section>
+
+  <section id="result" class="result" aria-labelledby="result-h" hidden>
+    <h2 id="result-h" tabindex="-1">Prescription</h2>
+    <p id="result-from" class="from"></p>
+    <div id="result-body"></div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Or ask the city's AI assistant in your own words</h2>
+    <p>Write your worry in any language. If it needs a prescription, the city's assistant asks you first, and then calls the AI agents of Prescriptions for Peace of Mind. They run here, in your browser, with the AI service you connect below. Your key goes only to that service.</p>
+    <p id="assistant-status" role="status">Connecting the assistant…</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div data-ns-slot="settings"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><p>This page shows that one agentic website can use another. It is part of the <a href="https://github.com/orkmx30282/prescription-agent">Prescriptions for Peace of Mind</a> project.</p></footer>
+
+<dialog id="ask" aria-labelledby="ask-h">
+  <h2 id="ask-h" tabindex="-1" autofocus>Ask another website?</h2>
+  <p>To get this prescription, this page will contact:</p>
+  <p class="host" id="ask-host"></p>
+  <p>It will send only this:</p>
+  <p class="sent" id="ask-sent"></p>
+  <p>Nothing has been sent yet.</p>
+  <div class="buttons"><button type="button" id="ask-yes">Ask that website</button><button type="button" id="ask-no" class="plain">Don't ask</button></div>
+</dialog>
+</body>
+</html>

@@ -141,14 +141,15 @@ export class Engine {
   }
 
   // Ask the user to approve contacting another hosted network. Remembers
-  // "always" per origin; defaults to allow when no UI hook is attached (headless).
+  // "always" per origin. Fail closed: with no UI hook attached, or with any answer other than
+  // "allow" or "always", nothing is contacted (spec sections 3.2 and 5).
   async requestConsent(info) {
     const decide = async () => {
       if (this.consent.get(info.peerOrigin) === "always") return "allow";
-      if (typeof this.onConsent !== "function") return "allow";
+      if (typeof this.onConsent !== "function") return "decline";
       const decision = await this.onConsent(info);
       if (decision === "always") { this.consent.set(info.peerOrigin, "always"); return "allow"; }
-      return decision || "allow";
+      return decision === "allow" ? "allow" : "decline";
     };
     const pending = this.consentTail.then(decide, decide);
     this.consentTail = pending.then(() => undefined, () => undefined);
