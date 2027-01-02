@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "midori_river_city",
+      "front_man": "city_assistant",
+      "aliases": [
+        "midori_river_city",
+        "city_assistant"
+      ],
+      "url": "midori_river_city"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

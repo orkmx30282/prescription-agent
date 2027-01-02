@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "midori_river_city"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

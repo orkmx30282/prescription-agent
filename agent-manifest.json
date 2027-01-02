@@ -1,0 +1,76 @@
+{
+  "brand": "Midori River City (fictional)",
+  "networks": [
+    {
+      "name": "midori_river_city",
+      "front_man": "city_assistant",
+      "hocon": "./midori_river_city.network.json",
+      "description": "Ask the fictional Midori River City about its example news, or about a worry. For a worry, it asks another website for a prescription after you agree.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "The trains have stopped and I am stuck at work. What could happen, and what should I do?",
+        "A caller says he is from city hall and wants me to send money.",
+        "Is the River Line running?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://prescriptions-peace-of-mind.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner site in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "midori_river_city",
+    "front_man": "city_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "midori_river_city",
+        "front_man": "city_assistant",
+        "aliases": [
+          "midori_river_city",
+          "city_assistant"
+        ],
+        "url": "midori_river_city"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_city_news"
+    ]
+  }
+}
