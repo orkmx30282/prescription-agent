@@ -12,7 +12,7 @@ always after asking the visitor:
   (`prescription_map`) and runs it in the visitor's browser, on the visitor's AI service. This site
   never receives the visitor's key.
 
-It runs the organizers' browser runtime, unchanged except for the default Otari model
-(`google/gemma-4-31b-it`). These are the source files; the built site is the `gh-pages` branch:
+It runs the organizers' browser runtime, unchanged except for the default models:
+`google/gemma-4-31b-it` on Otari and `models/gemini-3.5-flash-lite` on Google AI Studio. These are the source files; the built site is the `gh-pages` branch:
 
     python3 build.py https://prescriptions-peace-of-mind.netlify.app <out folder> <agentic-web>/skills/agentify-website
