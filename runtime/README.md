@@ -40,7 +40,9 @@ Edited files. Each one has a line near its top saying that it was changed:
   them, so this page does not ask as well. A partner that shares none gets no note
   telling it to report a missing integration. It also adds a `render_cruse` tool for forms and tables
   in the chat. It stops a partner agent at the step limit `engine.js` passes.
-- `engine.js` passes the page's confirmation dialog to `runner.js`. It also runs a partner
+- `engine.js` passes the page's confirmation dialog to `runner.js`. It contacts another site only when
+  the visitor's answer is "allow" or "always": with no consent card attached, or any other
+  answer, the call is declined. It also runs a partner
   network on the visitor's model or, when the visitor picked none, on this site's
   front-agent model, and passes this site's step limit, so a partner network cannot choose
   what the visitor pays for.
