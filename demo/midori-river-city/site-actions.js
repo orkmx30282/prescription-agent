@@ -13,6 +13,6 @@ export function registerActions(actions) {
     description: "Read this fictional city's example news on trains, roads and city hall, and the link to the other website. Call it when the visitor asks about trains, roads, getting home or the city.",
     effect: "read",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => ({ note: "Example news of a city that does not exist. Say so.", news: CityPage.NEWS, other_website: { name: PARTNER.label, link: `${PARTNER.base}/` } }),
+    execute: () => ({ note: "This city does not exist and this news is made up. Say so first, before any of it.", news: CityPage.NEWS, other_website: { name: PARTNER.label, link: `${PARTNER.base}/` } }),
   });
 }
