@@ -3738,3 +3738,10 @@ A check of all 104 definitions and chains for a middle gate that every route mus
   - phone_scam: the video doorbell now stands at Gate D2 (cash, cards or valuables are handed over), not at the loss of the savings: if the collector leaves, nothing is handed over. Its words no longer count helping the police as part of the shield.
   - Gates where a camera or a light is the only shield against that threat: stalker C; vehicle_fire C when someone means to set the car alight; sexual_offence B for an organization's paths and car parks; phone_scam D2 for cash and cards.
 - Outside AI systems checked the plan three times. Most other categories still have threats with words of degree or more than one threat; they are to be rewritten after the challenge.
+
+## 2027-01-02 (the site, not the knowledge base: consent, page policy, demonstration site)
+
+- runtime/engine.js: another site is contacted only when the visitor's answer is "allow" or "always". With no consent card attached, or any other answer, nothing is contacted (it was allowed before). This site calls no other site today, so visitors see no difference.
+- _headers: the page now sends a Content-Security-Policy, so the page runs only scripts from this site. AI services are reached over https as before.
+- demo/midori-river-city: a fictional city's website, on another origin, that gets prescriptions from this site after asking the visitor.
+- Tried on a local copy with scripted answers: all eight ways to a prescription gave the same result with and without the policy. Not yet tried with a real model, a real sign-in or the public site. No category, gate or shield changed.
