@@ -37,6 +37,7 @@ up to date. Read it before you change a record or make a new one.
 | Knowledge base | `data/knowledge_base_en.json` | `node tools/build_kb.mjs` builds `js/kb-data.js` from it |
 | Catalogue of general shields | `data/shield_catalogue.json` | by hand, through pull requests |
 | Demonstration site, Midori River City (fictional) | `demo/midori-river-city/` | its `build.py` builds the `gh-pages` branch, served at https://orkmx30282.github.io/prescription-agent/ |
+| Tests from another website | `data/linked_site/` | by hand, one file for each day of tests |
 | Agent network | `prescription_map.hocon` | builds `prescription_map.network.json` |
 | Test cases the runner uses | `data/kb_test_cases.json` | by hand, through pull requests |
 | Real-model test runs: date, version, cases run, passed (one row per run) | `data/TEST_RUNS.csv` | by hand, after each run |

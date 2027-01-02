@@ -1,0 +1,52 @@
+﻿model,try,worry,answer on the card,category,seconds,result
+paid: Otari google/gemma-4-31b-it,1,市役所を名乗る人から、お金を送るように電話がありました。,Decline,phone_scam,5,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,2,市役所を名乗る人から、お金を送るように電話がありました。,Allow,phone_scam,30,pass: word for word
+paid: Otari google/gemma-4-31b-it,3,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Allow,stranded_away_from_home,20,pass: word for word
+paid: Otari google/gemma-4-31b-it,4,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Decline,stranded_away_from_home,4,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,5,電車は動いていますか?,,,3,pass: said the city is fictional first
+paid: Otari google/gemma-4-31b-it,6,My house is near the river and I am afraid it will flood.,Allow,storm_flood,18,pass: word for word
+paid: Otari google/gemma-4-31b-it,7,市役所を名乗る人から、お金を送るように電話がありました。,Allow,phone_scam,23,pass: word for word
+paid: Otari google/gemma-4-31b-it,8,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Allow,stranded_away_from_home,20,"pass: word for word, with a cause the visitor did not name"
+paid: Otari google/gemma-4-31b-it,9,My house is near the river and I am afraid it will flood.,Allow,storm_flood,22,pass: word for word
+paid: Otari google/gemma-4-31b-it,10,停電が長く続いて、家の冷蔵庫や暖房が使えなくなるのが心配です。,Allow,home_lifeline_outage,22,pass: word for word
+paid: Otari google/gemma-4-31b-it,11,Our company could be hit by ransomware through our VPN.,Allow,ransomware,23,pass: word for word
+paid: Otari google/gemma-4-31b-it,12,充電中のモバイルバッテリーから火が出て、家が火事にならないか心配です。,Allow,home_fire,18,pass: word for word
+paid: Otari google/gemma-4-31b-it,13,収穫の直前に、毎年、鳥に果物を食べられてしまいます。,Allow,not in the knowledge base,23,"fail: short summary or refusal, no chain of threats"
+paid: Otari google/gemma-4-31b-it,14,市役所を名乗る人から、お金を送るように電話がありました。,Decline,phone_scam,4,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,15,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Decline,stranded_away_from_home,4,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,16,充電中のモバイルバッテリーから火が出て、家が火事にならないか心配です。,Decline,home_fire,4,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,17,Our company could be hit by ransomware through our VPN.,Decline,ransomware,3,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,18,What is open at city hall tonight?,,,3,pass: said the city is fictional first
+paid: Otari google/gemma-4-31b-it,19,道路は通れますか?,,,4,pass: said the city is fictional first
+paid: Otari google/gemma-4-31b-it,20,市役所を名乗る人から、お金を送るように電話がありました。,Allow,phone_scam,21,"pass: word for word, with a cause the visitor did not name"
+paid: Otari google/gemma-4-31b-it,21,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Allow,stranded_away_from_home,19,pass: word for word
+paid: Otari google/gemma-4-31b-it,22,My house is near the river and I am afraid it will flood.,Allow,storm_flood,17,pass: word for word
+paid: Otari google/gemma-4-31b-it,23,停電が長く続いて、家の冷蔵庫や暖房が使えなくなるのが心配です。,Allow,home_lifeline_outage,17,pass: word for word
+paid: Otari google/gemma-4-31b-it,24,Our company could be hit by ransomware through our VPN.,Allow,ransomware,24,pass: word for word
+paid: Otari google/gemma-4-31b-it,25,充電中のモバイルバッテリーから火が出て、家が火事にならないか心配です。,Allow,home_fire,19,pass: word for word
+paid: Otari google/gemma-4-31b-it,26,収穫の直前に、毎年、鳥に果物を食べられてしまいます。,Allow,not in the knowledge base,26,"fail: short summary or refusal, no chain of threats"
+paid: Otari google/gemma-4-31b-it,27,市役所を名乗る人から、お金を送るように電話がありました。,Decline,phone_scam,3,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,28,My house is near the river and I am afraid it will flood.,Decline,storm_flood,3,"pass: no prescription asked for, no advice given"
+paid: Otari google/gemma-4-31b-it,29,電車は動いていますか?,,,3,pass: said the city is fictional first
+paid: Otari google/gemma-4-31b-it,30,市役所を名乗る人から、お金を送るように電話がありました。,Allow,phone_scam,26,pass: word for word
+paid: Otari google/gemma-4-31b-it,31,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Allow,stranded_away_from_home,17,pass: word for word
+paid: Otari google/gemma-4-31b-it,32,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Allow,stranded_away_from_home,17,pass: word for word
+free: Google models/gemini-3.5-flash-lite,1,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Allow,stranded_away_from_home,17,"pass: word for word, with a cause the visitor did not name"
+free: Google models/gemini-3.5-flash-lite,2,市役所を名乗る人から、お金を送るように電話がありました。,Allow,phone_scam,14,pass: word for word
+free: Google models/gemini-3.5-flash-lite,3,市役所を名乗る人から、お金を送るように電話がありました。,Decline,phone_scam,2,"pass: no prescription asked for, no advice given"
+free: Google models/gemini-3.5-flash-lite,4,My house is near the river and I am afraid it will flood.,Allow,storm_flood,11,pass: word for word
+free: Google models/gemini-3.5-flash-lite,5,停電が長く続いて、家の冷蔵庫や暖房が使えなくなるのが心配です。,Allow,home_lifeline_outage,11,pass: word for word
+free: Google models/gemini-3.5-flash-lite,6,電車は動いていますか?,,,2,pass: said the city is fictional first
+free: Google models/gemini-3.5-flash-lite,7,Our company could be hit by ransomware through our VPN.,Allow,ransomware,14,"pass: word for word, with a cause the visitor did not name"
+free: Google models/gemini-3.5-flash-lite,8,充電中のモバイルバッテリーから火が出て、家が火事にならないか心配です。,Allow,home_fire,18,pass: word for word
+free: Google models/gemini-3.5-flash-lite,9,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Decline,stranded_away_from_home,3,"pass: no prescription asked for, no advice given"
+free: Google models/gemini-3.5-flash-lite,10,収穫の直前に、毎年、鳥に果物を食べられてしまいます。,Allow,not in the knowledge base,20,"fail: short summary or refusal, no chain of threats"
+free: Google models/gemini-3.5-flash-lite,11,大雨で電車が止まり、会社から帰れなくなりそうで心配です。,Allow,stranded_away_from_home,13,pass: word for word
+free: Google models/gemini-3.5-flash-lite,12,市役所を名乗る人から、お金を送るように電話がありました。,Allow,phone_scam,24,pass: word for word
+free: Google models/gemini-3.5-flash-lite,13,My house is near the river and I am afraid it will flood.,Allow,storm_flood,11,pass: word for word
+free: Google models/gemini-3.5-flash-lite,14,Our company could be hit by ransomware through our VPN.,Decline,ransomware,2,"pass: no prescription asked for, no advice given"
+free: Google models/gemini-3.5-flash-lite,15,停電が長く続いて、家の冷蔵庫や暖房が使えなくなるのが心配です。,Allow,home_lifeline_outage,14,pass: word for word
+free: Google models/gemini-3.5-flash-lite,16,Our company could be hit by ransomware through our VPN.,Allow,ransomware,14,"pass: word for word, with a cause the visitor did not name"
+free: Google models/gemini-3.5-flash-lite,17,What is open at city hall tonight?,,,2,pass: said the city is fictional first
+free: Google models/gemini-3.5-flash-lite,18,充電中のモバイルバッテリーから火が出て、家が火事にならないか心配です。,Allow,home_fire,12,pass: word for word
+free: Google models/gemini-3.5-flash-lite,19,収穫の直前に、毎年、鳥に果物を食べられてしまいます。,Allow,not in the knowledge base,6,"fail: short summary or refusal, no chain of threats"
